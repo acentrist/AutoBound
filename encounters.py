@@ -136,7 +136,8 @@ def elites(c, d, catalog):
             allowed = {0} if name == "first" and "wraith" in keys else {direct}
             if "shade" in keys:
                 allowed.add(0)
-            c.check("elite", label+"/"+name, v[name] in allowed, True)
+            hit = d["shade_hits"][label] if "shade" in keys else v
+            c.check("elite", label+"/"+name, hit[name] in allowed, True)
         c.check("elite", label+"/spawn", len(v["children"]), 2 if "splitter" in keys else 0)
         for child in v["children"]:
             c.fields("elite", label+"/child", child, dict(endlessSplitChild=True, hp=250, maxhp=250))
