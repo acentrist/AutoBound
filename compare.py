@@ -11,6 +11,7 @@ from pathlib import Path
 from statistics import NormalDist
 
 import analyze
+import formations
 import query
 import study
 
@@ -88,6 +89,41 @@ def contrast_openers(old, new, same_lab, source="setup_trials"):
                 flags=[k for k, row in comparisons.items() if row["outside_interval"]])
 
 
+def compare_fields(first, second):
+    """Descriptive paired outcomes only. A seed is an input, not an IID sample."""
+    a, b = first["cases"], second["cases"]
+    changed_teams = distinct(first["teams"], second["teams"])
+    groups, totals, changed = {}, Counter(), []
+    for key in sorted(a.keys() & b.keys()):
+        if key.split("/")[0] in changed_teams:
+            continue
+        left, right = ({row["seed"]:row for row in cases[key]} for cases in (a, b))
+        common = sorted(left.keys() & right.keys())
+        if left.keys() != right.keys():
+            changed.append(key)
+        tally, pairs = Counter(), []
+        for seed in common:
+            x, y = left[seed], right[seed]
+            def actors(row):
+                return [{k:v for k,v in unit.items() if k != "final"} for unit in row["allies"]]
+            matched = formations.signature(x)==formations.signature(y)
+            setup = actors(x)==actors(y)
+            before, after = formations.result(x), formations.result(y)
+            tally.update(paired=1, identical=int(x==y), same_allies=int(setup), same_spawns=int(matched),
+                         same_inputs=int(matched and setup), same_rng_calls=int(x["randomCalls"]==y["randomCalls"]),
+                         win_first=int(before=="victory"), win_second=int(after=="victory"),
+                         outcome_changed=int(before!=after), outcome_changed_matched=int(
+                             matched and setup and before!=after))
+            if before != after:
+                pairs.append(dict(seed=seed, before=before, after=after, allies=setup, spawns=matched))
+        groups[key] = dict(counts=dict(tally), changed=pairs)
+        totals.update(tally)
+    return dict(method="Paired by group and seed. Matching requires equal actor setup, enemy base "
+                       "stats, identities, hosts, elites and spawn clocks. Equal seeds may diverge.",
+                teams_changed=changed_teams, added=sorted(b.keys()-a.keys()), removed=sorted(a.keys()-b.keys()),
+                changed_seeds=changed, totals=dict(totals), results=groups)
+
+
 def audit_contract(report):
     return {k: v for k, v in report.items() if k not in ("checks", "totals")} | {
         "groups": sorted(report["totals"])}
@@ -145,6 +181,8 @@ def compare(old, new):
                 inputs_same=old.meta["raw_sha256"] == new.meta["raw_sha256"],
                 definitions=definitions, rule_outputs=rules,
                 runtime_lookup_variations=variances, sampled_outputs=samples, byte_only=byte_only,
+                formations=compare_fields(old.load("lab","formations"), new.load("lab","formations"))
+                if eligible and all("formations" in lib.meta["files"] for lib in (old, new)) else None,
                 funded=contrast_openers(old, new, eligible, "funded_trials")
                 if eligible and all("funded_trials" in lib.meta["files"] for lib in (old, new)) else None,
                 sessions=contrast_openers(old, new, eligible, "session_trials")
@@ -171,6 +209,8 @@ def publish(old, new, destination):
         print("Funded flags", result["funded"]["flags"])
     if result["sessions"]:
         print("Session flags", result["sessions"]["flags"])
+    if result["formations"]:
+        print("Field outcomes", result["formations"]["totals"])
     return result
 
 

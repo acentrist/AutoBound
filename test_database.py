@@ -229,6 +229,8 @@ class OfflineIndex(unittest.TestCase):
         self.assertEqual(same["openers"]["tests"], 0)
         self.assertEqual(same["sessions"]["tests"], 0)
         self.assertEqual(same["funded"]["tests"], 0)
+        self.assertEqual(same["formations"]["totals"]["identical"], self.one("SELECT count(*) FROM field_trial"))
+        self.assertEqual(same["formations"]["totals"]["outcome_changed"], 0)
         self.assertIn("tornHot", guide)
         first = {"count": 10, "trials": 100}
         second = {"count": 65, "trials": 100}

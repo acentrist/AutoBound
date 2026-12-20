@@ -2,6 +2,7 @@
 from unittest import TestCase
 
 import formations
+import compare
 import poison
 
 
@@ -43,3 +44,17 @@ class FormationTests(TestCase):
         paired = formations.matched(cases)["100/100"]
         self.assertEqual(paired["all"]["interaction"], .5)
         self.assertEqual(paired["equal_spawns"], dict(n=1, poison=1, majesty=1, interaction=1))
+
+    def test_same_inputs_can_have_different_outcomes(self):
+        x = dict(seed=12, source=30, hosts=[], events=[], final=5, ended=dict(victory=True),
+                 allies=[dict(id="W09", final=dict(hp=20))], randomCalls=5)
+        y = dict(x, final=0, allies=[dict(id="W09", final=dict(hp=0))], randomCalls=9)
+        def sample(r):
+            return dict(teams={"a":{}},cases={"a/100/100":[r]})
+        result = compare.compare_fields(sample(x), sample(y))
+        self.assertEqual(result["totals"]["same_inputs"], 1)
+        self.assertEqual(result["totals"]["same_rng_calls"], 0)
+        self.assertEqual(result["totals"]["outcome_changed_matched"], 1)
+        y["allies"][0]["id"] = "M09"
+        result = compare.compare_fields(sample(x), sample(y))
+        self.assertEqual(result["totals"]["outcome_changed_matched"], 0)
