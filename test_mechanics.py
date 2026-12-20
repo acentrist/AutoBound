@@ -16,6 +16,8 @@ import study
 import query
 import review
 import wheel
+import sessions
+import auras
 
 
 HERE = Path(__file__).resolve().parent
@@ -23,6 +25,26 @@ WEIGHTS = dict(W=0.2, A=0.2, S=0.2, M=0.15, H=0.15, D=0.1)
 
 
 class Rules(unittest.TestCase):
+    def test_spin_cost_precedence(self):
+        self.assertEqual(sessions.spin_price(251, leaf=True, rewind=True, miss=True, last=20), 30)
+        self.assertEqual(sessions.spin_price(99, leaf=True, miss=True), 0)
+        self.assertFalse(sessions.purchase(199, 6, 1, 100, double=True)["began"])
+        self.assertFalse(sessions.purchase(299, 2, 0, 100, double=True, last_discount=50)["began"])
+        self.assertEqual(sessions.purchase(250, 1, 0, 100, double=True, last_discount=50),
+                         dict(began=True, paid=1, price=50, nextPrice=150, coins=0, credits=0,
+                              remaining=0, multiplier=2))
+        self.assertEqual(sessions.purchase(200, 6, 3, 100, double=True)["coins"], 0)
+        self.assertEqual(sessions.purchase(0, 0, 1, 100)["credits"], 1)
+        with self.assertRaises(ValueError):
+            sessions.purchase(100, -1, 0, 100)
+
+    def test_relative_fall_times(self):
+        events = [{"t": 1, "actor": 1, "hp": 10}, {"t": 2, "actor": 1, "hp": 0},
+                  {"t": 5, "actor": 2, "hp": 0}, {"t": 6, "actor": 1, "hp": 0},
+                  {"t": 7, "actor": 2, "hp": 4}, {"t": 8, "actor": 1, "hp": 3}]
+        self.assertEqual(auras.return_trace(dict(events=events)),
+                         [dict(actor=2,hp=4,delay=2,attack=None), dict(actor=1,hp=3,delay=6,attack=None)])
+
     def test_jackpot_and_assignment(self):
         self.assertEqual(rules.payout("WJJJJJJJJ"), {"award": True, "prism": 6})
         self.assertEqual(rules.payout("JJJJJJJJJ"), {"award": True, "prism": None})
@@ -187,10 +209,7 @@ class Evidence(unittest.TestCase):
         if explicit:
             cls.folder = Path(explicit).resolve()
         else:
-            supplied = sorted((HERE/"output").glob("mechanics-27477013-*/manifest.json"))
-            if not supplied:
-                raise RuntimeError("Reference data missing. Set AUTOBOUND_MECHANICS to the matching directory.")
-            cls.folder = supplied[-1].parent
+            cls.folder = query.newest()
         cls.manifest = analyze.read(cls.folder/"manifest.json")
         cls.raw = measure.load_raw(cls.folder/"raw"/"results.jsonl.gz")
         cls.meta, cls.records = measure.parse(cls.raw)
@@ -200,6 +219,7 @@ class Evidence(unittest.TestCase):
 
     def test_source_and_output_fingerprints(self):
         self.assertEqual(sha256(self.raw).hexdigest(), self.manifest["raw_sha256"])
+        self.assertEqual(analyze.digest(HERE/"analyze.py"), self.source["parser_sha256"])
         self.assertEqual(self.meta["catalog_sha256"], self.source["sha256"])
         self.assertEqual(set(self.manifest["lab"]), {p.name for p in (HERE/"Lab").glob("*.lua")})
         for k, v in self.manifest["lab"].items():
@@ -286,6 +306,49 @@ class Evidence(unittest.TestCase):
             else:
                 self.assertIsNone(result["when_blast_started"])
                 self.assertIsNone(result["when_no_blast"])
+
+    def test_settled_spins(self):
+        d = self.data
+        self.assertEqual(d["assist_gates"]["blast"]["initial"]["blast"], "need_spin")
+        self.assertEqual(d["assist_gates"]["nudge"]["initial"]["nudge"], "need_spin")
+        self.assertEqual(d["clock_settlement"]["clock"]["otherWave"]["cost"], 75)
+        self.assertFalse(d["paid_steps"]["WWJJJAWWJ"][1]["award"])
+        self.assertEqual(d["paid_steps"]["WJJJJJJJJ"][1]["prism"], 6)
+        self.assertEqual(len(d["paid_steps"]["WJJJJJJJJ"][1]["spawn"]), 2)
+        self.assertNotIn("prism", d["paid_steps"]["JJJJJJJJJ"][1])
+        for target, table in d["spore_carry"].items():
+            self.assertEqual(table["same"]["active"], target)
+            self.assertNotIn("active", table["win"])
+        for name, x in d["session_rates"].items():
+            with self.subTest(session=name):
+                t = x["step"]
+                self.assertEqual(t["trials"], x["trials"])
+                self.assertEqual(t["count"], x["first"]+x["torch"]+x["nudge"])
+                self.assertEqual(x["multiplier_sum"], t["count"]*(2 if "07" in x["ids"] else 1))
+                self.assertEqual(x["blast_uses"], x["spore"]["count"])
+                if x["machine"] == "blast" and not x["second"]:
+                    self.assertFalse(x["blast_uses"])
+        self.assertIn("session_reference", d["reference"]["core:15"]["evidence"])
+
+    def test_team_effects(self):
+        ledger = self.catalog["imprints"]
+        self.assertEqual(auras.majesty(ledger, dict(attack=159, cap=469235), [5,3]),
+                         dict(attack=92, cap=258079))
+        self.assertEqual(auras.ruin(ledger, 72, 3, 100), 5)
+        self.assertEqual(auras.ruin(ledger, 88, 5, 100), 11)
+        with self.assertRaises(ValueError):
+            auras.ruin(ledger, 88, 5, 250)
+        self.assertEqual(auras.recovery(ledger, 72, 520, 5, 0),
+                         dict(hp=416, atk=100, undying=False, revived=True))
+        self.assertEqual(auras.recovery(ledger, 72, 520, 5, 5),
+                         auras.recovery(ledger, 72, 520, 0, 5))
+        r = self.data["aura_rules"]["revival"]
+        self.assertEqual(len(r), 12)
+        self.assertEqual(r["M10"]["revival"]["0"][0]["delay"], 272)
+        self.assertEqual(r["A10"]["revival"]["0"][0]["delay"], 102)
+        self.assertEqual(r["W09"]["revival"]["2"], r["W09"]["revival"]["1"])
+        self.assertEqual(r["W09"]["revival"]["1"][1]["hp"], 312)
+        self.assertEqual(r["W09"]["revival"]["1"][1]["delay"], 101)
 
     def test_search_and_references(self):
         lib = query.Library(self.folder)

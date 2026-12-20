@@ -112,6 +112,12 @@ def reference(data, catalog):
                         attach("transfers", "imprint_paths", key)
                         for actor in data["imprint_observations"]:
                             attach(actor, "imprint_observations", actor, key)
+                    if key in ("majesty", "ruin"):
+                        attach("stack", "aura_rules", "pairs", key)
+                if ((kind == "skill" and key == "celestial_return") or
+                        (kind == "imprint" and key in ("undying_soul", "revival"))):
+                    attach("return", "aura_rules", "revival")
+                    attach("allies", "aura_rules", "distinct")
                 if kind == "skill" and key in data["conditional_samples"]:
                     attach("condition", "conditional_samples", key)
                 if kind == "faction":
@@ -141,6 +147,20 @@ def reference(data, catalog):
                 for test, result in data["trial_rates"]["setup_trials"].items():
                     if key in result["ids"]:
                         attach("scenario_"+test, "trial_rates", "setup_trials", test)
+                for test, result in data["session_rates"].items():
+                    if key in result["ids"]:
+                        attach("session_"+test, "session_rates", test)
+                if key in {"04", "07", "10", "12", "21", "25", "26", "37", "41"}:
+                    attach("gates", "assist_gates")
+                if key in {"11", "16"}:
+                    attach("prices", "spin_discounts", key)
+                if key == "16":
+                    attach("loss", "clock_settlement", "clock")
+                if key == "07":
+                    attach("sequence", "paid_steps")
+                    attach("budget", "spin_budget")
+                if key == "45":
+                    attach("carry", "spore_carry")
             elif kind == "item":
                 attach("levels", "item_levels", key)
                 attach("bonuses", "gear_levels", key)
@@ -296,7 +316,7 @@ class Library:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=["search", "counts", "scenario", "recovery", *CATEGORIES], nargs="?", default="counts")
+    parser.add_argument("kind", choices=["search", "counts", "session", "scenario", "recovery", *CATEGORIES], nargs="?", default="counts")
     parser.add_argument("term", nargs="?", default="")
     parser.add_argument("--snapshot", type=Path, help="Path to a mechanics-* folder")
     parser.add_argument("--details", action="store_true", help="Expand linked evidence for the selected record")
@@ -307,9 +327,9 @@ def main():
             result = [{k: card[k] for k in ("kind", "id", "name", "aliases")} for card in lib.search(args.term)]
         elif args.kind == "counts":
             result = dict(Counter(r["kind"] for r in lib.index.values()))
-        elif args.kind in ("scenario", "recovery"):
+        elif args.kind in ("scenario", "recovery", "session"):
             cases = (lib.load("lab", "trial_rates")["setup_trials"] if args.kind == "scenario" else
-                     lib.load("lab", "recovery_profiles"))
+                     lib.load("lab", "session_rates" if args.kind == "session" else "recovery_profiles"))
             result = cases[args.term] if args.term else list(cases)
         elif not args.term:
             result = {r["id"]: r["name"] for r in lib.search(kind=args.kind)}

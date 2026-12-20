@@ -1,8 +1,31 @@
-# Slotbound · Stage 1 Endless
+# AutoBound · Slotbound Stage 1 Endless
 
-A build-specific catalog and repeatable data export for the Windows Steam edition. The reference snapshot comes from the game's own Lua tables and read-only queries during initialization. It contains no player history, game code, credentials, or third-party wiki records. The game language setting is unchanged.
+This local project measures the installed Windows Steam game. Its inputs are Lua table exports, queries and controlled tests on detached Stage 1 objects. The captured streams contain no player history, executable game functions or third-party wiki records. The game language setting is unchanged.
 
 **Start with [the English index](output/build-27477013-a7026c71322c/index_en.json)** for name lookup, [the mechanics notes](Mechanics.md) for verified examples and unresolved questions, or [the manifest](output/build-27477013-a7026c71322c/manifest.json) for provenance.
+
+## Explore the measurements
+
+From the repository root use Python 3.11 or later. The analysis uses only the standard library. A local full capture includes two immutable input streams, normalized JSON categories, an English Markdown guide and a SQLite index. Keep the matching `build-*` and `mechanics-*` folders next to each other. Every main index entry contains a definition, typed links and paths to supporting measurements. Core, item and owner IDs have separate namespaces.
+
+```powershell
+python -B -X utf8 query.py counts
+python -B -X utf8 query.py search "Bloodline"
+python -B -X utf8 query.py core 15
+python -B -X utf8 query.py form W09
+python -B -X utf8 query.py session torchReverse
+python -B -X utf8 query.py session hotSecond
+python -B -X utf8 query.py quest C19 --details
+python -B -X utf8 query.py wave 100 --details
+python -B -X utf8 database.py
+python -B -X utf8 report.py
+```
+
+Use [the SQL examples](examples.sql) with the generated database. `query.py` checks the hash of every file it opens. `database.py`, `report.py`, `compare.py` and `replay.py` also verify the pair of streams and all normalized data files. Use `--snapshot .\output\mechanics-…` to select an explicit snapshot with the query, database, report and replay programs. Without it they use the newest accepted pair.
+
+* Use `spin_session` and `session_rates.json` for comparisons with the installed spin and settlement callbacks. The reconstructed eight-core configuration labeled `reference` is one candidate. A matched donor and sufficient gold are provided inputs. Compare spin number, Torn Note alignment, bet and target before interpreting a percentage.
+* Use `setup` and `opening_model` for component tests. They include hypothetical cases such as a carried Blast before the first spin. The game blocked this action during callback testing.
+* Use `prism`, `imprint_sources`, `aura_pair`, `revival_chain` and `awakening_screen` for the full final forms, imprint stacking rules, returns and conditional combat observations. The branch identity and its donor signature describe different properties.
 
 ## What is here
 
@@ -26,21 +49,39 @@ The reference build is **27477013**, game **1.0.5**, Steam app **4459590**. The 
 Use PowerShell 7.2+ and Python 3.11+ on Windows. Steam must be running and Slotbound closed. Run from the folder containing this README.
 
 ```powershell
+# Full Stage 1 capture including timed battles and probability samples
+pwsh -NoProfile -File .\Capture.ps1 -WithMechanics
+
+# Faster alternative for a catalog-only snapshot
 pwsh -NoProfile -File .\Capture.ps1
+```
+
+The full command can take tens of minutes. The temporary game instance can stop repainting while it handles a synchronous test. Watch `mods/status.txt` under the printed capture workspace. The catalog finishes before the lab tests. Both streams must be complete for an accepted mechanics snapshot. Full capture requires a title screen without an active run loaded into its Lua modules.
+
+To explicitly compare against the latest accepted pair in this checkout, save the path before launching the test.
+
+```powershell
+$old = python -B -c "import query; print(query.newest())"
+$name = (Get-Content -Raw -LiteralPath (Join-Path $old 'manifest.json') | ConvertFrom-Json).catalog
+pwsh -NoProfile -File .\Capture.ps1 -WithMechanics -Previous (Join-Path .\output $name) -PreviousMechanics $old
 ```
 
 This command fetches the pinned [Lovely v0.10.0 Windows archive](https://github.com/ethangreen-dev/lovely-injector/releases/tag/v0.10.0) and checks both its SHA-256 and that of the extracted DLL. To use an existing copy, pass `-LovelyZip 'D:\Downloads\lovely-x86_64-pc-windows-msvc.zip'`. The packaged scripts contain no DLL. Alternate Steam libraries can use `-GameDir` and `-SteamExe`.
 
 The script refuses to replace an existing `winmm.dll` or interrupt a running game. It needs write access to the installed game's directory. Each run uses a fresh temporary mod directory, launches the game once through Steam, waits for an atomic snapshot, asks that test instance to close, then removes its own verified loader. It writes a new build folder and leaves the game closed. The scratch path printed at launch contains diagnostics. If startup fails, check `mods/status.txt` and `mods/lovely/log` under the printed path. A still-running process or a changed DLL can prevent removal. Follow the warning and check the file hash against the pinned digest in `Capture.ps1` before removing anything.
 
-The patch starts from the LÖVE 11.5 boot sequence. It schedules one read after initialization and restores the original timer callback before collection. A direct text patch on this game's `main.lua` failed in testing because the runtime supplied LuaJIT bytecode. The working configuration targets the engine's text boot script. The export does not modify the game archive, read process memory, or automate player actions.
+The patch starts from the LÖVE 11.5 boot sequence. It schedules one collection after initialization and restores the original timer callback before collection. A direct text patch on this game's `main.lua` failed in testing because the runtime supplied LuaJIT bytecode. The working configuration targets the engine's text boot script. Catalog mode reads game definitions and query results. Lab mode also calls running Lua functions against declared inputs, including temporarily substituting callback environments and module-local state. The original game archive is unchanged. There is no UI driver.
 
 ## Reprocess without launching the game
 
 ```powershell
-python -B -X utf8 .\test_snapshot.py
+python -B -X utf8 -m unittest discover
+python -B -X utf8 replay.py --out .\reprocessed
+# To parse only the first historical table capture
 python -B -X utf8 .\analyze.py .\output\build-27477013-a7026c71322c\raw\tables.tsv --build 27477013 --out .\reprocessed
 ```
+
+Replay verifies the collector, every Lua test, all input hashes and the analysis source revision. It regenerates the JSON from the original compressed measurements. Change reports depend on the selected predecessor, so an offline replay checks the canonical data and manifests independently of those reports. Set `AUTOBOUND_MECHANICS` to test an explicit accepted folder with the matching source revision. After code changes use a new capture and output location to retain history.
 
 The parser reads a typed, escaped TSV graph as data. It never evaluates input. The header declares a format version, LÖVE and LuaJIT. Rows describe module roots, table references and fields. A final row carries the table and field counts. Percent escapes preserve control characters and literal percent signs. Shared table references and numeric keys live in the raw file. JSON converts dense numeric tables to arrays, sparse tables to objects, empty tables to objects, and non-finite numbers to tagged values. Object keys such as `"01"` retain their leading zeros. Function markers are inert.
 
@@ -52,5 +93,6 @@ The output path contains the Steam build ID and the first twelve hex digits of t
 2. Inspect `changes.json`. A null previous snapshot means a baseline. `files` records additions, removals and changes with paths. `runtime_observations` records a changed awakening lookup when both values match different arrays from the same unchanged parameter group. Keep these cases under review.
 3. If the LÖVE boot anchor or module names change, inspect the temporary log and current module inventory. Update the small adapter in `Catalog/` first. Do not turn missing records into a new empty baseline.
 4. Recheck behavior at thresholds and combinations listed in [Mechanics.md](Mechanics.md). Changes to a function body can leave every exported table unchanged.
+5. For a full run, inspect `audit.json` and the mechanics `changes.json`. Review `review-*/review.json` if parsing or validation failed. A raw export that failed those checks stays unverified. When both input pairs used the same lab, the explicit comparison also reports changes in step proportions, sample sizes and adjusted intervals. Changes in a sampled row alone are expected across launches.
 
 **Scope.** This project collects and compares data. It does not start an Endless run, interact with leaderboard services or implement a player bot. Steam's [Subscriber Agreement, section 4](https://store.steampowered.com/subscriber_agreement/?l=english#4) addresses automation. Keep leaderboard use separate from local analysis.

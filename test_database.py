@@ -75,6 +75,19 @@ class OfflineIndex(unittest.TestCase):
         sql = Path(__file__).with_name("examples.sql").read_text(encoding="utf-8")
         self.db.executescript(sql)
 
+    def test_sessions_and_auras(self):
+        source = self.lib.load("lab", "session_rates")
+        self.assertEqual(self.one("SELECT count(*) FROM spin_charge"), 384)
+        self.assertEqual(self.one("SELECT count(*) FROM aura_pair"), 288)
+        self.assertEqual(self.one("SELECT count(*) FROM revival_chain"), 144)
+        self.assertEqual(self.one("SELECT count(*) FROM session_core"), 8*len(source))
+        self.assertEqual(self.one("SELECT sum(trials) FROM spin_session"), sum(x["trials"] for x in source.values()))
+        self.assertEqual(self.one("SELECT max(blasts) FROM spin_session WHERE machine='blast' AND spin=1"), 0)
+        self.assertEqual(self.one("SELECT max(returns) FROM revival_chain WHERE treatment='both'"), 1)
+        self.assertEqual(self.one("SELECT min(first_delay) FROM revival_chain WHERE treatment='revival'"), 102)
+        for scenario, path in self.db.execute("SELECT scenario,source_path FROM spin_session"):
+            self.assertEqual(query.resolve(path, self.lib.load), source[scenario])
+
     def test_generated_guide_and_comparison(self):
         guide = report.render(self.lib)
         self.assertIn("reconstructed Nudge", guide)
@@ -87,6 +100,8 @@ class OfflineIndex(unittest.TestCase):
         self.assertEqual(same["rule_outputs"], {})
         self.assertEqual(same["sampled_outputs"], {})
         self.assertEqual(same["openers"]["tests"], 0)
+        self.assertEqual(same["sessions"]["tests"], 0)
+        self.assertIn("tornHot", guide)
         first = {"count": 10, "trials": 100}
         second = {"count": 65, "trials": 100}
         c = compare.contrast(first, second, tests=20)

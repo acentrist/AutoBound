@@ -23,9 +23,13 @@ import query
 import screens
 import wheel
 import wave_events
+import sessions
+import auras
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = set("""
+    aura_pairs aura_falls revival_chains seraph_teams
+    session_trials spin_budget spin_discounts clock_settlement assist_gates paid_steps spore_carry
     waves depths enemies endless_samples branches roster power growth signatures factions
     slot_patterns slot_cases assists luck awakening_trials item_levels core_filters stone_rules
     quest_contexts trait_rolls door_samples
@@ -47,7 +51,8 @@ REQUIRED = set("""
     respin_actions loss_order hammer_stops nudge_effects
     grade_pity note_alignment selection_rules spin_trials spore_trials torch_trials
 """.split())
-OBSERVATIONS = {"breach_counts", "breach_flags", "empty_roster", "consecutive_breaches",
+OBSERVATIONS = {"aura_falls", "revival_chains", "seraph_teams",
+                "session_rates", "session_trials", "breach_counts", "breach_flags", "empty_roster", "consecutive_breaches",
                 "wave_entry", "sudden_death", "overtime_hits", "wave_samples", "endless_samples", "door_samples", "combat_samples",
                 "conditional_samples", "jackpot_nudge", "peddler_samples", "core_positions", "hit_traces",
                 "spin_trials", "spore_trials", "torch_trials", "trial_rates",
@@ -314,6 +319,8 @@ def audit(data, catalog):
     interactions.validate(c, data, catalog)
     wheel.validate(c, data)
     wave_events.validate(c, data)
+    sessions.validate(c, data, catalog)
+    auras.validate(c, data, catalog)
     screens.validate_awakenings(c, data, catalog)
     screens.validate_loadouts(c, data, catalog)
     query.check(c, data["reference"], data, catalog)
@@ -364,6 +371,7 @@ def normalize(records, catalog):
             row["projection"] = {k: round(v, 14) for k, v in row["projection"].items()}
     data["opener_models"] = study.scenarios(catalog)
     data["trial_rates"] = study.trial_rates(data)
+    data["session_rates"] = sessions.summarize(data["session_trials"])
     data["recovery_profiles"] = study.recovery_profiles(data, catalog)
     data["imprint_observations"] = study.imprint_observations(data)
     data["equipment_observations"] = screens.summarize_loadouts(data)
@@ -373,6 +381,7 @@ def normalize(records, catalog):
     data["conditioned_openers"] = wheel.loadouts(catalog)
     interactions.separate(data)
     interactions.separate_shade(data)
+    data["aura_rules"] = auras.summarize(data)
     data["reference"] = query.reference(data, catalog)
     data["audit"] = audit(data, catalog)
     return data
@@ -411,6 +420,16 @@ def differences(previous, data):
         # multi-megabyte copy of the old and new wave series for one changed row.
         def rows(x):
             return {str(i): row for i, row in enumerate(x)} if isinstance(x, list) else x
+        if k == "audit" and before and now:
+            # The number of successful checks can depend on sample size and observed transitions.
+            counts = sorted(g for g in before["totals"].keys() | now["totals"].keys()
+                            if before["totals"].get(g) != now["totals"].get(g))
+            report["observations"]["checks_by_group"] = dict(changed_rows=len(counts), example_keys=counts[:10])
+            def contract(v):
+                return {p: t for p, t in v.items() if p not in {"checks", "totals"}} | {"groups": sorted(v["totals"])}
+            before, now = contract(before), contract(now)
+            if before == now:
+                continue
         if k in OBSERVATIONS:
             old, new = rows(before) or {}, rows(now) or {}
             ids = [i for i in sorted(old.keys() | new.keys()) if old.get(i) != new.get(i)]
@@ -454,7 +473,7 @@ def publish(raw_path, catalog_dir, out, previous=None):
                 f"Wrong Lab sources for this catalog: {name}")
     meta.update(app_id=4459590, steam_build=build, catalog=catalog_dir.name,
                 catalog_sha256=source["sha256"], raw_sha256=sha, lab=fingerprint,
-                analyzer={p:analyze.digest(HERE/p) for p in ["measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py", "interactions.py", "query.py", "screens.py", "wheel.py", "wave_events.py"]},
+                analyzer={p:analyze.digest(HERE/p) for p in ["measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py", "interactions.py", "query.py", "screens.py", "wheel.py", "wave_events.py", "sessions.py", "auras.py"]},
                 catalog_outputs={k: analyze.digest(catalog_dir/(k+".json")) for k in catalog},
                 observations=sorted(OBSERVATIONS))
     if previous is None:

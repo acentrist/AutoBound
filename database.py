@@ -27,7 +27,8 @@ def insert(db, table, *values):
 def sources(db, lib):
     meta = lib.meta
     for name, value in {
-        "schema": 1, "stage": 1, "mode": "Endless", "steam_build": meta["steam_build"],
+        "schema": db.execute("PRAGMA user_version").fetchone()[0],
+        "stage": 1, "mode": "Endless", "steam_build": meta["steam_build"],
         "app_id": meta["app_id"], "game": meta["version"], "snapshot": lib.folder.name,
         "catalog": meta["catalog"], "catalog_sha256": meta["catalog_sha256"],
         "measurement_sha256": meta["raw_sha256"], "generator": analyze.digest(HERE/"database.py"),
@@ -161,6 +162,42 @@ def slots(db, lab):
                            t["direct"], t["torch"], t["steps"], t["nudge_estimate"], t["units_if_doubled"])
 
 
+def sessions(db, lab):
+    for key, v in lab("session_rates").items():
+        step = v["step"]
+        insert(db, "spin_session", key, v["machine"], v["target"], 1+v["second"], v["offset"],
+               v["bet"], step["trials"], v["blast_uses"], v["row_uses"], v["first"],
+               v["torch"], v["nudge"], step["count"], step["rate"], step["low"], step["high"],
+               v["multiplier_sum"], v["weighted_step_rate"], (v["when_applied"] or {}).get("count", 0),
+               (v["otherwise"] or {}).get("count", 0), v["torch_uses"], v["nudge_uses"],
+               encode(v["pre_blast"]), encode(v["rejected"]), query.pointer("lab", "session_rates", key))
+        for ident in v["ids"]:
+            insert(db, "session_core", key, ident)
+    for x in lab("spin_budget")["start"]:
+        for case in x["cases"]:
+            insert(db, "spin_charge", x["remaining"], x["free"], x["double"], x["discount"],
+                   case["gold"], case["price"], case["began"], case["coins"], case["credits"],
+                   case["remaining"], case["nextPrice"], case.get("multiplier"), case["estimate"])
+
+
+def team_effects(db, lab):
+    for x in lab("aura_pairs"):
+        insert(db, "aura_pair", x["wave"], x["id"], *x["owners"], *x["levels"], *x["attack"],
+               *x["damage"], x["kind"], x["base"]["cap"], x["base"]["attack"],
+               x["after"]["cap"], x["after"]["attack"], x["after"]["hp"])
+    for i, x in enumerate(lab("revival_chains")):
+        owner = x["owner"]
+        treatment = "both" if x.get("soul") and x.get("revive") else (
+            "undying_soul" if x.get("soul") else "revival" if x.get("revive") else "bare")
+        t = x["trace"][0]
+        events = lab("aura_rules")["revival"][owner][treatment][str(x["extra"])]
+        if len(events) > 2:
+            raise ValueError("Unexpected additional return")
+        fields = [e.get(k) for e in (events + [{}, {}])[:2] for k in ("delay", "hp", "attack")]
+        insert(db, "revival_chain", owner, treatment, x["extra"], x["final"]["_battleDeaths"],
+               len(events), t["maxhp"], t["dmg"], *fields, query.pointer("lab", "revival_chains", i))
+
+
 def battles(db, lab):
     for code, data in lab("combat_samples").items():
         x = data["finish"]
@@ -245,6 +282,9 @@ def verify(db, lib):
         raise ValueError("Unlinked skill")
     if db.execute("SELECT * FROM setup_core GROUP BY scenario HAVING count(*)!=8").fetchone():
         raise ValueError("Wrong core count")
+    if db.execute("SELECT * FROM spin_session LEFT JOIN session_core USING(scenario) "
+                  "GROUP BY scenario HAVING count(core)!=8").fetchone():
+        raise ValueError("Incomplete spin session")
     if db.execute("SELECT count(*) FROM prism").fetchone()[0] != len(lib.load("lab", "prism_five")):
         raise ValueError("Prism view is incomplete")
     return imported
@@ -262,6 +302,10 @@ def build(db, lib):
         economy(db, lab, cat)
         waves(db, lab)
         slots(db, lab)
+        if "session_rates" in lib.meta["files"]:
+            sessions(db, lab)
+        if "aura_rules" in lib.meta["files"]:
+            team_effects(db, lab)
         battles(db, lab)
         arena(db, lab)
         verify(db, lib)

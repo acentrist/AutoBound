@@ -20,9 +20,19 @@ class CatalogChecks(unittest.TestCase):
 
     def test_input_fingerprints(self):
         self.assertEqual(app.digest(self.source),self.manifest["sha256"])
-        self.assertEqual(app.digest(BASE/"analyze.py"),self.manifest["parser_sha256"])
+        # The original Windows catalog predates the switch to canonical LF.
+        # Keep this immutable reader fixture and pin the live writer in the Lab pair.
+        self.assertEqual(self.manifest["parser_sha256"],
+                         "7d9d5d83244a88f045dd67b4018e469afc54b7def449c2c7e52ea75f7042061d")
         for f in ("observe.lua","lovely.toml"):
             self.assertEqual(app.digest(BASE/"Catalog"/f),self.manifest["files"][f])
+
+    def test_platform_independent_encoding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"sample.json"
+            app.write(path, {"key": "LÖVE"})
+            self.assertNotIn(b"\r",path.read_bytes())
+            self.assertEqual(app.read(path), {"key": "LÖVE"})
 
     def test_all_outputs(self):
         self.assertEqual(set(self.manifest["counts"]), set(self.data))

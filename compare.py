@@ -68,15 +68,17 @@ def contrast(a, b, tests=1):
                 outside_interval=lo > 0 or hi < 0)
 
 
-def contrast_openers(old, new, same_lab):
-    left = old.load("lab", "setup_trials")
-    right = new.load("lab", "setup_trials")
+def contrast_openers(old, new, same_lab, source="setup_trials"):
+    left = old.load("lab", source)
+    right = new.load("lab", source)
     common = sorted(left.keys() & right.keys())
     changed = [k for k in common if left[k]["config"] != right[k]["config"]]
     valid = [k for k in common if k not in changed]
     comparisons = {}
     if same_lab and old.meta["raw_sha256"] != new.meta["raw_sha256"]:
         def count(row):
+            if source == "session_trials":
+                return dict(count=row["active"]["total"]+row["other"]["total"], trials=row["config"]["trials"])
             return dict(count=row["active"]["total"]+row["fallback"]["total"], trials=row["trials"])
         comparisons = {k: contrast(count(left[k]), count(right[k]), len(valid)) for k in valid}
     return dict(method="Independent binomial Newcombe score, 95% family level via Bonferroni. "
@@ -84,6 +86,11 @@ def contrast_openers(old, new, same_lab):
                 added=sorted(right.keys()-left.keys()), removed=sorted(left.keys()-right.keys()),
                 changed_config=changed, tests=len(comparisons), results=comparisons,
                 flags=[k for k, row in comparisons.items() if row["outside_interval"]])
+
+
+def audit_contract(report):
+    return {k: v for k, v in report.items() if k not in ("checks", "totals")} | {
+        "groups": sorted(report["totals"])}
 
 
 def compare(old, new):
@@ -105,6 +112,12 @@ def compare(old, new):
         for key in distinct(before, after):
             a = old.load(source, key) if key in before else None
             b = new.load(source, key) if key in after else None
+            if source == "lab" and key == "audit" and a and b:
+                # Iteration over actual sampled events can change the check counts.
+                samples["checks_by_group"] = group_drift(a["totals"], b["totals"])
+                a, b = (audit_contract(v) for v in (a, b))
+                if a == b:
+                    continue
             if source == "lab" and key in observed:
                 result = group_drift(a, b)
                 samples[key] = result
@@ -132,6 +145,8 @@ def compare(old, new):
                 inputs_same=old.meta["raw_sha256"] == new.meta["raw_sha256"],
                 definitions=definitions, rule_outputs=rules,
                 runtime_lookup_variations=variances, sampled_outputs=samples, byte_only=byte_only,
+                sessions=contrast_openers(old, new, eligible, "session_trials")
+                if eligible and all("session_trials" in lib.meta["files"] for lib in (old, new)) else None,
                 openers=contrast_openers(old, new, eligible) if eligible else None)
 
 
@@ -149,7 +164,9 @@ def publish(old, new, destination):
                   "analyzer_changed", "lab_changed", "game_changed"]:
         print(field, len(result[field]))
     if result["openers"]:
-        print("Rate flags", result["openers"]["flags"])
+        print("Component flags", result["openers"]["flags"])
+    if result["sessions"]:
+        print("Session flags", result["sessions"]["flags"])
     return result
 
 

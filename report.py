@@ -29,6 +29,108 @@ def headings(contents):
     return "\n\n".join(str(x).strip() for x in contents)+"\n"
 
 
+def sessions(lab):
+    d = lab("session_rates")
+    count = sum(x["trials"] for x in d.values())
+    rows = []
+    for name, x in sorted(d.items(), key=lambda p: (p[1]["target"] != "W", p[1]["target"],
+                                                   p[1]["offset"], p[1]["second"], p[0])):
+        t = x["step"]
+        rows.append((name, x["target"], " ".join(x["ids"]), 1+int(x["second"]), x["offset"],
+                     int(x["bet"]), x["blast_uses"], x["first"], x["torch"], x["nudge"],
+                     f"{t['count']:,}/{t['trials']:,}", pct(t["rate"]), span(t), f"{100*x['weighted_step_rate']:.2f}"))
+    contrasts = [
+        ("reference", "torchCandle", "Replace Joker Seed with Torch"),
+        ("reference", "torchReverse", "Replace Seed and Wildcard with Torch and Reverse"),
+        ("torchCandle", "torchReverse", "Trade Wildcard for Reverse"),
+        ("blastFirst", "blastSecond", "Move the attempt to spin 2"),
+        ("blastSecond", "hotSecond", "Trade Black Note for Hot Chili"),
+        ("hotBlack", "hotSecond", "Trade Black Note for Wildcard"),
+        ("reference", "hotSecond", "Switch machines and attempt spin 2"),
+        ("tornOff", "tornCandle", "Align Torn Note, Nudge"),
+        ("tornHotOff", "tornHot", "Align Torn Note, Blast"),
+        ("tornCandle", "tornHot", "Aligned, Nudge versus Blast"),
+        ("tornCandle", "tornReverse", "Trade Candle for Reverse, aligned"),
+        ("referenceM", "hotM", "M target, change machine and spin"),
+        ("referenceD", "hotD", "D target, change machine and spin"),
+    ]
+    changes = []
+    for a, b, note in contrasts:
+        c = compare.contrast(d[a]["step"], d[b]["step"], len(contrasts))
+        changes.append((a, b, note, f"{100*c['difference']:+.2f}",
+                        f"{c['low']*100:+.2f} to {c['high']*100:+.2f}"))
+    return [
+        "## What can actually be prepared",
+        f"The {count:,} trials below use the installed start, win, settlement and assist callbacks on private "
+        "objects. A test starts with the listed cores, a donor of the selected class, an initial board with "
+        "all ordinary symbols visible and 200 gold. No player unlocks, battle results or past runs enter the draw.",
+        "**The first spin cannot use a fresh Blast.** The game returns `need_spin` on a carried board. "
+        "Spore Shroom prepared on W40 also failed to change W41 weights. In the spin 2 cases, "
+        "the opening spin of W41 supplies the grid. This can spend Black Note and Torch before the attempt. "
+        "Every attempt stays in the denominator, including those with no legal Blast.",
+        "A success requires a target Prism step on the chosen spin, its Torch reroll or a single eligible "
+        "edge Nudge. Setup and Blast awards are excluded. The step is identified before reward animation. "
+        "The last column multiplies each successful step by its observed reward multiplier per 100 attempts. "
+        "It excludes ordinary rarity rolls, roster limits, cost of obtaining a donor and alternative uses of gold.",
+        "* Spin 1 follows a W40 draw and a simulated wave transition. Spin 2 follows a W41 draw. "
+        "Offset 4 supplies four prior preparations so the target spin is Torn Note's sixth. Maintaining that "
+        "cadence and paying for spins carry costs beyond this test.\n"
+        "* The example uses both Joker chance cores to fill eight slots. The two rows with suffixes "
+        "`M` and `D` for a given family are separate target classes. Ban chooses the first eligible other "
+        "symbol in W, A, S, M, H, D order. Nudge can remove one remaining mismatch at the bottom or, "
+        "with Reverse, at the top. The policy uses neither an exhaustive sequence of moves nor live input.\n"
+        "* Intervals assume independent Bernoulli draws. Wilson limits describe individual samples. "
+        "Comparisons use Newcombe intervals with Bonferroni adjustment over the displayed family. "
+        "These are exploratory comparisons, conditional on supplied inputs.",
+        table(["Case", "Target", "Cores", "Spin", "Offset", "Bet", "Blast", "Direct", "Torch", "Nudge",
+               "Steps / attempts", "Rate", "95% interval", "Weighted / 100"], rows),
+        "### Changes in percentage points",
+        table(["From", "To", "Change", "Difference", "Adjusted interval"], changes),
+        "The callbacks restore the original weights when settling the spin. In `paid_steps` a separate "
+        "test passes a flagged winning step to the summon callback. WJJ/JJJ/JJJ selects step 6. "
+        "This yields one forced Warrior Prism record, or two after X2. An all-Joker result selects no "
+        "Prism step. See `spin_session`, `session_core` and `spin_charge` in SQLite.",
+        "### Spin budget",
+        "In the ordinary fixture the first three spins used credits. The next three cost 100, 150 and 200 "
+        "gold, for 450 total or 400 with the tested 50-gold last-spin discount. X2 adds 200 even on a free "
+        "spin. A declined start retained its credit, cash and price. Nutrient Leaf halves the base price "
+        "before flat discounts. Rewind Clock reduced the next tested price by 25 after a loss.",
+    ]
+
+
+def returns(lab):
+    observed = lab("aura_rules")
+    owners = {x.get("owner"): x["name_en"] for x in lab("forms").values()}
+    rows = []
+    for key, tests in sorted(observed["revival"].items()):
+        own = tests["revival"]["0"][0]
+        ally = tests["bare"]["1"][0]
+        soul = tests["both"]["1"][0]
+        rows.append((key, owners[key], own["delay"], own["hp"], own["attack"], ally["delay"], ally["hp"],
+                     soul["hp"], soul["attack"]))
+    maj = observed["pairs"]["majesty"]["100"]["3/5"]
+    ruin = observed["pairs"]["ruin"]["100"]["3/5"]["credited"]
+    return [
+        "## Team effects and revival order",
+        f"With two different owners of Majesty at levels 3 and 5, the W100 enemy had {maj['cap']:,} max HP "
+        f"and {maj['attack']} ATK. Level 5 alone gave the same result. Ruin at the same levels produced "
+        f"separate pulses of {ruin[0]} and {ruin[1]}. The two effects require different stacking rules.",
+        "When the strongest Majesty holder fell, the surviving holder's level took effect and the enemy's "
+        "current HP fraction was preserved. Revival restored the stronger aura. Undying Soul restored Ruin "
+        "damage but did not reapply Majesty in this test. The two owners were Phantom and Grail Knight, "
+        "tested in both orders. See `aura_pair` and `aura_falls.json`.",
+        "Each delay counts 1/60-second updates between a fall and the first positive HP observation. "
+        "Columns compare a level-5 Revival imprint alone, one additional Seraph alone, and level-5 "
+        "Undying Soul with Revival and a Seraph. These are fresh rank-3 units in a W100 test. The enemy "
+        "is moved away between hits. The readings do not predict survival in a full wave.",
+        table(["Owner", "Form", "Revival ticks", "HP", "ATK", "Seraph ticks", "HP", "Both imprints HP", "ATK"], rows),
+        "With both imprints, Undying Soul took precedence in either insertion order tested. With Revival "
+        "alone, an additional Seraph could still bring the same unit back on a later fall. Adding a second "
+        "Seraph did not extend that chain on one repeated victim. With different victims, additional "
+        "Seraphs allowed additional returns. See `revival_chain` and `seraph_teams.json`.",
+    ]
+
+
 def openers(lab, catalog):
     trials = lab("trial_rates")["setup_trials"]
     configs = lab("setup_trials")
@@ -80,7 +182,10 @@ def openers(lab, catalog):
         strata.append((name, pct(x["prior_target_pair"]["rate"]), pct(x["row_blasts"]["rate"]),
                        within("when_blast_started"), within("when_no_blast"), pct(x["overall"]["total"]["rate"])))
     return [
-        "## W40 to W41 recruitment tests",
+        "## Component experiments with explicit handoffs",
+        "These experiments isolate component behavior. In particular, they can request Blast on a "
+        "retained board before a first spin. Treat that case as a hypothetical upper-level input to the "
+        "slot module. Use the settlement callback table above to evaluate action availability.",
         f"The reconstructed Nudge example produced a target Prism step on **{pct(first['rate'])}** of attempts. "
         f"With Blast, Witch's Torch and Spore Shroom the W target reached **{pct(blast['rate'])}** "
         f"when spin modifiers remained through the reroll, and **{pct(released['rate'])}** "
@@ -104,8 +209,7 @@ def openers(lab, catalog):
         "With no Blast the same attempt continues. Setup and Blast awards do not count toward success.\n"
         "* Ban selects the first visible legal alternative in W, A, S, M, H, D order. Seal is then supplied "
         "with the target donor. Torch and a single eligible edge Nudge are attempted by the scripted policy. "
-        "Early and late label the two explicit modifier cleanup orders. The title fixtures do not identify which "
-        "order the full interface uses.\n"
+        "Early and late label the two explicit modifier cleanup orders.\n"
         "* Bet is the extra X2 cost in gold. This fixture marks the spin as free. Direct, Torch and Nudge are "
         "disjoint counts. Intervals are marginal 95% Wilson intervals under independent Bernoulli sampling. "
         "They omit uncertainty about the handoff, resources, and live board availability.",
@@ -243,11 +347,14 @@ def render(lib):
         "These counts measure consistency with the tested cases. They do not prove full coverage of the game.",
         f"Catalog `{meta['catalog']}` · Lab `{lib.folder.name}`. "
         "Each file can be recovered from the matching raw streams and pinned source versions.",
-        *openers(lab, catalog), *characters(lab, catalog), *encounters(lab),
+        *(sessions(lab) if "session_rates" in meta["files"] else []),
+        *characters(lab, catalog),
+        *(returns(lab) if "aura_rules" in meta["files"] else []),
+        *encounters(lab), *openers(lab, catalog),
         "## Lookup index",
         table(["Category", "Entities"], sorted(counts.items())),
         "Run `python -B -X utf8 query.py form W09` in the repository. Add `--details` to expand the linked "
-        "evidence. Use `query.py scenario retained` for a sample breakdown or `query.py core 15` for "
+        "evidence. Use `query.py session hotSecond` for a sample breakdown or `query.py core 15` for "
         "Bloodline Seal. SQL readers can start with `SELECT * FROM prism ORDER BY owner`.",
     ])
 

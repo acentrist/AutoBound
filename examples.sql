@@ -67,3 +67,25 @@ SELECT kind,id,name,json_extract(definition,'$.runtime') AS runtime
 FROM entity WHERE kind='skill' AND id='titans_gaze';
 SELECT kind,id,name FROM entity WHERE id='W09' ORDER BY kind;
 SELECT kind,id,name FROM entity WHERE kind='upgrade' AND name LIKE '%Limit%';
+
+-- Start and settlement callbacks with no cherry-picking of the setup board.
+SELECT scenario,machine,spin,prior_offset,x2_cost,trials,blasts,direct,torch,nudged,
+       successes,round(100*rate,2) AS pct,round(100*wilson_low,2) AS lo,
+       round(100*wilson_high,2) AS hi,weighted_steps,pre_blast
+FROM spin_session WHERE target='W' ORDER BY prior_offset,spin,rate DESC;
+SELECT s.scenario,c.id,c.name FROM session_core s JOIN core c ON c.id=s.core
+WHERE s.scenario IN ('reference','torchReverse','hotSecond','tornHot') ORDER BY s.scenario,c.id;
+SELECT remaining,free,x2,discount,gold,price,started,final_gold,final_free,final_remaining,next_base
+FROM spin_charge WHERE x2 AND remaining=1 AND gold BETWEEN 199 AND 300
+ORDER BY free,discount,gold;
+
+-- Paired aura tests retain both application orders and both meters.
+SELECT wave,imprint,first_owner,second_owner,first_level,second_level,first_damage,second_damage,
+       base_hp,enemy_cap,final_hp,base_attack,enemy_attack
+FROM aura_pair WHERE wave=100 AND first_level=5 AND second_level IN (0,3,5)
+ORDER BY imprint,first_owner,second_level;
+SELECT p.name,r.treatment,r.seraphs,r.deaths,r.returns,r.first_delay,r.first_hp,r.first_attack,
+       r.next_delay,r.next_hp,r.next_attack
+FROM revival_chain r JOIN prism p USING(owner)
+WHERE r.seraphs=1 AND r.treatment IN ('revival','both')
+ORDER BY r.first_delay,p.name,r.treatment;

@@ -46,7 +46,19 @@ For the tested Spore case let `j` denote random Joker probability. Before a ban,
 
 For a spin with exactly three fixed target cells and `b` fixed Jokers, the independent direct jackpot probability for the target is `q^(6-b)`, with `q` the matching probability above. This is conditional on obtaining the donor and preparation. The Torch model in [wheel.py](wheel.py) weights the actual protected cell geometry. A possible Nudge opportunity uses a separate estimate. The model omits several full-run constraints and does not choose a globally optimal build.
 
-The paired draw study in [Lab/87](Lab/87_setup_trials.lua) retains every W40 setup board, including cases with no usable Blast. It compares separate modifier cleanup orders, different symbols, a second-spin option, alignment and the X2 tradeoff. The generated guide gives denominators and Wilson intervals. A configuration with a higher step rate might yield fewer units, need more donor preparation or lose the next battle.
+The paired draw study in [Lab/87](Lab/87_setup_trials.lua) retains every setup board, including cases with no usable Blast. It compares separate modifier cleanup orders, different symbols, a second-spin option, alignment and the X2 tradeoff. Some of those component inputs are infeasible with the main action checks. Use the following tests for availability.
+
+### Eligibility and settlement
+
+The [session harness](Lab/86_callbacks.lua) obtains the Lua callbacks installed on the title's slot and resolves their dependencies by gameplay names. It supplies a substitute environment, fresh roster, new grid and explicit credits. The update loop, manual activation buttons, automatic choices and achievement, checkpoint, sound and visual calls are outside these tests. The harness restores function environments, mutable counters, core state and quest bindings after the task. This adapter is version-sensitive.
+
+1. Entering a new wave resets the spin index. Attempting a Blast or Nudge is refused with `need_spin` at index 0, including on a board that would admit an action. When the index is positive, assisted moves can be available even after credits run out. An active win sequence, pending Torch, a jackpot, a stone spin or a used action can each block an assist. See `assist_gates` for individual action results.
+2. A W40 Blast can leave a pending Spore symbol in the serialized core state. When preparing W41, that field did **not** change the new weights. In the six same-wave controls the selected target with Crown went to 45% before a ban. The effect was spent by the next preparation. See `spore_carry`.
+3. A successful first-spin setup for Blast in W41 can only affect a **later** spin. It can also spend Torch on an earlier win. The Nudge alternative can make use of Black Note, a reserved donor and the remaining assists on spin 1. For both machines the experiments include a usable matching donor, prior access to the desired Old Crown symbol and all eight named cores.
+4. At settlement the callbacks ran `prepareSpin`, registered winning lines and queued any Torch reroll, then executed `onSpinEnd`, `onSpinResult` and `finishSpinModifiers`. Ordinary weights returned to baseline while the result retained the reward multiplier. The exact order and a flagged payout example are in `paid_steps`. The forced-step example passed the special flag explicitly to the line summon function.
+5. The [session trials](Lab/87_callback_trials.lua) count a chosen target step before playing out its reward animation. They do not credit steps from the setup spin or from Blast itself. Every setup is retained. `reference` uses 04 07 12 13 15 19 22 39. Both random Joker cores fill out the eight slots of one possible interpretation of the supplied example. The `torn` cases split the sixth-spin timing from the cost of arranging it. Compare the offset, spin number, bet and success numerator before interpreting any rate.
+
+For the measured price query on nonnegative balances, halve and floor the base cost if Nutrient Leaf applies, then subtract 25 for Rewind Clock, 50 for a qualifying assist miss and the last-spin bonus if applicable. Clamp at zero. A free credit waives the ordinary charge. X2 still costs 200. A rejected start keeps all credits and gold. On a successful ordinary paid spin the **base** price rises by 50. The 100 + 150 + 200 progression costs 450 in the standard six-spin case, or 400 with the tested final discount. See `spin_budget`, `spin_discounts` and `clock_settlement`. These are separate tests of the discount query and charging state.
 
 ### Board changes and overlapping effects
 
@@ -157,6 +169,15 @@ The imprint screen uses rank 3, level 29 actors and actual level-5 imprint recor
 
 The arena used by `awakening_combat`, `item_combat` and `trait_combat` has a 40-tick warmup and up to 720 measured ticks. The pressure case uses a low-HP actor, a wounded ally, three 18/180 enemies and one 18,000-HP target. The equipment suite includes 24 controls, 439 gear samples and 249 trait samples. They do not all use the same classes or trigger states. A callback query alone cannot establish that an effect was applied. Check `arena.source_path` for inputs and effects.
 
+### Paired imprints and revival timing
+
+[The team tests](Lab/68_team_imprints.lua) use imprints acquired from donors, copied onto the declared actors. They test both Phantom and Grail Knight in the first position. The W1 and W100 experiments keep the actors out of basic attack range between controlled contacts.
+
+* In 288 opening cases, Majesty used the strongest eligible level. Enemy HP cap and attack round to the nearest integer after the respective reductions. With two level-5 owners, the W100 cap stayed at 258,079. In 312 fall cases, losing the strongest eligible owner exposed the next highest reduction and preserved the enemy's current HP fraction across cap changes.
+* Ruin credited each active owner individually. Round each owner's ATK multiplied by the level's damage ratio. Against the W100 target, multiply that integer by 0.6 and round again. At levels 3 and 5 on Phantom and Grail Knight the W1 pulses were 9 and 18, and W100 received 5 and 11. No universal boss multiplier is inferred.
+* With Revival, returned HP is the floor of the level's HP fraction times max HP. The measured attack on return adds the floor of the ATK boost times the original attack. Undying Soul took precedence over Revival in both tested orders. It restored max HP with reduced attack. Ruin resumed in this state. The owner's Majesty did not return, whereas it did after ordinary Revival.
+* The 144 single-victim cases include 12 Prism endpoints, four personal imprint conditions and zero, one or two additional Seraphs. Personal returns ranged from 102 ticks for Eclipse to 272 for Lich Lord. A Seraph return took 101 updates and restored the floor of 60% HP. Another Seraph did not give the same victim another return. The 12 separate multi-victim tests allowed more victims to return. These are successive falls at 1/60-second updates, with the victim set to one HP before contact. See `aura_rules`, `revival_chains` and `seraph_teams`.
+
 ### Faction thresholds
 
 The composition tests enumerate distinct owners and repetitions of the same owner. The duplicates counted once. A second copy can still contribute attacks and other effects. Check the faction and specific identity separately.
@@ -218,6 +239,6 @@ The strength query also includes attack speed. Boss weight, enemy base definitio
 
 ## 6. Remaining boundaries
 
-The probes intentionally specify some inputs that a complete run would have to acquire. The main reward handoff, real spin budget, progression-dependent unlock state, conditional target selection and ordering of simultaneous effects need direct evidence before a full policy is reliable. A single outcome does not settle an effect's probability. A definition without a matching activation stays unresolved.
+The probes intentionally specify some inputs that a complete run would have to acquire. Progression-dependent unlock state, costs across consecutive waves, conditional target selection and ordering of simultaneous effects still need direct evidence before a full policy is reliable. A single outcome does not settle an effect's probability. A definition without a matching activation stays unresolved.
 
 For a suspected synergy use four matched treatments, neither, A, B and both. Record acquisition order, trigger time, remaining resources, base HP, casualties, kills and elapsed game time. Estimate the interaction as `Y(AB) − Y(A) − Y(B) + Y(neither)`. Check the reverse order and combinations with shared cooldowns. A high isolated step rate, a high power score and a high survival rate answer different questions.

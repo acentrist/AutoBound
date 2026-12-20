@@ -1,7 +1,7 @@
 -- AutoBound offline index. Text IDs retain leading zeros and a category.
 -- source_path is relative to the catalog or mechanics snapshot, then a JSON pointer.
 PRAGMA foreign_keys=ON;
-PRAGMA user_version=1;
+PRAGMA user_version=2;
 
 CREATE TABLE metadata (
     key TEXT PRIMARY KEY,
@@ -198,6 +198,41 @@ CREATE TABLE setup (
 );
 CREATE TABLE setup_core (
     scenario TEXT REFERENCES setup, core TEXT REFERENCES core, PRIMARY KEY(scenario,core)
+);
+-- A separate denominator for tests with the installed start and settlement callbacks.
+CREATE TABLE spin_session (
+    scenario TEXT PRIMARY KEY, machine TEXT, target TEXT, spin INTEGER, prior_offset INTEGER,
+    x2_cost INTEGER, trials INTEGER, blasts INTEGER, row_blasts INTEGER,
+    direct INTEGER, torch INTEGER, nudged INTEGER, successes INTEGER, rate REAL,
+    wilson_low REAL, wilson_high REAL, weighted_steps INTEGER, weighted_rate REAL,
+    with_spore INTEGER, without_spore INTEGER, torch_uses INTEGER, nudge_uses INTEGER,
+    pre_blast TEXT NOT NULL, rejected TEXT NOT NULL, source_path TEXT NOT NULL,
+    CHECK(successes=direct+torch+nudged AND successes<=trials AND trials>0),
+    CHECK(with_spore+without_spore=successes AND with_spore<=blasts AND row_blasts<=blasts)
+);
+CREATE TABLE session_core (
+    scenario TEXT REFERENCES spin_session, core TEXT REFERENCES core, PRIMARY KEY(scenario,core)
+);
+CREATE TABLE spin_charge (
+    remaining INTEGER, free INTEGER, x2 INTEGER, discount INTEGER, gold INTEGER, price INTEGER,
+    started INTEGER, final_gold INTEGER, final_free INTEGER, final_remaining INTEGER,
+    next_base INTEGER, multiplier INTEGER, estimate INTEGER,
+    PRIMARY KEY(remaining,free,x2,discount,gold)
+);
+CREATE TABLE aura_pair (
+    wave INTEGER REFERENCES wave, imprint TEXT REFERENCES imprint,
+    first_owner TEXT REFERENCES form(owner), second_owner TEXT REFERENCES form(owner),
+    first_level INTEGER, second_level INTEGER, first_attack REAL, second_attack REAL,
+    first_damage REAL, second_damage REAL, enemy TEXT, base_hp REAL, base_attack REAL,
+    enemy_cap REAL, enemy_attack REAL, final_hp REAL,
+    PRIMARY KEY(wave,imprint,first_owner,second_owner,first_level,second_level)
+);
+CREATE TABLE revival_chain (
+    owner TEXT REFERENCES form(owner), treatment TEXT, seraphs INTEGER,
+    deaths INTEGER, returns INTEGER, initial_hp REAL, initial_attack REAL,
+    first_delay INTEGER, first_hp REAL, first_attack REAL,
+    next_delay INTEGER, next_hp REAL, next_attack REAL, source_path TEXT NOT NULL,
+    PRIMARY KEY(owner,treatment,seraphs)
 );
 CREATE TABLE opening_model (
     machine TEXT, target TEXT, cores TEXT, condition TEXT, cost INTEGER,
