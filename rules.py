@@ -129,6 +129,15 @@ def correction(w: int, spin: int, losses: int, *, won=False, permanent=0, early_
     return max(rule, by_round if spin >= 3 and not won else 0)
 
 
+def shape_mass(weights, joker, counts, wild):
+    """Label mass of one canonical board with the given multiset of counts."""
+    if sum(counts)+wild != 9 or len(counts) > 6 or any(n <= 0 for n in counts):
+        raise ValueError("Invalid nine-cell partition")
+    p = [v*(1-joker) for v in weights.values()]
+    return joker**wild * fsum(prod(v**n for v, n in zip(assignment, counts))
+                              for assignment in permutations(p, len(counts)))
+
+
 def distribution(patterns: dict, weights: dict[str, float], joker: float = 0) -> dict:
     """Exact partition sum under an independent, identically distributed cell model.
 
@@ -140,7 +149,6 @@ def distribution(patterns: dict, weights: dict[str, float], joker: float = 0) ->
         raise ValueError("Expected six symbol weights and a valid Joker probability")
     if abs(fsum(weights.values()) - 1) > 1e-12:
         raise ValueError("Ordinary weights must be normalized")
-    p = [v * (1 - joker) for v in weights.values()]
     lines = [0.0] * 9
     jackpot = 0.0
     boards = 0
@@ -148,10 +156,7 @@ def distribution(patterns: dict, weights: dict[str, float], joker: float = 0) ->
         counts = list(shape["counts"])
         if sum(counts) + shape["wild"] != 9 or len(shape["lines"]) != 9:
             raise ValueError("Invalid partition")
-        mass = joker ** shape["wild"] * fsum(
-            prod(v**n for v, n in zip(assignment, counts))
-            for assignment in permutations(p, len(counts))
-        )
+        mass = shape_mass(weights, joker, counts, shape["wild"])
         boards += sum(shape["lines"]) * perm(6, len(counts))
         for i, n in enumerate(shape["lines"]):
             lines[i] += mass * n
@@ -205,6 +210,29 @@ def projected(weights, favorite=None, banned=None):
         out[banned] = 0
     mass = fsum(out.values())
     return {s: p / mass for s, p in out.items()}
+
+
+def prepared_weights(weights, favorite=None, banned=None, spore=None, joker=0):
+    """Ordinary weights while prepareSpin is active. Multiply by (1-joker) for a free cell."""
+    before = projected(weights, favorite)
+    if spore is not None:
+        if spore not in before or not 0 <= joker < 1:
+            raise ValueError("Expected an ordinary Spore symbol and a valid Joker chance")
+        target = 0.40 / (1-joker) + 0.05*(spore == favorite)
+        if target > 1 or before[spore] >= 1:
+            raise ValueError("Spore target cannot be normalized")
+        scale = (1-target)/(1-before[spore])
+        before = {s: target if s == spore else p*scale for s, p in before.items()}
+    return projected(before, banned=banned)
+
+
+def gear_level(base, cap, kind, battle, training, peddler=False):
+    """For a Stage 1 item with a defined gear level. Return effective level, granted levels and purchase cap."""
+    if kind not in {"BATTLE", "TRAINING"} or not 1 <= base <= cap+1:
+        raise ValueError("Unknown gear class or input level")
+    steps = int(battle if kind == "BATTLE" else training)
+    bonus = 0 if peddler else max(0, min(steps, cap+1-base))
+    return dict(effective=base+bonus, bonus=bonus, maxed=base >= cap)
 
 
 def core_delta(ids, spin):

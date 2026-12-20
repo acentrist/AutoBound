@@ -222,11 +222,28 @@ def core_rewards(c, d, catalog):
                     n = 2 if i == "30" else 1
                     c.check("echo_use", k+"/count", case["used"], [n, n if selected else 0, 0])
 
+    for mode, boards in d["clover_cells"].items():
+        c.check("clover", mode, len(boards), 8)
+        for code, rows in boards.items():
+            lines, _ = rules.evaluate(code)
+            c.check("clover", mode+"/"+code, len(rows), 9)
+            for i, row in enumerate(rows):
+                path = f"{mode}/{code}/{i+1}"
+                line = next((j for j in lines if i in rules.LINES[j-1] and mode != "stone"), None)
+                c.fields("clover", path, row, dict(cell=dict(row=i//3+1, col=i%3+1),
+                         remaining=line is None, again=int(line is not None)))
+                expected = [] if line is None else [dict(sourceKey="FourLeafClover", sym=lines[line],
+                              count=2, expandedReward=True, ordinaryGradeRoll=True, lineId=line, noAbsorbEssence=False)]
+                c.check("clover", path+"/extra", list(row["extra"]), expected)
+
     for loadout, group in {**d["repeat_wins"], **d["clover_samples"]}.items():
         ids = loadout.split()
         c.check("repeat", loadout, len(group), 10)
         previous = None
         anvil = False
+        cell = group[0].get("clover")
+        if "30" in ids:
+            c.check("repeat", loadout+"/cell", bool(cell and 1 <= cell["row"] <= 3 and 1 <= cell["col"] <= 3), True)
         for n, row in enumerate(group, 1):
             code = row["code"]
             lines, _ = rules.evaluate(code)
@@ -239,6 +256,8 @@ def core_rewards(c, d, catalog):
             ledger = "02" in ids and n != 10 and bool(lines)
             c.check("repeat", key+"/cascade", row.get("cascade", {}).get("lineIds", []), list(lines) if ledger else [])
             expected = []
+            c.check("repeat", key+"/cell", row.get("clover"), cell)
+            clover_line = None
             if lines and n != 10:
                 for i in ids:
                     source = catalog["cores"][i]["key"]
@@ -252,14 +271,18 @@ def core_rewards(c, d, catalog):
                     if i == "22":
                         expected.extend((source, v, 1, True) for j, v in lines.items()
                                         if any(code[h] == "J" for h in rules.LINES[j-1]))
-                    if i == "30" and n == 2:
-                        expected.append((source, first, 2, False))
+                    if i == "30" and cell:
+                        index = 3*(cell["row"]-1)+cell["col"]-1
+                        clover_line = next((j for j in lines if index in rules.LINES[j-1]), None)
+                        if clover_line:
+                            expected.insert(0, (source, lines[clover_line], 2, False))
+                            cell = None
                 previous = first
             actual = [(a["sourceKey"], a["sym"], a["count"], a["noAbsorbEssence"]) for a in extras]
             c.check("repeat", key+"/order", actual, expected)
             for extra in extras:
                 if extra["sourceKey"] == "FourLeafClover":
-                    c.fields("repeat", key+"/clover", extra, dict(expandedReward=True, ordinaryGradeRoll=True))
+                    c.fields("repeat", key+"/clover", extra, dict(expandedReward=True, ordinaryGradeRoll=True, lineId=clover_line))
 
 
 def core_economy(c, d, catalog):
@@ -452,6 +475,44 @@ def nudges(c, d, catalog):
                 c.fields("nudge_core", k+"/repeat", row["again"], dict(refund=False, col=0, gold=0, crest=False))
 
 
+def gear_levels(c, d, catalog):
+    c.check("gear", "coverage", sorted(d["gear_levels"]), sorted(catalog["items_stage1"]))
+    for key, levels in d["gear_levels"].items():
+        spec = catalog["items_stage1"][key]
+        cap = spec["maxLevel"]
+        c.check("gear", key+"/inputs", len(levels), cap+1)
+        for base, row in enumerate(levels, 1):
+            def verify(path, actual, battle=0, training=0, peddler=False):
+                stats = rules.gear_level(base, cap, spec["type"], battle, training, peddler)
+                lv = stats["effective"]
+                values = {k: v if lv == cap+1 else spec[k][lv-1] if isinstance(spec[k], list) else spec[k]
+                          for k, v in spec["gearLevel"].items()}
+                c.fields("gear", path, actual, dict(**stats, values=values))
+            verify(f"{key}/{base}", row["base"])
+            c.check("gear", key+"/pairs", len(row["cases"]), 12)
+            for cc in row["cases"]:
+                b, t = cc["battle"], cc["training"]
+                path = f"{key}/{base}/{b}+{t}"
+                verify(path, cc["stock"], b, t)
+                verify(path+"/peddler", cc["peddler"], b, t, True)
+                c.fields("gear", path, cc, dict(nested=True, outer=True, restored=True))
+
+
+def spore_weights(c, d, catalog):
+    weights = catalog["constants"]["slot"]["symbolWeights"]
+    c.check("spore", "sets", sorted(d["spore_weights"]["blast"]), ["13", "13 22", "22", "base"])
+    for ids, cases in d["spore_weights"]["blast"].items():
+        j = 0.015*("13" in ids) + 0.02*("22" in ids)
+        c.check("spore", ids, len(cases), 6*7*7)
+        for code, case in cases.items():
+            target, fav, ban = code
+            path = ids+"/"+code
+            c.fields("spore", path, case, dict(noted=True, joker=j, crown=True if fav != "-" else None,
+                     ban=True if ban != "-" else None))
+            c.fields("spore", path+"/active", case["active"], rules.prepared_weights(weights, fav, ban, target, j))
+            c.fields("spore", path+"/following", case["following"], rules.projected(weights, fav))
+
+
 def separate(data):
     """Keep random deals and the Clover branch out of the deterministic comparison."""
     data["quest_deals"] = {}
@@ -463,7 +524,7 @@ def separate(data):
 
 
 def validate(c, d, catalog):
-    for check in (quests, stones, core_rewards, core_economy, actions, nudges):
+    for check in (quests, stones, core_rewards, core_economy, actions, nudges, gear_levels, spore_weights):
         check(c, d, catalog)
 
 

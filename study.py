@@ -132,4 +132,109 @@ def trial_rates(d):
                 combined=interval(direct+rerolls+assists, n), nudges=attempts,
                 first_bet=200 if "07" in trial["ids"] else 0,
                 blast_event="45" in trial["ids"])
+    report["setup_trials"] = setup_rates(d)
     return report
+
+
+def _setup_rate(groups):
+    n = sum(g["n"] for g in groups)
+    if not n:
+        return None
+    totals = {field: sum(g[field] for g in groups) for field in (
+        "direct", "reroll", "assisted", "total", "torches", "nudges", "wins")}
+    if totals["total"] != sum(totals[k] for k in ("direct", "reroll", "assisted")):
+        raise ValueError("Setup branches must be disjoint")
+    return {k: interval(totals[k], n) for k in totals}
+
+
+def setup_rates(data):
+    """One target spin per trial. Never condition the overall result on Blast availability."""
+    results = {}
+    for label, row in data["setup_trials"].items():
+        cfg = row["config"]
+        n = row["trials"]
+        use_blast = cfg["spore"]
+        active, inactive = row["active"], row["fallback"]
+        if n != active["n"]+inactive["n"] or row["blasts"] != active["n"]:
+            raise ValueError("Inconsistent setup population")
+        results[label] = dict(
+            ids=cfg["ids"], machine="blast" if use_blast else "nudge",
+            target="W", first_bet=200, phase=(cfg["offset"]+1) % 6,
+            selected_spin=2 if cfg["second"] else 1,
+            release_before_reroll=cfg["released"], prior_target_pair=interval(row["eligible"], n),
+            blast_started=interval(row["blasts"], n), prior_spin_wins=interval(row["setupWins"], n),
+            overall=_setup_rate([active, inactive]),
+            when_blast_started=_setup_rate([active]) if use_blast else None,
+            when_no_blast=_setup_rate([inactive]) if use_blast else None,
+            assumed_units_per_trial=2*(active["total"]+inactive["total"])/n,
+        )
+    return results
+
+
+def recovery(data, weights, joker=0):
+    """Weight each losing shape by all distinct assignments of its ordinary labels.
+
+    Results condition on a natural losing board. Each hitting move is an isolated
+    availability test. Multiple hits on a board only count once for a union.
+    """
+    dist = rules.distribution(data["slot_patterns"], weights, joker)
+    loss = dist["lines"][0]
+    if not loss:
+        raise ValueError("No losing boards")
+    outcomes = data["rescue_patterns"]
+    correction = data["correction_patterns"]["shapes"]
+    if outcomes["shapes"].keys() != correction.keys():
+        raise ValueError("Correction and rescue partitions disagree")
+    weighted = {k: [] for k in outcomes["hits"]}
+    corrections = {k: [] for k in data["correction_patterns"]["counts"]}
+    total = []
+    for name, shape in outcomes["shapes"].items():
+        mass = rules.shape_mass(weights, joker, shape["counts"], shape["wild"])
+        if sum(correction[name].values()) != shape["n"]:
+            raise ValueError("Mismatched shape totals")
+        total.append(shape["n"]*mass)
+        for target, count in shape["hits"].items():
+            weighted[target].append(mass*count)
+        for count, boards in correction[name].items():
+            corrections[count].append(mass*boards)
+    if abs(fsum(total)-loss) > 1e-12:
+        raise ValueError("Inconsistent loss probability")
+    rates = {k: fsum(v)/loss for k, v in weighted.items()}
+    histogram = {k: fsum(v)/loss for k, v in corrections.items()}
+    # Candle designates one column. downWithJoker allows a free choice of column.
+    rates["candleRandomColumn"] = fsum(i*rates[f"candleColumns{i}"] for i in range(4))/3
+    return dict(ordinary=weights, random_joker=joker, loss=loss, any_win=dist["any_win"],
+                jackpot=dist["jackpot"], given_loss=rates, correction_candidate_count_given_loss=histogram,
+                no_legal_correction=histogram["0"]*loss, legal_correction=loss*(1-histogram["0"]))
+
+
+def recovery_profiles(data, catalog):
+    w = catalog["constants"]["slot"]["symbolWeights"]
+    favored = rules.projected(w, "W", "A")
+    return {"bare": recovery(data, w), "wildcard": recovery(data, w, .02),
+            "seed_wildcard": recovery(data, w, .035), "crown_ban": recovery(data, favored),
+            "crown_ban_seed_wildcard": recovery(data, favored, .035)}
+
+
+def imprint_observations(data):
+    """Contrast one fixed-window screen with its same-owner, same-mode reference."""
+    results = {}
+    for owner, treatments in data["imprint_combat"].items():
+        report = results[owner] = {}
+        for label, modes in treatments.items():
+            group = report[label] = {}
+            for mode, row in modes.items():
+                control = treatments["none"][mode]
+                def fields(t):
+                    targets = len(t["remaining"])
+                    return dict(actor_damage=t["damage"], skill_damage=t["skill"],
+                                net_hp_lost=t["netLoss"], max_hp_reduced=(200 if mode == "kill" else 8000)*targets-
+                                t["finalMaxTotal"], actor_hp=t["unit"]["hp"], ticks=t["ticks"],
+                                kills=t["unit"]["_battleKills"], team_peak=t["peak"],
+                                healing=t["unit"]["_battleHealed"], shield=t["unit"]["_battleTakenShield"])
+                observed, base = fields(row), fields(control)
+                group[mode] = dict(absolute=observed, delta={k: v-base[k] for k, v in observed.items()},
+                                   alive=observed["actor_hp"] > 0, revived=row["revived"],
+                                   full_window=row["ticks"] == control["ticks"] == 480,
+                                   imprints=list(row["imprints"]), effects=row["effects"])
+    return results

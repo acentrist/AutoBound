@@ -19,6 +19,7 @@ import verification
 import study
 import encounters
 import interactions
+import query
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = set("""
@@ -33,6 +34,7 @@ REQUIRED = set("""
     faction_teams miracle boss_combat tribe_effects door_choices elite_effects shade_trials
     blast_actions setup_trials correction_patterns correction_weights luck_state
     quest_events quest_roster quest_battles quest_boards quest_windows quest_balance stone_locks stone_spins
+    gear_levels spore_weights clover_cells
     extra_patterns golden_claims repeat_wins echo_usage spin_economy rescue_patterns swap_actions
     respin_actions loss_order hammer_stops nudge_effects
     grade_pity note_alignment selection_rules spin_trials spore_trials torch_trials
@@ -41,7 +43,7 @@ OBSERVATIONS = {"wave_samples", "endless_samples", "door_samples", "combat_sampl
                 "conditional_samples", "jackpot_nudge", "peddler_samples", "core_positions", "hit_traces",
                 "spin_trials", "spore_trials", "torch_trials", "trial_rates",
                 "shop_draws", "core_draws", "imprint_combat", "boss_combat", "miracle",
-                "shade_trials", "blast_actions", "setup_trials", "shade_hits", "quest_deals",
+                "imprint_observations", "shade_trials", "blast_actions", "setup_trials", "shade_hits", "quest_deals",
                 "clover_samples", "stone_spins", "respin_actions", "hammer_stops", "nudge_effects"}
 
 
@@ -298,6 +300,7 @@ def audit(data, catalog):
     verification.validate(c, data, catalog)
     encounters.validate(c, data, catalog)
     interactions.validate(c, data, catalog)
+    query.check(c, data["reference"], data, catalog)
     return c.report()
 
 
@@ -345,8 +348,11 @@ def normalize(records, catalog):
             row["projection"] = {k: round(v, 14) for k, v in row["projection"].items()}
     data["opener_models"] = study.scenarios(catalog)
     data["trial_rates"] = study.trial_rates(data)
+    data["recovery_profiles"] = study.recovery_profiles(data, catalog)
+    data["imprint_observations"] = study.imprint_observations(data)
     interactions.separate(data)
     interactions.separate_shade(data)
+    data["reference"] = query.reference(data, catalog)
     data["audit"] = audit(data, catalog)
     return data
 
@@ -412,7 +418,8 @@ def publish(raw_path, catalog_dir, out, previous=None):
                 f"Wrong Lab sources for this catalog: {name}")
     meta.update(app_id=4459590, steam_build=build, catalog=catalog_dir.name,
                 catalog_sha256=source["sha256"], raw_sha256=sha, lab=fingerprint,
-                analyzer={p:analyze.digest(HERE/p) for p in ["measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py", "interactions.py"]},
+                analyzer={p:analyze.digest(HERE/p) for p in ["measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py", "interactions.py", "query.py"]},
+                catalog_outputs={k: analyze.digest(catalog_dir/(k+".json")) for k in catalog},
                 observations=sorted(OBSERVATIONS))
     if previous is None:
         candidates = [m for m in out.glob("mechanics-*/manifest.json") if m.parent != dest]

@@ -13,6 +13,8 @@ import analyze
 import measure
 import rules
 import study
+import query
+import review
 
 
 HERE = Path(__file__).resolve().parent
@@ -81,6 +83,19 @@ class Rules(unittest.TestCase):
         with self.assertRaises(ValueError):
             study.opening(WEIGHTS, reference, ban="W")
 
+    def test_spore_and_gear(self):
+        p = rules.prepared_weights(WEIGHTS, "W", "A", "W", 0.02)
+        self.assertAlmostEqual(p["W"], 0.5299498377102391)
+        self.assertEqual(p["A"], 0)
+        self.assertAlmostEqual(sum(p.values()), 1)
+        self.assertAlmostEqual(rules.prepared_weights(WEIGHTS, "S", None, "W", 0.02)["W"], 0.4/0.98)
+        self.assertAlmostEqual(rules.prepared_weights(WEIGHTS, "S", "W", "W", 0.02)["S"], 4/13)
+        self.assertEqual(rules.gear_level(2, 3, "BATTLE", 5, 0), dict(effective=4, bonus=2, maxed=False))
+        self.assertEqual(rules.gear_level(3, 3, "TRAINING", 5, 0), dict(effective=3, bonus=0, maxed=True))
+        self.assertEqual(rules.gear_level(1, 2, "BATTLE", 3, 3, True), dict(effective=1, bonus=0, maxed=False))
+        with self.assertRaises(ValueError):
+            rules.prepared_weights(WEIGHTS, spore="W", joker=0.9)
+
     def test_calendar(self):
         costs = dict(freePerWave=3, paidMaxPerWave=3, paidStartCost=100, paidCostStep=50)
         rows = study.calendar(["07", "14"], 0, [5]+[3]*11, costs)
@@ -92,6 +107,26 @@ class Rules(unittest.TestCase):
             study.calendar([], 0, [7], costs)
         self.assertEqual(study.interval(0, 2000)["low"], 0)
         self.assertEqual(study.interval(2000, 2000)["high"], 1)
+
+    def test_diagnostic_export_on_drift(self):
+        records = [("meta", {"schema": 2}), ("quest_events", {"error": "renamed method"}),
+                   ("new_suite", [1]), ("done", {"count": 2})]
+        raw = b"\n".join(json.dumps(dict(name=k, data=v)).encode() for k, v in records)
+        with tempfile.TemporaryDirectory() as root:
+            out = Path(root)/"out"
+            mods = Path(root)/"mods"
+            mods.mkdir()
+            (mods/"results.jsonl").write_bytes(raw)
+            (mods/"tables.tsv").write_bytes(b"unrecognized")
+            dest = review.retain(mods, "123", out, "mechanics")
+            self.assertEqual(review.retain(mods, "123", out, "mechanics"), dest)
+            self.assertEqual(measure.load_raw(dest/"results.jsonl.gz"), raw)
+            meta = analyze.read(dest/"review.json")
+            self.assertEqual(meta["status"], "UNVERIFIED")
+            self.assertIn("core_spins", meta["lab"]["missing"])
+            self.assertEqual(meta["lab"]["errors"], {"quest_events": "renamed method"})
+            self.assertEqual(meta["lab"]["unknown"], ["new_suite"])
+            self.assertFalse(list(out.glob("mechanics-*")))
 
     def test_parser_rejects_invalid_input(self):
         for bad in (b"", b"{}", b"[]", b'{"name":1,"data":[]}', b'{"name":"x","name":"x","data":0}',
@@ -177,6 +212,69 @@ class Evidence(unittest.TestCase):
         rejected = measure.audit(changed, self.catalog)
         self.assertGreater(rejected["failed"], 0)
         self.assertIn("forms", rejected["failures"])
+
+    def test_exact_losing_board_mass(self):
+        for label, row in self.data["recovery_profiles"].items():
+            with self.subTest(profile=label):
+                rates = row["given_loss"]
+                self.assertAlmostEqual(row["loss"]+row["any_win"], 1)
+                self.assertAlmostEqual(row["loss"], row["no_legal_correction"]+row["legal_correction"])
+                self.assertAlmostEqual(sum(row["correction_candidate_count_given_loss"].values()), 1)
+                self.assertAlmostEqual(sum(rates[f"candleColumns{i}"] for i in range(4)), 1)
+                self.assertAlmostEqual(rates["downWithJoker"], 1-rates["candleColumns0"])
+                self.assertLessEqual(rates["candleRandomColumn"], rates["downWithJoker"])
+                self.assertLessEqual(rates["lampFangCube"], rates["anyFixed"])
+                self.assertAlmostEqual(rates["up"], rates["down"])
+                self.assertAlmostEqual(rates["cycleUp"], rates["cycleDown"])
+        bare = self.data["recovery_profiles"]["bare"]
+        self.assertAlmostEqual(bare["any_win"], self.data["slot_distribution"]["any_win"])
+        self.assertAlmostEqual(bare["given_loss"]["fang"], .51294, places=5)
+        self.assertAlmostEqual(bare["given_loss"]["candleRandomColumn"], .40742, places=5)
+
+    def test_setup_denominators(self):
+        for name, record in self.data["setup_trials"].items():
+            result = self.data["trial_rates"]["setup_trials"][name]
+            overall = result["overall"]["total"]
+            self.assertEqual(overall["trials"], record["trials"])
+            self.assertEqual(overall["count"], record["active"]["total"]+record["fallback"]["total"])
+            self.assertLessEqual(overall["low"], overall["rate"])
+            self.assertGreaterEqual(overall["high"], overall["rate"])
+            if result["machine"] == "blast":
+                self.assertEqual(result["when_blast_started"]["total"]["trials"], record["blasts"])
+                self.assertEqual(result["when_no_blast"]["total"]["trials"], record["trials"]-record["blasts"])
+            else:
+                self.assertIsNone(result["when_blast_started"])
+                self.assertIsNone(result["when_no_blast"])
+
+    def test_search_and_references(self):
+        lib = query.Library(self.folder)
+        self.assertEqual(len(lib.index), 1807)
+        self.assertEqual(lib.get("form", "W09")["name"], "Phantom")
+        self.assertEqual(lib.get("form", "W09"), lib.get("form", "W/prism/3.1.1"))
+        self.assertNotEqual(lib.get("awakening", "W09")["name"], "Phantom")
+        self.assertEqual(lib.get("form", "W09", details=True)["data"]["combat"]["primary"], "flash_barrage")
+        self.assertEqual(lib.get("core", "Bloodline Seal")["id"], "15")
+        self.assertEqual(lib.get("stone", "TwinStone", True)["data"]["stone_spins"]["lines"], {"2": 100})
+        self.assertTrue(lib.get("wave", "100")["data"]["definition"]["gatekeeper"])
+        self.assertEqual(len(lib.search(kind="item")), 42)
+        self.assertFalse(lib.search("does not exist"))
+        for x in ("lab/../file.json#", "lab/x.tsv#", "../../escape.json#"):
+            with self.assertRaises(ValueError):
+                query.resolve(x, lib.load)
+
+    def test_event_boundaries(self):
+        d = self.data
+        on = d["nudge_effects"]["all"]
+        self.assertEqual([x["first"]["gold"] for x in on["lost"]], [50, 50, 0, 50])
+        self.assertTrue(on["paid"][0]["first"]["crest"])
+        self.assertFalse(on["paid"][0]["event"]["newRewardWinningLines"])
+        self.assertEqual([x["first"]["gold"] for x in on["joker"]], [0]*4)
+        self.assertEqual(d["quest_windows"]["nudge"]["C14"], [[1, 5]])
+        self.assertFalse(d["echo_usage"]["nudge"]["15"]["open"]["selected"])
+        self.assertEqual(d["echo_usage"]["blast"]["30"]["open"]["used"], [2, 2, 0])
+        self.assertEqual(d["quest_events"]["quests"]["B19"]["blast"]["same"], [0, 0])
+        self.assertEqual(d["quest_events"]["quests"]["B19"]["blast"]["mixed"], [1, 1])
+        self.assertEqual(d["quest_events"]["quests"]["B18"]["nudge"]["same"], [1, 1])
 
     def test_consistent_joins(self):
         forms = self.data["forms"]

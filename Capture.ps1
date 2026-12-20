@@ -112,10 +112,17 @@ try {
         } else {Write-Warning "Game still running or DLL changed. Inspect $loader before starting another game."}
     }
 }
+function Save-CatalogReview([string]$Reason) {
+    & $python -B -X utf8 (Join-Path $PSScriptRoot 'review.py') --mods $mods --build $build --out $OutDir --reason $Reason
+    if ($LASTEXITCODE) {Write-Warning "Could not copy diagnostics. Inspect $stage"}
+}
 $arguments=@('-B','-X','utf8',(Join-Path $PSScriptRoot 'analyze.py'),$raw,'--build',$build,'--out',$OutDir,'--fingerprint',$meta)
 if ($Previous) {$arguments+=@('--previous',$Previous)}
 & $python @arguments
-if ($LASTEXITCODE) {throw "Analysis failed. Raw snapshot is in $raw"}
+if ($LASTEXITCODE) {
+    Save-CatalogReview catalog
+    throw "Analysis failed. Raw snapshot is in $raw"
+}
 
 if ($WithMechanics) {
     $catalogSHA=(Get-FileHash -LiteralPath $raw).Hash.ToLowerInvariant()
@@ -123,5 +130,8 @@ if ($WithMechanics) {
     $labArgs=@('-B','-X','utf8',(Join-Path $PSScriptRoot 'measure.py'),$complete,'--catalog',$catalogDir,'--out',$OutDir)
     if ($PreviousMechanics) {$labArgs+=@('--previous',$PreviousMechanics)}
     & $python @labArgs
-    if ($LASTEXITCODE) {throw "Mechanics validation failed. Inspect $complete and the measurement report."}
+    if ($LASTEXITCODE) {
+        Save-CatalogReview mechanics
+        throw "Mechanics validation failed. Inspect $complete and the measurement report."
+    }
 }

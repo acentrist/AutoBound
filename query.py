@@ -1,0 +1,270 @@
+"""Search the joined Stage 1 index or expand one record and its local evidence."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from functools import lru_cache
+import json
+from pathlib import Path
+import re
+import sys
+
+import analyze
+
+HERE = Path(__file__).resolve().parent
+CATEGORIES = {
+    "form": "forms", "skill": "skills", "faction": "factions",
+    "awakening": "awakenings", "owner": "awakening_owners",
+    "imprint": "imprints", "trait": "traits", "core": "cores",
+    "item": "items_stage1", "quest": "quests", "stone": "stones",
+    "enemy": "enemies", "elite": "elites", "host": "hosts", "wave": "waves"
+}
+
+
+def pointer(source, file, *where):
+    """Logical category followed by an RFC 6901 pointer within that file."""
+    path = "".join("/"+str(k).replace("~", "~0").replace("/", "~1") for k in where)
+    return f"{source}/{file}.json#{path}"
+
+
+def reference(data, catalog):
+    """Build a cross-index. References are local to this pair of snapshots."""
+    records = {}
+    forms = data["forms"]
+    owner_form = {v["owner"]: k for k, v in forms.items() if v.get("owner")}
+    by_name = {v["key"]: k for k, v in catalog["stones"].items()}
+    for kind, file in CATEGORIES.items():
+        source = "lab" if kind in {"form", "enemy", "wave"} else "catalog"
+        collection = data[file] if source == "lab" else catalog[file]
+        rows = ((str(x["wave"]), x) for x in collection) if kind == "wave" else collection.items()
+        for key, entry in rows:
+            title = entry.get("name_en") or entry.get("english") or entry.get("en", {}).get("name") or key
+            alias = [entry["key"]] if isinstance(entry.get("key"), str) and entry["key"].isascii() else []
+            address = pointer(source, file, int(key)-1 if kind == "wave" else key)
+            ref = {"definition": address}
+            links = set()
+            def link(category, identity):
+                if identity:
+                    links.add(f"{category}:{identity}")
+
+            def attach(label, dataset, *indices):
+                ref[label] = pointer("lab", dataset, *indices)
+
+            if kind == "form":
+                owner = entry.get("owner")
+                if owner:
+                    alias.append(owner)
+                    link("owner", owner)
+                    for datafile in ("prism_five", "imprint_observations"):
+                        if owner in data[datafile]:
+                            attach(datafile, datafile, owner)
+                link("form", entry["parent"])
+                for target in entry["promotions"]:
+                    link("form", target)
+                for skill in entry["skills"]:
+                    link("skill", skill)
+                link("faction", entry.get("faction"))
+                link("imprint", entry.get("signature"))
+                if entry["stat_key"]:
+                    ref["base_stats"] = pointer("catalog", "characters", entry["stat_key"])
+                attach("combat", "combat_samples", key)
+            elif kind == "owner":
+                link("form", owner_form[key])
+                for item in entry["candidates"]:
+                    link("awakening", item)
+                attach("availability", "awakening_trials", key)
+                attach("parameters", "awakening_parameters", key)
+            elif kind == "awakening":
+                for owner, v in catalog["awakening_owners"].items():
+                    if key in v["candidates"]:
+                        link("owner", owner)
+                        attach(owner, "awakening_parameters", owner, key)
+            elif kind in {"skill", "imprint", "faction"}:
+                for code, form in forms.items():
+                    matches = (key in form["skills"] if kind == "skill" else
+                               form.get("signature" if kind == "imprint" else "faction") == key)
+                    if matches:
+                        link("form", code)
+                if kind == "imprint":
+                    if key in data["imprint_paths"]:
+                        attach("transfers", "imprint_paths", key)
+                        for actor in data["imprint_observations"]:
+                            attach(actor, "imprint_observations", actor, key)
+                if kind == "skill" and key in data["conditional_samples"]:
+                    attach("condition", "conditional_samples", key)
+                if kind == "faction":
+                    attach("thresholds", "factions", key)
+            elif kind == "trait":
+                attach("roll", "trait_rolls", key)
+                attach("opening", "trait_opening", key)
+            elif kind == "core":
+                attach("machines", "core_filters", key)
+                attach("modifiers", "core_spins", key)
+                for machine, group in data["echo_usage"].items():
+                    if key in group:
+                        attach("echo_"+machine, "echo_usage", machine, key)
+                if key in {"04", "12", "13", "22", "45"}:
+                    attach("spore", "spore_weights", "blast")
+                if key == "30":
+                    attach("cells", "clover_cells")
+                if key in data["respin_actions"]:
+                    attach("action", "respin_actions", key)
+                for test, result in data["trial_rates"]["setup_trials"].items():
+                    if key in result["ids"]:
+                        attach("scenario_"+test, "trial_rates", "setup_trials", test)
+            elif kind == "item":
+                attach("levels", "item_levels", key)
+                attach("bonuses", "gear_levels", key)
+                for sym, group in data["item_opening"].items():
+                    if key in group["items"]:
+                        attach("opening_"+sym, "item_opening", sym, "items", key)
+                    else:
+                        attach("opening_"+sym, "peddler_samples", sym+"/"+key)
+            elif kind == "quest":
+                attach("conditions", "quest_matrix", key)
+                for machine in ("nudge", "blast"):
+                    attach("windows_"+machine, "quest_windows", machine, key)
+                if key in data["quest_events"]["quests"]:
+                    attach("events", "quest_events", "quests", key)
+                for group in ("quest_roster", "quest_battles"):
+                    if key in data[group]:
+                        attach(group, group, key)
+                if key == "C19":
+                    attach("balance", "quest_balance")
+                for name, i in by_name.items():
+                    if key in catalog["stones"][i]["questRequirements"]["questNumbers"]:
+                        link("stone", i)
+            elif kind == "stone":
+                for i in entry["questRequirements"]["questNumbers"]:
+                    link("quest", i)
+                attach("rules", "stone_rules", "stones", key)
+                for group in ("stone_locks", "stone_draws", "stone_spins"):
+                    attach(group, group, key)
+            elif kind == "elite":
+                attach("effect", "elite_effects", "single", key)
+                if key == "shade":
+                    attach("rates", "shade_trials")
+                    attach("hits", "shade_hits")
+            elif kind == "wave":
+                title = "Wave "+key
+                attach("sample", "wave_samples", key)
+                for host in entry.get("tribes", []):
+                    link("host", host)
+            records[kind+":"+key] = dict(kind=kind, id=key, name=title, aliases=sorted(set(alias)-{key}),
+                                          links=sorted(links), evidence=ref)
+    return records
+
+
+def resolve(location, lookup):
+    address, frag = location.split("#", 1)
+    source, file = address.split("/")
+    if source not in ("catalog", "lab") or not re.fullmatch(r"[a-z0-9_]+\.json", file):
+        raise ValueError("Invalid evidence address")
+    obj = lookup(source, file[:-5])
+    for raw in frag.split("/")[1:]:
+        token = raw.replace("~1", "/").replace("~0", "~")
+        obj = obj[int(token)] if isinstance(obj, list) else obj[token]
+    return obj
+
+
+def check(c, refs, data, catalog):
+    """Verify all relations and paths, including sampled rows."""
+    namespaces = {"catalog": catalog, "lab": data}
+    for identifier, card in refs.items():
+        unknown = set(card["links"])-refs.keys()
+        c.check("reference", identifier+"/links", sorted(unknown), [])
+        for k, path in card["evidence"].items():
+            try:
+                match = resolve(path, lambda group, file: namespaces[group][file]) is not None
+            except (IndexError, KeyError, ValueError, TypeError):
+                match = False
+            c.check("reference", identifier+"/"+k, match, True)
+
+
+def newest(root=HERE/"output"):
+    """Pick the most recent complete audited pair. Skip rejected or legacy captures."""
+    for m in sorted(root.glob("mechanics-*/manifest.json"), key=lambda p: p.stat().st_mtime_ns, reverse=True):
+        meta = analyze.read(m)
+        if "reference" in meta["files"] and analyze.read(m.parent/"audit.json")["failed"] == 0:
+            return m.parent
+    raise ValueError("No accepted reference found. Supply --snapshot or run Capture.ps1 -WithMechanics.")
+
+
+class Library:
+    def __init__(self, folder):
+        self.folder = Path(folder)
+        self.meta = analyze.read(self.folder/"manifest.json")
+        if self.meta["app_id"] != 4459590 or self.meta["stage"] != 1:
+            raise ValueError("Unexpected app or stage")
+        name = self.meta["catalog"]
+        if not re.fullmatch(r"build-\d+-[0-9a-f]{12}", name):
+            raise ValueError("Invalid catalog path")
+        self.catalog = self.folder.parent/name
+        companion = analyze.read(self.catalog/"manifest.json")
+        if companion["sha256"] != self.meta["catalog_sha256"]:
+            raise ValueError("Catalog mismatch")
+        if self.load("lab", "audit")["failed"]:
+            raise ValueError("Capture failed checks. Review audit.json.")
+        self.index = self.load("lab", "reference")
+
+    @lru_cache(maxsize=32)
+    def load(self, source, file):
+        root = self.folder if source == "lab" else self.catalog
+        path = root/(file+".json")
+        if source == "lab":
+            expected = self.meta["files"][file]
+        else:
+            expected = self.meta["catalog_outputs"][file]
+        if analyze.digest(path) != expected:
+            raise ValueError(f"Changed evidence file {path}")
+        return analyze.read(path)
+
+    def search(self, term="", kind=None, exact=False):
+        def hit(card):
+            options = [card["name"], card["id"], *card["aliases"]]
+            text = term.casefold()
+            return any(text == x.casefold() if exact else text in x.casefold() for x in options)
+        return [r for r in self.index.values() if (kind is None or r["kind"] == kind) and hit(r)]
+
+    def get(self, kind, identity, details=False):
+        matches = self.search(identity, kind, True)
+        if not matches and kind == "form":
+            matches = [r for r in self.search(identity, "form") if identity.casefold() == r["id"].casefold()]
+        if len(matches) != 1:
+            raise ValueError(f"{len(matches)} matches for {kind} {identity!r}. Use search, then a unique ID.")
+        rec = matches[0]
+        fields = {k: resolve(path, self.load) for k, path in rec["evidence"].items()
+                  if details or k == "definition"}
+        return {**rec, "data": fields, "build": self.meta["steam_build"]}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("kind", choices=["search", "counts", "scenario", "recovery", *CATEGORIES], nargs="?", default="counts")
+    parser.add_argument("term", nargs="?", default="")
+    parser.add_argument("--snapshot", type=Path, help="Path to a mechanics-* folder")
+    parser.add_argument("--details", action="store_true", help="Expand linked evidence for the selected record")
+    args = parser.parse_args()
+    try:
+        lib = Library(args.snapshot or newest())
+        if args.kind == "search":
+            result = [{k: card[k] for k in ("kind", "id", "name", "aliases")} for card in lib.search(args.term)]
+        elif args.kind == "counts":
+            result = dict(Counter(r["kind"] for r in lib.index.values()))
+        elif args.kind in ("scenario", "recovery"):
+            cases = (lib.load("lab", "trial_rates")["setup_trials"] if args.kind == "scenario" else
+                     lib.load("lab", "recovery_profiles"))
+            result = cases[args.term] if args.term else list(cases)
+        elif not args.term:
+            result = {r["id"]: r["name"] for r in lib.search(kind=args.kind)}
+        else:
+            result = lib.get(args.kind, args.term, args.details)
+    except (KeyError, OSError, ValueError) as error:
+        parser.error(str(error))
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

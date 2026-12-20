@@ -89,6 +89,7 @@ suites.repeat_wins=function()
        local row={multiplier=m.rewardMul,code=code,won=r.won,lines=copy(r.winningLines),sym=r.symbol}
        if n==10 then r.isStoneSpin=true;c.isStoneSpin=true end
        rows[n]=row
+       if equipped:find("30",1,true) then row.clover=copy(K.four_leaf_clover.getCell(41)) end
        K.applyPostEvaluate(r,c)
        row.extra=auxSummary(r)
        K.applyWinPostEvaluate(r,c)
@@ -98,6 +99,38 @@ suites.repeat_wins=function()
        local again=K.onSpinResult(r,c) or {}
        row.duplicate=again.doubleLedgerCascade~=nil
        K.finishSpinModifiers()
+     end
+   end
+   return out
+ end)
+end
+suites.clover_cells=function()
+ return withCores(function(set)
+   local out={}
+   for _,mode in ipairs({"paid","stone","repeatSpin"})do
+     local boards={};out[mode]=boards
+     for _,code in ipairs({"WWWAMDHAS","JJJAMDHAS","JJJJJJJJJ","WJWWWWWWW","WWJJJAWWJ","WWWAAAMMM","WWAAMWHDW","WAWAWAWAW"})do
+       local cells={};boards[code]=cells
+       local count=0
+       for trial=1,256 do
+         set({"30"})
+         local r,c=resolvedBoard(1,code)
+         local p=assert(K.four_leaf_clover.getCell(41))
+         local i=(p.row-1)*3+p.col
+         if not cells[i] then
+           if mode=="stone" then r.isStoneSpin=true;c.isStoneSpin=true end
+           if mode=="repeatSpin" then c.repeatSpin=true;c.isAutomaticCoreRepeat=true end
+           K.applyPostEvaluate(r,c)
+           local x={cell=copy(p),extra=auxSummary(r),remaining=K.four_leaf_clover.getCell(41)~=nil}
+           cells[i]=x
+           K.applyWinPostEvaluate(r,c)
+           x.again=#auxSummary(r)
+           count=count+1
+         end
+         K.finishSpinModifiers()
+         if count==9 then break end
+       end
+       assert(count==9,"Incomplete clover cell matrix")
      end
    end
    return out
