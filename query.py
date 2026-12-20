@@ -142,6 +142,9 @@ def reference(data, catalog):
                     attach("donor_order", "wave_donors")
                 if key == "07":
                     attach("next_wave", "wave_cash")
+                for machine, rates in data["deal_odds"]["cores"].items():
+                    if key in rates:
+                        attach("deals_"+machine, "deal_odds", "cores", machine, key)
                 attach("machines", "core_filters", key)
                 attach("modifiers", "core_spins", key)
                 for machine, group in data["echo_usage"].items():
@@ -165,9 +168,12 @@ def reference(data, catalog):
                 for test, result in data["session_rates"].items():
                     if key in result["ids"]:
                         attach("session_"+test, "session_rates", test)
+                        if test in data["set_odds"]:
+                            attach("set_"+test, "set_odds", test)
                 if key in {"04", "07", "10", "12", "21", "25", "26", "37", "41"}:
                     attach("gates", "assist_gates")
                 if key in {"11", "16"}:
+                    attach("history", "leaf_history")
                     attach("prices", "spin_discounts", key)
                 if key == "16":
                     attach("loss", "clock_settlement", "clock")
@@ -184,6 +190,7 @@ def reference(data, catalog):
                 if key == "45":
                     attach("carry", "spore_carry")
             elif kind == "item":
+                attach("deals", "deal_odds", "items", key)
                 attach("levels", "item_levels", key)
                 attach("bonuses", "gear_levels", key)
                 attach("combat", "equipment_observations", "item", key)
@@ -340,12 +347,55 @@ class Library:
         return {**rec, "data": fields, "build": self.meta["steam_build"]}
 
 
+def deal_request(lib, args):
+    import offers
+    wanted = list(dict.fromkeys(k for k in args.term.split(",") if k))
+    if not wanted:
+        raise ValueError("Specify one or more comma-separated IDs such as 15,27")
+    ids = args.held or []
+    rate_up = args.rate_up or []
+    shop = args.kind == "shop"
+    if shop:
+        if rate_up or args.guarantees or args.mercenary or args.order is not None or args.locked or args.base_pool:
+            raise ValueError("Only core offers use selection order, rate-ups and the first-pick upgrades")
+        items = lib.load("catalog", "items_stage1")
+        dist = offers.shop_odds(items, wanted, args.wave, ids)
+        cfg = dict(wave=args.wave, capped=ids)
+    else:
+        cores = lib.load("catalog", "cores")
+        echo = lib.load("lab", "echo_targets")[args.machine]
+        order = args.order if args.order is not None else len(set(ids))+1
+        locked = [k for k,c in cores.items() if c.get("unlock_node")] if args.base_pool else args.locked or []
+        cfg = dict(order=order, held=ids, boosted=rate_up, guarantees=args.guarantees,
+                   mercenary=args.mercenary, locked=locked)
+        dist = offers.core_odds(cores, echo, wanted, **cfg)
+        cfg.update(machine=args.machine, spin_wait=offers.wait(order))
+    return dict(wanted=wanted, inputs=cfg, essence=args.essence, free=args.free, price=args.price,
+                **offers.describe(dist, args.essence, args.free, args.price, shop))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=["search", "counts", "session", "scenario", "recovery", *CATEGORIES], nargs="?", default="counts")
+    parser.add_argument("kind", choices=["search", "counts", "session", "scenario", "recovery", "offer", "shop", "bundle",
+                                         *CATEGORIES], nargs="?", default="counts")
     parser.add_argument("term", nargs="?", default="")
     parser.add_argument("--snapshot", type=Path, help="Path to a mechanics-* folder")
     parser.add_argument("--details", action="store_true", help="Expand linked evidence for the selected record")
+    group = parser.add_argument_group("offer and shop probabilities")
+    group.add_argument("--machine", choices=["nudge","blast"], default="nudge")
+    group.add_argument("--order", type=int, help="Next core choice, starting at 1. Defaults to held count + 1")
+    group.add_argument("--held", nargs="+", help="Held core IDs or capped item IDs, space separated")
+    gates = group.add_mutually_exclusive_group()
+    gates.add_argument("--locked", nargs="+", help="Core IDs whose unlocks are absent")
+    gates.add_argument("--base-pool", action="store_true", help="Remove every core with an unlock node")
+    group.add_argument("--rate-up", nargs="+", help="One or two preselected core IDs")
+    group.add_argument("--guarantees", type=int, choices=[0,1,2], default=0)
+    group.add_argument("--mercenary", action="store_true", help="Enable Merc Contract")
+    group.add_argument("--wave", type=int, default=41, help="Index given to the item offer function")
+    group.add_argument("--essence", type=int, default=0, help="Reroll budget")
+    group.add_argument("--retries", type=int, default=2, help="Total redraw tokens for bundle completion")
+    group.add_argument("--price", type=int, default=1, help="Initial paid reroll price")
+    group.add_argument("--free", type=int, default=0, help="Remaining free rerolls")
     args = parser.parse_args()
     try:
         lib = Library(args.snapshot or newest())
@@ -353,6 +403,20 @@ def main():
             result = [{k: card[k] for k in ("kind", "id", "name", "aliases")} for card in lib.search(args.term)]
         elif args.kind == "counts":
             result = dict(Counter(r["kind"] for r in lib.index.values()))
+        elif args.kind == "bundle":
+            import assembled
+            targets = args.term.split(",")
+            if (args.held or args.order or args.free or args.essence or args.base_pool or args.locked
+                    or len(targets) != len(set(targets))):
+                raise ValueError("Use unique targets, start empty and specify --retries for the whole bundle")
+            p = assembled.completion(lib.load("catalog", "cores"), lib.load("lab", "echo_targets")[args.machine],
+                                     targets, boosted=args.rate_up or (), guarantees=args.guarantees,
+                                     retries=args.retries, mercenary=args.mercenary)
+            result = dict(targets=targets, machine=args.machine, upgrades=args.guarantees, rate_up=args.rate_up or [],
+                          chance_by_redraw_budget=dict(enumerate(p)),
+                          assumption="Each selection must add a missing target. No filler, skipping, replacing or survival cost.")
+        elif args.kind in ("offer","shop"):
+            result = deal_request(lib, args)
         elif args.kind in ("scenario", "recovery", "session"):
             cases = (lib.load("lab", "trial_rates")["setup_trials"] if args.kind == "scenario" else
                      lib.load("lab", "session_rates" if args.kind == "session" else "recovery_profiles"))

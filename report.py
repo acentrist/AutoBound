@@ -99,6 +99,65 @@ def sessions(lab):
     ]
 
 
+def acquisition(lab, catalog):
+    d = lab("deal_odds")
+    windows = []
+    for j in range(1,10):
+        r = d["windows"][str(j)]
+        windows.append((j if j < 9 else "9–14", r["spins"], r["cumulative"] if j < 9 else "varies",
+                        *(pct(r["per_thousand"][t]/1000,1) for t in "CURL")))
+    core_rows = []
+    for k in ("04","07","12","14","15","19","22","27","39"):
+        entry = d["cores"]["nudge"][k]
+        a, b = entry["1"], entry["8"]
+        core_rows.append((k, catalog("cores")[k]["name_en"], pct(a["base"]), pct(a["both"]),
+                          pct(b["base"]), pct(b["boosted"])))
+    bundles = [(k, x["machine"], pct(x["baseline"][0],5), pct(x["guarantees"][2],5),
+                " / ".join(x["best_pairs"]), pct(x["best"],5)) for k,x in sorted(lab("set_odds").items())]
+    return [
+        "## Getting the cores",
+        "The rarity input is the **selection number**. The installed callback passed one plus the number "
+        "of prior selections on both early and late waves. The base waits sum to 110 spins through the "
+        "eighth selection, or 109 with Early Pick. A skip in this fixture kept the order and reset the wait.",
+        table(["Choice","Wait","Cumulative","Common","Uncommon","Rare","Legendary"], windows),
+        "The weights describe a single card before a Legendary appears. The deal excludes held cores, "
+        "earlier offers in the same hand and incompatible machine cores. A Legendary moves subsequent "
+        "Legendary weight to Rare. First-pick upgrades draw the first card conditionally from U/R/L for "
+        "the first one or two selections. The other two cards retain the ordinary rules.",
+        "Each remaining rate-up within the chosen tier gets 30% direct probability. The residual draw "
+        "is uniform over **all** remaining candidates in that tier, including the rate-ups. Both the tier "
+        "and the candidate set matter. The examples below give the chance of seeing a single core among "
+        "the three cards, with an empty Nudge inventory and Merc Contract disabled. Choice 8 with empty "
+        "inventory isolates the selection effect. It does not represent a full path.",
+        table(["ID","Core","First","First + upgrade and rate-up","Eighth","Eighth + rate-up"],core_rows),
+        "The offer checks compare the model with 160,000 sampled hands. The separate eligibility tests "
+        "supply their own unlock and discovery responses. With every upgrade gate open and all cores seen, "
+        "46 IDs qualify for the pre-run favorite list across both machines. With nothing seen, none "
+        "qualified. `query.py offer 15 --base-pool` excludes cores with an unlock node. "
+        "Use `offer_sample` and `core_eligibility` to inspect both experiments.",
+        "### Acquisition pressure on fixed lists",
+        "This deliberately strict model requires one missing core from the named list at each of the "
+        "first eight selections. No fillers, skipped windows or replacements are allowed. A redraw "
+        "uses one token across the entire sequence. The calculation maximizes completion probability "
+        "over offered picks and redraw timing. It assumes independent fresh deals, eligibility for the "
+        "named boosts, no Merc Contract, and survival to all eight picks. Every two-core boost pair "
+        "from each list was compared. See `bundle_odds` for the complete grid.",
+        table(["Case","Machine","No upgrades or redraws","First two guarantees, two redraws",
+               "Best in-list rate-ups","With those rate-ups"],bundles),
+        "The result quantifies the cost of insisting on exact lists. It does not estimate survival, "
+        "a ranking or the chance of completing the same list over a longer run. The reference is a "
+        "reconstruction. Substitutions, paid rerolls, later picks and alternative goals change the problem.",
+        "### Shop availability and reroll prices",
+        "Shop draws allow three Legendary items. If an entire grade is capped, its probability goes to "
+        "the first nonempty tier in C, U, R, L order. With every tier capped the offer is empty. "
+        "The tests exercise all 16 saturation patterns at 12 wave indices. See `shop_pool` and `shop_offer`.",
+        "Starting at a paid price of one essence, two free core rerolls led to charges of 0, 0, 3, 4. "
+        "A pending free shop refresh led to 0, 1, 2, 3. A refused draw spent nothing. These probes enter "
+        "after price initialization. Query a specific condition with `query.py offer 15,27 --rate-up 15 27 "
+        "--guarantees 2` or `query.py shop 01 --wave 41`.",
+    ]
+
+
 def budgets(lab):
     rows = []
     for x in lab("wave_cash"):
@@ -123,6 +182,11 @@ def budgets(lab):
         "armed Bloodline Seal. A Joker donor left it available for the next ordinary class. A prior-wave "
         "transfer did not carry its three symbols into the next preparation. Nutrient Leaf still halved "
         "the base price on a Joker transfer. It left the extra 200 for X2 intact.",
+        "An additional 48 history tests found an exception. When an unresolved paid loss crossed from W40 "
+        "to W41, a new absorption produced a half-price quote. During the next start the discount cleared "
+        "and the callback charged 100 instead of 50. The Clock case charged 75 instead of 25. The "
+        "three forced cells survived. Same-wave and free-loss controls retained the discount. This "
+        "requires the pending state to survive the boundary. See `leaf_charge`.",
         "Quest C19 used a winning spin with at most 200 gold **after** charges. See `wave_payment`, "
         "`next_spin`, `donor_order` and `low_balance_quest` in SQLite.",
     ]
@@ -458,6 +522,7 @@ def render(lib):
         "These counts measure consistency with the tested cases. They do not prove full coverage of the game.",
         f"Catalog `{meta['catalog']}` · Lab `{lib.folder.name}`. "
         "Each file can be recovered from the matching raw streams and pinned source versions.",
+        *(acquisition(lab,catalog) if "set_odds" in meta["files"] else []),
         *(sessions(lab) if "session_rates" in meta["files"] else []),
         *(budgets(lab) if "wave_income" in meta["files"] else []),
         *(payouts(lab) if "delivery_totals" in meta["files"] else []),

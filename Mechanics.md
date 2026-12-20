@@ -148,6 +148,9 @@ The [method index](Lab/94_identifiers.lua) records signatures and exact referenc
 | A27 | Two snipe kills then one basic start and release | 30 stored and released once, zero left |
 | H20 | Flurry loses its first target, another is reachable | One transfer and a 20 request on input 100 |
 | H22 | 1,000 stored healing | 150 requested shield in total |
+| M15, M18 | Native capacity 3 | Focused Heal changes it to 2 and supplies a 1.3 multiplier for the two-target input. Wide Healing changes it to 4 at 0.8. |
+| M19 | Marked a 100 HP summon as killed at x=480. Requested two successors at x=256. | The first appeared at 480 with 8 shield. The next appeared at 256 without shield. |
+| M20 | Newly created summon before its first attack | Movement factor 1.15 on the normalized input |
 | J11, J12 | Charm fallback or removal | 60% or 50% of actor damage requested respectively |
 | J13, J14 | A courier starting at speed 100, one delivery and cooldown effect 2 | Speed 120 or capacity 2 and an extra 0.6 cooldown effect |
 | M14 | Native heal of 800 with 600 missing | 40 shared across the two other allies |
@@ -158,7 +161,33 @@ The requested values above are captured where the effect hands work to a subsequ
 
 Named parameter arrays are authoritative for the tested `A.param` calls. The runtime `valuesV10` lookup can pick different arrays from the same unchanged candidate between starts. Compare the named values before interpreting a change. The exporter records that variation separately.
 
-## 3. Shop, gear, traits, stones and quests
+## 3. Core choices, shop, gear, traits, stones and quests
+
+### Core choices and rerolls
+
+The second argument of the core deal is the next selection number. [The deal probes](Lab/89_offers.lua) vary this independently of wave, call the opening and skip functions, scan the rarity draw at 1,000 midpoints, then scan the identity draws within a fixed tier. The first selector upgrade shortens only the initial required delay by one. Skipping retained the previous choice count and restored the wait measured for that order.
+
+| Selection | Wait | C | U | R | L |
+|---|---:|---:|---:|---:|---:|
+| 1 | 5 | 80% | 18% | 2% | 0% |
+| 2 | 10 | 74% | 21% | 4.5% | 0.5% |
+| 3 | 10 | 68% | 24% | 7% | 1% |
+| 4 | 15 | 60% | 28% | 10% | 2% |
+| 5 | 15 | 52% | 31% | 14% | 3% |
+| 6 | 15 | 44% | 33% | 19% | 4% |
+| 7 | 20 | 36% | 34% | 24% | 6% |
+| 8 | 20 | 30% | 35% | 28% | 7% |
+| 9–14 | 25 | 30% | 35% | 28% | 7% |
+
+The first eight waits sum to 110 standard countdown units. A selection is distinct from a spin, a reroll and a wave. This schedule alone says nothing about how many waves are required.
+
+* Before a given draw, remove held and already presented IDs. The default C/U/R/L pools in these fixtures contain 13/13/9/3 for Nudge and 12/14/9/3 for Blast. Merc Contract requires the option. Echo Shell joins the L pool if an eligible core is owned. See `echo_targets`.
+* The main comparison assumes all upgrade gates open. For controlled absence of every core with an unlock node, both machines had 12 C and 7 U. At selection eight the resulting first-card weights were 30% C and 70% U. An empty rolled tier fell back to the nearest lower available tier, then the lowest available higher tier. The first-card upgrade keeps the U-or-higher constraint when it can. The 34 combinations in `core_eligibility` include all 16 tier masks per machine plus the no-upgrade fixture. `K.favoriteCandidates` uses discovery separately. With all gates open, the all-seen answer yielded 46 candidates across both machines and the unseen answer yielded zero. Neither 10 nor 32 was a rate-up option.
+* At most one L is present per hand. Its subsequent weight goes to R. Radiant First Pick and Lingering Radiance condition the first card on U/R/L for the first one or two selections. On the first selection that gives 90% U and 10% R. The following two cards use the usual thresholds.
+* For a tier with n choices and b matching rate-ups, draw a named favorite with probability `0.30 + (1 - 0.30 b)/n` and every other member with `(1 - 0.30 b)/n`. Recompute n and b after removing a card. The upgrade tree permits up to two favorites. With 3 L candidates and one favorite this gives 53.33% conditional on an L draw. The per-hand probability at the eighth selection is `(1 - 0.93³) × (0.30 + 0.70/3)` or 10.43% under those assumptions.
+* [Reroll tests](Lab/89_reroll_prices.lua) use private functions, inert UI dependencies and a fixed abstract action. The 42 configurations cover 336 attempts. Starting at price 1, each accepted core refresh advances the next price by 1, even for the two free attempts. A pending free item refresh preserves the previous paid price. Insufficient essence leaves the deal and price unchanged. Initial price setup lies outside the scope of this test.
+* [Offer probabilities](offers.py) use the measured rules and independent uniform draws. A requested group of IDs is split by tier, whether requested and whether boosted. The distribution accounts for removal within the same hand. See `core_offer` and `shop_offer` for empty-pool baselines and `query.py offer` for current inventory. Once an item reaches its purchase cap, pass it in `query.py shop --held`.
+* [Fixed-list calculation](assembled.py) starts empty, requires each new pick to be from a target set and values only completion. Sort the available pick identities by the probability of finishing after accepting each. The incremental probability of seeing any of the top j identities when increasing j by one gives the chance that the j-th continuation is best. The alternative for each hand is to spend a redraw token if available. This backward calculation preserves dependence within a hand. It assumes a new independent hand on each redraw. No filler, skip, sale or replacement is permitted in this comparison. The six families in `bundle_odds` each have 28 tested pairs of rate-ups and two baselines. Results change with unlocks and input eligibility.
 
 ### Economy and eligibility
 
@@ -170,6 +199,7 @@ The 237 [wave-end cases](Lab/86_wave_budget.lua) separate a 400 gold grant from 
 * Defeat pays 10 plus the enabled comeback refund and 1 essence. A terminal flag removed the refund. Seeing the grant in an artificially invoked terminal callback does not imply another playable wave.
 * With no additional credits, 500 gold buys three ordinary spins (100 + 150 + 200) or two after betting X2 on the first (300 + 150). An all-paid set of six costs 1,350 before additional bets. See `budget.py`, `wave_payment` and `next_spin`.
 * The W40 to W41 boundary tests use actual roster transfers and 84 donor sequences. The first ordinary symbol absorbed after crossing the boundary supplies three matching cells. Absorbing Joker first preserves the trigger. A donor used on W40 cannot supply the W41 trigger. Nutrient Leaf still halves the base price after Joker. A separate 200 charge applies to X2.
+* There is a timing exception in [48 paid and free history tests](Lab/87_leaf_history.lua). A paid loss on W40 with unresolved failure state caused the Leaf discount to disappear between the first and second price query during the W41 start. With an ordinary absorption on W41, a quote of 50 became a charge of 100. With Rewind Clock, 25 became 75. The three Bloodline cells remained. Same-wave losses, free losses and prior wins preserved the quote. The tests call wave end directly. Intervening actions may resolve the pending loss in a longer run. See `leaf_charge`.
 * `absorb_receipts` separates Lunchbox (1–5 levels), Golden Egg (1–5 essence) and the gold trait (50–250). These amounts depend on the rolled variant. The trials supply one eligible donor and a recipient.
 
 | Stage 1 wave | C | U | R | L |
@@ -180,7 +210,7 @@ The 237 [wave-end cases](Lab/86_wave_budget.lua) separate a 400 gold grant from 
 | 15–20 | 52 | 36 | 11 | 1 |
 | 21–1,000 | 45 | 40 | 13 | 2 |
 
-These are rarity weights. Unlocks, remaining candidates, inventory and caps still determine actual offers. Only 42 of 63 item definitions pass the Stage 1 filter. The companion catalog retains all 63 for comparison. The database `item` table, the entity index and the combat screens use Stage 1 only.
+These are rarity weights. Unlocks, remaining candidates, inventory and caps still determine actual offers. Only 42 of 63 item definitions pass the Stage 1 filter. The companion catalog retains all 63 for comparison. The database `item` table, the entity index and the combat screens use Stage 1 only. The empty pool sizes are 18 C, 13 U, 7 R and 4 L. The shop can show three Legendary items together. In 192 wave and saturation scans, an exhausted grade fell back to the first remaining grade in C/U/R/L order. All grades capped returned no items. The private reroll callback passed the stored battlefield index, 40 when preparing W41, to the item offer. Use the actual request index near a boundary.
 
 * `item_levels` and `gear_levels` distinguish purchase cap, effective level and synthetic input above cap. Sturdy Fist costs 2, 3 and 4 at levels 1–3. Its basic attack bonuses are 6%, 9%, 12%. The 15% level belongs to boosted gear.
 * A battle or training gear bonus uses the matching item category, clamped to purchase cap plus one. Peddler's Pack has its own exception and can supply temporary stock. The 820 pairs of the other 41 items cover both acquisition orders at the opening boundary. The 41 pairs containing Peddler and its six symbol openings are separate samples.

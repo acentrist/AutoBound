@@ -56,6 +56,23 @@ def check_income(c, label, row):
 
 
 def validate(c, data):
+    c.check("leaf", "events", len(data["leaf_history"]), 48)
+    for i, r in enumerate(data["leaf_history"]):
+        x = r["config"]
+        prior_loss = not x["win"]
+        reset = not x["same"]
+        cleared = prior_loss and reset and x["paid"]
+        basis = 100 if reset or not x["paid"] else 150
+        flat = 25 if prior_loss and "16" in x["ids"] else 0
+        quote = basis//2 - flat
+        actual = (basis if cleared else basis//2) - flat
+        before = 500 - 100*x["paid"] + 500*reset
+        c.fields("leaf", str(i), r, dict(basis=basis, quote=quote, started=True, before=before,
+                 won=x["win"], final=before-actual-200*x["x2"]))
+        c.fields("leaf", str(i)+"/mods", r["mod"], dict(fixed=3, forced=["W"]*3,
+                 priceDiscount=0 if cleared else .5, rewardMul=1+int(x["x2"])))
+        c.check("leaf",str(i)+"/checks",[v["leaf"] for v in r["checks"][:2]],
+                [.5,0 if cleared else .5])
     c.check("income", "events", len(data["wave_income"]), 237)
     for i, row in enumerate(data["wave_income"]):
         check_income(c, str(i), row)

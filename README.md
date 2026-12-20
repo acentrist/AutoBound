@@ -12,6 +12,11 @@ From the repository root use Python 3.11 or later. The analysis uses only the st
 python -B -X utf8 query.py counts
 python -B -X utf8 query.py search "Bloodline"
 python -B -X utf8 query.py core 15
+python -B -X utf8 query.py offer 15,27 --rate-up 15 27 --guarantees 2 --free 2
+python -B -X utf8 query.py offer 22 --order 8 --held 04 07 12 15 19 27 14 --essence 6
+python -B -X utf8 query.py offer 15 --base-pool
+python -B -X utf8 query.py bundle 04,07,12,14,15,27,41,45 --machine blast --guarantees 2 --rate-up 14 15
+python -B -X utf8 query.py shop 01,11 --wave 21 --held 02 03 --essence 3
 python -B -X utf8 query.py form W09
 python -B -X utf8 query.py session torchReverse
 python -B -X utf8 query.py session hotSecond
@@ -23,6 +28,7 @@ python -B -X utf8 report.py
 
 Use [the SQL examples](examples.sql) with the generated database. `query.py` checks the hash of every file it opens. `database.py`, `report.py`, `compare.py` and `replay.py` also verify the pair of streams and all normalized data files. Use `--snapshot .\output\mechanics-…` to select an explicit snapshot with the query, database, report and replay programs. Without it they use the newest accepted pair.
 
+* Use `core_window`, `core_offer`, `offer_sample`, `bundle_odds` and `shop_offer` for availability. `offer` and `shop` compute the chance of seeing one or more of the requested IDs in a deal. They assume all upgrades unlocked unless `--locked` or `--base-pool` restricts core eligibility. Supply already capped item IDs with `shop --held`. `bundle` instead requires a specified set from the first selections, starting empty. Its redraw tokens are shared across those selections.
 * Use `spin_session` and `session_rates.json` for comparisons with the installed spin and settlement callbacks. The reconstructed eight-core configuration labeled `reference` is one candidate. A matched donor and sufficient gold are provided inputs. Compare spin number, Torn Note alignment, bet and target before interpreting a percentage.
 * Use `setup` and `opening_model` for component tests. They include hypothetical cases such as a carried Blast before the first spin. The game blocked this action during callback testing.
 * Use `prism`, `imprint_sources`, `aura_pair`, `revival_chain` and `awakening_screen` for the full final forms, imprint stacking rules, returns and conditional combat observations. The branch identity and its donor signature describe different properties.

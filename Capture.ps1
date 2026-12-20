@@ -8,7 +8,7 @@ param(
     [string]$Previous,
     [switch]$WithMechanics,
     [string]$PreviousMechanics,
-    [ValidateRange(30,7200)][int]$TimeoutSeconds=5400
+    [ValidateRange(30,21600)][int]$TimeoutSeconds=14400
 )
 # Only a fresh launch can use this mod directory. Never stop an existing run.
 $ErrorActionPreference='Stop'

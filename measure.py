@@ -29,10 +29,13 @@ import awakening
 import lookup
 import delivery
 import budget
+import offers
+import assembled
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = set("""
-    wave_income wave_cash wave_donors absorb_receipts poor_wins
+    core_counts core_eligibility core_bands core_later core_windows core_guarantees shop_bands reroll_prices
+    wave_income wave_cash wave_donors leaf_history absorb_receipts poor_wins
     payout_delivery payout_followups
     callback_links awakening_hands awakening_orders awakening_ranges awakening_effects
     aura_pairs aura_falls revival_chains seraph_teams
@@ -58,7 +61,7 @@ REQUIRED = set("""
     respin_actions loss_order hammer_stops nudge_effects
     grade_pity note_alignment selection_rules spin_trials spore_trials torch_trials
 """.split())
-OBSERVATIONS = {"awakening_effects", "awakening_ranges", "payout_delivery", "payout_followups", "delivery_totals",
+OBSERVATIONS = {"core_counts", "core_windows", "awakening_effects", "awakening_ranges", "payout_delivery", "payout_followups", "delivery_totals",
                 "identifier_index", "aura_falls", "revival_chains", "seraph_teams",
                 "session_rates", "session_trials", "breach_counts", "breach_flags", "empty_roster", "consecutive_breaches",
                 "wave_entry", "sudden_death", "overtime_hits", "wave_samples", "endless_samples", "door_samples", "combat_samples",
@@ -330,6 +333,8 @@ def audit(data, catalog):
     sessions.validate(c, data, catalog)
     delivery.validate(c, data, catalog)
     budget.validate(c, data)
+    offers.validate(c, data, catalog)
+    assembled.validate(c, data)
     auras.validate(c, data, catalog)
     awakening.validate(c, data, catalog)
     lookup.validate(c, data, catalog)
@@ -385,10 +390,13 @@ def normalize(records, catalog):
         for row in cases.values():
             for phase in ("active", "following"):
                 row[phase] = {k: round(v, 12) for k, v in row[phase].items()}
+    data["deal_odds"] = offers.summary(data, catalog)
     data["awakening_odds"] = awakening.summary(data["awakening_orders"])
     data["opener_models"] = study.scenarios(catalog)
     data["trial_rates"] = study.trial_rates(data)
     data["session_rates"] = sessions.summarize(data["session_trials"])
+    data["set_odds"] = assembled.study(data, catalog, [
+        "reference", "torchCandle", "torchReverse", "tornCandle", "hotSecond", "tornHot"])
     data["delivery_totals"] = delivery.summary(data)
     data["recovery_profiles"] = study.recovery_profiles(data, catalog)
     data["imprint_observations"] = study.imprint_observations(data)
@@ -495,7 +503,7 @@ def publish(raw_path, catalog_dir, out, previous=None):
                 analyzer={p:analyze.digest(HERE/p) for p in [
                     "measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py",
                     "interactions.py", "query.py", "screens.py", "wheel.py", "wave_events.py", "sessions.py",
-                    "auras.py", "lookup.py", "awakening.py", "delivery.py", "budget.py"]},
+                    "auras.py", "lookup.py", "awakening.py", "delivery.py", "budget.py", "offers.py", "assembled.py"]},
                 catalog_outputs={k: analyze.digest(catalog_dir/(k+".json")) for k in catalog},
                 observations=sorted(OBSERVATIONS))
     if previous is None:

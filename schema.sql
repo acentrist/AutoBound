@@ -135,6 +135,33 @@ CREATE TABLE item_level (
     item TEXT REFERENCES item, level INTEGER, price REAL, effect TEXT, values_json TEXT NOT NULL,
     effective_level INTEGER, is_purchasable_level INTEGER NOT NULL, PRIMARY KEY(item,level)
 );
+CREATE TABLE core_window (
+    selection INTEGER PRIMARY KEY, spins INTEGER, cumulative INTEGER, early_cumulative INTEGER,
+    common REAL, uncommon REAL, rare REAL, legendary REAL
+);
+CREATE TABLE core_offer (
+    machine TEXT, core TEXT REFERENCES core, selection INTEGER REFERENCES core_window,
+    base REAL, rate_up REAL, guaranteed REAL, rate_up_guaranteed REAL,
+    PRIMARY KEY(machine,core,selection)
+);
+CREATE TABLE bundle_odds (
+    scenario TEXT, machine TEXT, cores TEXT, guaranteed INTEGER, rate_up TEXT,
+    zero_redraws REAL, one_redraw REAL, two_redraws REAL, best_pair INTEGER,
+    PRIMARY KEY(scenario,guaranteed,rate_up)
+);
+CREATE TABLE shop_offer (
+    item TEXT REFERENCES item, first_wave INTEGER, chance REAL,
+    PRIMARY KEY(item,first_wave)
+);
+CREATE TABLE shop_pool (
+    wave INTEGER, sold_out TEXT, capped_items INTEGER, common REAL, uncommon REAL, rare REAL, legendary REAL,
+    empty REAL, source_path TEXT UNIQUE, PRIMARY KEY(wave,sold_out)
+);
+CREATE TABLE reroll (
+    sample INTEGER, attempt INTEGER, shop INTEGER, initial_essence INTEGER, free_at_start INTEGER,
+    offer_index INTEGER, success INTEGER, price_paid INTEGER, balance INTEGER, free_left INTEGER,
+    next_price INTEGER, source_path TEXT NOT NULL, PRIMARY KEY(sample,attempt)
+);
 CREATE TABLE upgrade_section (
     reward TEXT NOT NULL, node TEXT NOT NULL, required_count INTEGER, total_count INTEGER,
     PRIMARY KEY(reward,node)
@@ -283,6 +310,21 @@ CREATE TABLE donor_order (
 CREATE TABLE low_balance_quest (
     initial_gold INTEGER, paid INTEGER, x2 INTEGER, planned_win INTEGER, started INTEGER, final_gold INTEGER,
     gold_at_win INTEGER, completed INTEGER, PRIMARY KEY(initial_gold,paid,x2,planned_win)
+);
+CREATE TABLE leaf_charge (
+    sample INTEGER PRIMARY KEY, crossed_wave INTEGER, previous_paid INTEGER, previous_win INTEGER,
+    variant TEXT, x2 INTEGER, basis INTEGER, quote INTEGER, charged INTEGER, final_gold INTEGER,
+    retained INTEGER, forced_count INTEGER, source_path TEXT NOT NULL
+);
+CREATE TABLE core_eligibility (
+    machine TEXT, available TEXT, name TEXT, common INTEGER, uncommon INTEGER, rare INTEGER, legendary INTEGER,
+    prob_c REAL, prob_u REAL, prob_r REAL, prob_l REAL, favorite_count INTEGER, source_path TEXT,
+    PRIMARY KEY(machine,available)
+);
+CREATE TABLE offer_sample (
+    machine TEXT, scenario TEXT, selection INTEGER, desired TEXT, rate_up TEXT, held TEXT, upgraded INTEGER,
+    trials INTEGER, hits INTEGER, observed REAL, predicted REAL, source_path TEXT,
+    PRIMARY KEY(machine,scenario)
 );
 CREATE TABLE payout (
     id TEXT PRIMARY KEY, experiment TEXT NOT NULL, trial INTEGER NOT NULL,

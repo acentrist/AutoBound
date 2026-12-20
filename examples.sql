@@ -116,3 +116,20 @@ SELECT sample,credits_at_start,x2,spin,price,gold_before,started,gold_after FROM
 WHERE carry=0 AND credits_at_start IN (0,3) ORDER BY sample,spin;
 SELECT * FROM donor_order WHERE first_donor IN ('Joker','W') AND second_donor='M';
 SELECT * FROM low_balance_quest WHERE started AND planned_win AND final_gold BETWEEN 199 AND 201;
+
+-- Choice order and per-deal inclusion probabilities before any cores are held.
+SELECT w.selection,spins,cumulative,common,uncommon,rare,legendary,c.name,base,rate_up,rate_up_guaranteed
+FROM core_window w JOIN core_offer o USING(selection) JOIN core c ON o.core=c.id
+WHERE o.machine='nudge' AND c.id IN ('15','22','27','39') ORDER BY w.selection,c.id;
+SELECT scenario,cores,guaranteed,rate_up,zero_redraws,two_redraws
+FROM bundle_odds WHERE rate_up='' OR best_pair ORDER BY scenario,two_redraws DESC;
+SELECT wave,sold_out,common,uncommon,rare,legendary,empty FROM shop_pool WHERE wave=41 ORDER BY capped_items;
+SELECT i.name,o.first_wave,o.chance FROM shop_offer o JOIN item i ON i.id=o.item
+WHERE i.id IN ('01','54') ORDER BY i.name,first_wave;
+SELECT sample,shop,attempt,success,price_paid,balance,free_left,next_price FROM reroll
+WHERE initial_essence=20 AND free_at_start=2-shop ORDER BY sample,attempt;
+SELECT machine,scenario,trials,observed,predicted,observed-predicted AS gap
+FROM offer_sample ORDER BY abs(observed-predicted) DESC;
+SELECT * FROM core_eligibility WHERE available IN ('CURL','base','CUR','CUL');
+SELECT crossed_wave,previous_paid,previous_win,variant,quote,charged,retained,forced_count
+FROM leaf_charge WHERE x2=0 AND quote!=charged;

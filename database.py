@@ -124,6 +124,62 @@ def economy(db, lab, cat):
             insert(db, "stone_quest", key, ident)
 
 
+def offers(db, lab):
+    from offers import TIERS, core_odds
+    cores = {k:dict(rarity=v) for k,v in db.execute("SELECT id,rarity FROM core")}
+    for machine, rows in lab("core_eligibility").items():
+        for key,r in rows.items():
+            label = "no upgrades" if key == "base" else "only "+key
+            insert(db, "core_eligibility", machine, key, label, *(r["sizes"].get(t,0) for t in TIERS),
+                   *(r["dist"].get(t,0)/1000 for t in TIERS), len(r["seen"]),
+                   query.pointer("lab","core_eligibility",machine,key))
+    for machine, groups in lab("core_counts").items():
+        echo = lab("echo_targets")[machine]
+        for key, s in groups.items():
+            n = s["trials"]
+            hits = n-s["counts"].get("0",0)
+            p = core_odds(cores,echo,s["wanted"],s["order"],held=s["held"],boosted=s["boost"],
+                          guarantees=s["guarantee"])
+            insert(db, "offer_sample", machine, key, s["order"], " ".join(s["wanted"]), " ".join(s["boost"]),
+                   " ".join(s["held"]), s["guarantee"], n, hits, hits/n, 1-p[0],
+                   query.pointer("lab","core_counts",machine,key))
+    all_odds = lab("deal_odds")
+    for order, r in all_odds["windows"].items():
+        insert(db, "core_window", int(order), r["spins"], r["cumulative"], r["early"],
+               *(r["per_thousand"][t]/1000 for t in TIERS))
+    for machine, groups in all_odds["cores"].items():
+        for key, rows in groups.items():
+            for j, row in rows.items():
+                insert(db, "core_offer", machine, key, int(j), row["base"], row["boosted"],
+                       row["upgraded"], row["both"])
+    for key, rows in all_odds["items"].items():
+        for w, p in rows.items():
+            insert(db, "shop_offer", key, int(w), p)
+    for key, x in lab("set_odds").items():
+        prefix = (key, x["machine"], " ".join(x["ids"]))
+        insert(db, "bundle_odds", *prefix, 0, "", *x["baseline"], False)
+        insert(db, "bundle_odds", *prefix, 2, "", *x["guarantees"], False)
+        for name, values in x["pairs"].items():
+            insert(db, "bundle_odds", *prefix, 2, name, *values, name in x["best_pairs"])
+    for j, r in enumerate(lab("shop_bands")):
+        insert(db, "shop_pool", r["wave"], r["sold"], r["capped"],
+               *(r["frequency"].get(k, 0)/1000 for k in (*TIERS,"none")),
+               query.pointer("lab", "shop_bands", j))
+    for i, r in enumerate(lab("reroll_prices")):
+        cfg = r["config"]
+        shop = cfg["shop"]
+        free = int(cfg["pending"]) if shop else cfg["free"]
+        before = cfg["cash"]
+        for j, step in enumerate(r["steps"]):
+            left = int(step["pending"]) if shop else step["rerolls"]
+            paid = before-step["balance"]
+            insert(db, "reroll", i+1, j+1, shop, cfg["cash"], free,
+                   cfg["wave"]-1 if shop else cfg["count"]+1, j < len(r["requests"]), paid,
+                   step["balance"], left, step["item"] if shop else step["cost"],
+                   query.pointer("lab", "reroll_prices", i, "steps", j))
+            before = step["balance"]
+
+
 def waves(db, lab):
     for x, t in zip(lab("waves"), lab("sudden_death"), strict=True):
         w = x["wave"]
@@ -181,6 +237,11 @@ def sessions(db, lab):
 
 
 def budgets(db, lab):
+    for i,r in enumerate(lab("leaf_history")):
+        x = r["config"]
+        insert(db,"leaf_charge",i+1,not x["same"],x["paid"],x["win"],x["ids"][-1],x["x2"],r["basis"],
+               r["quote"],r["before"]-r["final"]-200*x["x2"],r["final"],bool(r["mod"]["priceDiscount"]),
+               r["mod"]["fixed"],query.pointer("lab","leaf_history",i))
     for i, r in enumerate(lab("wave_income")):
         x, post = r["config"], r["post"]
         insert(db, "wave_payment", i+1, x["wave"], x["win"], x.get("gameOver", False), x["t"], x["dead"],
@@ -392,6 +453,8 @@ def build(db, lib):
             payouts(db, lab)
         if "wave_income" in lib.meta["files"]:
             budgets(db, lab)
+        if "deal_odds" in lib.meta["files"]:
+            offers(db, lab)
         if "aura_rules" in lib.meta["files"]:
             team_effects(db, lab)
         battles(db, lab)

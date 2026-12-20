@@ -234,6 +234,38 @@ local function isolatedEffect(owner,key,accepted,enabled)
        A.shield=toShield;A.extra=toDamage
        if not ok then error(err)end
     end
+    action="params"
+    m.range=A.basicRange(b,u,e,100,{})
+    m.enemyRange=A.basicRange(b,e,u,100,{})
+    m.period=A.attackPeriod(b,u,1)
+    m.allySpeed=A.speed(b,u,1)
+    m.rivalSpeed=A.speed(b,e,1)
+    m.rivalAttack=A.attackSpeedMultiplier(b,e,1)
+    m.healSingle=A.healMultiplier(u,1)
+    m.heals=A.healCapacity(u,3)
+    m.cost=A.nativeCost(u,100)
+    m.healDouble=A.healMultiplier(u,2)
+    if key=="M19" or key=="M20"or key=="M22" or key=="M23" or key=="M24" or key=="M31" or key=="M35"then
+       action="summon"
+       local function pet(x)
+          local v={hp=100,maxhp=100,_baseMaxHP=100,sym="W",grade="normal",rank=1,x=x,y=250,lane=1,alive=true,
+                   isSummon=true,side="ally",master=u,dmg=10,speed=50}
+          A.summon(b,u,v)
+          return v
+       end
+       local first=pet(480)
+       m.familiar=A.speed(b,first,1)
+       m.guard=A.damageReduction(b,first,e,{basicAttack=true})
+       m.firstShield=A.shieldCapacity(b,first)
+       first.hp=0;first._awakening.combatHurt=true
+       A.onDeath(b,first)
+       local second=pet(256)
+       m.summonX=second.x
+       m.shield=A.shieldCapacity(b,second)
+       local third=pet(256)
+       m.thirdX=third.x
+       m.thirdShield=A.shieldCapacity(b,third)
+    end
     action="isolated"
     helper.x=815;other.x=845
     m.isolated=A.damageReduction(b,u,e,{aoe=true,skillDamage=true,areaDamage=true})

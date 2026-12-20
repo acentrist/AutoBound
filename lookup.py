@@ -15,7 +15,13 @@ TABLES = dict(skill="skills", core="cores", awakening="awakenings", item="items_
 FIXED = {
     "A01": {"ground_99.99": 100, "ground_100": 105, "vertical_100": 105},
     "A02": {"ground_45": 116, "vertical_45": 116, "ground_45.01": 100},
+    "A08": dict(range=112), "A09": dict(period=1/.9),
     "A27": dict(charge=30, released=30, remaining=0),
+    "H01": dict(allySpeed=1.10), "H11": dict(cost=90), "J05": dict(range=110),
+    "M15": dict(heals=2, healSingle=1, healDouble=1.3),
+    "M18": dict(heals=4, healSingle=.8, healDouble=.8),
+    "M19": dict(firstShield=0, summonX=480, shield=8, thirdX=256, thirdShield=0),
+    "M20": dict(familiar=1.15), "S09": dict(range=108), "W15": dict(range=112),
     "D02": dict(casting=120), "H09": dict(slow1=.2), "H12": dict(protected=.94),
     "H19": dict(cleansed=1), "H20": dict(stab=20, transferred=1), "H22": dict(shields=150),
     "J11": dict(fallback=.6), "J12": dict(sent=.5), "J13": dict(speed=120),

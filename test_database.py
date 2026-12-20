@@ -96,10 +96,30 @@ class OfflineIndex(unittest.TestCase):
         for path, board in self.db.execute("SELECT source_path,board FROM payout"):
             self.assertEqual(query.resolve(path, self.lib.load)["code"], board)
 
+    def test_offer_probabilities(self):
+        self.assertEqual(self.one("SELECT cumulative FROM core_window WHERE selection=8"), 110)
+        self.assertEqual(self.one("SELECT count(*) FROM core_offer"), 640)
+        self.assertEqual(self.one("SELECT count(*) FROM bundle_odds"), 180)
+        self.assertEqual(self.one("SELECT count(*) FROM shop_pool"), 192)
+        self.assertEqual(self.one("SELECT count(*) FROM shop_offer"), 210)
+        self.assertEqual(self.one("SELECT count(*) FROM reroll"), 336)
+        self.assertEqual(self.one("SELECT sum(trials) FROM offer_sample"), 160000)
+        self.assertEqual(self.one("SELECT count(*) FROM core_eligibility"), 34)
+        self.assertEqual(self.one("SELECT common FROM shop_pool WHERE wave=41 AND sold_out='R'"), .58)
+        self.assertAlmostEqual(self.one("SELECT base FROM core_offer WHERE core='15' "
+                                        "AND machine='nudge' AND selection=1"), .18*3/13)
+        self.assertAlmostEqual(self.one("SELECT rate_up FROM core_offer WHERE core='22' "
+                                        "AND machine='blast' AND selection=8"), (1-.93**3)*(.30+.70/3))
+        for name, rate in self.db.execute("SELECT scenario,two_redraws FROM bundle_odds WHERE best_pair"):
+            self.assertAlmostEqual(rate,self.lib.load("lab","set_odds")[name]["best"])
+
     def test_wave_resources(self):
         self.assertEqual(self.one("SELECT count(*) FROM donor_order"), 84)
         self.assertEqual(self.one("SELECT count(*) FROM wave_payment"), 237)
         self.assertEqual(self.one("SELECT count(*) FROM low_balance_quest"), 112)
+        self.assertEqual(self.one("SELECT count(*) FROM leaf_charge WHERE charged>quote"), 6)
+        self.assertFalse(self.one("SELECT count(*) FROM leaf_charge WHERE NOT retained AND "
+                                  "(NOT crossed_wave OR NOT previous_paid OR previous_win)"))
         self.assertEqual(self.one("SELECT max(gold_at_win) FROM low_balance_quest WHERE completed"), 200)
         self.assertEqual(self.one("SELECT sum(started) FROM next_spin WHERE x2=1 "
                                   "AND credits_at_start=0 AND carry=0"), 2)
