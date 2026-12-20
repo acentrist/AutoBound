@@ -6,6 +6,8 @@ param(
     [string]$LovelyZip,
     [string]$OutDir = (Join-Path $PSScriptRoot 'output'),
     [string]$Previous,
+    [switch]$WithMechanics,
+    [string]$PreviousMechanics,
     [ValidateRange(30,600)][int]$TimeoutSeconds=100
 )
 # Only a fresh launch can use this mod directory. Never stop an existing run.
@@ -46,6 +48,23 @@ foreach ($name in 'lovely.toml','observe.lua') {
     Copy-Item -LiteralPath $src -Destination $catalog
     $files[$name]=(Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash.ToLowerInvariant()
 }
+if ($WithMechanics) {
+    $lab=Join-Path $PSScriptRoot 'Lab'
+    $parts=@(Get-ChildItem -LiteralPath $lab -File -Filter '*.lua' | Sort-Object Name)
+    if ($parts[0].Name -ne '00_setup.lua' -or $parts[-1].Name -ne '99_run.lua') {throw 'Incomplete Lab sources'}
+    $source=Join-Path $catalog 'observe.lua'
+    $observer=[IO.File]::ReadAllText($source)
+    $marker='pcall(collect)'
+    if (($observer.Split($marker,[StringSplitOptions]::None)).Count -ne 2) {throw 'Catalog entry point changed'}
+    $sections=foreach ($part in $parts) {
+        $files["Lab/"+$part.Name]=(Get-FileHash -LiteralPath $part.FullName).Hash.ToLowerInvariant()
+        [IO.File]::ReadAllText($part.FullName)
+    }
+    $observer=$observer.Replace($marker,'pcall(function() collect(); runLab() end)')
+    $program="local function runLab()`n"+($sections -join "`n")+"`nend`n"+$observer
+    [IO.File]::WriteAllText($source,$program,[Text.UTF8Encoding]::new($false))
+    $files['combined.lua']=(Get-FileHash -LiteralPath $source).Hash.ToLowerInvariant()
+}
 $meta=Join-Path $stage 'files.json'
 $files | ConvertTo-Json | Set-Content -LiteralPath $meta -Encoding utf8
 if (!$LovelyZip) {
@@ -60,6 +79,7 @@ try {
 } finally { $zip.Dispose() }
 if ((Get-FileHash -LiteralPath $srcDll).Hash -ne $dllDigest) {throw 'Unexpected Lovely DLL'}
 $raw=Join-Path $mods 'tables.tsv'
+$complete=if ($WithMechanics) { Join-Path $mods 'results.jsonl' } else { $raw }
 $added=$false
 $launched=$null
 try {
@@ -75,14 +95,14 @@ try {
         if ($active.Count -eq 1 -and $active[0].StartTime -ge $since) {
             $launched=$active[0]
         }
-        if (Test-Path -LiteralPath $raw -PathType Leaf) {break}
+        if (Test-Path -LiteralPath $complete -PathType Leaf) {break}
         if ((Test-Path -LiteralPath "$mods\status.txt") -and (Select-String -LiteralPath "$mods\status.txt" -Pattern '^failed:' -Quiet)) {throw 'See status.txt for the Lua error'}
         if ($launched -and $launched.HasExited) {throw 'Slotbound exited before capture'}
     } while ((Get-Date) -lt $since.AddSeconds($TimeoutSeconds))
-    if (!(Test-Path -LiteralPath $raw -PathType Leaf)) {throw "No complete data. Check $mods\lovely\log"}
+    if (!(Test-Path -LiteralPath $complete -PathType Leaf)) {throw "No complete data. Check $mods\lovely\log"}
     if ((Get-CatalogBuild) -ne $build) {throw 'Steam updated the game during capture. Retry on that build.'}
 } finally {
-    if ($launched -and !$launched.HasExited -and (Test-Path -LiteralPath "$mods\status.txt")) {
+    if ($launched -and !$launched.HasExited -and (Test-Path -LiteralPath "$mods\lovely\log")) {
         $launched.Refresh()
         if ($launched.CloseMainWindow()) { [void]$launched.WaitForExit(15000) }
     }
@@ -96,3 +116,12 @@ $arguments=@('-X','utf8',(Join-Path $PSScriptRoot 'analyze.py'),$raw,'--build',$
 if ($Previous) {$arguments+=@('--previous',$Previous)}
 & $python @arguments
 if ($LASTEXITCODE) {throw "Analysis failed. Raw snapshot is in $raw"}
+
+if ($WithMechanics) {
+    $catalogSHA=(Get-FileHash -LiteralPath $raw).Hash.ToLowerInvariant()
+    $catalogDir=Join-Path $OutDir ("build-"+$build+"-"+$catalogSHA.Substring(0,12))
+    $labArgs=@('-B','-X','utf8',(Join-Path $PSScriptRoot 'measure.py'),$complete,'--catalog',$catalogDir,'--out',$OutDir)
+    if ($PreviousMechanics) {$labArgs+=@('--previous',$PreviousMechanics)}
+    & $python @labArgs
+    if ($LASTEXITCODE) {throw "Mechanics validation failed. Inspect $complete and the measurement report."}
+}

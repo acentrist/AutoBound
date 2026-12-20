@@ -1,0 +1,156 @@
+"""Numeric and discrete rules independently checked against the Slotbound Lua queries.
+
+These model isolated queries on Stage 1. They do not simulate the full game.
+No runtime dependency outside Python's standard library.
+"""
+from __future__ import annotations
+
+from itertools import permutations
+from math import fsum, perm, prod, sqrt
+
+
+def growth(absorbs: int) -> dict[str, float]:
+    """Input to getAbsorbLvMultipliers is a count, distinct from a unit's level."""
+    n = max(absorbs, 0)
+    full = min(n, 29)
+    general = full + max(n - 29, 0) * 0.5
+    speed = full + min(max(n - 29, 0), 170) * 0.5 + max(n - 199, 0) * 0.1
+    return dict(hp=1 + 0.015 * general, atk=1 + 0.010 * general, aspd=1 + 0.005 * speed)
+
+
+def power(hp: float, attack: float, rate: float) -> dict[str, float]:
+    """Attack rate in actions per second. Only nonnegative inputs were measured."""
+    if min(hp, attack, rate) < 0:
+        raise ValueError("Negative stat outside measured domain")
+    effective_rate = rate / (1 + 0.08 * rate)
+    dps = attack * effective_rate
+    h, a, r = hp / 70, attack / 9, effective_rate / 1.5
+    return dict(h=h, a=a, r=r, dps=dps, simple=sqrt(hp * dps),
+                power=100 * h**0.6 * a**0.7 * r**1.1)
+
+
+def wave(w: int, tribes: list[str], endless: dict) -> dict:
+    """Conditional on actual wave tribes. Selection of doors is outside the formula."""
+    if not isinstance(w, int) or w < 1:
+        raise ValueError("Expected a positive integer wave")
+    if len(tribes) != len(set(tribes)):
+        raise ValueError("Pass the distinct wave tribes returned by waveTribes")
+    traits = [endless["TRIBE_TRAITS"][name] for name in tribes]
+
+    def bonus(key):
+        return sum(t.get(key, 0) for t in traits)
+
+    n = max(0, w - 30)
+    ease = 1 - min(10, n) * 0.005
+    weight = 1.0 if w == 30 else 1 + min(20, max(w - 20, 0)) * 0.035
+    hp = 1.036**n * ease * (1 + bonus("hp"))
+    attack = 1.018**n * ease * (1 + bonus("atk"))
+    gate = w >= 100 and w % 50 == 0
+    boss_source = 30 if gate else 10 * (1 + (w // 10 - 1) % 3)
+    boss = w > 30 and w % 10 == 0
+    boss_weight = 3.6 / endless["BOSS_MEASURED"][0][str(boss_source)] if boss else 1.0
+    income = 6 * (w // 5) if w <= 30 else 20 * (1 + bonus("originite"))
+    return dict(
+        door=w >= 40 and w % 10 == 0, gatekeeper=gate, depth=max(0, (w - 31) // 10),
+        eliteCount=sum(w >= v for v in (41, 61, 91, 131)),
+        eliteKinds=1 + sum(w >= v for v in (81, 121, 161)),
+        bossStep=sum(w >= v for v in (100, 130, 160, 190, 220, 250, 300)),
+        bossWeight=boss_weight, weight=weight, enemyHp=weight * hp, enemyAttack=weight * attack,
+        strengthHp=hp, strengthAttack=attack * (1 + bonus("aspd")),
+        strength=sqrt(hp * attack * (1 + bonus("aspd"))),
+        poison=1.036 ** -max(w - 150, 0), originite=income, originiteBonus=bonus("originite"),
+    )
+
+
+def depth(d: int) -> dict:
+    index = max(d, 1)
+    return dict(first=31 + 10 * index, last=40 + 10 * index, gold=900 + 300 * index,
+                essence=6 + 2 * index, picks=1 + int(d >= 5), ease=1 - 0.005 * min(10, d))
+
+
+LINES = ((0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 4, 8),
+         (2, 4, 6), (0, 3, 6), (1, 4, 7), (2, 5, 8))
+
+
+def evaluate(grid) -> tuple[dict[int, str], bool]:
+    """Flat row-major input. Return one-based line numbers and the grid jackpot flag."""
+    if len(grid) != 9:
+        raise ValueError("Expected nine cells")
+    wins = {}
+    for i, cells in enumerate(LINES, 1):
+        symbols = {grid[k] for k in cells} - {"J", "Joker"}
+        if len(symbols) <= 1:
+            wins[i] = next(iter(symbols), "Joker")
+    return wins, len(set(grid) - {"J", "Joker"}) <= 1
+
+
+def nudge(grid: str, col: int, direction: int, cycle: bool, incoming="S") -> str:
+    """One-based column. Positive motion is down."""
+    if col not in (1, 2, 3) or direction not in (-1, 1):
+        raise ValueError("Invalid column or direction")
+    cells = list(grid)
+    old = cells[col-1::3]
+    if direction == 1:
+        new = [old[-1] if cycle else incoming, *old[:-1]]
+    else:
+        new = [*old[1:], old[0] if cycle else incoming]
+    cells[col-1::3] = new
+    return "".join(cells)
+
+
+def blast(grid: str, target: str, rise: bool, incoming="S") -> str:
+    """Plain same-symbol removal, stable compaction and a constant refill."""
+    # planBlast accepts a forced target even if the UI cannot select it.
+    if len(target) != 1:
+        raise ValueError("Expected one symbol")
+    cells = list(grid)
+    for col in range(3):
+        keep = [s for s in cells[col::3] if s != target]
+        fill = [incoming] * (3 - len(keep))
+        cells[col::3] = keep + fill if rise else fill + keep
+    return "".join(cells)
+
+
+def correction(w: int, spin: int, losses: int) -> float:
+    """Eligible Endless input with zero prospective debt and no recorded permanent units."""
+    if w < 2:
+        return 0
+    if w == 2:
+        rule = (0, 0, 0, 0.25, 0.60, 1)[min(losses, 5)]
+    elif w == 3:
+        rule = (0, 0, 0, 0, 0.20, 0.55, 1)[min(losses, 6)]
+    else:
+        rule = (0, 0, 0, 0, 0.15, 0.30, 0.50, 0.75, 1)[min(losses, 8)]
+    by_round = 0.7 if w <= 5 else 0.2 if w == 7 else 0.45
+    return max(rule, by_round if spin >= 3 else 0)
+
+
+def distribution(patterns: dict, weights: dict[str, float], joker: float = 0) -> dict:
+    """Exact partition sum under an independent, identically distributed cell model.
+
+    For one canonical board with k distinct ordinary symbols, every ordered
+    injection of k different symbol labels contributes exactly once. Equal
+    multiplicities must still be assigned in every order. Joker has its own mass.
+    """
+    if not 0 <= joker <= 1 or len(weights) != 6 or min(weights.values()) < 0:
+        raise ValueError("Expected six symbol weights and a valid Joker probability")
+    if abs(fsum(weights.values()) - 1) > 1e-12:
+        raise ValueError("Ordinary weights must be normalized")
+    p = [v * (1 - joker) for v in weights.values()]
+    lines = [0.0] * 9
+    jackpot = 0.0
+    boards = 0
+    for shape in patterns["shapes"].values():
+        counts = list(shape["counts"])
+        if sum(counts) + shape["wild"] != 9 or len(shape["lines"]) != 9:
+            raise ValueError("Invalid partition")
+        mass = joker ** shape["wild"] * fsum(
+            prod(v**n for v, n in zip(assignment, counts))
+            for assignment in permutations(p, len(counts))
+        )
+        boards += sum(shape["lines"]) * perm(6, len(counts))
+        for i, n in enumerate(shape["lines"]):
+            lines[i] += mass * n
+        jackpot += mass * shape["jackpots"]
+    return dict(joker=joker, represented_boards=boards, lines=lines, jackpot=jackpot,
+                any_win=fsum(lines[1:]), expected_lines=fsum(i * n for i, n in enumerate(lines)))

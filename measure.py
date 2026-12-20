@@ -1,0 +1,391 @@
+"""Validate the Lab stream, join it to its catalog, and publish versioned evidence."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from copy import deepcopy
+import gzip
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import shutil
+import tempfile
+
+import analyze
+import rules
+
+HERE = Path(__file__).resolve().parent
+REQUIRED = set("""
+    waves depths enemies endless_samples branches roster power growth signatures factions
+    slot_patterns slot_cases assists luck awakening_trials item_levels core_filters stone_rules
+    quest_contexts trait_rolls door_samples
+""".split())
+OBSERVATIONS = {"wave_samples", "endless_samples", "door_samples"}
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def unique(pairs):
+    obj = dict(pairs)
+    require(len(obj) == len(pairs), "Duplicate JSON field")
+    return obj
+
+
+def reject(value):
+    raise ValueError(f"Non-finite JSON number {value}")
+
+
+def parse(raw: bytes) -> tuple[dict, dict]:
+    require(0 < len(raw) < 160_000_000, "Invalid input size")
+    records = {}
+    for line in raw.decode("utf-8").split("\n"):
+        if not line:
+            continue
+        row = json.loads(line, object_pairs_hook=unique, parse_constant=reject)
+        name = row["name"]
+        require(re.fullmatch(r"[a-z0-9_]+", name) and name not in records, "Duplicate or invalid suite")
+        data = row["data"]
+        if isinstance(data, dict) and "error" in data:
+            raise ValueError(f"Suite {name} failed: {data['error']}")
+        records[name] = data
+    require(list(records)[:1] == ["meta"] and list(records)[-1:] == ["done"], "Incomplete stream")
+    meta = records.pop("meta")
+    footer = records.pop("done")
+    require(meta["schema"] == 1 and meta["stage"] == 1, "Wrong schema or stage")
+    require(footer["count"] == len(records), "Bad footer count")
+    require(set(records) == REQUIRED, f"Missing or new suites: {sorted(REQUIRED ^ records.keys())}")
+    require(all(records.values()), "Empty suite")
+    return meta, records
+
+
+def write(path, value):
+    # Stable UTF-8 and LF even when invoked on Windows.
+    text = json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False)
+    path.write_bytes((text + "\n").encode("utf-8"))
+
+
+def load_catalog(directory):
+    manifest = analyze.read(directory / "manifest.json")
+    require(manifest["app_id"] == 4459590 and manifest["stage"] == 1, "Unexpected game or stage")
+    raw = directory / "raw" / "tables.tsv"
+    require(analyze.digest(raw) == manifest["sha256"], "Catalog fingerprint mismatch")
+    # Regenerate every join from the raw export. A stale edited file cannot silently change the result.
+    tables, metadata = analyze.parse(raw)
+    catalog = analyze.normalize(tables, metadata)
+    require(all(analyze.read(directory / (k + ".json")) == v for k, v in catalog.items()),
+            "Catalog outputs differ from the raw export")
+    return manifest, catalog
+
+
+def lists(t):
+    """Lua's empty table has no array/object tag. Normalize known array positions only."""
+    if t == {}:
+        return []
+    require(isinstance(t, list), "Expected array")
+    return t
+
+
+def flatten(rows, catalog, picker):
+    names = catalog["character_aliases"]["names"]
+    chars = catalog["characters"]
+    basics = {r["symbol"]: r["option"] for r in picker if r["grade"] == "normal" and r["rank"] == 1}
+    # Include the stat-table-free base classes and Jester.
+    forms = {}
+
+    def add(row, code, parent, edges):
+        require(code not in forms, f"Duplicate form {code}")
+        unit = {k: v for k, v in row.items() if k not in {"choices", "next"}}
+        names_to_try = [row.get(k) for k in ("subclassKey", "subclass", "id", "subclassName", "name")]
+        if row["rank"] == 1 and row["grade"] == "normal":
+            base = basics.get(row["sym"], {})
+            names_to_try += [base.get("id"), base.get("name")]
+        key = next((k for k in names_to_try if k in chars), None)
+        label = chars.get(key, {}).get("name_en") or next((names[k] for k in names_to_try if k in names), None)
+        if not label and row.get("primary"):
+            label = catalog["skills"][row["primary"]].get("ownerKey")
+        unit.update(code=code, name_en=label, stat_key=key, parent=parent, promotions=edges)
+        unit["skills"] = lists(row["skills"])
+        forms[code] = unit
+
+    for family in rows:
+        base = f"{family['sym']}/{family['grade']}"
+        mids = lists(family["choices"])
+        mid_codes = [f"{base}/2.{i}" for i in range(1, len(mids)+1)]
+        add(family, base + "/1", None, mid_codes)
+        for idx, mid in enumerate(mids, 1):
+            leaves = lists(mid["next"])
+            final_codes = [f"{base}/3.{idx}.{j}" for j in range(1, len(leaves)+1)]
+            add(mid, mid_codes[idx-1], base + "/1", final_codes)
+            for code, leaf in zip(final_codes, leaves):
+                add(leaf, code, mid_codes[idx-1], [])
+    return forms
+
+
+def equivalent(actual, expected):
+    if type(expected) in (float, int):
+        return type(actual) in (int, float) and math.isclose(actual, expected, rel_tol=1e-10, abs_tol=1e-25)
+    return actual == expected and type(actual) is type(expected)
+
+
+class Checks:
+    def __init__(self):
+        self.totals = Counter()
+        self.failures = Counter()
+        self.examples = []
+
+    def check(self, suite, at, actual, expected):
+        self.totals[suite] += 1
+        if not equivalent(actual, expected):
+            self.failures[suite] += 1
+            if self.failures[suite] <= 10:
+                self.examples.append(dict(suite=suite, at=at, actual=actual, expected=expected))
+
+    def fields(self, suite, at, row, expected):
+        for key, value in expected.items():
+            self.check(suite, f"{at}/{key}", row.get(key), value)
+
+    def report(self):
+        return dict(checks=sum(self.totals.values()), failed=sum(self.failures.values()),
+                    totals=dict(self.totals), failures=dict(self.failures), examples=self.examples)
+
+
+def audit(data, catalog):
+    c = Checks()
+    test = c.check
+    for name, count in {"waves": 1000, "growth": 1001, "power": 420, "depths": 101,
+                        "luck": 1280, "quest_contexts": 88, "door_samples": 40}.items():
+        test("sample_counts", name, len(data[name]), count)
+    for suite, reference in [("core_filters", "cores"), ("item_levels", "items_stage1"),
+                             ("trait_rolls", "traits"), ("factions", "factions"),
+                             ("awakening_trials", "awakening_owners")]:
+        test("join", suite, sorted(data[suite]), sorted(catalog[reference]))
+    test("join", "stones", sorted(data["stone_rules"]["stones"]), sorted(catalog["stones"]))
+    for i, x in enumerate(data["waves"], 1):
+        test("sequence", i, x["wave"], i)
+        c.fields("wave", i, x, rules.wave(i, x.get("tribes", []), catalog["endless"]))
+        if i <= 30:
+            test("wave_source", i, x["source"], i)
+        elif i % 10 == 0:
+            test("wave_source", i, x["source"], 30 if x["gatekeeper"] else 10 * (1 + (i//10 - 1) % 3))
+        elif i % 10 == 5:
+            test("wave_source", i, x["source"], 25)
+    for start in range(30, 1000, 10):
+        block = data["waves"][start:start+10]
+        test("wave_source", start+1, sorted(x["source"] for x in block if x["wave"] % 5),
+             catalog["endless"]["NORMAL_WAVES"])
+    for i, row in enumerate(data["depths"]):
+        c.fields("depth", i, row, dict(depth=i, **rules.depth(i)))
+    for i, row in enumerate(data["growth"]):
+        c.fields("growth", i, row, dict(input=i, **rules.growth(i)))
+    for i, row in enumerate(data["power"]):
+        expected = rules.power(row["hp"], row["atk"], row["rate"])
+        if row["rate"] > 0:
+            expected["combat"] = expected["power"]
+        c.fields("power", i, row, expected)
+    for i, row in enumerate(data["luck"]):
+        chance = rules.correction(row["wave"], row["spin"], row["losses"])
+        c.fields("correction", i, row, dict(combined=chance, ineligible=0))
+    patterns = data["slot_patterns"]
+    test("slots", "patterns", patterns["patterns"], 115179)
+    test("slots", "mismatches", patterns["mismatches"], 0)
+    test("slots", "pattern counts", sum(sum(v["lines"]) for v in patterns["shapes"].values()),
+         patterns["patterns"])
+    test("slots", "paylines", [[(y-1)*3+x-1 for y, x in line] for line in patterns["lines"]],
+         [list(seq) for seq in rules.LINES])
+    for grid, v in data["slot_cases"].items():
+        lines, jackpot = rules.evaluate(grid)
+        for part in (v, v["longForm"]):
+            test("slots", grid, lists(part["lines"]), list(lines))
+            test("slots", grid+"/first", part.get("first"), next(iter(lines.values()), None))
+            test("slots", grid+"/grid", part["gridJackpot"], jackpot)
+        test("slots", grid+"/result", v["resultJackpot"], jackpot)
+    for grid, v in data["assists"].items():
+        for i, case in enumerate(v["nudge"]):
+            test("nudge", f"{grid}/{i}", "".join(sum(case["grid"], [])),
+                 rules.nudge(grid, case["col"], case["direction"], case["cycle"]))
+        for i, case in enumerate(v["blast"]):
+            test("blast", f"{grid}/{i}", "".join(sum(case["grid"], [])),
+                 rules.blast(grid, case["symbol"], case["rise"]))
+    dist = data["slot_distribution"]
+    test("slots", "board count", dist["represented_boards"], 7**9)
+    test("slots", "probability mass", sum(dist["lines"]), 1.0)
+    forms = data["forms"]
+    for k, source in [("stat_key", "characters"), ("primary", "skills"), ("owner", "awakening_owners")]:
+        test("join", k, sorted({u[k] for u in forms.values() if u.get(k)}), sorted(catalog[source]))
+    for code, form in forms.items():
+        test("forms", code+"/label", bool(form["name_en"]), True)
+        if form["stat_key"]:
+            base = catalog["characters"][form["stat_key"]]["base"]
+            c.fields("forms", code, form, dict(maxhp=base["hp"], dmg=base["atk"]))
+        if form.get("primary"):
+            test("forms", code+"/primary", form["primary"] in form["skills"], True)
+        for dst in form["promotions"]:
+            test("forms", dst+"/parent", forms[dst]["parent"], code)
+            test("forms", dst+"/rank", forms[dst]["rank"], form["rank"]+1)
+    candidates = set()
+    for owner, result in data["awakening_trials"].items():
+        expected_pool = catalog["awakening_owners"][owner]["candidates"]
+        test("awakening", owner+"/identity", result["identity"], owner)
+        test("awakening", owner+"/pool", sorted(result["pool"]), sorted(expected_pool))
+        test("awakening", owner+"/coverage", sorted(result["firstChoices"]), sorted(expected_pool))
+        candidates.update(result["firstChoices"])
+        for candidate, choice in result["firstChoices"].items():
+            c.fields("awakening", f"{owner}/{candidate}", choice,
+                     dict(accepted=True, stage=1, level=1, has=True))
+        for n, accepted in result["thresholds"].items():
+            test("awakening", f"{owner}/level/{n}", accepted, int(n) >= 30)
+        test("awakening", owner+"/steps", len(result["steps"]), 3)
+        for j, step in enumerate(result["steps"], 1):
+            c.fields("awakening", f"{owner}/{j}", step, dict(accepted=True, invalidChoice=False,
+                     stage=j, level=j, repeatOffer=step["offered"]))
+            test("awakening", f"{owner}/{j}/all", sorted(step["levels"].values()), [j]*j)
+            for n, accepted in step["nextEligible"].items():
+                test("awakening", f"{owner}/{j}/next/{n}", accepted,
+                     j < 3 and int(n) >= (30, 60, 100)[j])
+    test("join", "awakening candidates", sorted(candidates), sorted(catalog["awakenings"]))
+    for k, row in data["core_filters"].items():
+        machine = catalog["cores"][k].get("machine")
+        c.fields("core_filter", k, row, dict(blast=machine != "nudge", nudge=machine != "blast"))
+    for k, row in data["item_levels"].items():
+        cap = catalog["items_stage1"][k]["maxLevel"]
+        test("item", k+"/cap", row["cap"], cap)
+        test("item", k+"/samples", len(row["levels"]), cap+1)
+        for j, v in enumerate(row["levels"], 1):
+            c.fields("item", f"{k}/{j}", v, dict(owned=True, maxed=j >= cap))
+    for k, row in data["trait_rolls"].items():
+        test("trait", k+"/mass", row["mass"], 1.0)
+        for j, v in enumerate(row["variants"]):
+            if v.get("id"):
+                test("trait", f"{k}/{j}", v.get("value"), v.get("expected"))
+    for k, row in data["stone_rules"]["stones"].items():
+        test("stone", k+"/mass", sum(row.get("effective", {}).values()) + row.get("special", 0), 1)
+    for idx, row in enumerate(data["quest_contexts"]):
+        test("quest", idx, sorted(row["available"]), sorted(catalog["quests"]))
+    return c.report()
+
+
+def normalize(records, catalog):
+    data = deepcopy(records)
+    data["wave_samples"] = {str(x["wave"]): x.pop("observation") for x in data["waves"]}
+    data["forms"] = flatten(data["branches"], catalog, data["roster"])
+    data["slot_distribution"] = rules.distribution(data["slot_patterns"], catalog["constants"]["slot"]["symbolWeights"])
+    for group in data["assists"].values():
+        group["blastable"] = lists(group["blastable"])
+    for sample in data["endless_samples"]:
+        sample["enemies"] = lists(sample["enemies"])
+    for form in data["roster"]:
+        form["skills"] = lists(form["skills"])
+        form["promotions"] = lists(form["promotions"])
+        form["battle"]["skillIds"] = lists(form["battle"]["skillIds"])
+    data["audit"] = audit(data, catalog)
+    return data
+
+
+def differences(previous, data):
+    report = dict(previous=previous.name if previous else None, changed={}, observations={})
+    if not previous:
+        return report
+    prior = analyze.read(previous/"manifest.json")
+    require(prior["stage"] == 1 and prior["schema"] == 1 and prior["app_id"] == 4459590,
+            "Incompatible reference")
+    for k in sorted(set(prior["files"]) | data.keys()):
+        require(re.fullmatch(r"[a-z0-9_]+", k), "Invalid prior suite")
+        if k in prior["files"]:
+            old_path = previous / (k + ".json")
+            require(analyze.digest(old_path) == prior["files"][k], "Previous evidence changed: " + k)
+            before = analyze.read(old_path)
+        else:
+            before = None
+        now = data.get(k)
+        if before == now:
+            continue
+        # Enumerate top-level array indices for useful paths. Do not include a
+        # multi-megabyte copy of the old and new wave series for one changed row.
+        def rows(x):
+            return {str(i): row for i, row in enumerate(x)} if isinstance(x, list) else x
+        if k in OBSERVATIONS:
+            old, new = rows(before) or {}, rows(now) or {}
+            ids = [i for i in sorted(old.keys() | new.keys()) if old.get(i) != new.get(i)]
+            report["observations"][k] = dict(changed_rows=len(ids), example_keys=ids[:10])
+        else:
+            delta = list(analyze.changes(rows(before), rows(now)))
+            report["changed"][k] = dict(count=len(delta), examples=delta[:25])
+    return report
+
+
+def load_raw(path):
+    require(0 < path.stat().st_size < 160_000_000, "Invalid stream size")
+    if path.suffix == ".gz":
+        with gzip.open(path, "rb") as f:
+            return f.read(160_000_000)
+    return path.read_bytes()
+
+
+def publish(raw_path, catalog_dir, out, previous=None):
+    raw = load_raw(raw_path)
+    meta, records = parse(raw)
+    source, catalog = load_catalog(catalog_dir)
+    for key in ("version", "hotfix", "love"):
+        require(meta[key] == source[key], "Catalog/runtime mismatch: " + key)
+    require(meta["luajit"] == source["lua"], "LuaJIT mismatch")
+    build = source["steam_build"]
+    require(build.isdecimal(), "Non-numeric Steam build")
+    data = normalize(records, catalog)
+    sha = hashlib.sha256(raw).hexdigest()
+    out.mkdir(exist_ok=True, parents=True)
+    dest = out / f"mechanics-{build}-{sha[:12]}"
+    fingerprint = {p.name: analyze.digest(p) for p in (HERE/"Lab").glob("*.lua")}
+    require(fingerprint, "No Lab files")
+    for name, digest in fingerprint.items():
+        require(source.get("files", {}).get("Lab/"+name) == digest,
+                f"Wrong Lab sources for this catalog: {name}")
+    meta.update(app_id=4459590, steam_build=build, catalog=catalog_dir.name,
+                catalog_sha256=source["sha256"], raw_sha256=sha, lab=fingerprint,
+                analyzer={p:analyze.digest(HERE/p) for p in ["measure.py", "rules.py", "analyze.py"]},
+                observations=sorted(OBSERVATIONS))
+    if previous is None:
+        candidates = [m for m in out.glob("mechanics-*/manifest.json") if m.parent != dest]
+        if candidates:
+            previous = max(candidates, key=lambda p: p.stat().st_mtime_ns).parent
+    tmp = Path(tempfile.mkdtemp(dir=out, prefix=".building-"))
+    try:
+        (tmp/"raw").mkdir()
+        (tmp/"raw"/"results.jsonl.gz").write_bytes(gzip.compress(raw, mtime=0))
+        for k, v in data.items():
+            write(tmp/(k+".json"), v)
+        meta["files"] = {k: analyze.digest(tmp/(k+".json")) for k in data}
+        write(tmp/"manifest.json", meta)
+        diff = differences(previous, data)
+        write(tmp/"changes.json", diff)
+        if dest.exists():
+            require(meta == analyze.read(dest/"manifest.json"), "Immutable snapshot already exists. Choose a new --out")
+            require(load_raw(dest/"raw"/"results.jsonl.gz") == raw, "Existing raw capture was changed")
+            for k, digest in meta["files"].items():
+                require(analyze.digest(dest/(k+".json")) == digest, "Existing file was changed: "+k)
+        else:
+            tmp.rename(dest)
+    finally:
+        if tmp.exists():
+            shutil.rmtree(tmp)
+    print(dest)
+    print("Checks", data["audit"]["checks"], "Failures", data["audit"]["failed"])
+    print("Changed rule data", sorted(diff["changed"]), "Sample changes", sorted(diff["observations"]))
+    if data["audit"]["failed"]:
+        print("Review", dest/"audit.json")
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("results", type=Path)
+    parser.add_argument("--catalog", required=True, type=Path)
+    parser.add_argument("--out", type=Path, default=HERE/"output")
+    parser.add_argument("--previous", type=Path)
+    args = parser.parse_args()
+    raise SystemExit(publish(args.results, args.catalog, args.out, args.previous))
