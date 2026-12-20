@@ -188,4 +188,3 @@ def validate(c, data, catalog):
         c.fields("slot_limit", str(j), r, dict(bodies=n, slots=slots, without=free, room=n+free,
                  cost=1+int(0 < n == heavy), first=n > 0 and heavy == 0 and free > 0,
                  allowed=n > heavy and free > 0))
-

@@ -353,6 +353,69 @@ def payouts(db, lab):
             insert(db, "payout_extra", key, j, x["sourceKey"], x["sym"], x["count"])
 
 
+def fields(db, lab):
+    import formations
+    import poison
+
+    for key, p in lab("poison_rules").items():
+        insert(db, "poison_case", key, p["wave"], p["level"], p["next_level"], p["delay"], p["cap"],
+               p["scale"], p["trials"], p["applications"], p["replaced"], p["retained"], p["observed_pulses"],
+               p["first_amount"], p["next_amount"], query.pointer("lab", "poison_rules", key))
+        for i, r in enumerate(lab("poison_pulses")[key]):
+            after = r.get("second", {})
+            insert(db, "poison_trial", key, r["seed"], r["enemy"], r["boss"], r["cap"], r["hits"],
+                   r.get("at"), r.get("later"), after.get("owner"), after.get("dur"), after.get("timer"),
+                   r.get("stop"), len(r["pulses"]), query.pointer("lab", "poison_pulses", key, i))
+            for k, x in enumerate(r["pulses"]):
+                changed = poison.replaced(r) and x["tick"] > r["later"]
+                insert(db, "poison_pulse", key, r["seed"], k+1, x["tick"], x["tick"]-r["at"],
+                       r["other"] if changed else r["lv"], x["amount"], x["loss"],
+                       query.pointer("lab", "poison_pulses", key, i, "pulses", k))
+    for name, s in lab("formation_costs").items():
+        insert(db, "formation", name, s["size"], s["layout"], s["donor_count"], len(s["gear"]),
+               s["essence"], query.pointer("lab", "formation_costs", name))
+        for k, slot in s["donors"].items():
+            insert(db, "formation_donor", name, k, slot["sym"], slot["grade"], slot["copies"])
+        for k, amount in s["gear"].items():
+            insert(db, "formation_gear", name, k, amount)
+        for j, owner in enumerate(s["owners"]):
+            insert(db, "formation_member", name, j+1, owner)
+            for n, key in enumerate(s["loadouts"][j], 1):
+                insert(db, "formation_imprint", name, j+1, n, key, 5)
+    for key, s in lab("formation_rates").items():
+        p = s["wins"]
+        insert(db, "field_case", key, s["team"], s["wave"], s["level"], s["poison_scale"], p["trials"],
+               p["count"], p["rate"], p["low"], p["high"], s["leaked"], s["overtime"], s["duration"],
+               s["final_hp"], s["deaths"], s["kills"], s["lineups"], s["peak"],
+               query.pointer("lab", "formation_rates", key))
+        for i, r in enumerate(lab("formations")["cases"][key]):
+            seed = r["seed"]
+            end = r.get("ended", {})
+            ptr = ("lab", "formations", "cases", key, i)
+            insert(db, "field_trial", key, seed, r["source"], encode(r["hosts"]), r["slotCost"], r["capacity"],
+                   r["inventory"], r["peak"], r["initial"], r["final"], r["leaked"], r["total"],
+                   r["entered"], r["ticks"], end.get("duration", r["elapsed"]), formations.result(r),
+                   "ended" in r, r["deaths"], end.get("allyDeaths"), r["kills"], r["damage"], r["taken"],
+                   r.get("gold"), encode(r["itemReads"]), r["randomCalls"], query.pointer(*ptr))
+            for j, a in enumerate(r["allies"]):
+                final = a["final"]
+                insert(db, "field_actor", key, seed, j+1, a["id"], a["x"], a["y"], a["maxhp"], a["dmg"],
+                       *a["chosen"], final.get("alive"), final.get("hp"), final.get("_battleDeaths", 0),
+                       final.get("_battleKills", 0), final.get("_battleDamageDealt", 0),
+                       final.get("_battleSkillDamageDealt", 0), final.get("_battleTaken", 0),
+                       final.get("_battleHealed", 0), query.pointer(*ptr, "allies", j))
+            for j, v in enumerate(r["events"]):
+                insert(db, "field_enemy", key, seed, j+1, v["id"], v["clock"], v["boss"],
+                       encode(v["hosts"]), encode(v["elite"]), v.get("baseHp"), v.get("baseDmg"),
+                       v["hp"], v["dmg"], v.get("poisonTick"), v.get("cap"), v.get("last"), v.get("low"),
+                       query.pointer(*ptr, "events", j))
+    for key, s in lab("formation_pairs").items():
+        for i, trial in enumerate(s["trials"]):
+            insert(db, "field_pair", s["wave"], s["level"], trial["seed"], trial["same"], *trial["wins"],
+                   trial["poison"], trial["majesty"], trial["interaction"],
+                   query.pointer("lab", "formation_pairs", key, "trials", i))
+
+
 def team_effects(db, lab):
     for x in lab("aura_pairs"):
         insert(db, "aura_pair", x["wave"], x["id"], *x["owners"], *x["levels"], *x["attack"],
@@ -534,6 +597,8 @@ def build(db, lib):
             trades(db, lab, cat)
         if "aura_rules" in lib.meta["files"]:
             team_effects(db, lab)
+        if "formation_rates" in lib.meta["files"]:
+            fields(db, lab)
         battles(db, lab)
         arena(db, lab)
         verify(db, lib)

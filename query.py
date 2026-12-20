@@ -53,6 +53,13 @@ def reference(data, catalog):
             def attach(label, dataset, *indices):
                 ref[label] = pointer("lab", dataset, *indices)
 
+            if kind in {"form", "owner", "imprint", "item"}:
+                for name, cost in data["formation_costs"].items():
+                    if ((kind == "form" and entry.get("owner") in cost["owners"]) or
+                        (kind == "owner" and key in cost["owners"]) or
+                        (kind == "imprint" and key in cost["donors"]) or
+                        (kind == "item" and key in cost["gear"])):
+                        attach("team_"+name, "formation_costs", name)
             if kind+":"+key in data["identifier_index"]:
                 attach("identifier_uses", "identifier_index", kind+":"+key)
             if key in catalog["unlock_links"].get(kind, {}):
@@ -126,6 +133,10 @@ def reference(data, catalog):
                         attach("transfers", "imprint_paths", key)
                         for actor in data["imprint_observations"]:
                             attach(actor, "imprint_observations", actor, key)
+                    if key == "poison":
+                        attach("pulses", "poison_rules")
+                        for case in ("100/5/1/13", "100/1/5/13", "100/5/5/37"):
+                            attach("refresh_"+case, "poison_pulses", case)
                     if key in ("majesty", "ruin"):
                         attach("stack", "aura_rules", "pairs", key)
                 if ((kind == "skill" and key == "celestial_return") or
@@ -249,6 +260,11 @@ def reference(data, catalog):
                     attach("hits", "shade_hits")
             elif kind == "wave":
                 title = "Wave "+key
+                for group, label in (("formation_rates", "battle"), ("formation_pairs", "comparison"),
+                                     ("poison_rules", "poison")):
+                    for j, case in data[group].items():
+                        if case["wave"] == int(key):
+                            attach(label+"_"+j, group, j)
                 for i, row in enumerate(data["wave_income"]):
                     if row["config"]["wave"] == int(key):
                         attach("payment_"+str(i+1), "wave_income", i)
@@ -397,7 +413,7 @@ def deal_request(lib, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=["search", "counts", "session", "funded", "scenario", "recovery", "offer", "shop", "bundle",
+    parser.add_argument("kind", choices=["search", "counts", "formation", "poison", "session", "funded", "scenario", "recovery", "offer", "shop", "bundle",
                                          *CATEGORIES], nargs="?", default="counts")
     parser.add_argument("term", nargs="?", default="")
     parser.add_argument("--snapshot", type=Path, help="Path to a mechanics-* folder")
@@ -424,6 +440,27 @@ def main():
             result = [{k: card[k] for k in ("kind", "id", "name", "aliases")} for card in lib.search(args.term)]
         elif args.kind == "counts":
             result = dict(Counter(r["kind"] for r in lib.index.values()))
+        elif args.kind == "formation":
+            rates = lib.load("lab", "formation_rates")
+            if not args.term:
+                result = sorted(rates)
+            elif args.term in rates:
+                record = rates[args.term]
+                result = dict(summary=record, inputs=lib.load("lab", "formation_costs")[record["team"]])
+                if args.details:
+                    result["battles"] = lib.load("lab", "formations")["cases"][args.term]
+                    key = args.term.split("/", 1)[1]
+                    pair = lib.load("lab", "formation_pairs").get(key)
+                    if pair and record["team"] in pair["order"]:
+                        result["comparison"] = pair
+            else:
+                result = dict(inputs=lib.load("lab", "formation_costs")[args.term],
+                              cases={k: v for k, v in rates.items() if v["team"] == args.term})
+        elif args.kind == "poison":
+            cases = lib.load("lab", "poison_rules")
+            result = cases[args.term] if args.term else sorted(cases)
+            if args.term and args.details:
+                result = dict(summary=result, attempts=lib.load("lab", "poison_pulses")[args.term])
         elif args.kind == "bundle":
             import assembled
             targets = args.term.split(",")

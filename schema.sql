@@ -453,6 +453,82 @@ CREATE TABLE opening_model (
     steps REAL, nudge_estimate REAL, units_if_x2_applies REAL,
     PRIMARY KEY(machine,target,cores,condition)
 );
+-- Single-target status records. Delay is the requested attack window, not necessarily the contact tick.
+CREATE TABLE poison_case (
+    scenario TEXT PRIMARY KEY, wave INTEGER REFERENCES wave, level INTEGER, next_level INTEGER,
+    min_delay INTEGER, max_hp REAL, wave_scale REAL, trials INTEGER, applications INTEGER,
+    replacements INTEGER, retained INTEGER, pulses INTEGER, expected_first REAL, observed_next REAL,
+    source_path TEXT NOT NULL
+);
+CREATE TABLE poison_trial (
+    scenario TEXT REFERENCES poison_case, seed INTEGER, enemy TEXT, boss INTEGER, max_hp REAL,
+    contacts INTEGER, start_tick INTEGER, contact_tick INTEGER, owner_after INTEGER, seconds_after REAL,
+    timer_after REAL, end_tick INTEGER, pulse_count INTEGER, source_path TEXT NOT NULL,
+    PRIMARY KEY(scenario,seed)
+);
+CREATE TABLE poison_pulse (
+    scenario TEXT, seed INTEGER, pulse INTEGER, tick INTEGER, elapsed_ticks INTEGER, level INTEGER,
+    incoming REAL, hp_loss REAL, source_path TEXT NOT NULL,
+    PRIMARY KEY(scenario,seed,pulse), FOREIGN KEY(scenario,seed) REFERENCES poison_trial
+);
+
+-- Fixed teams. Initial occupancy excludes additional units summoned during battle.
+CREATE TABLE formation (
+    team TEXT PRIMARY KEY, size INTEGER CHECK(size BETWEEN 1 AND 8), layout TEXT, donors INTEGER,
+    items INTEGER CHECK(items BETWEEN 0 AND 8), list_essence INTEGER, source_path TEXT NOT NULL
+);
+CREATE TABLE formation_gear (
+    team TEXT REFERENCES formation, item TEXT REFERENCES item, price INTEGER, PRIMARY KEY(team,item)
+);
+CREATE TABLE formation_donor (
+    team TEXT REFERENCES formation, imprint TEXT REFERENCES imprint, symbol TEXT,
+    grade TEXT, copies INTEGER, PRIMARY KEY(team,imprint)
+);
+CREATE TABLE formation_member (
+    team TEXT REFERENCES formation, position INTEGER, owner TEXT REFERENCES form(owner),
+    PRIMARY KEY(team,position)
+);
+CREATE TABLE formation_imprint (
+    team TEXT, position INTEGER, slot INTEGER, imprint TEXT REFERENCES imprint, level INTEGER,
+    PRIMARY KEY(team,position,slot), FOREIGN KEY(team,position) REFERENCES formation_member
+);
+CREATE TABLE field_case (
+    scenario TEXT PRIMARY KEY, team TEXT REFERENCES formation, wave INTEGER REFERENCES wave, level INTEGER,
+    poison_scale REAL, trials INTEGER, wins INTEGER, rate REAL, low REAL, high REAL, leaks INTEGER,
+    overtime INTEGER, median_duration REAL, mean_base_hp REAL, mean_actor_deaths REAL, mean_actor_kills REAL,
+    spawn_streams INTEGER, peak_allies INTEGER, source_path TEXT NOT NULL
+);
+CREATE INDEX field_lookup ON field_case(wave,level,team);
+CREATE TABLE field_trial (
+    scenario TEXT REFERENCES field_case, seed INTEGER, source_wave INTEGER, hosts TEXT,
+    occupied INTEGER, slot_limit INTEGER, item_limit INTEGER, peak_allies INTEGER, start_hp REAL, base_hp REAL,
+    leaked INTEGER, spawns INTEGER, entry_tick INTEGER, ticks INTEGER, game_seconds REAL, outcome TEXT,
+    end_callback INTEGER, actor_deaths INTEGER, all_deaths INTEGER, actor_kills INTEGER, actor_damage REAL,
+    actor_taken REAL, stored_gold INTEGER, item_queries TEXT, random_calls INTEGER, source_path TEXT NOT NULL,
+    PRIMARY KEY(scenario,seed)
+);
+CREATE TABLE field_actor (
+    scenario TEXT, seed INTEGER, position INTEGER, owner TEXT REFERENCES form(owner),
+    x REAL, y REAL, initial_hp REAL, attack REAL, first TEXT, second TEXT, third TEXT,
+    alive INTEGER, final_hp REAL, deaths INTEGER, kills INTEGER, damage REAL, skill_damage REAL,
+    taken REAL, healed REAL, source_path TEXT NOT NULL,
+    PRIMARY KEY(scenario,seed,position), FOREIGN KEY(scenario,seed) REFERENCES field_trial,
+    FOREIGN KEY(owner,first,second,third) REFERENCES awakening_path
+);
+CREATE TABLE field_enemy (
+    scenario TEXT, seed INTEGER, spawn INTEGER, enemy TEXT, spawn_tick INTEGER, boss INTEGER,
+    hosts TEXT, elites TEXT, base_hp REAL, base_attack REAL, initial_hp REAL, initial_attack REAL,
+    poison_tick INTEGER, final_cap REAL, final_hp REAL, lowest_fraction REAL, source_path TEXT NOT NULL,
+    PRIMARY KEY(scenario,seed,spawn), FOREIGN KEY(scenario,seed) REFERENCES field_trial
+);
+CREATE TABLE field_pair (
+    wave INTEGER REFERENCES wave, level INTEGER, seed INTEGER, same_spawns INTEGER,
+    baseline INTEGER, majesty INTEGER, poison INTEGER, combined INTEGER,
+    poison_gain INTEGER, majesty_gain INTEGER, interaction INTEGER, source_path TEXT NOT NULL,
+    PRIMARY KEY(wave,level,seed)
+);
+
+
 CREATE VIEW prism AS
     SELECT f.code,f.name,f.symbol,f.owner,f.faction,f.signature,i.name AS imprint_name,
            f.hp,f.attack,f.period,f.attack_range,f.speed,f.power,f.imprint_slots,

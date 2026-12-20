@@ -163,3 +163,25 @@ SELECT item,action,outcome,spent,used,refund_rate,after_cash FROM item_trade
 WHERE operation='cycle' AND item IN ('01','11','44') AND action='delete';
 SELECT * FROM admission WHERE interest_cap=50 AND gold=250 AND chalice=300;
 SELECT * FROM roster_capacity WHERE bonus=3 AND bodies=7;
+
+-- Status timing. A weaker source can replace Poison while preserving the elapsed timer.
+SELECT t.seed,t.start_tick,t.contact_tick,t.timer_after,p.pulse,p.elapsed_ticks,p.level,p.incoming,p.hp_loss
+FROM poison_trial t JOIN poison_pulse p USING(scenario,seed)
+WHERE t.scenario='100/5/1/37' AND t.owner_after=2 ORDER BY t.seed,p.pulse;
+SELECT wave,max_hp,wave_scale,expected_first FROM poison_case WHERE level=5 AND next_level=0 ORDER BY wave;
+
+-- Compare the same four teams and the number of matched enemies at every level-100 wave.
+SELECT wave,level,count(*) AS all_seeds,sum(same_spawns) AS matched,
+       sum(baseline) AS baseline,sum(majesty) AS majesty,sum(poison) AS poison,sum(combined) AS both,
+       avg(interaction) FILTER (WHERE same_spawns) AS interaction_matched
+FROM field_pair GROUP BY wave,level ORDER BY wave,level;
+SELECT c.team,wave,level,wins,trials,median_duration,leaks,overtime,donors,list_essence
+FROM field_case c JOIN formation f USING(team)
+WHERE wave IN (100,200) ORDER BY wave,level,c.team;
+SELECT team,symbol,grade,imprint,copies FROM formation_donor WHERE team IN ('oneAura','soulTeam','lowGrade');
+SELECT scenario,seed,occupied,peak_allies,actor_deaths,all_deaths,base_hp,outcome
+FROM field_trial WHERE scenario='soulTeam/200/500';
+SELECT a.seed,a.owner,f.name,a.first,a.second,a.third,a.kills,a.deaths,a.healed,a.damage
+FROM field_actor a JOIN form f ON a.owner=f.owner WHERE a.scenario='joint/100/100' ORDER BY a.seed,a.position;
+SELECT seed,enemy,base_hp,initial_hp,final_hp,poison_tick,elites
+FROM field_enemy WHERE scenario='joint/100/100' ORDER BY seed,spawn;

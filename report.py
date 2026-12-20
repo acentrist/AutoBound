@@ -567,6 +567,102 @@ def characters(lab, catalog):
     ]
 
 
+def toxins(lab):
+    cases = lab("poison_rules")
+    rows = []
+    for w in (1, 100, 150, 200, 250, 300, 500):
+        case = cases[f"{w}/5/0/0"]
+        rows.append((w, f"{case['cap']:,}", f"{case['scale']:.7g}", f"{case['first_amount']:,}",
+                     f"{100*case['first_amount']/case['cap']:.8g}%"))
+    samples = lab("poison_pulses")["100/5/1/37"]
+    example = next((x for x in samples if x.get("second", {}).get("owner") == 2), None)
+    amounts = " → ".join(f"{v['amount']:,}" for v in example["pulses"]) if example else "no replacement observed"
+    total = sum(x["trials"] for x in cases.values())
+    used = sum(x["observed_pulses"] for x in cases.values())
+    changed = sum(x["replaced"] for x in cases.values())
+    return [
+        "## Poison timing and replacement",
+        f"The {len(cases)} controlled groups contain {total:,} attempts, {changed} observed replacements "
+        f"and {used:,} timed damage pulses. W1 uses a Goblin with 100,000 test HP. Later targets are "
+        "gatekeepers. Two Warriors are moved into contact separately and given high HP. The experiment "
+        "continues sampling to observe a replacement, so the replacement fraction cannot estimate proc odds.",
+        "One target held a single stack. A successful new application changed the source, remaining duration "
+        "and HP fraction, including when the new level was lower. The time already accumulated toward the next "
+        "pulse survived the change. A failed contact left the existing status running. For W100 with level 5 "
+        f"followed by level 1 and a minimum 37-tick delay, a recorded sequence was **{amounts}**.",
+        "The measured pulse was `floor(cap × (0.010 + 0.002 × level) × 1.036^(-max(wave-150,0)) + 0.5)`. "
+        "This uses the target's current maximum HP. Host mitigation and changes to the HP cap require "
+        "separate checks. The wave factor can make the damage fraction tiny against a late boss.",
+        table(["Wave", "Target max HP", "Scale", "Lv5 pulse", "Share of HP"], rows),
+        "Use `poison_case`, `poison_trial` and `poison_pulse` for replicated applications, contacts and HP changes. "
+        "Run `python query.py poison 100/5/1/37 --details` for all attempts in the example.",
+    ]
+
+
+def battlefield(lab):
+    rates = lab("formation_rates")
+    costs, pairs = lab("formation_costs"), lab("formation_pairs")
+    total = sum(s["wins"]["trials"] for s in rates.values())
+    outcomes = sum((Counter(s["outcomes"]) for s in rates.values()), Counter())
+    paired = []
+    for key, v in sorted(pairs.items(), key=lambda kv: kv[1]["wave"]):
+        matched = v["equal_spawns"]
+        wins = []
+        for name in v["order"]:
+            p = rates[name+"/"+key]["wins"]
+            wins.append(f"{p['count']}/{p['trials']}")
+        paired.append((v["wave"], *wins, matched["n"] if matched else 0,
+                       f"{matched['poison']:+.2f}" if matched else "—",
+                       f"{matched['majesty']:+.2f}" if matched else "—",
+                       f"{matched['interaction']:+.2f}" if matched else "—"))
+    rows = []
+    for k, c in sorted(costs.items(), key=lambda kv: (kv[1]["size"], kv[0])):
+        grade = c["grades"]
+        rows.append((k, " ".join(c["owners"]), c["layout"], len(c["gear"]), c["essence"],
+                     c["donor_count"], grade.get("legendary", 0), grade.get("prism", 0)))
+    main = []
+    for k, case in sorted(rates.items(), key=lambda kv: (kv[1]["wave"], kv[1]["level"], kv[1]["team"])):
+        p = case["wins"]
+        main.append((case["wave"], case["level"], case["team"], f"{p['count']}/{p['trials']}",
+                     span(p), case["leaked"], case["overtime"], f"{case['duration']:.2f}",
+                     f"{case['deaths']:.2f}", f"{case['final_hp']:.2f}", case["peak"]))
+    return [
+        "## Single-wave formation tests",
+        f"**{len(costs)} teams, {len(rates)} conditions and {total:,} battles.** "
+        f"Victories {outcomes['victory']:,}, base losses {outcomes['base_lost']:,}, other defeats "
+        f"{outcomes['defeat']:,}, time limits {outcomes['limit']:,}. An exhausted base is counted even "
+        "if the wave-end callback never fired. Results are conditional on a supplied team, gear and level. "
+        "The Stage 1 layout, seed, actors and ability choices are recorded for every battle.",
+        "### Paired changes on the same trio",
+        "W09, A09 and M09 at absorption level 100 each hold Ruin, Lifesteal and Revival. The base team adds "
+        "Brace and Overdrive. Majesty replaces Brace. Poison replaces Overdrive. Joint makes both changes. "
+        "All four arms use the same seed list and no gear. Win counts include every attempt. The last "
+        "three columns use only seeds with equal observed enemy types, timing, hosts, elites and base "
+        "attributes across all four arms. Effective HP and damage can change with the treatment.",
+        table(["Wave", "Base", "Majesty", "Poison", "Joint", "Matched", "Joint − M", "Joint − P", "Interaction"],
+              paired),
+        "The last column is joint − poison − majesty + base on the matched win indicators. Equal seeds "
+        "alone cannot guarantee identical spawn streams. Filtering by the realized stream can select for "
+        "survival. Small differences on these seeds need replication.",
+        "### Inputs and acquisition costs",
+        "Each actor starts at rank 3 with a supplied level, three accepted deterministic awakening picks "
+        "and five level-5 signatures. The test uses bulk absorption to set the level and copies observed "
+        "imprint records. Donor counts price five ordinary transfers per imprint. They exclude actor recruitment, "
+        "extra levels, special rewards and rerolls. Listed gear is at its purchase cap. Its Essence is the "
+        "sum of nominal prices. These costs show why a strong isolated outcome can be expensive to assemble.",
+        table(["Team", "Owners", "Layout", "Items", "Essence", "Donors", "Legendary donors", "Prism donors"], rows),
+        "### All conditions",
+        "Intervals are descriptive Wilson intervals for the listed seeds. Leaks and overtime count battles. "
+        "Seconds are the median recorded game time. Deaths average the original actors' event counters. "
+        "Repeated deaths are possible. Peak includes summons after the initial deployment. "
+        "The independent battle callback total, when present, is in `field_trial.all_deaths`.",
+        table(["Wave", "Lv", "Team", "Wins", "95% span", "Leaks", "Over 60s", "Seconds", "Deaths", "Base HP", "Peak"], main),
+        "Inspect `formation_donor`, `formation_imprint`, `formation_gear`, `field_case`, `field_trial`, "
+        "`field_actor`, `field_enemy` and `field_pair`. Run `python query.py formation joint/100/100 --details` "
+        "for the observed actors, enemy history and four-arm comparison.",
+    ]
+
+
 def encounters(lab):
     waves = {w["wave"]: w for w in lab("waves")}
     milestones = []
@@ -638,6 +734,8 @@ def render(lib):
         *characters(lab, catalog),
         *(choices(lab) if "awakening_odds" in meta["files"] else []),
         *(returns(lab) if "aura_rules" in meta["files"] else []),
+        *(toxins(lab) if "poison_rules" in meta["files"] else []),
+        *(battlefield(lab) if "formation_rates" in meta["files"] else []),
         *encounters(lab), *openers(lab, catalog),
         "## Lookup index",
         table(["Category", "Entities"], sorted(counts.items())),

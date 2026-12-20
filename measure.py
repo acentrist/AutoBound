@@ -32,9 +32,12 @@ import budget
 import offers
 import assembled
 import transactions
+import formations
+import poison
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = set("""
+    formations poison_pulses
     core_actions shop_actions admitted_cash slot_limits
     core_counts core_eligibility core_bands core_later core_windows core_guarantees shop_bands reroll_prices
     wave_income wave_cash wave_donors leaf_history leaf_admission absorb_receipts poor_wins
@@ -63,7 +66,8 @@ REQUIRED = set("""
     respin_actions loss_order hammer_stops nudge_effects
     grade_pity note_alignment selection_rules spin_trials spore_trials torch_trials
 """.split())
-OBSERVATIONS = {"core_counts", "core_windows", "awakening_effects", "awakening_ranges", "payout_delivery", "payout_followups", "delivery_totals",
+OBSERVATIONS = {"formations", "formation_rates", "formation_pairs", "poison_pulses", "poison_rules",
+                "core_counts", "core_windows", "awakening_effects", "awakening_ranges", "payout_delivery", "payout_followups", "delivery_totals",
                 "identifier_index", "aura_falls", "revival_chains", "seraph_teams",
                 "funded_rates", "funded_trials", "session_rates", "session_trials", "breach_counts", "breach_flags", "empty_roster", "consecutive_breaches",
                 "wave_entry", "sudden_death", "overtime_hits", "wave_samples", "endless_samples", "door_samples", "combat_samples",
@@ -338,6 +342,8 @@ def audit(data, catalog):
     offers.validate(c, data, catalog)
     assembled.validate(c, data)
     transactions.validate(c, data, catalog)
+    poison.validate(c, data, catalog)
+    formations.validate(c, data, catalog)
     auras.validate(c, data, catalog)
     awakening.validate(c, data, catalog)
     lookup.validate(c, data, catalog)
@@ -414,6 +420,8 @@ def normalize(records, catalog):
     data["aura_rules"] = auras.summarize(data)
     data["identifier_index"] = lookup.summarize(data, catalog)
     transactions.normalize(data, catalog)
+    poison.normalize(data)
+    formations.normalize(data)
     data["reference"] = query.reference(data, catalog)
     data["audit"] = audit(data, catalog)
     return data
@@ -508,7 +516,8 @@ def publish(raw_path, catalog_dir, out, previous=None):
                 analyzer={p:analyze.digest(HERE/p) for p in [
                     "measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py",
                     "interactions.py", "query.py", "screens.py", "wheel.py", "wave_events.py", "sessions.py",
-                    "auras.py", "lookup.py", "awakening.py", "delivery.py", "budget.py", "offers.py", "assembled.py", "transactions.py"]},
+                    "auras.py", "lookup.py", "awakening.py", "delivery.py", "budget.py", "offers.py", "assembled.py", "transactions.py",
+                    "formations.py", "poison.py"]},
                 catalog_outputs={k: analyze.digest(catalog_dir/(k+".json")) for k in catalog},
                 observations=sorted(OBSERVATIONS))
     if previous is None:

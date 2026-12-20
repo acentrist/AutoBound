@@ -132,6 +132,35 @@ class OfflineIndex(unittest.TestCase):
             receipt = query.resolve(path, self.lib.load)
             self.assertEqual((receipt["cash"], receipt["level"]), (cash, level))
 
+    def test_field_trials(self):
+        rates = self.lib.load("lab", "formation_rates")
+        self.assertEqual(self.one("SELECT count(*) FROM field_case"), len(rates))
+        self.assertEqual(self.one("SELECT count(*) FROM field_trial"), sum(x["wins"]["trials"] for x in rates.values()))
+        self.assertEqual(self.one("SELECT count(*) FROM field_actor"), self.one("SELECT sum(occupied) FROM field_trial"))
+        self.assertEqual(self.one("SELECT count(*) FROM field_enemy"), self.one("SELECT sum(spawns) FROM field_trial"))
+        self.assertFalse(self.one("SELECT count(*) FROM field_trial WHERE occupied>slot_limit OR outcome='interrupted'"))
+        self.assertFalse(self.one("SELECT count(*) FROM field_case c WHERE wins<>(SELECT count(*) FROM field_trial t "
+                                  "WHERE t.scenario=c.scenario AND t.outcome='victory')"))
+        self.assertEqual(self.one("SELECT sum(copies) FROM formation_donor WHERE team='soulTeam' AND grade='prism'"), 75)
+        self.assertEqual(self.one("SELECT count(*) FROM formation_imprint"), 5*self.one("SELECT sum(size) FROM formation"))
+        self.assertEqual(self.one("SELECT count(*) FROM field_pair"),
+                         sum(len(r["trials"]) for r in self.lib.load("lab", "formation_pairs").values()))
+        for path, scenario in self.db.execute("SELECT source_path,scenario FROM field_case"):
+            self.assertEqual(query.resolve(path, self.lib.load), rates[scenario])
+
+    def test_poison(self):
+        self.assertEqual(self.one("SELECT count(*) FROM poison_case"), 93)
+        self.assertEqual(self.one("SELECT sum(trials) FROM poison_case"), self.one("SELECT count(*) FROM poison_trial"))
+        self.assertEqual(self.one("SELECT sum(pulses) FROM poison_case"), self.one("SELECT count(*) FROM poison_pulse"))
+        self.assertEqual(self.one("SELECT sum(replacements) FROM poison_case"),
+                         self.one("SELECT count(*) FROM poison_trial WHERE owner_after=2"))
+        self.assertFalse(self.one("SELECT count(*) FROM poison_pulse WHERE hp_loss<>incoming"))
+        self.assertEqual(self.one("SELECT expected_first FROM poison_case WHERE scenario='100/5/1/37'"), 9385)
+        self.assertEqual(self.one("SELECT observed_next FROM poison_case WHERE scenario='100/5/1/37'"), 5631)
+        for path, tick, amount in self.db.execute("SELECT source_path,tick,incoming FROM poison_pulse"):
+            source = query.resolve(path, self.lib.load)
+            self.assertEqual((tick, amount), (source["tick"], source["amount"]))
+
     def test_wave_resources(self):
         self.assertEqual(self.one("SELECT count(*) FROM donor_order"), 84)
         self.assertEqual(self.one("SELECT count(*) FROM wave_payment"), 237)
