@@ -162,6 +162,7 @@ def setup_rates(data):
             target=cfg["target"], first_bet=200 if cfg["double"] else 0, phase=(cfg["offset"]+1) % 6,
             selected_spin=2 if cfg["second"] else 1,
             release_before_reroll=cfg["released"], prior_target_pair=interval(row["eligible"], n),
+            extra_rows=interval(row["extraRows"], n), row_blasts=interval(row["rowBlasts"], n),
             blast_started=interval(row["blasts"], n), prior_spin_wins=interval(row["setupWins"], n),
             overall=_setup_rate([active, inactive]),
             when_blast_started=_setup_rate([active]) if use_blast else None,

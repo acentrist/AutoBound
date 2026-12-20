@@ -67,6 +67,29 @@ class Rules(unittest.TestCase):
         self.assertAlmostEqual(p["prism"], 0.001)
         self.assertAlmostEqual(sum(p.values()), 1)
 
+    def test_prior_rows(self):
+        from itertools import product
+        from math import prod
+        # Enumerate three labels independently. The two other labels denote
+        # all Jokers and all non-target ordinary symbols.
+        for p, j in [(0.25, 0), (0.147, .02), (.3, .65)]:
+            pr = {"W": p, "J": j, ".": 1-p-j}
+            a, b = 0., 0.
+            for draw in product(pr, repeat=9):
+                grid = "".join(draw)
+                mass = prod(pr[x] for x in draw)
+                if grid.count("W") >= 2:
+                    a += mass
+                elif any(grid[i:i+3].replace("J", "").startswith("W.") for i in (0, 3, 6)):
+                    b += mass
+            x, y = wheel.prior_blast(p, j)
+            self.assertAlmostEqual(a, x)
+            self.assertAlmostEqual(b, y)
+        with self.assertRaises(ValueError):
+            wheel.prior_blast(.7, .5)
+        with self.assertRaises(ValueError):
+            wheel.forecast(WEIGHTS, ["15", "39", "41"])
+
     def test_draw_model(self):
         self.assertAlmostEqual(rules.projected(WEIGHTS, "W", "A")["W"], 4/13)
         self.assertEqual(rules.projected(WEIGHTS, "W", "A")["A"], 0)
@@ -266,7 +289,8 @@ class Evidence(unittest.TestCase):
 
     def test_search_and_references(self):
         lib = query.Library(self.folder)
-        self.assertEqual(len(lib.index), 1807)
+        self.assertEqual(len(lib.index), 1876)
+        self.assertEqual(lib.get("upgrade", "CommAnd limIt II")["id"], "maxunit2")
         self.assertEqual(lib.get("form", "W09")["name"], "Phantom")
         self.assertEqual(lib.get("form", "W09"), lib.get("form", "W/prism/3.1.1"))
         self.assertNotEqual(lib.get("awakening", "W09")["name"], "Phantom")

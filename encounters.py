@@ -161,6 +161,118 @@ def elites(c, d, catalog):
             c.check("shade", flag+"/dot", n["miss"], 0)
 
 
+def bulk(c, d, catalog):
+    rule = d["mass_order"]
+    c.check("mass_order", "priority", rule["ranks"], {k: i for i, k in enumerate(rules.BULK_ORDER, 1)})
+    c.fields("mass_order", "constants", rule["constants"],
+             dict(FASTEST_STEP=.28, FIRST_STEP=.5, HOLD_DELAY=.45, SPEEDUP=.92, VEIL_SECONDS=.45))
+    c.check("mass_order", "self", rule["self"], False)
+    for kind, cases in rule["flags"].items():
+        excluded = kind in {"isGuardianGolem", "isShadowMinion", "_camelProxy", "_camelSeated", "spawnHold"}
+        c.check("mass_order", kind, cases, [True, not excluded and kind != "absorbLocked"]+[not excluded]*3)
+    c.check("mass_order", "size", len(rule["groups"]), 96)
+    for j, group in enumerate(rule["groups"]):
+        c.check("mass_order", j, len(group["orders"]), len(group["units"])+1)
+        for sel, order in enumerate(group["orders"]):
+            c.check("mass_order", f"{j}/{sel}", order, rules.bulk_order(group["units"], sel))
+    for case, row in d["mass_sequence"].items():
+        initial = row["initial"]
+        levels = {v["id"]: v["level"] for v in initial["imprints"]}
+        enabled = len(levels) == 5
+        donors = [x for x in row["donors"] if not x["locked"]] if enabled else []
+        c.fields("mass_sequence", case, row, dict(full=enabled, started=enabled, count=len(donors)))
+        if case == "release":
+            donors = donors[:1]
+        remaining = list(range(1, 11))
+        c.check("mass_sequence", case+"/steps", len(row["steps"]), len(donors))
+        lv = initial["absorbLV"]
+        frames = list(rules.bulk_schedule(len(donors)))
+        for i, (v, event, frame) in enumerate(zip(donors, row["steps"], frames)):
+            path = f"{case}/{i}"
+            key = v["signature"]
+            upgrade = key in levels and levels[key] < 5
+            if upgrade:
+                levels[key] += 1
+            gain = rules.absorb_gain(v["absorbLV"], converted_grade=None if upgrade else v["grade"])
+            lv += gain
+            remaining.remove(v["id"])
+            c.fields("mass_sequence", path, event, dict(tick=frame["tick"], count=len(remaining),
+                     gain=gain, level=lv, removed=v["id"], imprints=levels.copy()))
+            if i+1 < row["count"]:
+                c.fields("mass_sequence", path+"/timer", event["hold"], frame["hold"])
+        c.check("mass_sequence", case+"/remaining", row["remaining"], remaining)
+        c.check("mass_sequence", case+"/final", row["final"]["absorbLV"], lv)
+        c.check("mass_sequence", case+"/imprints", {x["id"]: x["level"] for x in row["final"]["imprints"]}, levels)
+        if enabled:
+            c.check("mass_sequence", case+"/end", row["stopped"], 45 if case == "release" else frames[-1]["tick"])
+
+
+def upgrades(c, d, catalog):
+    tree = d["upgrade_tree"]
+    c.check("upgrades", "links", tree["unlocks"], catalog["unlock_links"])
+    c.check("upgrades", "requirements", len(tree["requirements"]), 8)
+    for name, x in tree["requirements"].items():
+        nodes = x["nodes"]
+        c.check("upgrades", name+"/unique", len(set(nodes)), len(nodes))
+        c.check("upgrades", name+"/required", 0 < x.get("need", len(nodes)) <= len(nodes), True)
+    c.check("quest_room", "join", sorted(d["quest_room"]), sorted(catalog["quests"]))
+    for key, entry in d["quest_room"].items():
+        event = catalog["quests"][key].get("event")
+        c.check("quest_room", key+"/event", entry.get("event"), event)
+        limited = event in {"rank2", "rank3", "imprint3", "imprint4", "imprint5", "imprints2"}
+        c.check("quest_room", key+"/roster", len(entry["rooms"]), 11)
+        for n, rows in enumerate(entry["rooms"]):
+            expected = [max(cap, n) if limited else "unlimited" for cap in range(11)]
+            c.check("quest_room", f"{key}/{n}", rows, expected)
+
+
+def previews(c, d, catalog):
+    c.check("mirror", "boardCount", len(d["mirror_fill"]), 9)
+    for code, tests in d["mirror_fill"].items():
+        inputs = {(t["rise"], t.get("row"), t["extra"]) for t in tests}
+        c.check("mirror", code+"/inputs", inputs == set(product([False, True], [None, 1, 2, 3], range(11))), True)
+        for i, t in enumerate(tests):
+            key = f"{code}/{i}"
+            row = t.get("row")
+            query = (code, t["rise"], row, t["extra"], t["mirror"])
+            plan, cells, focus = rules.blast_predict(*query)
+            live, _, _ = rules.blast_predict(*query, default="?")
+            c.check("mirror", key+"/columns", sorted(t["mirror"].values()), ["D", "M"])
+            c.fields("mirror", key, t, dict(available=False, cached=True, draws=2, plan=plan, targets=cells,
+                     ok=True, reason="started", spore=focus, again=0,
+                     cart=150 if row is None and code.count("W") >= 4 else 0))
+            c.fields("mirror", key+"/event", t["event"], dict(resolved=True, rise=t["rise"],
+                     removed=len(cells), primaryRemoved=len(cells), selectedCount=len(cells), targetCells=cells))
+            c.check("mirror", key+"/slot", len(t["after"]) == 9 and all(
+                a == "?" or a == b for a, b in zip(live, t["after"])), True)
+    for name, row in d["nudge_preview"].items():
+        n = 0 if name in {"off", "stone", "alreadyWon"} else row["n"]
+        bonus = n if name in {"rebound", "reboundUp", "doubleCandle"} else 0
+        c.fields("preview", name, row, dict(previews=n, again=n, started=n, caught=n,
+                 rebound=bonus, seconds=bonus, followed=bonus, reentrant=0))
+        c.check("preview", name+"/columns", sum(row["cols"].values()), n)
+        c.check("preview", name+"/incoming", sum(row["firsts"].values()), n)
+        c.check("preview", name+"/follow", sum(row["extras"].values()), bonus)
+        if name not in {"absent", "wrong", "cycle"}:
+            c.check("preview", name+"/agreement", row["hits"], n)
+            c.check("preview", name+"/wild", row["wild"], row["firsts"].get("Joker", 0))
+        for j, trace in enumerate(row["traces"]):
+            col = trace["col"]
+            step = -1 if name in {"up", "reboundUp"} else 1
+            board = "WWAAMWHDW"
+            for part in ("first", "second") if bonus else ("first",):
+                event = trace[part]
+                incoming = event["incoming"].replace("Joker", "J")
+                positions = list(board[col-1::3])
+                if name == "cycle":
+                    c.check("preview", name+str(j)+"/cycle", incoming, positions[-1])
+                shifted = (positions[1:]+[incoming]) if step == -1 else ([incoming]+positions[:-1])
+                new = list(board)
+                new[col-1::3] = shifted
+                board = "".join(new)
+                c.fields("preview", f"{name}/{j}/{part}", event, dict(grid=board, col=col, spent=part == "first"))
+
+
 def machines(c, d, catalog):
     for code, rows in d["blast_actions"].items():
         n = code.count("W")
@@ -176,6 +288,25 @@ def machines(c, d, catalog):
                 if mode != "row":
                     c.check("blast_action", key+"/spore", row.get("next"), None if mode in {"keg", "burstberry"} else "W")
 
+    rows = d["hot_rows"]
+    c.check("hot_rows", "count", len(rows), 7**3)
+    for symbols in product("WAMSDHJ", repeat=3):
+        row = "".join(symbols)
+        targets = row.replace("J", "")
+        active = len(targets) >= 2
+        first = targets[:1] or "W"
+        c.check("hot_rows", row+"/count", len(rows[row]), 3)
+        for i, entry in enumerate(rows[row], 1):
+            path = row+"/"+str(i)
+            c.fields("hot_rows", path, entry, dict(armed=True, select=True, allowed=active,
+                     marked=active, started=active, reason="started" if active else "not_blastable"))
+            passed = (first, "A" if first == "W" else "W", None)[i-1]
+            c.check("hot_rows", path+"/symbol", (entry.get("passed"), entry.get("spore")),
+                    (passed, first if active else None))
+            if active:
+                c.fields("hot_rows", path+"/event", entry, dict(resolved=True, selected=len(targets),
+                         removed=len(targets)))
+
     for key, v in d["setup_trials"].items():
         n = v["trials"]
         params = v["config"]
@@ -185,8 +316,13 @@ def machines(c, d, catalog):
         c.check("setup", key+"/bans", sum(v["bans"].values()), n)
         c.check("setup", key+"/draws", sum(v["targetCount"].values()), n)
         c.check("setup", key+"/eligible", sum(k for w, k in v["targetCount"].items() if int(w) >= 2), v["eligible"])
-        c.fields("setup", key, v, dict(applied=v["blasts"], banIssues=0, eligible=(
-            v["blasts"]+sum(v["declined"].values()) if params["spore"] else v["eligible"])))
+        c.fields("setup", key, params, dict(chili="41" in params["ids"], spore="45" in params["ids"]))
+        c.fields("setup", key, v, dict(applied=v["blasts"], banIssues=0))
+        c.check("setup", key+"/row", 0 <= v["rowBlasts"] <= v["extraRows"] <= (
+            v["targetCount"].get("1", 0) if params["chili"] else 0), True)
+        c.check("setup", key+"/attempts", v["blasts"]+sum(v["declined"].values()),
+                (v["eligible"]+v["extraRows"]) if params["spore"] else 0)
+        c.check("setup", key+"/pairs", 0 <= v["blasts"]-v["rowBlasts"] <= v["eligible"], True)
         c.check("setup", key+"/jokers", v["jokers"], {str(int(not params["second"])+int(params["offset"] == 4)): n})
         c.check("setup", key+"/blast", v["active"]["n"], v["blasts"])
         for group in ("active", "fallback"):
@@ -204,5 +340,5 @@ def machines(c, d, catalog):
 
 
 def validate(c, d, catalog):
-    for check in (teams, bosses, tribes, elites, machines):
+    for check in (teams, bosses, tribes, elites, machines, previews, upgrades, bulk):
         check(c, d, catalog)

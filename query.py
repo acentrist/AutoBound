@@ -17,7 +17,8 @@ CATEGORIES = {
     "awakening": "awakenings", "owner": "awakening_owners",
     "imprint": "imprints", "trait": "traits", "core": "cores",
     "item": "items_stage1", "quest": "quests", "stone": "stones",
-    "enemy": "enemies", "elite": "elites", "host": "hosts", "wave": "waves"
+    "enemy": "enemies", "elite": "elites", "host": "hosts", "wave": "waves",
+    "upgrade": "upgrade_labels"
 }
 
 
@@ -50,7 +51,22 @@ def reference(data, catalog):
             def attach(label, dataset, *indices):
                 ref[label] = pointer("lab", dataset, *indices)
 
-            if kind == "form":
+            if key in catalog["unlock_links"].get(kind, {}):
+                ref["unlock_node"] = pointer("catalog", "unlock_links", kind, key)
+            if kind == "upgrade":
+                for reward, rule in data["upgrade_tree"]["requirements"].items():
+                    if key == reward:
+                        attach("requirements", "upgrade_tree", "requirements", key)
+                        for item in rule["nodes"]:
+                            if item in catalog["upgrade_labels"]:
+                                link("upgrade", item)
+                    if key in rule["nodes"]:
+                        link("upgrade", reward)
+                if key in {"noviceshield", "comebackspin", "maxhp", "maxhp2"}:
+                    attach("base_tests", "breach_upgrades")
+                if key == "dormantpower":
+                    attach("gate", "awakening_gate")
+            elif kind == "form":
                 owner = entry.get("owner")
                 if owner:
                     alias.append(owner)
@@ -67,6 +83,8 @@ def reference(data, catalog):
                 link("imprint", entry.get("signature"))
                 if entry["stat_key"]:
                     ref["base_stats"] = pointer("catalog", "characters", entry["stat_key"])
+                if entry.get("grade") == "prism":
+                    attach("bulk_examples", "mass_sequence")
                 attach("combat", "combat_samples", key)
             elif kind == "owner":
                 link("form", owner_form[key])
@@ -108,6 +126,12 @@ def reference(data, catalog):
                         attach("echo_"+machine, "echo_usage", machine, key)
                 if key in {"04", "12", "13", "22", "45"}:
                     attach("spore", "spore_weights", "blast")
+                if key in {"33", "35", "36", "37", "39"}:
+                    attach("preview", "nudge_preview")
+                if key in {"41", "42", "43", "44", "45", "46"}:
+                    attach("preview", "mirror_fill")
+                if key in {"41", "45"}:
+                    attach("rows", "hot_rows")
                 if key == "30":
                     attach("cells", "clover_cells")
                 if key in data["respin_actions"]:
@@ -126,6 +150,7 @@ def reference(data, catalog):
                         attach("opening_"+sym, "peddler_samples", sym+"/"+key)
             elif kind == "quest":
                 attach("conditions", "quest_matrix", key)
+                attach("roster_limit", "quest_room", key)
                 for machine in ("nudge", "blast"):
                     attach("windows_"+machine, "quest_windows", machine, key)
                 if key in data["quest_events"]["quests"]:
@@ -152,6 +177,12 @@ def reference(data, catalog):
             elif kind == "wave":
                 title = "Wave "+key
                 attach("sample", "wave_samples", key)
+                attach("threat", "sudden_death", int(key)-1)
+                for kind_of_test in ("wave_entry", "wave_ledger", "wave_results", "overtime", "overtime_hits"):
+                    if key in data[kind_of_test]:
+                        attach(kind_of_test, kind_of_test, key)
+                if int(key) <= len(data["empty_roster"]):
+                    attach("empty_roster", "empty_roster", int(key)-1)
                 for host in entry.get("tribes", []):
                     link("host", host)
             records[kind+":"+key] = dict(kind=kind, id=key, name=title, aliases=sorted(set(alias)-{key}),

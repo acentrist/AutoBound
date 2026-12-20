@@ -29,6 +29,58 @@ def power(hp: float, attack: float, rate: float) -> dict[str, float]:
                 power=100 * h**0.6 * a**0.7 * r**1.1)
 
 
+def blast_predict(code, rise, row, extra, mirror, default="H"):
+    """Survivors keep vertical order. A revealed symbol is nearest them."""
+    if len(code) != 9 or row not in (None, 1, 2, 3):
+        raise ValueError("Need a 3 by 3 board and an optional row")
+    cells = {i for i, sym in enumerate(code)
+             if sym != "J" and (i//3+1 == row if row else sym == "W")}
+    if 1 <= extra <= 9 and code[extra-1] != "J":
+        cells.add(extra-1)
+    focus = code[(row-1)*3:row*3].replace("J", "")[0] if row else "W"
+    targets = {f"{i//3+1}:{i%3+1}": True for i in cells}
+    board = ["?"]*9
+    for col in range(3):
+        locked = [code[i] for i in range(col, 9, 3) if i not in cells]
+        incoming = [default]*(3-len(locked))
+        if incoming and str(col+1) in mirror:
+            incoming[0 if rise else -1] = mirror[str(col+1)]
+        board[col::3] = locked+incoming if rise else incoming+locked
+    return "".join(board), targets, focus
+
+
+def overtime(wave, seconds, *, endless=True, battle=True):
+    """Input is the in-battle accumulator, measured in game seconds."""
+    applies = bool(endless and battle and wave > 30)
+    elapsed = max(0, seconds-60) if applies else 0
+    multiplier = min(1e9, 1.06**min(356, elapsed))
+    return dict(app=applies, active=elapsed > 0, elapsed=elapsed, mul=multiplier,
+                heal=.5 if elapsed > 0 else 1., unramped=100/multiplier)
+
+
+def progress(current, capacity):
+    """Count registered spawns. Include fully depleted enemies until the list resets."""
+    if len(current) != len(capacity) or any(x <= 0 for x in capacity):
+        raise ValueError("Require a positive max HP per spawn")
+    if not current:
+        return 0
+    damage = fsum(max(0, m-max(0, hp)) for hp, m in zip(current, capacity))
+    return min(99, int(100*damage/fsum(capacity)))
+
+
+def threat(w, kinds, enemies):
+    """Threat preview uses baseline definitions before Endless stat scaling."""
+    units = [enemies[k] for k in kinds]
+    boss = w % 10 == 0
+    judge = w % 10 == 5
+    return dict(waveId=w, kind="boss" if boss else "judgement" if judge else "wave",
+                skillMul=1.4 if boss else 1.2 if judge else 1, missing=0,
+                nextJ=10*((w+5)//10)+5, nextS=5*(w//5+1),
+                hpSum=sum(v["maxhp"] for v in units),
+                dpsSum=fsum(v["dmg"]/v["atkPeriod"] for v in units),
+                totalPwr=fsum(v["powerPreview"] for v in units))
+
+
 def wave(w: int, tribes: list[str], endless: dict) -> dict:
     """Conditional on actual wave tribes. Selection of doors is outside the formula."""
     if not isinstance(w, int) or w < 1:
@@ -178,6 +230,33 @@ def after_absorb(stats, start_level, end_level):
     now = {k: stats[k] * (b[k] / a[k]) for k in ("hp", "atk", "aspd")}
     now["hp"] = floor(now["hp"] + 0.5)
     return now
+
+
+BULK_ORDER = ("normal", "advanced", "special", "rare", "legendary", "prism")
+
+
+def bulk_order(units, selected=0):
+    """Unit 1 is the receiving actor. Inputs are the tested synthetic positions."""
+    a = units[0]
+    def key(i):
+        u = units[i-1]
+        d = (u["x"]-a["x"])**2+(u["y"]-a["y"])**2
+        return BULK_ORDER.index(u["grade"]), u["rank"], i != selected, d, u["index"]
+    return sorted((i for i, u in enumerate(units, 1) if i != 1 and not u["absorbLocked"]), key=key)
+
+
+def bulk_schedule(n, dt=1/60):
+    """Fixed clock for the held action, excluding cancellation."""
+    if not 0 < dt <= .28 or n < 0:
+        raise ValueError("Use a nonnegative count and a time step up to 0.28 seconds")
+    tick, step, wait = 0, .5, .45
+    for i in range(1, n+1):
+        while wait > 0:
+            tick += 1
+            wait -= dt
+        wait += step
+        step = max(.28, step*.92)
+        yield dict(tick=tick, hold=dict(taken=i, wait=wait, step=step))
 
 
 def absorb_gain(level, held_levels=(), lunchbox=0, converted_grade=None):

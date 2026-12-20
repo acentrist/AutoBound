@@ -140,9 +140,9 @@ def _prepared(weights, target, favorite, ban, spore, joker, forced, release):
 def forecast(weights, ids, target="W", ban="A", *, aligned=False, released=False, blast=False):
     """A W41 first spin. Require Seal. Condition on whether a previous Blast marked the target."""
     ids = set(ids)
-    if "15" not in ids or ids - set("04 07 12 13 14 15 19 22 27 36 39 45".split()) or len(ids) > 8:
+    if "15" not in ids or ids - set("04 07 12 13 14 15 19 22 27 36 39 41 45".split()) or len(ids) > 8:
         raise ValueError("Use a modeled set of up to eight cores with Bloodline Seal")
-    if "45" in ids and ids.intersection({"36", "39"}):
+    if ids.intersection({"41", "45"}) and ids.intersection({"36", "39"}):
         raise ValueError("Cannot combine Blast-only and Nudge-only cores")
     if target not in weights or (ban and ban not in weights) or target == ban:
         raise ValueError("Use a valid target and optional distinct ban")
@@ -163,7 +163,7 @@ def forecast(weights, ids, target="W", ban="A", *, aligned=False, released=False
     # Treat edge opportunities times incoming mass only as a Nudge estimate.
     incoming = weights[target] if released else prob[target]
     below = (1+2*incoming)/3 if "39" in ids else incoming
-    out["estimated_nudge"] = 0.0 if "45" in ids else (
+    out["estimated_nudge"] = 0.0 if ids.intersection({"41", "45"}) else (
         out["bottom_miss"]*below + out["top_miss"]*incoming*("36" in ids))
     return out
 
@@ -185,10 +185,25 @@ def compare(d, catalog):
     return table
 
 
+def prior_blast(p, joker):
+    """Disjoint opportunities under independent cell draws on the previous board.
+
+    The first event requires at least two target symbols. The second requires
+    exactly one, in the first position of a row with another ordinary symbol,
+    or after one Joker with an ordinary third cell. Ignore any action budget.
+    """
+    if not 0 <= p <= 1 or not 0 <= joker <= 1-p:
+        raise ValueError("Invalid previous-board probabilities")
+    other = 1-p-joker
+    pair = 1-(1-p)**9-9*p*(1-p)**8
+    row = 3*p*other*(other+3*joker)*(1-p)**6
+    return max(0, pair), row
+
+
 def loadouts(catalog):
     """Conditional eight-slot screen. Compare expected target steps and possible X2 units separately."""
     weights = catalog["constants"]["slot"]["symbolWeights"]
-    pools = {"blast": "04 07 12 13 14 15 19 22 27 45", "nudge": "04 07 12 13 14 15 19 22 27 36 39"}
+    pools = {"blast": "04 07 12 13 14 15 19 22 27 41 45", "nudge": "04 07 12 13 14 15 19 22 27 36 39"}
     out = {}
     # W/A/S, M/H and D are distinct ordinary weight classes.
     for target in ("W", "M", "D"):
@@ -201,8 +216,11 @@ def loadouts(catalog):
                 chance = .015*("13" in ids)+.02*("22" in ids)
                 prev = (weights[target]+.05*("12" in ids))*(1-chance)
                 # W40 last spin without a forced Joker, without a ban or an extra Torch.
-                available = 1-(1-prev)**9-9*prev*(1-prev)**8 if "45" in ids else 0
-                cases = dict(bet=200 if double else 0, prior_pair=available)
+                pair, extra = prior_blast(prev, chance)
+                row = extra if "41" in ids else 0.0
+                available = (pair+row) if "45" in ids else 0.0
+                cases = dict(bet=200 if double else 0, prior_pair=pair,
+                             extra_row=row, spore_available=available)
                 for aligned in (False, True):
                     for release in (False, True):
                         name = ("aligned" if aligned else "ordinary")+("_released" if release else "_held")

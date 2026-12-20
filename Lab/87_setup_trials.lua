@@ -60,16 +60,29 @@ local function playSetup(set,cfg,out)
   addCount(out.targetCount,tostring(count))
   local eligible=M.blastable(s.grid,target)
   if eligible then out.eligible=out.eligible+1 end
+  local hotRow
+  if not eligible and cfg.chili and count==1 then
+    for i=1,3 do
+      local part=code:sub(3*i-2,3*i)
+      if part:match("[^J]")==target and M.blastableRow(s.grid,i) then
+        hotRow=i
+        out.extraRows=out.extraRows+1
+        K.hot_chili.setArmed(true,41)
+        break
+      end
+    end
+  end
   local blast=false
-  if eligible and cfg.spore then
+  if (eligible or hotRow) and cfg.spore then
     s.onBlastComplete=function(v,success,extra)
       local event=extra.blastEvent
       assert(event.waveId==41 and event.resolved)
       out.blasts=out.blasts+1
+      if hotRow then out.rowBlasts=out.rowBlasts+1 end
       blast=true
       if settleWin(s,event.newRewardWinningLines,target) then out.blastStep=out.blastStep+1 end
     end
-    local ok,why=s:startBlast(target,{waveId=41})
+    local ok,why=s:startBlast(target,{waveId=41,row=hotRow})
     if ok then
       for tick=1,40 do s:update(.1)end
       assert(blast)
@@ -77,6 +90,7 @@ local function playSetup(set,cfg,out)
       addCount(out.declined,why or "unknown")
     end
   end
+  if hotRow then K.hot_chili.consume(41) end
   local before=gridString(s.grid)
   local ctx=spinFixture(s,ui,41,cfg.second and 2 or 1)
   ctx.isPaidSpin=false
@@ -134,14 +148,14 @@ local function playSetup(set,cfg,out)
 end
 local function policyTrials(ids,n,second,released,offset,target)
   local cfg={ids={},offset=offset,target=target or "W",double=ids:find("07")~=nil,spore=ids:find("45")~=nil,second=second,torch=ids:find("27")~=nil,
-             reverse=ids:find("36")~=nil,released=released}
+             chili=ids:find("41")~=nil,reverse=ids:find("36")~=nil,released=released}
   for id in ids:gmatch("%S+")do cfg.ids[#cfg.ids+1]=id end
   return inMachine(cfg.spore and "blast" or "nudge",function(set)
     local function group()
       return {n=0,wins=0,direct=0,reroll=0,torches=0,attempts=0,nudges=0,assisted=0,total=0,traces={}}
     end
     local out={config=cfg,trials=n,eligible=0,bans={},jokers={},targetCount={},setupWins=0,setupStep=0,
-               setupTorch=0,blasts=0,blastStep=0,declined={},applied=0,banIssues=0,
+               setupTorch=0,extraRows=0,rowBlasts=0,blasts=0,blastStep=0,declined={},applied=0,banIssues=0,
                active=group(),fallback=group()}
     for i=1,n do playSetup(set,cfg,out)end
     return out
@@ -173,5 +187,14 @@ suites.setup_trials=function()
   test("reverseAligned","04 07 12 14 15 19 27 36",false,false,4)
   test("retainedM",blast,false,false,0,"M")
   test("retainedD",blast,false,false,0,"D")
+  local hot="04 07 12 15 19 27 41 45"
+  local freeHot="04 12 15 19 22 27 41 45"
+  for _,sym in ipairs({"W","M","D"})do
+    test("hot"..sym,hot,false,false,0,sym)
+    test("freeHot"..sym,freeHot,false,false,0,sym)
+    test("hotReleased"..sym,hot,false,true,0,sym)
+  end
+  test("hotAligned","04 07 12 14 15 19 41 45",false,false,4)
+  test("freeHotAligned","04 12 14 15 19 27 41 45",false,false,4)
   return o
 end

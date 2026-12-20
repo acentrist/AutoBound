@@ -22,6 +22,7 @@ import interactions
 import query
 import screens
 import wheel
+import wave_events
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = set("""
@@ -37,18 +38,22 @@ REQUIRED = set("""
     blast_actions setup_trials correction_patterns correction_weights luck_state
     quest_events quest_roster quest_battles quest_boards quest_windows quest_balance stone_locks stone_spins
     combat_controls item_combat trait_combat
-    torch_geometry forced_layouts
+    torch_geometry forced_layouts hot_rows mirror_fill nudge_preview
+    upgrade_tree quest_room mass_order mass_sequence breach_upgrades
+    breach_counts breach_flags empty_roster consecutive_breaches
+    core_capacity sudden_death wave_ledger wave_results wave_entry overtime overtime_hits
     awakening_combat gear_levels spore_weights clover_cells
     extra_patterns golden_claims repeat_wins echo_usage spin_economy rescue_patterns swap_actions
     respin_actions loss_order hammer_stops nudge_effects
     grade_pity note_alignment selection_rules spin_trials spore_trials torch_trials
 """.split())
-OBSERVATIONS = {"wave_samples", "endless_samples", "door_samples", "combat_samples",
+OBSERVATIONS = {"breach_counts", "breach_flags", "empty_roster", "consecutive_breaches",
+                "wave_entry", "sudden_death", "overtime_hits", "wave_samples", "endless_samples", "door_samples", "combat_samples",
                 "conditional_samples", "jackpot_nudge", "peddler_samples", "core_positions", "hit_traces",
                 "spin_trials", "spore_trials", "torch_trials", "trial_rates",
                 "shop_draws", "core_draws", "imprint_combat", "boss_combat", "miracle",
                 "combat_controls", "item_combat", "trait_combat", "equipment_observations",
-                "forced_layouts", "layout_diagnostics",
+                "forced_layouts", "layout_diagnostics", "mirror_fill", "nudge_preview",
                 "awakening_combat", "awakening_observations", "torch_comparison",
                 "imprint_observations", "shade_trials", "blast_actions", "setup_trials", "shade_hits", "quest_deals",
                 "clover_samples", "stone_spins", "respin_actions", "hammer_stops", "nudge_effects"}
@@ -308,6 +313,7 @@ def audit(data, catalog):
     encounters.validate(c, data, catalog)
     interactions.validate(c, data, catalog)
     wheel.validate(c, data)
+    wave_events.validate(c, data)
     screens.validate_awakenings(c, data, catalog)
     screens.validate_loadouts(c, data, catalog)
     query.check(c, data["reference"], data, catalog)
@@ -433,7 +439,7 @@ def publish(raw_path, catalog_dir, out, previous=None):
                 f"Wrong Lab sources for this catalog: {name}")
     meta.update(app_id=4459590, steam_build=build, catalog=catalog_dir.name,
                 catalog_sha256=source["sha256"], raw_sha256=sha, lab=fingerprint,
-                analyzer={p:analyze.digest(HERE/p) for p in ["measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py", "interactions.py", "query.py", "screens.py", "wheel.py"]},
+                analyzer={p:analyze.digest(HERE/p) for p in ["measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py", "interactions.py", "query.py", "screens.py", "wheel.py", "wave_events.py"]},
                 catalog_outputs={k: analyze.digest(catalog_dir/(k+".json")) for k in catalog},
                 observations=sorted(OBSERVATIONS))
     if previous is None:
