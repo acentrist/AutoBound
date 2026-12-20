@@ -154,3 +154,93 @@ def distribution(patterns: dict, weights: dict[str, float], joker: float = 0) ->
         jackpot += mass * shape["jackpots"]
     return dict(joker=joker, represented_boards=boards, lines=lines, jackpot=jackpot,
                 any_win=fsum(lines[1:]), expected_lines=fsum(i * n for i, n in enumerate(lines)))
+
+CONVERT = {"normal": 1, "advanced": 2, "rare": 3, "special": 3, "legendary": 5, "prism": 8}
+BASE_GRADE = {"normal": 0.8, "advanced": 0.15, "rare": 0.045, "legendary": 0.004, "prism": 0.001}
+SYMBOLS = ("W", "A", "S", "M", "H", "D")
+
+
+def after_absorb(stats, start_level, end_level):
+    """Use one rounding operation per accepted transfer. Levels are one-based."""
+    from math import floor
+    if end_level < start_level or start_level < 1:
+        raise ValueError("Absorption levels must be positive and nondecreasing")
+    a, b = growth(start_level - 1), growth(end_level - 1)
+    now = {k: stats[k] * (b[k] / a[k]) for k in ("hp", "atk", "aspd")}
+    now["hp"] = floor(now["hp"] + 0.5)
+    return now
+
+
+def absorb_gain(level, held_levels=(), lunchbox=0, converted_grade=None):
+    """Include a conversion once, outside the preview's totalAbsorbLvGain."""
+    if level < 1 or any(n < 1 or n > 5 for n in held_levels):
+        raise ValueError("Out-of-domain donor")
+    return 1 + level // 3 + sum(held_levels) + lunchbox + (CONVERT[converted_grade] if converted_grade else 0)
+
+
+def payout(grid, line_mask=255, reverse=False):
+    """A fresh jackpot claim with a specified subset of lines in the payout sequence."""
+    wins, jackpot = evaluate(grid)
+    parts = [(i, v) for i, v in wins.items() if line_mask & 2**(i-1)]
+    if reverse:
+        parts.reverse()
+    award = jackpot and any(i <= 5 for i, v in parts)
+    eligible = [n for n, (i, v) in enumerate(parts, 1) if v != "Joker"]
+    return dict(award=award, prism=eligible[-1] if award and eligible else None)
+
+
+def projected(weights, favorite=None, banned=None):
+    """Apply Old Crown's percentage-point increase and optional ordinary-symbol exclusion."""
+    out = dict(weights)
+    if favorite in out:
+        rest = 1 - out[favorite]
+        if rest < 0.05:
+            raise ValueError("Not enough mass for Old Crown")
+        out = {s: p+0.05 if s == favorite else p*(rest-0.05)/rest for s, p in out.items()}
+    if banned in out:
+        out[banned] = 0
+    mass = fsum(out.values())
+    return {s: p / mass for s, p in out.items()}
+
+
+def core_delta(ids, spin):
+    """Modifier differences during a six-paid-spin W41 fixture after a W absorption."""
+    result = {}
+    chance = 0.015 * ("13" in ids) + 0.02 * ("22" in ids)
+    if chance:
+        result["jokerChance"] = chance
+    if spin == 1:
+        if "11" in ids:
+            result["priceDiscount"] = 0.5
+        if "15" in ids:
+            result.update(fixed=3, forced=["W"]*3)
+        if "19" in ids:
+            result["jokers"] = 1
+    if spin % 5 == 0 and "23" in ids:
+        result["golden"] = True
+    if spin % 6 == 0 and "14" in ids:
+        result["jokers"] = 1
+    return result
+
+
+def quest_field(quest, machine, field, value):
+    """Only one input varies from a passing reference. This is not event dispatch."""
+    c = quest["conditions"]
+    bounds = {"units": ("units_min", 1), "rank1": ("rank1", 0), "rank2": ("rank2", 0),
+              "coins": ("gold", 0), "familyCount": ("families", 0), "maxSame": ("same", 0),
+              "hp": ("hp", 0), "recruits": ("recruits", 0)}
+    if field in bounds:
+        key, default = bounds[field]
+        return value >= c.get(key, default)
+    if field == "evenLV":
+        return not c.get("odd") or value == 0
+    if field == "top":
+        return not c.get("relay") or bool(value)
+    if field == "tiers":
+        return value >= len(c.get("synergy", []))
+    if field == "deaths":
+        return value <= c.get("deaths", 10)
+    zero = c.get("zero", [])
+    if isinstance(zero, str):
+        zero = [zero]
+    return field not in [machine if s == "nudge" else s for s in zero] or value == 0

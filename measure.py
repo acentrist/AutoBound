@@ -15,14 +15,20 @@ import tempfile
 
 import analyze
 import rules
+import verification
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = set("""
     waves depths enemies endless_samples branches roster power growth signatures factions
     slot_patterns slot_cases assists luck awakening_trials item_levels core_filters stone_rules
     quest_contexts trait_rolls door_samples
+    combat_samples hit_traces conditional_samples item_opening item_pairs trait_opening
+    awakening_parameters awakening_gate jackpot_payout stone_draws quest_matrix
+    core_spins core_pairs crown_weights bloodline jackpot_nudge jackpot_x2
+    imprint_paths imprint_choices absorb_inputs prism_five absorb_growth absorb_conversion
 """.split())
-OBSERVATIONS = {"wave_samples", "endless_samples", "door_samples"}
+OBSERVATIONS = {"wave_samples", "endless_samples", "door_samples", "combat_samples",
+                "conditional_samples", "jackpot_nudge", "peddler_samples", "core_positions", "hit_traces"}
 
 
 def require(ok, message):
@@ -33,7 +39,14 @@ def require(ok, message):
 def unique(pairs):
     obj = dict(pairs)
     require(len(obj) == len(pairs), "Duplicate JSON field")
+    require("$nonfinite" not in obj, "Non-finite value from Lua")
     return obj
+
+
+def finite(value):
+    number = float(value)
+    require(math.isfinite(number), "JSON number overflow")
+    return number
 
 
 def reject(value):
@@ -46,7 +59,9 @@ def parse(raw: bytes) -> tuple[dict, dict]:
     for line in raw.decode("utf-8").split("\n"):
         if not line:
             continue
-        row = json.loads(line, object_pairs_hook=unique, parse_constant=reject)
+        row = json.loads(line, object_pairs_hook=unique, parse_constant=reject, parse_float=finite)
+        require(isinstance(row, dict) and set(row) == {"name", "data"} and isinstance(row["name"], str),
+                "Invalid record format")
         name = row["name"]
         require(re.fullmatch(r"[a-z0-9_]+", name) and name not in records, "Duplicate or invalid suite")
         data = row["data"]
@@ -56,7 +71,7 @@ def parse(raw: bytes) -> tuple[dict, dict]:
     require(list(records)[:1] == ["meta"] and list(records)[-1:] == ["done"], "Incomplete stream")
     meta = records.pop("meta")
     footer = records.pop("done")
-    require(meta["schema"] == 1 and meta["stage"] == 1, "Wrong schema or stage")
+    require(meta["schema"] == 2 and meta["stage"] == 1, "Wrong schema or stage")
     require(footer["count"] == len(records), "Bad footer count")
     require(set(records) == REQUIRED, f"Missing or new suites: {sorted(REQUIRED ^ records.keys())}")
     require(all(records.values()), "Empty suite")
@@ -266,6 +281,7 @@ def audit(data, catalog):
         test("stone", k+"/mass", sum(row.get("effective", {}).values()) + row.get("special", 0), 1)
     for idx, row in enumerate(data["quest_contexts"]):
         test("quest", idx, sorted(row["available"]), sorted(catalog["quests"]))
+    verification.validate(c, data, catalog)
     return c.report()
 
 
@@ -282,6 +298,35 @@ def normalize(records, catalog):
         form["skills"] = lists(form["skills"])
         form["promotions"] = lists(form["promotions"])
         form["battle"]["skillIds"] = lists(form["battle"]["skillIds"])
+    random_items = {i for i, d in catalog["items_stage1"].items() if d["key"] == "PeddlersPack"}
+    samples = {}
+    for key, value in list(data["item_pairs"].items()):
+        if set(key.split("+")) & random_items:
+            samples[key] = data["item_pairs"].pop(key)
+    for sym, row in data["item_opening"].items():
+        for key in random_items:
+            samples[sym + "/" + key] = row["items"].pop(key)
+    data["peddler_samples"] = samples
+    positions = {}
+    for i, core in data["core_spins"].items():
+        cases = {name: t["modifiers"] for name, t in core["cases"].items()}
+        cases.update({str(n): t for n, t in enumerate(core["sequence"], 1)})
+        for case, spin in cases.items():
+            recorded = {key: spin[key] for key in ["forceCells", "forceJokerCell", "forceJokerCells", "goldenCell"]
+                        if spin.get(key)}
+            if recorded:
+                positions[f"{i}/{case}"] = recorded
+                for key, value in recorded.items():
+                    if isinstance(value, list):
+                        spin[key] = sorted([x.get("symbol", "Joker") for x in value])
+                    else:
+                        spin[key] = True
+    data["core_positions"] = positions
+    # Lua iterates the six weights in hash-table order, which changes the last few bits.
+    # Keep the exact original stream. Round only this derived percentage projection.
+    for cases in data["crown_weights"].values():
+        for row in cases.values():
+            row["projection"] = {k: round(v, 14) for k, v in row["projection"].items()}
     data["audit"] = audit(data, catalog)
     return data
 
@@ -291,7 +336,7 @@ def differences(previous, data):
     if not previous:
         return report
     prior = analyze.read(previous/"manifest.json")
-    require(prior["stage"] == 1 and prior["schema"] == 1 and prior["app_id"] == 4459590,
+    require(prior["stage"] == 1 and prior["schema"] in (1, 2) and prior["app_id"] == 4459590,
             "Incompatible reference")
     for k in sorted(set(prior["files"]) | data.keys()):
         require(re.fullmatch(r"[a-z0-9_]+", k), "Invalid prior suite")
@@ -333,6 +378,7 @@ def publish(raw_path, catalog_dir, out, previous=None):
     for key in ("version", "hotfix", "love"):
         require(meta[key] == source[key], "Catalog/runtime mismatch: " + key)
     require(meta["luajit"] == source["lua"], "LuaJIT mismatch")
+    require(meta.get("catalog_sha256") == source["sha256"], "Catalog and Lab stream are from different captures")
     build = source["steam_build"]
     require(build.isdecimal(), "Non-numeric Steam build")
     data = normalize(records, catalog)
@@ -346,7 +392,7 @@ def publish(raw_path, catalog_dir, out, previous=None):
                 f"Wrong Lab sources for this catalog: {name}")
     meta.update(app_id=4459590, steam_build=build, catalog=catalog_dir.name,
                 catalog_sha256=source["sha256"], raw_sha256=sha, lab=fingerprint,
-                analyzer={p:analyze.digest(HERE/p) for p in ["measure.py", "rules.py", "analyze.py"]},
+                analyzer={p:analyze.digest(HERE/p) for p in ["measure.py", "rules.py", "analyze.py", "verification.py"]},
                 observations=sorted(OBSERVATIONS))
     if previous is None:
         candidates = [m for m in out.glob("mechanics-*/manifest.json") if m.parent != dest]

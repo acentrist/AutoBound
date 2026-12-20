@@ -3,7 +3,11 @@ local function run()
   local function emit(k,val)
     assert(f:write(json({name=k,data=val}),"\n"))
   end
-  emit("meta",{schema=1,stage=1,version=C.VERSION,hotfix=C.HOTFIX,love=love._version,luajit=jit and jit.version})
+  local catalog=assert(io.open(base.."tables.tsv","rb"))
+  local digest=love.data.hash("sha256",assert(catalog:read("*a")))
+  assert(catalog:close())
+  emit("meta",{schema=2,stage=1,version=C.VERSION,hotfix=C.HOTFIX,love=love._version,
+               luajit=jit and jit.version,catalog_sha256=love.data.encode("string","hex",digest)})
   local keys={}
   for k in next,suites do keys[#keys+1]=k end
   table.sort(keys)
