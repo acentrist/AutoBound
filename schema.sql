@@ -1,7 +1,7 @@
 -- AutoBound offline index. Text IDs retain leading zeros and a category.
 -- source_path is relative to the catalog or mechanics snapshot, then a JSON pointer.
 PRAGMA foreign_keys=ON;
-PRAGMA user_version=4;
+PRAGMA user_version=5;
 
 CREATE TABLE metadata (
     key TEXT PRIMARY KEY,
@@ -547,3 +547,53 @@ CREATE VIEW imprint_sources AS
     SELECT i.id,i.name,i.donor_symbol,i.donor_grade,f.name AS base_name,i.tag
     FROM imprint i LEFT JOIN form f
     ON f.rank=1 AND f.symbol=i.donor_symbol AND f.grade=i.donor_grade;
+
+-- Upgrade effects are synthetic one-node sensitivity tests. A tier combination
+-- need not be a legal purchase order. Local scores never contact a server.
+CREATE TABLE upgrade_effect (
+    node TEXT PRIMARY KEY, only_this TEXT, all_except_this TEXT
+);
+CREATE TABLE grade_research (
+    advanced_tier INTEGER, rare_tier INTEGER, legendary_tier INTEGER, prism_tier INTEGER,
+    prism_open INTEGER, normal REAL, advanced REAL, rare REAL, legendary REAL, prism REAL,
+    source_path TEXT UNIQUE, PRIMARY KEY(advanced_tier,rare_tier,legendary_tier,prism_tier)
+);
+CREATE TABLE unlock_probe (
+    profile TEXT, kind TEXT, id TEXT, available INTEGER, forced_roll INTEGER, pack TEXT,
+    source_path TEXT UNIQUE, PRIMARY KEY(profile,kind,id), FOREIGN KEY(kind,id) REFERENCES entity
+);
+CREATE TABLE prism_progress (
+    route TEXT PRIMARY KEY, owner TEXT REFERENCES form(owner), mode TEXT, donors INTEGER, donor_grades TEXT,
+    rank2 INTEGER, rank3 INTEGER, first_pick INTEGER, second_pick INTEGER, third_pick INTEGER,
+    five_level INTEGER, five_rank INTEGER, final_level INTEGER, hp REAL, attack REAL, period REAL,
+    first TEXT, second TEXT, third TEXT, source_path TEXT UNIQUE, UNIQUE(owner,mode),
+    FOREIGN KEY(owner,first,second,third) REFERENCES awakening_path
+);
+CREATE TABLE prism_intake (
+    route TEXT REFERENCES prism_progress, donor_index INTEGER, symbol TEXT, grade TEXT,
+    action TEXT, request TEXT, preview_gain INTEGER, conversion_bonus INTEGER, lunchbox INTEGER,
+    level INTEGER, source_path TEXT UNIQUE, PRIMARY KEY(route,donor_index)
+);
+CREATE TABLE prism_decision (
+    route TEXT REFERENCES prism_progress, decision INTEGER, donor_index INTEGER,
+    level INTEGER, rank_before INTEGER, rank_after INTEGER, awakening_stage INTEGER,
+    offers TEXT, choice TEXT, source_path TEXT UNIQUE, PRIMARY KEY(route,decision),
+    FOREIGN KEY(route,donor_index) REFERENCES prism_intake
+);
+CREATE TABLE door_pool (
+    wave INTEGER PRIMARY KEY REFERENCES wave, depth INTEGER UNIQUE, gold INTEGER, essence INTEGER,
+    picks INTEGER, trials INTEGER, hosts_matched INTEGER, core_shown INTEGER, gold_shown INTEGER,
+    essence_shown INTEGER, fate_shown INTEGER, empty_panel TEXT, unfinished_panel TEXT, source_path TEXT UNIQUE
+);
+CREATE TABLE door_grant (
+    wave INTEGER REFERENCES door_pool, reward TEXT, action TEXT, delay INTEGER, gold_delta INTEGER,
+    essence_delta INTEGER, confirmations INTEGER, held_after INTEGER, delay_after INTEGER, source_path TEXT UNIQUE,
+    PRIMARY KEY(wave,reward,action,delay)
+);
+CREATE TABLE door_fate (
+    wave INTEGER REFERENCES door_pool, panel TEXT, eligible TEXT, roles TEXT, hosts TEXT, completed TEXT,
+    gain INTEGER, source_path TEXT UNIQUE, PRIMARY KEY(wave,panel)
+);
+CREATE TABLE local_score (
+    wave INTEGER REFERENCES wave, progress REAL, value REAL, medal TEXT, PRIMARY KEY(wave,progress)
+);

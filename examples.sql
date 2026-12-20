@@ -188,3 +188,19 @@ SELECT a.seed,a.owner,f.name,a.first,a.second,a.third,a.kills,a.deaths,a.healed,
 FROM field_actor a JOIN form f ON a.owner=f.owner WHERE a.scenario='joint/100/100' ORDER BY a.seed,a.position;
 SELECT seed,enemy,base_hp,initial_hp,final_hp,poison_tick,elites
 FROM field_enemy WHERE scenario='joint/100/100' ORDER BY seed,spawn;
+-- How many donors does one path need? Costs exclude the recipient.
+SELECT mode, donors, donor_grades, rank2, rank3, first_pick, second_pick, third_pick,
+       five_level, five_rank, final_level, hp
+FROM prism_progress WHERE owner='W09' ORDER BY donors, mode;
+
+-- Bonus versus ordinary core choices on a ready or partially spent countdown.
+SELECT * FROM door_grant WHERE reward='core' AND wave IN (40,80)
+ORDER BY wave,action,delay;
+
+-- An unfinished B or A quest changes which rewards can appear.
+SELECT wave, picks, gold, essence, empty_panel, unfinished_panel, core_shown, trials
+FROM door_pool WHERE wave<=100 ORDER BY wave;
+
+-- Hold other cumulative tiers fixed and vary only the Prism research tier.
+SELECT * FROM grade_research WHERE rare_tier=3 AND legendary_tier=3 AND advanced_tier=3
+ORDER BY prism_tier;

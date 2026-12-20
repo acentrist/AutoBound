@@ -49,6 +49,34 @@ class OfflineIndex(unittest.TestCase):
                                   "WHERE item='01' AND is_purchasable_level ORDER BY level)"), "2.0,3.0,4.0")
         self.assertEqual(self.one("SELECT count(*) FROM wave WHERE gatekeeper"), 19)
 
+    def test_progression(self):
+        self.assertEqual(self.one("SELECT count(*) FROM upgrade_effect"), 115)
+        self.assertEqual(self.one("SELECT count(*) FROM grade_research"), 256)
+        self.assertEqual(self.one("SELECT sum(prism_open) FROM grade_research"), 144)
+        self.assertAlmostEqual(self.one("SELECT max(prism) FROM grade_research"), .001)
+        self.assertEqual(self.one("SELECT count(*) FROM unlock_probe WHERE kind='trait' "
+                                  "AND profile='all' AND NOT forced_roll"), 1)
+        self.assertEqual(self.one("SELECT forced_roll FROM unlock_probe WHERE kind='trait' "
+                                  "AND profile='all' AND id='14'"), 0)
+        self.assertEqual(self.one("SELECT available FROM unlock_probe WHERE kind='stone' "
+                                  "AND id='21' AND profile='both'"), 1)
+        self.assertEqual(self.one("SELECT count(*) FROM prism_progress"), 132)
+        self.assertEqual(self.one("SELECT sum(donors) FROM prism_progress"),
+                         self.one("SELECT count(*) FROM prism_intake"))
+        self.assertEqual(self.one("SELECT count(*) FROM prism_decision"), 660)
+        self.assertEqual(self.one("SELECT count(*) FROM prism_progress WHERE mode='default' "
+                                  "AND rank2=15 AND rank3=26 AND first_pick=27 AND third_pick=62"), 12)
+        self.assertEqual(self.one("SELECT count(*) FROM prism_progress WHERE mode='rare' "
+                                  "AND first_pick=rank3 AND donors=44"), 12)
+        self.assertEqual(self.one("SELECT count(*) FROM door_pool"), 97)
+        self.assertEqual(self.one("SELECT count(*) FROM door_grant"), 72)
+        self.assertEqual(self.one("SELECT count(*) FROM door_fate"), 1261)
+        self.assertEqual(self.one("SELECT gain FROM door_fate WHERE wave=80 AND panel='nnn'"), 2)
+        self.assertEqual(self.one("SELECT count(*) FROM door_grant WHERE wave=80 AND delay=0 "
+                                  "AND confirmations=3 AND delay_after=20"), 2)
+        self.assertEqual(self.one("SELECT medal FROM local_score WHERE wave=90 AND progress=0"), "gold")
+        self.assertEqual(self.one("SELECT value FROM local_score WHERE wave=90 AND progress=99"), 9099)
+
     def test_observations(self):
         self.assertEqual(self.one("SELECT count(*) FROM form_screen"), 155)
         self.assertEqual(self.one("SELECT count(*) FROM imprint_screen"), 1020)

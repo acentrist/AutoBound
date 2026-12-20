@@ -1,6 +1,7 @@
 -- Use a local handler with a fixed abstract action. All application/UI hooks are substitutes.
+local decision
 do
-local function decision(reset,env,cfg,driver)
+decision=function(reset,env,cfg,driver)
  local _,b,ui=reset(cfg.ids or {},500,cfg.wave)
  local up=module("ui.upgrade")
  local idle=setmetatable({active=false,enabled=false,mode="idle",phase="idle",state="done",t=0},

@@ -29,6 +29,52 @@ def headings(contents):
     return "\n\n".join(str(x).strip() for x in contents)+"\n"
 
 
+def progression(lab):
+    profiles = lab("research_profiles")
+    doors = lab("door_availability")
+    n = sum(row["n"] for row in doors.values())
+    absent = sum(row["absent"].get("core", 0) for row in doors.values())
+    matching = sum(row["hosts_same"] for row in doors.values())
+    costs = {v["mode"]: v for v in lab("promotion_costs").values() if v["owner"] == "W09"}
+    return [
+        "## Starting resources and roster development",
+        "Each profile uses fresh upgrade flags. The private initializer stops after the resource assignments. "
+        "Starting gold, starting Essence, available spins and free credits have separate fields.",
+        table(["Profile", "Gold", "Essence", "Spin slots", "Free credits", "Redraws", "Ordinary Prism rate"],
+              [(k, *(profiles[k]["start"][f] for f in ("coins", "jungsu", "spinsLeft", "freeSpinCredits",
+                                                      "coreFreeRerollsRemaining")),
+                pct(profiles[k]["probabilities"]["odds"]["prism"])) for k in ("base", "full")]),
+        "An ordinary Prism draw needs both Rare and Prism research in the cumulative tier tests. "
+        "With those gates closed, the stone pack builder moves Prism probability to Legendary. "
+        "The Eclipse Stone enters the S pool when Prism is open. Use `grade_research` and `unlock_probe`.",
+        "### One Phantom from rank 1",
+        "Supply five each of A, W, S, M and D in Normal grade. The first 25 donors fill five imprints. "
+        "The later donors in a grade row convert a different signature. The default and convert controls "
+        "repeat a capped signature. Each Lunchbox row forces its stated variant on every donor. "
+        "The milestone columns count donor transfers. The final state requires both the fifth maxed imprint "
+        "and the third awakening.",
+        table(["Donor plan", "Rank 2", "Rank 3", "First", "Second", "Third", "Total", "Final level", "HP"],
+              [(k, *v["milestones"], v["donors"], v["last_level"], v["hp"]) for k, v in costs.items()]),
+        "The 12 final Prism forms share these milestone counts. No random trait is added at promotion. "
+        "Choices come from real hands with fixed draw indices. The experiment supplies the donors. "
+        "Use `prism_progress`, `prism_intake` and `prism_decision` to inspect any path.",
+        "## Doors and pending quests",
+        f"Each of {len(doors)} depths has 128 paired seeds. With an empty quest panel all {n:,} offers "
+        f"included a core. With unfinished A and B cards, {absent:,} offers ({pct(absent/n)}) omitted it. "
+        f"In {matching:,} pairs the three host combinations stayed the same. Within each pair only the "
+        "quest panel changed. This fixed seed panel describes availability under the two conditions.",
+        table(["After wave", "Gold", "Essence", "Core picks", "Empty panel at seed 42", "Unfinished at seed 42",
+               "Fate completions"],
+              [(r["after_wave"], r["gold"], r["essence"], r["picks"], ", ".join(r["empty"]),
+                ", ".join(r["live"]), r["completed"]) for k, r in doors.items()
+               if int(k) in (1, 2, 3, 4, 5, 6, 7, 8, 11, 97)]),
+        "Each row lists alternatives. A bonus hand adds one to the selection counter even after Skip. "
+        "A positive previous wait resumes after the bonus. A ready ordinary hand survives the bonus. "
+        "Fate completes eligible slots 3 then 2, with up to two completions from depth 5. "
+        "Use `door_pool`, `door_grant` and `door_fate`.",
+    ]
+
+
 def funded(lab):
     d = lab("funded_rates")
     n = sum(v["trials"] for v in d.values())
@@ -749,6 +795,7 @@ def render(lib):
         "These counts measure consistency with the tested cases. They do not prove full coverage of the game.",
         f"Catalog `{meta['catalog']}` · Lab `{lib.folder.name}`. "
         "Each file can be recovered from the matching raw streams and pinned source versions.",
+        *(progression(lab) if "research_profiles" in meta["files"] else []),
         *(acquisition(lab,catalog) if "set_odds" in meta["files"] else []),
         *(longer_paths(lab) if "core_paths" in meta["files"] else []),
         *(market(lab,catalog) if "item_transactions" in meta["files"] else []),

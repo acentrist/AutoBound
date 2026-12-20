@@ -53,6 +53,15 @@ def reference(data, catalog):
             def attach(label, dataset, *indices):
                 ref[label] = pointer("lab", dataset, *indices)
 
+            if kind in {"form", "owner"}:
+                for name, route in data["promotion_costs"].items():
+                    if route["owner"] == (key if kind == "owner" else entry.get("owner")):
+                        attach("route_"+route["mode"], "promotion_costs", name)
+                        if route["mode"] == "default":
+                            attach("growth", "prism_routes", name)
+            if kind in {"trait", "stone"}:
+                for name in data["unlock_effects"]:
+                    attach("profile_"+name, "unlock_effects", name, kind+"s", key)
             if kind in {"form", "owner", "imprint", "item"}:
                 for name, cost in data["formation_costs"].items():
                     if ((kind == "form" and entry.get("owner") in cost["owners"]) or
@@ -65,6 +74,9 @@ def reference(data, catalog):
             if key in catalog["unlock_links"].get(kind, {}):
                 ref["unlock_node"] = pointer("catalog", "unlock_links", kind, key)
             if kind == "upgrade":
+                if key in data["research_profiles"]["names"]:
+                    for context in ("only", "allExcept"):
+                        attach(context, "research_profiles", context, key)
                 for reward, rule in data["upgrade_tree"]["requirements"].items():
                     if key == reward:
                         attach("requirements", "upgrade_tree", "requirements", key)
@@ -262,6 +274,13 @@ def reference(data, catalog):
                     attach("hits", "shade_hits")
             elif kind == "wave":
                 title = "Wave "+key
+                if entry["door"]:
+                    depth = (int(key)-30)//10
+                    attach("doors", "door_availability", str(depth))
+                    attach("panels", "door_seeds", depth-1)
+                    for i, row in enumerate(data["door_fate"]):
+                        if row["d"] == depth:
+                            attach("panel_"+row["case"], "door_fate", i)
                 for group, label in (("formation_rates", "battle"), ("formation_pairs", "comparison"),
                                      ("poison_rules", "poison")):
                     for j, case in data[group].items():
@@ -415,7 +434,7 @@ def deal_request(lib, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=["search", "counts", "formation", "poison", "session", "funded", "scenario", "recovery", "offer", "shop", "bundle",
+    parser.add_argument("kind", choices=["search", "counts", "door", "route", "research", "formation", "poison", "session", "funded", "scenario", "recovery", "offer", "shop", "bundle",
                                          *CATEGORIES], nargs="?", default="counts")
     parser.add_argument("term", nargs="?", default="")
     parser.add_argument("--snapshot", type=Path, help="Path to a mechanics-* folder")
@@ -445,6 +464,37 @@ def main():
             result = [{k: card[k] for k in ("kind", "id", "name", "aliases")} for card in lib.search(args.term)]
         elif args.kind == "counts":
             result = dict(Counter(r["kind"] for r in lib.index.values()))
+        elif args.kind == "research":
+            profiles = lib.load("lab", "research_profiles")
+            term = args.term or "full"
+            if term in profiles["tiers"]:
+                result = profiles["tiers"][term]
+            elif term in profiles["only"]:
+                result = {k: profiles[k][term] for k in ("only", "allExcept")}
+            elif term in ("base", "full"):
+                result = profiles[term]
+            else:
+                raise ValueError("Use base, full, a node ID, or advanced/rare/legendary/prism tiers such as 3/3/3/3")
+        elif args.kind == "door":
+            wave = int(args.term or 40)
+            if not 40 <= wave <= 1000 or wave % 10:
+                raise ValueError("Choose a door after W40, W50, ... W1000")
+            depth = (wave-30)//10
+            result = dict(summary=lib.load("lab", "door_availability")[str(depth)])
+            if args.details:
+                result["seeds"] = lib.load("lab", "door_seeds")[depth-1]
+                result["panels"] = [r for r in lib.load("lab", "door_fate") if r["d"] == depth]
+                result["grants"] = [r for r in lib.load("lab", "door_rewards") if r["config"]["depth"] == depth]
+        elif args.kind == "route":
+            owner, _, mode = (args.term or "W09").partition("/")
+            rows = {key: row for key, row in lib.load("lab", "promotion_costs").items()
+                    if row["owner"] == owner.upper() and (not mode or row["mode"] == mode)}
+            if not rows:
+                raise ValueError("Use a Prism owner ID and optional donor mode such as W09/rare")
+            result = {row["mode"]: dict(row, source=pointer("lab", "prism_routes", k)) for k, row in rows.items()}
+            if args.details:
+                for key, row in rows.items():
+                    result[row["mode"]]["path"] = lib.load("lab", "prism_routes")[key]
         elif args.kind == "formation":
             rates = lib.load("lab", "formation_rates")
             if not args.term:

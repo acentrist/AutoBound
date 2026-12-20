@@ -35,9 +35,11 @@ import core_path
 import transactions
 import formations
 import poison
+import progression
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = set("""
+    research_profiles unlock_effects prism_routes door_rewards door_fate door_seeds wave_scores
     formations poison_pulses
     core_actions shop_actions admitted_cash slot_limits
     core_counts core_eligibility core_bands core_later core_windows core_guarantees shop_bands reroll_prices
@@ -346,6 +348,7 @@ def audit(data, catalog):
     transactions.validate(c, data, catalog)
     poison.validate(c, data, catalog)
     formations.validate(c, data, catalog)
+    progression.validate(c, data, catalog)
     auras.validate(c, data, catalog)
     awakening.validate(c, data, catalog)
     lookup.validate(c, data, catalog)
@@ -425,6 +428,7 @@ def normalize(records, catalog):
     transactions.normalize(data, catalog)
     poison.normalize(data)
     formations.normalize(data)
+    progression.normalize(data)
     data["reference"] = query.reference(data, catalog)
     data["audit"] = audit(data, catalog)
     return data
@@ -520,7 +524,7 @@ def publish(raw_path, catalog_dir, out, previous=None):
                     "measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py",
                     "interactions.py", "query.py", "screens.py", "wheel.py", "wave_events.py", "sessions.py",
                     "auras.py", "lookup.py", "awakening.py", "delivery.py", "budget.py", "offers.py", "assembled.py", "transactions.py",
-                    "formations.py", "poison.py", "core_path.py"]},
+                    "formations.py", "poison.py", "core_path.py", "progression.py"]},
                 catalog_outputs={k: analyze.digest(catalog_dir/(k+".json")) for k in catalog},
                 observations=sorted(OBSERVATIONS))
     if previous is None:

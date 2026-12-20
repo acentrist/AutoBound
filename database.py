@@ -574,6 +574,55 @@ def verify(db, lib):
     return imported
 
 
+def progression(db, lab):
+    profile = lab("research_profiles")
+    for name in profile["names"]:
+        insert(db, "upgrade_effect", name, encode(profile["only"][name]), encode(profile["allExcept"][name]))
+    for key, row in profile["tiers"].items():
+        odds = row["odds"]
+        insert(db, "grade_research", *map(int, key.split("/")), row["prism"],
+               *(odds[k] for k in ("normal", "advanced", "rare", "legendary", "prism")),
+               query.pointer("lab", "research_profiles", "tiers", key))
+    for label, row in lab("unlock_effects").items():
+        for group in ("traits", "stones"):
+            for key, x in row[group].items():
+                insert(db, "unlock_probe", label, group[:-1], key, x.get("unlocked", x.get("available")),
+                       x.get("roll"), encode(x["pack"]) if "pack" in x else None,
+                       query.pointer("lab", "unlock_effects", label, group, key))
+    for name, cost in lab("promotion_costs").items():
+        path = query.pointer("lab", "prism_routes", name)
+        insert(db, "prism_progress", name, cost["owner"], cost["mode"], cost["donors"],
+               encode(cost["grades"]), *cost["milestones"], cost["five_level"], cost["five_rank"],
+               cost["last_level"], cost["hp"], cost["attack"], cost["period"], *cost["choices"], path)
+        raw = lab("prism_routes")[name]
+        for i, step in enumerate(raw["steps"]):
+            insert(db, "prism_intake", name, i+1, step["donor"], step["grade"], step["action"],
+                   step.get("request"), step["preview"], step["bonus"], step["lunch"], step["level"], path+f"/steps/{i}")
+        for j, x in enumerate(raw["picks"]):
+            insert(db, "prism_decision", name, j+1, x["at"], x["after"]["absorbLV"], x["before"]["rank"],
+                   x["after"]["rank"], x["after"]["awake"], encode(x["offer"]), x["choice"], path+f"/picks/{j}")
+    for d, row in lab("door_availability").items():
+        insert(db, "door_pool", row["after_wave"], row["depth"], row["gold"], row["essence"], row["picks"],
+               row["n"], row["hosts_same"], *(row["shown"].get(k, 0) for k in ("core", "gold", "essence", "fate")),
+               encode(row["empty"]), encode(row["live"]), query.pointer("lab", "door_seeds", int(d)-1))
+    for i, row in enumerate(lab("door_rewards")):
+        cfg = row["config"]
+        first, last = row["steps"][0], row["steps"][-1]
+        insert(db, "door_grant", cfg["wave"]-1, cfg["reward"], cfg["action"], cfg["wait"],
+               last["gold"]-first["gold"], last["essence"]-first["essence"], last["n"]-first["n"],
+               last["held"], last["t"]["spinCountdown"], query.pointer("lab", "door_rewards", i))
+    for i, row in enumerate(lab("door_fate")):
+        before = row["before"]
+        after = row.get("after", before)
+        done = [k for k, v in after["quests"].items() if v["completed"] and not before["quests"][k]["completed"]]
+        insert(db, "door_fate", 30+10*row["d"], row["case"], encode(list(before["hand"])),
+               encode(row["roles"]), encode(row["hosts"]), encode(sorted(done)),
+               after["ready"]-before["ready"], query.pointer("lab", "door_fate", i))
+    for row in lab("wave_scores"):
+        for line in row["lines"]:
+            insert(db, "local_score", row["wave"], line["pct"], line["score"], row.get("medal"))
+
+
 def build(db, lib):
     db.executescript((HERE/"schema.sql").read_text(encoding="utf-8"))
     with db:
@@ -591,6 +640,8 @@ def build(db, lib):
             effects(db, lab)
         economy(db, lab, cat)
         waves(db, lab)
+        if "research_profiles" in lib.meta["files"]:
+            progression(db, lab)
         slots(db, lab)
         if "session_rates" in lib.meta["files"]:
             sessions(db, lab)

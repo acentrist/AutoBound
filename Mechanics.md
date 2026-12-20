@@ -11,6 +11,19 @@
 
 Use `python -B -X utf8 query.py form W09 --details` to see links and evidence. File stems below refer to JSON files in the matching catalog or mechanics directory. Use `examples.sql` with the SQLite index. The original two streams are the source of every snapshot.
 
+## Initial resources and unlocks
+
+[Private upgrade profiles](Lab/86_profile.lua) supply fresh flags for 115 node names. Each getter runs with all flags off, all on, only one on and all except one on. An empty difference means that none of the selected queries changed under that intervention. These are sensitivity tests. They do not establish a legal order for buying the nodes. A private restart function stops immediately after its economy assignments. All later callbacks and persistence operations are outside that fixture.
+
+| Profile | Gold | Essence | Available spins | Free spin credits | Redraw tokens | Extra roster slots | Extra inventory slots |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Base | 450 | 0 | 6 | 0 | 0 | 0 | 0 |
+| All flags | 550 | 2 | 6 | 0 | 2 | 3 | 2 |
+
+* The 256 cumulative tier combinations vary Advanced, Rare, Legendary and Prism independently in the full edition. With no Rare research, Advanced chance follows 0%, 5%, 10%, 15%. Higher grades stay at zero. With Rare active, Advanced stays at 15%. Rare takes 2%, 3%, 4.5%. Legendary tiers 0–3 give 0%, 0.1%, 0.2%, 0.4%. Prism tiers 0–3 give 0%, 0.02%, 0.05%, 0.1%. Normal receives the remainder. Grade pity and forced summons have separate tests.
+* Stone system access, grade access and a particular pack's availability have separate gates. Opening Rare and Prism together admits Eclipse to the S pool. Disabling either redirects Prism probability in a constructed pack to Legendary. This also applies to a forced pack that could not be dealt. See `unlock_probe` and `grade_research`.
+* With all flags on, the direct trait roll still rejects 14. Its definition starts locked and has no corresponding unlock node. The sandbox bypass admits it. The direct roll is a gate test and does not establish which options appear in a particular promotion hand.
+
 ## 1. Slots and recruitment
 
 ### Evaluation and payment
@@ -141,6 +154,20 @@ All 12 Prism endpoints accepted five different level-5 imprints in the 25-base-d
 
 The power query uses `r = rate/(1+0.08×rate)`, where rate is attacks per second. For the nonnegative domain in `power` the score is `100 × (HP/70)^0.6 × (ATK/9)^0.7 × (r/1.5)^1.1`. The separate simple power query returns `sqrt(HP × ATK × r)`. The score omits many contextual effects.
 
+### Continuous promotion path
+
+[Rank 1 to battle](Lab/88_prism_routes.lua) keeps the recipient through each absorption, the installed private promotion handler, three awakening choices and battle admission. The first 25 Normal donors arrive five each in A, W, S, M, D order. The base supplies only the chosen class, without an extra promotion trait. Each later awakening takes the first card of a bounded test hand. All 12 endpoints passed the same milestone tests. Counts below include the first 25 and exclude the recipient.
+
+| After the first 25 | Rank 2 | Rank 3 | First awakening | Second | Third | Final level |
+|---|---:|---:|---:|---:|---:|---:|
+| Repeat a maxed A or convert Normal H | 15 | 26 | 27 | 42 | 62 | 100 |
+| Convert Advanced H | 15 | 26 | 27 | 37 | 50 | 101 |
+| Convert Rare H or Joker Special | 15 | 26 | 26 | 34 | 44 | 102 |
+| Convert Legendary H | 15 | 26 | 26 | 31 | 38 | 104 |
+| Convert Prism H | 15 | 26 | 26 | 29 | 34 | 107 |
+
+Repeating a maxed signature with no explicit action and requesting conversion produced equal results. The preview's base gain excludes the subsequent conversion bonus. Converting Rare at level 26 raises the unit to 30 in one transfer. The class choice comes first, then the awakening. Converting nine Prisms saves 28 bodies compared with the default path, at a high cost in rare units. The three Lunchbox controls force the same trait on **every** donor, including the initial 25. With +3 each, 25 transfers reach 101. These deliberately favorable inputs measure sensitivity to access. See `prism_progress`, `prism_intake` and `prism_decision`.
+
 ### Awakening
 
 `awakening_trials` and `awakening_gate` show choices at levels 30, 60 and 100. In the tested state a pending choice blocked battle entry. `awakening_parameters` covers 699 owner and first-candidate pairs across 62 owners and 177 distinct candidates. Each first choice was followed to stages 2 and 3 with deterministic additional choices. The first ability's level tracked the stage. This yields 2,097 parameter rows.
@@ -218,7 +245,7 @@ The [detached choice handler](Lab/89_reroll_prices.lua) receives abstract action
 
 ### Economy and eligibility
 
-The constants and initial setup include free credits. In the isolated Endless wave-end callback the six spin slots reopen, paid count returns to zero, price resets to 100 with step 50, and a pre-existing free credit count survives unchanged. Zero remaining credits stayed zero. Other initialization and core effects can still supply credits. `spin_economy` covers individual core actions such as saving, resetting, collecting and consuming charges.
+The constants list `freePerWave=3`. The private initializers gave zero free credits. In the isolated Endless wave-end callback the six spin slots reopen, paid count returns to zero, price resets to 100 with step 50, and a pre-existing free credit count survives unchanged. Zero remaining credits stayed zero. Other events can still supply credits. `spin_economy` covers individual core actions such as saving, resetting, collecting and consuming charges.
 
 The 237 [wave-end cases](Lab/86_wave_budget.lua) separate a 400 gold grant from a second award. Add nonnegative floored loot and the following amounts. The tests supply time and ally deaths directly. Round a nonnegative number with `floor(x + 0.5)`.
 
@@ -339,6 +366,14 @@ poison scale        = 1.036^(-max(w-150,0))
 ```
 
 The strength query also includes attack speed. Boss weight, enemy base definitions, elites and in-battle effects remain separate inputs. `rules.wave` and `rules.depth` implement the measured functions.
+
+### Door selection and confirmation
+
+[Door cases](Lab/90_doors.lua) test the 97 doors after W40 through W1000. W40 means depth 1. Each offer contains three alternatives. At depth d a Gold reward adds `900 + 300d` and Essence adds `6 + 2d`. The Core reward gives one hand through d=4 and two from d=5. Every accepted hand or Skip increments selection order once. A bonus that interrupted a positive countdown returns to the outstanding wait. At zero, the ordinary hand is also pending. The fixture that started with four prior choices and zero wait at W80 requested hands five, six and seven, then reset to 20. The hands use fixed card payloads to isolate scheduling from the deal odds.
+
+* The empty quest panel allowed Gold, Core and Essence on all 12,416 depth and seed pairs. With live A and B quests the same pairs included 3,107 offers without a Core door. All paired body and gear sequences matched. These inputs use seeds 1–128 with no prior decisions. This frequency describes the fixed grid. A particular run can depart from it.
+* The 1,261 panel cases use a fixed seed of 42. The C19, B02, A02 quest assignments are explicit inputs. Status letters in `door_fate.panel` mean unfinished (n), completed (y), failed (f), purchased (b), occupied (o) or absent (-). Eligible slots are 3 then 2. Unfinished C alone did not enable Fate. Fate set the selected target progress to its goal. It completed both eligible quests when available from d=5. The stone still has to be used. At W40 on this seed, adding both eligible cards replaced Gold/Core/Essence with Core/Essence/Fate.
+* The score query returned `100 × wave + pct`. A private medal function reads a supplied stage-one result. Bronze begins at W50, Silver at W70, Gold at W90 and Abyss at W110. The query does not establish remote scoring, tie breaks or acceptance of a score.
 
 ### Entry, progress and defeat
 
