@@ -204,3 +204,26 @@ FROM door_pool WHERE wave<=100 ORDER BY wave;
 -- Hold other cumulative tiers fixed and vary only the Prism research tier.
 SELECT * FROM grade_research WHERE rare_tier=3 AND legendary_tier=3 AND advanced_tier=3
 ORDER BY prism_tier;
+
+-- A changed runtime setting can precede the first hit. Requests and observed
+-- HP / shields stay in separate metrics. Use both controls for S12.
+SELECT owner, candidate, channel, metric, control, selected, delta
+FROM awakening_change
+WHERE (candidate = 'D06' AND owner = 'D01' AND metric IN ('sum500','single500','changed499'))
+   OR (candidate IN ('A23','A24','D19','M27','M28','S12') AND
+       metric IN ('strikes','revivalShield','delay','maxHP','fireball','firstRequest'))
+ORDER BY candidate, owner, channel, metric;
+
+SELECT count(*) AS candidates, sum(owners) AS owner_choices, sum(contrasted) AS with_observed_change
+FROM awakening_coverage;
+
+-- Review the target and damage changes in the controlled skill executions.
+SELECT owner,candidate,metric,control,selected FROM awakening_change WHERE channel='delivery'
+  AND metric IN ('firstDamage','firstTarget','healing','heals','slots','ratio','copies','members',
+                 'shared','swords','wards','charge','aspd','cage','duration','hits','refilledBy123')
+ORDER BY candidate,metric;
+
+-- A20. Each + is a connected projectile and each - is a miss.
+SELECT * FROM rain_pair ORDER BY near,immune,spacing,released;
+SELECT scene,arm,arrow,initial,final,aim,landing,knocked,struck,start_x,end_x
+FROM rain_arrow WHERE scene='3/false/6/released' ORDER BY arm,arrow;

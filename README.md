@@ -18,6 +18,12 @@ python -B -X utf8 query.py offer 15 --base-pool
 python -B -X utf8 query.py bundle 04,07,12,14,15,27,41,45 --machine blast --guarantees 2 --rate-up 14 15
 python -B -X utf8 query.py shop 01,11 --wave 21 --held 02 03 --essence 3
 python -B -X utf8 query.py form W09
+python -B -X utf8 query.py route W09/rare --details
+python -B -X utf8 query.py research 3/3/3/3
+python -B -X utf8 query.py door 80
+python -B -X utf8 query.py response D01/D06 --details
+python -B -X utf8 query.py response A20
+python -B -X utf8 query.py rain 3/false/6/released --details
 python -B -X utf8 query.py funded torchReverse
 python -B -X utf8 query.py funded hotClock --details
 python -B -X utf8 query.py session torchReverse
@@ -34,6 +40,7 @@ Use [the SQL examples](examples.sql) with the generated database. `query.py` che
 * Use `funded_session`, `funded_charge`, `funded_price` and `funded_grant` for the 500-gold W41 setups. Each detected target jackpot completes the payout to a test roster. The charges include X2. Prior setup costs in W40 are recorded separately.
 * Use `spin_session` and `session_rates.json` for comparisons with the installed spin and settlement callbacks. The reconstructed eight-core configuration labeled `reference` is one candidate. A matched donor and sufficient gold are provided inputs. Compare spin number, Torn Note alignment, bet and target before interpreting a percentage.
 * Use `setup` and `opening_model` for component tests. They include hypothetical cases such as a carried Blast before the first spin. The game blocked this action during callback testing.
+* Use `awakening_coverage`, `awakening_change`, `rain_pair` and `rain_arrow` for the Stage 1 first-choice comparisons. The `response` command accepts a candidate ID or an owner/candidate pair. `rain` compares targets and impacts on Focused Barrage by nearby enemy count, knockback immunity, spacing and motion.
 * Use `prism`, `imprint_sources`, `aura_pair`, `revival_chain` and `awakening_screen` for the full final forms, imprint stacking rules, returns and conditional combat observations. The branch identity and its donor signature describe different properties.
 
 ## What is here

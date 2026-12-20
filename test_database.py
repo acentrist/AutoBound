@@ -99,6 +99,35 @@ class OfflineIndex(unittest.TestCase):
             self.assertEqual({r[0] for r in self.db.execute("SELECT core FROM setup_core WHERE scenario=?", (k,))},
                              set(x["ids"]))
 
+    def test_awakening_contrasts(self):
+        self.assertEqual(self.one("SELECT count(*) FROM awakening_response"), 699)
+        self.assertEqual(self.one("SELECT count(*) FROM awakening_coverage"), 177)
+        self.assertEqual(self.one("SELECT sum(contrasted) FROM awakening_coverage"), 699)
+        self.assertEqual(self.one("SELECT sum(changes) FROM awakening_response"),
+                         self.one("SELECT count(*) FROM awakening_change"))
+        self.assertEqual(self.one("SELECT selected FROM awakening_change WHERE candidate='M27' "
+                                  "AND channel='native' AND metric='maxHP'"), 1170)
+        self.assertEqual(self.one("SELECT count(DISTINCT owner) FROM awakening_change WHERE candidate='S12' "
+                                  "AND selected=8 AND metric='firstRequest'"), 9)
+        self.assertEqual(self.one("SELECT count(*) FROM awakening_change WHERE selected_type='boolean' "
+                                  "AND delta IS NOT NULL"), 0)
+        for owner, path, probe in self.db.execute("SELECT owner,prepared_path,probe_path FROM awakening_response"):
+            self.assertEqual(query.resolve(path, self.lib.load)["selected"]["actor"], owner)
+            self.assertFalse(query.resolve(probe, self.lib.load)["control"]["hit"])
+
+    def test_cast_evidence(self):
+        self.assertEqual(self.one("SELECT count(*) FROM awakening_response WHERE delivery_path IS NOT NULL"), 22)
+        self.assertEqual(self.one("SELECT count(DISTINCT candidate) FROM awakening_change WHERE channel='delivery'"), 22)
+        self.assertEqual(self.one("SELECT count(*) FROM rain_pair"), 24)
+        self.assertEqual(self.one("SELECT count(*) FROM rain_arrow"), 240)
+        self.assertEqual(self.one("SELECT sum(strikes) FROM rain_cast"), self.one("SELECT sum(struck) FROM rain_arrow"))
+        self.assertEqual(self.one("SELECT selected_damage FROM rain_pair WHERE scene='1/true/6/fixed'"), 325)
+        self.assertEqual(self.one("SELECT selected_damage FROM rain_pair WHERE scene='1/false/6/fixed'"), 65)
+        for damage, path in self.db.execute("SELECT damage,path FROM rain_cast"):
+            self.assertEqual(query.resolve(path, self.lib.load)["sum"], damage)
+        for owner, path in self.db.execute("SELECT owner,delivery_path FROM awakening_response WHERE delivery_path IS NOT NULL"):
+            self.assertEqual(query.resolve(path, self.lib.load)["control"]["owner"], owner)
+
     def test_choices_and_payouts(self):
         self.assertEqual(self.one("SELECT count(*) FROM awakening_path"), 68838)
         self.assertEqual(self.one("SELECT count(*) FROM awakening_sets"), 11473)

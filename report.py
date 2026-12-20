@@ -406,7 +406,7 @@ def choices(lab):
     changed = {k: sum(bool(x) for x in v["changes"].values()) for k, v in references.items()
                if v.get("changes") and any(v["changes"].values())}
     extra = [
-        f"In {sum(changed.values()):,} pairs across {len(changed)} candidates, a selected metric differed "
+        f"In the post-admission probe alone, {sum(changed.values()):,} pairs across {len(changed)} candidates showed a difference "
         "from its control. These are isolated stage-one responses to specific stimuli. The control clears "
         "the selection after setup. Some outcomes use random draws or changing positions. A difference "
         "alone does not establish the chance of a trigger or a benefit to the entire team.",
@@ -442,11 +442,77 @@ def choices(lab):
         f"Of {len(methods):,} indexed Lua methods, {tagged:,} contain at least one known ID or "
         "runtime name. See `method_reference` for direct matches. Shared labels can refer to several "
         "entities. Local helper functions and computed IDs may be absent.",
-        "Across all included battle and effect tests, no owner lookup was observed in "
+        "In the original screens, range tests and post-admission probes, no owner lookup was observed in "
         f"{sum(len(v['no_lookups']) for v in offenders.values())} pairs across {len(offenders)} candidates. "
         "A lookup counts a query about a selected effect. It gives no direct evidence that the effect "
         "changed a stat, prevented damage or led to a win. See `awakening_lookups` and `awakening_range`.",
         *extra,
+    ]
+
+
+def responses(lab):
+    records = lab("awakening_deltas")
+    owners = {v["owner"]: v["name_en"] for v in lab("forms").values() if v.get("owner")}
+    total = sum(v["pairs"] for v in records.values())
+    changed = sum(v["changed"] for v in records.values())
+    other = sum(bool(r["changes"].keys()-{"prepared"}) for v in records.values() for r in v["owners"].values())
+    rows = []
+    preferred = {
+        "A01": "ground_100", "A02": "ground_45", "A07": "aimRange", "A20": "hits",
+        "A21": "fall", "A23": "strikes", "D01": "series2", "D06": "sum500", "D14": "squared45",
+        "H14": "wings6", "H16": "targets", "H18": "charge", "H21": "flurry", "H23": "healing",
+        "J08": "redirectPower", "J15": "originalShield", "M33": "copies", "M34": "beganOnFirstUpdate",
+        "M35": "refilledBy123", "S16": "block3", "W04": "hitAt40", "W11": "guardAt40",
+        "W13": "protection", "W19": "shared",
+    }
+
+    def fmt(x):
+        if x is None:
+            return "absent"
+        if type(x) is float:
+            return f"{x:.6g}"
+        return str(x)
+
+    for code, rec in sorted(records.items()):
+        owner = next((k for k, r in sorted(rec["owners"].items()) if r["changed"]), None)
+        metrics = rec["owners"][owner]["changes"] if owner else {}
+        channels = ["delivery", "native", "diagonal", "contact", "probe", "prepared"]
+        fields = [preferred.get(code), "firstRequest", "firstDamage", "projectile", "shieldEnd", "markDamage",
+                  "eventSpell", "summonHit", "relayHP", "basic_100", "releaseHit", "firstBurst"]
+        flat = [(s, f, metrics[s][f]) for s in channels if s in metrics for f in sorted(metrics[s])]
+        s, metric, obs = min(flat, key=lambda t: (fields.index(t[1]) if t[1] in fields else len(fields),
+                                                  channels.index(t[0])), default=("—", "—", {}))
+        rows.append((code, rec["name"], f"{rec['changed']}/{rec['pairs']}",
+                     f"{owner} · {owners[owner]}" if owner else "—", s, metric,
+                     fmt(obs.get("control")), fmt(obs.get("selected")), rec["first"]))
+    casts = lab("arrow_conditions")
+    rain = []
+    for name, x in sorted(casts.items(), key=lambda p: tuple(p[1][k] for k in ("near", "immune", "spacing", "released"))):
+        a, b = x["control"], x["selected"]
+        rain.append((name, a["connection"], b["connection"], a["damage"], b["damage"], x["difference"]))
+    return [
+        "## First awakening by candidate",
+        f"Across {len(records)} candidates, **{changed}/{total}** owner and choice pairs changed at least "
+        f"one field. {other} pairs had a difference outside skill configuration. The last column gives "
+        "the level 1 game description. Each row highlights one measured contrast for one owner. "
+        "An effect can raise one value and lower another. Use `query.py response A07/A20 --details` "
+        "or the `awakening_change` table for all changes and each arm of a pair.",
+        "The probe removes the choice after setup. For the other comparisons, the control clears it on "
+        "a bound actor before skill preparation or its first tracked lookup. Prepared fields come from "
+        "the skill configuration. Contact fields come from controlled conditions, including constructed "
+        "skill states and outgoing requests. Native and diagonal record attacks under two placements. "
+        "Delivery tests follow 22 skills through targeting, timing or execution using supplied readiness, "
+        "vacant slots or stored damage where stated. These tests do not estimate trigger rates or win rates.",
+        "### Focused Barrage (A07 / A20)",
+        "The scene key gives nearby enemies, knockback immunity, spacing and movement. The shooter has "
+        "100 ATK. Enemy actions are held until the projectile starts updating. Fixed tests reapply positions "
+        "and HP on every tick. Released tests allow nearby enemies to move after launch. Each + is a "
+        "registered strike and each - is a miss. The table totals damage callbacks on one cast per arm. "
+        "Use `query.py rain 3/false/6/released --details` for the initial and final targets, aim ticks and landing ticks.",
+        table(["Scene", "Control hits", "A20 hits", "Control", "A20", "Difference"], rain),
+        "### Representative contrasts",
+        table(["ID", "Name", "Pairs", "Example owner", "Test", "Metric", "Control", "Selected",
+               "Level 1 description"], rows),
     ]
 
 
@@ -805,6 +871,7 @@ def render(lib):
         *(payouts(lab) if "delivery_totals" in meta["files"] else []),
         *characters(lab, catalog),
         *(choices(lab) if "awakening_odds" in meta["files"] else []),
+        *(responses(lab) if "awakening_deltas" in meta["files"] else []),
         *(returns(lab) if "aura_rules" in meta["files"] else []),
         *(toxins(lab) if "poison_rules" in meta["files"] else []),
         *(battlefield(lab) if "formation_rates" in meta["files"] else []),

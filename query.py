@@ -126,7 +126,13 @@ def reference(data, catalog):
                 attach("samples", "awakening_observations", key)
                 attach("ranges", "awakening_ranges", key)
                 attach("effects", "awakening_effects", key)
+                attach("contact", "awakening_responses", key)
             elif kind == "awakening":
+                attach("responses", "awakening_deltas", key)
+                if key in data["awakening_delivery"]:
+                    attach("delivery", "awakening_delivery", key)
+                if key == "A20":
+                    attach("rain", "arrow_conditions")
                 for owner, v in catalog["awakening_owners"].items():
                     if key in v["candidates"]:
                         link("owner", owner)
@@ -134,6 +140,7 @@ def reference(data, catalog):
                         attach(owner+"_samples", "awakening_observations", owner, "choices", key)
                         attach(owner+"_ranges", "awakening_ranges", owner, key)
                         attach(owner+"_effects", "awakening_effects", owner, key)
+                        attach(owner+"_contact", "awakening_responses", owner, key)
             elif kind in {"skill", "imprint", "faction"}:
                 for code, form in forms.items():
                     matches = (key in form["skills"] if kind == "skill" else
@@ -434,7 +441,7 @@ def deal_request(lib, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=["search", "counts", "door", "route", "research", "formation", "poison", "session", "funded", "scenario", "recovery", "offer", "shop", "bundle",
+    parser.add_argument("kind", choices=["search", "counts", "response", "rain", "door", "route", "research", "formation", "poison", "session", "funded", "scenario", "recovery", "offer", "shop", "bundle",
                                          *CATEGORIES], nargs="?", default="counts")
     parser.add_argument("term", nargs="?", default="")
     parser.add_argument("--snapshot", type=Path, help="Path to a mechanics-* folder")
@@ -464,6 +471,32 @@ def main():
             result = [{k: card[k] for k in ("kind", "id", "name", "aliases")} for card in lib.search(args.term)]
         elif args.kind == "counts":
             result = dict(Counter(r["kind"] for r in lib.index.values()))
+        elif args.kind == "response":
+            records = lib.load("lab", "awakening_deltas")
+            if not args.term:
+                result = [{k: v[k] for k in ("candidate", "name", "pairs", "changed", "channels")}
+                          for v in records.values()]
+            else:
+                owner, _, key = args.term.upper().rpartition("/")
+                entry = records[key]
+                chosen = {owner: entry["owners"][owner]} if owner else entry["owners"]
+                result = dict(entry, owners=chosen)
+                if args.details:
+                    result["inputs"] = {o: {dataset: lib.load("lab", dataset)[o][key] for dataset in
+                                              ("awakening_responses", "awakening_effects", "awakening_parameters")}
+                                        for o in chosen}
+                    delivery = lib.load("lab", "awakening_delivery")
+                    if key in delivery:
+                        result["delivery"] = delivery[key]
+                    if key == "A20":
+                        result["rain"] = lib.load("lab", "arrow_conditions")
+        elif args.kind == "rain":
+            label = args.term.lower()
+            source = lib.load("lab", "arrow_conditions")
+            result = source[label] if label else source
+            if args.details:
+                raw = lib.load("lab", "arrow_rain")
+                result = dict(summary=result, observations=raw[label] if label else raw)
         elif args.kind == "research":
             profiles = lib.load("lab", "research_profiles")
             term = args.term or "full"

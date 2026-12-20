@@ -1,11 +1,17 @@
 -- Proximity, mixed projectiles, guards and marks. Use the installed battle engine.
-do
-local function withChoice(owner,accepted,n)
+local function withChoice(owner,accepted,n,expectedStage)
  local def=module("data.awakening").units[owner]
  local spec={{def.sym,def.grade,3,def.key},{"A","normal"}}
  if n>=1 then spec[3]={"W","normal"} end
  if n>=2 then spec[4]={"H","normal"}end
  if n>=3 then spec[5]={"M","normal"}end
+ if n==4 then
+    -- Spell Echo needs two allies with active attack skills.
+    for j,id in ipairs({"A01","W02"})do
+       local helper=module("data.awakening").units[id]
+       spec[2+j]={helper.sym,helper.grade,3,helper.key}
+    end
+ end
  local b=lineup(spec)
  local u=b.rosterUnits[1]
  for i,a in ipairs(b.rosterUnits)do a.x=880;a.y=210+15*i end
@@ -27,9 +33,10 @@ local function withChoice(owner,accepted,n)
  assert(b:beginBattle(area(),{}),"blocked actor")
  local actors={}
  for _,a in ipairs(b.allies)do if a.rosterIndex then actors[a.rosterIndex]=a end end
- assert(A.identity(actors[1])==owner and A.stage(actors[1])==1)
+ assert(A.identity(actors[1])==owner and A.stage(actors[1])==(expectedStage or 1))
  return b,actors
 end
+do
 local function extended(owner,key,accepted,mode)
  local crowded=mode=="surround"
  local guarded=mode=="escort"

@@ -538,6 +538,37 @@ def ranges(db, lab):
                        query.pointer("lab", "awakening_ranges", owner, candidate, key))
 
 
+def response_rows(db, lab):
+    def kind(x):
+        return "missing" if x is None else "boolean" if type(x) is bool else "number"
+    rows = lab("awakening_responses")
+    dispatch = lab("awakening_delivery")
+    for candidate, response in lab("awakening_deltas").items():
+        for owner, result in response["owners"].items():
+            active = rows[owner][candidate]["selected"]
+            insert(db, "awakening_response", owner, candidate, result["skill"], result["measured"],
+                   result["changed"], sum(active["reads"].values()), "native" in active or candidate in dispatch,
+                   query.pointer("lab", "awakening_responses", owner, candidate),
+                   query.pointer("lab", "awakening_effects", owner, candidate),
+                   query.pointer("lab", "awakening_delivery", candidate) if candidate in dispatch else None)
+            for channel, metrics in result["changes"].items():
+                for key, x in metrics.items():
+                    insert(db, "awakening_change", owner, candidate, channel, key,
+                           x["control"], x["selected"], x.get("delta"), kind(x["control"]), kind(x["selected"]))
+
+    for label, scene in lab("arrow_conditions").items():
+        for arm, x in lab("arrow_rain")[label].items():
+            row = scene[arm]
+            insert(db, "rain_cast", label, arm, scene["near"], scene["immune"], scene["spacing"],
+                   scene["released"], row["start"], row["cast"], row["launched"], row["landed"],
+                   row["connection"], row["hits"], row["targets"], row["retargets"], row["damage"],
+                   query.pointer("lab", "arrow_rain", label, arm))
+            for arrow in x["arrows"]:
+                insert(db, "rain_arrow", label, arm, arrow["index"], arrow["initial"], arrow.get("target"),
+                       arrow.get("aim"), arrow.get("land"), arrow.get("knocked"), arrow.get("struck"),
+                       arrow.get("lost"), arrow["startX"], arrow.get("endX"))
+
+
 def effects(db, lab):
     for owner, choices in lab("awakening_effects").items():
         for key, pair in choices.items():
@@ -638,6 +669,8 @@ def build(db, lib):
             ranges(db, lab)
         if "awakening_effects" in lib.meta["files"]:
             effects(db, lab)
+        if "awakening_deltas" in lib.meta["files"]:
+            response_rows(db, lab)
         economy(db, lab, cat)
         waves(db, lab)
         if "research_profiles" in lib.meta["files"]:

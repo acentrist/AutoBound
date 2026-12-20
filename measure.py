@@ -36,6 +36,7 @@ import transactions
 import formations
 import poison
 import progression
+import responses
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = set("""
@@ -45,7 +46,8 @@ REQUIRED = set("""
     core_counts core_eligibility core_bands core_later core_windows core_guarantees shop_bands reroll_prices
     wave_income wave_cash wave_donors leaf_history leaf_admission absorb_receipts poor_wins
     payout_delivery payout_followups
-    callback_links awakening_hands awakening_orders awakening_ranges awakening_effects
+    callback_links awakening_hands awakening_orders awakening_ranges awakening_effects awakening_responses
+    arrow_rain awakening_delivery
     aura_pairs aura_falls revival_chains seraph_teams
     session_trials funded_trials spin_budget spin_discounts clock_settlement assist_gates paid_steps spore_carry
     waves depths enemies endless_samples branches roster power growth signatures factions
@@ -70,6 +72,7 @@ REQUIRED = set("""
     grade_pity note_alignment selection_rules spin_trials spore_trials torch_trials
 """.split())
 OBSERVATIONS = {"formations", "formation_rates", "formation_pairs", "poison_pulses", "poison_rules",
+                "awakening_responses", "awakening_deltas", "arrow_rain", "awakening_delivery", "arrow_conditions",
                 "core_counts", "core_windows", "awakening_effects", "awakening_ranges", "payout_delivery", "payout_followups", "delivery_totals",
                 "identifier_index", "aura_falls", "revival_chains", "seraph_teams",
                 "funded_rates", "funded_trials", "session_rates", "session_trials", "breach_counts", "breach_flags", "empty_roster", "consecutive_breaches",
@@ -352,6 +355,7 @@ def audit(data, catalog):
     auras.validate(c, data, catalog)
     awakening.validate(c, data, catalog)
     lookup.validate(c, data, catalog)
+    responses.validate(c, data, catalog)
     screens.validate_awakenings(c, data, catalog)
     screens.validate_loadouts(c, data, catalog)
     query.check(c, data["reference"], data, catalog)
@@ -424,6 +428,8 @@ def normalize(records, catalog):
     interactions.separate(data)
     interactions.separate_shade(data)
     data["aura_rules"] = auras.summarize(data)
+    data["awakening_deltas"] = responses.summarize(data, catalog)
+    data["arrow_conditions"] = responses.rain_summary(data["arrow_rain"])
     data["identifier_index"] = lookup.summarize(data, catalog)
     transactions.normalize(data, catalog)
     poison.normalize(data)
@@ -524,7 +530,7 @@ def publish(raw_path, catalog_dir, out, previous=None):
                     "measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py",
                     "interactions.py", "query.py", "screens.py", "wheel.py", "wave_events.py", "sessions.py",
                     "auras.py", "lookup.py", "awakening.py", "delivery.py", "budget.py", "offers.py", "assembled.py", "transactions.py",
-                    "formations.py", "poison.py", "core_path.py", "progression.py"]},
+                    "formations.py", "poison.py", "core_path.py", "progression.py", "responses.py"]},
                 catalog_outputs={k: analyze.digest(catalog_dir/(k+".json")) for k in catalog},
                 observations=sorted(OBSERVATIONS))
     if previous is None:

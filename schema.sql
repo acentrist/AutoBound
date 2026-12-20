@@ -1,7 +1,7 @@
 -- AutoBound offline index. Text IDs retain leading zeros and a category.
 -- source_path is relative to the catalog or mechanics snapshot, then a JSON pointer.
 PRAGMA foreign_keys=ON;
-PRAGMA user_version=5;
+PRAGMA user_version=6;
 
 CREATE TABLE metadata (
     key TEXT PRIMARY KEY,
@@ -269,6 +269,44 @@ CREATE TABLE awakening_metric (
     owner TEXT, candidate TEXT, metric TEXT, control REAL, selected REAL, delta REAL,
     PRIMARY KEY(owner,candidate,metric), FOREIGN KEY(owner,candidate) REFERENCES awakening_probe
 );
+-- Only changed values are stored in awakening_change. Paired arms and
+-- unmodified metrics remain available through the evidence pointers.
+CREATE TABLE awakening_response (
+    owner TEXT, candidate TEXT, skill TEXT,
+    measurements INTEGER NOT NULL, changes INTEGER NOT NULL,
+    contact_queries INTEGER NOT NULL, has_native INTEGER NOT NULL,
+    prepared_path TEXT NOT NULL, probe_path TEXT NOT NULL, delivery_path TEXT,
+    PRIMARY KEY(owner,candidate), FOREIGN KEY(owner,candidate) REFERENCES awakening_pool
+);
+CREATE TABLE awakening_change (
+    owner TEXT, candidate TEXT, channel TEXT, metric TEXT,
+    control, selected, delta REAL, control_type TEXT NOT NULL, selected_type TEXT NOT NULL,
+    PRIMARY KEY(owner,candidate,channel,metric),
+    FOREIGN KEY(owner,candidate) REFERENCES awakening_response
+);
+CREATE INDEX awakening_channel ON awakening_change(candidate,channel,metric);
+CREATE VIEW awakening_coverage AS
+    SELECT candidate,count(*) AS owners,sum(changes>0) AS contrasted,
+           sum(has_native) AS native_trials,sum(changes) AS changed_metrics
+    FROM awakening_response GROUP BY candidate;
+
+CREATE TABLE rain_cast (
+    scene TEXT, arm TEXT CHECK(arm IN ('control','selected')), near INTEGER, immune INTEGER, spacing INTEGER,
+    released INTEGER, start_tick INTEGER, launch_tick INTEGER, launched INTEGER, landed INTEGER,
+    connected TEXT, strikes INTEGER, targets INTEGER, retargets INTEGER, damage REAL, path TEXT NOT NULL,
+    PRIMARY KEY(scene,arm)
+);
+CREATE TABLE rain_arrow (
+    scene TEXT, arm TEXT, arrow INTEGER, initial INTEGER, final INTEGER, aim INTEGER, landing INTEGER,
+    knocked INTEGER, struck INTEGER, lost INTEGER, start_x REAL, end_x REAL,
+    PRIMARY KEY(scene,arm,arrow), FOREIGN KEY(scene,arm) REFERENCES rain_cast
+);
+CREATE VIEW rain_pair AS
+    SELECT a.scene,a.near,a.immune,a.spacing,a.released,
+           a.connected AS control,b.connected AS selected,a.strikes AS control_hits,b.strikes AS selected_hits,
+           a.damage AS control_damage,b.damage AS selected_damage,b.damage-a.damage AS change
+    FROM rain_cast a JOIN rain_cast b USING(scene) WHERE a.arm='control' AND b.arm='selected';
+
 CREATE VIEW awakening_lookups AS
     SELECT owner,candidate,
         sum(CASE WHEN extended=0 THEN query_count ELSE 0 END) AS standard_queries,
