@@ -1,9 +1,6 @@
 -- Direct startSpin draws on the private slot. Prepare the same pre-spin
 -- state for each trial. No post-evaluation callback, luck correction, stone
 -- or end-of-spin reward is run in this experiment.
-local function addCount(map,key,n)
-  map[key]=(map[key] or 0)+(n or 1)
-end
 -- A one-miss board is eligible for an immediate correction only if the
 -- off-target cell would leave the selected column in this direction.
 -- The result method uses the actual new reward lines, excluding old claims.

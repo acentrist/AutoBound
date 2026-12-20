@@ -28,11 +28,13 @@ import auras
 import awakening
 import lookup
 import delivery
+import budget
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = set("""
+    wave_income wave_cash wave_donors absorb_receipts poor_wins
     payout_delivery payout_followups
-    callback_links awakening_hands awakening_orders awakening_ranges
+    callback_links awakening_hands awakening_orders awakening_ranges awakening_effects
     aura_pairs aura_falls revival_chains seraph_teams
     session_trials spin_budget spin_discounts clock_settlement assist_gates paid_steps spore_carry
     waves depths enemies endless_samples branches roster power growth signatures factions
@@ -56,7 +58,7 @@ REQUIRED = set("""
     respin_actions loss_order hammer_stops nudge_effects
     grade_pity note_alignment selection_rules spin_trials spore_trials torch_trials
 """.split())
-OBSERVATIONS = {"awakening_ranges", "payout_delivery", "payout_followups", "delivery_totals",
+OBSERVATIONS = {"awakening_effects", "awakening_ranges", "payout_delivery", "payout_followups", "delivery_totals",
                 "identifier_index", "aura_falls", "revival_chains", "seraph_teams",
                 "session_rates", "session_trials", "breach_counts", "breach_flags", "empty_roster", "consecutive_breaches",
                 "wave_entry", "sudden_death", "overtime_hits", "wave_samples", "endless_samples", "door_samples", "combat_samples",
@@ -327,6 +329,7 @@ def audit(data, catalog):
     wave_events.validate(c, data)
     sessions.validate(c, data, catalog)
     delivery.validate(c, data, catalog)
+    budget.validate(c, data)
     auras.validate(c, data, catalog)
     awakening.validate(c, data, catalog)
     lookup.validate(c, data, catalog)
@@ -492,7 +495,7 @@ def publish(raw_path, catalog_dir, out, previous=None):
                 analyzer={p:analyze.digest(HERE/p) for p in [
                     "measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py",
                     "interactions.py", "query.py", "screens.py", "wheel.py", "wave_events.py", "sessions.py",
-                    "auras.py", "lookup.py", "awakening.py", "delivery.py"]},
+                    "auras.py", "lookup.py", "awakening.py", "delivery.py", "budget.py"]},
                 catalog_outputs={k: analyze.digest(catalog_dir/(k+".json")) for k in catalog},
                 observations=sorted(OBSERVATIONS))
     if previous is None:

@@ -138,7 +138,23 @@ The power query uses `r = rate/(1+0.08×rate)`, where rate is attacks per second
 
 [Offer path enumeration](Lab/94_awakening_paths.lua) separately tested selection of 68,838 legal ordered triples or 11,473 sets, counted per owner. A path certifies that at least one sequence of offers can lead to it. The first hand has three unseen candidates. Each later hand has two new candidates and one earlier pass. Reopening the same hand retained it. The exact model in [awakening.py](awakening.py) prioritizes a set of desired abilities whenever offered, using equiprobable draw indices, equal values and no rerolls. With 12 candidates it gives a 57.58% chance to finish with at least two of three named choices and 8.33% to finish with all three. A hand's availability does not determine its combat value.
 
-The [method index](Lab/94_identifiers.lua) records signatures and exact references to known gameplay names. A literal can match more than one namespace. The extra `awakening_ranges` trials test each pair with ranged enemies, close enemies and an escort. The `awakening_lookups` view counts owner lookups in both sets of fights. A method reference, a lookup and a measured change to an outcome represent three different levels of evidence.
+The [method index](Lab/94_identifiers.lua) records signatures and exact references to known gameplay names. A literal can match more than one namespace. The extra `awakening_ranges` trials test each pair with ranged enemies, close enemies and an escort. The `awakening_lookups` view counts owner lookups in both sets of fights and the focused effect tests. A method reference, a lookup and a measured change to an outcome represent three different levels of evidence.
+
+[Paired tests](Lab/69_awakening_ranges.lua) compare 699 stage-one selections to the same setup with the choice removed after the battle starts. This leaves opening effects outside the comparison. The stimuli include damage categories, status duration, movement, casting, adjacent allies, skill state and conditional callbacks. Some tests supply an intermediate state directly. Read `awakening_probe` for query counts and `awakening_metric` for every pair of numbers. One matched input does not identify a trigger probability. A difference on a stochastic or position-dependent effect needs a separate confirmation.
+
+| Candidate | Controlled input | Response with the selection |
+|---|---|---|
+| A01, A02 | 100 basic damage against the same enemy class | 105 from ground distance 100 and 116 through 45 respectively. The thresholds held on both axes at ±0.01. Use `A.groundPoint` for each actor. Simply subtracting model coordinates gives different cutoffs. |
+| A27 | Two snipe kills then one basic start and release | 30 stored and released once, zero left |
+| H20 | Flurry loses its first target, another is reachable | One transfer and a 20 request on input 100 |
+| H22 | 1,000 stored healing | 150 requested shield in total |
+| J11, J12 | Charm fallback or removal | 60% or 50% of actor damage requested respectively |
+| J13, J14 | A courier starting at speed 100, one delivery and cooldown effect 2 | Speed 120 or capacity 2 and an extra 0.6 cooldown effect |
+| M14 | Native heal of 800 with 600 missing | 40 shared across the two other allies |
+| S11, W17 | 100 damage against the 50 defense case | 40% pierce, 70 effective instead of 50 |
+| W25 | Native shield break | Additional request of 40% of actor damage |
+
+The requested values above are captured where the effect hands work to a subsequent callback. Resistance, clipping, target availability and actual HP changes may alter the result.
 
 Named parameter arrays are authoritative for the tested `A.param` calls. The runtime `valuesV10` lookup can pick different arrays from the same unchanged candidate between starts. Compare the named values before interpreting a change. The exporter records that variation separately.
 
@@ -146,7 +162,15 @@ Named parameter arrays are authoritative for the tested `A.param` calls. The run
 
 ### Economy and eligibility
 
-The base configuration gives three free spins and up to three paid spins with starting price 100 and step 50. The X2 bet is separate. `spin_economy` covers individual core actions such as saving, resetting, collecting and consuming charges. Use the original inputs for each balance change. Base wave constants alone cannot settle a live buy decision.
+The constants and initial setup include free credits. In the isolated Endless wave-end callback the six spin slots reopen, paid count returns to zero, price resets to 100 with step 50, and a pre-existing free credit count survives unchanged. Zero remaining credits stayed zero. Other initialization and core effects can still supply credits. `spin_economy` covers individual core actions such as saving, resetting, collecting and consuming charges.
+
+The 237 [wave-end cases](Lab/86_wave_budget.lua) separate a 400 gold grant from a second award. Add nonnegative floored loot and the following amounts. The tests supply time and ally deaths directly. Round a nonnegative number with `floor(x + 0.5)`.
+
+* A victory pays 100 plus the upgrade bonus, the rounded positive part of `20 - seconds`, and the rounded positive part of `10 × (1 - deaths / 3)`. Essence is 6 on a multiple of ten, 4 on another multiple of five and 1 otherwise.
+* Defeat pays 10 plus the enabled comeback refund and 1 essence. A terminal flag removed the refund. Seeing the grant in an artificially invoked terminal callback does not imply another playable wave.
+* With no additional credits, 500 gold buys three ordinary spins (100 + 150 + 200) or two after betting X2 on the first (300 + 150). An all-paid set of six costs 1,350 before additional bets. See `budget.py`, `wave_payment` and `next_spin`.
+* The W40 to W41 boundary tests use actual roster transfers and 84 donor sequences. The first ordinary symbol absorbed after crossing the boundary supplies three matching cells. Absorbing Joker first preserves the trigger. A donor used on W40 cannot supply the W41 trigger. Nutrient Leaf still halves the base price after Joker. A separate 200 charge applies to X2.
+* `absorb_receipts` separates Lunchbox (1–5 levels), Golden Egg (1–5 essence) and the gold trait (50–250). These amounts depend on the rolled variant. The trials supply one eligible donor and a recipient.
 
 | Stage 1 wave | C | U | R | L |
 |---|---:|---:|---:|---:|
@@ -169,7 +193,7 @@ The 15 stones span four grades. The exported pool costs include C 60, B 120 and 
 * `stone_locks` tracks purchase, pending overlay, armed state, spinning, result and clearing. The result-only lock left core IDs 04, 07, 10, 12, 26 and 32 available. During the active tested phase none of the listed core actions were unlocked. The broad suppression flag remained false.
 * Each stone was tested over 100 spins. Twin Stone forced two lines, Constellation three and the others one. Omen offered three candidates, Mastery requested rank 2 and Galaxy requested rank 3. The reward and selection handoffs have separate checks.
 * `quest_matrix` exercises 68 quests on both machines with positive controls and one-field changes. `quest_windows` records inclusive windows through W310 under the specified empty-roster context. A well-formed window does not guarantee a card on a random deal. `quest_room` holds separate roster-limit tests.
-* `quest_events`, `quest_roster`, `quest_battles`, `quest_boards` and `quest_deals` preserve different paths. A deadline can use the assignment wave plus its inclusive window or the end of a cycle. Gate quests may have no ordinary deadline. For C19, passing a gold amount to the isolated win callback alone did not progress the quest. Supplying a separate `poorwin` event could progress it. Its source requires an additional test.
+* `quest_events`, `quest_roster`, `quest_battles`, `quest_boards` and `quest_deals` preserve different paths. A deadline can use the assignment wave plus its inclusive window or the end of a cycle. Gate quests may have no ordinary deadline. For C19 the installed quest context reads the balance after the spin charge and bet. In 112 cases a successful win with at most 200 gold completed it. A balance of 201, a loss or a refused start failed. See `low_balance_quest`.
 
 ## 4. Combat
 

@@ -79,6 +79,11 @@ class OfflineIndex(unittest.TestCase):
         missed = sum(len(d["no_lookups"]) for k, d in self.lib.load("lab", "identifier_index").items()
                      if k.startswith("awakening:"))
         self.assertEqual(self.one("SELECT count(*) FROM awakening_lookups WHERE observed_modes=0"), missed)
+        self.assertEqual(self.one("SELECT count(*) FROM awakening_probe"), 699)
+        self.assertEqual(self.one("SELECT sum(changed_metrics) FROM awakening_lookups"),
+                         self.one("SELECT count(*) FROM awakening_metric WHERE delta!=0"))
+        self.assertAlmostEqual(self.one("SELECT min(selected) FROM awakening_metric "
+                                        "WHERE candidate='A02' AND metric='ground_45'"), 116)
         self.assertEqual(self.one("SELECT count(*) FROM game_method"),
                          len(self.lib.load("lab", "callback_links")))
         self.assertEqual(self.one("SELECT count(*) FROM payout"), 614)
@@ -90,6 +95,16 @@ class OfflineIndex(unittest.TestCase):
         self.assertEqual(self.one("SELECT max(guaranteed) FROM payout WHERE board='WJJJJJJJJ'"), 2)
         for path, board in self.db.execute("SELECT source_path,board FROM payout"):
             self.assertEqual(query.resolve(path, self.lib.load)["code"], board)
+
+    def test_wave_resources(self):
+        self.assertEqual(self.one("SELECT count(*) FROM donor_order"), 84)
+        self.assertEqual(self.one("SELECT count(*) FROM wave_payment"), 237)
+        self.assertEqual(self.one("SELECT count(*) FROM low_balance_quest"), 112)
+        self.assertEqual(self.one("SELECT max(gold_at_win) FROM low_balance_quest WHERE completed"), 200)
+        self.assertEqual(self.one("SELECT sum(started) FROM next_spin WHERE x2=1 "
+                                  "AND credits_at_start=0 AND carry=0"), 2)
+        self.assertEqual(self.one("SELECT copies FROM donor_order WHERE first_wave=41 "
+                                  "AND first_donor='Joker' AND second_donor='W' AND leaf=0"), 3)
 
     def test_read_only_examples(self):
         sql = Path(__file__).with_name("examples.sql").read_text(encoding="utf-8")

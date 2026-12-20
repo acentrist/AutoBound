@@ -180,6 +180,28 @@ def sessions(db, lab):
                    case["remaining"], case["nextPrice"], case.get("multiplier"), case["estimate"])
 
 
+def budgets(db, lab):
+    for i, r in enumerate(lab("wave_income")):
+        x, post = r["config"], r["post"]
+        insert(db, "wave_payment", i+1, x["wave"], x["win"], x.get("gameOver", False), x["t"], x["dead"],
+               x.get("loot", 0), x.get("bonus", 0), x.get("refund", 0), post["freeSpinCredits"], *r["pops"],
+               post["coins"], post["jungsu"], post["spinsLeft"], post["spinCost"],
+               query.pointer("lab", "wave_income", i))
+    for i, r in enumerate(lab("wave_cash")):
+        for j, v in enumerate(r["attempts"], 1):
+            insert(db, "next_spin", i+1, j, r["x2"], r["config"]["credits"], r["config"]["start"],
+                   v["before"], v["credits"], v["remaining"], v["price"], v["ok"], v["coins"], v["paid"],
+                   v["after"], v.get("multiplier"))
+    for i, r in enumerate(lab("wave_donors")):
+        mods = r["mods"]
+        insert(db, "donor_order", r["calls"][0]["wave"], r["first"], r["second"], r["leaf"],
+               mods.get("forced", [None])[0], mods["fixed"], mods["jokers"], r["price"],
+               r["coins"], query.pointer("lab", "wave_donors", i))
+    for r in lab("poor_wins"):
+        insert(db, "low_balance_quest", r["coins"], r["paid"], r["bet"], r["win"], r["started"],
+               r["after"], r.get("signal"), r["done"])
+
+
 def payouts(db, lab):
     for key, r in lab("delivery_totals").items():
         source, name, i, phase = (r[k] for k in ("file", "name", "index", "phase"))
@@ -310,6 +332,18 @@ def ranges(db, lab):
                        query.pointer("lab", "awakening_ranges", owner, candidate, key))
 
 
+def effects(db, lab):
+    for owner, choices in lab("awakening_effects").items():
+        for key, pair in choices.items():
+            a, b = pair["control"], pair["selected"]
+            x, y = a["measurements"], b["measurements"]
+            insert(db, "awakening_probe", owner, key, sum(b["reads"].values()), sum(a["reads"].values()),
+                   sum(x[k] != v for k, v in y.items()), len(y), encode(b["reads"]),
+                   query.pointer("lab", "awakening_effects", owner, key))
+            db.executemany("INSERT INTO awakening_metric VALUES (?,?,?,?,?,?)",
+                           ((owner, key, k, x[k], v, v-x[k]) for k, v in y.items()))
+
+
 def verify(db, lib):
     bad = db.execute("PRAGMA foreign_key_check").fetchall()
     if bad or db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
@@ -347,6 +381,8 @@ def build(db, lib):
             paths(db, lab)
         if "awakening_ranges" in lib.meta["files"]:
             ranges(db, lab)
+        if "awakening_effects" in lib.meta["files"]:
+            effects(db, lab)
         economy(db, lab, cat)
         waves(db, lab)
         slots(db, lab)
@@ -354,6 +390,8 @@ def build(db, lib):
             sessions(db, lab)
         if "delivery_totals" in lib.meta["files"]:
             payouts(db, lab)
+        if "wave_income" in lib.meta["files"]:
+            budgets(db, lab)
         if "aura_rules" in lib.meta["files"]:
             team_effects(db, lab)
         battles(db, lab)

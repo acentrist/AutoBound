@@ -99,6 +99,35 @@ def sessions(lab):
     ]
 
 
+def budgets(lab):
+    rows = []
+    for x in lab("wave_cash"):
+        cfg = x["config"]
+        if cfg["start"] not in (0, 1500):
+            continue
+        draws = [v for v in x["attempts"] if v["ok"]]
+        rows.append((cfg["start"], cfg["credits"], int(x["x2"]), len(draws),
+                     " + ".join(str(r["before"] - r["coins"]) for r in draws),
+                     x["attempts"][-1]["coins"]))
+    return [
+        "## Cash at the next wave",
+        f"The {len(lab('wave_income'))} wave-end fixtures separate the 400 gold grant from victory, "
+        "time, deaths, loot and upgrade effects. With a 20-second victory and three ally deaths, no loot, "
+        "no upgrades and no carried gold, the new balance was **500 gold**. Six spin slots reopened. "
+        "The previous free credit count survived the reset. This callback alone gave no new free credits.",
+        table(["Carry", "Credits", "X2 first", "Spins", "Charges", "Gold left"], rows),
+        "These sequences call the installed start logic through the first refusal. Six ordinary paid spins "
+        "cost 1,350. With X2 on spin 1, 500 gold buys two spins. With no X2 it buys three. "
+        "Do not use the count of unfilled slots as a forecast of affordable spins.",
+        f"In {len(lab('wave_donors'))} transfer sequences, the first ordinary donor after the boundary "
+        "armed Bloodline Seal. A Joker donor left it available for the next ordinary class. A prior-wave "
+        "transfer did not carry its three symbols into the next preparation. Nutrient Leaf still halved "
+        "the base price on a Joker transfer. It left the extra 200 for X2 intact.",
+        "Quest C19 used a winning spin with at most 200 gold **after** charges. See `wave_payment`, "
+        "`next_spin`, `donor_order` and `low_balance_quest` in SQLite.",
+    ]
+
+
 def payouts(lab):
     all_rows = lab("delivery_totals")
     rows = []
@@ -133,6 +162,18 @@ def choices(lab):
     tagged = sum(bool(r["references"]) for r in methods.values())
     forms = {v["owner"]: v for v in lab("forms").values() if v.get("owner")}
     offenders = {k: v for k, v in references.items() if v.get("no_lookups")}
+    changed = {k: sum(bool(x) for x in v["changes"].values()) for k, v in references.items()
+               if v.get("changes") and any(v["changes"].values())}
+    extra = [
+        f"In {sum(changed.values()):,} pairs across {len(changed)} candidates, a selected metric differed "
+        "from its control. These are isolated stage-one responses to specific stimuli. The control clears "
+        "the selection after setup. Some outcomes use random draws or changing positions. A difference "
+        "alone does not establish the chance of a trigger or a benefit to the entire team.",
+        "Close Shot applied its 16% bonus through 45 units of ground distance. The long-range bonus of 5% "
+        "started at 100. Display positions differ from the ground points used by the damage query. "
+        "Use `awakening_metric` for the actual inputs and differences. The `sent` and `shields` fields "
+        "are outgoing requests at the dispatch point, before downstream processing.",
+    ] if changed else []
     rows = []
     for size, dist in sorted(graph["by_size"].items(), key=lambda v: int(v[0])):
         owners = [x for x, r in graph["owners"].items() if r["size"] == int(size)]
@@ -160,11 +201,11 @@ def choices(lab):
         f"Of {len(methods):,} indexed Lua methods, {tagged:,} contain at least one known ID or "
         "runtime name. See `method_reference` for direct matches. Shared labels can refer to several "
         "entities. Local helper functions and computed IDs may be absent.",
-        "The standard trials and the three extra layouts with ranged attackers, surrounding enemies "
-        "and escorts together showed no owner lookup in "
+        "Across all included battle and effect tests, no owner lookup was observed in "
         f"{sum(len(v['no_lookups']) for v in offenders.values())} pairs across {len(offenders)} candidates. "
         "A lookup counts a query about a selected effect. It gives no direct evidence that the effect "
         "changed a stat, prevented damage or led to a win. See `awakening_lookups` and `awakening_range`.",
+        *extra,
     ]
 
 
@@ -418,6 +459,7 @@ def render(lib):
         f"Catalog `{meta['catalog']}` · Lab `{lib.folder.name}`. "
         "Each file can be recovered from the matching raw streams and pinned source versions.",
         *(sessions(lab) if "session_rates" in meta["files"] else []),
+        *(budgets(lab) if "wave_income" in meta["files"] else []),
         *(payouts(lab) if "delivery_totals" in meta["files"] else []),
         *characters(lab, catalog),
         *(choices(lab) if "awakening_odds" in meta["files"] else []),

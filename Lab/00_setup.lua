@@ -162,6 +162,9 @@ local function skillIds(u)
   for i,s in ipairs(D.getSkillsForUnit(u)) do ids[i]=assert(s.id) end
   return ids
 end
+local function addCount(map,key,n)
+  map[key]=(map[key] or 0)+(n or 1)
+end
 local function idOf(v)
   if type(v)=="table" then return v.id end
   return v

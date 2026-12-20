@@ -106,3 +106,13 @@ SELECT * FROM awakening_lookups WHERE owner='W09' ORDER BY candidate;
 SELECT candidate,count(*) AS unobserved_owners FROM awakening_lookups
 WHERE observed_modes=0 GROUP BY candidate ORDER BY unobserved_owners DESC;
 SELECT kind,id,method,literal FROM method_reference WHERE kind='awakening' AND id='W17';
+SELECT owner,candidate,metric,control,selected,delta FROM awakening_metric
+WHERE candidate IN ('A02','J14','H20','H22','W17') AND delta!=0 ORDER BY owner,candidate,metric;
+
+-- Follow wave-end income through the next charges, donor order and low-balance quest.
+SELECT wave,seconds,deaths,earned,grant_gold,essence FROM wave_payment
+WHERE victory AND wave=41 AND credits=0 ORDER BY seconds,deaths;
+SELECT sample,credits_at_start,x2,spin,price,gold_before,started,gold_after FROM next_spin
+WHERE carry=0 AND credits_at_start IN (0,3) ORDER BY sample,spin;
+SELECT * FROM donor_order WHERE first_donor IN ('Joker','W') AND second_donor='M';
+SELECT * FROM low_balance_quest WHERE started AND planned_win AND final_gold BETWEEN 199 AND 201;

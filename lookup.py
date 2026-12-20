@@ -6,10 +6,29 @@ They cannot establish a branch ran. Dynamic counters use distinct names.
 from __future__ import annotations
 
 from collections import defaultdict
+import math
 import re
 
 TABLES = dict(skill="skills", core="cores", awakening="awakenings", item="items_stage1",
               imprint="imprints", stone="stones", faction="factions")
+
+FIXED = {
+    "A01": {"ground_99.99": 100, "ground_100": 105, "vertical_100": 105},
+    "A02": {"ground_45": 116, "vertical_45": 116, "ground_45.01": 100},
+    "A27": dict(charge=30, released=30, remaining=0),
+    "D02": dict(casting=120), "H09": dict(slow1=.2), "H12": dict(protected=.94),
+    "H19": dict(cleansed=1), "H20": dict(stab=20, transferred=1), "H22": dict(shields=150),
+    "J11": dict(fallback=.6), "J12": dict(sent=.5), "J13": dict(speed=120),
+    "J14": dict(capacity=2, extra=.6), "M01": dict(passive=.9, silence=.9),
+    "M14": dict(shared=40), "S11": dict(effective=70, pierce=.4), "S25": dict(spear=12),
+    "W17": dict(effective=70, pierce=.4), "W25": dict(sent=.4),
+}
+
+
+def differences(pair):
+    control, selected = (pair[name]["measurements"] for name in ("control", "selected"))
+    return {k: dict(control=control[k], selected=v, delta=v-control[k])
+            for k, v in selected.items() if v != control[k]}
 
 
 def known_keys(catalog):
@@ -49,12 +68,16 @@ def summarize(data, catalog):
             row["conditional_sample"] = ident in data["conditional_samples"]
         if kind == "awakening":
             seen = {}
+            row["changes"] = {}
             for owner, trials in data["awakening_observations"].items():
                 choice = trials["choices"].get(ident)
                 if choice:
                     seen[owner] = {k: v["queries"] for k, v in choice.items()}
                     for name, mode in data["awakening_ranges"][owner][ident].items():
                         seen[owner][name] = sum(mode["calls"].values())
+                    pair = data["awakening_effects"][owner][ident]
+                    seen[owner]["probes"] = sum(pair["selected"]["reads"].values())
+                    row["changes"][owner] = differences(pair)
             row["lookups"] = seen
             row["has_lookups"] = sum(any(v.values()) for v in seen.values())
             row["no_lookups"] = sorted(k for k, v in seen.items() if not any(v.values()))
@@ -69,6 +92,27 @@ def validate(c, data, catalog):
     result = data["identifier_index"]
     c.check("identifier", "registry", sorted(result), sorted(ids))
     ranges = data["awakening_ranges"]
+    effects = data["awakening_effects"]
+    c.check("effects", "owners", sorted(effects), sorted(catalog["awakening_owners"]))
+    c.check("effects", "size", (len(effects), sum(map(len, effects.values()))), (62, 699))
+    for owner, choices in effects.items():
+        c.check("effects", owner, sorted(choices), sorted(catalog["awakening_owners"][owner]["candidates"]))
+        for key, pair in choices.items():
+            prefix = f"{owner}/{key}"
+            c.check("effects", prefix + "/arms", sorted(pair), ["control", "selected"])
+            base = pair["control"]
+            for mode, row in pair.items():
+                path = prefix + "/" + mode
+                c.fields("effects", path, row, dict(actor=owner, hit=mode == "selected", dmg=base["dmg"]))
+                c.check("effects", path + "/error", "error" in row, False)
+                values = row["measurements"]
+                c.check("effects", path + "/fields", sorted(values), sorted(base["measurements"]))
+                c.check("effects", path + "/values", len(values) >= 30 and all(
+                    type(x) in (float, int) and math.isfinite(x) for x in values.values()), True)
+                c.check("effects", path + "/reads", all(v > 0 and k.split("/")[-1] in {"has", "level", "value", "param"}
+                         for k, v in row["reads"].items()), True)
+            c.fields("effects", prefix + "/fixed", pair["selected"]["measurements"], FIXED.get(key, {}))
+            c.check("effects", prefix + "/changes", result["awakening:"+key]["changes"][owner], differences(pair))
     c.check("ranges", "owners", sorted(ranges), sorted(catalog["awakening_owners"]))
     for owner, choices in ranges.items():
         c.check("ranges", owner, sorted(choices), sorted(catalog["awakening_owners"][owner]["candidates"]))

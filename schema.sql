@@ -227,15 +227,28 @@ CREATE TABLE awakening_range (
     enemies TEXT, source_path TEXT, PRIMARY KEY(owner,candidate,mode),
     FOREIGN KEY(owner,candidate) REFERENCES awakening_pool
 );
+CREATE TABLE awakening_probe (
+    owner TEXT, candidate TEXT, query_count INTEGER, control_queries INTEGER,
+    changed INTEGER, measurements INTEGER, reads TEXT, source_path TEXT,
+    PRIMARY KEY(owner,candidate), FOREIGN KEY(owner,candidate) REFERENCES awakening_pool
+);
+CREATE TABLE awakening_metric (
+    owner TEXT, candidate TEXT, metric TEXT, control REAL, selected REAL, delta REAL,
+    PRIMARY KEY(owner,candidate,metric), FOREIGN KEY(owner,candidate) REFERENCES awakening_probe
+);
 CREATE VIEW awakening_lookups AS
     SELECT owner,candidate,
         sum(CASE WHEN extended=0 THEN query_count ELSE 0 END) AS standard_queries,
         sum(CASE WHEN extended=1 THEN query_count ELSE 0 END) AS extended_queries,
+        sum(CASE WHEN extended=2 THEN query_count ELSE 0 END) AS probe_queries,
+        sum(query_count) AS total_queries, sum(changed) AS changed_metrics,
         sum(query_count>0) AS observed_modes
     FROM (
-        SELECT owner,id AS candidate,query_count,0 AS extended FROM awakening_screen
+        SELECT owner,id AS candidate,query_count,0 AS extended,0 AS changed FROM awakening_screen
         UNION ALL
-        SELECT owner,candidate,query_count,1 AS extended FROM awakening_range
+        SELECT owner,candidate,query_count,1 AS extended,0 AS changed FROM awakening_range
+        UNION ALL
+        SELECT owner,candidate,query_count,2 AS extended,changed FROM awakening_probe
     ) GROUP BY owner,candidate;
 
 -- Each counted success means a target Prism-eligible step under the handoff in Lab/87.
@@ -251,6 +264,26 @@ CREATE TABLE setup_core (
     scenario TEXT REFERENCES setup, core TEXT REFERENCES core, PRIMARY KEY(scenario,core)
 );
 -- A separate denominator for tests with the installed start and settlement callbacks.
+CREATE TABLE wave_payment (
+    sample INTEGER PRIMARY KEY, wave INTEGER, victory INTEGER, ended INTEGER, seconds REAL, deaths INTEGER,
+    loot REAL, win_bonus INTEGER, refund INTEGER, credits INTEGER, earned INTEGER, grant_gold INTEGER,
+    balance INTEGER, essence INTEGER, spins INTEGER, next_cost INTEGER, source_path TEXT UNIQUE
+);
+CREATE TABLE next_spin (
+    sample INTEGER, spin INTEGER, x2 INTEGER, credits_at_start INTEGER, carry INTEGER,
+    gold_before INTEGER, credits_before INTEGER, remaining INTEGER, price INTEGER, started INTEGER,
+    gold_after INTEGER, paid_so_far INTEGER, credits_after INTEGER, multiplier INTEGER,
+    PRIMARY KEY(sample,spin)
+);
+CREATE TABLE donor_order (
+    first_wave INTEGER, first_donor TEXT, second_donor TEXT, leaf INTEGER,
+    forced_symbol TEXT, copies INTEGER, forced_jokers INTEGER, price INTEGER, final_gold INTEGER,
+    source_path TEXT NOT NULL, PRIMARY KEY(first_wave,first_donor,second_donor,leaf)
+);
+CREATE TABLE low_balance_quest (
+    initial_gold INTEGER, paid INTEGER, x2 INTEGER, planned_win INTEGER, started INTEGER, final_gold INTEGER,
+    gold_at_win INTEGER, completed INTEGER, PRIMARY KEY(initial_gold,paid,x2,planned_win)
+);
 CREATE TABLE payout (
     id TEXT PRIMARY KEY, experiment TEXT NOT NULL, trial INTEGER NOT NULL,
     phase TEXT NOT NULL CHECK(phase IN ('draw','torch','nudge')),

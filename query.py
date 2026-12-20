@@ -100,6 +100,7 @@ def reference(data, catalog):
                 attach("parameters", "awakening_parameters", key)
                 attach("samples", "awakening_observations", key)
                 attach("ranges", "awakening_ranges", key)
+                attach("effects", "awakening_effects", key)
             elif kind == "awakening":
                 for owner, v in catalog["awakening_owners"].items():
                     if key in v["candidates"]:
@@ -107,6 +108,7 @@ def reference(data, catalog):
                         attach(owner, "awakening_parameters", owner, key)
                         attach(owner+"_samples", "awakening_observations", owner, "choices", key)
                         attach(owner+"_ranges", "awakening_ranges", owner, key)
+                        attach(owner+"_effects", "awakening_effects", owner, key)
             elif kind in {"skill", "imprint", "faction"}:
                 for code, form in forms.items():
                     matches = (key in form["skills"] if kind == "skill" else
@@ -129,10 +131,17 @@ def reference(data, catalog):
                 if kind == "faction":
                     attach("thresholds", "factions", key)
             elif kind == "trait":
+                if key in {"12", "13", "18"}:
+                    attach("transfer", "absorb_receipts")
                 attach("roll", "trait_rolls", key)
                 attach("opening", "trait_opening", key)
                 attach("combat", "equipment_observations", "trait", key)
             elif kind == "core":
+                if key in {"07", "15", "19", "11"}:
+                    attach("transfer", "absorb_receipts")
+                    attach("donor_order", "wave_donors")
+                if key == "07":
+                    attach("next_wave", "wave_cash")
                 attach("machines", "core_filters", key)
                 attach("modifiers", "core_spins", key)
                 for machine, group in data["echo_usage"].items():
@@ -195,6 +204,7 @@ def reference(data, catalog):
                         attach(group, group, key)
                 if key == "C19":
                     attach("balance", "quest_balance")
+                    attach("spin", "poor_wins")
                 for name, i in by_name.items():
                     if key in catalog["stones"][i]["questRequirements"]["questNumbers"]:
                         link("stone", i)
@@ -211,6 +221,9 @@ def reference(data, catalog):
                     attach("hits", "shade_hits")
             elif kind == "wave":
                 title = "Wave "+key
+                for i, row in enumerate(data["wave_income"]):
+                    if row["config"]["wave"] == int(key):
+                        attach("payment_"+str(i+1), "wave_income", i)
                 attach("sample", "wave_samples", key)
                 attach("threat", "sudden_death", int(key)-1)
                 for kind_of_test in ("wave_entry", "wave_ledger", "wave_results", "overtime", "overtime_hits"):
