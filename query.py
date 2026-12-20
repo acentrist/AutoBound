@@ -198,6 +198,8 @@ def reference(data, catalog):
                         attach("session_"+test, "session_rates", test)
                         if test in data["set_odds"]:
                             attach("set_"+test, "set_odds", test)
+                            for suffix in ("empty", "swap"):
+                                attach("path_"+suffix+"_"+test, "core_paths", test+"/"+suffix)
                 if key in {"04", "07", "10", "12", "21", "25", "26", "37", "41"}:
                     attach("gates", "assist_gates")
                 if key in {"11", "16"}:
@@ -431,10 +433,13 @@ def main():
     group.add_argument("--wave", type=int, default=41, help="Index given to the item offer function")
     group.add_argument("--essence", type=int, default=0, help="Reroll budget")
     group.add_argument("--retries", type=int, default=2, help="Total redraw tokens for bundle completion")
+    group.add_argument("--windows", type=int, help="Bundle horizons permitting skips and replacements at capacity")
     group.add_argument("--price", type=int, default=1, help="Initial paid reroll price")
     group.add_argument("--free", type=int, default=0, help="Remaining free rerolls")
     args = parser.parse_args()
     try:
+        if args.windows is not None and args.kind != "bundle":
+            raise ValueError("--windows applies to bundle")
         lib = Library(args.snapshot or newest())
         if args.kind == "search":
             result = [{k: card[k] for k in ("kind", "id", "name", "aliases")} for card in lib.search(args.term)]
@@ -461,6 +466,21 @@ def main():
             result = cases[args.term] if args.term else sorted(cases)
             if args.term and args.details:
                 result = dict(summary=result, attempts=lib.load("lab", "poison_pulses")[args.term])
+        elif args.kind == "bundle" and args.windows is not None:
+            import core_path
+            if args.free or args.essence or args.price != 1:
+                raise ValueError("Supply total redraw tokens with --retries")
+            targets = args.term.split(",")
+            cores = lib.load("catalog", "cores")
+            echo = lib.load("lab", "echo_targets")[args.machine]
+            locked = [k for k,c in cores.items() if c.get("unlock_node")] if args.base_pool else args.locked or []
+            cfg = dict(held=args.held or [], order=args.order if args.order is not None else len(args.held or [])+1,
+                       windows=args.windows, boosted=args.rate_up or [], guarantees=args.guarantees,
+                       retries=args.retries, mercenary=args.mercenary, locked=locked)
+            result = dict(targets=targets, machine=args.machine, inputs=cfg,
+                          horizon=core_path.chances(cores, echo, targets, **cfg),
+                          assumption="Probability by total redraw budget starting at zero. Skip or pick a target. "
+                                     "Remove a non-target at capacity. Standard countdowns. No door or survival costs.")
         elif args.kind == "bundle":
             import assembled
             targets = args.term.split(",")

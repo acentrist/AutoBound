@@ -114,6 +114,14 @@ class OfflineIndex(unittest.TestCase):
             self.assertAlmostEqual(rate,self.lib.load("lab","set_odds")[name]["best"])
 
     def test_core_replacements_and_items(self):
+        self.assertEqual(self.one("SELECT count(*) FROM core_path"), 120)
+        self.assertEqual(self.one("SELECT sum(two_redraws) FROM core_path WHERE started_with='empty' "
+                                  "AND last_choice<8"), 0.)
+        self.assertEqual(self.one("SELECT min(two_redraws) FROM core_path WHERE started_with=scenario"), 1.)
+        for name, p, path in self.db.execute("SELECT scenario,two_redraws,source_path FROM core_path "
+                                             "WHERE started_with='empty' AND last_choice=8"):
+            self.assertAlmostEqual(p, self.lib.load("lab", "set_odds")[name]["best"])
+            self.assertEqual(query.resolve(path,self.lib.load)["probability"][-1],p)
         self.assertEqual(self.one("SELECT count(*) FROM admission WHERE interest_cap=50 AND gold=250 "
                                   "AND chalice=300 AND final_gold=570 AND before_core=270"), 1)
         self.assertEqual(self.one("SELECT count(*) FROM roster_capacity"), 152)

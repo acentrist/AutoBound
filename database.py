@@ -124,6 +124,15 @@ def economy(db, lab, cat):
             insert(db, "stone_quest", key, ident)
 
 
+def core_paths(db, lab):
+    for key, row in lab("core_paths").items():
+        for j, trial in enumerate(row["horizon"]):
+            insert(db, "core_path", row["scenario"], row["machine"], row["source"] or "empty",
+                   " ".join(row["held"]), " ".join(row["targets"]), " ".join(row["rate_up"]),
+                   trial["windows"], trial["last"], trial["countdown"], *trial["probability"],
+                   query.pointer("lab", "core_paths", key, "horizon", j))
+
+
 def offers(db, lab):
     from offers import TIERS, core_odds
     cores = {k:dict(rarity=v) for k,v in db.execute("SELECT id,rarity FROM core")}
@@ -593,6 +602,8 @@ def build(db, lib):
             budgets(db, lab)
         if "deal_odds" in lib.meta["files"]:
             offers(db, lab)
+        if "core_paths" in lib.meta["files"]:
+            core_paths(db, lab)
         if "core_actions" in lib.meta["files"]:
             trades(db, lab, cat)
         if "aura_rules" in lib.meta["files"]:

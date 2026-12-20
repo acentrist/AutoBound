@@ -150,6 +150,9 @@ SELECT scenario, phase, sum(occurrences) AS successes, sum(occurrences*guarantee
 FROM funded_grant GROUP BY scenario, phase ORDER BY scenario, phase;
 
 -- Retain the hand, discard a Legendary and use the open slot.
+SELECT scenario,started_with,rate_up,last_choice,countdown,round(100*two_redraws,4) AS pct_complete
+FROM core_path WHERE last_choice IN (8,10,12,14) AND started_with!=scenario
+ORDER BY machine,started_with,scenario,last_choice;
 SELECT r.machine,r.name,r.rarity,r.refund,r.granted,r.wait_spins
 FROM removal r WHERE r.rarity='L' ORDER BY r.machine,r.name;
 SELECT s.step,s.action,s.choice_count,s.wait_spins,s.balance,s.pending,s.deferred,s.owned,s.hand

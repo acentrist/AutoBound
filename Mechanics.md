@@ -174,7 +174,7 @@ Named parameter arrays are authoritative for the tested `A.param` calls. The run
 
 ### Core choices and rerolls
 
-The second argument of the core deal is the next selection number. [The deal probes](Lab/89_offers.lua) vary this independently of wave, call the opening and skip functions, scan the rarity draw at 1,000 midpoints, then scan the identity draws within a fixed tier. The first selector upgrade shortens only the initial required delay by one. Skipping retained the previous choice count and restored the wait measured for that order.
+The second argument of the core deal is the next selection number. [The deal probes](Lab/89_offers.lua) vary this independently of wave, call the opening and countdown functions, scan the rarity draw at 1,000 midpoints, then scan the identity draws within a fixed tier. The first selector upgrade shortens only the initial required delay by one. The private countdown reset retained the previous choice count and restored the wait for that order. Confirming Skip in the full decision handler advances the count.
 
 | Selection | Wait | C | U | R | L |
 |---|---:|---:|---:|---:|---:|
@@ -197,6 +197,13 @@ The first eight waits sum to 110 standard countdown units. A selection is distin
 * [Reroll tests](Lab/89_reroll_prices.lua) use private functions, inert UI dependencies and a fixed abstract action. The 42 configurations cover 336 attempts. Starting at price 1, each accepted core refresh advances the next price by 1, even for the two free attempts. A pending free item refresh preserves the previous paid price. Insufficient essence leaves the deal and price unchanged. Initial price setup lies outside the scope of this test.
 * [Offer probabilities](offers.py) use the measured rules and independent uniform draws. A requested group of IDs is split by tier, whether requested and whether boosted. The distribution accounts for removal within the same hand. See `core_offer` and `shop_offer` for empty-pool baselines and `query.py offer` for current inventory. Once an item reaches its purchase cap, pass it in `query.py shop --held`.
 * [Fixed-list calculation](assembled.py) starts empty, requires each new pick to be from a target set and values only completion. Sort the available pick identities by the probability of finishing after accepting each. The incremental probability of seeing any of the top j identities when increasing j by one gives the chance that the j-th continuation is best. The alternative for each hand is to spend a redraw token if available. This backward calculation preserves dependence within a hand. It assumes a new independent hand on each redraw. No filler, skip, sale or replacement is permitted in this comparison. The six families in `bundle_odds` each have 28 tested pairs of rate-ups and two baselines. Results change with unlocks and input eligibility.
+
+### Completing a list across later choices
+
+[The multi-window model](core_path.py) holds the missing IDs, owned inventory, selection index and shared redraw budget in the decision state. At each draw it compares skipping, a fresh deal at the same index for one token and taking the most valuable missing card offered. For a full inventory it compares the next states after discarding each off-list core. Current ownership determines the hand before a discard. The policy retains all targets and never adds a new off-list card. If it would remove the only enabling core for an offered Echo Shell, that replacement is excluded. This is a conservative policy choice.
+
+* The initial comparison in `core_path` fixes the rate-up pair chosen in the eight-pick calculation. The column by choice 8 must reproduce the stricter model. Each later horizon independently maximizes the probability of having the list by that point. The earliest 14 standard countdowns sum to 260. Counts refer to choices, including confirmed skips. Neither combat nor bonus selections are used to predict a wave number.
+* A second comparison starts at choice 9 holding all of `reference` for Nudge or `hotSecond` for Blast and keeps those starting rate-ups. Two redraw tokens are available at the start of this conditional comparison. The cost of reaching this state is excluded. To specify other conditions use `query.py bundle 04,07,12,15,19,27,36,39 --held 04 07 12 13 15 19 22 39 --rate-up 13 15 --windows 6`.
 
 ### Making room and spending Essence
 

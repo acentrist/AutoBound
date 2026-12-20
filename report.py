@@ -190,7 +190,8 @@ def acquisition(lab, catalog):
         "## Getting the cores",
         "The rarity input is the **selection number**. The installed callback passed one plus the number "
         "of prior selections on both early and late waves. The base waits sum to 110 spins through the "
-        "eighth selection, or 109 with Early Pick. A skip in this fixture kept the order and reset the wait.",
+        "eighth selection, or 109 with Early Pick. The isolated countdown reset keeps the selection index. "
+        "In the separate decision tests, confirming Skip advances the index once.",
         table(["Choice","Wait","Cumulative","Common","Uncommon","Rare","Legendary"], windows),
         "The weights describe a single card before a Legendary appears. The deal excludes held cores, "
         "earlier offers in the same hand and incompatible machine cores. A Legendary moves subsequent "
@@ -227,6 +228,29 @@ def acquisition(lab, catalog):
         "A pending free shop refresh led to 0, 1, 2, 3. A refused draw spent nothing. These probes enter "
         "after price initialization. Query a specific condition with `query.py offer 15,27 --rate-up 15 27 "
         "--guarantees 2` or `query.py shop 01 --wave 41`.",
+    ]
+
+
+def longer_paths(lab):
+    rows = []
+    for r in sorted(lab("core_paths").values(), key=lambda v:(v["machine"],v["source"] or "",v["scenario"])):
+        if r["scenario"] == r["source"]:
+            continue
+        p = {i["last"]:pct(i["probability"][2],3) for i in r["horizon"]}
+        rows.append((r["machine"],r["source"] or "empty",r["scenario"],"+".join(r["rate_up"]),
+                     *(p.get(j,"—") for j in (8,9,10,12,14))))
+    return [
+        "### Later selection windows and full inventories",
+        "The next table allows skipping. With eight cores, a non-target can be discarded after seeing "
+        "a useful hand. The model keeps targets, takes no new filler and optimizes only list completion. "
+        "An empty start uses the first tied boost pair above and two first-card upgrades. A full start "
+        "assumes the indicated list is already owned at selection eight and retains that list's boosts. "
+        "Each row gets two total redraw tokens from its stated start. Full-start results are conditional.",
+        table(["Machine","From","Goal","Boosts","By 8","By 9","By 10","By 12","By 14"], rows),
+        "Each column is a separate horizon. Standard countdowns total 110 through choice eight and "
+        "260 through choice fourteen. A bonus hand or a different countdown can change the wave at "
+        "which that choice occurs. No value is assigned to a retained effect, discard income, survival "
+        "or time. See `core_path` or `query.py bundle 04,07,12,15 --windows 12 --rate-up 04 15`.",
     ]
 
 
@@ -726,6 +750,7 @@ def render(lib):
         f"Catalog `{meta['catalog']}` · Lab `{lib.folder.name}`. "
         "Each file can be recovered from the matching raw streams and pinned source versions.",
         *(acquisition(lab,catalog) if "set_odds" in meta["files"] else []),
+        *(longer_paths(lab) if "core_paths" in meta["files"] else []),
         *(market(lab,catalog) if "item_transactions" in meta["files"] else []),
         *(funded(lab) if "funded_rates" in meta["files"] else []),
         *(sessions(lab) if "session_rates" in meta["files"] else []),

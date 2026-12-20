@@ -31,6 +31,7 @@ import delivery
 import budget
 import offers
 import assembled
+import core_path
 import transactions
 import formations
 import poison
@@ -341,6 +342,7 @@ def audit(data, catalog):
     budget.validate(c, data)
     offers.validate(c, data, catalog)
     assembled.validate(c, data)
+    core_path.validate(c, data)
     transactions.validate(c, data, catalog)
     poison.validate(c, data, catalog)
     formations.validate(c, data, catalog)
@@ -407,6 +409,7 @@ def normalize(records, catalog):
     data["funded_rates"] = sessions.summarize(data["funded_trials"])
     data["set_odds"] = assembled.study(data, catalog, [
         "reference", "torchCandle", "torchReverse", "tornCandle", "hotSecond", "tornHot"])
+    data["core_paths"] = core_path.study(data, catalog)
     data["delivery_totals"] = delivery.summary(data)
     data["recovery_profiles"] = study.recovery_profiles(data, catalog)
     data["imprint_observations"] = study.imprint_observations(data)
@@ -517,7 +520,7 @@ def publish(raw_path, catalog_dir, out, previous=None):
                     "measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py",
                     "interactions.py", "query.py", "screens.py", "wheel.py", "wave_events.py", "sessions.py",
                     "auras.py", "lookup.py", "awakening.py", "delivery.py", "budget.py", "offers.py", "assembled.py", "transactions.py",
-                    "formations.py", "poison.py"]},
+                    "formations.py", "poison.py", "core_path.py"]},
                 catalog_outputs={k: analyze.digest(catalog_dir/(k+".json")) for k in catalog},
                 observations=sorted(OBSERVATIONS))
     if previous is None:

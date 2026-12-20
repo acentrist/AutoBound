@@ -149,6 +149,12 @@ CREATE TABLE bundle_odds (
     zero_redraws REAL, one_redraw REAL, two_redraws REAL, best_pair INTEGER,
     PRIMARY KEY(scenario,guaranteed,rate_up)
 );
+CREATE TABLE core_path (
+    scenario TEXT, machine TEXT, started_with TEXT, held TEXT, targets TEXT, rate_up TEXT,
+    window_count INTEGER, last_choice INTEGER REFERENCES core_window, countdown INTEGER,
+    zero_redraws REAL, one_redraw REAL, two_redraws REAL, source_path TEXT UNIQUE,
+    PRIMARY KEY(scenario,started_with,window_count)
+);
 CREATE TABLE shop_offer (
     item TEXT REFERENCES item, first_wave INTEGER, chance REAL,
     PRIMARY KEY(item,first_wave)
