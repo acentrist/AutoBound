@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.log
+*.dll
+*.zip
+*.tmp
+*.bak
+.venv/
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+scratch/
+work/
+.temporary/
+reprocessed/
+output/.building-*/

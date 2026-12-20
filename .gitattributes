@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.tsv -text
+*.lua -text
+*.toml -text
+analyze.py -text

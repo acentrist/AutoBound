@@ -1,0 +1,98 @@
+#requires -Version 7.2
+[CmdletBinding()]
+param(
+    [string]$GameDir = 'C:\Program Files (x86)\Steam\steamapps\common\Slotbound',
+    [string]$SteamExe = 'C:\Program Files (x86)\Steam\steam.exe',
+    [string]$LovelyZip,
+    [string]$OutDir = (Join-Path $PSScriptRoot 'output'),
+    [string]$Previous,
+    [ValidateRange(30,600)][int]$TimeoutSeconds=100
+)
+# Only a fresh launch can use this mod directory. Never stop an existing run.
+$ErrorActionPreference='Stop'
+$GameDir=(Resolve-Path -LiteralPath $GameDir).Path
+$gameExe=Join-Path $GameDir 'Slotbound.exe'
+$loader=Join-Path $GameDir 'winmm.dll'
+$acf=Join-Path (Split-Path (Split-Path $GameDir -Parent) -Parent) 'appmanifest_4459590.acf'
+$zipDigest='7f481f984ab8ee633c90ce18220c88a2da8f93ca86b6c3e3ff70a725c05807ab'
+$dllDigest='6f707d32ff022f155584340bfb19cd93205cb47234e8bec80ccfc747222dfea2'
+function Get-CatalogBuild {
+    $s=Get-Content -LiteralPath $acf -Raw
+    if ($s -notmatch '"appid"\s+"4459590"' -or $s -notmatch '"installdir"\s+"Slotbound"') {throw 'Wrong Steam app'}
+    if ($s -notmatch '"buildid"\s+"([0-9]+)"') {throw 'Build not found'}
+    return $Matches[1]
+}
+function Get-CatalogProcess {
+    Get-Process -Name Slotbound -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $gameExe }
+}
+if (Get-Process -Name Slotbound -ErrorAction SilentlyContinue) {throw 'Close Slotbound before capture.'}
+if (!(Test-Path -LiteralPath $SteamExe -PathType Leaf) -or !(Get-Process -Name steam -ErrorAction SilentlyContinue)) {throw 'Start Steam first.'}
+if (Test-Path -LiteralPath $loader) {throw 'Existing winmm.dll. Nothing was changed. Use a clean game folder.'}
+$python=(Get-Command python.exe -CommandType Application | Select-Object -First 1).Source
+& $python -c 'import sys; sys.exit(0 if sys.version_info>=(3,11) else 1)'
+if ($LASTEXITCODE) {throw 'Python 3.11+ is required'}
+$build=Get-CatalogBuild
+$files=[ordered]@{}
+foreach ($name in 'Slotbound.exe','Slotbound.dat','love.dll','lua51.dll') {
+    $files[$name]=(Get-FileHash -LiteralPath (Join-Path $GameDir $name) -Algorithm SHA256).Hash.ToLowerInvariant()
+}
+$stage=Join-Path ([IO.Path]::GetTempPath()) ('Slotbound-Catalog-'+[guid]::NewGuid().ToString('N'))
+$mods=Join-Path $stage 'mods'
+$catalog=Join-Path $mods 'Catalog'
+[void][IO.Directory]::CreateDirectory($catalog)
+Write-Output "Capture workspace: $stage"
+foreach ($name in 'lovely.toml','observe.lua') {
+    $src=Join-Path $PSScriptRoot "Catalog\$name"
+    Copy-Item -LiteralPath $src -Destination $catalog
+    $files[$name]=(Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash.ToLowerInvariant()
+}
+$meta=Join-Path $stage 'files.json'
+$files | ConvertTo-Json | Set-Content -LiteralPath $meta -Encoding utf8
+if (!$LovelyZip) {
+    $LovelyZip=Join-Path $stage 'lovely-0.10.0.zip'
+    Invoke-WebRequest -Uri 'https://github.com/ethangreen-dev/lovely-injector/releases/download/v0.10.0/lovely-x86_64-pc-windows-msvc.zip' -OutFile $LovelyZip -TimeoutSec 60
+}
+if ((Get-FileHash -LiteralPath $LovelyZip -Algorithm SHA256).Hash -ne $zipDigest){throw 'Unexpected Lovely archive'}
+$zip=[IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath $LovelyZip).Path)
+$srcDll=Join-Path $stage 'winmm.dll'
+try {
+    [IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry('winmm.dll'),$srcDll,$false)
+} finally { $zip.Dispose() }
+if ((Get-FileHash -LiteralPath $srcDll).Hash -ne $dllDigest) {throw 'Unexpected Lovely DLL'}
+$raw=Join-Path $mods 'tables.tsv'
+$added=$false
+$launched=$null
+try {
+    if (Get-CatalogProcess) {throw 'Slotbound is running'}
+    [IO.File]::Copy($srcDll,$loader,$false)
+    $added=$true
+    $since=Get-Date
+    Start-Process -FilePath $SteamExe -WindowStyle Hidden -ArgumentList @('-applaunch','4459590','--disable-console','--mod-dir',('"'+$mods+'"'))
+    do {
+        Start-Sleep -Milliseconds 500
+        $active=@(Get-CatalogProcess)
+        if ($active.Count -gt 1) {throw 'Multiple game processes'}
+        if ($active.Count -eq 1 -and $active[0].StartTime -ge $since) {
+            $launched=$active[0]
+        }
+        if (Test-Path -LiteralPath $raw -PathType Leaf) {break}
+        if ((Test-Path -LiteralPath "$mods\status.txt") -and (Select-String -LiteralPath "$mods\status.txt" -Pattern '^failed:' -Quiet)) {throw 'See status.txt for the Lua error'}
+        if ($launched -and $launched.HasExited) {throw 'Slotbound exited before capture'}
+    } while ((Get-Date) -lt $since.AddSeconds($TimeoutSeconds))
+    if (!(Test-Path -LiteralPath $raw -PathType Leaf)) {throw "No complete data. Check $mods\lovely\log"}
+    if ((Get-CatalogBuild) -ne $build) {throw 'Steam updated the game during capture. Retry on that build.'}
+} finally {
+    if ($launched -and !$launched.HasExited -and (Test-Path -LiteralPath "$mods\status.txt")) {
+        $launched.Refresh()
+        if ($launched.CloseMainWindow()) { [void]$launched.WaitForExit(15000) }
+    }
+    if ($added -and (Test-Path -LiteralPath $loader)) {
+        if (!(Get-CatalogProcess) -and (Get-FileHash -LiteralPath $loader).Hash -eq $dllDigest) {
+            Remove-Item -LiteralPath $loader
+        } else {Write-Warning "Game still running or DLL changed. Inspect $loader before starting another game."}
+    }
+}
+$arguments=@('-X','utf8',(Join-Path $PSScriptRoot 'analyze.py'),$raw,'--build',$build,'--out',$OutDir,'--fingerprint',$meta)
+if ($Previous) {$arguments+=@('--previous',$Previous)}
+& $python @arguments
+if ($LASTEXITCODE) {throw "Analysis failed. Raw snapshot is in $raw"}

@@ -1,0 +1,54 @@
+{
+  "files": {},
+  "previous": "build-27477013-5dfec3c8cd95",
+  "runtime_observations": [
+    {
+      "new_matching_parameters": [
+        "skill_damage_bonus_pct"
+      ],
+      "old": [
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "old_matching_parameters": [
+        "motion_speed_bonus_pct"
+      ],
+      "op": "change",
+      "path": "/src.game.awakening/valuesV10/A21",
+      "value": [
+        5,
+        8,
+        10,
+        12,
+        15
+      ]
+    },
+    {
+      "new_matching_parameters": [
+        "first_slash_atk_pct"
+      ],
+      "old": [
+        150,
+        170,
+        190,
+        205,
+        225
+      ],
+      "old_matching_parameters": [
+        "second_slash_atk_pct"
+      ],
+      "op": "change",
+      "path": "/src.game.awakening/valuesV10/W27",
+      "value": [
+        340,
+        375,
+        410,
+        450,
+        490
+      ]
+    }
+  ]
+}

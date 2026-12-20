@@ -1,0 +1,19 @@
+[manifest]
+version = "1.0.0"
+priority = 0
+
+[[patches]]
+[patches.module]
+name = "stage1_catalog"
+source = "observe.lua"
+
+[[patches]]
+[patches.pattern]
+target = '=[love "boot.lua"]'
+pattern = "result, main = xpcall(love.run, deferErrhand)"
+position = "before"
+match_indent = true
+times = 1
+payload = '''
+pcall(require, "stage1_catalog")
+'''
