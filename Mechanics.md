@@ -429,7 +429,7 @@ The strength query also includes attack speed. Boss weight, enemy base definitio
 1. `wave_entry` records spawn calls before decoration. Selected Judgement samples entered at tick 340, other sampled entries at tick 1. Timings use the fixture clock. The progress ledger uses registered spawns, caps at 99 before completion and resets on a fresh wave. The gold collection query returned a nonnegative floored amount once.
 2. In active Endless battles after W30 and strictly beyond 60 in-game seconds, the overtime multiplier is `min(1e9, 1.06^(time-60))` and healing is halved. `overtime_hits` separates a pre-ramp damage meter from rounded HP changes. Overtime is inactive in the tested spin and pause states.
 3. The starting base HP query was 5 plus the supplied upgrade bonus. Novice Shield protected one breach on W1–4 in the enabled fixture. Comeback Lever produced a one-use pending flag on actual base HP loss. A flag does not by itself demonstrate the next live spin.
-4. In the empty-roster tests a multiple of five led to zero base HP after 158 updates. Other tested breaches cost one HP each after shield accounting. This is a battlefield transition. No account, save, public score or leaderboard handler was exercised.
+4. In the empty-roster tests a multiple of five led to zero base HP after 158 updates. Other tested breaches cost one HP each after shield accounting. The test stops at the battlefield transition. The current runner substitutes a no-op for the Endless defeat recorder before entering battle.
 
 ## 6. Remaining boundaries
 

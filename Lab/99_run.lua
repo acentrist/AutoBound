@@ -28,6 +28,24 @@ local function run()
   local reportKey="src.game.run_report"
   local previous=package.loaded[reportKey]
   local function isolate(set)
+    -- endBattle can dispatch the global Endless recorder even when the
+    -- battlefield object is private. Never enter the result recorder. The
+    -- decorators also cache discoveries, so give them an empty local store.
+    set(E,"noteDefeat",nothing)
+    local discovery={seen={tribes={},elites={},gatekeepers={}}}
+    local function isolateDiscovery(v,has)
+      if has and has("seen tribes elites gatekeepers")then
+        return privateHandler(v,getfenv(v),function(source)
+          assert(type(source)=="table","Changed discovery storage")
+          return discovery
+        end)
+      end
+      return v
+    end
+    for _,key in ipairs({"decorateBoss","decorateWave","markTribesSeen"})do
+      dependencyOf(E[key],"seen tribes elites gatekeepers")
+      set(E,key,privateHandler(E[key],getfenv(E[key]),isolateDiscovery))
+    end
     local achievements=module("game.achievements")
     for key,fn in pairs(achievements)do
       if type(key)=="string" and type(fn)=="function"and (key:match("^on%u")or key=="unlock")then
