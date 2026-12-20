@@ -1,0 +1,39 @@
+# AutoBound investigation plan
+
+**Current scope** · Local Windows installation, Stage 1 Endless, no interface automation. Use the English [field guide](README.md), [mechanics notes](Mechanics.md), JSON evidence and [SQL queries](examples.sql) to assess each decision. The inputs come from fresh objects in the installed game. A previous run and a remembered eight-core combination do not define the expected answer.
+
+## Questions in order
+
+1. **What can be acquired?** Index the forms, skills, awakening pools, factions, imprints, traits, items, cores, machines, stones, quests, enemies, hosts and unlocks. Link by category plus ID. Retain the English display name as an attribute.
+2. **What transitions are legal?** For each trigger, record the prior state, request, accepted or rejected result, resource changes, pending callbacks and final state. Distinguish a legal hand, an eligible click, payment, payout, roster addition and battle admission. Force a negative control at each boundary.
+3. **What effects matter in combat?** Compare identical placements, levels, status sources, elapsed time and encounter assignments. Vary one effect or a small set of interactions at a time. Check maximum HP, current HP, defense, shields, damage credit, summons, revival, movement and the breach condition separately.
+4. **Which choices survive the cost of reaching them?** Carry the result of one transition into the next. Charge the setup draw, the donor, the bet, missed or refused actions, redraws and discarded or held alternatives. Check the roster and active inventory before counting a team as available. Keep acquisition assumptions beside each result.
+5. **Which results repeat after an update?** Compare two independent launches of the same build before interpreting build-to-build differences. Rebuild the accepted exports from the archived raw pair. Flag changed rules, changed instrumentation and sampled variation separately.
+
+## Candidate strategies
+
+| Question | Comparison | Measurements that can change the choice |
+|---|---|---|
+| Save a donor for the next wave | Consume now, retain locked, absorb a Joker first, absorb an ordinary donor before the next draw | Slots lost, donor survival, trigger owner, fixed positions, grant and remaining gold |
+| Increase target jackpot frequency | Reconstructed Nudge example, Witch's Torch, reverse or repeat Nudge, Cube, Hot Chili with Spore and timed Torn Note | Target steps and actual Prism grants per attempt and per expenditure, including misses |
+| Insist on eight particular cores | Exact first eight, additional skipped choices, swap after the eighth slot, fewer required components | Eligibility, card probabilities, countdown, remaining redraws, discarded effects and opportunity cost |
+| Develop maximum-rarity units | Direct signature transfers, level conversion, using a lower-rarity donor or keeping a temporary combatant | Body count, absorbed levels, donor grade and symbol, time to each legal promotion and awakening |
+| Stack a team effect | One source, duplicate sources, stronger and weaker applications in both orders, loss and return of the owner | Effect on the target, uptime, stacking, replacement, and change in the cost of the team |
+| Specialize the team for late waves | Boss, Judgement and ordinary waves before and after a scaling threshold | Conditional win, base HP, breaches, duration, overtime, deaths, surviving units and assigned hosts |
+
+No one scalar resolves all of these comparisons. For example, two successful payouts can require different setup costs and different numbers of choices. Preserve each metric and eliminate a candidate only within a scenario where it is no better on any of the relevant measures. Carry both candidates forward when the tradeoff depends on a later decision.
+
+## Evidence and decision rules
+
+* Use table values to nominate rules. Treat a callback reference as a location for a test. Treat controlled changes at a documented boundary as evidence for that boundary. Leave unobserved branches explicit.
+* Prefer enumeration for a finite hand or grid. For a sampled action include the denominator, setup failures, conditions and interval. For matched combat show the same inputs and actual spawn signatures. A repeated seed can still yield another outcome.
+* Select candidates on one set of inputs, then retest the chosen comparisons on a fresh launch. Vary the target symbol, machine, unlocks, starting funds and wave. Never turn a favorable conditional rate into a whole-run forecast.
+* For whole-run decisions, first reconcile a detached sequence from initial resources through multiple waves, including at least one door, choice at full capacity, failed spin, promotion, pending awakening, loss and terminal state. A synthetic grant or forced class choice must stay visible in the record. The present probes can also be used independently while these transitions are being studied.
+* Keep the analysis separate from any future player controller. No player save, score submission or account operation is required for this work.
+
+## Refresh checklist
+
+1. Preserve the previous accepted pair. Run the pinned capture in a new workspace or with an explicit predecessor. Keep the new raw streams even if a category or test fails.
+2. Inspect parser warnings, missing identifiers, changed thresholds, changed callback signatures and failed controls. For new IDs extend the catalog and add representative valid and invalid inputs. For missing methods revisit the smallest affected adapter.
+3. Run the tests, offline replay, SQLite integrity checks and independent-launch comparison. Check sample changes against the recorded setup. When the build or instrumentation changes, describe it before reporting a gameplay change.
+4. Publish the matched inputs, normalized files, guide and database together. Keep diagnostics from interrupted and rejected captures separate. Git records the source and accepted evidence locally.
