@@ -1,7 +1,7 @@
 -- AutoBound offline index. Text IDs retain leading zeros and a category.
 -- source_path is relative to the catalog or mechanics snapshot, then a JSON pointer.
 PRAGMA foreign_keys=ON;
-PRAGMA user_version=3;
+PRAGMA user_version=4;
 
 CREATE TABLE metadata (
     key TEXT PRIMARY KEY,
@@ -311,6 +311,41 @@ CREATE TABLE low_balance_quest (
     initial_gold INTEGER, paid INTEGER, x2 INTEGER, planned_win INTEGER, started INTEGER, final_gold INTEGER,
     gold_at_win INTEGER, completed INTEGER, PRIMARY KEY(initial_gold,paid,x2,planned_win)
 );
+-- Battle admission, occupied slots and irreversible purchase decisions on private fixtures.
+CREATE TABLE admission (
+    sample INTEGER PRIMARY KEY, wave INTEGER REFERENCES wave, gold INTEGER, interest_cap INTEGER,
+    interest INTEGER, chalice INTEGER, before_core INTEGER, final_gold INTEGER,
+    unused_spins INTEGER, sack_pending INTEGER, source_path TEXT NOT NULL
+);
+CREATE TABLE roster_capacity (
+    bonus INTEGER, bodies INTEGER, heavy INTEGER, occupied INTEGER, free INTEGER,
+    last_can_add INTEGER, first_can_add INTEGER, quest_room INTEGER, source_path TEXT NOT NULL,
+    PRIMARY KEY(bonus,bodies,heavy)
+);
+CREATE TABLE item_trade (
+    sample INTEGER, step INTEGER, item TEXT REFERENCES item, operation TEXT, action TEXT,
+    outcome TEXT, cash INTEGER, spent INTEGER, after_cash INTEGER, prior_level INTEGER, level INTEGER,
+    prior_count INTEGER, owned INTEGER, capacity INTEGER, discount_available INTEGER, used INTEGER,
+    refund_rate REAL, source_path TEXT NOT NULL, PRIMARY KEY(sample,step)
+);
+CREATE INDEX trade_item ON item_trade(item,action,level);
+CREATE TABLE core_transaction (
+    sample INTEGER PRIMARY KEY, machine TEXT, action TEXT, prior_choices INTEGER, after_choices INTEGER,
+    initial_count INTEGER, final_count INTEGER, removed TEXT REFERENCES core, incoming TEXT REFERENCES core,
+    granted TEXT REFERENCES core, essence INTEGER, wait_spins INTEGER, open_hand INTEGER,
+    source_path TEXT NOT NULL
+);
+CREATE TABLE core_step (
+    sample INTEGER REFERENCES core_transaction, step INTEGER, action TEXT, balance INTEGER, wait_spins INTEGER,
+    choice_count INTEGER, active INTEGER, pending INTEGER, deferred INTEGER, can_resume INTEGER,
+    confirming INTEGER, denied TEXT, button_mode TEXT, hand TEXT, owned TEXT, source_path TEXT NOT NULL,
+    PRIMARY KEY(sample,step)
+);
+CREATE VIEW removal AS
+    SELECT t.machine, t.removed, c.name, c.rarity, t.essence AS refund, t.granted, t.wait_spins, t.source_path
+    FROM core_transaction t JOIN core c ON t.removed=c.id WHERE t.action='replace';
+
+
 CREATE TABLE leaf_charge (
     sample INTEGER PRIMARY KEY, crossed_wave INTEGER, admitted INTEGER, previous_paid INTEGER, previous_win INTEGER,
     variant TEXT, x2 INTEGER, basis INTEGER, quote INTEGER, charged INTEGER, final_gold INTEGER,

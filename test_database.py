@@ -113,6 +113,25 @@ class OfflineIndex(unittest.TestCase):
         for name, rate in self.db.execute("SELECT scenario,two_redraws FROM bundle_odds WHERE best_pair"):
             self.assertAlmostEqual(rate,self.lib.load("lab","set_odds")[name]["best"])
 
+    def test_core_replacements_and_items(self):
+        self.assertEqual(self.one("SELECT count(*) FROM admission WHERE interest_cap=50 AND gold=250 "
+                                  "AND chalice=300 AND final_gold=570 AND before_core=270"), 1)
+        self.assertEqual(self.one("SELECT count(*) FROM roster_capacity"), 152)
+        self.assertEqual(self.one("SELECT free FROM roster_capacity WHERE bodies=7 AND bonus=3 AND heavy=1"), 0)
+        self.assertEqual(self.one("SELECT count(*) FROM core_transaction"), 278)
+        self.assertEqual(self.one("SELECT count(*) FROM removal WHERE granted IS NOT NULL"), 80)
+        self.assertEqual(dict(self.db.execute("SELECT DISTINCT rarity,refund FROM removal")),
+                         dict(C=0, U=1, R=2, L=3))
+        self.assertEqual(self.one("SELECT count(*) FROM item_trade"), 1972)
+        self.assertEqual(self.one("SELECT count(DISTINCT item) FROM item_trade"), 42)
+        self.assertTrue(self.one("SELECT count(*) FROM item_trade WHERE outcome='upgraded' AND capacity=owned"))
+        self.assertFalse(self.one("SELECT count(*) FROM item_trade WHERE outcome='bought' AND prior_count=capacity"))
+        self.assertEqual(self.one("SELECT spent FROM item_trade WHERE operation='cycle' AND action='delete' "
+                                  "AND item='01' AND used AND refund_rate=0.8"), -7)
+        for path, cash, level in self.db.execute("SELECT source_path,after_cash,level FROM item_trade"):
+            receipt = query.resolve(path, self.lib.load)
+            self.assertEqual((receipt["cash"], receipt["level"]), (cash, level))
+
     def test_wave_resources(self):
         self.assertEqual(self.one("SELECT count(*) FROM donor_order"), 84)
         self.assertEqual(self.one("SELECT count(*) FROM wave_payment"), 237)

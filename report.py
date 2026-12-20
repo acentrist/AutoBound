@@ -230,6 +230,41 @@ def acquisition(lab, catalog):
     ]
 
 
+def market(lab, catalog):
+    market = lab("item_transactions")
+    outcomes = lab("core_actions")
+    swaps = [v for v in outcomes if v["config"]["action"] == "replace"]
+    kept = sum(x["steps"][0]["offers"] == x["steps"][-2]["offers"] for x in swaps)
+    reruns = lab("shop_actions")
+    rows = []
+    for k in ("01", "31", "11", "23", "44"):
+        d = market[k]
+        rows.append((catalog("items_stage1")[k]["name_en"], " + ".join(map(str, d["prices"])),
+                     d["full"], d["initial_discount"], d["at_half"][-1], d["at_upgraded"][-1]))
+    return [
+        "### Keeping an offer while making room",
+        f"The core hand stayed the same in **{kept}/{len(swaps)}** replacement tests across Nudge and Blast. "
+        "At eight, direct selection was refused. Back deferred the hand and kept the choice pending. "
+        "Confirming removal of an equipped core made room. Returning to the hand and selecting added one "
+        "core and advanced the countdown once. Removal alone gave 0, 1, 2 or 3 Essence for Common, Uncommon, "
+        "Rare or Legendary. Skipping advanced the selection count. The test supplies the initial hand "
+        "and the inventory detail card. See `core_transaction`, `core_step` and `removal`.",
+        f"The {len(reruns):,} shop cases cover {len(market)} items and "
+        f"{sum(len(r['steps']) for r in reruns):,} individual steps. At capacity an existing item can still be "
+        "upgraded. A fresh discount costs one less Essence and survives a refusal. The same sold card "
+        "cannot be used twice. Deleting refunds the floor of the nominal cumulative price times the "
+        "refund rate. The discount has no effect on this basis.",
+        table(["Example", "Levels", "Total", "With discount", "Refund 50%", "Refund 80%"], rows),
+        f"The item capacity was 6, 7 or 8 for the three supplied upgrades. In {len(lab('slot_limits'))} "
+        "separate roster cases the slot allowance was 5 through 8. Heavyweight counted twice toward "
+        "occupied slots. A body count alone can overstate remaining space. See `roster_capacity` and `item_trade`.",
+        f"In {len(lab('admitted_cash'))} entries with one deployed unit, Tactical Interest paid "
+        "10 per complete 100 Gold held, capped at the supplied limit (0 or 50). At 250 Gold and 300 in "
+        "Chalice of Greed, the maximum upgrade paid 20 first and the bank paid 300 next, for 570. "
+        "Coin Sack recorded 20 per remaining spin as a pending balance. See `admission`.",
+    ]
+
+
 def budgets(lab):
     rows = []
     for x in lab("wave_cash"):
@@ -595,6 +630,7 @@ def render(lib):
         f"Catalog `{meta['catalog']}` · Lab `{lib.folder.name}`. "
         "Each file can be recovered from the matching raw streams and pinned source versions.",
         *(acquisition(lab,catalog) if "set_odds" in meta["files"] else []),
+        *(market(lab,catalog) if "item_transactions" in meta["files"] else []),
         *(funded(lab) if "funded_rates" in meta["files"] else []),
         *(sessions(lab) if "session_rates" in meta["files"] else []),
         *(budgets(lab) if "wave_income" in meta["files"] else []),

@@ -31,9 +31,11 @@ import delivery
 import budget
 import offers
 import assembled
+import transactions
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = set("""
+    core_actions shop_actions admitted_cash slot_limits
     core_counts core_eligibility core_bands core_later core_windows core_guarantees shop_bands reroll_prices
     wave_income wave_cash wave_donors leaf_history leaf_admission absorb_receipts poor_wins
     payout_delivery payout_followups
@@ -335,6 +337,7 @@ def audit(data, catalog):
     budget.validate(c, data)
     offers.validate(c, data, catalog)
     assembled.validate(c, data)
+    transactions.validate(c, data, catalog)
     auras.validate(c, data, catalog)
     awakening.validate(c, data, catalog)
     lookup.validate(c, data, catalog)
@@ -410,6 +413,7 @@ def normalize(records, catalog):
     interactions.separate_shade(data)
     data["aura_rules"] = auras.summarize(data)
     data["identifier_index"] = lookup.summarize(data, catalog)
+    transactions.normalize(data, catalog)
     data["reference"] = query.reference(data, catalog)
     data["audit"] = audit(data, catalog)
     return data
@@ -504,7 +508,7 @@ def publish(raw_path, catalog_dir, out, previous=None):
                 analyzer={p:analyze.digest(HERE/p) for p in [
                     "measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py",
                     "interactions.py", "query.py", "screens.py", "wheel.py", "wave_events.py", "sessions.py",
-                    "auras.py", "lookup.py", "awakening.py", "delivery.py", "budget.py", "offers.py", "assembled.py"]},
+                    "auras.py", "lookup.py", "awakening.py", "delivery.py", "budget.py", "offers.py", "assembled.py", "transactions.py"]},
                 catalog_outputs={k: analyze.digest(catalog_dir/(k+".json")) for k in catalog},
                 observations=sorted(OBSERVATIONS))
     if previous is None:

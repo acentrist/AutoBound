@@ -68,6 +68,12 @@ def reference(data, catalog):
                         link("upgrade", reward)
                 if key in {"noviceshield", "comebackspin", "maxhp", "maxhp2"}:
                     attach("base_tests", "breach_upgrades")
+                if key == "interest":
+                    attach("at_entry", "admitted_cash")
+                if key in {"maxunit", "maxunit2", "maxunit3"}:
+                    attach("slots", "slot_limits")
+                if key in {"itemrefund", "iteminventory", "iteminventory2", "shopdiscount"}:
+                    attach("prices", "item_transactions")
                 if key == "dormantpower":
                     attach("gate", "awakening_gate")
             elif kind == "form":
@@ -131,12 +137,20 @@ def reference(data, catalog):
                 if kind == "faction":
                     attach("thresholds", "factions", key)
             elif kind == "trait":
+                if key == "32":
+                    attach("weight", "slot_limits")
                 if key in {"12", "13", "18"}:
                     attach("transfer", "absorb_receipts")
                 attach("roll", "trait_rolls", key)
                 attach("opening", "trait_opening", key)
                 attach("combat", "equipment_observations", "trait", key)
             elif kind == "core":
+                for i, t in enumerate(data["core_actions"]):
+                    spec = t["config"]
+                    if spec.get("old") == key:
+                        attach(spec["machine"]+"_"+spec["action"], "core_actions", i)
+                if key in {"05", "28"}:
+                    attach("at_entry", "admitted_cash")
                 if key in {"07", "15", "19", "11"}:
                     attach("transfer", "absorb_receipts")
                     attach("donor_order", "wave_donors")
@@ -196,6 +210,9 @@ def reference(data, catalog):
             elif kind == "item":
                 attach("deals", "deal_odds", "items", key)
                 attach("levels", "item_levels", key)
+                attach("trades", "item_transactions", key)
+                for j in data["item_transactions"][key]["samples"]:
+                    attach("shop_"+str(j+1), "shop_actions", j)
                 attach("bonuses", "gear_levels", key)
                 attach("combat", "equipment_observations", "item", key)
                 for sym, group in data["item_opening"].items():

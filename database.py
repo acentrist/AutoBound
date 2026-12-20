@@ -256,10 +256,59 @@ def funded(db, lab):
             insert(db, "funded_grant", key, r["phase"], r["guaranteed"], r["targets"], r["grants"], r["trials"])
 
 
+def trades(db, lab, cat):
+    import transactions
+
+    for i, r in enumerate(lab("admitted_cash")):
+        insert(db, "admission", i+1, r["wave"], r["cash"], r["maximum"], r["at"]-r["cash"],
+               r["chalice"], r["at"], r["final"], r["remaining"], r["sackAfter"],
+               query.pointer("lab", "admitted_cash", i))
+    for i, r in enumerate(lab("slot_limits")):
+        insert(db, "roster_capacity", r["bonus"], r["bodies"], r["heavy"], r["slots"], r["without"],
+               r["allowed"], r["first"], r["room"], query.pointer("lab", "slot_limits", i))
+    items = cat("items_stage1")
+    for i, entry in enumerate(lab("shop_actions")):
+        cfg, prior = entry["config"], entry["before"]
+        prices = items[cfg["item"]]["prices"]
+        operations = transactions.actions(entry, len(prices))
+        for j, (s, step) in enumerate(zip(entry["steps"], operations, strict=True)):
+            state = dict(prior, picked=prior["picked"] and step == "duplicate")
+            discount, rate = cfg.get("discount", False), cfg.get("rate", .5)
+            expected, result = transactions.trade(prices, state, entry["cap"], discount=discount,
+                                                  delete=step == "delete", rate=rate)
+            if s != expected:
+                raise ValueError(f"Shop step {i}/{j} does not match the receipt")
+            insert(db, "item_trade", i+1, j+1, cfg["item"], cfg["action"], step, result, prior["cash"],
+                   prior["cash"]-s["cash"], s["cash"], prior["level"], s["level"], prior["stock"], s["stock"],
+                   entry["cap"], discount and not prior["used"], s["used"], rate,
+                   query.pointer("lab", "shop_actions", i, "steps", j))
+            prior = s
+    for i, entry in enumerate(lab("core_actions")):
+        cfg, end = entry["config"], entry["steps"][-1]
+        added = set(end["owned"])-set(cfg["ids"])
+        if len(added) > 1:
+            raise ValueError("Unexpected simultaneous grants")
+        insert(db, "core_transaction", i+1, cfg["machine"], cfg["action"], cfg["count"], end["count"],
+               len(cfg["ids"]), len(end["owned"]), cfg.get("old"),
+               cfg["new"] if cfg["action"] != "discard" else None, next(iter(added), None),
+               end["balance"]-cfg["cash"], end["wait"], end["pending"], query.pointer("lab", "core_actions", i))
+        for j, s in enumerate(entry["steps"]):
+            insert(db, "core_step", i+1, j+1, s["action"], s["balance"], s["wait"], s["count"],
+                   s["active"], s["pending"], s["deferred"], s["resume"], s["confirm"], s.get("denied"),
+                   s.get("type"), encode(s.get("offers", {})), encode(s["owned"]),
+                   query.pointer("lab", "core_actions", i, "steps", j))
+
+
 def budgets(db, lab):
     sample = 0
     for source in ("leaf_history", "leaf_admission"):
-        for i, r in enumerate(lab(source)):
+        try:
+            records = lab(source)
+        except KeyError:
+            if source != "leaf_admission":
+                raise
+            continue
+        for i, r in enumerate(records):
             sample += 1
             x = r["config"]
             insert(db, "leaf_charge", sample, not x["same"], x.get("admitted", False), x["paid"], x["win"],
@@ -481,6 +530,8 @@ def build(db, lib):
             budgets(db, lab)
         if "deal_odds" in lib.meta["files"]:
             offers(db, lab)
+        if "core_actions" in lib.meta["files"]:
+            trades(db, lab, cat)
         if "aura_rules" in lib.meta["files"]:
             team_effects(db, lab)
         battles(db, lab)

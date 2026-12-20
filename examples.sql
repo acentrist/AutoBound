@@ -148,3 +148,18 @@ ORDER BY scenario, setup, blast;
 SELECT scenario, phase, sum(occurrences) AS successes, sum(occurrences*guaranteed) AS forced,
        sum(occurrences*(target_prisms-guaranteed)) AS more_targets_on_hit
 FROM funded_grant GROUP BY scenario, phase ORDER BY scenario, phase;
+
+-- Retain the hand, discard a Legendary and use the open slot.
+SELECT r.machine,r.name,r.rarity,r.refund,r.granted,r.wait_spins
+FROM removal r WHERE r.rarity='L' ORDER BY r.machine,r.name;
+SELECT s.step,s.action,s.choice_count,s.wait_spins,s.balance,s.pending,s.deferred,s.owned,s.hand
+FROM core_transaction t JOIN core_step s USING(sample)
+WHERE t.machine='nudge' AND t.action='replace' AND t.removed='22' ORDER BY s.step;
+
+-- Compare fresh purchases and upgrades at full inventory. spent < 0 means a refund.
+SELECT item,action,outcome,prior_level,spent,cash,after_cash,capacity
+FROM item_trade WHERE item='01' AND prior_count=capacity AND discount_available;
+SELECT item,action,outcome,spent,used,refund_rate,after_cash FROM item_trade
+WHERE operation='cycle' AND item IN ('01','11','44') AND action='delete';
+SELECT * FROM admission WHERE interest_cap=50 AND gold=250 AND chalice=300;
+SELECT * FROM roster_capacity WHERE bonus=3 AND bodies=7;
