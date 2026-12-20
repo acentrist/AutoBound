@@ -165,6 +165,9 @@ def reference(data, catalog):
                 for test, result in data["trial_rates"]["setup_trials"].items():
                     if key in result["ids"]:
                         attach("scenario_"+test, "trial_rates", "setup_trials", test)
+                for test, result in data["funded_rates"].items():
+                    if key in result["ids"]:
+                        attach("funded_"+test, "funded_rates", test)
                 for test, result in data["session_rates"].items():
                     if key in result["ids"]:
                         attach("session_"+test, "session_rates", test)
@@ -376,7 +379,7 @@ def deal_request(lib, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=["search", "counts", "session", "scenario", "recovery", "offer", "shop", "bundle",
+    parser.add_argument("kind", choices=["search", "counts", "session", "funded", "scenario", "recovery", "offer", "shop", "bundle",
                                          *CATEGORIES], nargs="?", default="counts")
     parser.add_argument("term", nargs="?", default="")
     parser.add_argument("--snapshot", type=Path, help="Path to a mechanics-* folder")
@@ -417,10 +420,13 @@ def main():
                           assumption="Each selection must add a missing target. No filler, skipping, replacing or survival cost.")
         elif args.kind in ("offer","shop"):
             result = deal_request(lib, args)
-        elif args.kind in ("scenario", "recovery", "session"):
+        elif args.kind in ("scenario", "recovery", "session", "funded"):
+            tables = dict(session="session_rates", funded="funded_rates", recovery="recovery_profiles")
             cases = (lib.load("lab", "trial_rates")["setup_trials"] if args.kind == "scenario" else
-                     lib.load("lab", "session_rates" if args.kind == "session" else "recovery_profiles"))
+                     lib.load("lab", tables[args.kind]))
             result = cases[args.term] if args.term else list(cases)
+            if args.term and args.details and args.kind in ("funded", "session"):
+                result = dict(summary=result, observations=lib.load("lab", args.kind+"_trials")[args.term])
         elif not args.term:
             result = {r["id"]: r["name"] for r in lib.search(kind=args.kind)}
         else:

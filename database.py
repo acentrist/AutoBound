@@ -236,6 +236,26 @@ def sessions(db, lab):
                    case["remaining"], case["nextPrice"], case.get("multiplier"), case["estimate"])
 
 
+def funded(db, lab):
+    for key, v in lab("funded_rates").items():
+        s = v["step"]
+        insert(db, "funded_session", key, v["machine"], v["target"], 1+v["second"], v["offset"],
+               v["bet"], s["trials"], v["setup_wins"], v["blast_uses"], v["row_uses"],
+               v["first"], v["torch"], v["nudge"], v["rotation"], v["followup"],
+               s["count"], s["rate"], s["low"], s["high"], v["guaranteed"], v["incidental_on_hit"],
+               v["w41_spend"], v["w41_after"], v["guaranteed_per_1000g"], v["rotation_uses"],
+               v["followup_uses"], query.pointer("lab", "funded_rates", key))
+        for ident in v["ids"]:
+            insert(db, "funded_core", key, ident)
+        for p in v["charges"]:
+            insert(db, "funded_charge", key, p["opening"], p["before"], p["price"], p["bet"], p["left"],
+                   p["remaining"], p["paid"], p["next_price"], p["trials"])
+        for r in v["pricing"]:
+            insert(db, "funded_price", key, r["setup"], r["blast"], r["price"], r["trials"])
+        for r in v["receipts"]:
+            insert(db, "funded_grant", key, r["phase"], r["guaranteed"], r["targets"], r["grants"], r["trials"])
+
+
 def budgets(db, lab):
     for i,r in enumerate(lab("leaf_history")):
         x = r["config"]
@@ -449,6 +469,8 @@ def build(db, lib):
         slots(db, lab)
         if "session_rates" in lib.meta["files"]:
             sessions(db, lab)
+        if "funded_rates" in lib.meta["files"]:
+            funded(db, lab)
         if "delivery_totals" in lib.meta["files"]:
             payouts(db, lab)
         if "wave_income" in lib.meta["files"]:

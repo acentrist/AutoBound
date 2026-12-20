@@ -39,7 +39,7 @@ REQUIRED = set("""
     payout_delivery payout_followups
     callback_links awakening_hands awakening_orders awakening_ranges awakening_effects
     aura_pairs aura_falls revival_chains seraph_teams
-    session_trials spin_budget spin_discounts clock_settlement assist_gates paid_steps spore_carry
+    session_trials funded_trials spin_budget spin_discounts clock_settlement assist_gates paid_steps spore_carry
     waves depths enemies endless_samples branches roster power growth signatures factions
     slot_patterns slot_cases assists luck awakening_trials item_levels core_filters stone_rules
     quest_contexts trait_rolls door_samples
@@ -63,7 +63,7 @@ REQUIRED = set("""
 """.split())
 OBSERVATIONS = {"core_counts", "core_windows", "awakening_effects", "awakening_ranges", "payout_delivery", "payout_followups", "delivery_totals",
                 "identifier_index", "aura_falls", "revival_chains", "seraph_teams",
-                "session_rates", "session_trials", "breach_counts", "breach_flags", "empty_roster", "consecutive_breaches",
+                "funded_rates", "funded_trials", "session_rates", "session_trials", "breach_counts", "breach_flags", "empty_roster", "consecutive_breaches",
                 "wave_entry", "sudden_death", "overtime_hits", "wave_samples", "endless_samples", "door_samples", "combat_samples",
                 "conditional_samples", "jackpot_nudge", "peddler_samples", "core_positions", "hit_traces",
                 "spin_trials", "spore_trials", "torch_trials", "trial_rates",
@@ -395,6 +395,7 @@ def normalize(records, catalog):
     data["opener_models"] = study.scenarios(catalog)
     data["trial_rates"] = study.trial_rates(data)
     data["session_rates"] = sessions.summarize(data["session_trials"])
+    data["funded_rates"] = sessions.summarize(data["funded_trials"])
     data["set_odds"] = assembled.study(data, catalog, [
         "reference", "torchCandle", "torchReverse", "tornCandle", "hotSecond", "tornHot"])
     data["delivery_totals"] = delivery.summary(data)

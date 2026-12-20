@@ -130,6 +130,21 @@ class OfflineIndex(unittest.TestCase):
         sql = Path(__file__).with_name("examples.sql").read_text(encoding="utf-8")
         self.db.executescript(sql)
 
+    def test_funded_attempts(self):
+        source = self.lib.load("lab", "funded_rates")
+        self.assertEqual(len(source), 51)
+        self.assertEqual(self.one("SELECT count(*) FROM funded_core"), 8*len(source))
+        self.assertEqual(self.one("SELECT count(DISTINCT target) FROM funded_session"), 6)
+        self.assertEqual(self.one("SELECT sum(trials) FROM funded_price"),
+                         self.one("SELECT sum(trials) FROM funded_session"))
+        self.assertEqual(self.one("SELECT sum(guaranteed*occurrences) FROM funded_grant"),
+                         self.one("SELECT sum(guaranteed) FROM funded_session"))
+        self.assertEqual(self.one("SELECT sum(trials) FROM funded_charge"), sum(v["trials"] for v in source.values()))
+        for k, left in (("reference", 200), ("hotSecond", 50), ("leafHot", 125)):
+            self.assertEqual(self.one("SELECT mean_left FROM funded_session WHERE scenario=?", k), left)
+        for k, path in self.db.execute("SELECT scenario,source_path FROM funded_session"):
+            self.assertEqual(query.resolve(path, self.lib.load), source[k])
+
     def test_sessions_and_auras(self):
         source = self.lib.load("lab", "session_rates")
         self.assertEqual(self.one("SELECT count(*) FROM spin_charge"), 384)
@@ -156,6 +171,7 @@ class OfflineIndex(unittest.TestCase):
         self.assertEqual(same["sampled_outputs"], {})
         self.assertEqual(same["openers"]["tests"], 0)
         self.assertEqual(same["sessions"]["tests"], 0)
+        self.assertEqual(same["funded"]["tests"], 0)
         self.assertIn("tornHot", guide)
         first = {"count": 10, "trials": 100}
         second = {"count": 65, "trials": 100}

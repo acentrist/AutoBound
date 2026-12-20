@@ -1,7 +1,7 @@
 -- Play the installed reward update on a fresh environment. All display,
 -- account, storage, UI and audio dependencies are inert substitutes.
 do
-local function payoutDriver(env,s,b,ui)
+payoutDriver=function(env,s,b,ui)
   local main=dependencyOf(love.update,"spawnWinningLineUnits jackpotPrismStep winSeq")
   local unit=dependencyOf(env.spawnWinningLineUnits,"battlefield spawn specialJackpot5th")
   assert(getfenv(unit)==env,"Unstaged summon dependency")

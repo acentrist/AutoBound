@@ -1,6 +1,7 @@
 """Stage 1 spin callbacks, eligibility, price order and conditional opening tests."""
 from __future__ import annotations
 
+from collections import Counter
 from math import floor
 
 import rules
@@ -27,6 +28,96 @@ def purchase(coins, remaining, free, cost, *, double=False, last_discount=0):
                 multiplier=1+int(double) if began else None)
 
 
+def funded_detail(row):
+    """Each receipt represents one successful attempt, including all its line grants."""
+    n = row["config"]["trials"]
+    money = []
+    for label, count in sorted(row["money"].items()):
+        grant, cash, price, bet, left, remaining, paid, next_price = map(int, label.split("/"))
+        money.append(dict(opening=grant, before=cash, price=price, bet=bet, left=left,
+                          remaining=remaining, paid=paid, next_price=next_price, trials=count))
+    rates = []
+    for label, count in sorted(row["breakdown"].items()):
+        setup, blast, price = label.split("/")
+        rates.append(dict(setup=setup, blast=blast, price=int(price), trials=count))
+    receipts = []
+    for label, count in sorted(row["receipts"].items()):
+        phase, guaranteed, targets, total = label.split("/")
+        receipts.append(dict(phase=phase, guaranteed=int(guaranteed), targets=int(targets),
+                             grants=int(total), trials=count))
+    def units(field):
+        return sum(v["trials"]*v[field] for v in receipts)
+
+    spend = sum((v["opening"]-v["left"])*v["trials"] for v in money)
+    return dict(charges=money, pricing=rates, receipts=receipts, setup_wins=row["winsOnSetup"],
+                rotation_uses=row["extras"]["cube"], followup_uses=row["extras"]["rebound"],
+                guaranteed=units("guaranteed"), incidental_on_hit=units("targets")-units("guaranteed"),
+                w41_spend=spend/n, w41_after=sum(v["left"]*v["trials"] for v in money)/n,
+                guaranteed_per_1000g=1000*units("guaranteed")/spend)
+
+
+def target_price(ids, second, setup, blast):
+    """Charge after a paid setup and an optional Blast under the W40/W41 fixture."""
+    if "31" in ids and second and setup == "win":
+        return 0
+    leaf = "11" in ids and (second or setup == "win")
+    clock = "16" in ids and setup == "loss" and blast != "win"
+    return spin_price(150 if second else 100, leaf=leaf, rewind=clock)
+
+
+def validate_funded(c, key, row, result):
+    cfg = row["config"]
+    ids, n, second = cfg["ids"], cfg["trials"], cfg["second"]
+    mult = 1+int("07" in ids)
+    def check(what, a, b):
+        c.check("funded", key+"/"+what, a, b)
+
+    check("paid", cfg["funded"], True)
+    check("charge-count", sum(v["trials"] for v in result["charges"]), n)
+    check("receipt-count", sum(v["trials"] for v in result["receipts"]), result["step"]["count"])
+    check("guaranteed", result["guaranteed"], result["multiplier_sum"])
+    check("pricing-count", sum(v["trials"] for v in result["pricing"]), n)
+    check("setup-count", sum(v["trials"] for v in result["pricing"] if v["setup"] == "win"),
+          result["setup_wins"])
+    check("blast-count", sum(v["trials"] for v in result["pricing"] if v["blast"] != "none"),
+          result["blast_uses"])
+    check("balance", result["w41_spend"] + result["w41_after"], 500)
+    check("rotation", 0 <= result["rotation_uses"] <= n * ("25" in ids), True)
+    check("follow-up", 0 <= result["followup_uses"] <= result["nudge_uses"] * ("35" in ids), True)
+    money, rates, phases = Counter(), Counter(), Counter()
+    for i, v in enumerate(result["charges"]):
+        paid = int(second) + int(v["price"] != 0)
+        cash = 500 - 100*second
+        c.fields("funded", f"{key}/payment/{i}", v, dict(
+            opening=500, before=cash, bet=200*(mult-1), remaining=5-int(second),
+            left=cash-v["price"]-200*(mult-1), paid=paid, next_price=100+50*paid))
+        money[v["price"]] += v["trials"]
+    for v in result["pricing"]:
+        check(v["setup"]+"/"+v["blast"], v["price"], target_price(ids, second, v["setup"], v["blast"]))
+        rates[v["price"]] += v["trials"]
+    check("charge-totals", dict(money), dict(rates))
+    for i, v in enumerate(result["receipts"]):
+        check(f"receipt/{i}", v["guaranteed"] == mult <= v["targets"] <= v["grants"], True)
+        phases[v["phase"]] += v["trials"]
+    for phase in ("draw", "drawTorch", "assist", "assistTorch", "cube", "cubeTorch", "rebound", "reboundTorch"):
+        check("delivery/"+phase, phases[phase], sum(row[g][phase] for g in ("active", "other")))
+    for i, trace in enumerate(row["sample"]):
+        setup = "win" if "setupLines" in trace else "loss"
+        blast = ("win" if "blastLines" in trace else "loss") if "blast" in trace else "none"
+        check(f"price/{i}", trace["baseCost"], target_price(ids, second, setup, blast))
+        check(f"sum/{i}", sum(trace["charges"]) + 200*(not second), trace["left"])
+    for stage, name in [("rotation", "cube"), ("follow", "rebound")]:
+        check(stage+"/example", stage in row, bool(row["extras"][name]))
+        if stage in row:
+            trace = row[stage]
+            check(stage+"/grid", len(trace[name]), 9)
+            check(stage+"/active", trace["reward"], mult)
+            if name == "cube":
+                check("rotation/coordinate", all(k in (1, 2) for k in trace["rotation"]), True)
+            else:
+                check("follow/reel", trace["reel"] in (1, 2, 3) and trace["direction"] == 1, True)
+
+
 def summarize(trials):
     """Each setup contributes one observation even when no assist was available."""
     result = {}
@@ -51,6 +142,9 @@ def summarize(trials):
                            bet=sum(int(k)*v for k, v in row["costs"].items())/n,
                            multiplier_sum=count("multiplierSum"),
                            weighted_step_rate=count("multiplierSum")/n)
+        if cfg.get("funded"):
+            result[key].update(funded_detail(row), rotation=count("cube")+count("cubeTorch"),
+                               followup=count("rebound")+count("reboundTorch"))
     return result
 
 
@@ -137,10 +231,19 @@ def validate(c, data, catalog):
     weights = catalog["constants"]["slot"]["symbolWeights"]
     validate_charges(c, data)
     validate_result(c, data, weights)
-    for key, row in data["session_trials"].items():
+    for tag in ("session", "funded"):
+        validate_trials(c, data, catalog, tag)
+
+
+def validate_trials(c, data, catalog, tag):
+    weights = catalog["constants"]["slot"]["symbolWeights"]
+    for key, row in data[tag+"_trials"].items():
         cfg = row["config"]
         ids, target, n = cfg["ids"], cfg["target"], cfg["trials"]
-        result = data["session_rates"][key]
+        result = data[tag+"_rates"][key]
+        key = tag+"/"+key
+        if tag == "funded":
+            validate_funded(c, key, row, result)
         c.check("session", key+"/flags", row["flags"], {})
         c.check("session", key+"/cores", len(set(ids)), 8)
         c.check("session", key+"/machine", all(catalog["cores"][i].get("machine", cfg["machine"])
@@ -155,7 +258,8 @@ def validate(c, data, catalog):
         if cfg["machine"] == "blast" and not cfg["second"]:
             c.check("session", key+"/before", row["gate"].get("ok", 0), 0)
         c.check("session", key+"/before_count", sum(row["gate"].values()), n if "45" in ids else 0)
-        c.check("session", key+"/hits", result["step"]["count"], result["first"]+result["torch"]+result["nudge"])
+        c.check("session", key+"/hits", result["step"]["count"], result["first"]+result["torch"]+result["nudge"]
+                +result.get("rotation", 0)+result.get("followup", 0))
         c.check("session", key+"/multiplied", result["multiplier_sum"], result["step"]["count"]*(1+int("07" in ids)))
         for status in ("active", "other"):
             group = row[status]
@@ -166,6 +270,9 @@ def validate(c, data, catalog):
             for i, trace in enumerate(group["traces"]):
                 label = f"{at}/{i}"
                 phase = trace["outcome"]
+                if tag == "funded":
+                    c.fields("funded", label+"/receipt", trace["receipt"],
+                             dict(phase=phase, award=True, guaranteed=1+int("07" in ids)))
                 c.check("session_trace", label+"/step", trace[phase+"Step"], target)
                 c.check("session_trace", label+"/grid", rules.evaluate(trace[phase])[1], True)
                 joker = (.015 if "13" in ids else 0)+(.02 if "22" in ids else 0)

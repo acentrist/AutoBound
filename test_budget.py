@@ -2,6 +2,7 @@
 from unittest import TestCase
 
 import budget
+import sessions
 
 
 class WaveBudget(TestCase):
@@ -13,6 +14,15 @@ class WaveBudget(TestCase):
         self.assertEqual(budget.settlement(1, True, 0, 0)["total"], 530)
         with self.assertRaises(ValueError):
             budget.settlement(0, False, 0, 0)
+
+    def test_price_after_recovery(self):
+        for blast in ("none", "win", "loss"):
+            self.assertEqual(sessions.target_price(["31"], True, "win", blast), 0)
+            self.assertEqual(sessions.target_price(["31"], True, "loss", blast), 150)
+            self.assertEqual(sessions.target_price(["16"], True, "loss", blast), 150 if blast == "win" else 125)
+        self.assertEqual(sessions.target_price(["11"], False, "loss", "none"), 100)
+        self.assertEqual(sessions.target_price(["11"], False, "win", "none"), 50)
+        self.assertEqual(sessions.target_price(["11"], True, "loss", "none"), 75)
 
     def test_loss(self):
         self.assertEqual(budget.settlement(10, False, 0, 0, refund=100)["total"], 510)

@@ -361,6 +361,36 @@ CREATE TABLE spin_session (
 CREATE TABLE session_core (
     scenario TEXT REFERENCES spin_session, core TEXT REFERENCES core, PRIMARY KEY(scenario,core)
 );
+CREATE TABLE funded_session (
+    scenario TEXT PRIMARY KEY, machine TEXT NOT NULL, target TEXT NOT NULL, spin INTEGER, prior_offset INTEGER,
+    x2_cost INTEGER, trials INTEGER, setup_wins INTEGER, blasts INTEGER, row_blasts INTEGER,
+    direct INTEGER, torch INTEGER, nudged INTEGER, rotated INTEGER, followup INTEGER,
+    successes INTEGER, rate REAL, wilson_low REAL, wilson_high REAL,
+    guaranteed INTEGER, incidental_on_hit INTEGER, mean_spent REAL, mean_left REAL, per_thousand REAL,
+    rotations INTEGER, followups INTEGER, source_path TEXT NOT NULL,
+    CHECK(successes=direct+torch+nudged+rotated+followup AND successes<=trials AND trials>0),
+    CHECK(guaranteed=successes*(1+x2_cost/200) AND incidental_on_hit>=0),
+    CHECK(mean_left>=0 AND abs(mean_left+mean_spent-500)<0.000001 AND row_blasts<=blasts)
+);
+CREATE TABLE funded_core (
+    scenario TEXT REFERENCES funded_session, core TEXT REFERENCES core, PRIMARY KEY(scenario,core)
+);
+CREATE TABLE funded_charge (
+    scenario TEXT REFERENCES funded_session, opening INTEGER, before_spin INTEGER,
+    price INTEGER, bet INTEGER, gold_left INTEGER, remaining INTEGER, paid INTEGER,
+    next_price INTEGER, trials INTEGER, PRIMARY KEY(scenario,price),
+    CHECK(gold_left=before_spin-price-bet AND gold_left>=0 AND trials>0)
+);
+CREATE TABLE funded_price (
+    scenario TEXT REFERENCES funded_session, setup TEXT, blast TEXT, price INTEGER, trials INTEGER,
+    PRIMARY KEY(scenario,setup,blast,price), FOREIGN KEY(scenario,price) REFERENCES funded_charge
+);
+CREATE TABLE funded_grant (
+    scenario TEXT REFERENCES funded_session, phase TEXT, guaranteed INTEGER,
+    target_prisms INTEGER, members INTEGER, occurrences INTEGER,
+    PRIMARY KEY(scenario,phase,guaranteed,target_prisms,members),
+    CHECK(guaranteed<=target_prisms AND target_prisms<=members AND occurrences>0)
+);
 CREATE TABLE spin_charge (
     remaining INTEGER, free INTEGER, x2 INTEGER, discount INTEGER, gold INTEGER, price INTEGER,
     started INTEGER, final_gold INTEGER, final_free INTEGER, final_remaining INTEGER,

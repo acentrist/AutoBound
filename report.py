@@ -29,6 +29,78 @@ def headings(contents):
     return "\n\n".join(str(x).strip() for x in contents)+"\n"
 
 
+def funded(lab):
+    d = lab("funded_rates")
+    n = sum(v["trials"] for v in d.values())
+    paid = sum(v["step"]["count"] for v in d.values())
+    verified = sum(v["guaranteed"] for v in d.values())
+    others = sum(v["incidental_on_hit"] for v in d.values())
+    cases = []
+    for k, r in sorted(d.items(), key=lambda p: (p[1]["target"] != "W", p[1]["target"],
+                                                p[1]["offset"], p[1]["second"], p[0])):
+        s = r["step"]
+        cases.append((k, r["target"], " ".join(r["ids"]), 1+r["second"], r["offset"], int(r["bet"]),
+                      r["blast_uses"], r["rotation_uses"], r["followup_uses"],
+                      f"{s['count']:,}/{s['trials']:,}", pct(s["rate"]), span(s),
+                      f"{100*r['guaranteed']/s['trials']:.2f}", f"{r['w41_after']:.2f}",
+                      f"{r['guaranteed_per_1000g']:.3f}"))
+    contrasts = [
+        ("reference", "torchCandle"), ("reference", "torchReverse"), ("torchCandle", "torchReverse"),
+        ("torchCandle", "cube"), ("torchCandle", "rebound"), ("torchReverse", "cubeReverse"),
+        ("torchReverse", "reverseRebound"), ("reference", "hotSecond"),
+        ("torchReverse", "hotSecond"), ("blastSecond", "hotSecond"), ("hotSecond", "hotTooth"),
+        ("tornOff", "tornCandle"), ("tornHotOff", "tornHot"), ("tornCandle", "tornHot"),
+        ("tornCandle", "tornReverse"), ("tornCandle", "tornRebound"),
+        *((f"reference{k}", f"hot{k}") for k in "ASMHD"),
+        *((f"reverse{k}", f"hot{k}") for k in "ASMHD")
+    ]
+    changes = []
+    for a, b in contrasts:
+        c = compare.contrast(d[a]["step"], d[b]["step"], len(contrasts))
+        changes.append((a, b, f"{100*c['difference']:+.2f}",
+                        f"{c['low']*100:+.2f} to {c['high']*100:+.2f}",
+                        f"{d[b]['w41_after']-d[a]['w41_after']:+.2f}"))
+    costs = []
+    for k in ("reference", "torchReverse", "hotSecond", "hotTooth", "leafCandle", "leafHot",
+              "clockCandle", "hotClock", "reverseSingle", "hotSingle"):
+        for p in d[k]["charges"]:
+            costs.append((k, p["before"], p["price"], p["bet"], p["left"], p["remaining"],
+                          p["paid"], p["next_price"], p["trials"]))
+    return [
+        "## Paid attempts with a 500-gold opening",
+        f"All {n:,} attempts count, including failures to arm a Blast. For each of the {paid:,} target "
+        f"jackpots the reward callback ran on the detached roster. It added {verified:,} guaranteed target "
+        f"Prisms. Another {others:,} rolled in those same payouts. No ordinary rolls on other spins "
+        "are credited here. Compare cases individually since they use different core sets and spin numbers.",
+        "**Fixed inputs.** A W40 victory event at 20 seconds with three deaths, zero retained gold, no free "
+        "credits and no extra loot supplies 500 for W41. For spin 1, a W40 setup draw cost 200 from "
+        "a separate initial 200. For spin 2, W41 pays 100 for the setup spin first. A matching donor "
+        "is supplied to the absorption callback immediately before the attempt. The eight cores, prior "
+        "visibility of the target for Old Crown and W40 victory are supplied. This test does not earn them.",
+        "**Reading the table.** Offset 4 places the target draw at Torn Note's sixth preparation. It carries "
+        "an unmeasured setup cost. X2 is an additional payment. Blast, Cube and Follow are counts of "
+        "actions taken. The policy uses at most one Cube rotation, a single Nudge and a legal same-reel "
+        "Rebound follow-up where equipped. The last three columns give guaranteed target units per 100 "
+        "attempts, mean remaining W41 gold and guaranteed units per 1,000 W41 gold spent. They exclude "
+        "the earlier W40 draw, incidental rolls and all deployment, acquisition and later-wave costs.",
+        table(["Case", "Symbol", "Cores", "Spin", "Offset", "X2", "Blast", "Cube", "Follow",
+               "Target hits", "Rate", "Wilson 95%", "Forced / 100", "Gold left", "Forced / 1k"], cases),
+        "### Paid contrasts",
+        "Differences are second minus first in percentage points. The intervals use independent binomial "
+        f"samples with Newcombe score limits adjusted for these {len(contrasts)} comparisons by Bonferroni. "
+        "Draws can share internal state within a launch. A target hit measures occurrence, separate from "
+        "the number of guaranteed summons or gold left. Machine changes also change the timing.",
+        table(["First", "Second", "Difference", "Adjusted interval", "Gold left change"], changes),
+        "### Paid spin receipts",
+        table(["Case", "Before target", "Base paid", "X2", "Left", "Spins left", "Paid count",
+               "Next base", "Trials"], costs),
+        "In this fixture, a Blast win after a losing setup removed the Rewind Clock discount. It did "
+        "not trigger Gold Tooth's free draw. A winning setup itself did make the next Gold Tooth draw free "
+        "while leaving the X2 charge. See `funded_price` and `funded_grant` for split counts and "
+        "`python -B -X utf8 query.py funded hotClock --details` for traces.",
+    ]
+
+
 def sessions(lab):
     d = lab("session_rates")
     count = sum(x["trials"] for x in d.values())
@@ -523,6 +595,7 @@ def render(lib):
         f"Catalog `{meta['catalog']}` · Lab `{lib.folder.name}`. "
         "Each file can be recovered from the matching raw streams and pinned source versions.",
         *(acquisition(lab,catalog) if "set_odds" in meta["files"] else []),
+        *(funded(lab) if "funded_rates" in meta["files"] else []),
         *(sessions(lab) if "session_rates" in meta["files"] else []),
         *(budgets(lab) if "wave_income" in meta["files"] else []),
         *(payouts(lab) if "delivery_totals" in meta["files"] else []),

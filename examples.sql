@@ -133,3 +133,18 @@ FROM offer_sample ORDER BY abs(observed-predicted) DESC;
 SELECT * FROM core_eligibility WHERE available IN ('CURL','base','CUR','CUL');
 SELECT crossed_wave,previous_paid,previous_win,variant,quote,charged,retained,forced_count
 FROM leaf_charge WHERE x2=0 AND quote!=charged;
+
+-- One row per W41 attempt family. Include failed setups in every denominator.
+SELECT scenario, target, spin, prior_offset, x2_cost, successes, trials,
+       round(100.0*guaranteed/trials,3) AS forced_per_100_attempts,
+       round(mean_left,2) AS gold_remaining, round(per_thousand,4) AS forced_per_1000_w41_gold
+FROM funded_session ORDER BY target, prior_offset, spin, scenario;
+
+-- The price columns exclude X2. A Blast win and an initial line have distinct effects.
+SELECT * FROM funded_price WHERE scenario IN ('hotClock','hotTooth','leafCandle','leafHot')
+ORDER BY scenario, setup, blast;
+
+-- Guaranteed grants versus incidental rolls on the same payout.
+SELECT scenario, phase, sum(occurrences) AS successes, sum(occurrences*guaranteed) AS forced,
+       sum(occurrences*(target_prisms-guaranteed)) AS more_targets_on_hit
+FROM funded_grant GROUP BY scenario, phase ORDER BY scenario, phase;

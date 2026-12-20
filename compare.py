@@ -77,7 +77,7 @@ def contrast_openers(old, new, same_lab, source="setup_trials"):
     comparisons = {}
     if same_lab and old.meta["raw_sha256"] != new.meta["raw_sha256"]:
         def count(row):
-            if source == "session_trials":
+            if source in ("session_trials", "funded_trials"):
                 return dict(count=row["active"]["total"]+row["other"]["total"], trials=row["config"]["trials"])
             return dict(count=row["active"]["total"]+row["fallback"]["total"], trials=row["trials"])
         comparisons = {k: contrast(count(left[k]), count(right[k]), len(valid)) for k in valid}
@@ -145,6 +145,8 @@ def compare(old, new):
                 inputs_same=old.meta["raw_sha256"] == new.meta["raw_sha256"],
                 definitions=definitions, rule_outputs=rules,
                 runtime_lookup_variations=variances, sampled_outputs=samples, byte_only=byte_only,
+                funded=contrast_openers(old, new, eligible, "funded_trials")
+                if eligible and all("funded_trials" in lib.meta["files"] for lib in (old, new)) else None,
                 sessions=contrast_openers(old, new, eligible, "session_trials")
                 if eligible and all("session_trials" in lib.meta["files"] for lib in (old, new)) else None,
                 openers=contrast_openers(old, new, eligible) if eligible else None)
@@ -165,6 +167,8 @@ def publish(old, new, destination):
         print(field, len(result[field]))
     if result["openers"]:
         print("Component flags", result["openers"]["flags"])
+    if result["funded"]:
+        print("Funded flags", result["funded"]["flags"])
     if result["sessions"]:
         print("Session flags", result["sessions"]["flags"])
     return result
