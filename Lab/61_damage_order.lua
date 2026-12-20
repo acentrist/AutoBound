@@ -19,6 +19,24 @@ local function observed(install,task)
   if not ok then error(result) end
   return result
 end
+-- Install treatment inputs for one synchronous call. Restore even if the
+-- installer itself fails. A replacement must name an existing function.
+local function substituted(install,task)
+  local previous={}
+  local function replace(obj,key,nextFn)
+    local fn=assert(obj[key],"Missing treatment dependency "..key)
+    assert(type(fn)=="function"and type(nextFn)=="function")
+    previous[#previous+1]={obj,key,fn}
+    obj[key]=nextFn
+  end
+  local ok,value=pcall(function()install(replace);return task()end)
+  for i=#previous,1,-1 do
+    local x=previous[i]
+    x[1][x[2]]=x[3]
+  end
+  if not ok then error(value)end
+  return value
+end
 local function argLabel(v,actors)
   local kind=type(v)
   if kind=="number" or kind=="boolean" then return v end

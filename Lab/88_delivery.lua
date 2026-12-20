@@ -1,7 +1,7 @@
 -- Play the installed reward update on a fresh environment. All display,
 -- account, storage, UI and audio dependencies are inert substitutes.
 do
-payoutDriver=function(env,s,b,ui)
+payoutDriver=function(env,s,b,ui,stone)
   local main=dependencyOf(love.update,"spawnWinningLineUnits jackpotPrismStep winSeq")
   local unit=dependencyOf(env.spawnWinningLineUnits,"battlefield spawn specialJackpot5th")
   assert(getfenv(unit)==env,"Unstaged summon dependency")
@@ -31,9 +31,10 @@ payoutDriver=function(env,s,b,ui)
   local update=privateHandler(main,env,replace)
   local blank=setmetatable({},{__index=function()return never end})
   local allowed={["src.game.cores"]=K,["src.game.item"]=I,["src.game.quest"]=Q,
-    ["src.game.machines"]=M,["src.game.luck"]=L,["src.game.stone"]=T,["src.game.endless"]=E,["src.data.constants"]=C,
+    ["src.game.machines"]=M,["src.game.luck"]=L,["src.game.stone"]=stone or T,["src.game.endless"]=E,["src.data.constants"]=C,
     ["src.ui.widgets"]={shader_warmup=blank},["src.ui.effects"]={stone_slot_aura=blank},
     ["src.ui.flow"]={core_select=blank,awakening=blank},["src.ui.screen"]={mixA=0,shake={enabled=never}}}
+  if stone then allowed["src.data.randomoption"]=R end
   env.require=function(k)return allowed[k]or blank end
   local function idle()
     return {active=false,t=0,x=0,y=0,dur=.2,state="done",alpha=0,progress=1,hovered=false,fade=0,amp=0}
@@ -76,6 +77,12 @@ payoutDriver=function(env,s,b,ui)
     local row={step=result.winSeq.i,line=line,sym=sym,n=n,special=opts and opts.specialJackpot5th==true or false}
     table.insert(current.calls,row)
     local function record(start,...)
+      if stone and result.stonePack and result.stonePack.pick then
+        -- The native Omen selection makes the addition later.
+        assert(#b.rosterSymbols==start,"Immediate grant with a pending choice")
+        row.deferred=true
+        return ...
+      end
       assert(#b.rosterSymbols-start==n,"Unexpected line grant size")
       if row.special and sym~="Joker"then
         for j=start+1,#b.rosterSymbols do
@@ -90,7 +97,7 @@ payoutDriver=function(env,s,b,ui)
     local first=#b.rosterSymbols
     return record(first,original(result,line,sym,n,opts,...))
   end
-  return function()
+  local function drain()
     local seq=s.result.winSeq
     current={code=gridString(s.grid),calls={},members={},initial=env.jungsu,award=false,guaranteed={}}
     local count=#b.rosterSymbols
@@ -117,6 +124,7 @@ payoutDriver=function(env,s,b,ui)
     current.guaranteed=nil
     return current
   end
+  return drain,update
 end
 local function paidExample(reset,env,start,nudge,args)
  local s,b,ui=reset(args.ids or {"07"},200)

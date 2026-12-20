@@ -227,3 +227,23 @@ ORDER BY candidate,metric;
 SELECT * FROM rain_pair ORDER BY near,immune,spacing,released;
 SELECT scene,arm,arrow,initial,final,aim,landing,knocked,struck,start_x,end_x
 FROM rain_arrow WHERE scene='3/false/6/released' ORDER BY arm,arrow;
+
+-- Compare the actual menu with the synthetic reservation receiver.
+SELECT s.id, s.name, s.grade, p.price, p.received_slot,
+       COUNT(o.roll) AS displayed_in_256_rolls
+FROM stone s JOIN stand_payment p ON p.stone=s.id AND p.scenario='exact'
+LEFT JOIN stand_offer o ON o.stone=s.id AND o.show_menu=1 AND o.profile='full'
+GROUP BY s.id ORDER BY s.id;
+
+-- Successful redemptions at zero gold and zero normal spins.
+SELECT s.name, u.actor_count, a.position, a.symbol, a.grade, a.rank, a.level, u.follow_started
+FROM stone_use u JOIN stone s ON s.id=u.stone JOIN stone_actor a USING(stone,scenario)
+WHERE u.scenario='spent' ORDER BY s.id, a.position;
+
+-- Follow one completed card across a boss win and an ordinary win.
+SELECT wave, position, ready_next, used_late, offered_wave_after, source_path FROM quest_refresh
+WHERE scenario='complete' AND wave IN (40,41) AND position=3 ORDER BY wave;
+
+-- Which quests conflict with S04 independently of their appearance window?
+SELECT q.id, q.name FROM quest_conflict c JOIN quest q ON q.id=c.other
+WHERE c.quest='S04' AND c.other<>c.quest ORDER BY q.id;

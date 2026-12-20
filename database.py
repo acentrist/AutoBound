@@ -654,6 +654,42 @@ def progression(db, lab):
             insert(db, "local_score", row["wave"], line["pct"], line["score"], row.get("medal"))
 
 
+def stone_rows(db, lab):
+    for profile, v in lab("stand_catalog").items():
+        for j, row in enumerate(v["offers"]):
+            path = query.pointer("lab", "stand_catalog", profile, "offers", j)
+            for pos, card in enumerate(row["offer"], 1):
+                insert(db, "stand_offer", profile, row["roll"], pos, v["slots"], v["show"], card or None, path)
+    for k, tests in lab("stand_receipts").items():
+        for mode, row in tests.items():
+            wallet = row["wallet"]
+            insert(db, "stand_payment", k, mode, row["price"], row["before"], wallet["balance"],
+                   len(wallet["charges"]), row.get("bought", {}).get("index"), row.get("restored", {}).get("index"),
+                   row["after"], row["gold"], query.pointer("lab", "stand_receipts", k, mode))
+    for tag, r in lab("stone_receipts").items():
+        k, mode = tag.split("/")
+        start, end = r["before"], r.get("settled", r["active"])
+        insert(db, "stone_use", k, mode, r["cfg"]["source"], r["index"], r["ready"], r["allow"], r["used"],
+               r.get("tick"), start["coins"], end["coins"], start["spinsLeft"], end["spinsLeft"],
+               r.get("postPrice"), r.get("follow"), r.get("after", {}).get("coins"), len(r.get("actors", [])),
+               r.get("promoted", 0), query.pointer("lab", "stone_receipts", tag))
+        for j, a in enumerate(r.get("actors", []), 1):
+            insert(db, "stone_actor", k, mode, j, a["sym"], a["grade"], a["rank"], a["absorbLV"],
+                   encode(list(a["traits"])), a.get("subclassKey"))
+    for quest, record in lab("quest_pairs").items():
+        for other in record["conflicts"]:
+            insert(db, "quest_conflict", quest, other)
+    for wave, counts in lab("panel_counts").items():
+        insert(db, "quest_panel", int(wave), counts["available"], counts["A"], counts["S"],
+               query.pointer("lab", "panel_counts", wave))
+    for tag, r in lab("card_cycle").items():
+        slot = r["slot"]
+        card = r.get("afterUse", r["next"])["cards"][slot-1]
+        insert(db, "quest_refresh", r["wave"], slot, r["mode"], r["before"]["cards"][slot-1]["can"],
+               r["hit"], r["reopen"], r["next"]["ready"], r.get("late"), card.get("quest", {}).get("assignedWave"),
+               query.pointer("lab", "card_cycle", tag))
+
+
 def build(db, lib):
     db.executescript((HERE/"schema.sql").read_text(encoding="utf-8"))
     with db:
@@ -673,6 +709,8 @@ def build(db, lib):
             response_rows(db, lab)
         economy(db, lab, cat)
         waves(db, lab)
+        if "stone_receipts" in lib.meta["files"]:
+            stone_rows(db, lab)
         if "research_profiles" in lib.meta["files"]:
             progression(db, lab)
         slots(db, lab)

@@ -29,6 +29,10 @@ python -B -X utf8 query.py funded hotClock --details
 python -B -X utf8 query.py session torchReverse
 python -B -X utf8 query.py session hotSecond
 python -B -X utf8 query.py quest C19 --details
+python -B -X utf8 query.py panel 41/S --fixed C01 B02 --held S04
+python -B -X utf8 query.py panel 41/S --fixed C01 B02 --seen S04 --details
+python -B -X utf8 query.py redeem 21/fate --details
+python -B -X utf8 query.py redeem 04/pick2
 python -B -X utf8 query.py wave 100 --details
 python -B -X utf8 database.py
 python -B -X utf8 report.py
@@ -41,6 +45,7 @@ Use [the SQL examples](examples.sql) with the generated database. `query.py` che
 * Use `spin_session` and `session_rates.json` for comparisons with the installed spin and settlement callbacks. The reconstructed eight-core configuration labeled `reference` is one candidate. A matched donor and sufficient gold are provided inputs. Compare spin number, Torn Note alignment, bet and target before interpreting a percentage.
 * Use `setup` and `opening_model` for component tests. They include hypothetical cases such as a carried Blast before the first spin. The game blocked this action during callback testing.
 * Use `awakening_coverage`, `awakening_change`, `rain_pair` and `rain_arrow` for the Stage 1 first-choice comparisons. The `response` command accepts a candidate ID or an owner/candidate pair. `rain` compares targets and impacts on Focused Barrage by nearby enemy count, knockback immunity, spacing and motion.
+* Use `quest_panel`, `quest_refresh`, `stand_offer`, `stand_payment`, `stone_use` and `stone_actor` for the quest and reward sequence. `panel` lists conditional counts on an empty roster. Use `--details` to enumerate the compatible triples. `redeem` with no ID lists all stones and their eligibility in the stand tests.
 * Use `prism`, `imprint_sources`, `aura_pair`, `revival_chain` and `awakening_screen` for the full final forms, imprint stacking rules, returns and conditional combat observations. The branch identity and its donor signature describe different properties.
 
 ## What is here

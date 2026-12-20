@@ -254,6 +254,7 @@ def reference(data, catalog):
                         attach("opening_"+sym, "peddler_samples", sym+"/"+key)
             elif kind == "quest":
                 attach("conditions", "quest_matrix", key)
+                attach("conflicts", "quest_pairs", key)
                 attach("roster_limit", "quest_room", key)
                 for machine in ("nudge", "blast"):
                     attach("windows_"+machine, "quest_windows", machine, key)
@@ -272,6 +273,10 @@ def reference(data, catalog):
                 for i in entry["questRequirements"]["questNumbers"]:
                     link("quest", i)
                 attach("rules", "stone_rules", "stones", key)
+                attach("summary", "stone_summary", key)
+                attach("stand", "stand_receipts", key)
+                for tag in data["stone_summary"][key]["cases"]:
+                    attach("redeem_"+tag.split("/")[1], "stone_receipts", tag)
                 for group in ("stone_locks", "stone_draws", "stone_spins"):
                     attach(group, group, key)
             elif kind == "elite":
@@ -281,6 +286,7 @@ def reference(data, catalog):
                     attach("hits", "shade_hits")
             elif kind == "wave":
                 title = "Wave "+key
+                attach("panel", "panel_counts", key)
                 if entry["door"]:
                     depth = (int(key)-30)//10
                     attach("doors", "door_availability", str(depth))
@@ -441,15 +447,17 @@ def deal_request(lib, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=["search", "counts", "response", "rain", "door", "route", "research", "formation", "poison", "session", "funded", "scenario", "recovery", "offer", "shop", "bundle",
+    parser.add_argument("kind", choices=["search", "counts", "panel", "redeem", "response", "rain", "door", "route", "research", "formation", "poison", "session", "funded", "scenario", "recovery", "offer", "shop", "bundle",
                                          *CATEGORIES], nargs="?", default="counts")
     parser.add_argument("term", nargs="?", default="")
     parser.add_argument("--snapshot", type=Path, help="Path to a mechanics-* folder")
     parser.add_argument("--details", action="store_true", help="Expand linked evidence for the selected record")
+    parser.add_argument("--fixed", nargs="+", help="Keep up to two quest IDs in a panel calculation")
+    parser.add_argument("--seen", nargs="+", help="IDs already seen when dealing a panel")
     group = parser.add_argument_group("offer and shop probabilities")
     group.add_argument("--machine", choices=["nudge","blast"], default="nudge")
     group.add_argument("--order", type=int, help="Next core choice, starting at 1. Defaults to held count + 1")
-    group.add_argument("--held", nargs="+", help="Held core IDs or capped item IDs, space separated")
+    group.add_argument("--held", nargs="+", help="Held core, capped item or required quest IDs, space separated")
     gates = group.add_mutually_exclusive_group()
     gates.add_argument("--locked", nargs="+", help="Core IDs whose unlocks are absent")
     gates.add_argument("--base-pool", action="store_true", help="Remove every core with an unlock node")
@@ -464,6 +472,8 @@ def main():
     group.add_argument("--free", type=int, default=0, help="Remaining free rerolls")
     args = parser.parse_args()
     try:
+        if (args.fixed or args.seen) and args.kind != "panel":
+            raise ValueError("--fixed and --seen apply only to panel")
         if args.windows is not None and args.kind != "bundle":
             raise ValueError("--windows applies to bundle")
         lib = Library(args.snapshot or newest())
@@ -471,6 +481,24 @@ def main():
             result = [{k: card[k] for k in ("kind", "id", "name", "aliases")} for card in lib.search(args.term)]
         elif args.kind == "counts":
             result = dict(Counter(r["kind"] for r in lib.index.values()))
+        elif args.kind == "panel":
+            import stones
+            wave, _, grade = (args.term or "41").upper().partition("/")
+            result = stones.quest_report(lib, int(wave), grade or "S", args.machine,
+                                         [x.upper() for x in args.held or []], args.details,
+                                         [x.upper() for x in args.fixed or []], [x.upper() for x in args.seen or []])
+        elif args.kind == "redeem":
+            key, _, case = args.term.partition("/")
+            choices = lib.load("lab", "stone_summary")
+            result = choices[key] if key else choices
+            if case or args.details:
+                if not key:
+                    raise ValueError("Use a stone ID and optional action, such as 21/fate")
+                table = lib.load("lab", "stone_receipts")
+                selected = [key+"/"+case] if case else result["cases"]
+                result = dict(summary=result, receipts={k: table[k] for k in selected})
+                if args.details:
+                    result["transactions"] = lib.load("lab", "stand_receipts")[key]
         elif args.kind == "response":
             records = lib.load("lab", "awakening_deltas")
             if not args.term:

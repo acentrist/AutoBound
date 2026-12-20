@@ -281,7 +281,7 @@ suites.quest_windows=function()
    for _,machine in ipairs({"nudge","blast"})do
      local x={};out[machine]=x
      for id in pairs(Q.byId)do x[id]={} end
-     for w=1,310 do
+     for w=1,1000 do
        Q.bind(nil,nil);Q.importState({})
        local b,ui=field(w)
        Q.bind(ui,b)

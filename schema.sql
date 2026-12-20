@@ -1,7 +1,7 @@
 -- AutoBound offline index. Text IDs retain leading zeros and a category.
 -- source_path is relative to the catalog or mechanics snapshot, then a JSON pointer.
 PRAGMA foreign_keys=ON;
-PRAGMA user_version=6;
+PRAGMA user_version=7;
 
 CREATE TABLE metadata (
     key TEXT PRIMARY KEY,
@@ -188,6 +188,41 @@ CREATE TABLE stone_quest (
 CREATE TABLE quest_window (
     quest TEXT REFERENCES quest, machine TEXT, first_wave INTEGER, last_wave INTEGER,
     PRIMARY KEY(quest,machine,first_wave)
+);
+
+-- Originite and gold are distinct. show_menu gates actual visibility.
+CREATE TABLE stand_offer (
+    profile TEXT, roll INTEGER, position INTEGER, capacity INTEGER, show_menu INTEGER,
+    stone TEXT REFERENCES stone, source_path TEXT, PRIMARY KEY(profile,roll,position)
+);
+CREATE TABLE stand_payment (
+    stone TEXT REFERENCES stone, scenario TEXT, price INTEGER, balance_before INTEGER,
+    balance_after INTEGER, charge_requests INTEGER, received_slot INTEGER, restored_slot INTEGER,
+    market_after TEXT, gold INTEGER, source_path TEXT UNIQUE, PRIMARY KEY(stone,scenario)
+);
+CREATE TABLE stone_use (
+    stone TEXT REFERENCES stone, scenario TEXT, source TEXT, card_slot INTEGER, ready INTEGER,
+    allowed_to_activate INTEGER, claimed INTEGER, unlock_tick INTEGER, gold_before INTEGER, settled_gold INTEGER,
+    spins_before INTEGER, settled_spins INTEGER, next_price INTEGER, follow_started INTEGER,
+    follow_gold INTEGER, actor_count INTEGER, promotions INTEGER, source_path TEXT UNIQUE,
+    PRIMARY KEY(stone,scenario)
+);
+CREATE TABLE stone_actor (
+    stone TEXT, scenario TEXT, position INTEGER, symbol TEXT, grade TEXT, rank INTEGER, level INTEGER,
+    traits_json TEXT, subclass TEXT, PRIMARY KEY(stone,scenario,position),
+    FOREIGN KEY(stone,scenario) REFERENCES stone_use
+);
+CREATE TABLE quest_conflict (
+    quest TEXT REFERENCES quest, other TEXT REFERENCES quest, PRIMARY KEY(quest,other)
+);
+CREATE TABLE quest_panel (
+    wave INTEGER PRIMARY KEY REFERENCES wave, available INTEGER, cba INTEGER, cbs INTEGER,
+    source_path TEXT UNIQUE
+);
+CREATE TABLE quest_refresh (
+    wave INTEGER REFERENCES wave, position INTEGER, scenario TEXT, qualified INTEGER, rerolled INTEGER,
+    redrawn_on_win INTEGER, ready_next INTEGER, used_late INTEGER, offered_wave_after INTEGER,
+    source_path TEXT UNIQUE, PRIMARY KEY(wave,position,scenario)
 );
 
 -- Scoped observations of separate fixtures. The preview and scaled wave need not share a lineup.

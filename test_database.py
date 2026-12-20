@@ -49,6 +49,20 @@ class OfflineIndex(unittest.TestCase):
                                   "WHERE item='01' AND is_purchasable_level ORDER BY level)"), "2.0,3.0,4.0")
         self.assertEqual(self.one("SELECT count(*) FROM wave WHERE gatekeeper"), 19)
 
+    def test_stones_and_quest_refresh(self):
+        self.assertEqual(self.one("SELECT COUNT(DISTINCT stone) FROM stand_offer WHERE show_menu"), 7)
+        self.assertEqual(self.one("SELECT COUNT(*) FROM stand_payment WHERE scenario='exact' AND received_slot>0"), 12)
+        self.assertEqual(self.one("SELECT COUNT(*) FROM stand_offer WHERE position=4 AND profile='two' AND stone IS NULL"), 256)
+        self.assertEqual(self.one("SELECT COUNT(*) FROM stone_use WHERE claimed=1"), 83)
+        self.assertEqual(self.one("SELECT COUNT(*) FROM stone_use WHERE scenario='spent' AND follow_started=0"), 15)
+        self.assertEqual(self.one("SELECT COUNT(*) FROM stone_use WHERE gold_before<>settled_gold OR "
+                                  "spins_before<>settled_spins"), 0)
+        self.assertEqual(self.one("SELECT MIN(rank) FROM stone_actor WHERE stone='22'"), 3)
+        self.assertEqual(self.one("SELECT COUNT(*) FROM quest_conflict WHERE quest<other"), 124)
+        self.assertEqual(self.one("SELECT cbs FROM quest_panel WHERE wave=41"), 2711)
+        self.assertEqual(self.one("SELECT SUM(used_late) FROM quest_refresh WHERE scenario='complete' "
+                                  "AND offered_wave_after=wave+1"), 24)
+
     def test_progression(self):
         self.assertEqual(self.one("SELECT count(*) FROM upgrade_effect"), 115)
         self.assertEqual(self.one("SELECT count(*) FROM grade_research"), 256)

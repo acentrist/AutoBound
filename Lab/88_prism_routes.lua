@@ -1,7 +1,6 @@
 -- Intake from rank 1 through the private class application and each awakening.
 -- One fresh donor at a time, no extra class traits, no assumed prior level.
 -- The donor types, trait variants and choice indices are explicit inputs.
-do
 local function promotionEngine(env,b,ui,row)
   env.battlefield=b;env.ui=ui
   local f=dependencyOf(b.handleClick,"classSelect ru pendingChoice choiceAllowed")
@@ -11,6 +10,7 @@ local function promotionEngine(env,b,ui,row)
       if k=="src.game.combat"then return Z end
       if k=="src.game.unit_abilities"then return U end
       if k=="src.data.faction"then return F end
+      if k=="src.game.projectiles"then return module("game.projectiles")end
       return orig(k)
   end
   local function bind(val,has)
@@ -24,8 +24,11 @@ local function promotionEngine(env,b,ui,row)
   env.__slotIsUniqueAllyFamily=never
   env.__slotApplySkillCooldownOption=nothing
   env.notifySymbolsChange=nothing
+  env.__slotStoneRaiseRank=privateHandler(_G.__slotStoneRaiseRank,env,bind)
+  env.__slotSetAwakeningLevel=privateHandler(_G.__slotSetAwakeningLevel,env,bind)
   return privateHandler(f,env,bind)
 end
+do
 local function snapshot(a)
  local s=take(a,"absorbLV rank subclassKey sym grade pendingRank needsClassSelect maxImprintSlots")
  s.awake=A.stage(a);s.eligible=A.eligible(a)==true;s.owner=A.identity(a)

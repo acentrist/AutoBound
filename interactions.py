@@ -102,7 +102,7 @@ def quests(c, d, catalog):
     for key, q in qs.items():
         spans = d["quest_windows"]["nudge"][key]
         covered = [i for start, last in spans for i in range(start, last+1)]
-        expected = [i for i in range(1, 311) if quest_eligible(key, q, i)]
+        expected = [i for i in range(1, 1001) if quest_eligible(key, q, i)]
         c.check("quest_window", key, covered, expected)
     c.check("quest_board", "samples", len(d["quest_boards"]), 19)
     stones = {v["key"]: v for v in catalog["stones"].values()}

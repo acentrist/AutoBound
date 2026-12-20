@@ -29,6 +29,36 @@ def headings(contents):
     return "\n\n".join(str(x).strip() for x in contents)+"\n"
 
 
+def stone_market(lab):
+    rows = lab("stone_summary")
+    cases = lab("stone_receipts")
+    wins = sum(r["used"] for r in cases.values())
+    n = len(lab("stand_catalog")["full"]["offers"])
+    conflicts = sum(k < j for k, v in lab("quest_pairs").items() for j in v["conflicts"])
+    panels = lab("panel_counts")
+    return [
+        "## Stones and quest panels",
+        f"Full research. The stand column counts visible offers in {n} numbered rolls. The price is in Originite. "
+        "A dash marks a stone absent from that menu. Prism is the chance per grade draw. Omen allows a choice "
+        "from three, with one grant. Mastery and Galaxy raise their recipient to the threshold for the target rank.",
+        table(["ID", "Name", "Tier", "Stand", "Price", "Units", "Choices", "Rank", "Prism per draw"],
+              [(k, r["name"], r["grade"], r["displayed"], r["price"] if r["displayed"] else "—",
+                r["grants"], r["pick"] or "—", r["rank"], pct(r["prism"], 2)) for k, r in rows.items()]),
+        f"{wins} of {len(cases)} controlled card uses succeeded. Pending, failed and previously used quests "
+        "provide the negative controls. The stone consumed its own credit. With zero gold and no ordinary spins "
+        "left each stone still paid out, and the following normal request was refused.",
+        f"Quest compatibility excludes {conflicts} different unordered pairs. A hand allows at most one of "
+        "C07, C08, B06, B07 and A07. The final card has a separate A/S draw before selecting a compatible "
+        "combination. A larger count in one branch gives it no extra weight in that draw.",
+        table(["Wave", "Available quests", "C/B/A hands", "C/B/S hands"],
+              [(k, panels[k]["available"], panels[k]["A"], panels[k]["S"])
+               for k in ("1", "10", "11", "40", "41", "120", "121", "150", "151", "1000")]),
+        "The table assumes fresh quest history, an empty roster, 1,000 gold, all flags open and explicit Endless "
+        "context. Use `query.py panel 41/S --held S04` to count matching hands. See `card_cycle` for the "
+        "separate reroll and reopening cases. A completed reward carried past a boss can refill its slot on use.",
+    ]
+
+
 def progression(lab):
     profiles = lab("research_profiles")
     doors = lab("door_availability")
@@ -862,6 +892,7 @@ def render(lib):
         f"Catalog `{meta['catalog']}` · Lab `{lib.folder.name}`. "
         "Each file can be recovered from the matching raw streams and pinned source versions.",
         *(progression(lab) if "research_profiles" in meta["files"] else []),
+        *(stone_market(lab) if "stone_summary" in meta["files"] else []),
         *(acquisition(lab,catalog) if "set_odds" in meta["files"] else []),
         *(longer_paths(lab) if "core_paths" in meta["files"] else []),
         *(market(lab,catalog) if "item_transactions" in meta["files"] else []),
