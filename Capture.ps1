@@ -8,7 +8,7 @@ param(
     [string]$Previous,
     [switch]$WithMechanics,
     [string]$PreviousMechanics,
-    [ValidateRange(30,600)][int]$TimeoutSeconds=100
+    [ValidateRange(30,7200)][int]$TimeoutSeconds=1800
 )
 # Only a fresh launch can use this mod directory. Never stop an existing run.
 $ErrorActionPreference='Stop'
@@ -112,7 +112,7 @@ try {
         } else {Write-Warning "Game still running or DLL changed. Inspect $loader before starting another game."}
     }
 }
-$arguments=@('-X','utf8',(Join-Path $PSScriptRoot 'analyze.py'),$raw,'--build',$build,'--out',$OutDir,'--fingerprint',$meta)
+$arguments=@('-B','-X','utf8',(Join-Path $PSScriptRoot 'analyze.py'),$raw,'--build',$build,'--out',$OutDir,'--fingerprint',$meta)
 if ($Previous) {$arguments+=@('--previous',$Previous)}
 & $python @arguments
 if ($LASTEXITCODE) {throw "Analysis failed. Raw snapshot is in $raw"}

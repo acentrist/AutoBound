@@ -1,0 +1,135 @@
+"""Controlled comparisons of first spins. All rates are conditional on the listed prerequisites."""
+from __future__ import annotations
+
+from itertools import combinations
+from math import comb, fsum, sqrt
+
+import rules
+
+
+def interval(successes, trials, z=1.959963984540054):
+    """Two-sided Wilson intervals, with the usual independent-binomial assumption."""
+    if trials <= 0 or not 0 <= successes <= trials:
+        raise ValueError("Invalid success count")
+    p = successes / trials
+    d = 1 + z*z/trials
+    center = (p+z*z/(2*trials))/d
+    width = z*sqrt(p*(1-p)/trials+z*z/(4*trials**2))/d
+    return dict(count=successes, trials=trials, rate=p,
+                low=0.0 if successes == 0 else max(0.0, center-width),
+                high=1.0 if successes == trials else min(1.0, center+width))
+
+
+def target_lines(fixed, wild, q, j):
+    """Expected lines assigned to the target, excluding pure Joker lines."""
+    free = 9-fixed-wild
+    if min(free, fixed, wild) < 0 or not 0 <= j <= q <= 1:
+        raise ValueError("Incompatible counts or probabilities")
+    p = 0.0
+    for a in range(4):
+        for b in range(4-a):
+            n = 3-a-b
+            ways = comb(fixed, a)*comb(wild, b)*comb(free, n)
+            p += ways * (q**n-(j**n if a == 0 else 0))
+    return 8*p/comb(9, 3)
+
+
+def opening(weights, ids, target="W", ban="A", phase=0, donor=True):
+    """An independent-cell model limited to the explicitly tested modifiers.
+    A Crown target has to be selected already or selectable on the board.
+    A ban target must be present before the spin. An aligned phase is 5 mod 6.
+    """
+    ids = set(ids)
+    if ids - {"04", "07", "12", "13", "14", "15", "19", "22", "36", "39"}:
+        raise ValueError("Unmodeled core")
+    if len(ids) > 8 or target not in weights or (ban and ban not in weights) or ban == target:
+        raise ValueError("Choose at most eight cores and distinct ordinary symbols")
+    w = rules.projected(weights, target if "12" in ids else None, ban if "04" in ids else None)[target]
+    j = 0.015*("13" in ids)+0.02*("22" in ids)
+    f = 3 if donor and "15" in ids else 0
+    b = int("19" in ids) + int("14" in ids and phase % 6 == 5)
+    q = j+(1-j)*w
+    n = 9-f-b
+    direct = q**n-(j**n if f == 0 else 0)
+    one_miss = n*(1-q)*q**(n-1)
+    # One regular incoming draw retains the ordinary weights. Only the
+    # indicated downward incoming icon gets Candle's guaranteed Joker.
+    bottom = (1+2*w) if "39" in ids else 3*w
+    top = 3*w if "36" in ids else 0
+    rescue = one_miss*(bottom+top)/9
+    if f == 0 and "39" in ids:
+        # Exclude the single off-symbol plus eight Joker case ending in all Jokers.
+        rescue -= n*(1-q)*j**(n-1)/9
+    return dict(ordinary_target=w, random_joker=j, free_hit=q, fixed_target=f, fixed_joker=b,
+                independent=n, direct=direct, target_lines=target_lines(f, b, q, j), one_miss=one_miss,
+                assist_attempts=one_miss*(1+int("36" in ids))/3, nudge=rescue, combined=direct+rescue)
+
+
+def calendar(ids, start, counts, spins):
+    """Absolute phase before each opener, under a specified non-stone spin schedule."""
+    ids = set(ids)
+    phase = start % 6
+    rows = []
+    for n in counts:
+        extra = max(n-spins["freePerWave"], 0)
+        if n < 1 or extra > spins["paidMaxPerWave"]:
+            raise ValueError("Use a legal count of ordinary spins")
+        spent = sum(spins["paidStartCost"]+i*spins["paidCostStep"] for i in range(extra))
+        rows.append(dict(phase=phase, spins=n, aligned="14" in ids and phase == 5, spin_cost=spent,
+                         first_bet=200 if "07" in ids else 0))
+        phase = (phase+n) % 6
+    return rows
+
+
+def scenarios(catalog):
+    """Compare opening opportunities and costs. All other spins contribute phase and cost only."""
+    weights = catalog["constants"]["slot"]["symbolWeights"]
+    prices = catalog["constants"]["economy"]["spins"]
+    schedules = dict(free=[3]*12, one_extra=[4]*12, two_extra=[5]*12,
+                     all=[6]*12, setup_then_all=[5]+[6]*11, setup_then_free=[5]+[3]*11)
+    out = {"scope": "W opener with a W donor and access to A for Ban Stamp. Optional one legal nudge.",
+           "excluded": ["wave survival", "other spins' returns", "additional rerolls", "grades outside jackpot",
+                        "input availability", "Crown or donor acquisition cost", "unverified live reward dispatch"],
+           "builds": {}, "schedules": {}}
+    pool = ["04", "07", "12", "13", "14", "19", "22", "36", "39"]
+    for picked in combinations(pool, 7):
+        ids = sorted([*picked, "15"])
+        name = "+".join(ids)
+        on = opening(weights, ids, phase=5)
+        off = opening(weights, ids)
+        m = 2 if "07" in ids else 1
+        s = dict(ids=ids, x2_multiplier_if_applied=m, aligned=on, other=off,
+                 missing_ban=opening(weights, ids, ban=None), missing_donor=opening(weights, ids, donor=False))
+        out["builds"][name] = s
+        for label, counts in schedules.items():
+            calendar_rows = calendar(ids, 0, counts, prices)
+            active = [on if row["aligned"] else off for row in calendar_rows]
+            avg = lambda field: fsum(p[field] for p in active)/len(active)
+            total = sum(r["spin_cost"]+r["first_bet"] for r in calendar_rows)
+            out["schedules"].setdefault(label, {"spins": counts, "entries": {}})["entries"][name] = dict(
+                aligned=sum(row["aligned"] for row in calendar_rows), extra_gold=total,
+                direct=avg("direct"), combined=avg("combined"), nudge_attempts=avg("assist_attempts"),
+                conditional_direct_units=avg("direct")*m, conditional_units=avg("combined")*m)
+    return out
+
+
+def trial_rates(d):
+    """No merging across activation order, drop source or distinct spin phases."""
+    report = {}
+    for key in ("spin_trials", "spore_trials", "torch_trials"):
+        report[key] = {}
+        for name, trial in d[key].items():
+            n = trial["trials"]
+            torch = key == "torch_trials"
+            direct = trial["direct"] if torch else trial["targetJackpot"]
+            rerolls = trial["prismSteps"] if torch else 0
+            assists = trial["nudgeSteps"] if torch else trial["assist"]["prismSteps"]
+            attempts = trial["nudgeCalls"] if torch else trial["assist"]["attempts"]
+            report[key][name] = dict(
+                ids=trial["ids"] or [], target=trial.get("target", "W"), prior=trial["priorPaid"],
+                ban=trial.get("ban", "A" if torch else None), finished_before_reroll=trial.get("finishBefore"),
+                direct=interval(direct, n), extra_torch=interval(rerolls, n), extra_nudge=interval(assists, n),
+                combined=interval(direct+rerolls+assists, n), nudges=attempts,
+                first_bet=200 if "07" in trial["ids"] else 0,
+                blast_event="45" in trial["ids"])
+    return report

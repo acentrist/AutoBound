@@ -320,6 +320,219 @@ def combat(c, d, catalog):
         c.check("hit", name+"/shield", shield, 12 if name in ("shield", "both", "reverse") else 0)
 
 
+def recruitment(c, d, catalog):
+    grade = d["grade_pity"]
+    c.check("grade", "research combinations", len(grade["tables"]), 16)
+    for i, series in enumerate(grade["tables"]):
+        flags = series["flags"]
+        c.check("grade", f"{i}/counters", len(series["draws"]), 394)
+        for n, row in enumerate(series["draws"]):
+            at = f"{i}/{n}"
+            expected, rare, legend = rules.grade_boost(row["rare"], row["legendary"], flags["full"],
+                                                      flags["rare"], flags["legendaryTier"])
+            if n == 0:
+                c.fields("grade", at, series, dict(rareStart=rare, legendaryStart=legend))
+            changed = bool(rare and row["rare"] >= rare or legend and row["legendary"] >= legend)
+            c.check("grade", at+"/override", row["changed"], changed)
+            c.check("grade", at+"/mass", fsum(row["p"].values()), 1)
+            for key, p in expected.items():
+                actual = row["p"].get(key)
+                c.check("grade", at+"/"+key, actual is not None and abs(p-actual) < 1e-12, True)
+    for key, counters in grade["spawns"].items():
+        top = key in ("legendary", "prism")
+        c.fields("counter", key, counters,
+                 dict(unitsSinceRare=0 if top or key == "rare" else 6, unitsSinceLegendary=0 if top else 8))
+    for kind, trials in d["note_alignment"].items():
+        for i, trial in enumerate(trials):
+            n = 1 if kind == "stone" else i+1
+            key = f"{kind}/{i}"
+            c.fields("alignment", key, trial, dict(count=n, n=i, crown=False, missing=False, present=True))
+            c.fields("alignment", key, trial["mods"], dict(fixed=3, jokers=1+int(n % 6 == 0), jokerChance=0.035))
+    for code, choices in d["selection_rules"].items():
+        for symbol, trial in choices.items():
+            seen = symbol in rules.SYMBOLS and symbol in code
+            c.fields("selection", f"{code}/{symbol}", trial, dict(
+                crown=seen, ban=seen, banned=symbol if seen else None, kept=symbol if seen else None,
+                reselect=True, newBan=not seen, banned2=None if seen else "W", nextBan=True, third="A"))
+
+
+def trials(c, d, catalog):
+    for suite in ("spin_trials", "spore_trials"):
+        for key, series in d[suite].items():
+            n = series["trials"]
+            ids = series["ids"] or []
+            fixed = 3 if "15" in ids else 0
+            jokers = int("19" in ids)+int("14" in ids and series["priorPaid"] % 6 == 5)
+            at = suite+"/"+key
+            c.fields("draw", at, series, dict(conflicts=0, missing=0))
+            c.fields("draw", at, series["modifiers"],
+                     dict(jokers=jokers, fixed=fixed, rewardMul=1+int("07" in ids),
+                          jokerChance=0.015*("13" in ids)+0.02*("22" in ids)))
+            c.check("draw", at+"/cells", sum(series["draws"].values()), (9-jokers-fixed)*n)
+            for group, expected in [("missCount", n), ("lines", n), ("forced", n*fixed), ("jokerCells", n*jokers),
+                                     ("candle", n*int("39" in ids)), ("oneMiss", series["missCount"].get("1", 0))]:
+                counts = series[group]
+                c.check("draw", at+"/"+group, sum(counts if isinstance(counts, list) else counts.values()), expected)
+            c.check("draw", at+"/ban", series["draws"].get(series.get("ban"), 0), 0)
+            c.check("draw", at+"/hit", series["missCount"].get("0", 0), series["targetJackpot"]+series["allWild"])
+            c.check("draw", at+"/eight", series["lines"].get("8", 0) >= series["anyJackpot"], True)
+            c.check("draw", at+"/total", n-series["lines"].get("0", 0), series["anyWin"])
+            if fixed:
+                c.check("draw", at+"/target", series["targetJackpot"], series["anyJackpot"])
+            a = series["assist"]
+            c.fields("assisted", at, a, dict(changed=0, resolved=a["attempts"], candleMiss=0, candle=series["aligned"]))
+            c.check("assisted", at+"/mass", a["resolved"], a["candle"]+sum(a["random"].values()))
+            c.check("assisted", at+"/order", 0 <= a["prismSteps"] <= a["awards"] <= a["jackpots"] <= a["resolved"], True)
+            c.check("assisted", at+"/joker", a["random"].get("Joker", 0)+a["random"].get("J", 0), 0)
+            c.check("assisted", at+"/ban", a["random"].get(series.get("ban"), 0), 0)
+    for key, sample in d["torch_trials"].items():
+        c.fields("torch", key, sample, dict(protectedChanges=0, changed=0, nudges=sample["nudgeCalls"]))
+        c.check("torch", key+"/rerolls",
+                0 <= sample["prismSteps"] <= sample["rerollJackpots"] <= sample["resolved"] <=
+                sample["queued"] <= sample["firstWins"] <= sample["trials"], True)
+        c.check("torch", key+"/combined",
+                sample["direct"]+sample["rerollJackpots"]+sample["nudgeJackpots"] <= sample["trials"], True)
+        c.check("torch", key+"/nudge", 0 <= sample["nudgeSteps"] <= sample["nudgeJackpots"] <= sample["nudges"], True)
+        for row in sequence(sample["samples"]):
+            mask = sum(1 << (n-1) for n in sequence(row["rewards"]))
+            c.check("torch", key+"/grid", rules.evaluate(row["after"])[1], True)
+            c.check("torch", key+"/award", rules.payout(row["after"], mask)["award"], True)
+
+
+def progression(c, d, catalog):
+    thresholds = catalog["constants"]["evolution"]["rankThresholds"]
+    c.check("join", "promotion_gate", sorted(d["promotion_gate"]), sorted(d["forms"]))
+    for code, rows in d["promotion_gate"].items():
+        form = d["forms"][code]
+        rank = form["rank"]
+        limit = 30 if rank == 3 else thresholds[form["grade"]][str(rank+1)]
+        c.check("promotion", code, [r["level"] for r in rows], [limit-1, limit, limit+1, 100])
+        for row in rows:
+            lv = row["level"]
+            start = lv < limit
+            c.fields("promotion", f"{code}/{lv}", row, dict(prior=1, actual=lv, rank=rank, began=start,
+                     mode="battle" if start else "spin", promotion=rank < 3 and not start,
+                     awakening=rank == 3 and not start))
+            if start:
+                c.fields("promotion", f"{code}/{lv}/actor", row["actor"], dict(rank=rank, absorbLV=lv))
+    items = catalog["items_stage1"]
+    shop = d["shop_rules"]
+    c.check("shop", "weights", len(shop["weights"]), 1000)
+    for w, weights in enumerate(shop["weights"], 1):
+        c.check("shop", w, weights, rules.shop_weights(w))
+    c.check("join", "shop_eligibility", sorted(shop["inventory"]), sorted(items))
+    for uid, states in shop["inventory"].items():
+        for level, pool in states.items():
+            blocked = {uid} if int(level) == items[uid]["maxLevel"] else set()
+            c.check("shop", f"{uid}/{level}", pool, sorted(set(items)-blocked))
+    for machine, records in d["echo_targets"].items():
+        legal = sorted(uid for uid, defn in d["core_filters"].items() if defn[machine])
+        c.check("join", machine+"/targets", sorted(records), legal)
+        for uid, row in records.items():
+            allowed = uid in {"04", "06", "08", "10", "17", "20", "21", "24", "25", "26", "29", "30", "34", "35", "37"}
+            c.fields("echo", f"{machine}/{uid}", row, dict(eligible=allowed, offer=allowed, definition=allowed))
+
+    def counters(key, row):
+        n = row["trials"]
+        c.fields("offer", key, row, dict(size={"3": n}, duplicate=0))
+        c.check("offer", key+"/count", sum(row["totals"].values()), 3*n)
+        c.check("offer", key+"/pairs", sum(row["pairs"].values()), 3*n)
+        c.check("offer", key+"/mass", sum(row["legendary"].values()), n)
+        c.check("offer", key+"/positions", [sum(x.values()) for x in row["positions"]], [n]*3)
+
+    for w, trial in d["shop_draws"].items():
+        counters("item/"+w, trial)
+        c.check("shop", w+"/allowed", sorted(set(trial["totals"]) - set(items)), [])
+        allowed = {rarity for rarity, n in rules.shop_weights(int(w)).items() if n}
+        for i, slot in enumerate(trial["positions"]):
+            c.check("shop", f"{w}/{i}", sorted(set(slot) - allowed), [])
+    for machine, records in d["core_draws"].items():
+        for name, trial in records.items():
+            key = machine+"/"+name
+            counters(key, trial)
+            legal = set(d["echo_targets"][machine])-set(trial.get("owned", []))
+            if name != "mercenary":
+                legal.discard("10")
+            if not any(d["echo_targets"][machine][i]["eligible"] for i in trial.get("owned", [])):
+                legal.discard("32")
+            c.check("offer", key+"/eligible", sorted(set(trial["totals"])-legal), [])
+            c.check("offer", key+"/cap", max(map(int, trial["legendary"])) <= (0 if name == "1" else 1), True)
+
+
+def imprint_combat(c, d, catalog):
+    records = d["imprint_combat"]
+    c.check("join", "combat owners", sorted(records), sorted(d["prism_five"]))
+    extras = {"none", "ordinary_five", "control_five", "pressure_five", "summon_five", "survival_five"}
+    for owner, variants in records.items():
+        c.check("join", owner+"/imprints", sorted(variants), sorted(set(d["imprint_paths"]) | extras))
+        for key, group in variants.items():
+            c.check("screen", owner+"/"+key+"/scenes", {"single", "crowd"}.issubset(group), True)
+            for mode, sample in group.items():
+                prefix = f"{owner}/{key}/{mode}"
+                slots = sequence(sample["imprints"])
+                c.fields("screen", prefix, sample, dict(actor=owner, rank=3, lv=29))
+                c.check("screen", prefix+"/count", len(slots), 0 if key == "none" else 5 if key in extras else 1)
+                c.check("screen", prefix+"/sources", sorted(set(slots)-set(d["imprint_paths"])), [])
+                if key not in extras:
+                    c.check("screen", prefix+"/signature", slots, [key])
+                c.check("screen", prefix+"/targets", len(sample["remaining"]), 1 if mode == "single" else 4)
+                c.check("screen", prefix+"/time", 0 < sample["ticks"] <= 480, True)
+                c.check("screen", prefix+"/remaining", sample["finalTotal"], sum(max(0, v) for v in sample["remaining"]))
+                c.check("screen", prefix+"/loss", sample["netLoss"], sample["startTotal"]-sample["finalTotal"])
+
+
+def luck_state(c, d, catalog):
+    weights = catalog["constants"]["slot"]["symbolWeights"]
+    initial = catalog["constants"]["hiddenLuck"]["naturalWinProbability"]
+    patterns = d["correction_patterns"]
+    c.fields("corrections", "enumeration", patterns, dict(tested=33318, mismatches=0))
+    for shape, entry in d["slot_patterns"]["shapes"].items():
+        c.check("corrections", "losses/"+shape, sum(patterns["shapes"].get(shape, {}).values()), entry["lines"][0])
+    for sym, record in d["correction_weights"].items():
+        p = weights.get(sym, 0)
+        c.check("corrections", sym, record["ratio"], p/(1-p)/(weights["W"]/(1-weights["W"])))
+    state = d["luck_state"]
+    for w, tests in state["early"].items():
+        for j, v in enumerate(tests):
+            for i, samples in v["chances"].items():
+                for n, p in enumerate(samples, 1):
+                    expected = rules.correction(int(w), int(i), n, won=v["won"], permanent=v["perm"], early_used=v["used"])
+                    c.check("luck", f"{w}/{j}/{i}/{n}", p, expected)
+    for name, case in state["force"].items():
+        forced = name in ("ordinary", "second", "stoneFlag")
+        c.fields("pity", name, case, dict(first=forced, pending=not forced, next=not forced))
+    for begin, tests in state["runs"].items():
+        for mode, rounds in tests.items():
+            losses, debt, missed = 0, 0, 0
+            for offset, row in enumerate(rounds):
+                w = int(begin)+offset
+                won = False
+                for i, outcome in enumerate(row["steps"], 1):
+                    loc = f"{begin}/{mode}/{w}/{i}"
+                    c.fields("luck", loc, outcome["context"], dict(eligible=True, waveId=w, waveSpinIndex=i,
+                             prospectiveLuckDebt=debt+initial, prospectiveLossStreak=losses+1, endless=True))
+                    c.fields("luck", loc, outcome, dict(chance=rules.correction(w, i, losses+1, won=won), done=True, repeated=False))
+                    losses = 0 if outcome["won"] else losses+1
+                    won |= outcome["won"]
+                    debt = max(-3, min(3, debt+initial-int(outcome["won"])))
+                    c.fields("luck", loc, outcome["state"], dict(luckDebt=debt, paidLossStreak=losses,
+                             wonThisWave=won, paidSpinsThisWave=i))
+                if w >= 4 and mode != "excluded" and not (mode == "skip" and offset == 1):
+                    missed = 0 if won else min(missed+1, 3)
+                c.fields("pity", f"{begin}/{mode}/{w}", row["pity"], dict(missedWaves=missed, guaranteePending=missed == 3))
+    for code, tests in state["correction"].items():
+        for row in tests:
+            path = code+"/"+str(row["mask"])
+            candidates = rules.correction_candidates(code, weights, {row["mask"]})
+            counts = row["samples"]
+            c.check("corrections", path+"/total", sum(counts.values()), 100)
+            c.check("corrections", path+"/choices", sorted(counts), sorted(x["after"] for x in candidates) or [code])
+            for option in candidates:
+                # Midpoint integration of 100 controlled uniform inputs.
+                c.check("corrections", path+"/"+option["after"],
+                        abs(counts.get(option["after"], 0)-option["chance"]*100) <= 1.000001, True)
+
+
 def validate(c, data, catalog):
-    for group in (awakening, economy, absorptions, payouts, inventories, combat):
+    for group in (awakening, economy, absorptions, payouts, inventories, combat, recruitment, trials, progression, imprint_combat, luck_state):
         group(c, data, catalog)

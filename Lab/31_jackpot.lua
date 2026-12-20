@@ -65,7 +65,7 @@ suites.jackpot_payout=function()
     end
   end
   for _,code in ipairs({"WWWWWWWWW","WWWWWWWWA","JJJJJJJWA","WJJJJJJJJ","JJJJJJJJJ","WWJWWWJWW",
-                         "WWWMHHADS","JJJJWJJJJ","WWAWWWWAA","WASMDHAWM"}) do
+                         "WWJMJJSJJ","WWJJJAWWJ","WWWMHHADS","JJJJWJJJJ","WWAWWWWAA","WASMDHAWM"}) do
     out.cases[code]=payout(code)
   end
   return out

@@ -16,6 +16,8 @@ import tempfile
 import analyze
 import rules
 import verification
+import study
+import encounters
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = set("""
@@ -26,9 +28,16 @@ REQUIRED = set("""
     awakening_parameters awakening_gate jackpot_payout stone_draws quest_matrix
     core_spins core_pairs crown_weights bloodline jackpot_nudge jackpot_x2
     imprint_paths imprint_choices absorb_inputs prism_five absorb_growth absorb_conversion
+    promotion_gate imprint_combat shop_rules shop_draws echo_targets core_draws
+    faction_teams miracle boss_combat tribe_effects door_choices elite_effects shade_trials
+    blast_actions setup_trials correction_patterns correction_weights luck_state
+    grade_pity note_alignment selection_rules spin_trials spore_trials torch_trials
 """.split())
 OBSERVATIONS = {"wave_samples", "endless_samples", "door_samples", "combat_samples",
-                "conditional_samples", "jackpot_nudge", "peddler_samples", "core_positions", "hit_traces"}
+                "conditional_samples", "jackpot_nudge", "peddler_samples", "core_positions", "hit_traces",
+                "spin_trials", "spore_trials", "torch_trials", "trial_rates",
+                "shop_draws", "core_draws", "imprint_combat", "boss_combat", "miracle",
+                "shade_trials", "blast_actions", "setup_trials"}
 
 
 def require(ok, message):
@@ -282,6 +291,7 @@ def audit(data, catalog):
     for idx, row in enumerate(data["quest_contexts"]):
         test("quest", idx, sorted(row["available"]), sorted(catalog["quests"]))
     verification.validate(c, data, catalog)
+    encounters.validate(c, data, catalog)
     return c.report()
 
 
@@ -327,6 +337,8 @@ def normalize(records, catalog):
     for cases in data["crown_weights"].values():
         for row in cases.values():
             row["projection"] = {k: round(v, 14) for k, v in row["projection"].items()}
+    data["opener_models"] = study.scenarios(catalog)
+    data["trial_rates"] = study.trial_rates(data)
     data["audit"] = audit(data, catalog)
     return data
 
@@ -392,7 +404,7 @@ def publish(raw_path, catalog_dir, out, previous=None):
                 f"Wrong Lab sources for this catalog: {name}")
     meta.update(app_id=4459590, steam_build=build, catalog=catalog_dir.name,
                 catalog_sha256=source["sha256"], raw_sha256=sha, lab=fingerprint,
-                analyzer={p:analyze.digest(HERE/p) for p in ["measure.py", "rules.py", "analyze.py", "verification.py"]},
+                analyzer={p:analyze.digest(HERE/p) for p in ["measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py"]},
                 observations=sorted(OBSERVATIONS))
     if previous is None:
         candidates = [m for m in out.glob("mechanics-*/manifest.json") if m.parent != dest]

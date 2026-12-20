@@ -111,8 +111,10 @@ def blast(grid: str, target: str, rise: bool, incoming="S") -> str:
     return "".join(cells)
 
 
-def correction(w: int, spin: int, losses: int) -> float:
-    """Eligible Endless input with zero prospective debt and no recorded permanent units."""
+def correction(w: int, spin: int, losses: int, *, won=False, permanent=0, early_used=False) -> float:
+    """Eligible Endless correction roll before checking for a legal replacement."""
+    if min(losses, permanent) < 0 or spin < 1:
+        raise ValueError("Expected nonnegative counters and a positive index")
     if w < 2:
         return 0
     if w == 2:
@@ -121,8 +123,10 @@ def correction(w: int, spin: int, losses: int) -> float:
         rule = (0, 0, 0, 0, 0.20, 0.55, 1)[min(losses, 6)]
     else:
         rule = (0, 0, 0, 0, 0.15, 0.30, 0.50, 0.75, 1)[min(losses, 8)]
+    if w in (2, 3) and (early_used or permanent >= w):
+        rule = 0
     by_round = 0.7 if w <= 5 else 0.2 if w == 7 else 0.45
-    return max(rule, by_round if spin >= 3 else 0)
+    return max(rule, by_round if spin >= 3 and not won else 0)
 
 
 def distribution(patterns: dict, weights: dict[str, float], joker: float = 0) -> dict:
@@ -244,3 +248,56 @@ def quest_field(quest, machine, field, value):
     if isinstance(zero, str):
         zero = [zero]
     return field not in [machine if s == "nudge" else s for s in zero] or value == 0
+
+
+def grade_boost(rare_count, legendary_count, full, rare, tier, base=None):
+    """Return effective rarity probabilities and active milestones before a spawn."""
+    if min(rare_count, legendary_count) < 0 or tier not in range(4):
+        raise ValueError("Invalid pity counter or research tier")
+    p = dict(BASE_GRADE if base is None else base)
+    r_start = 20 if full and rare else None
+    l_start = 90-10*tier if full and tier else None
+    r = min(0.4-p["rare"], max(rare_count-r_start+1, 0)*0.02) if r_start else 0
+    l = max(legendary_count-l_start+1, 0)*0.005 if l_start else 0
+    pool = p["normal"]+p["advanced"]
+    if r+l > pool:
+        scale = pool/(r+l)
+        r, l = r*scale, l*scale
+    delta = r+l
+    p["advanced"] = max(0, p["advanced"]-max(0, delta-p["normal"]))
+    p["normal"] = max(0, p["normal"]-delta)
+    p["rare"] += r
+    p["legendary"] += l
+    return p, r_start, l_start
+
+
+def shop_weights(wave: int):
+    """I.weightsForWave on positive Stage 1 wave indices."""
+    if wave < 1:
+        raise ValueError("Use a positive wave")
+    band = sum(wave >= n for n in (5, 11, 15, 21))
+    values = [(85, 15, 0, 0), (70, 25, 5, 0), (62, 30, 8, 0), (52, 36, 11, 1), (45, 40, 13, 2)]
+    return dict(zip("CURL", values[band]))
+
+
+def correction_candidates(grid: str, weights: dict[str, float], protected=()) -> list[dict]:
+    """One-based cells. A replacement must produce exactly one winning line."""
+    if evaluate(grid)[0]:
+        return []
+    result = []
+    for line, cells in enumerate(LINES, 1):
+        for k in cells:
+            if k+1 in protected:
+                continue
+            match = {grid[j] for j in cells if j != k}
+            if len(match) != 1 or "J" in match:
+                continue
+            sym = next(iter(match))
+            after = grid[:k]+sym+grid[k+1:]
+            if len(evaluate(after)[0]) == 1:
+                p = weights[sym]
+                result.append(dict(line=line, cell=k+1, symbol=sym, after=after, weight=p/(1-p)))
+    total = fsum(row["weight"] for row in result)
+    for row in result:
+        row["chance"] = row["weight"]/total
+    return result

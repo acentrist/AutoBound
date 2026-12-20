@@ -60,6 +60,12 @@ suites.endless_samples=function()
     row.suddenDeath=b.suddenDeathWave==true
     for _,e in ipairs(b.enemies) do
       local unit=take(e,"kind skin maxhp dmg atkTicks atkPeriod speed distance isBoss boss power _baseAtkPeriod _baseMaxHP _baseDmg _aspdMul")
+      unit.endlessBoss=copy(e.endlessBoss)
+      unit.endlessTribes=copy(e.endlessTribes)
+      unit.endlessDepth=e.endlessDepth
+      if e.endlessElite then
+        unit.endlessElite=copy(take(e.endlessElite,"kinds set boss scale chargeSpeed"))
+      end
       row.enemies[#row.enemies+1]=unit
     end
     data[#data+1]=row
