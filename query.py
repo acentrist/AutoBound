@@ -55,7 +55,7 @@ def reference(data, catalog):
                 if owner:
                     alias.append(owner)
                     link("owner", owner)
-                    for datafile in ("prism_five", "imprint_observations"):
+                    for datafile in ("prism_five", "imprint_observations", "awakening_observations"):
                         if owner in data[datafile]:
                             attach(datafile, datafile, owner)
                 link("form", entry["parent"])
@@ -74,11 +74,13 @@ def reference(data, catalog):
                     link("awakening", item)
                 attach("availability", "awakening_trials", key)
                 attach("parameters", "awakening_parameters", key)
+                attach("samples", "awakening_observations", key)
             elif kind == "awakening":
                 for owner, v in catalog["awakening_owners"].items():
                     if key in v["candidates"]:
                         link("owner", owner)
                         attach(owner, "awakening_parameters", owner, key)
+                        attach(owner+"_samples", "awakening_observations", owner, "choices", key)
             elif kind in {"skill", "imprint", "faction"}:
                 for code, form in forms.items():
                     matches = (key in form["skills"] if kind == "skill" else
@@ -97,6 +99,7 @@ def reference(data, catalog):
             elif kind == "trait":
                 attach("roll", "trait_rolls", key)
                 attach("opening", "trait_opening", key)
+                attach("combat", "equipment_observations", "trait", key)
             elif kind == "core":
                 attach("machines", "core_filters", key)
                 attach("modifiers", "core_spins", key)
@@ -115,6 +118,7 @@ def reference(data, catalog):
             elif kind == "item":
                 attach("levels", "item_levels", key)
                 attach("bonuses", "gear_levels", key)
+                attach("combat", "equipment_observations", "item", key)
                 for sym, group in data["item_opening"].items():
                     if key in group["items"]:
                         attach("opening_"+sym, "item_opening", sym, "items", key)

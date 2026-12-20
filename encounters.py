@@ -179,11 +179,12 @@ def machines(c, d, catalog):
     for key, v in d["setup_trials"].items():
         n = v["trials"]
         params = v["config"]
+        c.check("setup", key+"/bet", params["double"], "07" in params["ids"])
         c.check("setup", key+"/cores", len(set(params["ids"])), 8)
         c.check("setup", key+"/population", v["active"]["n"]+v["fallback"]["n"], n)
         c.check("setup", key+"/bans", sum(v["bans"].values()), n)
-        c.check("setup", key+"/draws", sum(v["wCount"].values()), n)
-        c.check("setup", key+"/eligible", sum(k for w, k in v["wCount"].items() if int(w) >= 2), v["eligible"])
+        c.check("setup", key+"/draws", sum(v["targetCount"].values()), n)
+        c.check("setup", key+"/eligible", sum(k for w, k in v["targetCount"].items() if int(w) >= 2), v["eligible"])
         c.fields("setup", key, v, dict(applied=v["blasts"], banIssues=0, eligible=(
             v["blasts"]+sum(v["declined"].values()) if params["spore"] else v["eligible"])))
         c.check("setup", key+"/jokers", v["jokers"], {str(int(not params["second"])+int(params["offset"] == 4)): n})
@@ -196,7 +197,7 @@ def machines(c, d, catalog):
             c.check("setup", prefix+"/bounds", row["total"] <= row["n"], True)
             for i, trace in enumerate(row["traces"]):
                 step = trace["step"]
-                c.check("setup", prefix+f"/{i}", set(trace["final"]) <= {"W", "J"} and "W" in trace["final"], True)
+                c.check("setup", prefix+f"/{i}", set(trace["final"]) <= {params["target"], "J"} and params["target"] in trace["final"], True)
                 c.check("setup", prefix+f"/{i}/direct", rules.evaluate(trace["first"])[1], step == "direct")
                 if trace["ban"] != "none":
                     c.check("setup", prefix+f"/{i}/ban", trace["ban"] in trace["before"], True)

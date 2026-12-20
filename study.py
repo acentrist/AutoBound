@@ -159,14 +159,14 @@ def setup_rates(data):
             raise ValueError("Inconsistent setup population")
         results[label] = dict(
             ids=cfg["ids"], machine="blast" if use_blast else "nudge",
-            target="W", first_bet=200, phase=(cfg["offset"]+1) % 6,
+            target=cfg["target"], first_bet=200 if cfg["double"] else 0, phase=(cfg["offset"]+1) % 6,
             selected_spin=2 if cfg["second"] else 1,
             release_before_reroll=cfg["released"], prior_target_pair=interval(row["eligible"], n),
             blast_started=interval(row["blasts"], n), prior_spin_wins=interval(row["setupWins"], n),
             overall=_setup_rate([active, inactive]),
             when_blast_started=_setup_rate([active]) if use_blast else None,
             when_no_blast=_setup_rate([inactive]) if use_blast else None,
-            assumed_units_per_trial=2*(active["total"]+inactive["total"])/n,
+            assumed_units_per_trial=(2 if cfg["double"] else 1)*(active["total"]+inactive["total"])/n,
         )
     return results
 

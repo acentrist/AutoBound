@@ -15,6 +15,7 @@ import rules
 import study
 import query
 import review
+import wheel
 
 
 HERE = Path(__file__).resolve().parent
@@ -95,6 +96,23 @@ class Rules(unittest.TestCase):
         self.assertEqual(rules.gear_level(1, 2, "BATTLE", 3, 3, True), dict(effective=1, bonus=0, maxed=False))
         with self.assertRaises(ValueError):
             rules.prepared_weights(WEIGHTS, spore="W", joker=0.9)
+
+    def test_conditional_model(self):
+        ids = "04 07 12 15 19 22 27 45".split()
+        p = wheel.forecast(WEIGHTS, ids, blast=True)
+        self.assertAlmostEqual(p["direct"], (0.5299498377102391*.98+.02)**5)
+        self.assertAlmostEqual(p["queued"], p["win"]-p["direct"])
+        self.assertAlmostEqual(sum(p["free"]), p["queued"])
+        self.assertAlmostEqual(p["mean_draws"], sum(i*v for i, v in enumerate(p["free"])))
+        self.assertAlmostEqual(p["combined"], p["direct"]+p["extra_step"])
+        self.assertGreater(p["combined"], wheel.forecast(WEIGHTS, ids, blast=True, released=True)["combined"])
+        self.assertLess(wheel.forecast(WEIGHTS, ids)["combined"], p["combined"])
+        self.assertAlmostEqual(wheel.probabilities(WEIGHTS, "W", 0, 6)["direct"], 1)
+        self.assertAlmostEqual(wheel.probabilities(WEIGHTS, "W", 0, 6)["queued"], 0)
+        with self.assertRaises(ValueError):
+            wheel.forecast(WEIGHTS, ["15", "45", "36"])
+        with self.assertRaises(ValueError):
+            wheel.forecast(WEIGHTS, ["13", "27"])
 
     def test_calendar(self):
         costs = dict(freePerWave=3, paidMaxPerWave=3, paidStartCost=100, paidCostStep=50)
