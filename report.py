@@ -254,11 +254,11 @@ def budgets(lab):
         "armed Bloodline Seal. A Joker donor left it available for the next ordinary class. A prior-wave "
         "transfer did not carry its three symbols into the next preparation. Nutrient Leaf still halved "
         "the base price on a Joker transfer. It left the extra 200 for X2 intact.",
-        "An additional 48 history tests found an exception. When an unresolved paid loss crossed from W40 "
-        "to W41, a new absorption produced a half-price quote. During the next start the discount cleared "
-        "and the callback charged 100 instead of 50. The Clock case charged 75 instead of 25. The "
-        "three forced cells survived. Same-wave and free-loss controls retained the discount. This "
-        "requires the pending state to survive the boundary. See `leaf_charge`.",
+        "All 24 tests through the installed battle admission handler preserved the new Leaf discount. "
+        "A pending paid-spin failure was settled at entry. After a W40 paid loss, W41 cost 50 or 25 "
+        "with Rewind Clock. In 48 controls that skipped admission or stayed in one wave, six skipped "
+        "entry cases instead charged 100 or 75. All kept the three fixed cells. Use `admitted=1` in "
+        "`leaf_charge` for the tested transition.",
         "Quest C19 used a winning spin with at most 200 gold **after** charges. See `wave_payment`, "
         "`next_spin`, `donor_order` and `low_balance_quest` in SQLite.",
     ]

@@ -60,7 +60,7 @@ def target_price(ids, second, setup, blast):
     """Charge after a paid setup and an optional Blast under the W40/W41 fixture."""
     if "31" in ids and second and setup == "win":
         return 0
-    leaf = "11" in ids and (second or setup == "win")
+    leaf = "11" in ids
     clock = "16" in ids and setup == "loss" and blast != "win"
     return spin_price(150 if second else 100, leaf=leaf, rewind=clock)
 

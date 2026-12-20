@@ -12,8 +12,12 @@ local function priceHistory(reset,env,start,price,config)
   r.won=s.result.won
   if s.result.winSeq then s.result.winSeq.active=false end
   if not config.same then
-    b.wave.id=40
-    K.onBattleStart({waveId=40,remainingBaseSpins=env.spinsLeft,gold=env.coins})
+    if config.admitted then
+      settleEntry(env,b)
+    else
+      b.wave.id=40
+      K.onBattleStart({waveId=40,remainingBaseSpins=env.spinsLeft,gold=env.coins})
+    end
     b.onWaveEnd({waveId=40,victory=true,duration=20,allyDeaths=3})
     b.endless.wave=41
   end
@@ -38,15 +42,15 @@ local function priceHistory(reset,env,start,price,config)
   assert(s.result.checked)
   return r
 end
-suites.leaf_history=function()
+local function histories(admitted)
  return withSession("nudge",function(reset,env,start,price)
     local out={}
-    for _,same in ipairs({false,true})do
+    for _,same in ipairs(admitted and {false} or {false,true})do
      for _,paid in ipairs({false,true})do
       for _,win in ipairs({false,true})do
        for _,x2 in ipairs({false,true})do
         for _,ids in ipairs({{"07","11","15"},{"07","11","15","04"},{"07","11","15","16"}})do
-          out[#out+1]=priceHistory(reset,env,start,price,{paid=paid,win=win,same=same,x2=x2,ids=ids})
+          out[#out+1]=priceHistory(reset,env,start,price,{paid=paid,win=win,same=same,x2=x2,ids=ids,admitted=admitted})
         end
        end
       end
@@ -55,4 +59,6 @@ suites.leaf_history=function()
     return out
  end)
 end
+suites.leaf_history=function()return histories()end
+suites.leaf_admission=function()return histories(true)end
 end

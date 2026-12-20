@@ -131,8 +131,8 @@ WHERE initial_essence=20 AND free_at_start=2-shop ORDER BY sample,attempt;
 SELECT machine,scenario,trials,observed,predicted,observed-predicted AS gap
 FROM offer_sample ORDER BY abs(observed-predicted) DESC;
 SELECT * FROM core_eligibility WHERE available IN ('CURL','base','CUR','CUL');
-SELECT crossed_wave,previous_paid,previous_win,variant,quote,charged,retained,forced_count
-FROM leaf_charge WHERE x2=0 AND quote!=charged;
+SELECT admitted,crossed_wave,previous_paid,previous_win,variant,quote,charged,retained,forced_count
+FROM leaf_charge WHERE x2=0 AND previous_paid AND NOT previous_win AND crossed_wave ORDER BY variant,admitted;
 
 -- One row per W41 attempt family. Include failed setups in every denominator.
 SELECT scenario, target, spin, prior_offset, x2_cost, successes, trials,

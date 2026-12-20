@@ -35,7 +35,7 @@ import assembled
 HERE = Path(__file__).resolve().parent
 REQUIRED = set("""
     core_counts core_eligibility core_bands core_later core_windows core_guarantees shop_bands reroll_prices
-    wave_income wave_cash wave_donors leaf_history absorb_receipts poor_wins
+    wave_income wave_cash wave_donors leaf_history leaf_admission absorb_receipts poor_wins
     payout_delivery payout_followups
     callback_links awakening_hands awakening_orders awakening_ranges awakening_effects
     aura_pairs aura_falls revival_chains seraph_teams

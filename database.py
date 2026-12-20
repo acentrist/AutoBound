@@ -257,11 +257,15 @@ def funded(db, lab):
 
 
 def budgets(db, lab):
-    for i,r in enumerate(lab("leaf_history")):
-        x = r["config"]
-        insert(db,"leaf_charge",i+1,not x["same"],x["paid"],x["win"],x["ids"][-1],x["x2"],r["basis"],
-               r["quote"],r["before"]-r["final"]-200*x["x2"],r["final"],bool(r["mod"]["priceDiscount"]),
-               r["mod"]["fixed"],query.pointer("lab","leaf_history",i))
+    sample = 0
+    for source in ("leaf_history", "leaf_admission"):
+        for i, r in enumerate(lab(source)):
+            sample += 1
+            x = r["config"]
+            insert(db, "leaf_charge", sample, not x["same"], x.get("admitted", False), x["paid"], x["win"],
+                   x["ids"][-1], x["x2"], r["basis"], r["quote"], r["before"]-r["final"]-200*x["x2"],
+                   r["final"], bool(r["mod"]["priceDiscount"]), r["mod"]["fixed"],
+                   query.pointer("lab", source, i))
     for i, r in enumerate(lab("wave_income")):
         x, post = r["config"], r["post"]
         insert(db, "wave_payment", i+1, x["wave"], x["win"], x.get("gameOver", False), x["t"], x["dead"],

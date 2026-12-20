@@ -312,7 +312,7 @@ CREATE TABLE low_balance_quest (
     gold_at_win INTEGER, completed INTEGER, PRIMARY KEY(initial_gold,paid,x2,planned_win)
 );
 CREATE TABLE leaf_charge (
-    sample INTEGER PRIMARY KEY, crossed_wave INTEGER, previous_paid INTEGER, previous_win INTEGER,
+    sample INTEGER PRIMARY KEY, crossed_wave INTEGER, admitted INTEGER, previous_paid INTEGER, previous_win INTEGER,
     variant TEXT, x2 INTEGER, basis INTEGER, quote INTEGER, charged INTEGER, final_gold INTEGER,
     retained INTEGER, forced_count INTEGER, source_path TEXT NOT NULL
 );

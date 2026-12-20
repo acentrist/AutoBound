@@ -117,9 +117,10 @@ class OfflineIndex(unittest.TestCase):
         self.assertEqual(self.one("SELECT count(*) FROM donor_order"), 84)
         self.assertEqual(self.one("SELECT count(*) FROM wave_payment"), 237)
         self.assertEqual(self.one("SELECT count(*) FROM low_balance_quest"), 112)
+        self.assertEqual(self.one("SELECT count(*) FROM leaf_charge WHERE admitted AND charged=quote"), 24)
         self.assertEqual(self.one("SELECT count(*) FROM leaf_charge WHERE charged>quote"), 6)
         self.assertFalse(self.one("SELECT count(*) FROM leaf_charge WHERE NOT retained AND "
-                                  "(NOT crossed_wave OR NOT previous_paid OR previous_win)"))
+                                  "(NOT crossed_wave OR NOT previous_paid OR previous_win OR admitted)"))
         self.assertEqual(self.one("SELECT max(gold_at_win) FROM low_balance_quest WHERE completed"), 200)
         self.assertEqual(self.one("SELECT sum(started) FROM next_spin WHERE x2=1 "
                                   "AND credits_at_start=0 AND carry=0"), 2)

@@ -177,6 +177,7 @@ def reference(data, catalog):
                     attach("gates", "assist_gates")
                 if key in {"11", "16"}:
                     attach("history", "leaf_history")
+                    attach("admission", "leaf_admission")
                     attach("prices", "spin_discounts", key)
                 if key == "16":
                     attach("loss", "clock_settlement", "clock")

@@ -115,8 +115,7 @@ local function sessionTrial(reset,env,start,nudge,cfg)
  local s,b,ui=reset(cfg.ids,cfg.funded and cfg.second and 0 or 200,cfg.funded and 40 or w)
  local trace={}
  local function settle()
-   b.wave.id=40
-   K.onBattleStart({waveId=40,remainingBaseSpins=env.spinsLeft,gold=env.coins})
+   settleEntry(env,b)
    b.onWaveEnd({waveId=40,victory=true,duration=20,allyDeaths=3})
    b.endless.wave=41
    trace.grant=env.coins

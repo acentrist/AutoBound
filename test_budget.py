@@ -20,7 +20,7 @@ class WaveBudget(TestCase):
             self.assertEqual(sessions.target_price(["31"], True, "win", blast), 0)
             self.assertEqual(sessions.target_price(["31"], True, "loss", blast), 150)
             self.assertEqual(sessions.target_price(["16"], True, "loss", blast), 150 if blast == "win" else 125)
-        self.assertEqual(sessions.target_price(["11"], False, "loss", "none"), 100)
+        self.assertEqual(sessions.target_price(["11"], False, "loss", "none"), 50)
         self.assertEqual(sessions.target_price(["11"], False, "win", "none"), 50)
         self.assertEqual(sessions.target_price(["11"], True, "loss", "none"), 75)
 

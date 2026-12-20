@@ -57,11 +57,14 @@ def check_income(c, label, row):
 
 def validate(c, data):
     c.check("leaf", "events", len(data["leaf_history"]), 48)
-    for i, r in enumerate(data["leaf_history"]):
+    c.check("leaf", "admissions", len(data["leaf_admission"]), 24)
+    c.check("leaf", "crossed", all(r["config"].get("admitted") and not r["config"]["same"]
+                                  for r in data["leaf_admission"]), True)
+    for i, r in enumerate(data["leaf_history"] + data["leaf_admission"]):
         x = r["config"]
         prior_loss = not x["win"]
         reset = not x["same"]
-        cleared = prior_loss and reset and x["paid"]
+        cleared = prior_loss and reset and x["paid"] and not x.get("admitted")
         basis = 100 if reset or not x["paid"] else 150
         flat = 25 if prior_loss and "16" in x["ids"] else 0
         quote = basis//2 - flat
