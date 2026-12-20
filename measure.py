@@ -38,9 +38,11 @@ import poison
 import progression
 import responses
 import stones
+import traits
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = set("""
+    trait_weights trait_controls trait_deals trait_trials
     stand_catalog stand_receipts stone_receipts quest_hands quest_pairs card_cycle quest_history
     research_profiles unlock_effects prism_routes door_rewards door_fate door_seeds wave_scores
     formations poison_pulses
@@ -73,7 +75,7 @@ REQUIRED = set("""
     respin_actions loss_order hammer_stops nudge_effects
     grade_pity note_alignment selection_rules spin_trials spore_trials torch_trials
 """.split())
-OBSERVATIONS = {"card_cycle", "stone_receipts", "formations", "formation_rates", "formation_pairs", "poison_pulses", "poison_rules",
+OBSERVATIONS = {"trait_deals", "trait_trials", "card_cycle", "stone_receipts", "formations", "formation_rates", "formation_pairs", "poison_pulses", "poison_rules",
                 "awakening_responses", "awakening_deltas", "arrow_rain", "awakening_delivery", "arrow_conditions",
                 "core_counts", "core_windows", "awakening_effects", "awakening_ranges", "payout_delivery", "payout_followups", "delivery_totals",
                 "identifier_index", "aura_falls", "revival_chains", "seraph_teams",
@@ -359,6 +361,7 @@ def audit(data, catalog):
     lookup.validate(c, data, catalog)
     responses.validate(c, data, catalog)
     stones.validate(c, data, catalog)
+    traits.validate(c, data, catalog)
     screens.validate_awakenings(c, data, catalog)
     screens.validate_loadouts(c, data, catalog)
     query.check(c, data["reference"], data, catalog)
@@ -440,6 +443,7 @@ def normalize(records, catalog):
     progression.normalize(data)
     data["stone_summary"] = stones.summary(data, catalog)
     data["panel_counts"] = stones.hand_sizes(data, catalog)
+    traits.normalize(data, catalog)
     data["reference"] = query.reference(data, catalog)
     data["audit"] = audit(data, catalog)
     return data
@@ -535,7 +539,7 @@ def publish(raw_path, catalog_dir, out, previous=None):
                     "measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py",
                     "interactions.py", "query.py", "screens.py", "wheel.py", "wave_events.py", "sessions.py",
                     "auras.py", "lookup.py", "awakening.py", "delivery.py", "budget.py", "offers.py", "assembled.py", "transactions.py",
-                    "formations.py", "poison.py", "core_path.py", "progression.py", "responses.py", "stones.py"]},
+                    "formations.py", "poison.py", "core_path.py", "progression.py", "responses.py", "stones.py", "traits.py"]},
                 catalog_outputs={k: analyze.digest(catalog_dir/(k+".json")) for k in catalog},
                 observations=sorted(OBSERVATIONS))
     if previous is None:

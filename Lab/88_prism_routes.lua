@@ -8,6 +8,7 @@ local function promotionEngine(env,b,ui,row)
   env.require=function(k)
       if k=="src.game.achievements"then return {onPromote=function()row.promoted=row.promoted+1 end}end
       if k=="src.game.combat"then return Z end
+      if k=="src.game.awakening"then return A end
       if k=="src.game.unit_abilities"then return U end
       if k=="src.data.faction"then return F end
       if k=="src.game.projectiles"then return module("game.projectiles")end
@@ -21,8 +22,9 @@ local function promotionEngine(env,b,ui,row)
      return val
   end
   env.__slotApplyUnitFaction=privateHandler(_G.__slotApplyUnitFaction,env,bind)
-  env.__slotIsUniqueAllyFamily=never
-  env.__slotApplySkillCooldownOption=nothing
+  env.__slotIsUniqueAllyFamily=privateHandler(_G.__slotIsUniqueAllyFamily,env,bind)
+  env.__slotGetSkillCooldownMul=privateHandler(_G.__slotGetSkillCooldownMul,env,bind)
+  env.__slotApplySkillCooldownOption=privateHandler(_G.__slotApplySkillCooldownOption,env,bind)
   env.notifySymbolsChange=nothing
   env.__slotStoneRaiseRank=privateHandler(_G.__slotStoneRaiseRank,env,bind)
   env.__slotSetAwakeningLevel=privateHandler(_G.__slotSetAwakeningLevel,env,bind)

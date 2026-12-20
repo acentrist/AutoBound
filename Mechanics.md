@@ -281,6 +281,23 @@ These are rarity weights. Unlocks, remaining candidates, inventory and caps stil
 * A battle or training gear bonus uses the matching item category, clamped to purchase cap plus one. Peddler's Pack has its own exception and can supply temporary stock. The 820 pairs of the other 41 items cover both acquisition orders at the opening boundary. The 41 pairs containing Peddler and its six symbol openings are separate samples.
 * `trait_rolls`, `trait_opening` and `trait_combat` separate a forced variant from whether a given spawn is offered that trait. An unavailable variant is recorded explicitly. `upgrade_tree` and the 69 upgrade labels include prerequisites and effect descriptions. They do not describe the player's purchases.
 
+### Trait rolls and promotion hands
+
+[The promotion experiment](Lab/89_traits.lua) observes the class handler and the native trait selector separately. `trait_pools` contains 155 forms under each of two research profiles. It records the active skill, attack skill, basic attack, ranged basic attack, bounty and healing tests before held traits are removed. Spawn used basic attack and bounty with no active, attack skill or ranged flag in all tested families. Check the actual class at promotion. For example, Skill Acceleration (22) was unavailable throughout the Seraph and Phantom routes. The last form alone does not establish eligibility at the earlier promotion.
+
+| Event | Common | Rare | Legend | Cards |
+|---|---:|---:|---:|---|
+| Spawn | 70 | 25 | 5 | One |
+| Rank 2 | 60 | 38 | 2 | One for each of two classes |
+| Rank 3 | 40 | 50 | 10 | One for the final class, three with Growth Branch |
+
+1. Filter by source, research, grade, class and roster conditions. Heavyweight (32) needs room for an extra slot. Forty cases cover one to ten bodies with capacity five through eight. The declared conflict with 14 tests the held set. Putting the conflicting ID in an exclusion list alone does not establish ownership. These conflict controls explicitly allow the otherwise unavailable 14.
+2. Pick a rarity using the applicable row. Remove empty tiers and renormalize. Draw uniformly among remaining IDs in the tier. The 21 rank and tier masks use 10,000 evenly spaced inputs each and 120 positions per nonempty tier. For 22 traits there are five variants with chances 40%, 25%, 18%, 12% and 5% in listed order. Nine others are single values. The remaining 14 failed every direct roll with research on.
+3. At rank 2 both offers exclude the spawn trait. The second class also excludes the first class's offer. When rank 3 is reached, exclude the two owned IDs and any earlier offers in this final hand. The rejected class's trait can return. Pick just one final card. In 496 paths, including both branches, both profiles and every final position, the three acquired IDs were always distinct.
+4. The donor cases set a donor's level to reach the next threshold in one absorption. The other cases use a forced rank target of three on spawn, including grades outside Galaxy's normal pack. Neither case charges for acquiring the starting body or donors. `trait_trials` separately calls the selectors in 14 groups of 8,000 fixed-route draws. Some groups reuse seeds. Compare individual marginals and avoid pooling them.
+
+[The calculator](traits.py) conditions on a supplied grade, a class branch fixed before the draws and reaching both promotions. It sums over the ordered spawn and class outcomes, then conditions on the remaining counts in each rarity. With room and full research, Grail Knight can take 22 with probability 16.1698%, or its −16% variant with probability 0.8085%. Excluding 32 for lack of room raises the first chance to 17.6830%. The chance to take **both** 22 and 32 with room is 0.9159%. For a joint target use `query.py traits W10/22,32` and read `target.can_finish`. Multiplying marginal chances ignores hand exclusions and shared choices. `--highest` selects the last listed variant, which may be a negative percentage. The `base` profile describes the conditional trait pool even when the specified grade itself needs research.
+
 ### Stones and quests
 
 The 15 stones span four grades. The exported pool costs include C 60, B 120 and A 225. Preserve the separate Special field and the structured effect, even when the English description is blank. The catalog alone does not specify the full activation sequence.

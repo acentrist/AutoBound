@@ -49,6 +49,18 @@ class OfflineIndex(unittest.TestCase):
                                   "WHERE item='01' AND is_purchasable_level ORDER BY level)"), "2.0,3.0,4.0")
         self.assertEqual(self.one("SELECT count(*) FROM wave WHERE gatekeeper"), 19)
 
+    def test_trait_routes_and_rolls(self):
+        self.assertEqual(self.one("SELECT COUNT(DISTINCT code) FROM trait_pool"), 155)
+        self.assertEqual(self.one("SELECT COUNT(*) FROM trait_chance"), 62*2*32)
+        self.assertEqual(self.one("SELECT COUNT(*) FROM trait_path"), 496)
+        self.assertEqual(self.one("SELECT COUNT(*) FROM trait_path WHERE spawn=second OR spawn=third OR second=third"), 0)
+        self.assertEqual(self.one("SELECT COUNT(*) FROM trait_sample WHERE n=8000"), 14*32)
+        self.assertEqual(self.one("SELECT MAX(obtainable) FROM trait_chance WHERE trait='14'"), 0)
+        self.assertEqual(self.one("SELECT MAX(obtainable) FROM trait_chance WHERE trait='22' AND owner='W09'"), 0)
+        self.assertAlmostEqual(self.one("SELECT last_variant FROM trait_chance WHERE trait='22' "
+                                        "AND owner='W10' AND profile='full'"), 0.008084888006963577)
+        self.assertTrue(self.one("SELECT COUNT(*) FROM trait_pool WHERE trait='32' AND profile='full'") > 0)
+
     def test_stones_and_quest_refresh(self):
         self.assertEqual(self.one("SELECT COUNT(DISTINCT stone) FROM stand_offer WHERE show_menu"), 7)
         self.assertEqual(self.one("SELECT COUNT(*) FROM stand_payment WHERE scenario='exact' AND received_slot>0"), 12)

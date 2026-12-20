@@ -1,7 +1,7 @@
 -- AutoBound offline index. Text IDs retain leading zeros and a category.
 -- source_path is relative to the catalog or mechanics snapshot, then a JSON pointer.
 PRAGMA foreign_keys=ON;
-PRAGMA user_version=7;
+PRAGMA user_version=8;
 
 CREATE TABLE metadata (
     key TEXT PRIMARY KEY,
@@ -71,6 +71,28 @@ CREATE TABLE imprint_level (
 CREATE TABLE trait_variant (
     trait TEXT NOT NULL, variant INTEGER NOT NULL, chance REAL, value_json TEXT NOT NULL,
     PRIMARY KEY(trait,variant)
+);
+-- Success conditions in trait_chance refer to one chosen target at a time.
+-- Include zero probabilities even for unoffered IDs.
+CREATE TABLE trait_pool (
+    profile TEXT, code TEXT REFERENCES form, trait TEXT, source_path TEXT,
+    PRIMARY KEY(profile,code,trait)
+);
+CREATE TABLE trait_chance (
+    profile TEXT, owner TEXT REFERENCES form(owner), trait TEXT, branch INTEGER, hand INTEGER,
+    spawn REAL, second REAL, third_first REAL, third_last REAL, third_any REAL,
+    obtainable REAL, last_variant REAL, source_path TEXT, PRIMARY KEY(profile,owner,trait)
+);
+CREATE TABLE trait_sample (
+    profile TEXT, owner TEXT, trait TEXT, n INTEGER, spawn INTEGER, second INTEGER,
+    third_first INTEGER, third_last INTEGER, third_any INTEGER, obtainable INTEGER,
+    last_variant INTEGER, source_path TEXT, PRIMARY KEY(profile,owner,trait),
+    FOREIGN KEY(profile,owner,trait) REFERENCES trait_chance
+);
+CREATE TABLE trait_path (
+    owner TEXT REFERENCES form(owner), profile TEXT, via TEXT, pick INTEGER,
+    spawn TEXT, second TEXT, third TEXT, last_level INTEGER, source_path TEXT UNIQUE,
+    PRIMARY KEY(owner,profile,via,pick)
 );
 CREATE TABLE faction_tier (
     faction TEXT NOT NULL, count INTEGER NOT NULL, value_json TEXT NOT NULL,

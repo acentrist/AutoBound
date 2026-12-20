@@ -1,4 +1,4 @@
-local function run()
+local function collectLab()
   local f=assert(io.open(base.."results.jsonl.tmp","wb"))
   local function emit(k,val)
     assert(f:write(json({name=k,data=val}),"\n"))
@@ -20,6 +20,25 @@ local function run()
   assert(f:close())
   assert(os.rename(base.."results.jsonl.tmp",base.."results.jsonl"))
   status("measurements complete")
+end
+-- A detached object can still reference shared achievement or reporting
+-- handlers through require(). Suppress those dispatches across all suites,
+-- including lower-level battlefield operations with their own environment.
+local function run()
+  local reportKey="src.game.run_report"
+  local previous=package.loaded[reportKey]
+  local function isolate(set)
+    local achievements=module("game.achievements")
+    for key,fn in pairs(achievements)do
+      if type(key)=="string" and type(fn)=="function"and (key:match("^on%u")or key=="unlock")then
+        set(achievements,key,nothing)
+      end
+    end
+    package.loaded[reportKey]=setmetatable({note=nothing,noteSpawn=nothing},{__index=function()return nothing end})
+  end
+  local ok,err=pcall(substituted,isolate,collectLab)
+  package.loaded[reportKey]=previous
+  if not ok then error(err)end
 end
 run()
 return true

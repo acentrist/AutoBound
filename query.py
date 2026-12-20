@@ -54,6 +54,12 @@ def reference(data, catalog):
                 ref[label] = pointer("lab", dataset, *indices)
 
             if kind in {"form", "owner"}:
+                if kind == "form":
+                    for mode in ("base", "full"):
+                        attach("trait_pool_"+mode, "trait_pools", mode, key)
+                target = key if kind == "owner" else entry.get("owner")
+                if target:
+                    attach("trait_chances", "trait_chances", target)
                 for name, route in data["promotion_costs"].items():
                     if route["owner"] == (key if kind == "owner" else entry.get("owner")):
                         attach("route_"+route["mode"], "promotion_costs", name)
@@ -172,6 +178,11 @@ def reference(data, catalog):
                 if key in {"12", "13", "18"}:
                     attach("transfer", "absorb_receipts")
                 attach("roll", "trait_rolls", key)
+                attach("distribution", "trait_controls", "variants", key)
+                attach("source", "trait_controls", "isolated", key)
+                for owner, modes in data["trait_chances"].items():
+                    if key in modes["full"]["all"]:
+                        link("owner", owner)
                 attach("opening", "trait_opening", key)
                 attach("combat", "equipment_observations", "trait", key)
             elif kind == "core":
@@ -445,22 +456,53 @@ def deal_request(lib, args):
                 **offers.describe(dist, args.essence, args.free, args.price, shop))
 
 
+def trait_request(lib, args):
+    import traits
+    owner, sep, term = args.term.upper().partition("/")
+    mode = "base" if args.base_pool else "full"
+    if not owner:
+        return sorted(lib.load("lab", "trait_chances"))
+    cards = lib.load("catalog", "traits")
+    forms = lib.load("lab", "forms")
+    tables = lib.load("lab", "trait_pools")
+    goals = term.split(",") if sep else []
+    route = traits.owner_chance(cards, forms, tables, owner, mode, not args.no_room, goals, args.highest)
+    out = {k: v for k, v in route.items() if k not in traits.METRICS}
+    out.update(name=forms[route["forms"][-1]]["name_en"],
+               condition="Fixed grade and class route, both promotions reached. Take one card at final promotion.",
+               columns="all is the chance of being able to take that single ID. allMax requires its last value.")
+    out["by_id"] = {key: dict(name=cards[key]["name_en"], last_value=cards[key]["variants"][-1].get("value"),
+                              **{m: route[m].get(key, 0) for m in traits.METRICS}) for key in goals or sorted(cards)}
+    if args.details:
+        out["before_exclusions"] = {
+            code: dict(tables[mode][code], ids=[k for k in tables[mode][code]["ids"]
+                       if not args.no_room or not cards[k].get("requiresDeploymentRoom")])
+            for code in route["forms"]}
+        out["trials_with_room"] = [r for r in lib.load("lab", "trait_trials").values()
+                                   if r["code"] == route["forms"][-1] and r["mode"] == mode]
+        out["examples_with_room"] = [r for r in lib.load("lab", "trait_deals").values()
+                                     if r["endState"]["owner"] == owner and r["mode"] == mode]
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=["search", "counts", "panel", "redeem", "response", "rain", "door", "route", "research", "formation", "poison", "session", "funded", "scenario", "recovery", "offer", "shop", "bundle",
+    parser.add_argument("kind", choices=["search", "counts", "traits", "panel", "redeem", "response", "rain", "door", "route", "research", "formation", "poison", "session", "funded", "scenario", "recovery", "offer", "shop", "bundle",
                                          *CATEGORIES], nargs="?", default="counts")
     parser.add_argument("term", nargs="?", default="")
     parser.add_argument("--snapshot", type=Path, help="Path to a mechanics-* folder")
     parser.add_argument("--details", action="store_true", help="Expand linked evidence for the selected record")
     parser.add_argument("--fixed", nargs="+", help="Keep up to two quest IDs in a panel calculation")
     parser.add_argument("--seen", nargs="+", help="IDs already seen when dealing a panel")
+    parser.add_argument("--highest", action="store_true", help="Require the final variant on every target trait")
+    parser.add_argument("--no-room", action="store_true", help="Exclude Heavyweight on both promotions")
     group = parser.add_argument_group("offer and shop probabilities")
     group.add_argument("--machine", choices=["nudge","blast"], default="nudge")
     group.add_argument("--order", type=int, help="Next core choice, starting at 1. Defaults to held count + 1")
     group.add_argument("--held", nargs="+", help="Held core, capped item or required quest IDs, space separated")
     gates = group.add_mutually_exclusive_group()
     gates.add_argument("--locked", nargs="+", help="Core IDs whose unlocks are absent")
-    gates.add_argument("--base-pool", action="store_true", help="Remove every core with an unlock node")
+    gates.add_argument("--base-pool", action="store_true", help="Use the base core pool or the base trait profile")
     group.add_argument("--rate-up", nargs="+", help="One or two preselected core IDs")
     group.add_argument("--guarantees", type=int, choices=[0,1,2], default=0)
     group.add_argument("--mercenary", action="store_true", help="Enable Merc Contract")
@@ -472,6 +514,8 @@ def main():
     group.add_argument("--free", type=int, default=0, help="Remaining free rerolls")
     args = parser.parse_args()
     try:
+        if (args.highest or args.no_room) and args.kind != "traits":
+            raise ValueError("--highest and --no-room apply only to traits")
         if (args.fixed or args.seen) and args.kind != "panel":
             raise ValueError("--fixed and --seen apply only to panel")
         if args.windows is not None and args.kind != "bundle":
@@ -481,6 +525,8 @@ def main():
             result = [{k: card[k] for k in ("kind", "id", "name", "aliases")} for card in lib.search(args.term)]
         elif args.kind == "counts":
             result = dict(Counter(r["kind"] for r in lib.index.values()))
+        elif args.kind == "traits":
+            result = trait_request(lib, args)
         elif args.kind == "panel":
             import stones
             wave, _, grade = (args.term or "41").upper().partition("/")

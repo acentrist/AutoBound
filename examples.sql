@@ -247,3 +247,14 @@ WHERE scenario='complete' AND wave IN (40,41) AND position=3 ORDER BY wave;
 -- Which quests conflict with S04 independently of their appearance window?
 SELECT q.id, q.name FROM quest_conflict c JOIN quest q ON q.id=c.other
 WHERE c.quest='S04' AND c.other<>c.quest ORDER BY q.id;
+
+-- Single-target conditional acquisition. Each row assumes one target at a time.
+SELECT f.owner,f.name,e.name AS trait,round(100*c.spawn,3) AS at_spawn,
+       round(100*c.second,3) AS at_rank_2,round(100*c.third_any,3) AS at_rank_3,
+       round(100*c.obtainable,3) AS by_rank_3,round(100*c.last_variant,3) AS final_value,
+       round(100.0*s.obtainable/s.n,3) AS measured
+FROM trait_chance c JOIN form f ON f.owner=c.owner
+JOIN entity e ON e.kind='trait' AND e.id=c.trait
+LEFT JOIN trait_sample s ON s.profile=c.profile AND s.trait=c.trait AND s.owner=c.owner
+WHERE c.profile='full' AND f.grade='prism' AND c.trait IN ('22','32')
+ORDER BY f.owner,c.trait;

@@ -29,6 +29,32 @@ def headings(contents):
     return "\n\n".join(str(x).strip() for x in contents)+"\n"
 
 
+def trait_odds(lab):
+    chances = lab("trait_chances")
+    rows = []
+    for code, form in sorted(lab("forms").items()):
+        if form["grade"] != "prism" or not form.get("owner"):
+            continue
+        owner = form["owner"]
+        base, full = (chances[owner][k] for k in ("base", "full"))
+        rows.append((owner, form["name_en"], pct(base["all"].get("22", 0)),
+                     pct(full["all"].get("22", 0)), pct(full["allMax"].get("22", 0), 3),
+                     pct(full["all"].get("32", 0))))
+    return [
+        "## Traits on the way to rank 3",
+        "Choose the final class route in advance. Start with a given grade and room for Heavyweight. "
+        "Complete both promotions. The base pool uses no research, the full pool includes Growth Branch. "
+        "Each percentage asks whether you can obtain one specific trait if you take it when offered. "
+        "The first two percentage columns compare Skill Acceleration (22) under both profiles.",
+        table(["ID", "Class", "22 base", "22 full", "22 at −16% full", "Heavyweight full"], rows),
+        "Two class cards at rank 2 have different traits. At rank 3 the chosen branch has one final class "
+        "with one or three distinct trait offers. An unchosen rank 2 trait can reappear. "
+        "Use `query.py traits W10/22,32` for the two traits together. Use `--no-room` to "
+        "remove Heavyweight or `--highest` for the last listed variant of each requested trait. "
+        "See `trait_path` for synthetic donor or stone promotions and `trait_sample` for native draws.",
+    ]
+
+
 def stone_market(lab):
     rows = lab("stone_summary")
     cases = lab("stone_receipts")
@@ -85,7 +111,7 @@ def progression(lab):
         "and the third awakening.",
         table(["Donor plan", "Rank 2", "Rank 3", "First", "Second", "Third", "Total", "Final level", "HP"],
               [(k, *v["milestones"], v["donors"], v["last_level"], v["hp"]) for k, v in costs.items()]),
-        "The 12 final Prism forms share these milestone counts. No random trait is added at promotion. "
+        "The 12 final Prism forms share these counts. This fixture omits promotion traits. "
         "Choices come from real hands with fixed draw indices. The experiment supplies the donors. "
         "Use `prism_progress`, `prism_intake` and `prism_decision` to inspect any path.",
         "## Doors and pending quests",
@@ -892,6 +918,7 @@ def render(lib):
         f"Catalog `{meta['catalog']}` · Lab `{lib.folder.name}`. "
         "Each file can be recovered from the matching raw streams and pinned source versions.",
         *(progression(lab) if "research_profiles" in meta["files"] else []),
+        *(trait_odds(lab) if "trait_chances" in meta["files"] else []),
         *(stone_market(lab) if "stone_summary" in meta["files"] else []),
         *(acquisition(lab,catalog) if "set_odds" in meta["files"] else []),
         *(longer_paths(lab) if "core_paths" in meta["files"] else []),

@@ -18,6 +18,10 @@ python -B -X utf8 query.py offer 15 --base-pool
 python -B -X utf8 query.py bundle 04,07,12,14,15,27,41,45 --machine blast --guarantees 2 --rate-up 14 15
 python -B -X utf8 query.py shop 01,11 --wave 21 --held 02 03 --essence 3
 python -B -X utf8 query.py form W09
+python -B -X utf8 query.py traits W10/22 --highest
+python -B -X utf8 query.py traits W09/06,32,21
+python -B -X utf8 query.py traits W10/22 --no-room --details
+python -B -X utf8 query.py traits A10 --base-pool
 python -B -X utf8 query.py route W09/rare --details
 python -B -X utf8 query.py research 3/3/3/3
 python -B -X utf8 query.py door 80
@@ -40,6 +44,7 @@ python -B -X utf8 report.py
 
 Use [the SQL examples](examples.sql) with the generated database. `query.py` checks the hash of every file it opens. `database.py`, `report.py`, `compare.py` and `replay.py` also verify the pair of streams and all normalized data files. Use `--snapshot .\output\mechanics-…` to select an explicit snapshot with the query, database, report and replay programs. Without it they use the newest accepted pair.
 
+* Use `trait_pool`, `trait_chance`, `trait_sample` and `trait_path` for promotion draws. `traits W10/22,32` requires both traits on one body in `target.can_finish`. The individual columns refer to one target at a time. The grade and class branch are fixed and both promotions are assumed. `--highest` requires the last variant of every requested trait. `--base-pool` disables research and `--no-room` excludes Heavyweight.
 * Use `core_window`, `core_offer`, `offer_sample`, `bundle_odds` and `shop_offer` for availability. `offer` and `shop` compute the chance of seeing one or more of the requested IDs in a deal. They assume all upgrades unlocked unless `--locked` or `--base-pool` restricts core eligibility. Supply already capped item IDs with `shop --held`. `bundle` instead requires a specified set from the first selections, starting empty. Its redraw tokens are shared across those selections.
 * Use `funded_session`, `funded_charge`, `funded_price` and `funded_grant` for the 500-gold W41 setups. Each detected target jackpot completes the payout to a test roster. The charges include X2. Prior setup costs in W40 are recorded separately.
 * Use `spin_session` and `session_rates.json` for comparisons with the installed spin and settlement callbacks. The reconstructed eight-core configuration labeled `reference` is one candidate. A matched donor and sufficient gold are provided inputs. Compare spin number, Torn Note alignment, bet and target before interpreting a percentage.

@@ -92,6 +92,30 @@ def roster(db, lab, cat):
                        encode(t.get("value")), encode(sequence))
 
 
+def trait_rows(db, lab, cat):
+    import traits
+    for mode, table in lab("trait_pools").items():
+        for code, row in table.items():
+            for k in row["ids"]:
+                insert(db, "trait_pool", mode, code, k, query.pointer("lab", "trait_pools", mode, code))
+    for owner, profiles in lab("trait_chances").items():
+        for mode, row in profiles.items():
+            for k in cat("traits"):
+                insert(db, "trait_chance", mode, owner, k, row["branch"], row["hand"],
+                       *(row[m].get(k, 0.0) for m in traits.METRICS),
+                       query.pointer("lab", "trait_chances", owner, mode))
+    for key, row in lab("trait_trials").items():
+        owner = lab("forms")[row["code"]]["owner"]
+        for k in cat("traits"):
+            insert(db, "trait_sample", row["mode"], owner, k, row["n"],
+                   *(row[m].get(k, 0) for m in traits.METRICS),
+                   query.pointer("lab", "trait_trials", key))
+    for key, row in lab("trait_deals").items():
+        end = row["endState"]
+        insert(db, "trait_path", end["owner"], row["mode"], row["source"], row["final"],
+               *end["traits"], end["absorbLV"], query.pointer("lab", "trait_deals", key))
+
+
 def economy(db, lab, cat):
     for key, x in cat("cores").items():
         f = lab("core_filters")[key]
@@ -699,6 +723,8 @@ def build(db, lib):
         def cat(name):
             return lib.load("catalog", name)
         roster(db, lab, cat)
+        if "trait_pools" in lib.meta["files"]:
+            trait_rows(db, lab, cat)
         if "awakening_orders" in lib.meta["files"]:
             paths(db, lab)
         if "awakening_ranges" in lib.meta["files"]:
