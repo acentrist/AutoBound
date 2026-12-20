@@ -63,7 +63,8 @@ def sessions(lab):
         "## What can actually be prepared",
         f"The {count:,} trials below use the installed start, win, settlement and assist callbacks on private "
         "objects. A test starts with the listed cores, a donor of the selected class, an initial board with "
-        "all ordinary symbols visible and 200 gold. No player unlocks, battle results or past runs enter the draw.",
+        "all ordinary symbols visible, 200 gold and preloaded free credits. These conditions are supplied "
+        "for comparison. No player unlocks, battle results or past runs enter the draw.",
         "**The first spin cannot use a fresh Blast.** The game returns `need_spin` on a carried board. "
         "Spore Shroom prepared on W40 also failed to change W41 weights. In the spin 2 cases, "
         "the opening spin of W41 supplies the grid. This can spend Black Note and Torch before the attempt. "
@@ -91,10 +92,79 @@ def sessions(lab):
         "This yields one forced Warrior Prism record, or two after X2. An all-Joker result selects no "
         "Prism step. See `spin_session`, `session_core` and `spin_charge` in SQLite.",
         "### Spin budget",
-        "In the ordinary fixture the first three spins used credits. The next three cost 100, 150 and 200 "
+        "With three credits explicitly supplied, the first three spins used those credits. The next three cost 100, 150 and 200 "
         "gold, for 450 total or 400 with the tested 50-gold last-spin discount. X2 adds 200 even on a free "
         "spin. A declined start retained its credit, cash and price. Nutrient Leaf halves the base price "
         "before flat discounts. Rewind Clock reduced the next tested price by 25 after a loss.",
+    ]
+
+
+def payouts(lab):
+    all_rows = lab("delivery_totals")
+    rows = []
+    for label in ("W9", "W@1", "JJJJJJJJJ", "WWWWWWAWW", "07 20 22/WJWWWWWWW",
+                  "07 20 22 30/WJWWWWWWW", "prior50"):
+        for n in (1, 2):
+            x = all_rows[f"board/{label}/{n}/draw"]
+            rows.append((x["grid"], " ".join(x["ids"]), x["prior"], n, x["base"], x["extra"],
+                         x["members"], x["essence"], x["step"] or "–", x["forced"]))
+    return [
+        "## Delivery to the roster",
+        f"The reward update ran on {len(all_rows):,} recorded phases. The direct tests use 91 prescribed "
+        "boards or loadouts, each with and without X2. Another 216 one-cell misses each have a first "
+        "payment and one follow-up. The incoming Nudge or Witch's Torch symbol remains random.",
+        table(["Grid", "Cores", "Prior", "Multiplier", "Base", "Extra", "Added", "Essence", "Prism step",
+               "Guaranteed"], rows),
+        "All-Joker lines pay Special. An all-Joker board can earn the jackpot and receive the special "
+        "flag on its last line while delivering zero guaranteed Prisms. The other examples distinguish "
+        "a forced grant from an ordinary high roll by tracking the instruction on the paying line and "
+        "the metadata of each new unit. The marker on a roster member alone is ambiguous.",
+        "X2 doubles each base line, including the guaranteed step. Additional Wildcard, Resonant Anvil "
+        "and Four-Leaf Clover summons kept their own counts. On these bottom-edge misses, Torch paid "
+        "new lines only. A downward Nudge paid winning lines 1–5 and the moved column. These examples "
+        "measure additions to the roster. They do not settle which units can deploy in the next battle. "
+        "See `payout`, `payout_line`, `payout_extra` and `payout_member` in SQLite.",
+    ]
+
+
+def choices(lab):
+    graph = lab("awakening_odds")
+    methods, references = lab("callback_links"), lab("identifier_index")
+    tagged = sum(bool(r["references"]) for r in methods.values())
+    forms = {v["owner"]: v for v in lab("forms").values() if v.get("owner")}
+    offenders = {k: v for k, v in references.items() if v.get("no_lookups")}
+    rows = []
+    for size, dist in sorted(graph["by_size"].items(), key=lambda v: int(v[0])):
+        owners = [x for x, r in graph["owners"].items() if r["size"] == int(size)]
+        prisms = [forms[x]["name_en"] for x in owners if forms[x]["grade"] == "prism"]
+        rows.append((size, len(owners), pct(dist["1"]["at_least"][0]), pct(dist["2"]["at_least"][1]),
+                     pct(dist["3"]["at_least"][1]), pct(dist["3"]["at_least"][2]), ", ".join(prisms) or "—"))
+    return [
+        "## Awakening hands and paths",
+        f"The offer and selection callbacks accepted **{graph['ordered_triples']:,} ordered paths** or "
+        f"{graph['distinct_sets']:,} owner-specific sets across {len(graph['owners'])} owners. "
+        "A path means at least one sequence of hands allows all three selections. It does not establish "
+        "the damage or trigger order of that combination.",
+        "For the measured three offers, the first shows three unseen abilities. The next two each show "
+        "two unseen abilities and one previously offered but unselected ability. An open offer remained "
+        "unchanged on a second request. The selected abilities all reached the current stage.",
+        "The probabilities assume independent uniform bounded draws, equal priority within a named set, "
+        "accepting one wanted choice whenever possible and no external reroll. A column such as **2 of 3** "
+        "means at least two of three specified abilities in the final selection. These are exact model "
+        "probabilities rounded for display. The collector enumerates every bounded draw tuple for a "
+        "representative history per pool size and stage.",
+        table(["Pool", "Owners", "1 of 1", "2 of 2", "2 of 3", "3 of 3", "Prism owners"], rows),
+        "Use `awakening_path`, `awakening_sets` and `awakening_targets` in SQLite. "
+        "The `awakening_hands` file preserves the actual frequencies of three-card sets.",
+        "### Mapping an identifier to a test",
+        f"Of {len(methods):,} indexed Lua methods, {tagged:,} contain at least one known ID or "
+        "runtime name. See `method_reference` for direct matches. Shared labels can refer to several "
+        "entities. Local helper functions and computed IDs may be absent.",
+        "The standard trials and the three extra layouts with ranged attackers, surrounding enemies "
+        "and escorts together showed no owner lookup in "
+        f"{sum(len(v['no_lookups']) for v in offenders.values())} pairs across {len(offenders)} candidates. "
+        "A lookup counts a query about a selected effect. It gives no direct evidence that the effect "
+        "changed a stat, prevented damage or led to a win. See `awakening_lookups` and `awakening_range`.",
     ]
 
 
@@ -348,7 +418,9 @@ def render(lib):
         f"Catalog `{meta['catalog']}` · Lab `{lib.folder.name}`. "
         "Each file can be recovered from the matching raw streams and pinned source versions.",
         *(sessions(lab) if "session_rates" in meta["files"] else []),
+        *(payouts(lab) if "delivery_totals" in meta["files"] else []),
         *characters(lab, catalog),
+        *(choices(lab) if "awakening_odds" in meta["files"] else []),
         *(returns(lab) if "aura_rules" in meta["files"] else []),
         *encounters(lab), *openers(lab, catalog),
         "## Lookup index",

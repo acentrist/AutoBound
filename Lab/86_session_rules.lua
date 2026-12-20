@@ -1,15 +1,4 @@
 do
-local function playBoard(start,s,code)
-  local original=s.startSpin
-  s.startSpin=function(self,...)
-    forceGrid(self._coreSpinMods,code)
-    return original(self,...)
-  end
-  assert(start(false))
-  s.startSpin=original
-  for i=1,35 do s:update(.1)end
-  assert(s.result.checked and gridString(s.grid)==code)
-end
 suites.clock_settlement=function()
  return withSession("nudge",function(reset,env,start,price,nudge,flags)
   local cases={}
@@ -21,7 +10,7 @@ suites.clock_settlement=function()
     local paid=kind:sub(1,4)~="free"
     env.freeSpinCredits=paid and 0 or 1
     row.before=price()
-    playBoard(start,s,kind:find("Win",1,true)and "WWWAMDHAS"or "WWAAMWHDW")
+    plannedBoard(start,s,kind:find("Win",1,true)and "WWWAMDHAS"or "WWAAMWHDW")
     row.first=2000-env.coins
     if s.result.winSeq then s.result.winSeq.active=false end
     row.after=price()
@@ -62,7 +51,7 @@ suites.paid_steps=function()
        watch(s,key,function()table.insert(r.events,key)end)
      end
      watch(K.witch_torch,"queue",function()table.insert(r.events,"queue")end)
-    end,function()playBoard(start,s,code)end)
+    end,function()plannedBoard(start,s,code)end)
     r.coins=env.coins;r.essence=env.jungsu
     r.queued=s._witchTorchPending~=nil
     r.won=s.result.won
@@ -100,7 +89,7 @@ suites.spore_carry=function()
      assert(K.selectOldCrownSymbol(target,c))
      local code=("WWAAMWHDW"):gsub(target,"X"):gsub("W",target):gsub("X","W")
      local row={before=select(2,env.canUseBlastNow())};rows[path]=row
-     playBoard(start,s,code)
+     plannedBoard(start,s,code)
      assert(gridString(s.grid)==code and not s.result.won)
      row.allowed=env.canUseBlastNow()
      assert(row.allowed)

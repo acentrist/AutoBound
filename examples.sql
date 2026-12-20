@@ -89,3 +89,20 @@ SELECT p.name,r.treatment,r.seraphs,r.deaths,r.returns,r.first_delay,r.first_hp,
 FROM revival_chain r JOIN prism p USING(owner)
 WHERE r.seraphs=1 AND r.treatment IN ('revival','both')
 ORDER BY r.first_delay,p.name,r.treatment;
+
+-- Keep a guaranteed Prism grant separate from an ordinary high roll.
+SELECT board,cores,multiplier,prior.roster_before_spin,paid_lines,base,bonus,summons,
+       jackpot,special_step,prism_step,prism_symbol,guaranteed,rolled_prism
+FROM payout prior WHERE experiment IN ('W9','W@1','JJJJJJJJJ','07 20 22/WJWWWWWWW','prior50')
+ORDER BY experiment,multiplier;
+SELECT p.phase,p.multiplier,count(*) AS trials,sum(jackpot) AS jackpots,sum(guaranteed) AS forced
+FROM payout p WHERE phase IN ('nudge','torch') GROUP BY p.phase,p.multiplier;
+
+-- Study one owner from the draw through its conditional lookups.
+SELECT owner,name,size,desired,expected,at_least_two,all_three
+FROM awakening_targets WHERE owner='W09' AND desired IN (2,3);
+SELECT first,second,third FROM awakening_sets WHERE owner='W09' AND first='W01' LIMIT 10;
+SELECT * FROM awakening_lookups WHERE owner='W09' ORDER BY candidate;
+SELECT candidate,count(*) AS unobserved_owners FROM awakening_lookups
+WHERE observed_modes=0 GROUP BY candidate ORDER BY unobserved_owners DESC;
+SELECT kind,id,method,literal FROM method_reference WHERE kind='awakening' AND id='W17';

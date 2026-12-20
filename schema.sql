@@ -1,7 +1,7 @@
 -- AutoBound offline index. Text IDs retain leading zeros and a category.
 -- source_path is relative to the catalog or mechanics snapshot, then a JSON pointer.
 PRAGMA foreign_keys=ON;
-PRAGMA user_version=2;
+PRAGMA user_version=3;
 
 CREATE TABLE metadata (
     key TEXT PRIMARY KEY,
@@ -86,6 +86,41 @@ CREATE TABLE awakening_stage (
     PRIMARY KEY(owner,candidate,stage),
     FOREIGN KEY(owner,candidate) REFERENCES awakening_pool
 );
+
+-- Ordered, accepted choices. Each edge is present in at least one lawful hand.
+CREATE TABLE awakening_path (
+    owner TEXT NOT NULL, first TEXT NOT NULL, second TEXT NOT NULL, third TEXT NOT NULL,
+    PRIMARY KEY(owner,first,second,third),
+    FOREIGN KEY(owner,first) REFERENCES awakening_pool,
+    FOREIGN KEY(owner,second) REFERENCES awakening_pool,
+    FOREIGN KEY(owner,third) REFERENCES awakening_pool,
+    CHECK(first<>second AND second<>third AND first<>third)
+) WITHOUT ROWID;
+CREATE VIEW awakening_sets AS
+    SELECT owner,first,second,third FROM awakening_path WHERE first<second AND second<third;
+CREATE TABLE awakening_odds (
+    size INTEGER NOT NULL, desired INTEGER NOT NULL, expected REAL NOT NULL,
+    zero REAL NOT NULL, one REAL NOT NULL, two REAL NOT NULL, three REAL NOT NULL,
+    exact_json TEXT NOT NULL CHECK(json_valid(exact_json)),
+    PRIMARY KEY(size,desired),
+    CHECK(desired BETWEEN 0 AND size)
+);
+CREATE VIEW awakening_targets AS
+    SELECT f.owner, f.name, a.size, a.desired, a.expected, a.one+a.two+a.three AS at_least_one,
+           a.two+a.three AS at_least_two, a.three AS all_three
+    FROM form f JOIN awakening_odds a ON a.size=(SELECT count(*) FROM awakening_pool p WHERE p.owner=f.owner)
+    WHERE f.owner IS NOT NULL;
+
+-- Exact in-method ID references. A reference alone cannot show a branch ran.
+CREATE TABLE game_method (
+    method TEXT PRIMARY KEY, arguments INTEGER NOT NULL, vararg INTEGER NOT NULL
+);
+CREATE TABLE method_reference (
+    kind TEXT NOT NULL, id TEXT NOT NULL, method TEXT NOT NULL REFERENCES game_method,
+    literal TEXT NOT NULL, PRIMARY KEY(kind,id,method,literal),
+    FOREIGN KEY(kind,id) REFERENCES entity
+);
+CREATE INDEX method_details ON method_reference(method);
 
 CREATE TABLE core (
     id TEXT PRIMARY KEY, name TEXT NOT NULL, rarity TEXT NOT NULL, timing TEXT,
@@ -186,6 +221,22 @@ CREATE VIEW awakening_screen AS
     SELECT a.*, p.weight FROM arena a
     JOIN awakening_pool p ON p.owner=a.owner AND p.candidate=a.id
     WHERE a.test='awakening';
+CREATE TABLE awakening_range (
+    owner TEXT, candidate TEXT, mode TEXT, ticks INTEGER, peak_allies INTEGER, damaging_ticks INTEGER,
+    hurt_ticks INTEGER, hp_left REAL, query_count INTEGER, calls TEXT, first_ticks TEXT, other_calls TEXT,
+    enemies TEXT, source_path TEXT, PRIMARY KEY(owner,candidate,mode),
+    FOREIGN KEY(owner,candidate) REFERENCES awakening_pool
+);
+CREATE VIEW awakening_lookups AS
+    SELECT owner,candidate,
+        sum(CASE WHEN extended=0 THEN query_count ELSE 0 END) AS standard_queries,
+        sum(CASE WHEN extended=1 THEN query_count ELSE 0 END) AS extended_queries,
+        sum(query_count>0) AS observed_modes
+    FROM (
+        SELECT owner,id AS candidate,query_count,0 AS extended FROM awakening_screen
+        UNION ALL
+        SELECT owner,candidate,query_count,1 AS extended FROM awakening_range
+    ) GROUP BY owner,candidate;
 
 -- Each counted success means a target Prism-eligible step under the handoff in Lab/87.
 CREATE TABLE setup (
@@ -200,6 +251,28 @@ CREATE TABLE setup_core (
     scenario TEXT REFERENCES setup, core TEXT REFERENCES core, PRIMARY KEY(scenario,core)
 );
 -- A separate denominator for tests with the installed start and settlement callbacks.
+CREATE TABLE payout (
+    id TEXT PRIMARY KEY, experiment TEXT NOT NULL, trial INTEGER NOT NULL,
+    phase TEXT NOT NULL CHECK(phase IN ('draw','torch','nudge')),
+    board TEXT NOT NULL CHECK(length(board)=9), multiplier INTEGER NOT NULL,
+    roster_before_spin INTEGER, cores TEXT NOT NULL, jackpot INTEGER NOT NULL,
+    paid_lines INTEGER, base INTEGER, bonus INTEGER, summons INTEGER, essence_after INTEGER,
+    special_step INTEGER, prism_step INTEGER, prism_symbol TEXT, guaranteed INTEGER, rolled_prism INTEGER,
+    source_path TEXT NOT NULL UNIQUE, CHECK(base+bonus=summons)
+);
+CREATE TABLE payout_line (
+    payout TEXT REFERENCES payout, step INTEGER, line INTEGER NOT NULL, symbol TEXT NOT NULL,
+    amount INTEGER NOT NULL, special INTEGER NOT NULL, PRIMARY KEY(payout, step)
+);
+CREATE TABLE payout_member (
+    payout TEXT REFERENCES payout, position INTEGER, symbol TEXT NOT NULL,
+    grade TEXT NOT NULL, grade_chance REAL NOT NULL, marker INTEGER NOT NULL, forced_step INTEGER,
+    PRIMARY KEY(payout,position), FOREIGN KEY(payout,forced_step) REFERENCES payout_line
+);
+CREATE TABLE payout_extra (
+    payout TEXT REFERENCES payout, position INTEGER, source TEXT NOT NULL, symbol TEXT NOT NULL,
+    amount INTEGER, PRIMARY KEY(payout,position)
+);
 CREATE TABLE spin_session (
     scenario TEXT PRIMARY KEY, machine TEXT, target TEXT, spin INTEGER, prior_offset INTEGER,
     x2_cost INTEGER, trials INTEGER, blasts INTEGER, row_blasts INTEGER,

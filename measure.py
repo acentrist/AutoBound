@@ -25,9 +25,14 @@ import wheel
 import wave_events
 import sessions
 import auras
+import awakening
+import lookup
+import delivery
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = set("""
+    payout_delivery payout_followups
+    callback_links awakening_hands awakening_orders awakening_ranges
     aura_pairs aura_falls revival_chains seraph_teams
     session_trials spin_budget spin_discounts clock_settlement assist_gates paid_steps spore_carry
     waves depths enemies endless_samples branches roster power growth signatures factions
@@ -51,7 +56,8 @@ REQUIRED = set("""
     respin_actions loss_order hammer_stops nudge_effects
     grade_pity note_alignment selection_rules spin_trials spore_trials torch_trials
 """.split())
-OBSERVATIONS = {"aura_falls", "revival_chains", "seraph_teams",
+OBSERVATIONS = {"awakening_ranges", "payout_delivery", "payout_followups", "delivery_totals",
+                "identifier_index", "aura_falls", "revival_chains", "seraph_teams",
                 "session_rates", "session_trials", "breach_counts", "breach_flags", "empty_roster", "consecutive_breaches",
                 "wave_entry", "sudden_death", "overtime_hits", "wave_samples", "endless_samples", "door_samples", "combat_samples",
                 "conditional_samples", "jackpot_nudge", "peddler_samples", "core_positions", "hit_traces",
@@ -320,7 +326,10 @@ def audit(data, catalog):
     wheel.validate(c, data)
     wave_events.validate(c, data)
     sessions.validate(c, data, catalog)
+    delivery.validate(c, data, catalog)
     auras.validate(c, data, catalog)
+    awakening.validate(c, data, catalog)
+    lookup.validate(c, data, catalog)
     screens.validate_awakenings(c, data, catalog)
     screens.validate_loadouts(c, data, catalog)
     query.check(c, data["reference"], data, catalog)
@@ -368,10 +377,16 @@ def normalize(records, catalog):
     # Keep the exact original stream. Round only this derived percentage projection.
     for cases in data["crown_weights"].values():
         for row in cases.values():
-            row["projection"] = {k: round(v, 14) for k, v in row["projection"].items()}
+            row["projection"] = {k: round(v, 12) for k, v in row["projection"].items()}
+    for cases in data["spore_weights"]["blast"].values():
+        for row in cases.values():
+            for phase in ("active", "following"):
+                row[phase] = {k: round(v, 12) for k, v in row[phase].items()}
+    data["awakening_odds"] = awakening.summary(data["awakening_orders"])
     data["opener_models"] = study.scenarios(catalog)
     data["trial_rates"] = study.trial_rates(data)
     data["session_rates"] = sessions.summarize(data["session_trials"])
+    data["delivery_totals"] = delivery.summary(data)
     data["recovery_profiles"] = study.recovery_profiles(data, catalog)
     data["imprint_observations"] = study.imprint_observations(data)
     data["equipment_observations"] = screens.summarize_loadouts(data)
@@ -382,6 +397,7 @@ def normalize(records, catalog):
     interactions.separate(data)
     interactions.separate_shade(data)
     data["aura_rules"] = auras.summarize(data)
+    data["identifier_index"] = lookup.summarize(data, catalog)
     data["reference"] = query.reference(data, catalog)
     data["audit"] = audit(data, catalog)
     return data
@@ -473,7 +489,10 @@ def publish(raw_path, catalog_dir, out, previous=None):
                 f"Wrong Lab sources for this catalog: {name}")
     meta.update(app_id=4459590, steam_build=build, catalog=catalog_dir.name,
                 catalog_sha256=source["sha256"], raw_sha256=sha, lab=fingerprint,
-                analyzer={p:analyze.digest(HERE/p) for p in ["measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py", "interactions.py", "query.py", "screens.py", "wheel.py", "wave_events.py", "sessions.py", "auras.py"]},
+                analyzer={p:analyze.digest(HERE/p) for p in [
+                    "measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py",
+                    "interactions.py", "query.py", "screens.py", "wheel.py", "wave_events.py", "sessions.py",
+                    "auras.py", "lookup.py", "awakening.py", "delivery.py"]},
                 catalog_outputs={k: analyze.digest(catalog_dir/(k+".json")) for k in catalog},
                 observations=sorted(OBSERVATIONS))
     if previous is None:

@@ -53,6 +53,8 @@ def reference(data, catalog):
             def attach(label, dataset, *indices):
                 ref[label] = pointer("lab", dataset, *indices)
 
+            if kind+":"+key in data["identifier_index"]:
+                attach("identifier_uses", "identifier_index", kind+":"+key)
             if key in catalog["unlock_links"].get(kind, {}):
                 ref["unlock_node"] = pointer("catalog", "unlock_links", kind, key)
             if kind == "upgrade":
@@ -93,14 +95,18 @@ def reference(data, catalog):
                 for item in entry["candidates"]:
                     link("awakening", item)
                 attach("availability", "awakening_trials", key)
+                attach("offers", "awakening_orders", key)
+                attach("odds", "awakening_odds", "owners", key)
                 attach("parameters", "awakening_parameters", key)
                 attach("samples", "awakening_observations", key)
+                attach("ranges", "awakening_ranges", key)
             elif kind == "awakening":
                 for owner, v in catalog["awakening_owners"].items():
                     if key in v["candidates"]:
                         link("owner", owner)
                         attach(owner, "awakening_parameters", owner, key)
                         attach(owner+"_samples", "awakening_observations", owner, "choices", key)
+                        attach(owner+"_ranges", "awakening_ranges", owner, key)
             elif kind in {"skill", "imprint", "faction"}:
                 for code, form in forms.items():
                     matches = (key in form["skills"] if kind == "skill" else
@@ -159,6 +165,13 @@ def reference(data, catalog):
                 if key == "07":
                     attach("sequence", "paid_steps")
                     attach("budget", "spin_budget")
+                    for name in ("W9", "W@1", "JJJJJJJJJ", "prior50"):
+                        attach("delivery_"+name, "payout_delivery", name)
+                if key in {"07", "20", "22", "30"}:
+                    for ids in ("07 20 22", "07 20 22 30"):
+                        attach("bonus_"+ids, "payout_delivery", ids+"/WJWWWWWWW")
+                if key in {"27", "39"}:
+                    attach("followup", "payout_followups", "W/"+("torch" if key == "27" else "nudge"))
                 if key == "45":
                     attach("carry", "spore_carry")
             elif kind == "item":

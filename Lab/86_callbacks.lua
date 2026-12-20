@@ -3,31 +3,13 @@
 -- player records are not copied. Executed on the title thread with no input.
 local function withSession(machine,task)
  local h=assert(rawget(_G,"slot"),"No installed slot callbacks")
- local function contains(f,keys)
-   if type(f)~="function" or debug.getinfo(f,"S").what~="Lua" then return false end
-   local jitutil=require("jit.util")
-   local refs={}
-   for i=1,jitutil.funcinfo(f).gcconsts or 0 do
-     local k=jitutil.funck(f,-i)
-     if type(k)=="string"then refs[k]=true end
-   end
-   for k in keys:gmatch("%S+")do if not refs[k] then return false end end
-   return true
+ local function contains(fn,keys)
+   return type(fn)=="function" and debug.getinfo(fn,"S").what=="Lua" and identifiers(fn)(keys)
  end
- -- Resolve by named gameplay dependencies. Ambiguous or missing methods fail
- -- the capture instead of calling an unrelated closure by upvalue position.
- local function dependency(f,keys)
-   local found
-   for i=1,debug.getinfo(f,"u").nups do
-     local _,v=debug.getupvalue(f,i)
-     if contains(v,keys)then assert(not found,"Ambiguous "..keys);found=v end
-   end
-   return assert(found,"Missing "..keys)
- end
- local start=dependency(h.onSpinEnd,"startSpin prepareSpin paidSpinsInWave")
- local price=dependency(start,"getLastSpinDiscount getSpinPriceFlatReduction")
- local nudge=dependency(_G.isManualCoreUsable,"getNudgeSpinIndex used_this_spin")
- dependency(_G.canInteractWithOldCrown,"locksBesideCores spinsLeft")
+ local start=dependencyOf(h.onSpinEnd,"startSpin prepareSpin paidSpinsInWave")
+ local price=dependencyOf(start,"getLastSpinDiscount getSpinPriceFlatReduction")
+ local nudge=dependencyOf(_G.isManualCoreUsable,"getNudgeSpinIndex used_this_spin")
+ dependencyOf(_G.canInteractWithOldCrown,"locksBesideCores spinsLeft")
  local up=module("ui.upgrade")
  local env,functions={},{}
  local flags={}
@@ -46,7 +28,11 @@ local function withSession(machine,task)
    handleBlastComplete="blast_cart",__slotSpawnCoreExtra="ordinaryGradeRoll",
    __slotDrainCoreExtraSpawns="_coreExtraSpawns"
  }
- local checked={onWin="recordPaidWinningLines winSeq",onSpinEnd="spinCount spinsInWave",
+ local checked={onPreRevealOutcome="prepareFinalOutcome tryCorrection",
+                onPostEvaluate="applyPostEvaluate applyWinPostEvaluate",
+                onTricksterCubeComplete="trickster_cube winRewards",
+                onDoubleLedgerCascadeComplete="applyWinPostEvaluate awarded",
+                onWin="recordPaidWinningLines winSeq",onSpinEnd="spinCount spinsInWave",
                 onWitchTorchComplete="followCrookedFangBoard",onNudgeComplete="onNudgeComplete",
                 onBlastComplete="blast_cart"}
  local roots={start,price,nudge}

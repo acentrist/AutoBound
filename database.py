@@ -180,6 +180,23 @@ def sessions(db, lab):
                    case["remaining"], case["nextPrice"], case.get("multiplier"), case["estimate"])
 
 
+def payouts(db, lab):
+    for key, r in lab("delivery_totals").items():
+        source, name, i, phase = (r[k] for k in ("file", "name", "index", "phase"))
+        v = lab(source)[name][i][phase]
+        insert(db, "payout", key, name, i+1, phase, r["grid"], r["multiplier"], r["prior"],
+               encode(r["ids"]), r["jackpot"], r["calls"], r["base"], r["extra"], r["members"],
+               r["essence"], r["special_step"], r["step"], r["symbol"], r["forced"], r["ordinary_prism"],
+               query.pointer("lab", source, name, i, phase))
+        for x in v["calls"]:
+            insert(db, "payout_line", key, x["step"], x["line"], x["sym"], x["n"], x["special"])
+        for j, x in enumerate(v["members"], 1):
+            insert(db, "payout_member", key, j, x["symbol"], x["grade"], x["chance"], x["marker"],
+                   x.get("forcedStep"))
+        for j, x in enumerate(v.get("extras", ()), 1):
+            insert(db, "payout_extra", key, j, x["sourceKey"], x["sym"], x["count"])
+
+
 def team_effects(db, lab):
     for x in lab("aura_pairs"):
         insert(db, "aura_pair", x["wave"], x["id"], *x["owners"], *x["levels"], *x["attack"],
@@ -266,6 +283,33 @@ def arena(db, lab):
                     one(kind, owner, mode, key, i+1, raw, summary, [kind+"_combat", key, i, name])
 
 
+def paths(db, lab):
+    for owner, row in lab("awakening_orders").items():
+        db.executemany("INSERT INTO awakening_path VALUES (?,?,?,?)", (
+            (owner, a, b, c) for a, seconds in row["byFirst"].items()
+            for b, choices in seconds.items() for c in choices.split()
+        ))
+    for size, totals in lab("awakening_odds")["by_size"].items():
+        for count, row in totals.items():
+            insert(db, "awakening_odds", int(size), int(count), row["expected"],
+                   *row["probabilities"], encode(row["fractions"]))
+    for name, fn in lab("callback_links").items():
+        insert(db, "game_method", name, fn["arguments"], fn["vararg"])
+        for text, keys in fn["references"].items():
+            for key in keys:
+                insert(db, "method_reference", *key.split(":", 1), name, text)
+
+
+def ranges(db, lab):
+    for owner, choices in lab("awakening_ranges").items():
+        for candidate, rows in choices.items():
+            for key, v in rows.items():
+                insert(db, "awakening_range", owner, candidate, key, v["ticks"], v["maxAllies"],
+                       v["attacks"], v["hurt"], v["endHP"], sum(v["calls"].values()), encode(v["calls"]),
+                       encode(v["first"]), encode(v["other"]), encode(v["enemyTypes"]),
+                       query.pointer("lab", "awakening_ranges", owner, candidate, key))
+
+
 def verify(db, lib):
     bad = db.execute("PRAGMA foreign_key_check").fetchall()
     if bad or db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
@@ -299,11 +343,17 @@ def build(db, lib):
         def cat(name):
             return lib.load("catalog", name)
         roster(db, lab, cat)
+        if "awakening_orders" in lib.meta["files"]:
+            paths(db, lab)
+        if "awakening_ranges" in lib.meta["files"]:
+            ranges(db, lab)
         economy(db, lab, cat)
         waves(db, lab)
         slots(db, lab)
         if "session_rates" in lib.meta["files"]:
             sessions(db, lab)
+        if "delivery_totals" in lib.meta["files"]:
+            payouts(db, lab)
         if "aura_rules" in lib.meta["files"]:
             team_effects(db, lab)
         battles(db, lab)

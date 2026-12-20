@@ -4,7 +4,7 @@ do
 local function symbolRates()
   local t={}
   for _,sym in ipairs(ordinary)do
-    t[sym]=tonumber(("%.14f"):format(assert(C.slot.symbolWeights[sym])))
+    t[sym]=assert(C.slot.symbolWeights[sym])
   end
   return t
 end

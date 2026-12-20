@@ -71,6 +71,26 @@ class OfflineIndex(unittest.TestCase):
             self.assertEqual({r[0] for r in self.db.execute("SELECT core FROM setup_core WHERE scenario=?", (k,))},
                              set(x["ids"]))
 
+    def test_choices_and_payouts(self):
+        self.assertEqual(self.one("SELECT count(*) FROM awakening_path"), 68838)
+        self.assertEqual(self.one("SELECT count(*) FROM awakening_sets"), 11473)
+        self.assertEqual(self.one("SELECT count(*) FROM awakening_range"), 2097)
+        self.assertEqual(self.one("SELECT count(*) FROM awakening_lookups"), 699)
+        missed = sum(len(d["no_lookups"]) for k, d in self.lib.load("lab", "identifier_index").items()
+                     if k.startswith("awakening:"))
+        self.assertEqual(self.one("SELECT count(*) FROM awakening_lookups WHERE observed_modes=0"), missed)
+        self.assertEqual(self.one("SELECT count(*) FROM game_method"),
+                         len(self.lib.load("lab", "callback_links")))
+        self.assertEqual(self.one("SELECT count(*) FROM payout"), 614)
+        self.assertEqual(self.one("SELECT count(*) FROM payout WHERE summons!=(SELECT count(*) "
+                                  "FROM payout_member m WHERE m.payout=id)"), 0)
+        self.assertEqual(self.one("SELECT count(*) FROM payout WHERE guaranteed!=(SELECT count(*) "
+                                  "FROM payout_member m WHERE m.payout=id AND m.forced_step IS NOT NULL)"), 0)
+        self.assertEqual(self.one("SELECT max(guaranteed) FROM payout WHERE board='JJJJJJJJJ'"), 0)
+        self.assertEqual(self.one("SELECT max(guaranteed) FROM payout WHERE board='WJJJJJJJJ'"), 2)
+        for path, board in self.db.execute("SELECT source_path,board FROM payout"):
+            self.assertEqual(query.resolve(path, self.lib.load)["code"], board)
+
     def test_read_only_examples(self):
         sql = Path(__file__).with_name("examples.sql").read_text(encoding="utf-8")
         self.db.executescript(sql)
