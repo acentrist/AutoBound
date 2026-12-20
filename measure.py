@@ -378,6 +378,17 @@ def normalize(records, catalog):
     return data
 
 
+def compact_change(entry):
+    """Bound example size even when a complete dataset is added or removed."""
+    def clip(value):
+        if isinstance(value, (list, dict)):
+            s = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            if len(s) > 600:
+                return {"entries": len(value), "bytes": len(s), "sha256": hashlib.sha256(s).hexdigest()}
+        return value
+    return {k: clip(v) for k, v in entry.items()}
+
+
 def differences(previous, data):
     report = dict(previous=previous.name if previous else None, changed={}, observations={})
     if not previous:
@@ -405,8 +416,12 @@ def differences(previous, data):
             ids = [i for i in sorted(old.keys() | new.keys()) if old.get(i) != new.get(i)]
             report["observations"][k] = dict(changed_rows=len(ids), example_keys=ids[:10])
         else:
-            delta = list(analyze.changes(rows(before), rows(now)))
-            report["changed"][k] = dict(count=len(delta), examples=delta[:25])
+            count, examples = 0, []
+            for change in analyze.changes(rows(before), rows(now)):
+                count += 1
+                if count <= 25:
+                    examples.append(compact_change(change))
+            report["changed"][k] = dict(count=count, examples=examples)
     return report
 
 

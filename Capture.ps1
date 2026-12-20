@@ -134,4 +134,22 @@ if ($WithMechanics) {
         Save-CatalogReview mechanics
         throw "Mechanics validation failed. Inspect $complete and the measurement report."
     }
+    # Both derived files are named for this exact stream. Never infer a pair by
+    # timestamp when a second build or a rejected capture is present.
+    $labSHA=(Get-FileHash -LiteralPath $complete).Hash.ToLowerInvariant()
+    $key=$build+'-'+$labSHA.Substring(0,12)
+    $current=Join-Path $OutDir ("mechanics-"+$key)
+    foreach ($file in 'database.py','report.py') {
+        & $python -B -X utf8 (Join-Path $PSScriptRoot $file) --snapshot $current
+        if ($LASTEXITCODE) {throw "Evidence preserved in $current. Could not run $file."}
+    }
+    if ($PreviousMechanics -and (Test-Path -LiteralPath (Join-Path $PreviousMechanics 'reference.json'))) {
+        $oldAudit=Get-Content -LiteralPath (Join-Path $PreviousMechanics 'audit.json') -Raw | ConvertFrom-Json
+        if ($oldAudit.failed -eq 0) {
+            $oldKey=(Get-Item -LiteralPath $PreviousMechanics).Name -replace '^mechanics-',''
+            $diffFile=Join-Path $OutDir ("compare-"+$oldKey+"-to-"+$key+".json")
+            & $python -B -X utf8 (Join-Path $PSScriptRoot 'compare.py') $PreviousMechanics $current --out $diffFile
+            if ($LASTEXITCODE) {throw "Evidence preserved in $current. Could not compare captures."}
+        }
+    }
 }

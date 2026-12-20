@@ -15,3 +15,5 @@ work/
 .temporary/
 reprocessed/
 output/.building-*/
+*.sqlite3
+*.sqlite

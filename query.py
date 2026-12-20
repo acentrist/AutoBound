@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
+import gzip
 from collections import Counter
 from functools import lru_cache
 import json
@@ -236,14 +238,33 @@ class Library:
             raise ValueError("Invalid catalog path")
         self.catalog = self.folder.parent/name
         companion = analyze.read(self.catalog/"manifest.json")
-        if companion["sha256"] != self.meta["catalog_sha256"]:
+        if (companion["sha256"] != self.meta["catalog_sha256"]
+                or any(companion[k] != self.meta[k] for k in ("stage", "app_id", "steam_build", "version"))
+                or name != f"build-{self.meta['steam_build']}-{self.meta['catalog_sha256'][:12]}"):
             raise ValueError("Catalog mismatch")
+        self.companion = companion
         if self.load("lab", "audit")["failed"]:
             raise ValueError("Capture failed checks. Review audit.json.")
         self.index = self.load("lab", "reference")
 
+    def verify(self):
+        """Check raw streams and all derived file fingerprints before bulk exports."""
+        for src, root, items in (("catalog", self.catalog, "catalog_outputs"), ("lab", self.folder, "files")):
+            for key, digest in self.meta[items].items():
+                if not re.fullmatch(r"[a-z0-9_]+", key) or analyze.digest(root/(key+".json")) != digest:
+                    raise ValueError(f"Input changed {src}/{key}")
+        with gzip.open(self.folder/"raw"/"results.jsonl.gz", "rb") as stream:
+            raw = stream.read(160_000_000)
+        if not 0 < len(raw) < 160_000_000 or sha256(raw).hexdigest() != self.meta["raw_sha256"]:
+            raise ValueError("Measurement stream changed")
+        if analyze.digest(self.catalog/"raw"/"tables.tsv") != self.meta["catalog_sha256"]:
+            raise ValueError("Catalog stream changed")
+        return self
+
     @lru_cache(maxsize=32)
     def load(self, source, file):
+        if source not in {"catalog", "lab"} or not re.fullmatch(r"[a-z0-9_]+", file):
+            raise ValueError("Invalid source or dataset")
         root = self.folder if source == "lab" else self.catalog
         path = root/(file+".json")
         if source == "lab":

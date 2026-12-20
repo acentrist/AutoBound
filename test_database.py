@@ -1,0 +1,119 @@
+"""SQLite export must reconcile with the hash-checked catalog and measurement stream."""
+from collections import Counter
+import os
+from pathlib import Path
+import shutil
+import sqlite3
+import tempfile
+import unittest
+
+import compare
+import database
+import report
+import query
+
+
+class OfflineIndex(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        explicit = os.environ.get("AUTOBOUND_MECHANICS")
+        cls.folder = Path(explicit).resolve() if explicit else query.newest()
+        cls.lib = query.Library(cls.folder)
+        scratch = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(scratch.cleanup)
+        cls.index = database.export(cls.folder, Path(scratch.name)/"test.sqlite3")
+        cls.db = sqlite3.connect(cls.index.as_uri()+"?mode=ro", uri=True)
+        cls.addClassCleanup(cls.db.close)
+
+    def one(self, stmt, *args):
+        return self.db.execute(stmt, args).fetchone()[0]
+
+    def test_categories_and_aliases(self):
+        counts = dict(self.db.execute("SELECT kind,count(*) FROM entity GROUP BY kind"))
+        self.assertEqual(counts, Counter(x["kind"] for x in self.lib.index.values()))
+        self.assertEqual(self.one("SELECT count(*) FROM item"), 42)
+        self.assertFalse(self.one("SELECT count(*) FROM item WHERE id='12'"))
+        self.assertTrue(self.one("SELECT count(*) FROM core WHERE id='12'"))
+        self.assertEqual(self.one("SELECT name FROM prism WHERE owner='W09'"), "Phantom")
+        self.assertEqual(self.one("SELECT id FROM alias WHERE kind='form' AND term='w09'"), "W/prism/3.1.1")
+        self.assertNotEqual(self.one("SELECT name FROM entity WHERE kind='awakening' AND id='W09'"), "Phantom")
+        self.assertFalse(self.db.execute("PRAGMA foreign_key_check").fetchall())
+        self.assertEqual(self.one("PRAGMA integrity_check"), "ok")
+        self.assertEqual(self.one("SELECT count(*) FROM link"), sum(len(x["links"]) for x in self.lib.index.values()))
+        self.assertEqual(self.one("SELECT count(*) FROM evidence"), sum(len(x["evidence"]) for x in self.lib.index.values()))
+        self.assertEqual(self.one("SELECT count(*) FROM imprint_sources WHERE donor_grade IS NULL"), 2)
+        self.assertEqual(self.one("SELECT count(*) FROM imprint_level"), 165)
+        self.assertEqual(self.one("SELECT count(*) FROM prism WHERE imprint_slots=5"), 12)
+        self.assertEqual(self.one("SELECT count(*) FROM item_level WHERE is_purchasable_level=0"), 42)
+        self.assertEqual(self.one("SELECT group_concat(price) FROM (SELECT price FROM item_level "
+                                  "WHERE item='01' AND is_purchasable_level ORDER BY level)"), "2.0,3.0,4.0")
+        self.assertEqual(self.one("SELECT count(*) FROM wave WHERE gatekeeper"), 19)
+
+    def test_observations(self):
+        self.assertEqual(self.one("SELECT count(*) FROM form_screen"), 155)
+        self.assertEqual(self.one("SELECT count(*) FROM imprint_screen"), 1020)
+        self.assertEqual(self.one("SELECT count(*) FROM awakening_screen"), 2097)
+        self.assertEqual(self.one("SELECT count(*) FROM awakening_screen WHERE stage=3 AND mode='triple'"), 699)
+        self.assertEqual(self.one("SELECT count(*) FROM awakening_pool"), 699)
+        self.assertEqual(self.one("SELECT count(*) FROM awakening_stage"), 2097)
+        self.assertEqual(self.one("SELECT count(*) FROM faction_screen"), 120)
+        self.assertEqual(self.one("SELECT count(*) FROM boss_screen"), 66)
+        self.assertEqual(self.one("SELECT count(*) FROM arena WHERE test='item'"), 439)
+        self.assertEqual(self.one("SELECT count(*) FROM arena WHERE test='trait'"), 249)
+        for path, owner, ticks in self.db.execute("SELECT source_path,owner,ticks FROM arena"):
+            row = query.resolve(path, self.lib.load)
+            self.assertEqual((row["actor"], row["ticks"]), (owner, ticks))
+        cases = self.lib.load("lab", "trial_rates")["setup_trials"]
+        self.assertEqual(self.one("SELECT count(*) FROM setup_core"), 8*len(cases))
+        for k, x in cases.items():
+            rate = self.one("SELECT rate FROM setup WHERE scenario=?", k)
+            self.assertAlmostEqual(rate, x["overall"]["total"]["rate"])
+            self.assertEqual({r[0] for r in self.db.execute("SELECT core FROM setup_core WHERE scenario=?", (k,))},
+                             set(x["ids"]))
+
+    def test_read_only_examples(self):
+        sql = Path(__file__).with_name("examples.sql").read_text(encoding="utf-8")
+        self.db.executescript(sql)
+
+    def test_generated_guide_and_comparison(self):
+        guide = report.render(self.lib)
+        self.assertIn("reconstructed Nudge", guide)
+        self.assertIn(self.lib.meta["catalog"], guide)
+        for k in self.lib.load("lab", "setup_trials"):
+            self.assertIn("| "+k+" |", guide)
+        same = compare.compare(self.lib, self.lib)
+        self.assertTrue(same["inputs_same"])
+        self.assertEqual(same["definitions"], {})
+        self.assertEqual(same["rule_outputs"], {})
+        self.assertEqual(same["sampled_outputs"], {})
+        self.assertEqual(same["openers"]["tests"], 0)
+        first = {"count": 10, "trials": 100}
+        second = {"count": 65, "trials": 100}
+        c = compare.contrast(first, second, tests=20)
+        self.assertAlmostEqual(c["difference"], .55)
+        self.assertTrue(c["outside_interval"])
+        self.assertFalse(compare.contrast(first, first)["outside_interval"])
+        self.assertLess(c["low"], compare.contrast(first, second)["low"])
+        self.assertEqual(compare.group_drift([1, 2, 3], [1, 4, 3])["example_keys"], ["1"])
+        self.assertEqual(compare.delta_summary({"a": 1}, {"a": 2})["count"], 1)
+
+    def test_changed_sources_and_output_collision(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root/self.folder.name
+            target = root/"offline.sqlite3"
+            shutil.copytree(self.folder, folder)
+            shutil.copytree(self.lib.catalog, root/self.lib.catalog.name)
+            target.write_bytes(b"keep")
+            with self.assertRaises(FileExistsError):
+                database.export(folder, target)
+            self.assertEqual(target.read_bytes(), b"keep")
+            with (folder/"forms.json").open("ab") as f:
+                f.write(b" ")
+            with self.assertRaisesRegex(ValueError, "Input changed"):
+                database.export(folder, root/"other.sqlite")
+            self.assertFalse((root/"other.sqlite").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

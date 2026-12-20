@@ -1,0 +1,300 @@
+"""Build a queryable Stage 1 SQLite index from one validated catalog and lab pair."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import sqlite3
+import tempfile
+
+import analyze
+import query
+import screens
+
+HERE = Path(__file__).resolve().parent
+
+
+def encode(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def insert(db, table, *values):
+    # Table names are literals in this module. All source values are parameters.
+    db.execute(f"INSERT INTO {table} VALUES ({','.join('?' for _ in values)})", values)
+
+
+def sources(db, lib):
+    meta = lib.meta
+    for name, value in {
+        "schema": 1, "stage": 1, "mode": "Endless", "steam_build": meta["steam_build"],
+        "app_id": meta["app_id"], "game": meta["version"], "snapshot": lib.folder.name,
+        "catalog": meta["catalog"], "catalog_sha256": meta["catalog_sha256"],
+        "measurement_sha256": meta["raw_sha256"], "generator": analyze.digest(HERE/"database.py"),
+        "schema_sha256": analyze.digest(HERE/"schema.sql"),
+        "checks": lib.load("lab", "audit")["checks"],
+    }.items():
+        insert(db, "metadata", name, str(value))
+    sampled = set(meta["observations"])
+    for source, datasets in (("catalog", meta["catalog_outputs"]), ("lab", meta["files"])):
+        for name, digest in sorted(datasets.items()):
+            insert(db, "dataset", source, name, digest, source == "lab" and name in sampled)
+    for key, item in sorted(lib.index.items()):
+        kind, ident = item["kind"], item["id"]
+        if key != kind+":"+ident:
+            raise ValueError("Invalid identifier "+key)
+        base = query.resolve(item["evidence"]["definition"], lib.load)
+        insert(db, "entity", kind, ident, item["name"], encode(base))
+        seen = set()
+        for term in item["aliases"]:
+            if term.casefold() not in seen:
+                insert(db, "alias", kind, ident, term)
+                seen.add(term.casefold())
+        for label, value in sorted(item["evidence"].items()):
+            file = value.split("#", 1)[0]
+            name = file.split("/", 1)[1].removesuffix(".json")
+            insert(db, "evidence", kind, ident, label, value, file.startswith("lab/") and name in sampled)
+    for key, item in sorted(lib.index.items()):
+        for other in item["links"]:
+            insert(db, "link", item["kind"], item["id"], *other.split(":", 1))
+
+
+def roster(db, lab, cat):
+    for key, x in lab("forms").items():
+        insert(db, "form", key, x["name_en"], x["sym"], x["grade"], x["rank"], x.get("parent"),
+               x.get("owner"), x.get("faction"), x["signature"], x["maxImprintSlots"],
+               x["maxhp"], x["dmg"], x["atkPeriod"], x.get("distance"), x.get("speed"),
+               x.get("power"), x.get("primary"))
+        for skill in x["skills"]:
+            insert(db, "form_skill", key, skill)
+    for key, x in cat("skills").items():
+        insert(db, "skill", key, x["name_en"], x["activationType"], x["category"], x["target"],
+               x["cooldown"], x.get("maxTargets"), x.get("duration"), x.get("description_en"))
+    for key, x in cat("imprints").items():
+        donor = lab("imprint_paths").get(key, {})
+        insert(db, "imprint", key, x["name_en"], donor.get("sym"), donor.get("grade"), x.get("tag"))
+        for i, t in enumerate(x["levels"], 1):
+            insert(db, "imprint_level", key, i, x["effects_en"].get(str(i)), encode(t.get("stats", {})))
+    for key, x in cat("traits").items():
+        for i, t in enumerate(x["variants"], 1):
+            insert(db, "trait_variant", key, i, t.get("chance"), encode(t.get("value")))
+    for key, x in cat("factions").items():
+        for count, value in zip(x["thresholds"], x["values"], strict=True):
+            insert(db, "faction_tier", key, count, encode(value))
+    for owner, xs in lab("awakening_parameters").items():
+        for choice, stages in xs.items():
+            insert(db, "awakening_pool", owner, choice, cat("awakenings")[choice]["weight"])
+            sequence = []
+            for t in stages:
+                sequence.append(t["added"])
+                insert(db, "awakening_stage", owner, choice, t["stage"], encode(t.get("params", {})),
+                       encode(t.get("value")), encode(sequence))
+
+
+def economy(db, lab, cat):
+    for key, x in cat("cores").items():
+        f = lab("core_filters")[key]
+        def echo(machine):
+            return lab("echo_targets")[machine].get(key, {}).get("eligible")
+        insert(db, "core", key, x["name_en"], x["rarity"], x["trigger_en"], f["nudge"], f["blast"],
+               echo("nudge"), echo("blast"), x["description_en"], x.get("unlock_node"))
+    for key, x in cat("items_stage1").items():
+        cap = x["maxLevel"]
+        insert(db, "item", key, x["name_en"], x["type"], x["rarity"], cap,
+               x.get("currency"), x.get("unlock_node"))
+        for t in lab("item_levels")[key]["levels"]:
+            level = t["input"]
+            insert(db, "item_level", key, level, t.get("price"), x["effects_en"].get(str(level)),
+                   encode(t.get("values", {})), t["effective"], 1 <= level <= cap)
+    for key, group in lab("upgrade_tree")["requirements"].items():
+        for node in group["nodes"]:
+            insert(db, "upgrade_section", key, node, group.get("need"), len(group["nodes"]))
+    for key, x in cat("quests").items():
+        insert(db, "quest", key, x["name_en"], x["grade"], x.get("event"), x.get("target"),
+               x.get("within"), x.get("description_en"))
+        for machine, by_id in lab("quest_windows").items():
+            for first, last in by_id[key]:
+                insert(db, "quest_window", key, machine, first, last)
+    for key, x in cat("stones").items():
+        insert(db, "stone", key, x["name_en"], x["grade"], x.get("special"), encode(x.get("effect", {})))
+        for grade, probability in x.get("probs", {}).items():
+            insert(db, "stone_grade", key, grade, probability)
+        for ident in x["questRequirements"]["questNumbers"]:
+            insert(db, "stone_quest", key, ident)
+
+
+def waves(db, lab):
+    for x, t in zip(lab("waves"), lab("sudden_death"), strict=True):
+        w = x["wave"]
+        if w != t["waveId"]:
+            raise ValueError("Wave identifiers disagree")
+        insert(db, "wave", w, x["source"], x["depth"], x["door"], x["gatekeeper"],
+               x["eliteCount"], x["bossStep"], x["enemyHp"], x["enemyAttack"], x["originite"],
+               t["kind"], t["nextJ"], t["nextS"], t["hpSum"], t["dpsSum"], t["totalPwr"], t["skillMul"])
+        for i, enemy in enumerate(t["enemies"], 1):
+            insert(db, "preview_enemy", w, i, enemy)
+        for tribe in x.get("tribes", []):
+            insert(db, "wave_tribe", w, tribe)
+    for x in lab("growth"):
+        insert(db, "growth", x["input"], x["hp"], x["atk"], x["aspd"])
+
+
+def slots(db, lab):
+    for key, v in lab("trial_rates")["setup_trials"].items():
+        t = v["overall"]
+        s = t["total"]
+        offset = lab("setup_trials")[key]["config"]["offset"]
+        insert(db, "setup", key, v["machine"], v["target"], v["selected_spin"],
+               v["release_before_reroll"], offset, v["first_bet"], s["trials"],
+               v["prior_target_pair"]["count"], v["extra_rows"]["count"], v["blast_started"]["count"],
+               t["direct"]["count"], t["reroll"]["count"], t["assisted"]["count"],
+               s["count"], s["rate"], s["low"], s["high"], v["assumed_units_per_trial"])
+        for ident in v["ids"]:
+            insert(db, "setup_core", key, ident)
+    for key, cases in lab("conditioned_openers").items():
+        machine, symbol = key.split("_")
+        for cores, case in cases.items():
+            for condition, t in case.items():
+                if isinstance(t, dict):
+                    insert(db, "opening_model", machine, symbol, cores, condition, case["bet"],
+                           case["prior_pair"], case["extra_row"], case["spore_available"],
+                           t["direct"], t["torch"], t["steps"], t["nudge_estimate"], t["units_if_doubled"])
+
+
+def battles(db, lab):
+    for code, data in lab("combat_samples").items():
+        x = data["finish"]
+        insert(db, "form_screen", code, data["ticks"], data["stop"], x["_battleDamageDealt"],
+               x["_battleSkillDamageDealt"], x["hp"], x["_battleHealed"], x["_battleTakenShield"],
+               x["_battleDeaths"], data["peakAllies"], encode(list(data["casts"])),
+               encode(list(data["damageEvents"])))
+    for owner, treatments in lab("imprint_observations").items():
+        for treatment, modes in treatments.items():
+            for mode, data in modes.items():
+                s = data["absolute"]
+                insert(db, "imprint_screen", owner, treatment, mode, s["ticks"], data["full_window"],
+                       s["actor_damage"], s["skill_damage"], s["net_hp_lost"], s["max_hp_reduced"],
+                       s["actor_hp"], s["healing"], s["shield"], s["kills"], s["team_peak"],
+                       data["revived"], encode(data["effects"]), encode(data["delta"]))
+                for n, key in enumerate(data["imprints"], 1):
+                    insert(db, "imprint_member", owner, treatment, mode, n, key)
+    for scenario, treatments in lab("boss_combat").items():
+        for key, data in treatments.items():
+            a, b, x = data["start"], data["after"], data["actor"]
+            insert(db, "boss_screen", scenario, key, a["kind"], data["wave"], bool(a.get("isBoss")),
+                   a["_baseMaxHP"], a["maxhp"], b["maxhp"], a["_baseDmg"], a["dmg"], b["dmg"],
+                   data.get("firstTick"), data["stop"], x["_battleDamageDealt"],
+                   x["_battleSkillDamageDealt"], x["hp"], encode(data.get("elite", {})),
+                   encode(data.get("tribes", [])))
+    for faction, bundle in lab("faction_teams").items():
+        for arrangement in ("duplicate", "distinct"):
+            for data in bundle[arrangement]:
+                x = data["synergy"]
+                insert(db, "faction_screen", faction, arrangement, data["total"], data["owner"],
+                       data["count"], x.get("required"), x.get("tierIndex"), x.get("value"), encode(data))
+
+
+def arena(db, lab):
+    def one(kind, owner, mode, key, variant, raw, summary, path):
+        # Equipment observations store a sparse delta. Retain the absolute totals as well.
+        s = screens.summarize(raw)
+        insert(db, "arena", kind, owner, mode, key, variant, raw.get("stage"), raw.get("level"),
+               s["ticks"], s["first_hit"], s["damage"], s["skill"], s["item"], s["net_loss"],
+               s["max_reduction"], s["hp"], s["healing"], s["shield"], s["kills"], s["died"],
+               s["ally_change"], s["ally_damage"], s["peak"], encode(s["effects"]), encode(s),
+               summary.get("queries", summary.get("requests")), summary.get("value_queries"),
+               encode(summary.get("chosen", [])), encode(summary.get("delta", {})),
+               query.pointer("lab", *path))
+
+    for owner, group in lab("awakening_combat").items():
+        bundle = lab("awakening_observations")[owner]
+        for mode, raw in group["boundary"].items():
+            one("boundary", owner, mode, "", 0, raw, bundle["boundary"][mode],
+                ["awakening_combat", owner, "boundary", mode])
+        for key, choices in group["choices"].items():
+            for mode, raw in choices.items():
+                one("awakening", owner, mode, key, 0, raw, bundle["choices"][key][mode],
+                    ["awakening_combat", owner, "choices", key, mode])
+    for owner, cases in lab("combat_controls").items():
+        for mode, raw in cases.items():
+            one("baseline", owner, mode, "", 0, raw, {}, ["combat_controls", owner, mode])
+    for kind in ["item", "trait"]:
+        for key, trials in lab(kind+"_combat").items():
+            for i, cases in enumerate(trials):
+                if cases.get("unavailable"):
+                    continue
+                for name, raw in cases.items():
+                    owner, mode = name.split("/")
+                    summary = lab("equipment_observations")[kind][key][i][name]
+                    one(kind, owner, mode, key, i+1, raw, summary, [kind+"_combat", key, i, name])
+
+
+def verify(db, lib):
+    bad = db.execute("PRAGMA foreign_key_check").fetchall()
+    if bad or db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
+        raise ValueError(f"Failed database integrity checks {bad[:3]}")
+    counts = Counter(x["kind"] for x in lib.index.values())
+    imported = dict(db.execute("SELECT kind, count(*) FROM entity GROUP BY kind"))
+    if counts != imported:
+        raise ValueError("Entity counts disagree with the input")
+    for table, key in (("form", "form"), ("imprint", "imprint"), ("quest", "quest"), ("wave", "wave"),
+                       ("item", "item"), ("stone", "stone"), ("core", "core"), ("skill", "skill")):
+        if db.execute(f"SELECT count(*) FROM {table}").fetchone()[0] != counts[key]:
+            raise ValueError("Wrong row count in "+table)
+    if db.execute("SELECT * FROM form_skill WHERE skill NOT IN (SELECT id FROM skill)").fetchone():
+        raise ValueError("Unlinked skill")
+    if db.execute("SELECT * FROM setup_core GROUP BY scenario HAVING count(*)!=8").fetchone():
+        raise ValueError("Wrong core count")
+    if db.execute("SELECT count(*) FROM prism").fetchone()[0] != len(lib.load("lab", "prism_five")):
+        raise ValueError("Prism view is incomplete")
+    return imported
+
+
+def build(db, lib):
+    db.executescript((HERE/"schema.sql").read_text(encoding="utf-8"))
+    with db:
+        sources(db, lib)
+        def lab(name):
+            return lib.load("lab", name)
+        def cat(name):
+            return lib.load("catalog", name)
+        roster(db, lab, cat)
+        economy(db, lab, cat)
+        waves(db, lab)
+        slots(db, lab)
+        battles(db, lab)
+        arena(db, lab)
+        verify(db, lib)
+
+
+def export(folder, target):
+    """Create a new derived file. Never overwrite an existing arbitrary database."""
+    lib = query.Library(folder)
+    target = Path(target)
+    if target.suffix not in {".sqlite", ".sqlite3"}:
+        raise ValueError("Use .sqlite or .sqlite3 for the offline index")
+    lib.verify()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=target.parent, prefix=".building-") as tmp:
+        draft = Path(tmp)/target.name
+        db = sqlite3.connect(draft)
+        try:
+            build(db, lib)
+        finally:
+            db.close()
+        if target.exists():
+            if analyze.digest(target) != analyze.digest(draft):
+                raise FileExistsError(f"Choose a new --out to preserve {target}")
+        else:
+            draft.rename(target)
+    return target
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--snapshot", type=Path)
+    parser.add_argument("--out", type=Path)
+    args = parser.parse_args()
+    src = args.snapshot or query.newest()
+    dest = args.out or src.parent/("stage1-"+src.name.removeprefix("mechanics-")+".sqlite3")
+    print(export(src, dest))

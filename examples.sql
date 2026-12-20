@@ -1,0 +1,69 @@
+-- Run these read-only queries against a stage1-*.sqlite3 file.
+-- The numbers of rows can change after a game update.
+SELECT key,value FROM metadata ORDER BY key;
+
+-- Rank 3 Prism forms, with ownership and the imprint transferred as a donor.
+SELECT owner, name, symbol, faction, hp, attack, round(period,3) AS seconds,
+       imprint_name AS donated, skill_name, choices AS awakening_pool_size
+FROM prism ORDER BY owner;
+
+-- Find ordinary donors for a specific max-level imprint.
+SELECT i.id,i.name,i.donor_symbol,i.donor_grade,i.base_name,l.effect,l.stats
+FROM imprint_sources i JOIN imprint_level l ON l.imprint=i.id
+WHERE l.level=5 AND i.id IN ('majesty','timeless','volley','brace','overdrive','amplify');
+
+-- Compare like-for-like preconditions. Success measures a payout step.
+SELECT s.scenario, s.x2_cost, s.trials, s.blasts, s.direct, s.torch, s.nudged,
+       round(100*s.rate,3) AS percent, round(100*s.wilson_low,3) AS low,
+       round(100*s.wilson_high,3) AS high
+FROM setup s
+WHERE target='W' AND spin=1 AND release_before_reroll=0 AND prior_offset=0
+ORDER BY s.scenario;
+SELECT sc.scenario,c.id,c.name,c.effect FROM setup_core sc JOIN core c ON c.id=sc.core
+WHERE sc.scenario IN ('reference','retained','hotW') ORDER BY sc.scenario,c.id;
+
+-- The independent model and measured setups have different preconditions.
+SELECT machine, target, cores, condition, cost, round(steps,6) AS modeled_steps,
+       round(nudge_estimate,6) AS approx_nudge, round(units_if_x2_applies,6) AS hypothetical_units
+FROM opening_model
+WHERE condition='ordinary_held' AND machine='blast' AND target='W'
+ORDER BY steps DESC LIMIT 10;
+
+-- Distinguish actual combat totals from changes to the target HP limit.
+SELECT treatment,mode,ticks,damage,skill_damage,net_loss,max_reduction,hp,
+       healing,shield,kills,peak_allies,effects
+FROM imprint_screen WHERE owner='W09' AND full_window AND mode='crowd'
+ORDER BY treatment;
+SELECT scenario, treatment, enemy, base_max_hp, starting_max_hp, base_attack, starting_attack
+FROM boss_screen WHERE is_boss AND treatment IN ('majesty','none') AND wave>=100
+ORDER BY wave,treatment;
+
+-- An observed query does not prove effect activation.
+SELECT s.owner,s.id AS first_choice,e.name,s.mode,s.level,s.stage,s.chosen,s.query_count,
+       s.value_queries,s.damage,s.net_loss,s.healing,s.ally_change,s.hp,s.source_path
+FROM awakening_screen s JOIN entity e ON e.kind='awakening' AND e.id=s.id
+WHERE s.owner='W09' ORDER BY s.id,s.mode;
+
+-- Prices only at purchase levels. Gear can raise effective levels separately.
+SELECT i.id,i.name,l.level,l.price,l.effect,l.values_json
+FROM item i JOIN item_level l ON l.item=i.id
+WHERE l.is_purchasable_level AND i.id='01' ORDER BY l.level;
+
+-- Quest windows were measured only through wave 310.
+SELECT s.id,s.name,q.id,q.name,q.event,w.machine,w.first_wave,w.last_wave
+FROM stone s JOIN stone_quest x ON x.stone=s.id JOIN quest q ON q.id=x.quest
+JOIN quest_window w ON w.quest=q.id
+WHERE 41 BETWEEN w.first_wave AND w.last_wave AND w.machine='blast'
+ORDER BY s.id,q.id;
+
+-- Scaled factors and unscaled preview values are different quantities.
+SELECT wave,source,depth,door,gatekeeper,elite_count,boss_step,hp_multiplier,attack_multiplier,
+       preview_hp,preview_dps,preview_kind,next_judgement,next_sudden_death
+FROM wave WHERE wave IN (40,41,99,100,101,149,150,151,300,1000);
+
+-- Follow namespaced IDs back to evidence or inspect raw parameters.
+SELECT label,source_path,sampled FROM evidence WHERE kind='core' AND id='15' ORDER BY label;
+SELECT kind,id,name,json_extract(definition,'$.runtime') AS runtime
+FROM entity WHERE kind='skill' AND id='titans_gaze';
+SELECT kind,id,name FROM entity WHERE id='W09' ORDER BY kind;
+SELECT kind,id,name FROM entity WHERE kind='upgrade' AND name LIKE '%Limit%';

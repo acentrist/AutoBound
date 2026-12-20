@@ -1,0 +1,167 @@
+"""Compare two accepted Stage 1 snapshots. Separate rule drift, sample drift and tool changes."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from hashlib import sha256
+from itertools import zip_longest
+import json
+from math import hypot
+from pathlib import Path
+from statistics import NormalDist
+
+import analyze
+import query
+import study
+
+
+def distinct(a, b):
+    return sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))
+
+
+def short(value):
+    if isinstance(value, (list, dict)):
+        raw = json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+        if len(raw) > 300:
+            return {"entries": len(value), "sha256": sha256(raw).hexdigest()}
+    return value
+
+
+def delta_summary(before, after):
+    def indexed(obj):
+        return {str(i): value for i, value in enumerate(obj)} if isinstance(obj, list) else obj
+    changes = analyze.changes(indexed(before), indexed(after))
+    return describe(changes)
+
+
+def describe(changes):
+    examples, totals = [], Counter()
+    for row in changes:
+        totals[row["op"]] += 1
+        if len(examples) < 12:
+            examples.append({k: short(v) for k, v in row.items()})
+    return dict(count=sum(totals.values()), operations=dict(totals), examples=examples)
+
+
+def group_drift(old, new):
+    """Count changes among non-deterministic top-level rows. No claim about the reason."""
+    if isinstance(old, list) and isinstance(new, list):
+        keys = [str(i) for i, (a, b) in enumerate(zip_longest(old, new, fillvalue=object())) if a != b]
+    elif isinstance(old, dict) and isinstance(new, dict):
+        keys = distinct(old, new)
+    else:
+        keys = [""] if old != new else []
+    return dict(changed_rows=len(keys), example_keys=keys[:12])
+
+
+def contrast(a, b, tests=1):
+    """Newcombe score interval for independent proportions (new minus old)."""
+    if tests < 1:
+        raise ValueError("At least one contrast is required")
+    z = NormalDist().inv_cdf(1-0.025/tests)
+    one = study.interval(a["count"], a["trials"], z)
+    two = study.interval(b["count"], b["trials"], z)
+    d = two["rate"]-one["rate"]
+    lo = d - hypot(two["rate"]-two["low"], one["high"]-one["rate"])
+    hi = d + hypot(two["high"]-two["rate"], one["rate"]-one["low"])
+    return dict(old=one, new=two, difference=d, low=max(-1., lo), high=min(1., hi),
+                outside_interval=lo > 0 or hi < 0)
+
+
+def contrast_openers(old, new, same_lab):
+    left = old.load("lab", "setup_trials")
+    right = new.load("lab", "setup_trials")
+    common = sorted(left.keys() & right.keys())
+    changed = [k for k in common if left[k]["config"] != right[k]["config"]]
+    valid = [k for k in common if k not in changed]
+    comparisons = {}
+    if same_lab and old.meta["raw_sha256"] != new.meta["raw_sha256"]:
+        def count(row):
+            return dict(count=row["active"]["total"]+row["fallback"]["total"], trials=row["trials"])
+        comparisons = {k: contrast(count(left[k]), count(right[k]), len(valid)) for k in valid}
+    return dict(method="Independent binomial Newcombe score, 95% family level via Bonferroni. "
+                       "A flag merits review. Runs are not guaranteed IID.",
+                added=sorted(right.keys()-left.keys()), removed=sorted(left.keys()-right.keys()),
+                changed_config=changed, tests=len(comparisons), results=comparisons,
+                flags=[k for k, row in comparisons.items() if row["outside_interval"]])
+
+
+def compare(old, new):
+    for lib in (old, new):
+        lib.verify()
+    scripts = distinct(old.meta["lab"], new.meta["lab"])
+    parsers = distinct(old.meta["analyzer"], new.meta["analyzer"])
+    loaders = ["observe.lua", "lovely.toml"]
+    files = old.companion["files"], new.companion["files"]
+    payload = ["Slotbound.exe", "Slotbound.dat", "love.dll", "lua51.dll"]
+
+    def changed(names):
+        return [k for k in names if files[0].get(k) != files[1].get(k)]
+
+    definitions, rules, samples, variances, byte_only = {}, {}, {}, [], []
+    observed = set(old.meta["observations"]) | set(new.meta["observations"])
+    for source, field in [("catalog", "catalog_outputs"), ("lab", "files")]:
+        before, after = old.meta[field], new.meta[field]
+        for key in distinct(before, after):
+            a = old.load(source, key) if key in before else None
+            b = new.load(source, key) if key in after else None
+            if source == "lab" and key in observed:
+                result = group_drift(a, b)
+                samples[key] = result
+                continue
+            if source == "catalog" and key == "module_tables":
+                changes, variances = analyze.split_variations(old.load(source, "awakenings"),
+                                                              new.load(source, "awakenings"),
+                                                              list(analyze.changes(a, b)))
+                result = describe(changes)
+            else:
+                result = delta_summary(a, b)
+            if result["count"]:
+                (definitions if source == "catalog" else rules)[key] = result
+            elif key != "module_tables" or not variances:
+                byte_only.append(source+"/"+key)
+
+    def identity(lib):
+        return {k: lib.meta[k] for k in ("steam_build", "version", "hotfix", "love", "luajit",
+                                         "catalog", "catalog_sha256", "raw_sha256")} | {
+            "snapshot": lib.folder.name, "checks": lib.load("lab", "audit")["checks"],
+            "suites": len(lib.meta["files"])}
+    eligible = not scripts and not changed(loaders) and "setup_trials" in old.meta["files"] and "setup_trials" in new.meta["files"]
+    return dict(previous=identity(old), current=identity(new), lab_changed=scripts, analyzer_changed=parsers,
+                game_changed=changed(payload), collector_changed=changed(loaders),
+                inputs_same=old.meta["raw_sha256"] == new.meta["raw_sha256"],
+                definitions=definitions, rule_outputs=rules,
+                runtime_lookup_variations=variances, sampled_outputs=samples, byte_only=byte_only,
+                openers=contrast_openers(old, new, eligible) if eligible else None)
+
+
+def publish(old, new, destination):
+    result = compare(query.Library(old), query.Library(new))
+    data = (json.dumps(result, ensure_ascii=False, allow_nan=False, sort_keys=True, indent=2)+"\n").encode()
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    if not destination.exists():
+        with destination.open("xb") as f:
+            f.write(data)
+    elif destination.read_bytes() != data:
+        raise FileExistsError(f"Choose a new path to preserve {destination}")
+    print(destination)
+    for field in ["definitions", "rule_outputs", "sampled_outputs", "runtime_lookup_variations",
+                  "analyzer_changed", "lab_changed", "game_changed"]:
+        print(field, len(result[field]))
+    if result["openers"]:
+        print("Rate flags", result["openers"]["flags"])
+    return result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("old", type=Path)
+    parser.add_argument("new", type=Path)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--require-stable", action="store_true", help="Fail on changed code, data or repeated inputs")
+    args = parser.parse_args()
+    report = publish(args.old, args.new, args.out)
+    if args.require_stable and any(report[k] for k in (
+            "inputs_same", "game_changed", "collector_changed", "analyzer_changed", "lab_changed",
+            "definitions", "rule_outputs")):
+        raise SystemExit(2)

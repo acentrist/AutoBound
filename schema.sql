@@ -1,0 +1,219 @@
+-- AutoBound offline index. Text IDs retain leading zeros and a category.
+-- source_path is relative to the catalog or mechanics snapshot, then a JSON pointer.
+PRAGMA foreign_keys=ON;
+PRAGMA user_version=1;
+
+CREATE TABLE metadata (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+CREATE TABLE entity (
+    kind TEXT NOT NULL,
+    id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    definition TEXT NOT NULL CHECK(json_valid(definition)),
+    PRIMARY KEY(kind, id)
+);
+CREATE INDEX entity_name ON entity(name COLLATE NOCASE);
+CREATE TABLE alias (
+    kind TEXT NOT NULL,
+    id TEXT NOT NULL,
+    term TEXT NOT NULL COLLATE NOCASE,
+    PRIMARY KEY(kind, id, term),
+    FOREIGN KEY(kind,id) REFERENCES entity
+);
+CREATE INDEX alias_term ON alias(term);
+CREATE TABLE link (
+    kind TEXT NOT NULL, id TEXT NOT NULL,
+    target_kind TEXT NOT NULL, target_id TEXT NOT NULL,
+    PRIMARY KEY(kind,id,target_kind,target_id),
+    FOREIGN KEY(kind,id) REFERENCES entity,
+    FOREIGN KEY(target_kind,target_id) REFERENCES entity
+);
+CREATE INDEX incoming_link ON link(target_kind,target_id);
+CREATE TABLE evidence (
+    kind TEXT NOT NULL, id TEXT NOT NULL,
+    label TEXT NOT NULL, source_path TEXT NOT NULL,
+    sampled INTEGER NOT NULL CHECK(sampled IN(0,1)),
+    PRIMARY KEY(kind,id,label),
+    FOREIGN KEY(kind,id) REFERENCES entity
+);
+CREATE TABLE dataset (
+    source TEXT NOT NULL, name TEXT NOT NULL,
+    sha256 TEXT NOT NULL, sampled INTEGER NOT NULL,
+    PRIMARY KEY(source,name)
+);
+
+CREATE TABLE form (
+    code TEXT PRIMARY KEY, name TEXT NOT NULL, symbol TEXT NOT NULL, grade TEXT NOT NULL,
+    rank INTEGER NOT NULL, parent TEXT REFERENCES form DEFERRABLE INITIALLY DEFERRED,
+    owner TEXT UNIQUE, faction TEXT, signature TEXT NOT NULL, imprint_slots INTEGER NOT NULL,
+    hp REAL NOT NULL, attack REAL NOT NULL, period REAL NOT NULL, attack_range REAL,
+    speed REAL, power REAL, primary_skill TEXT
+);
+CREATE INDEX form_tree ON form(symbol,grade,rank);
+CREATE TABLE form_skill (
+    code TEXT NOT NULL REFERENCES form, skill TEXT NOT NULL REFERENCES skill DEFERRABLE INITIALLY DEFERRED, PRIMARY KEY(code,skill)
+);
+CREATE TABLE skill (
+    id TEXT PRIMARY KEY, name TEXT NOT NULL, activation TEXT, category TEXT, target TEXT,
+    cooldown REAL, max_targets, duration, description TEXT
+);
+CREATE TABLE imprint (
+    id TEXT PRIMARY KEY, name TEXT NOT NULL,
+    donor_symbol TEXT, donor_grade TEXT, tag TEXT,
+    UNIQUE(donor_symbol,donor_grade)
+);
+CREATE TABLE imprint_level (
+    imprint TEXT REFERENCES imprint, level INTEGER, effect TEXT, stats TEXT NOT NULL,
+    PRIMARY KEY(imprint, level)
+);
+CREATE TABLE trait_variant (
+    trait TEXT NOT NULL, variant INTEGER NOT NULL, chance REAL, value_json TEXT NOT NULL,
+    PRIMARY KEY(trait,variant)
+);
+CREATE TABLE faction_tier (
+    faction TEXT NOT NULL, count INTEGER NOT NULL, value_json TEXT NOT NULL,
+    PRIMARY KEY(faction,count)
+);
+CREATE TABLE awakening_pool (
+    owner TEXT REFERENCES form(owner), candidate TEXT NOT NULL, weight INTEGER,
+    PRIMARY KEY(owner,candidate)
+);
+CREATE TABLE awakening_stage (
+    owner TEXT NOT NULL, candidate TEXT NOT NULL, stage INTEGER NOT NULL,
+    params TEXT NOT NULL, value_json TEXT NOT NULL, selections TEXT NOT NULL,
+    PRIMARY KEY(owner,candidate,stage),
+    FOREIGN KEY(owner,candidate) REFERENCES awakening_pool
+);
+
+CREATE TABLE core (
+    id TEXT PRIMARY KEY, name TEXT NOT NULL, rarity TEXT NOT NULL, timing TEXT,
+    nudge INTEGER NOT NULL, blast INTEGER NOT NULL, echo_nudge INTEGER, echo_blast INTEGER,
+    effect TEXT NOT NULL, unlock_node TEXT
+);
+CREATE TABLE item (
+    id TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT, rarity TEXT, purchase_cap INTEGER,
+    currency TEXT, unlock_node TEXT
+);
+CREATE TABLE item_level (
+    item TEXT REFERENCES item, level INTEGER, price REAL, effect TEXT, values_json TEXT NOT NULL,
+    effective_level INTEGER, is_purchasable_level INTEGER NOT NULL, PRIMARY KEY(item,level)
+);
+CREATE TABLE upgrade_section (
+    reward TEXT NOT NULL, node TEXT NOT NULL, required_count INTEGER, total_count INTEGER,
+    PRIMARY KEY(reward,node)
+);
+CREATE TABLE stone (
+    id TEXT PRIMARY KEY, name TEXT, grade TEXT, special REAL, effect_json TEXT NOT NULL
+);
+CREATE TABLE stone_grade (
+    stone TEXT REFERENCES stone, grade TEXT, chance REAL, PRIMARY KEY(stone,grade)
+);
+CREATE TABLE quest (
+    id TEXT PRIMARY KEY, name TEXT, grade TEXT, event TEXT, target INTEGER, within_waves INTEGER,
+    description TEXT
+);
+CREATE TABLE stone_quest (
+    stone TEXT REFERENCES stone, quest TEXT REFERENCES quest, PRIMARY KEY(stone,quest)
+);
+CREATE TABLE quest_window (
+    quest TEXT REFERENCES quest, machine TEXT, first_wave INTEGER, last_wave INTEGER,
+    PRIMARY KEY(quest,machine,first_wave)
+);
+
+-- Scoped observations of separate fixtures. The preview and scaled wave need not share a lineup.
+CREATE TABLE wave (
+    wave INTEGER PRIMARY KEY, source INTEGER, depth INTEGER, door INTEGER, gatekeeper INTEGER,
+    elite_count INTEGER, boss_step INTEGER, hp_multiplier REAL, attack_multiplier REAL,
+    originite REAL, preview_kind TEXT, next_judgement INTEGER, next_sudden_death INTEGER,
+    preview_hp REAL, preview_dps REAL, preview_power REAL, preview_skill_multiplier REAL
+);
+CREATE TABLE preview_enemy (
+    wave INTEGER REFERENCES wave, position INTEGER, kind TEXT NOT NULL,
+    PRIMARY KEY(wave,position)
+);
+CREATE TABLE wave_tribe (
+    wave INTEGER REFERENCES wave, tribe TEXT NOT NULL, PRIMARY KEY(wave,tribe)
+);
+CREATE TABLE growth (
+    absorbs INTEGER PRIMARY KEY, hp REAL, attack REAL, speed REAL
+);
+
+-- Treatment and control are separate battles, never guaranteed to share RNG.
+CREATE TABLE form_screen (
+    code TEXT PRIMARY KEY REFERENCES form, ticks INTEGER, stop_reason TEXT,
+    damage REAL, skill_damage REAL, hp REAL, healing REAL, shield REAL,
+    deaths INTEGER, peak_allies INTEGER, cast_ticks TEXT, damage_events TEXT
+);
+CREATE TABLE imprint_screen (
+    owner TEXT REFERENCES form(owner), treatment TEXT, mode TEXT,
+    ticks INTEGER, full_window INTEGER, damage REAL, skill_damage REAL,
+    net_loss REAL, max_reduction REAL, hp REAL, healing REAL, shield REAL, kills INTEGER,
+    peak_allies INTEGER, revived INTEGER, effects TEXT, delta TEXT,
+    PRIMARY KEY(owner,treatment,mode)
+);
+CREATE TABLE imprint_member (
+    owner TEXT, treatment TEXT, mode TEXT, position INTEGER, imprint TEXT REFERENCES imprint,
+    PRIMARY KEY(owner,treatment,mode,position),
+    FOREIGN KEY(owner,treatment,mode) REFERENCES imprint_screen
+);
+CREATE INDEX imprint_member_id ON imprint_member(imprint);
+CREATE TABLE arena (
+    test TEXT CHECK(test IN ('awakening','boundary','baseline','item','trait')),
+    owner TEXT REFERENCES form(owner), mode TEXT, id TEXT, variant INTEGER,
+    stage INTEGER, level INTEGER, ticks INTEGER, first_hit INTEGER,
+    damage REAL, skill_damage REAL, item_damage REAL, net_loss REAL,
+    max_reduction REAL, hp REAL, healing REAL, shield REAL, kills INTEGER, deaths INTEGER,
+    ally_change REAL, ally_damage REAL, peak_allies INTEGER, effects TEXT, details TEXT,
+    query_count INTEGER, value_queries INTEGER, chosen TEXT, delta TEXT, source_path TEXT NOT NULL,
+    PRIMARY KEY(test,id,variant,owner,mode)
+);
+CREATE INDEX arena_owner ON arena(owner,mode);
+CREATE TABLE boss_screen (
+    scenario TEXT, treatment TEXT, enemy TEXT, wave INTEGER,
+    is_boss INTEGER, base_max_hp REAL, starting_max_hp REAL, final_max_hp REAL,
+    base_attack REAL, starting_attack REAL, final_attack REAL, first_tick INTEGER, ticks INTEGER,
+    damage REAL, skill_damage REAL, hp REAL, elites TEXT, tribes TEXT,
+    PRIMARY KEY(scenario,treatment)
+);
+CREATE TABLE faction_screen (
+    faction TEXT, arrangement TEXT, size INTEGER, owner TEXT REFERENCES form(owner),
+    counted INTEGER, threshold INTEGER, tier INTEGER, value REAL, measured TEXT,
+    PRIMARY KEY(faction,arrangement,size)
+);
+CREATE VIEW awakening_screen AS
+    SELECT a.*, p.weight FROM arena a
+    JOIN awakening_pool p ON p.owner=a.owner AND p.candidate=a.id
+    WHERE a.test='awakening';
+
+-- Each counted success means a target Prism-eligible step under the handoff in Lab/87.
+CREATE TABLE setup (
+    scenario TEXT PRIMARY KEY, machine TEXT, target TEXT, spin INTEGER,
+    release_before_reroll INTEGER, prior_offset INTEGER, x2_cost INTEGER,
+    trials INTEGER, pair_eligible INTEGER, extra_rows INTEGER, blasts INTEGER,
+    direct INTEGER, torch INTEGER, nudged INTEGER, successes INTEGER, rate REAL,
+    wilson_low REAL, wilson_high REAL, units_if_x2_applies REAL,
+    CHECK(successes=direct+torch+nudged AND successes<=trials)
+);
+CREATE TABLE setup_core (
+    scenario TEXT REFERENCES setup, core TEXT REFERENCES core, PRIMARY KEY(scenario,core)
+);
+CREATE TABLE opening_model (
+    machine TEXT, target TEXT, cores TEXT, condition TEXT, cost INTEGER,
+    prior_pair REAL, extra_row REAL, spore_available REAL, direct REAL, torch REAL,
+    steps REAL, nudge_estimate REAL, units_if_x2_applies REAL,
+    PRIMARY KEY(machine,target,cores,condition)
+);
+CREATE VIEW prism AS
+    SELECT f.code,f.name,f.symbol,f.owner,f.faction,f.signature,i.name AS imprint_name,
+           f.hp,f.attack,f.period,f.attack_range,f.speed,f.power,f.imprint_slots,
+           f.primary_skill,s.name AS skill_name,
+           (SELECT count(*) FROM awakening_pool a WHERE a.owner=f.owner) AS choices
+    FROM form f LEFT JOIN imprint i ON i.id=f.signature
+    LEFT JOIN skill s ON s.id=f.primary_skill
+    WHERE f.grade='prism' AND f.rank=3;
+CREATE VIEW imprint_sources AS
+    SELECT i.id,i.name,i.donor_symbol,i.donor_grade,f.name AS base_name,i.tag
+    FROM imprint i LEFT JOIN form f
+    ON f.rank=1 AND f.symbol=i.donor_symbol AND f.grade=i.donor_grade;
