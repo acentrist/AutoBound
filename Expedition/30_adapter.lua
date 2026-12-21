@@ -77,7 +77,8 @@ local function deploy(self,s,r,opts,limit)
    end
 end
 function Expedition.configure(driver,opts,cfg)
-   local knight=cfg.policy=="knight"
+   local hammer=cfg.policy=="hammer"
+   local knight=cfg.policy=="knight"or hammer
    local bastion=cfg.policy=="bastion"or knight
    local guard=cfg.policy=="guard"or cfg.policy=="relay"or bastion
    assert(cfg.policy=="bridge"or cfg.policy=="harvest"or guard,"Unknown policy "..cfg.policy)
@@ -106,6 +107,24 @@ function Expedition.configure(driver,opts,cfg)
       end
    end
    if knight then opts.items={"51","25","11","02","03","07","32","38"}end
+   if hammer then
+      local onOpen=driver.onOpen
+      driver.onOpen=function(self,s,r)
+         onOpen(self,s,r)
+         s.stopHammer=Expedition.hammer.play
+         s.armHammer=function(s,q,w,plan)
+            local def=K.getById("26")
+            if q.before.spinsInWave+1==plan.double and K.isOwned(def)and s.env.isManualCoreUsable(def,K)
+               and (s.env.freeSpinCredits>0 or s.env.coins>=q.price)then
+               q.armedHammer=K.hammer_fate.setArmed(true,w)
+            end
+         end
+      end
+      opts.boost={"26","15"}
+      opts.targets={"26","07","15","45","04","12","22","27"}
+      opts.other={"41","23","20","30","31","18","13","11","16","08"}
+      opts.redraw=12
+   end
 end
 Expedition.view=view
 end

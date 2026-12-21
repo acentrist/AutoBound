@@ -472,6 +472,7 @@ function Journey.spin(s,opts,rec)
  local q={before=Journey.snapshot(s),grid=gridString(slot.grid),price=s.price(),blink=s.blink.active,stages={}}
  rec.spins[#rec.spins+1]=q
  Journey.arm(s,q,w,opts)
+ if s.armHammer then s.armHammer(s,q,w,opts)end
  q.mirror=K.isOwned(K.getById("08"))
  q.bloodline=K.isOwned(K.getById("15"))
  q.sealBefore=Journey.seal()
@@ -505,6 +506,7 @@ function Journey.spin(s,opts,rec)
  q.force=slot.forceWinOnce==true
  q.mods=modifierSummary(slot._coreSpinMods)
  q.spore=slot._coreSpinMods.sporeSymbol
+ if q.armedHammer then s.stopHammer(slot,q,opts.target)end
  local function settle(key)
    for i=1,35 do slot:update(.1)end
    if key=="draw"then Journey.reveal(s,q,q.before.spinCount)end
