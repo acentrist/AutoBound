@@ -10,6 +10,7 @@ from pathlib import Path
 from expedition import HERE, require
 import expedition_store as store
 import handoff
+import evaluation
 
 ROOT = HERE / "output" / "stage1-27477013" / "expeditions"
 GOALS = (10, 25, 50, 100, 150, 300, 500, 750, 1000)
@@ -218,7 +219,9 @@ def render(data, best):
                        [[x["archive"][-12:],x["policy"],x["horizon"],x["starts"],x["unhurt_first_25"],
                          x["got_hammer"],x["seraph"],x["prism_d"],x["eligible"],x["recruiting"],x["majority_gate"],
                          x["last"],x["clears"],x["perfect"]] for x in data["cohorts"]]))
-    lines.extend(["", "## Retain or absorb", ""])
+    lines.append("")
+    lines.extend(evaluation.present(data["evaluation"], table))
+    lines.extend(["## Retain or absorb", ""])
     if best["previews"]:
         lines.extend(["The first eligible setup and later gatekeepers show the immediate trade. "
                       "Only the W signature can advance Majesty by one. When Majesty is capped, conversion adds "
@@ -235,6 +238,22 @@ def render(data, best):
         lines.extend(table(["Draw label","Actions","History","First difference","Decision wave","Keep repeated"],
                            [[x["label"]," / ".join(x["policy"]),x["status"],x.get("first_difference"),x.get("wave"),
                              x.get("repeated_exactly")] for x in data["comparisons"]]))
+        exact = [x for x in data["comparisons"] if x.get("repeated_exactly")]
+        arms = {}
+        for x in exact:
+            for key,arm,stats in zip(("left","right"),x["policy"],x["outcome"]):
+                arms[x[key]] = (arm,stats,x["observation_end"])
+        if arms:
+            lines.extend(["", "Only matched histories with an exactly repeated keep arm enter this table. "
+                          "Each attempt appears once. Observation starts on the transfer decision and goes "
+                          "through the following gatekeeper and one more wave when available.", ""])
+            lines.extend(table(["Run","Arm","From","To","Goal","Wins","Base loss","Deaths","Recruits",
+                                "Seraph kills","Phantom kills","Paid hits","Gaps","Share"],
+                               [[k,arm,s["start"],s["end"],goal,s["win"],s["lost"],s["deaths"],s["recruits"],
+                                 s["seraph_kills"],s["hero_kills"],s["paid_hits"],s["gap"],pct(s["fraction"])]
+                                for k,(arm,s,goal) in arms.items()]))
+        else:
+            lines.append("\nNo opposite-arm pair had both a matching history and a verified identical keep repeat.")
     else:
         lines.append("No controlled comparison is archived. Coexistence on a winning path cannot establish the "
                      "effect of absorbing Phantom.")
@@ -268,7 +287,7 @@ def build(root, *, verify=True):
     data = dict(schema=2, build=builds.pop(), starts=len(paths), waves=sum(len(p.rows) for p in paths),
                 long_starts=sum(p.cfg["waves"]==1000 for p in paths), selected=selected.id,
                 clears=sum(g["clears"] for g in groups), perfect=sum(g["perfect"] for g in groups),
-                unresolved=sum(g["unresolved"] for g in groups), cohorts=groups,
+                unresolved=sum(g["unresolved"] for g in groups), cohorts=groups, evaluation=evaluation.evaluate(root,paths),
                 comparisons=compare(paths), attempts=[p.summary() for p in paths])
     store.write(root / "campaigns.json", data)
     write_csv(root / "milestones.csv", [dict(archive=x["archive"],policy=x["policy"],horizon=x["horizon"],**m)
@@ -277,6 +296,9 @@ def build(root, *, verify=True):
     gates = [dict(attempt=p.id,**g) for p in paths for g in p.gate_log]
     if gates:
         write_csv(root / "gates.csv", gates)
+    evaluation_rows = [x for panel in data["evaluation"] for group in panel["groups"] for x in group["attempts"]]
+    if evaluation_rows:
+        write_csv(root / "evaluation.csv", evaluation_rows)
     (root / "Results.md").write_text(render(data, selected.summary()), encoding="utf-8", newline="\n")
     return data
 
