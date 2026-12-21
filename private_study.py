@@ -21,7 +21,8 @@ INPUTS = (
 
 
 def inputs_for(name):
-    return INPUTS + (("mods/waves.jsonl",) if name == "sprint" else ())
+    extra = {"sprint": ("mods/waves.jsonl",), "practice": ("mods/practice.jsonl",)}
+    return INPUTS + extra.get(name, ())
 
 
 def load_capture(folder, name):

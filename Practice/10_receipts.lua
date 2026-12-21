@@ -16,7 +16,8 @@ function Run.poll()
    local state,receipt=tx.observe(tx.result,Run.step-tx.start)
    if not state and Run.step<tx.deadline then return true end
    if state~="accepted"and state~="stale"then
-      Run.record("unresolved",{id=tx.id,kind=tx.kind,receipt=receipt or {},reason=state or "deadline"})
+      local snap=Run.quick and Run.quick()or {}
+      Run.record("unresolved",{id=tx.id,kind=tx.kind,receipt=receipt or {},reason=state or "deadline",state=snap})
       error("Check "..tx.kind.." transaction "..tx.id.." before continuing")
    end
    Run.record(state,{id=tx.id,kind=tx.kind,wave=Run.wave,receipt=receipt or {}})

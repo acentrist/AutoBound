@@ -1,10 +1,12 @@
 """Practice is a dedicated visible process with a one-action receipt barrier."""
 
+import copy
 import os
 import unittest
 from pathlib import Path
-import practice
+
 import policy_replay
+import practice
 from expedition import HERE, digest
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", policy_replay.LIBRARY))
@@ -19,6 +21,7 @@ class PracticeConfig(unittest.TestCase):
         ]:
             files[path.relative_to(HERE).as_posix()] = digest(path)
         self.assertEqual(practice.config(files), 1)
+        self.assertEqual(practice.config({**files, "waves": 1000, "steps": 120}), 1)
         for update in (
             {"waves": 1001},
             {"steps": 0},
@@ -30,6 +33,149 @@ class PracticeConfig(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 practice.config({**files, **update})
+
+
+class Journal(unittest.TestCase):
+    def setUp(self):
+        self.events = []
+        self.data = {
+            "reason": "horizon",
+            "entries": 9,
+            "frames": 30,
+            "updates": 300,
+            "actions": 1,
+            "waves": 1,
+            "profile": {"stage": 1},
+            "isolated": True,
+        }
+        actions = [
+            ("inspect", {"phase": "menu", "active": False}),
+            ("launch", {"stage": 1}),
+            ("start", {"state": {"wave": 0, "count": 0, "mode": "spin"}}),
+            ("open", {"wave": 1}),
+            ("plan", {"wave": 1}),
+            (
+                "request",
+                {
+                    "id": 1,
+                    "kind": "battle",
+                    "wave": 1,
+                    "proposal": {
+                        "input": {"units": [{"id": 11}], "used": 1, "limit": 8},
+                        "roles": [{"id": 11}],
+                    },
+                },
+            ),
+            (
+                "accepted",
+                {
+                    "id": 1,
+                    "kind": "battle",
+                    "wave": 1,
+                    "receipt": {"wave": 1, "actors": 1},
+                },
+            ),
+            (
+                "settlement",
+                {"waveId": 1, "victory": True, "shield": False, "duration": 7},
+            ),
+            ("closed", {"wave": 1, "victory": True, "terminal": False}),
+        ]
+        for i, (kind, data) in enumerate(actions):
+            self.events.append({"frame": i, "step": i * 2, "kind": kind, "data": data})
+
+    def test_one_full_cycle(self):
+        result = practice.audit(self.data, self.events)
+        self.assertEqual(result["completed"], 1)
+        self.assertEqual(result["accepted"], {"battle": 1})
+        self.assertEqual(result["hp_lost"], 0)
+
+    def test_reject_incomplete_or_reordered_work(self):
+        for index, field, replacement in [
+            (1, "stage", 2),
+            (3, "wave", 2),
+            (6, "id", 9),
+            (6, "kind", "spin"),
+            (7, "waveId", 2),
+            (8, "victory", False),
+            (8, "terminal", True),
+        ]:
+            events = copy.deepcopy(self.events)
+            events[index]["data"][field] = replacement
+            with self.subTest(index=index, field=field), self.assertRaises(ValueError):
+                practice.audit(self.data, events)
+        for i in (0, 2, 3, 4, 5, 6, 7, 8):
+            events = self.events[:i] + self.events[i + 1 :]
+            with self.subTest(missing=i), self.assertRaises(ValueError):
+                practice.audit({**self.data, "entries": 8}, events)
+
+    def test_pause_with_pending_action(self):
+        log = self.events[:6]
+        data = {**self.data, "reason": "paused", "entries": len(log)}
+        result = practice.audit(data, log)
+        self.assertEqual(result["unresolved"], 1)
+        self.assertEqual(result["completed"], 0)
+        with self.assertRaises(ValueError):
+            practice.audit({**data, "reason": "horizon"}, log)
+
+    def test_double_charges_and_reel_stops(self):
+        p = {
+            "input": {
+                "credits": 0,
+                "credit": False,
+                "price": 100,
+                "gold": 500,
+                "n": 1,
+                "total": 0,
+                "left": 6,
+            }
+        }
+        stops = {i: {"index": i, "age": i} for i in range(1, 4)}
+        r = {
+            "gold": 200,
+            "extra": 200,
+            "credits": 0,
+            "cost": 100,
+            "armed": {"double": True, "hammer": True},
+            "index": 1,
+            "total": 1,
+            "left": 5,
+            "hammer": {
+                "stops": [1, 2, 3],
+                "strips": ["ABC"] * 3,
+                "actual": [{"stop": i, "age": i} for i in range(1, 4)],
+            },
+        }
+        practice.receipt("spin", p, r, stops, 1)
+        for field, val in (("gold", 400), ("extra", 0), ("index", 0)):
+            with self.assertRaises(ValueError):
+                practice.receipt("spin", p, {**r, field: val}, stops, 1)
+        with self.assertRaises(ValueError):
+            practice.receipt("spin", p, r, {2: stops[2]}, 1)
+
+    def test_only_actual_actor_can_receive(self):
+        a, d = {"id": 1, "level": 2}, {"id": 3, "signature": "blind", "level": 1}
+        p = {"count": 2, "before": a, "victim": d, "input": {"units": [a, d]}}
+        r = {"count": 1, "member": {"id": 1, "level": 4}, "tag": "blind"}
+        practice.receipt("intake", p, r, {}, 1)
+        for delta in ({"tag": "poison"}, {"member": d}, {"count": 2}, {"member": a}):
+            with self.assertRaises(ValueError):
+                practice.receipt("intake", p, {**r, **delta}, {}, 1)
+
+    def test_shop_level_and_balance(self):
+        p = {
+            "cost": 2,
+            "action": {"pos": 1, "id": "51"},
+            "input": {
+                "essence": 5,
+                "cards": [{"id": "51", "cost": 2, "available": True, "level": 0}],
+            },
+        }
+        r = {"essence": 3, "id": "51", "level": 1}
+        practice.receipt("shop_buy", p, r, {}, 1)
+        for field, val in (("essence", 2), ("level", 0), ("id", "52")):
+            with self.assertRaises(ValueError):
+                practice.receipt("shop_buy", p, {**r, field: val}, {}, 1)
 
 
 @unittest.skipUnless(DLL.is_file(), "Set AUTOBOUND_LUA to the game LuaJIT library")

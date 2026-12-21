@@ -7,7 +7,7 @@ param(
     [string]$OutDir = (Join-Path $PSScriptRoot 'output'),
     [string]$Previous,
     [switch]$WithMechanics,
-    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo','sprint','openingcase','relaycase','atlas','effects','counterplay','practice')][string]$Study,
+    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo','sprint','openingcase','relaycase','atlas','effects','counterplay','practice','synergy')][string]$Study,
     [ValidateRange(0,1000)][int]$PracticeWaves=0,
     [ValidateRange(1,120)][int]$PracticeSteps=1,
     [ValidatePattern('^(?:get|step|native|jit):[0-9]+(?:\.[0-9]+)?$')][string]$BattleClock,
@@ -37,7 +37,7 @@ if ($Study -eq 'tempo' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'T
 if (($Study -eq 'sprint') -ne $PSBoundParameters.ContainsKey('BattleClock')) {
     throw 'Use -BattleClock only with -Study sprint. A sprint requires an explicit clock.'
 }
-if ($Study -in 'openingcase','relaycase','effects','counterplay' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Supplied cases use fixed schedules.'}
+if ($Study -in 'openingcase','relaycase','effects','counterplay','synergy' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Supplied cases use fixed schedules.'}
 if ($Study -eq 'atlas' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'The roster study has no campaign schedule.'}
 $instrumented = $Study -in 'expedition','sprint','openingcase','relaycase','counterplay'
 $vanguard = $RunSpec -cmatch '(^|,)vanguard:'
@@ -48,7 +48,7 @@ if ($pivot -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^pivot:\d+:\d+
 if ($vanguard -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^vanguard:\d+:\d+(,vanguard:\d+:\d+)*$')) {
     throw 'Use a separate fixed-clock expedition for Vanguard.'
 }
-$standalone = $instrumented -or $Study -in 'tempo','atlas','effects','practice'
+$standalone = $instrumented -or $Study -in 'tempo','atlas','effects','practice','synergy'
 $collectLab = $WithMechanics -or $Study
 $GameDir=(Resolve-Path -LiteralPath $GameDir).Path
 $gameExe=Join-Path $GameDir 'Slotbound.exe'
@@ -96,7 +96,7 @@ if ($standalone) {
     } elseif ($Study -eq 'tempo') {
         $files['spec']=$TempoSpec
         $files['wave']=$TempoWave
-    } elseif ($Study -notin 'openingcase','relaycase','atlas','effects','counterplay') { $files['spec']=$RunSpec }
+    } elseif ($Study -notin 'openingcase','relaycase','atlas','effects','counterplay','synergy') { $files['spec']=$RunSpec }
     if ($Study -eq 'sprint') { $files['clock']=$BattleClock }
     $files['battle_limit']=$BattleLimit
 }
@@ -154,6 +154,10 @@ if ($collectLab) {
             $path=Join-Path $PSScriptRoot $relative
             $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
             $code=[IO.File]::ReadAllText($path)
+            if ($relative -eq 'Practice/00_before.lua') {
+                $beforeRun=$code
+                continue
+            }
             if ($relative -eq 'Lab/00_setup.lua') {
                 $code=$code.Substring(0,$code.IndexOf('local function area()'))+"`nlocal Expedition={}"
             } elseif ($relative -eq 'Lab/85_session_helpers.lua') {
@@ -226,14 +230,16 @@ if ($collectLab) {
         } elseif ($Study -and $part.Name -eq '99_run.lua') {
             $common=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Strategy') -File -Filter '*.lua' | Sort-Object Name)
             if (!$common -or $common[0].Name -ne '00_setup.lua') {throw 'Missing strategy setup'}
-            $folder=@{openings='Opening'; tactics='Tactics'; gatekeeper='Gatekeeper'; upgrades='Upgrades'; tempo='Tempo'; effects='Effects'}[$Study]
+            $folder=@{openings='Opening'; tactics='Tactics'; gatekeeper='Gatekeeper'; upgrades='Upgrades'; tempo='Tempo'; effects='Effects'; synergy='Synergy'}[$Study]
             if ($Study -eq 'tempo') { "local Tempo={spec='$TempoSpec',wave=$TempoWave,limit=$BattleLimit}" }
             $extra=@()
             if ($folder) {
                 $extra=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot $folder) -File -Filter '*.lua' | Sort-Object Name)
                 if (!$extra) {throw "Missing $folder sources"}
             }
-            if ($Study -eq 'effects') {
+            if ($Study -eq 'synergy') {
+                $ordered=@($common[0],(Get-Item -LiteralPath (Join-Path $PSScriptRoot 'Effects/10_contact.lua'))) + $extra
+            } elseif ($Study -eq 'effects') {
                 $ordered=@($common[0]) + $extra
             } elseif ($Study -eq 'tactics') {
                 if ($extra[0].Name -ne '00_reuse.lua') {throw 'Missing tactics setup'}
@@ -253,6 +259,10 @@ if ($collectLab) {
     }
     $observer=$observer.Replace($marker,'pcall(function() collect(); runLab() end)')
     $program="local function runLab()`n"+($sections -join "`n")+"`nend`n"+$observer
+    if ($Study -eq 'practice') {
+        if (!$beforeRun) {throw 'Missing practice save isolation'}
+        $program=$beforeRun+"`n"+$program
+    }
     [IO.File]::WriteAllText($source,$program,[Text.UTF8Encoding]::new($false))
     $files['combined.lua']=(Get-FileHash -LiteralPath $source).Hash.ToLowerInvariant()
 }

@@ -4,10 +4,10 @@ Run.original=assert(love.update)
 Run.now=love.timer.getTime
 Run.frame=0
 Run.step=0
-Run.data={waves=Run.waves,steps=Run.steps,events={},observations={},actions=0}
+Run.data={waves=Run.waves,steps=Run.steps,entries=0,actions=0,suppressed=assert(practiceWrites)}
 function Run.record(kind,values)
    local event={kind=kind,frame=Run.frame,step=Run.step,data=values}
-   Run.data.events[#Run.data.events+1]=event
+   Run.data.entries=Run.data.entries+1
    local f=assert(io.open(base.."practice.jsonl","ab"))
    assert(f:write(json(event),"\n"));assert(f:close())
 end
@@ -17,6 +17,10 @@ function Run.finish(reason,detail)
    local capture=assert(io.open(base.."tables.tsv","rb"))
    local digest=love.data.hash("sha256",assert(capture:read("*a")))
    assert(capture:close())
+   local journal=assert(io.open(base.."practice.jsonl","rb"))
+   local fingerprint=love.data.hash("sha256",assert(journal:read("*a")))
+   assert(journal:close())
+   Run.data.journal=love.data.encode("string","hex",fingerprint)
    local f=assert(io.open(base.."results.jsonl.tmp","wb"))
    local function line(name,data)assert(f:write(json({name=name,data=data}),"\n"))end
    line("meta",{schema=2,stage=1,version=C.VERSION,hotfix=C.HOTFIX,love=love._version,
@@ -42,6 +46,13 @@ function Run.inspect()
    end
    local info={phase=tostring(phase),modules={},actions={},battle=type(battlefield),
                select=type(ui and ui._coreSelect),playerSlot=type(slot),active=not not (battlefield and E.isActive(battlefield))}
+   local access=assert(E.isUnlocked)
+   local terms=identifiers(access)
+   info.gate={parameters=require("jit.util").funcinfo(access).params,uses={}}
+   for _,key in ipairs({"isStageCleared","isDifficultyCleared","isEditionLocked","isUnlocked",
+      "isUnlockNodeOwned","mainmenu","menu","stage","difficulty","isFullEdition","isEndlessUnlocked"})do
+      if terms(key)then info.gate.uses[#info.gate.uses+1]=key end
+   end
    for _,m in ipairs({"save","game.run_save","game.run_report","game.achievements","game.endless",
       "game.machines","game.stone","ui.flow","ui.mainmenu"})do
       info.modules[m]=names(package.loaded["src."..m])
