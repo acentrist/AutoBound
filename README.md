@@ -2,7 +2,9 @@
 
 This local project measures the installed Windows Steam game. Its inputs are Lua table exports, queries and controlled tests on detached Stage 1 objects. The captured streams contain no player history, executable game functions or third-party wiki records. The game language setting is unchanged.
 
-**Start with the [Stage 1 strategy guide](Strategy.md).** It covers the five-Prism roster, control timing, follower recruitment, the cost of target jackpots and the overtime limit. The [W1 guide](Opening.md) traces the two W90 starts, the missing ingredients and a six-archer training budget. The [donor guide](Materials.md) explains when Golden Lever helps or overshoots the required grade. The [English index](output/build-27477013-a7026c71322c/index_en.json) covers game definitions. See [the mechanics notes](Mechanics.md) for further examples and [the manifest](output/build-27477013-a7026c71322c/manifest.json) for provenance.
+**Start with the [continuous run results](output/stage1-27477013/expeditions/Results.md).** The [expedition guide](Expedition.md) describes W1–1000, legal actions, the Phantom and Seraph transition, current reel-strip access, timing, reproducibility and limitations. The [evaluation protocol](Evaluation.md) specifies fresh starts and the controlled transfer comparison. Check all included data with `python -B -X utf8 check_release.py`. This command runs offline.
+
+The earlier [strategy guide](Strategy.md) covers supplied formations, control timing, follower recruitment, target jackpots and overtime. The [opening study](Opening.md) traces two W90 starts and a six-archer training budget. The [donor guide](Materials.md) explains Golden Lever. The [English index](output/build-27477013-a7026c71322c/index_en.json) covers game definitions. See [the mechanics notes](Mechanics.md) for experiments and [the manifest](output/build-27477013-a7026c71322c/manifest.json) for provenance.
 
 ## Reproduce the included strategy evidence
 
@@ -180,4 +182,4 @@ The output path contains the Steam build ID and the first twelve hex digits of t
 4. Recheck behavior at thresholds and combinations listed in [Mechanics.md](Mechanics.md). Changes to a function body can leave every exported table unchanged.
 5. For a full run, inspect `audit.json` and the mechanics `changes.json`. Review `review-*/review.json` if parsing or validation failed. A raw export that failed those checks stays unverified. When both input pairs used the same lab, the explicit comparison also reports changes in step proportions, sample sizes and adjusted intervals. Changes in a sampled row alone are expected across launches.
 
-**Scope.** This project collects and compares data. It does not start an Endless run, interact with leaderboard services or implement a player bot. Steam's [Subscriber Agreement, section 4](https://store.steampowered.com/subscriber_agreement/?l=english#4) addresses automation. Keep leaderboard use separate from local analysis.
+**Scope.** The private driver plays detached Endless runs through the installed game handlers. Player progression, achievements and leaderboard submission stay outside those experiments. Steam's [Subscriber Agreement, section 4](https://store.steampowered.com/subscriber_agreement/?l=english#4) addresses automation. Keep leaderboard use separate from local analysis.

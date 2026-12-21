@@ -2,7 +2,7 @@
 
 **Slotbound 1.0.5 · Steam build 27477013 · LÖVE 11.5**
 
-**First choice for further testing** — one Seraph to recruit enemies and seven High Elves to keep them from acting. A single Prism recipient can hold all five recruiting and finishing imprints. Four more Prisms become donors. The other seven fighters each use just two imprint slots.
+**For the current W1 route, see the [expedition guide](Expedition.md) and [measured results](output/stage1-27477013/expeditions/Results.md).** This earlier combat study tested a supplied roster with one Seraph to recruit enemies and seven High Elves to disable them. A single Prism recipient can hold all five recruiting and finishing imprints. Four more Prisms become donors. The other seven fighters each use just two imprint slots.
 
 The opening and the finish need different solutions. From W1, the best observed starting policy [concentrated levels on one fighter](Opening.md), eventually a Phantom. During the transition to the late team, protect the Seraph until it lands killing blows. Put the resulting followers in front on the next wave. They inherit enemy attack and use no paid slots. Keep replacing them as the waves rise. The most valuable scarce resource in this plan is a Prism **D**, which supplies Overlord.
 
@@ -17,7 +17,7 @@ The opening and the finish need different solutions. From W1, the best observed 
 
 The three winning tests held base HP at 7. These were separate, detached Stage 1 experiments, with synthetic full research, map 42, and game callbacks for transfers, promotions, entry and combat. Combat fixtures started with Merc Contract (10). The eight-core funding experiments below were separate. Starting bodies were rank one with spawn options cleared. Promotion choices came from the offered hands. Public draw label 217 did **not** fix all traits across launches. Every roster position differed in at least one trait between the W581 and W1200 captures.
 
-These observations establish feasible combat states. Acquisition from W1, repeated success on other maps, the best possible roster, a leaderboard result and indefinite survival all remain open. No player history was used.
+These supplied tests establish feasible combat states. Acquisition from W1 is measured separately in the expedition. No claim is made about other maps, an optimal roster, a leaderboard result or indefinite survival. No player history was used.
 
 [W581 trial](output/stage1-27477013/tactics-27477013-3ea3e38f26fa/waves.json) · [W1200 timeline](output/stage1-27477013/gatekeeper-27477013-0551450716b7/timeline.csv) · [Pre-boss intervention](output/stage1-27477013/gatekeeper-27477013-0551450716b7/setup.json) · [Consecutive waves](output/stage1-27477013/strategy-27477013-0552ce0167e9/waves.csv) · [Comparison](output/stage1-27477013/outlook-27477013-de8b9ce659d5/guide.md)
 
@@ -161,9 +161,9 @@ The projections integrate overtime through its ceiling. They assume stationary p
 
 [Measured ceiling](output/stage1-27477013/gatekeeper-27477013-0551450716b7/ceiling.json) · [Forecast and stronger upgrades](output/stage1-27477013/outlook-27477013-de8b9ce659d5/forecast.csv)
 
-## What to test next
+## Questions from the supplied studies
 
-Test one decision that can invalidate the plan. Protect a Normal D during final trimming while retaining a W reserve. Use the first eligible change of target. Measure actual D fixed cells, the next available D, costs and the first change in combat outcome. Stop on a failed prerequisite. Preserve incidental Prism drops separately. For the provisional Bash team, check whether diverted levels weaken the carry before funding another archer.
+The initial proposal protected a Normal D during final trimming while retaining a W reserve. The Hammer policy instead uses one reserve for its current target to leave more room for Blind and Earthquake. Check the active [comparison schedule](Evaluation.md) before interpreting a transfer. Preserve incidental Prism drops separately.
 
 For late bosses, retain per-follower entry stats and the time of the first unblocked attack. Check whether the decoy actually draws it and whether boss damage can scale with HP after the overtime ceiling. Character level by itself is a poor proxy for either outcome.
 

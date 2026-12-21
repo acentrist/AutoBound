@@ -6,7 +6,9 @@
 
 The [five focused studies](Strategy.md) support a division of labor. One Seraph recruits ordinary enemies. Seven High Elves carry Blind and Earthquake. The small roster won an isolated W581 without incoming followers and a separate W1200 with assisted prior recruitment. A different, more expensive roster won W991 through W1001 consecutively after jumps. These are supplied combat states.
 
-**The next question is the first change of target.** The [W1 supply analysis](Opening.md) identifies two focused W paths through W90, with no Prism A or D. Their spare material could pay for six archers with Bash and Earthquake under a fixed receipt stream. Check whether protecting one D at the cost of a different transfer can maintain actual survival and a second reserve. Keep at most five archers while both reserves and the carry occupy paid slots. Record the first unavailable action, then each D receipt and depletion. Use [the donor guide](Materials.md) for exact-grade choices. A completed transfer, surviving the opening, keeping four followers and actually winning a boss are separate outcomes.
+**The current target is an unbroken W1–1000 run.** The [earlier opening panel](Opening.md) ended at W90. The [expedition](Expedition.md) now follows each acquired team from W1, runs the actual game handlers with an accelerated private clock and audits receipts after every wave. It uses Hammer of Fate when earned. Local [results](output/stage1-27477013/expeditions/Results.md) separate complete runs, shorter horizons, defeats and unresolved attempts. Preserve the [fixed comparison](Evaluation.md) of the opening and of retention versus absorption.
+
+Measure the earliest HP drop even when later healed. Keep Phantom when evidence for absorption is weak. Promote Seraph, acquire Overlord from Prism D and build a control line around Blind and Earthquake. Trace follower replacements and compare damage with both the logged hit total and the maximum HP of a single gatekeeper. Require a verified simulator clear before adapting the shared decisions to live update callbacks.
 
 Use the first missing prerequisite to select a single comparison. If D supply is decisive, compare committing the second bet on every opportunity with requiring an active D Spore. If contact breaks first, trace the first enemy attack past the decoy and the coverage gap. If contact stays safe but time is prohibitive, test effects that scale with enemy HP on a lone gatekeeper. Keep cost and damage observations separate. Avoid another broad lineup sweep.
 
@@ -39,7 +41,7 @@ No one scalar resolves all of these comparisons. For example, two successful pay
 * For a continuous path, start at W1 with an empty roster. Carry every payment and receipt across waves and reconcile the roster after each spin and transfer. The two exceptional controls exercise the first door, choice at full capacity and terminal defeat with explicit interventions. Separate these controls from ordinary starts.
 * Follow one intended draw per wave. Divide guaranteed pairs by all scheduled positions and again by positions with the full preparation. Record the earlier draw cost and any missing reserve. For a paired grant, require two sets of donors before attributing a second completed combatant to that spin.
 * Compare a fifth imprint against four on the same Prism with the same absorb-level history. Then test survival on acquired teams. Keep the cost of absorbing another Prism visible in the donor table.
-* Keep the analysis separate from any future player controller. No player save, score submission or account operation is required for this work.
+* Keep simulation evidence separate from live callback checks. No player save, score submission or account operation is required for this work.
 
 ## How to interpret the current studies
 
