@@ -18,7 +18,7 @@ import rules
 from settlement import shift
 from journey import arr
 from transactions import interest
-from expedition_ledger import follower_history, preparation, slot_count
+from expedition_ledger import compacted_bounty, follower_history, preparation, slot_count
 
 HERE = Path(__file__).resolve().parent
 TIMERS = ("prepare", "spin", "combat", "settle")
@@ -240,8 +240,15 @@ def money(c, key, r, pending):
     c.fields("payments", key + "/settle", end, dict(coins=enter["coins"] + sum(r["income"]), jungsu=enter["jungsu"]))
     c.check("payments", key + "/events", [a["amount"] for a in r["credits"]], arr(r["income"]))
     bounties = {u["id"]: int(t["value"]) for u in r["field"] for t in u.get("traits", []) if t["id"] == "31"}
+    attributions = []
     for award in r["credits"]:
-        c.check("payments", key + "/bounty", award["amount"], bounties.get(award.get("owner")))
+        owner = award.get("owner")
+        if owner not in bounties:
+            match = compacted_bounty(r, award, bounties)
+            if match:
+                attributions.append(match)
+                owner = match["owner"]
+        c.check("payments", key + "/bounty", award["amount"], bounties.get(owner))
     paid = budget.settlement(r["wave"], event["victory"], event["duration"], event["allyDeaths"],
                              r.get("loot", 0), 5, 150, close["terminal"])
     c.check("payments", key + "/battle", r["payments"], [*arr(r["income"]), paid["reward"], paid["grant"]])
@@ -249,6 +256,7 @@ def money(c, key, r, pending):
              jungsu=end["jungsu"] + paid["essence"], terminal=close["hp"] <= 0,
              mode="spin", finished=r["wave"], count=len(r["finalRoster"]), spinCost=100,
              spinsLeft=6, paidSpinsInWave=0, spinsInWave=0))
+    return attributions
 
 
 def endurance_door(wave, units, cards, hosts):
@@ -308,6 +316,7 @@ class Review:
         self.materials = Counter()
         self.time = Counter()
         self.totals = Counter()
+        self.bounty_shifts = []
         self.rows = []
         self.first_hit = None
         self.signal = None
@@ -424,7 +433,7 @@ class Review:
         if changes["at_cap"]:
             self.first.setdefault("replacement_at_cap", w)
             self.totals["cap_changes"] += 1
-        money(c, key, r, pending)
+        self.bounty_shifts.extend(money(c, key, r, pending))
         if "door" in r:
             door = r["door"]
             c.check("door", key + "/before", door["before"], r["close"])
@@ -519,6 +528,8 @@ class Review:
             self.c.fields("end", "result", final, dict(randomCalls=self.rng))
             self.c.check("end", "horizon", w == self.config["waves"] or self.last["terminal"], True)
         review = self.c.report()
+        if self.bounty_shifts:
+            review["compacted_bounties"] = self.bounty_shifts
         clear, clean, won = milestone(self.rows, review["failed"])
         if self.config["waves"] <= 1000 and (unresolved or final.get("terminal")):
             clear = clean = won = False

@@ -14,6 +14,42 @@ def slot_count(units):
     return sum(slots(u) for u in units)
 
 
+def compacted_bounty(row, award, bounties):
+    """Resolve an entry-slot label only for a provable single follower substitution.
+
+    The observer looked up a live roster index in the entry array. Replacing
+    a follower can move a paid fighter left during combat. Keep the raw label
+    and reject ambiguous payouts, unobserved changes and unrelated shuffles.
+    """
+    entry = row.get("entryIds", [])
+    recorded = award.get("owner")
+    actors = {u["id"]: u for u in row["field"]}
+    if recorded not in entry or len(set(entry)) != len(entry) or not actors.get(recorded, {}).get("follower"):
+        return None
+    after = [u["id"] for u in row["finalRoster"]]
+    gone = set(entry) - set(after)
+    arrived = [x for x in row["combat"]["followers"] if not x["initial"]]
+    if len(gone) != 1 or len(arrived) != 1:
+        return None
+    retired, = gone
+    new, = arrived
+    if (not actors.get(retired, {}).get("follower") or new["id"] in entry or not 0 < new["tick"] <= row["ticks"]
+            or after != [k for k in entry if k != retired] + [new["id"]]):
+        return None
+    slot = entry.index(recorded)
+    owner = after[slot]
+    if (slot+1 >= min(len(entry), len(row["fighters"])) or owner != entry[slot+1]
+            or not row["finalRoster"][-1].get("follower") or owner not in actors or actors[owner].get("follower")
+            or [k for k, v in bounties.items() if v == award["amount"]] != [owner]):
+        return None
+    fighter = row["fighters"][slot+1]
+    if (fighter["id"] != owner or fighter["sym"] != actors[owner]["symbol"]
+            or fighter["result"].get("_battleKills", 0) < sum(x["amount"] == award["amount"] for x in row["credits"])):
+        return None
+    return dict(wave=row["wave"], label=recorded, slot=slot+1, owner=owner, amount=award["amount"],
+                departed=retired, recruited=new["id"], replacement_tick=new["tick"])
+
+
 def preparation(c, key, row, limit, cores):
     """Never allow a payout from a later spin to fund a current decision."""
     units = {u["id"]: u for u in row["openRoster"]}

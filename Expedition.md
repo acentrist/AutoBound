@@ -32,6 +32,12 @@ The private clock feeds combat updates of 1/60 second. The game tracks its own e
 
 W5, 15, 25 and later waves ending in 5 are Judgements. Every tenth wave is a boss. W100 and every 50 thereafter are gatekeepers. Both Judgement and boss defeats are terminal. Gate Recovery can heal earlier damage on a win. The shield can absorb a loss. Base HP is sampled at update boundaries, at settlement and around the reward callback. Ally deaths and hurt callbacks measure different events.
 
+### Bounty attribution
+
+Earlier captures label a battle credit by looking up the source's current position in the original entry list. A follower replacement can shift a paid fighter one place left during combat. On W89 of Endurance 6101, follower 1138 left and 1385 joined at tick 923. The label for slot 9 was follower 1323. Warrior 1366 moved from position 10 to 9, had the only +5 Bounty and recorded a kill.
+
+The audit keeps the raw event and reports each inferred match in `audit.compacted_bounties`. This requires one observed replacement, the exact order after removing the old follower and appending the new one, a follower label at the shifted slot, one possible owner of that amount, a matching admission identity and enough kills to cover the payments. A second candidate or an unrelated change fails the check. The recorded amount, order of credits and final Gold must still match exactly.
+
 ## How the policy changes targets
 
 The [policy](Expedition/20_policy.lua) ranks the existing units each time. For the Hammer family its decisions are state dependent. These rows describe its priority order, so a new gap can move the team back to an earlier row.

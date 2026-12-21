@@ -20,6 +20,34 @@ def review(records, catalog):
 
 
 class FirstTrip(unittest.TestCase):
+    def test_credit_at_compacted_index_requires_unique_observed_owner(self):
+        veteran = dict(id=1138, follower=True)
+        second = dict(id=1323, follower=True)
+        warrior = dict(id=1366, symbol="W", traits=[dict(id="31", value="+5")])
+        new = dict(id=1385, follower=True)
+        award = dict(amount=5, owner=1323)
+        r = dict(wave=89, field=[veteran,second,warrior], entryIds=[1138,1323,1366],
+                 finalRoster=[second,warrior,new], ticks=1055, credits=[award],
+                 combat=dict(followers=[dict(new, initial=False, tick=923)]),
+                 fighters=[veteran,second,dict(id=1366,sym="W",result=dict(_battleKills=1))])
+        def check(row=r, payment=award, amounts=None):
+            return ledger.compacted_bounty(row, payment, amounts or {1366:5})
+        match = check()
+        self.assertEqual((match["label"],match["owner"],match["departed"]),(1323,1366,1138))
+        self.assertEqual(award["owner"],1323)
+        self.assertIsNone(check(payment=dict(award,amount=9)))
+        self.assertIsNone(check(amounts={1366:5, 999:5}))
+        self.assertIsNone(check(payment=dict(award,owner=1138)))
+        self.assertIsNone(check(dict(r, entryIds=[])))
+        self.assertIsNone(check(dict(r, finalRoster=[warrior,second,new])))
+        self.assertIsNone(check(dict(r, credits=[award,award])))
+        self.assertIsNone(check(dict(r, combat=dict(followers=[]))))
+        self.assertIsNone(check(dict(r, ticks=920)))
+        self.assertIsNone(check(dict(r, fighters=r["fighters"][:-1])))
+        self.assertIsNone(check(dict(r, entryIds=[1138,1323,1323,1366])))
+        self.assertIsNone(check(dict(r, fighters=[veteran,second,dict(id=1366,sym="W",result={})])))
+        self.assertIsNone(check(dict(r, fighters=[veteran,second,dict(id=1366,sym="A",result=dict(_battleKills=1))])))
+
     def test_stone_promotion_affects_slots_before_the_next_grant(self):
         from unittest.mock import patch
         import expedition_ledger
