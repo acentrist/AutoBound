@@ -1,0 +1,114 @@
+"""Check the evidence in the local Stage 1 package without starting Steam."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import os
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+
+import campaign_report as campaign
+from expedition import HERE, digest, require
+import expedition_store as store
+import policy_replay
+
+HISTORICAL = {"test_database.OfflineIndex", "test_mechanics.Evidence"}
+AGGREGATES = ("campaigns.json", "Results.md", "attempts.csv", "milestones.csv", "longest.csv", "gates.csv")
+POLICIES = {"hammer", "keep", "absorb", "seek", "seekkeep", "seekabsorb"}
+
+
+def individual(suite):
+    for item in suite:
+        if isinstance(item, unittest.TestSuite):
+            yield from individual(item)
+        else:
+            yield item
+
+
+def tests(require_history=False):
+    """Use every available fixture, and name every test class that needs additional data."""
+    suite = unittest.defaultTestLoader.discover(str(HERE))
+    historical = os.getenv("AUTOBOUND_MECHANICS") or any((HERE / "output").glob("mechanics-*/manifest.json"))
+    available = unittest.TestSuite()
+    absent = Counter()
+    for test in individual(suite):
+        name = test.id().rsplit(".",1)[0]
+        if not historical and name in HISTORICAL:
+            absent[name] += 1
+        else:
+            available.addTest(test)
+    for name,count in absent.items():
+        print(f"Absent historical mechanics fixture for {name} ({count} tests excluded)", flush=True)
+    result = unittest.TextTestRunner(verbosity=1).run(available)
+    require(result.wasSuccessful(), "An available test failed")
+    require(not require_history or not absent, "The historical mechanics fixture was required")
+    return dict(executed=result.testsRun-len(result.skipped), skipped=len(result.skipped), unavailable=dict(absent))
+
+
+def audit(root, library=None):
+    """Rebuild every derived aggregate in a separate directory and compare bytes."""
+    reports, totals, decisions = [], Counter(), Counter()
+    folders = sorted(p for p in root.glob("expedition-*-*") if p.is_dir())
+    require(folders, "Missing expedition archives")
+    with tempfile.TemporaryDirectory() as scratch:
+        copy = Path(scratch)
+        for archive in folders:
+            shutil.copytree(archive, copy / archive.name)
+            report = store.load(archive / "report.json")
+            checks = sum(x["audit"]["checks"] for x in report["runs"])
+            failed = sum(x["audit"]["failed"] for x in report["runs"])
+            require(not failed, "Audit discrepancy in " + archive.name)
+            totals.update(checks=checks, failed=failed, archives=1)
+            row = dict(archive=archive.name, stream=report["stream"], checks=checks)
+            eligible = [x for x in report["runs"] if x["config"]["policy"] in POLICIES]
+            n = sum(x["waves"] for x in eligible)
+            if n and library:
+                seen = policy_replay.verify(archive, library)
+                require(seen["waves"] == n, "Incomplete policy replay")
+                row["replayed"] = seen
+                decisions.update(seen)
+            totals.update(eligible_waves=n)
+            reports.append(row)
+        data = campaign.build(copy)
+        outputs = {}
+        for name in AGGREGATES:
+            if name == "gates.csv" and not (copy / name).exists() and not (root / name).exists():
+                continue
+            require((root / name).read_bytes() == (copy / name).read_bytes(), "Output drift in " + name)
+            outputs[name] = digest(copy / name)
+    totals.update({k:data[k] for k in ("waves","starts","clears","perfect","unresolved")})
+    require(not library or totals["eligible_waves"] == decisions["waves"], "Missed a policy replay")
+    return dict(build=data["build"], totals=dict(totals), selected=data["selected"], outputs=outputs,
+                lua=digest(library) if library else None, decisions=dict(decisions), archives=reports)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=campaign.ROOT)
+    parser.add_argument("--library", type=Path, default=Path(os.getenv("AUTOBOUND_LUA",policy_replay.LIBRARY)))
+    parser.add_argument("--require-lua", action="store_true")
+    parser.add_argument("--require-history", action="store_true")
+    parser.add_argument("--require-perfect", action="store_true")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    library = args.library if args.library.is_file() else None
+    if library:
+        os.environ["AUTOBOUND_LUA"] = str(library)
+    else:
+        require(not args.require_lua, "The matching LuaJIT DLL is required")
+        print("Lua decisions cannot be replayed without the local matching lua51.dll")
+    test_result = tests(args.require_history)
+    result = audit(args.root, library)
+    result["tests"] = test_result
+    print("Verified archives", result["totals"])
+    if result["decisions"]:
+        print("Decisions checked in LuaJIT", result["decisions"])
+    require(not args.require_perfect or result["totals"]["perfect"], "No flawless W1000 completion")
+    if args.output:
+        store.write(args.output, result)
+
+
+if __name__ == "__main__":
+    main()
