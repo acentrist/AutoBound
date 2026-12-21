@@ -60,3 +60,22 @@ class EnduranceTiming(unittest.TestCase):
             model.for_panel([path, path], "27477013")
         path.cfg["label"] = 6102
         self.assertIsNone(model.for_panel([path], "27477013"))
+
+    def test_entry_estimate_uses_only_four_actors_and_enemy_hp(self):
+        last = dict(wave=1200, win=True, entry=4, duration=431.902, max_hp=1.9416835562921397e22,
+                    follower_attack=529356726045)
+        estimate = model.given_entry(self.plan["gates"], self.plan["clock"], last)
+        self.assertAlmostEqual(estimate, 433.95, places=2)
+        for changed in (dict(duration=400), dict(ticks=999, win=False),
+                        dict(max_hp=last["max_hp"]*2, follower_attack=last["follower_attack"]*2)):
+            self.assertEqual(model.given_entry(self.plan["gates"], self.plan["clock"], dict(last, **changed)),
+                             estimate)
+        for missing in (dict(entry=3), dict(follower_attack=0), dict(max_hp=None)):
+            self.assertIsNone(model.given_entry(self.plan["gates"], self.plan["clock"], dict(last, **missing)))
+        rows = self.gates + [dict(last, wave=w) for w in range(750, 1350, 50)]
+        rows[-1].update(win=False)
+        result = model.compare(rows, self.plan, 1300)
+        self.assertEqual(result["matched_later"], 1)
+        self.assertAlmostEqual(result["entry_later_median"], estimate-last["duration"])
+        self.assertIsNone(result["rows"][11]["entry_error"])
+        self.assertIsNone(result["rows"][12]["entry_estimate"])

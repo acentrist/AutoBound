@@ -16,6 +16,8 @@ Count an entry when its run starts. Include defeats, unresolved starts and unfun
 
 The [W700 specification](../config/gate700.json) fixes the original [four-gate calculation](../autobound/reports/gate_forecast.py) on Endurance 6101 before its W750 encounter. Use only W550, W600, W650 and W700. Compare W750 and every subsequent won gate through W1700 with the same frozen estimate. Preserve missing observations and stop reasons. Do not fit later measurements back into the estimate.
 
+After W1200, add an independent comparison using the [observed field](../autobound/reports/endurance_timing.py). Let A(t) be the integral of the overtime multiplier up to battle second t. For each of the same four calibration gates compute A(t) times summed follower attack divided by enemy maximum HP. Take the median. Multiply it by enemy maximum HP divided by summed follower attack on the gate of interest and invert A. The actual opponent and attack values are required. The estimate is unavailable for fewer than four followers. Compare median absolute errors on the same observed wins from W1250 onward. Treat W750–1200 as exploratory for this comparison. Keep the W700 forecast and its original sample separate.
+
 The replenished attack model projects W1000 at 361.6 battle seconds and W1200 at 423.0 seconds. The first forecast above the overtime ceiling is W1200. The first over the one-million-update budget is W1600, assuming a steady 0.95/60 seconds per update. Hit stops, recruit age, type, contact and host selection can change the measured duration. These estimates apply to a single enemy. They predict neither the cost of intermediate battles nor survival.
 
 ### Opening result
