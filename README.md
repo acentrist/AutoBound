@@ -10,6 +10,8 @@ The earlier [strategy guide](Strategy.md) covers supplied formations, control ti
 
 The [Vanguard guide](Vanguard.md) covers all 155 measured character forms, restricted two-donor promotion search, the fixed-resource calculator and the short roster refresh. Use this to inspect a field or refresh after an update.
 
+The [practice guide](Practice.md) covers the local game adapter, temporary loader, transaction journal and save isolation. These sessions use the active machine and unlocks. All results remain separate from verified expeditions.
+
 ## Reproduce the included strategy evidence
 
 The [five-study package](output/stage1-27477013/outlook-27477013-de8b9ce659d5/guide.md) includes compressed inputs, matching catalogs, JSON, CSV and local reports. Run from the project root with Python 3.11 or newer. No game launch or third-party Python package is needed.

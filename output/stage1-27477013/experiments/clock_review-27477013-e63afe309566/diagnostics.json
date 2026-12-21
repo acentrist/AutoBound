@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "study": "clock_review",
+  "build": "27477013",
+  "revision": "08ee15261bb887c40503da8d9cb633b0da2cbe7d",
+  "game": {
+    "catalog_sha256": "5c20cc3a177090334582557905ff9875dd970e59214cbfd3efc9db189c79b8e8",
+    "hotfix": 0,
+    "love": "11.5",
+    "luajit": "LuaJIT 2.1.1700008891",
+    "schema": 2,
+    "stage": 1,
+    "version": "1.0.5"
+  },
+  "program": "dd87030a1f223aa5ddbb7f86850e826532513a567ff1d1c0a4a30d97ce96a4a6",
+  "stream": "e63afe309566456b2c1fe60c104ca885283bc3b77f488238cc48f21df9b23898",
+  "eligible_for_clear": false,
+  "rejected_panel": "keep:947:151,keep:947:151,absorb:947:151",
+  "violations": [
+    {
+      "run": 1,
+      "wave": 7,
+      "ticks": 585,
+      "duration": 9.199166666666583,
+      "difference_in_updates": -4.0
+    },
+    {
+      "run": 1,
+      "wave": 10,
+      "ticks": 651,
+      "duration": 10.24416666666657,
+      "difference_in_updates": -4.0
+    }
+  ],
+  "outcomes": [
+    {
+      "attempt": "clock_review-27477013-e63afe309566/1",
+      "policy": "keep",
+      "label": 947,
+      "goal": 151,
+      "through": 145,
+      "perfect_151": false,
+      "first_problem": 132,
+      "seraph": 18,
+      "first_D_order": null,
+      "overlord": null,
+      "first_recruit": null,
+      "four_archers_with_earthquake": null,
+      "four_archers_with_both": null,
+      "end_dual_archers": 0,
+      "end_followers": 0,
+      "wait_for_earthquake": 119,
+      "longest_wait": 119,
+      "switches_before_recruit": 2,
+      "stun_spent": 10,
+      "stun_to_archer": 0,
+      "stun_new_archer": 0,
+      "stun_to_seraph": 9,
+      "stun_capped": 4,
+      "status": "defeat",
+      "waves": 145,
+      "hp": 0,
+      "decision": null,
+      "checks": 120170
+    },
+    {
+      "attempt": "clock_review-27477013-e63afe309566/2",
+      "policy": "keep",
+      "label": 947,
+      "goal": 151,
+      "through": 147,
+      "perfect_151": false,
+      "first_problem": 146,
+      "seraph": 29,
+      "first_D_order": null,
+      "overlord": null,
+      "first_recruit": null,
+      "four_archers_with_earthquake": null,
+      "four_archers_with_both": null,
+      "end_dual_archers": 0,
+      "end_followers": 0,
+      "wait_for_earthquake": 114,
+      "longest_wait": 114,
+      "switches_before_recruit": 2,
+      "stun_spent": 2,
+      "stun_to_archer": 0,
+      "stun_new_archer": 0,
+      "stun_to_seraph": 1,
+      "stun_capped": 0,
+      "status": "defeat",
+      "waves": 147,
+      "hp": 0,
+      "decision": null,
+      "checks": 118357
+    },
+    {
+      "attempt": "clock_review-27477013-e63afe309566/3",
+      "policy": "absorb",
+      "label": 947,
+      "goal": 151,
+      "through": 149,
+      "perfect_151": false,
+      "first_problem": 146,
+      "seraph": 29,
+      "first_D_order": null,
+      "overlord": null,
+      "first_recruit": null,
+      "four_archers_with_earthquake": null,
+      "four_archers_with_both": null,
+      "end_dual_archers": 0,
+      "end_followers": 0,
+      "wait_for_earthquake": 116,
+      "longest_wait": 116,
+      "switches_before_recruit": 2,
+      "stun_spent": 2,
+      "stun_to_archer": 0,
+      "stun_new_archer": 0,
+      "stun_to_seraph": 1,
+      "stun_capped": 0,
+      "status": "defeat",
+      "waves": 149,
+      "hp": -1,
+      "decision": null,
+      "checks": 120180
+    }
+  ],
+  "pairs": [
+    {
+      "left": "clock_review-27477013-e63afe309566/1",
+      "right": "clock_review-27477013-e63afe309566/2",
+      "policy": [
+        "keep",
+        "keep"
+      ],
+      "label": 947,
+      "matched": false,
+      "status": "prefix_mismatch",
+      "first_difference": 1
+    },
+    {
+      "left": "clock_review-27477013-e63afe309566/1",
+      "right": "clock_review-27477013-e63afe309566/3",
+      "policy": [
+        "keep",
+        "absorb"
+      ],
+      "label": 947,
+      "matched": false,
+      "status": "prefix_mismatch",
+      "first_difference": 1
+    },
+    {
+      "left": "clock_review-27477013-e63afe309566/2",
+      "right": "clock_review-27477013-e63afe309566/3",
+      "policy": [
+        "keep",
+        "absorb"
+      ],
+      "label": 947,
+      "matched": false,
+      "status": "prefix_mismatch",
+      "first_difference": 147
+    }
+  ]
+}

@@ -21,7 +21,8 @@ INPUTS = (
 
 
 def inputs_for(name):
-    extra = {"sprint": ("mods/waves.jsonl",), "practice": ("mods/practice.jsonl",)}
+    extra = {"sprint": ("mods/waves.jsonl",), "practice": ("mods/practice.jsonl",),
+             "clock_review": ("mods/waves.jsonl",)}
     return INPUTS + extra.get(name, ())
 
 

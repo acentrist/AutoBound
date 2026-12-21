@@ -30,6 +30,8 @@ Require the same build, profile, options, public label, collector, every recorde
 
 Compare the decision wave through the next gatekeeper and following ordinary wave. The W151 cutoff can censor a late decision. Record the levels gained, first base loss, wins, deaths, hits on paid fighters, control gaps, kills, new followers and their share of effective damage. A survivor in one arm cannot prove the other would have failed.
 
+The [three 947 starts](output/stage1-27477013/experiments/clock_review-27477013-e63afe309566/diagnostics.json) ended at W145, W147 and W149. None acquired Overlord or reached the decision. The first control also had two winning encounters at W7 and W10 whose reported duration was four update intervals short. The reason is unknown. All three remain together in the diagnostic archive, excluded from verified campaigns. The normal validator still rejects both clock discrepancies. The second and third starts agreed through W146, then diverged even though neither had made a transfer. The fallback label is Seek 3109, the first eligible arm of the original opening panel.
+
 ## Full roster opening
 
 The independent [Vanguard schedule](vanguard.json) fixes the complete W151 collector, including the versioned roster, before any of the three policies see these ten labels. The 25-wave pilot uses the earlier development labels 137, 563 and 947. Keep the pilot separate. A shorter campaign, a technical failure or a later policy revision cannot replace a declared result.

@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "study": "practice",
+  "build": "27477013",
+  "revision": "2ce268401a54a9501eeb77f9a004d634fa067bf0",
+  "game": {
+    "catalog_sha256": "1326a69aeb238f9724fee22654fb40925eeb6438aaff228f30a75ce9825d7575",
+    "hotfix": 0,
+    "love": "11.5",
+    "luajit": "LuaJIT 2.1.1700008891",
+    "schema": 2,
+    "stage": 1,
+    "version": "1.0.5"
+  },
+  "program": "dc5cf2c9eea412451b1a83cce130c46fbb044f80005b0c904d60eb64f47aebab",
+  "stream": "a44f929ab2852f1015816a5b74911d1a9b10225289cf30367e69ff813ffb6657",
+  "eligible_for_clear": false,
+  "record": {
+    "actions": 157,
+    "elapsed": 9.6021531,
+    "entries": 430,
+    "frames": 491,
+    "isolated": true,
+    "journal": "9ed49b37c2ce7859847694f7f34a0f8a905bb3b2c61b256125ffc6d05043ba0e",
+    "profile": {
+      "difficulty": 3,
+      "essence": 2,
+      "gold": 550,
+      "hp": 7,
+      "items": 8,
+      "machine": "nudge",
+      "map": 1143602533,
+      "prism": true,
+      "redraws": 2,
+      "slots": 8,
+      "stage": 1
+    },
+    "reason": "defeat",
+    "steps": 90,
+    "suppressed": {
+      "achievement": 15014,
+      "checkpoint": 56,
+      "checkpointTick": 14817,
+      "filesystem": 2,
+      "record": 10,
+      "report": 29886,
+      "save": 10
+    },
+    "updates": 14851,
+    "waves": 25
+  },
+  "verification": {
+    "accepted": {
+      "hire_open": 3,
+      "hire_pick": 3,
+      "shop_open": 15,
+      "shop_close": 15,
+      "spin": 39,
+      "nudge": 14,
+      "battle": 15,
+      "core_reroll": 5,
+      "core_select": 3,
+      "intake": 24,
+      "promote": 3,
+      "stone": 2,
+      "stone_spin": 2,
+      "shop_reroll": 7,
+      "shop_buy": 5,
+      "awaken": 1,
+      "core_skip": 1
+    },
+    "stale": 0,
+    "unresolved": 0,
+    "completed": 15,
+    "wins": 14,
+    "hp_lost": 7,
+    "shield_used": false,
+    "waves": [
+      {
+        "coins": 639,
+        "essence": 3,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 1,
+        "duration": 6.15916666666662,
+        "deaths": 0
+      },
+      {
+        "coins": 568,
+        "essence": 4,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 2,
+        "duration": 6.206666666666619,
+        "deaths": 0
+      },
+      {
+        "coins": 655,
+        "essence": 5,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 3,
+        "duration": 7.536666666666603,
+        "deaths": 0
+      },
+      {
+        "coins": 752,
+        "essence": 8,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 4,
+        "duration": 8.138333333333263,
+        "deaths": 0
+      },
+      {
+        "coins": 576,
+        "essence": 7,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 5,
+        "duration": 10.84583333333323,
+        "deaths": 0
+      },
+      {
+        "coins": 662,
+        "essence": 8,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 6,
+        "duration": 8.787499999999921,
+        "deaths": 0
+      },
+      {
+        "coins": 529,
+        "essence": 5,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 7,
+        "duration": 11.384166666666557,
+        "deaths": 2
+      },
+      {
+        "coins": 599,
+        "essence": 6,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 8,
+        "duration": 11.827499999999885,
+        "deaths": 1
+      },
+      {
+        "coins": 572,
+        "essence": 2,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 9,
+        "duration": 11.811666666666552,
+        "deaths": 0
+      },
+      {
+        "coins": 647,
+        "essence": 8,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 10,
+        "duration": 16.561666666666497,
+        "deaths": 1
+      },
+      {
+        "coins": 564,
+        "essence": 3,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 11,
+        "duration": 11.336666666666558,
+        "deaths": 2
+      },
+      {
+        "coins": 635,
+        "essence": 4,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 12,
+        "duration": 14.17083333333319,
+        "deaths": 3
+      },
+      {
+        "coins": 548,
+        "essence": 7,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 13,
+        "duration": 11.510833333333222,
+        "deaths": 3
+      },
+      {
+        "coins": 611,
+        "essence": 3,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 14,
+        "duration": 11.859166666666551,
+        "deaths": 3
+      },
+      {
+        "coins": 421,
+        "essence": 1,
+        "hp": 0,
+        "terminal": true,
+        "victory": false,
+        "wave": 15,
+        "duration": 15.690833333333172,
+        "deaths": 5
+      }
+    ]
+  }
+}

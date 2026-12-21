@@ -473,7 +473,8 @@ def fixed_clock(row):
                 f"Battle clock drift on W{row['wave']}")
 
 
-def inspect(folder, *, allow_unresolved=False, quiet=False):
+def review_stream(folder, observe_clock):
+    """Parse a whole capture. Only inspect() can create an expedition report."""
     stage = Path(folder) / "capture"
     mods = stage / "mods"
     files = parse_line((stage / "files.json").read_text(encoding="utf-8"))
@@ -505,7 +506,7 @@ def inspect(folder, *, allow_unresolved=False, quiet=False):
             require(value["options"]["battleLimit"] == files["battle_limit"], "Changed battle limit")
             active = Review(index, value, catalog, reference)
         elif kind == "wave":
-            fixed_clock(value)
+            observe_clock(index, value)
             active.wave(value)
         elif kind == "first_hit":
             require(active.signal is None and not active.first_hit and value["wave"] == len(active.rows)+1
@@ -534,6 +535,12 @@ def inspect(folder, *, allow_unresolved=False, quiet=False):
             and (aborted or len(expected) == len(summaries)) and len(summaries) == len(results["data"]), "Incomplete panel")
     report = dict(schema=2, build=files["build"], revision=files["revision"], not_started=expected[len(summaries):],
                   game=meta["data"], program=files["combined.lua"], stream=digest(path), runs=summaries)
+    return report, waves, aborted
+
+
+def inspect(folder, *, allow_unresolved=False, quiet=False):
+    report, waves, aborted = review_stream(folder, lambda _, row: fixed_clock(row))
+    summaries = report["runs"]
     with (Path(folder) / "waves.csv").open("w", encoding="utf-8", newline="") as file:
         out = csv.DictWriter(file, fieldnames=list(waves[0]) if waves else ["run", "wave"], lineterminator="\n")
         out.writeheader()
