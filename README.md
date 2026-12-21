@@ -10,7 +10,7 @@ The earlier [strategy guide](Strategy.md) covers supplied formations, control ti
 
 The [Vanguard guide](Vanguard.md) covers all 155 measured character forms, restricted two-donor promotion search, the fixed-resource calculator and the short roster refresh. Use this to inspect a field or refresh after an update.
 
-The [practice guide](Practice.md) covers the local game adapter, temporary loader, transaction journal and save isolation. These sessions use the active machine and unlocks. All results remain separate from verified expeditions.
+The [practice guide](Practice.md) covers the local game adapter, temporary loader, transaction journal and save isolation. On the active Nudge profile the callback driver won W1–151 at 7 HP and settled 3,908 requests. These sessions use the active machine and unlocks. All results remain separate from verified expeditions and native input tests.
 
 ## Reproduce the included strategy evidence
 

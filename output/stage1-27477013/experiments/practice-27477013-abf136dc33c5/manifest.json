@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "study": "practice",
+  "build": "27477013",
+  "stream": "abf136dc33c5a9de5c2774ecb68089fd1247c596b4d64b21f48f0f1595272e0c",
+  "program": "7d5e5995db0a1f4b41d17373a6d9231fb712bceace8d6f63fe4afad508c9b729",
+  "inputs": {
+    "files.json": {
+      "sha256": "0e485165c4a53208c47d6f8bde2478dc93134cd1df8d3763ee4e4c71662c49a1",
+      "gzip": "5de4f7371f073f199bb355cd97203faa8446eeb6f41cc0c1c5c90dfb224e0752"
+    },
+    "mods/results.jsonl": {
+      "sha256": "abf136dc33c5a9de5c2774ecb68089fd1247c596b4d64b21f48f0f1595272e0c",
+      "gzip": "11a8bb8cda4b3f6f4f78297112dc25eb70bc68dfa582c6b0c041e3d83c1853f1"
+    },
+    "mods/tables.tsv": {
+      "sha256": "3e57c701c2c6f1f32e053886d46e31e1cf7b89278e5ca98510158bffbbe55b7c",
+      "gzip": "329f609a6b5d863a6e1080b742b058485fe526ab3276b857f8ec1b470324d2f1"
+    },
+    "mods/Catalog/observe.lua": {
+      "sha256": "7d5e5995db0a1f4b41d17373a6d9231fb712bceace8d6f63fe4afad508c9b729",
+      "gzip": "974483c1a1d51bc2a5b2c34a48346d1154aa020b72c61e0d55cdf0bd865a6ce4"
+    },
+    "mods/Catalog/lovely.toml": {
+      "sha256": "b27532b64836e027f1dbad307e6ff347e6c88183080a1f43c8c03a00b5ed6977",
+      "gzip": "cd7911fb3380fcd4112604fc5bec911a60752e1292ccb6b75fda9cb74d4b71da"
+    },
+    "mods/practice.jsonl": {
+      "sha256": "67ed50955482ac0e86d9b19c0c325c67142c8917d29ea2dd678843a6b6786bcc",
+      "gzip": "00a82c915a93fca817f75e321ab20269f1506f99392b087b3c1c723465d984e5"
+    }
+  },
+  "outputs": {
+    "practice.json": "fee5903b868875b1a4835df8a0c864290072ccda49fa60126abb224b3890e83e"
+  }
+}

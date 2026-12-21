@@ -1,0 +1,3629 @@
+{
+  "schema": 1,
+  "study": "practice",
+  "build": "27477013",
+  "revision": "c8cf34b93e4d52c1eafebc9ee000090157603c13",
+  "game": {
+    "catalog_sha256": "3e57c701c2c6f1f32e053886d46e31e1cf7b89278e5ca98510158bffbbe55b7c",
+    "hotfix": 0,
+    "love": "11.5",
+    "luajit": "LuaJIT 2.1.1700008891",
+    "schema": 2,
+    "stage": 1,
+    "version": "1.0.5"
+  },
+  "program": "7d5e5995db0a1f4b41d17373a6d9231fb712bceace8d6f63fe4afad508c9b729",
+  "stream": "abf136dc33c5a9de5c2774ecb68089fd1247c596b4d64b21f48f0f1595272e0c",
+  "eligible_for_clear": false,
+  "record": {
+    "actions": 3908,
+    "admission": 1,
+    "elapsed": 242.2321853,
+    "entries": 9461,
+    "frames": 7156,
+    "isolated": true,
+    "journal": "67ed50955482ac0e86d9b19c0c325c67142c8917d29ea2dd678843a6b6786bcc",
+    "policy": "vanguardpivot",
+    "profile": {
+      "difficulty": 3,
+      "essence": 2,
+      "gold": 550,
+      "hp": 7,
+      "items": 8,
+      "machine": "nudge",
+      "map": 138973773,
+      "prism": true,
+      "redraws": 2,
+      "slots": 8,
+      "stage": 1
+    },
+    "reason": "horizon",
+    "steps": 90,
+    "suppressed": {
+      "achievement": 282547,
+      "checkpoint": 631,
+      "checkpointTick": 276443,
+      "filesystem": 4,
+      "record": 237,
+      "report": 562285,
+      "save": 126
+    },
+    "updates": 276601,
+    "waves": 151
+  },
+  "verification": {
+    "accepted": {
+      "hire_open": 3,
+      "hire_pick": 3,
+      "shop_open": 151,
+      "shop_close": 151,
+      "spin": 457,
+      "nudge": 137,
+      "battle": 151,
+      "stone": 23,
+      "stone_spin": 23,
+      "core_select": 9,
+      "intake": 2433,
+      "promote": 32,
+      "core_reroll": 127,
+      "shop_buy": 22,
+      "core_skip": 29,
+      "awaken": 8,
+      "shop_reroll": 131,
+      "omen": 2,
+      "door": 12,
+      "core_defer": 1,
+      "core_confirm": 1,
+      "core_discard": 1,
+      "core_resume": 1
+    },
+    "stale": 0,
+    "unresolved": 0,
+    "completed": 151,
+    "wins": 151,
+    "hp_lost": 0,
+    "shield_used": false,
+    "waves": [
+      {
+        "coins": 639,
+        "essence": 3,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 1,
+        "duration": 5.969166666666622,
+        "deaths": 0
+      },
+      {
+        "coins": 728,
+        "essence": 4,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 2,
+        "duration": 6.4758333333332825,
+        "deaths": 0
+      },
+      {
+        "coins": 607,
+        "essence": 8,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 3,
+        "duration": 5.525833333333294,
+        "deaths": 0
+      },
+      {
+        "coins": 696,
+        "essence": 9,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 4,
+        "duration": 6.428333333333283,
+        "deaths": 0
+      },
+      {
+        "coins": 571,
+        "essence": 6,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 5,
+        "duration": 10.259999999999904,
+        "deaths": 0
+      },
+      {
+        "coins": 658,
+        "essence": 7,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 6,
+        "duration": 7.869166666666599,
+        "deaths": 0
+      },
+      {
+        "coins": 533,
+        "essence": 8,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 7,
+        "duration": 9.547499999999912,
+        "deaths": 0
+      },
+      {
+        "coins": 609,
+        "essence": 3,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 8,
+        "duration": 9.024999999999919,
+        "deaths": 0
+      },
+      {
+        "coins": 695,
+        "essence": 4,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 9,
+        "duration": 9.088333333333251,
+        "deaths": 0
+      },
+      {
+        "coins": 618,
+        "essence": 10,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 10,
+        "duration": 11.764166666666553,
+        "deaths": 0
+      },
+      {
+        "coins": 704,
+        "essence": 10,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 11,
+        "duration": 8.755833333333255,
+        "deaths": 0
+      },
+      {
+        "coins": 530,
+        "essence": 11,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 12,
+        "duration": 8.597499999999924,
+        "deaths": 0
+      },
+      {
+        "coins": 665,
+        "essence": 2,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 13,
+        "duration": 9.99083333333324,
+        "deaths": 0
+      },
+      {
+        "coins": 540,
+        "essence": 3,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 14,
+        "duration": 10.323333333333236,
+        "deaths": 0
+      },
+      {
+        "coins": 615,
+        "essence": 7,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 15,
+        "duration": 10.402499999999902,
+        "deaths": 0
+      },
+      {
+        "coins": 698,
+        "essence": 6,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 16,
+        "duration": 9.088333333333251,
+        "deaths": 1
+      },
+      {
+        "coins": 655,
+        "essence": 4,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 17,
+        "duration": 9.68999999999991,
+        "deaths": 1
+      },
+      {
+        "coins": 691,
+        "essence": 8,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 18,
+        "duration": 9.468333333333247,
+        "deaths": 0
+      },
+      {
+        "coins": 784,
+        "essence": 5,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 19,
+        "duration": 8.549999999999924,
+        "deaths": 1
+      },
+      {
+        "coins": 713,
+        "essence": 13,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 20,
+        "duration": 12.60333333333321,
+        "deaths": 1
+      },
+      {
+        "coins": 759,
+        "essence": 9,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 21,
+        "duration": 9.23083333333325,
+        "deaths": 0
+      },
+      {
+        "coins": 609,
+        "essence": 11,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 22,
+        "duration": 10.149166666666572,
+        "deaths": 0
+      },
+      {
+        "coins": 801,
+        "essence": 5,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 23,
+        "duration": 9.864166666666575,
+        "deaths": 1
+      },
+      {
+        "coins": 526,
+        "essence": 12,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 24,
+        "duration": 9.927499999999908,
+        "deaths": 0
+      },
+      {
+        "coins": 794,
+        "essence": 18,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 25,
+        "duration": 12.223333333333214,
+        "deaths": 0
+      },
+      {
+        "coins": 680,
+        "essence": 16,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 26,
+        "duration": 8.565833333333257,
+        "deaths": 0
+      },
+      {
+        "coins": 555,
+        "essence": 15,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 27,
+        "duration": 9.895833333333242,
+        "deaths": 0
+      },
+      {
+        "coins": 640,
+        "essence": 14,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 28,
+        "duration": 10.149166666666572,
+        "deaths": 0
+      },
+      {
+        "coins": 722,
+        "essence": 12,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 29,
+        "duration": 12.840833333333206,
+        "deaths": 0
+      },
+      {
+        "coins": 703,
+        "essence": 16,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 30,
+        "duration": 14.439999999999854,
+        "deaths": 0
+      },
+      {
+        "coins": 577,
+        "essence": 9,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 31,
+        "duration": 10.671666666666566,
+        "deaths": 0
+      },
+      {
+        "coins": 551,
+        "essence": 15,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 32,
+        "duration": 10.608333333333233,
+        "deaths": 0
+      },
+      {
+        "coins": 637,
+        "essence": 13,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 33,
+        "duration": 8.67666666666659,
+        "deaths": 0
+      },
+      {
+        "coins": 563,
+        "essence": 17,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 34,
+        "duration": 9.262499999999916,
+        "deaths": 0
+      },
+      {
+        "coins": 537,
+        "essence": 17,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 35,
+        "duration": 11.067499999999894,
+        "deaths": 0
+      },
+      {
+        "coins": 615,
+        "essence": 18,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 36,
+        "duration": 6.9191666666666105,
+        "deaths": 0
+      },
+      {
+        "coins": 703,
+        "essence": 14,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 37,
+        "duration": 7.283333333333273,
+        "deaths": 0
+      },
+      {
+        "coins": 639,
+        "essence": 13,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 38,
+        "duration": 9.088333333333251,
+        "deaths": 0
+      },
+      {
+        "coins": 564,
+        "essence": 9,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 39,
+        "duration": 9.769166666666576,
+        "deaths": 0
+      },
+      {
+        "coins": 646,
+        "essence": 10,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 40,
+        "duration": 12.824999999999873,
+        "deaths": 0
+      },
+      {
+        "coins": 679,
+        "essence": 5,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 41,
+        "duration": 12.286666666666546,
+        "deaths": 0
+      },
+      {
+        "coins": 638,
+        "essence": 6,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 42,
+        "duration": 11.431666666666557,
+        "deaths": 0
+      },
+      {
+        "coins": 564,
+        "essence": 9,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 43,
+        "duration": 9.389166666666581,
+        "deaths": 0
+      },
+      {
+        "coins": 653,
+        "essence": 5,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 44,
+        "duration": 6.095833333333287,
+        "deaths": 0
+      },
+      {
+        "coins": 527,
+        "essence": 9,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 45,
+        "duration": 10.814166666666564,
+        "deaths": 0
+      },
+      {
+        "coins": 554,
+        "essence": 16,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 46,
+        "duration": 7.916666666666599,
+        "deaths": 0
+      },
+      {
+        "coins": 578,
+        "essence": 14,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 47,
+        "duration": 10.734999999999898,
+        "deaths": 0
+      },
+      {
+        "coins": 662,
+        "essence": 17,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 48,
+        "duration": 10.814166666666564,
+        "deaths": 0
+      },
+      {
+        "coins": 537,
+        "essence": 15,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 49,
+        "duration": 10.259999999999904,
+        "deaths": 0
+      },
+      {
+        "coins": 608,
+        "essence": 24,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 50,
+        "duration": 13.648333333333197,
+        "deaths": 0
+      },
+      {
+        "coins": 693,
+        "essence": 16,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 51,
+        "duration": 10.117499999999906,
+        "deaths": 0
+      },
+      {
+        "coins": 788,
+        "essence": 20,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 52,
+        "duration": 10.101666666666572,
+        "deaths": 0
+      },
+      {
+        "coins": 567,
+        "essence": 10,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 53,
+        "duration": 6.396666666666617,
+        "deaths": 0
+      },
+      {
+        "coins": 651,
+        "essence": 23,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 54,
+        "duration": 11.09916666666656,
+        "deaths": 0
+      },
+      {
+        "coins": 683,
+        "essence": 24,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 55,
+        "duration": 13.3158333333332,
+        "deaths": 0
+      },
+      {
+        "coins": 560,
+        "essence": 31,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 56,
+        "duration": 7.52083333333327,
+        "deaths": 0
+      },
+      {
+        "coins": 535,
+        "essence": 31,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 57,
+        "duration": 10.402499999999902,
+        "deaths": 0
+      },
+      {
+        "coins": 668,
+        "essence": 32,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 58,
+        "duration": 11.637499999999887,
+        "deaths": 0
+      },
+      {
+        "coins": 541,
+        "essence": 31,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 59,
+        "duration": 11.574166666666555,
+        "deaths": 0
+      },
+      {
+        "coins": 610,
+        "essence": 40,
+        "followers": {},
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 60,
+        "duration": 15.722499999999838,
+        "deaths": 0
+      },
+      {
+        "coins": 611,
+        "essence": 30,
+        "followers": [
+          {
+            "follower": true,
+            "id": 655,
+            "kind": "Charge Orc",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 656,
+            "kind": "Charge Orc",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 657,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 61,
+        "duration": 8.787499999999921,
+        "deaths": 0
+      },
+      {
+        "coins": 698,
+        "essence": 21,
+        "followers": [
+          {
+            "follower": true,
+            "id": 657,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 684,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 685,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 62,
+        "duration": 8.011666666666597,
+        "deaths": 0
+      },
+      {
+        "coins": 627,
+        "essence": 23,
+        "followers": [
+          {
+            "follower": true,
+            "id": 684,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 685,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 706,
+            "kind": "Warg Orc",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 63,
+        "duration": 6.095833333333287,
+        "deaths": 0
+      },
+      {
+        "coins": 553,
+        "essence": 30,
+        "followers": [
+          {
+            "follower": true,
+            "id": 685,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 727,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 728,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 64,
+        "duration": 8.898333333333253,
+        "deaths": 0
+      },
+      {
+        "coins": 663,
+        "essence": 31,
+        "followers": [
+          {
+            "follower": true,
+            "id": 727,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 728,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 749,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 65,
+        "duration": 10.133333333333239,
+        "deaths": 0
+      },
+      {
+        "coins": 649,
+        "essence": 41,
+        "followers": [
+          {
+            "follower": true,
+            "id": 727,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 728,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 749,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 66,
+        "duration": 9.452499999999914,
+        "deaths": 0
+      },
+      {
+        "coins": 688,
+        "essence": 40,
+        "followers": [
+          {
+            "follower": true,
+            "id": 727,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 728,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 749,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 67,
+        "duration": 6.079999999999954,
+        "deaths": 0
+      },
+      {
+        "coins": 618,
+        "essence": 42,
+        "followers": [
+          {
+            "follower": true,
+            "id": 727,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 728,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 749,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 68,
+        "duration": 5.430833333333295,
+        "deaths": 0
+      },
+      {
+        "coins": 702,
+        "essence": 44,
+        "followers": [
+          {
+            "follower": true,
+            "id": 749,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 830,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 831,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 69,
+        "duration": 10.687499999999899,
+        "deaths": 0
+      },
+      {
+        "coins": 682,
+        "essence": 56,
+        "followers": [
+          {
+            "follower": true,
+            "id": 749,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 830,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 831,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 70,
+        "duration": 14.77249999999985,
+        "deaths": 0
+      },
+      {
+        "coins": 1854,
+        "essence": 49,
+        "followers": [
+          {
+            "follower": true,
+            "id": 749,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 831,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 878,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 71,
+        "duration": 13.078333333333203,
+        "deaths": 0
+      },
+      {
+        "coins": 1020,
+        "essence": 51,
+        "followers": [
+          {
+            "follower": true,
+            "id": 749,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 831,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 878,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 72,
+        "duration": 8.961666666666586,
+        "deaths": 0
+      },
+      {
+        "coins": 766,
+        "essence": 54,
+        "followers": [
+          {
+            "follower": true,
+            "id": 749,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 831,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 878,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 73,
+        "duration": 9.357499999999915,
+        "deaths": 0
+      },
+      {
+        "coins": 655,
+        "essence": 59,
+        "followers": [
+          {
+            "follower": true,
+            "id": 749,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 831,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 878,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 74,
+        "duration": 6.048333333333288,
+        "deaths": 0
+      },
+      {
+        "coins": 638,
+        "essence": 62,
+        "followers": [
+          {
+            "follower": true,
+            "id": 831,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 878,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 962,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 75,
+        "duration": 12.064999999999882,
+        "deaths": 0
+      },
+      {
+        "coins": 726,
+        "essence": 69,
+        "followers": [
+          {
+            "follower": true,
+            "id": 831,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 878,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 962,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 76,
+        "duration": 7.394166666666605,
+        "deaths": 0
+      },
+      {
+        "coins": 663,
+        "essence": 63,
+        "followers": [
+          {
+            "follower": true,
+            "id": 831,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 878,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1007,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 77,
+        "duration": 7.726666666666601,
+        "deaths": 0
+      },
+      {
+        "coins": 541,
+        "essence": 66,
+        "followers": [
+          {
+            "follower": true,
+            "id": 831,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 878,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1007,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 78,
+        "duration": 6.554999999999948,
+        "deaths": 0
+      },
+      {
+        "coins": 619,
+        "essence": 67,
+        "followers": [
+          {
+            "follower": true,
+            "id": 831,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 878,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1007,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 79,
+        "duration": 6.66583333333328,
+        "deaths": 0
+      },
+      {
+        "coins": 541,
+        "essence": 74,
+        "followers": [
+          {
+            "follower": true,
+            "id": 831,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 878,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "boss": true,
+            "follower": true,
+            "id": 1073,
+            "kind": "Howl Orc",
+            "leaves": 90,
+            "tier": "boss"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 80,
+        "duration": 12.777499999999874,
+        "deaths": 0
+      },
+      {
+        "coins": 616,
+        "essence": 54,
+        "followers": [
+          {
+            "follower": true,
+            "id": 831,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 878,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "boss": true,
+            "follower": true,
+            "id": 1073,
+            "kind": "Howl Orc",
+            "leaves": 90,
+            "tier": "boss"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 81,
+        "duration": 10.054166666666573,
+        "deaths": 0
+      },
+      {
+        "coins": 700,
+        "essence": 58,
+        "followers": [
+          {
+            "follower": true,
+            "id": 831,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 878,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "boss": true,
+            "follower": true,
+            "id": 1073,
+            "kind": "Howl Orc",
+            "leaves": 90,
+            "tier": "boss"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 82,
+        "duration": 10.560833333333234,
+        "deaths": 0
+      },
+      {
+        "coins": 748,
+        "essence": 59,
+        "followers": [
+          {
+            "follower": true,
+            "id": 831,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 878,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "boss": true,
+            "follower": true,
+            "id": 1073,
+            "kind": "Howl Orc",
+            "leaves": 90,
+            "tier": "boss"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 83,
+        "duration": 6.681666666666613,
+        "deaths": 0
+      },
+      {
+        "coins": 621,
+        "essence": 70,
+        "followers": [
+          {
+            "follower": true,
+            "id": 878,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1163,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1164,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 84,
+        "duration": 12.20749999999988,
+        "deaths": 0
+      },
+      {
+        "coins": 569,
+        "essence": 73,
+        "followers": [
+          {
+            "follower": true,
+            "id": 878,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1163,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1164,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 85,
+        "duration": 11.74833333333322,
+        "deaths": 0
+      },
+      {
+        "coins": 567,
+        "essence": 66,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1163,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1164,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1203,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 86,
+        "duration": 12.239166666666547,
+        "deaths": 0
+      },
+      {
+        "coins": 565,
+        "essence": 66,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1164,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1203,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1220,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 87,
+        "duration": 12.413333333333211,
+        "deaths": 0
+      },
+      {
+        "coins": 648,
+        "essence": 67,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1203,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1220,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1241,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 88,
+        "duration": 12.444999999999878,
+        "deaths": 0
+      },
+      {
+        "coins": 660,
+        "essence": 69,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1203,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1220,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1241,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 89,
+        "duration": 8.486666666666592,
+        "deaths": 0
+      },
+      {
+        "coins": 553,
+        "essence": 78,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1220,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1241,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "boss": true,
+            "follower": true,
+            "id": 1278,
+            "kind": "Orc Arch Shaman",
+            "leaves": 100,
+            "tier": "boss"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 90,
+        "duration": 17.258333333333155,
+        "deaths": 0
+      },
+      {
+        "coins": 637,
+        "essence": 59,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1220,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1241,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "boss": true,
+            "follower": true,
+            "id": 1278,
+            "kind": "Orc Arch Shaman",
+            "leaves": 100,
+            "tier": "boss"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 91,
+        "duration": 11.44749999999989,
+        "deaths": 0
+      },
+      {
+        "coins": 563,
+        "essence": 64,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1220,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1241,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "boss": true,
+            "follower": true,
+            "id": 1278,
+            "kind": "Orc Arch Shaman",
+            "leaves": 100,
+            "tier": "boss"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 92,
+        "duration": 9.309999999999915,
+        "deaths": 0
+      },
+      {
+        "coins": 587,
+        "essence": 65,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1220,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1241,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "boss": true,
+            "follower": true,
+            "id": 1278,
+            "kind": "Orc Arch Shaman",
+            "leaves": 100,
+            "tier": "boss"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 93,
+        "duration": 10.734999999999898,
+        "deaths": 0
+      },
+      {
+        "coins": 673,
+        "essence": 72,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1220,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1241,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "boss": true,
+            "follower": true,
+            "id": 1278,
+            "kind": "Orc Arch Shaman",
+            "leaves": 100,
+            "tier": "boss"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 94,
+        "duration": 8.819166666666588,
+        "deaths": 0
+      },
+      {
+        "coins": 701,
+        "essence": 74,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1220,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "boss": true,
+            "follower": true,
+            "id": 1278,
+            "kind": "Orc Arch Shaman",
+            "leaves": 100,
+            "tier": "boss"
+          },
+          {
+            "follower": true,
+            "id": 1376,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 95,
+        "duration": 17.147499999999823,
+        "deaths": 0
+      },
+      {
+        "coins": 563,
+        "essence": 77,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1220,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "boss": true,
+            "follower": true,
+            "id": 1278,
+            "kind": "Orc Arch Shaman",
+            "leaves": 100,
+            "tier": "boss"
+          },
+          {
+            "follower": true,
+            "id": 1395,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 96,
+        "duration": 20.868333333333112,
+        "deaths": 1
+      },
+      {
+        "coins": 552,
+        "essence": 79,
+        "followers": [
+          {
+            "boss": true,
+            "follower": true,
+            "id": 1278,
+            "kind": "Orc Arch Shaman",
+            "leaves": 100,
+            "tier": "boss"
+          },
+          {
+            "follower": true,
+            "id": 1395,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 97,
+        "duration": 17.717499999999816,
+        "deaths": 1
+      },
+      {
+        "coins": 521,
+        "essence": 84,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1395,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 98,
+        "duration": 16.213333333333168,
+        "deaths": 0
+      },
+      {
+        "coins": 655,
+        "essence": 85,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1395,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 99,
+        "duration": 10.671666666666566,
+        "deaths": 0
+      },
+      {
+        "coins": 570,
+        "essence": 93,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1395,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 100,
+        "duration": 31.98333333333298,
+        "deaths": 0
+      },
+      {
+        "coins": 538,
+        "essence": 75,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1395,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 101,
+        "duration": 17.495833333333152,
+        "deaths": 0
+      },
+      {
+        "coins": 663,
+        "essence": 82,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1395,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 102,
+        "duration": 21.026666666666443,
+        "deaths": 0
+      },
+      {
+        "coins": 659,
+        "essence": 72,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1395,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 103,
+        "duration": 17.33749999999982,
+        "deaths": 2
+      },
+      {
+        "coins": 608,
+        "essence": 78,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1395,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 104,
+        "duration": 10.576666666666567,
+        "deaths": 0
+      },
+      {
+        "coins": 545,
+        "essence": 81,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1395,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 105,
+        "duration": 16.4191666666665,
+        "deaths": 2
+      },
+      {
+        "coins": 730,
+        "essence": 84,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1395,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 106,
+        "duration": 10.354999999999903,
+        "deaths": 0
+      },
+      {
+        "coins": 589,
+        "essence": 93,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1395,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 107,
+        "duration": 18.93666666666647,
+        "deaths": 2
+      },
+      {
+        "coins": 723,
+        "essence": 96,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1395,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 108,
+        "duration": 10.5449999999999,
+        "deaths": 0
+      },
+      {
+        "coins": 593,
+        "essence": 94,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1395,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 109,
+        "duration": 14.582499999999852,
+        "deaths": 0
+      },
+      {
+        "coins": 668,
+        "essence": 101,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1395,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 110,
+        "duration": 21.675833333333102,
+        "deaths": 0
+      },
+      {
+        "coins": 3045,
+        "essence": 93,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1395,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 111,
+        "duration": 7.694999999999935,
+        "deaths": 0
+      },
+      {
+        "coins": 2485,
+        "essence": 94,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1724,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 112,
+        "duration": 20.61499999999978,
+        "deaths": 0
+      },
+      {
+        "coins": 1675,
+        "essence": 96,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1724,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 113,
+        "duration": 21.390833333333106,
+        "deaths": 0
+      },
+      {
+        "coins": 705,
+        "essence": 103,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1724,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 114,
+        "duration": 15.041666666666513,
+        "deaths": 0
+      },
+      {
+        "coins": 574,
+        "essence": 106,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1724,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 115,
+        "duration": 16.466666666666498,
+        "deaths": 0
+      },
+      {
+        "coins": 710,
+        "essence": 109,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1724,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 116,
+        "duration": 8.660833333333256,
+        "deaths": 0
+      },
+      {
+        "coins": 578,
+        "essence": 99,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1724,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 117,
+        "duration": 16.909999999999826,
+        "deaths": 0
+      },
+      {
+        "coins": 769,
+        "essence": 100,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1724,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 118,
+        "duration": 14.344999999999855,
+        "deaths": 0
+      },
+      {
+        "coins": 543,
+        "essence": 109,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1724,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 119,
+        "duration": 11.241666666666559,
+        "deaths": 0
+      },
+      {
+        "coins": 558,
+        "essence": 115,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1724,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 120,
+        "duration": 30.225833333333,
+        "deaths": 0
+      },
+      {
+        "coins": 557,
+        "essence": 104,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1416,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1724,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 121,
+        "duration": 10.734999999999898,
+        "deaths": 0
+      },
+      {
+        "coins": 629,
+        "essence": 109,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1435,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1724,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1934,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 122,
+        "duration": 27.929999999999694,
+        "deaths": 1
+      },
+      {
+        "coins": 679,
+        "essence": 114,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1724,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1934,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1954,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 123,
+        "duration": 30.114999999999668,
+        "deaths": 0
+      },
+      {
+        "coins": 594,
+        "essence": 115,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1724,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1954,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1974,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 124,
+        "duration": 25.79249999999972,
+        "deaths": 0
+      },
+      {
+        "coins": 669,
+        "essence": 109,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1724,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1954,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 1974,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 125,
+        "duration": 36.43249999999959,
+        "deaths": 0
+      },
+      {
+        "coins": 581,
+        "essence": 110,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1974,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2003,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2004,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 126,
+        "duration": 38.07916666666624,
+        "deaths": 1
+      },
+      {
+        "coins": 660,
+        "essence": 109,
+        "followers": [
+          {
+            "follower": true,
+            "id": 1974,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2004,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2020,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 127,
+        "duration": 15.706666666666505,
+        "deaths": 0
+      },
+      {
+        "coins": 525,
+        "essence": 110,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2004,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2038,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2039,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 128,
+        "duration": 55.226666666666034,
+        "deaths": 0
+      },
+      {
+        "coins": 675,
+        "essence": 113,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2004,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2039,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2052,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 129,
+        "duration": 35.41916666666627,
+        "deaths": 0
+      },
+      {
+        "coins": 590,
+        "essence": 121,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2004,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2039,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2052,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 130,
+        "duration": 48.37083333333278,
+        "deaths": 0
+      },
+      {
+        "coins": 555,
+        "essence": 106,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2004,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2039,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2094,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2095,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 131,
+        "duration": 50.049166666666096,
+        "deaths": 0
+      },
+      {
+        "coins": 630,
+        "essence": 114,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2004,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2039,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2094,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2095,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 132,
+        "duration": 30.225833333333,
+        "deaths": 0
+      },
+      {
+        "coins": 520,
+        "essence": 121,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2004,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2039,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2094,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2137,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 133,
+        "duration": 33.31333333333296,
+        "deaths": 0
+      },
+      {
+        "coins": 642,
+        "essence": 114,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2004,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2039,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2094,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2137,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 134,
+        "duration": 39.060833333332894,
+        "deaths": 1
+      },
+      {
+        "coins": 557,
+        "essence": 119,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2004,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2039,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2176,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2177,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 135,
+        "duration": 47.721666666666124,
+        "deaths": 0
+      },
+      {
+        "coins": 682,
+        "essence": 122,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2004,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2039,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2176,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2177,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 136,
+        "duration": 33.56666666666629,
+        "deaths": 0
+      },
+      {
+        "coins": 597,
+        "essence": 122,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2004,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2039,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2177,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2217,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 137,
+        "duration": 38.98166666666623,
+        "deaths": 0
+      },
+      {
+        "coins": 722,
+        "essence": 123,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2004,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2039,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2217,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2227,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 138,
+        "duration": 73.94166666666581,
+        "deaths": 0
+      },
+      {
+        "coins": 562,
+        "essence": 127,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2004,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2039,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2217,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2227,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 139,
+        "duration": 34.184166666666286,
+        "deaths": 0
+      },
+      {
+        "coins": 527,
+        "essence": 133,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2004,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2039,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2217,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2227,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 140,
+        "duration": 39.15583333333289,
+        "deaths": 0
+      },
+      {
+        "coins": 627,
+        "essence": 113,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2227,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2283,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2284,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2285,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 141,
+        "duration": 61.05333333333263,
+        "deaths": 0
+      },
+      {
+        "coins": 627,
+        "essence": 123,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2227,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2284,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2285,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2307,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 142,
+        "duration": 30.114999999999668,
+        "deaths": 0
+      },
+      {
+        "coins": 542,
+        "essence": 113,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2227,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2284,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2285,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2307,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 143,
+        "duration": 24.066666666666407,
+        "deaths": 0
+      },
+      {
+        "coins": 557,
+        "essence": 114,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2227,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2285,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2346,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2347,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 144,
+        "duration": 60.53083333333264,
+        "deaths": 0
+      },
+      {
+        "coins": 682,
+        "essence": 118,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2227,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2285,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2346,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2347,
+            "kind": "Orc War Chief",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 145,
+        "duration": 40.34333333333288,
+        "deaths": 0
+      },
+      {
+        "coins": 547,
+        "essence": 121,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2227,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2346,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2387,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2388,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 146,
+        "duration": 63.91916666666593,
+        "deaths": 0
+      },
+      {
+        "coins": 537,
+        "essence": 122,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2227,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2346,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2387,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2388,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 147,
+        "duration": 54.624999999999375,
+        "deaths": 0
+      },
+      {
+        "coins": 605,
+        "essence": 125,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2227,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2346,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2387,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2388,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 148,
+        "duration": 17.03666666666649,
+        "deaths": 0
+      },
+      {
+        "coins": 655,
+        "essence": 127,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2227,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2346,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2387,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2388,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 149,
+        "duration": 50.12833333333276,
+        "deaths": 0
+      },
+      {
+        "coins": 570,
+        "essence": 136,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2227,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2346,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2387,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2388,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 150,
+        "duration": 82.7766666666657,
+        "deaths": 0
+      },
+      {
+        "coins": 720,
+        "essence": 114,
+        "followers": [
+          {
+            "follower": true,
+            "id": 2227,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2346,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2387,
+            "kind": "Orc Veteran",
+            "tier": "minion"
+          },
+          {
+            "follower": true,
+            "id": 2388,
+            "kind": "Orc Berserker",
+            "tier": "minion"
+          }
+        ],
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 151,
+        "duration": 29.402499999999677,
+        "deaths": 0
+      }
+    ]
+  }
+}
