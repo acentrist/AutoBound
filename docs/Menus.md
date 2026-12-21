@@ -32,6 +32,14 @@ Core rewards offer one extra hand through depth four and two from depth five. Ev
 
 After a selection, check the new offer or the actual currency. At depth `d`, Gold increases by `900 + 300 × d` or Essence increases by `6 + 2 × d`. A closed panel alone cannot confirm a reward. See the [door measurements](Mechanics.md) for the extra ordinary hand when the countdown reaches zero.
 
+### Uncertainty in fresh follower damage
+
+Let `h` and `a` be the offered enemy HP and attack factors. Let `low` be the lowest eligible attack factor in this hand. Model the work per kill as `h / (1 + f × (a/low − 1))`. The unknown fraction `f` ranges from zero for existing power to one for all power scaling with new recruits. At one half, sorting this cost amounts to sorting `h / (a + low)`.
+
+For any pair of offers, the ratio of their costs is a ratio of two positive linear functions of `f`. Its derivative has constant sign. The largest relative loss to any other offer is therefore at zero or one. For each card take the larger of its HP relative to the minimum HP and its HP/attack ratio relative to the minimum ratio. Subtract one to obtain its worst relative loss.
+
+On this build, the 64 ordered host pairs give 29 distinct HP and attack pairs. The [exact fraction test](../tests/policy/test_menus.py) checks all 4,060 sets of two or three distinct pairs against the Lua policy, both with and without all eight target cores. In 527 sets no single card minimizes both endpoint costs. The halfway choice minimizes worst relative loss in every set. The largest such loss across sets is 5%. Equal factor pairs use reward order and IDs. This bound concerns only that cost model. It makes no guarantee about damage taken, elapsed time, hit frequency, ranged resistance or the speed of recruiting replacements.
+
 ### Omen choices
 
 [Omen](../lua/policy/Menus/12_omen.lua) offers three possible bodies and grants one. Keep Prism and Legendary ahead of the lower grades. Among Prisms, prefer a missing W, a missing A, D for capacity through Overlord 3, W for Majesty, then D for Overlord 5. Count stored Prism D when assessing the shortage. A Legendary W supplies Earthquake.

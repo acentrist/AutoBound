@@ -5,6 +5,7 @@ import json
 import os
 import unittest
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 
 from autobound.policy import menus, nudge
@@ -505,6 +506,54 @@ class Decisions(unittest.TestCase):
         v.cards={{id="02",available=true,cost=1,level=0}}
         assert(not pcall(F.shop,v,{},c))
         """)
+
+    def test_late_door_worst_case(self):
+        """Compare every distinct two- and three-way tradeoff with the pure Lua decision."""
+        self.vm.execute("""
+        function weighDoors(cases)
+           local units={{owner="A09",imprints={{id="overlord",level=3}}}}
+           for i=1,4 do
+              units[#units+1]={follower=true}
+              units[#units+1]={symbol="A",grade="advanced",imprints={{id="blind",level=1},{id="earthquake",level=1}}}
+           end
+           for _,case in ipairs(cases)do
+              for _,held in ipairs({{},M.offers.targets})do
+                 local idx,complete,late=F.door(case.cards,150,units,held)
+                 assert(late and complete==(#held==8) and idx==case.best)
+              end
+           end
+        end
+        """)
+        hosts = menus.sources()["hosts"]
+        factors = {}
+        for body, gear in itertools.product(hosts, repeat=2):
+            stats = tuple(1 + sum(Fraction(str(hosts[k]["parameters"].get(stat, 0)))
+                                  for k in {body, gear}) for stat in ("hp", "atk"))
+            factors[stats] = dict(body=body, gear=gear)
+        self.assertEqual(len(factors), 29)
+        hands = []
+        tradeoffs, worst = 0, 0
+        for size in (2, 3):
+            for offer in itertools.combinations(sorted(factors), size):
+                # Ratios of two costs have constant derivative sign over 0 <= f <= 1.
+                # The largest relative loss to any alternative is at an endpoint.
+                low = min(a for h, a in offer)
+                inert = [h for h, a in offer]
+                fresh = [h/a for h, a in offer]
+                costs = [h/(low+a) for h, a in offer]
+                loss = [max(h/min(inert), r/min(fresh))-1 for h, r in zip(inert, fresh)]
+                best = costs.index(min(costs))
+                self.assertEqual(costs.count(costs[best]), 1)
+                self.assertEqual(loss[best], min(loss))
+                tradeoffs += min(loss) > 0
+                worst = max(worst, loss[best])
+                cards = [dict(factors[p], reward=r) for p, r in zip(offer, ("core", "gold", "essence"))]
+                if size == 2:
+                    cards.append(dict(body="blood", gear="sand", reward="fate"))
+                hands.append(dict(cards=cards, best=best+1))
+        self.assertEqual((len(hands), tradeoffs, worst), (4060, 527, Fraction(1, 20)))
+        for i in range(0, len(hands), 100):
+            self.vm.call("weighDoors", hands[i:i+100])
 
     def test_stones_and_all_host_pairs(self):
         self.vm.execute("""
