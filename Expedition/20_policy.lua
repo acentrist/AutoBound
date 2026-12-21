@@ -49,7 +49,8 @@ function P.roster(v)
    end
    local hero=highest(team.paid,function(u)
       if u.grade=="prism"and (u.symbol=="A"or u.symbol=="D") then return end
-      return strength(u)
+      local melee=u.symbol=="W"or u.symbol=="D"
+      return strength(u)+(v.guard and melee and u.grade~="prism"and 140 or 0)
    end)
    local seraph=highest(team.paid,function(u)
       if u.grade=="prism"and u.symbol=="A"then return u.level end
@@ -59,6 +60,7 @@ function P.roster(v)
    team.seraph=hero==seraph and seraph or lock(seraph,"seraph")
    team.ready=hero and (hero.grade=="prism"and hero.level>=95 or hero.level>=280)or false
    team.harvest=v.harvest
+   team.guard=v.guard
    if v.harvest and hero and hero.level<31 then
       local previous=highest(team.paid,function(u)
          if u~=hero and u.level>=20 then return u.level end
@@ -85,7 +87,7 @@ function P.roster(v)
       if not seraph then donor("A")end
       if not team.saved.W and not seraph and not team.saved.A and not team.saved.D then donor("W")end
    end
-   local enough=team.ready and 7 or v.harvest and hero and hero.level>=30 and 2 or 0
+   local enough=team.ready and 7 or v.harvest and hero and hero.level>=(v.guard and 55 or 30)and 2 or 0
    local archers={}
    for _,u in ipairs(team.paid)do
       if u.symbol=="A"and (u.grade=="advanced"or u.grade=="rare")and not team.keep[u.id]then
@@ -177,7 +179,7 @@ function P.absorb(v,t,donor,deploy)
          candidates[#candidates+1]=u
       end
    end
-   local floor=t.ready and 0 or t.harvest and t.hero.level>=15 and 2 or 4
+   local floor=t.ready and 0 or t.harvest and not t.guard and t.hero.level>=15 and 2 or 4
    if not donor and v.used<= (deploy and floor or v.limit)then return end
    local d=highest(candidates,function(u)return -rating(u)end)
    if not d then return end
@@ -187,6 +189,11 @@ function P.absorb(v,t,donor,deploy)
 end
 function P.position(t,u,index)
    if u.follower then return 390,({210,176,242,195})[1+(index-1)%4]end
+   if t.guard and not t.ready and u~=t.seraph then
+      local ranged=u.symbol=="M"or u.symbol=="A"or u.symbol=="Joker"
+      if u==t.hero then return ranged and 319 or 373,209 end
+      return ranged and 306 or 390,176+33*((index-1)%3)
+   end
    if u==t.hero and u~=t.seraph then return 380,209 end
    if u==t.seraph then return 362,209 end
    if t.keep[u.id]=="support"then

@@ -4,7 +4,7 @@ local P=Expedition.policy
 local function view(s,limit)
    local v={limit=limit,used=s.b:getOwnedUnitCount(),units=Journey.roster(s),
             gold=s.env.coins,price=s.price(),grid=gridString(s.slot.grid),
-            harvest=s.harvest,spore=K.isOwned(K.getById("45")),
+            harvest=s.harvest,guard=s.guard,spore=K.isOwned(K.getById("45")),
             seal=K.isOwned(K.getById("15")),double=K.isOwned(K.getById("07"))}
    local raw={}
    for i,u in ipairs(v.units)do
@@ -77,19 +77,25 @@ local function deploy(self,s,r,opts,limit)
    end
 end
 function Expedition.configure(driver,opts,cfg)
-   assert(cfg.policy=="bridge"or cfg.policy=="harvest","Unknown policy "..cfg.policy)
+   local guard=cfg.policy=="guard"or cfg.policy=="relay"
+   assert(cfg.policy=="bridge"or cfg.policy=="harvest"or guard,"Unknown policy "..cfg.policy)
    driver.plan=plan;driver.prepare=prepare;driver.deploy=deploy
    opts.targets={"15","27","07","04","19","12","22","39"}
    opts.other={"13","30","20","23","18","31","11","16","08","29","06","24"}
    opts.redraw=4
    opts.items={"51","02","11","01","06","07","38","32","44","03","53","25","10","28","48"}
    opts.trim=nil
-   if cfg.policy=="harvest"then
+   if cfg.policy=="harvest"or cfg.policy=="guard"then
       driver.onOpen=function(self,s,r)s.harvest=true end
       opts.machine="blast"
       opts.targets={"15","27","07","45","04","12","41","22"}
       opts.boost={"15","45"}
       opts.items={"51","07","38","32","01","44","53","48"}
+   end
+   if guard then
+      driver.onOpen=function(self,s,r)s.harvest=true;s.guard=true end
+      opts.boost={"15","27"}
+      opts.items={"51","02","03","06","07","32","38","01"}
    end
 end
 Expedition.view=view
