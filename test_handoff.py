@@ -2,10 +2,12 @@ import copy
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
+from xml.etree import ElementTree
 
 import handoff
 import campaign_report as report
 import hammer_odds
+import gate_plot
 
 
 def eligible_pair():
@@ -29,6 +31,17 @@ def paired_row(arm):
 
 
 class Transition(unittest.TestCase):
+    def test_chart_uses_first_joint_majority(self):
+        rows = [dict(wave=100+50*i,fraction=share,followers_to_hp=share-.1,wall=i+2,duration=50*(i+1))
+                for i,share in enumerate((.2,.55,.65,.85))]
+        svg = gate_plot.svg(rows)
+        self.assertEqual(ElementTree.fromstring(svg).get("viewBox"),"0 0 1120 808")
+        self.assertIn("50% at W200",svg)
+        self.assertIn("75.00%",svg)
+        self.assertNotIn("script",svg)
+        with self.assertRaisesRegex(ValueError,"increase"):
+            gate_plot.svg(list(reversed(rows)))
+
     def test_fallen_actor_who_stands_at_settlement(self):
         h,a = eligible_pair()
         roster = [h,a,dict(id=202,owner="A03"),dict(id=301,follower=True)]

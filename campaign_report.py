@@ -12,6 +12,7 @@ import expedition_store as store
 import handoff
 import evaluation
 import procurement
+import gate_plot
 from policy_replay import observations
 
 ROOT = HERE / "output" / "stage1-27477013" / "expeditions"
@@ -201,6 +202,8 @@ def render(data, best):
     gates = best["gates"]
     if gates:
         boss = {g["wave"]:g for g in best["gate_log"]}
+        if data.get("plot"):
+            lines.extend(["![Recorded follower damage and gatekeeper times](gatekeepers.svg)", ""])
         lines.extend(table(["Gate","HP","Phantom LV","Seraph LV","Elves","Followers","Share","Logged / HP",
                             "Followers / HP","Paid hits",
                             "Battle seconds","Wall seconds"],
@@ -323,6 +326,9 @@ def build(root, *, verify=True):
                 clears=sum(g["clears"] for g in groups), perfect=sum(g["perfect"] for g in groups),
                 unresolved=sum(g["unresolved"] for g in groups), cohorts=groups, evaluation=evaluation.evaluate(root,paths),
                 comparisons=compare(paths), attempts=[p.summary() for p in paths])
+    data["plot"] = bool(len(selected.gate_log) >= 4 and selected.gate_log[-1]["fraction"] is not None)
+    if data["plot"]:
+        (root / "gatekeepers.svg").write_text(gate_plot.svg(selected.gate_log),encoding="utf-8",newline="\n")
     store.write(root / "campaigns.json", data)
     write_csv(root / "milestones.csv", [dict(archive=x["archive"],policy=x["policy"],horizon=x["horizon"],**m)
                                         for x in groups for m in x["milestones"]])

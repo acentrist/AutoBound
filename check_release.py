@@ -15,8 +15,8 @@ import expedition_store as store
 import policy_replay
 
 HISTORICAL = {"test_database.OfflineIndex", "test_mechanics.Evidence"}
-AGGREGATES = ("campaigns.json", "Results.md", "attempts.csv", "milestones.csv", "longest.csv", "gates.csv",
-              "evaluation.csv","orders.csv","donor_path.csv")
+REQUIRED = ("campaigns.json", "Results.md", "attempts.csv", "milestones.csv", "longest.csv")
+CONDITIONAL = ("gates.csv", "evaluation.csv", "orders.csv", "donor_path.csv", "gatekeepers.svg")
 POLICIES = {"hammer", "keep", "absorb", "seek", "seekkeep", "seekabsorb"}
 
 
@@ -74,9 +74,8 @@ def audit(root, library=None):
             reports.append(row)
         data = campaign.build(copy)
         outputs = {}
-        for name in AGGREGATES:
-            if name in ("gates.csv", "evaluation.csv","orders.csv","donor_path.csv") and not (
-                    copy / name).exists() and not (root / name).exists():
+        for name in REQUIRED + CONDITIONAL:
+            if name in CONDITIONAL and not (copy / name).exists() and not (root / name).exists():
                 continue
             require((root / name).read_bytes() == (copy / name).read_bytes(), "Output drift in " + name)
             outputs[name] = digest(copy / name)
