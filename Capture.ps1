@@ -7,7 +7,7 @@ param(
     [string]$OutDir = (Join-Path $PSScriptRoot 'output'),
     [string]$Previous,
     [switch]$WithMechanics,
-    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo','sprint','openingcase','atlas')][string]$Study,
+    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo','sprint','openingcase','relaycase','atlas')][string]$Study,
     [ValidatePattern('^(?:get|step|native):[0-9]+(?:\.[0-9]+)?$')][string]$BattleClock,
     [ValidatePattern('^(?:(?:get|step|native|profile):[0-9]+(?:\.[0-9]+)?)(?:,(?:get|step|native|profile):[0-9]+(?:\.[0-9]+)?)*$')]
     [string]$TempoSpec = 'get:1,get:1,native:2,native:3,get:3,get:8,step:3,step:8,step:12,profile:1',
@@ -31,9 +31,9 @@ if ($Study -eq 'tempo' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'T
 if (($Study -eq 'sprint') -ne $PSBoundParameters.ContainsKey('BattleClock')) {
     throw 'Use -BattleClock only with -Study sprint. A sprint requires an explicit clock.'
 }
-if ($Study -eq 'openingcase' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Opening cases use fixed supplies.'}
+if ($Study -in 'openingcase','relaycase' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Supplied cases use fixed schedules.'}
 if ($Study -eq 'atlas' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'The roster study has no campaign schedule.'}
-$instrumented = $Study -in 'expedition','sprint','openingcase'
+$instrumented = $Study -in 'expedition','sprint','openingcase','relaycase'
 $vanguard = $RunSpec -cmatch '(^|,)vanguard:'
 if ($vanguard -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^vanguard:\d+:\d+(,vanguard:\d+:\d+)*$')) {
     throw 'Use a separate fixed-clock expedition for Vanguard.'
@@ -83,7 +83,7 @@ if ($standalone) {
     if ($Study -eq 'tempo') {
         $files['spec']=$TempoSpec
         $files['wave']=$TempoWave
-    } elseif ($Study -notin 'openingcase','atlas') { $files['spec']=$RunSpec }
+    } elseif ($Study -notin 'openingcase','relaycase','atlas') { $files['spec']=$RunSpec }
     if ($Study -eq 'sprint') { $files['clock']=$BattleClock }
     $files['battle_limit']=$BattleLimit
 }
@@ -152,16 +152,17 @@ if ($collectLab) {
                     [IO.File]::ReadAllText($path)
                 }
             }
-            if ($Study -eq 'openingcase') {
+            if ($Study -in 'openingcase','relaycase') {
+                $suiteDir=if ($Study -eq 'openingcase') {'OpeningCase'} else {'Succession'}
                 $supply=Join-Path $stage 'supply.lua'
-                & $python -B -X utf8 (Join-Path $PSScriptRoot 'openingcase.py') $supply --lua
-                if ($LASTEXITCODE) {throw 'Invalid opening supplies.'}
-                foreach ($relative in 'OpeningCase/supply.json','OpeningCase/90_cases.lua') {
+                & $python -B -X utf8 (Join-Path $PSScriptRoot "$Study.py") $supply --lua
+                if ($LASTEXITCODE) {throw 'Invalid fixture inputs.'}
+                [IO.File]::ReadAllText($supply)
+                foreach ($relative in "$suiteDir/supply.json",'Succession/10_fixture.lua',"$suiteDir/90_cases.lua") {
                     $path=Join-Path $PSScriptRoot $relative
                     $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+                    if ($relative.EndsWith('.lua')) { [IO.File]::ReadAllText($path) }
                 }
-                [IO.File]::ReadAllText($supply)
-                [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'OpeningCase/90_cases.lua'))
             }
             if ($Study -eq 'sprint') {
                 "local Tempo={clock='$BattleClock'}"

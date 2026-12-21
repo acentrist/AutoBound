@@ -27,3 +27,19 @@ Compare the decision wave through the next gatekeeper and following ordinary wav
 Keep Phantom by default if it fits and Seraph can renew followers. Change that recommendation only if measured benefits to survival, recruitment or control justify the irreversible transfer. If the opening still fails, identify the first limiting event before selecting a further test. Do not relabel a development attempt as a new start.
 
 Keep every archived run even if the policy changes. For a new revision, make a separate schedule. Use a new capture directory for each invocation and verify the previous evidence without a game launch.
+
+## Supplied intervention at the first eligible formation
+
+The separate [fixture](Succession/supply.json) records the first eligible W114 paid roster from the third development start. It exists because two W1 runs with the same public draw label may already differ by the time a transfer becomes possible. This experiment is ineligible for continuous or opening performance counts.
+
+* Admit the 1,717 observed bodies with their observed traits, then apply the 1,709 observed intakes, twenty promotions and nine awakenings in preparation order. Three earlier stone donors begin at the recorded levels 5, 5 and 14. None are on the field at W114. Use the same eight items, cores, positions, base HP and shield. Reject a control with different visible combat stats or a different paid unit.
+* Keep Phantom #71 at LV704 or consume him into Seraph #201 at LV3911. Preview 263 levels plus 8 from the sixth Majesty, reaching LV4182. The freed paid slot remains empty. In either arm no subsequent spin, purchase or manual recruitment occurs. Normal combat can recruit followers. Follow ordinary door offers, preferring gold then Essence.
+* Use preparation seed 1171, intervention seed 1172 and the public combat seed `label * 1000 + wave`. The fixed labels are 7321, 7433 and 7507. Repeat the first keep control before its transfer. Alternate order for the second pair. Stop at game over or W151. Preserve the first difference in the repeated gameplay record, map source or tribes. A seed cannot synchronize every call.
+* Track wins, every observed HP drop, shield use, paid hits, ally deaths by role, follower arrivals, clipped damage, time, the gate and the next ordinary battle. Compare totals over the common observation period only. Every summary includes the observation end. Do not count the repeated control twice in the three pairs.
+
+The setup reconstructs observed admissions and transfers without the earlier battles. Hidden counters such as accumulated kills and later income can differ. This isolates the direct tradeoff of a stronger Seraph against keeping Phantom. The value of spending the open slot belongs to the W1 comparison.
+
+```powershell
+.\Capture.ps1 -Study relaycase -LovelyZip $lovely -OutDir $freshDirectory -TimeoutSeconds 3600
+python -B relaycase.py $freshDirectory --archive
+```

@@ -1,0 +1,866 @@
+{
+  "schema": 1,
+  "build": "27477013",
+  "label": 947,
+  "map": 44,
+  "first": 114,
+  "last": 151,
+  "promotions": [
+    {
+      "id": 8,
+      "rank": 2,
+      "pos": 1,
+      "trait": {
+        "id": "11",
+        "value": "+5%"
+      }
+    },
+    {
+      "id": 8,
+      "rank": 3,
+      "pos": 1,
+      "trait": {
+        "id": "19",
+        "value": "+20%"
+      }
+    },
+    {
+      "id": 47,
+      "rank": 2,
+      "pos": 1,
+      "trait": {
+        "id": "07",
+        "value": "1회"
+      }
+    },
+    {
+      "id": 71,
+      "rank": 2,
+      "pos": 1,
+      "trait": {
+        "id": "04",
+        "value": "+60%"
+      }
+    },
+    {
+      "id": 71,
+      "rank": 3,
+      "pos": 2,
+      "trait": {
+        "id": "15",
+        "value": "+20%"
+      }
+    },
+    {
+      "id": 47,
+      "rank": 3,
+      "pos": 2,
+      "trait": {
+        "id": "19",
+        "value": "+25%"
+      }
+    },
+    {
+      "id": 169,
+      "rank": 2,
+      "pos": 1,
+      "trait": {
+        "id": "10",
+        "value": "+7%"
+      }
+    },
+    {
+      "id": 170,
+      "rank": 2,
+      "pos": 1,
+      "trait": {
+        "id": "31",
+        "value": "+6"
+      }
+    },
+    {
+      "id": 201,
+      "rank": 2,
+      "pos": 1,
+      "trait": {
+        "id": "25"
+      }
+    },
+    {
+      "id": 201,
+      "rank": 3,
+      "pos": 2,
+      "trait": {
+        "id": "09",
+        "value": "+25%"
+      }
+    },
+    {
+      "id": 188,
+      "rank": 2,
+      "pos": 1,
+      "trait": {
+        "id": "31",
+        "value": "+5"
+      }
+    },
+    {
+      "id": 242,
+      "rank": 2,
+      "pos": 1,
+      "trait": {
+        "id": "09",
+        "value": "+30%"
+      }
+    },
+    {
+      "id": 169,
+      "rank": 3,
+      "pos": 3,
+      "trait": {
+        "id": "07",
+        "value": "1회"
+      }
+    },
+    {
+      "id": 188,
+      "rank": 3,
+      "pos": 1,
+      "trait": {
+        "id": "28"
+      }
+    },
+    {
+      "id": 242,
+      "rank": 3,
+      "pos": 3,
+      "trait": {
+        "id": "30",
+        "value": "-30%"
+      }
+    },
+    {
+      "id": 170,
+      "rank": 3,
+      "pos": 1,
+      "trait": {
+        "id": "07",
+        "value": "1회"
+      }
+    },
+    {
+      "id": 827,
+      "rank": 2,
+      "pos": 1,
+      "trait": {
+        "id": "27",
+        "value": "+15%"
+      }
+    },
+    {
+      "id": 1152,
+      "rank": 2,
+      "pos": 1,
+      "trait": {
+        "id": "31",
+        "value": "+6"
+      }
+    },
+    {
+      "id": 1373,
+      "rank": 2,
+      "pos": 1,
+      "trait": {
+        "id": "07",
+        "value": "1회"
+      }
+    },
+    {
+      "id": 1373,
+      "rank": 3,
+      "pos": 1,
+      "trait": {
+        "id": "30",
+        "value": "-15%"
+      }
+    }
+  ],
+  "awakenings": [
+    {
+      "id": 8,
+      "slot": 1,
+      "choice": "W11"
+    },
+    {
+      "id": 8,
+      "slot": 2,
+      "choice": "W02"
+    },
+    {
+      "id": 71,
+      "slot": 1,
+      "choice": "W12"
+    },
+    {
+      "id": 71,
+      "slot": 2,
+      "choice": "W27"
+    },
+    {
+      "id": 71,
+      "slot": 3,
+      "choice": "W01"
+    },
+    {
+      "id": 47,
+      "slot": 1,
+      "choice": "A04"
+    },
+    {
+      "id": 201,
+      "slot": 1,
+      "choice": "A04"
+    },
+    {
+      "id": 201,
+      "slot": 2,
+      "choice": "A01"
+    },
+    {
+      "id": 201,
+      "slot": 3,
+      "choice": "A24"
+    }
+  ],
+  "before": {
+    "actors": [
+      {
+        "awakened": 1,
+        "chosen": [
+          "A04"
+        ],
+        "grade": "advanced",
+        "id": 47,
+        "imprints": [
+          {
+            "id": "earthquake",
+            "level": 1
+          },
+          {
+            "id": "blind",
+            "level": 3
+          }
+        ],
+        "level": 54,
+        "owner": "A03",
+        "rank": 3,
+        "symbol": "A",
+        "traits": [
+          {
+            "id": "13",
+            "value": "+1"
+          },
+          {
+            "id": "07",
+            "value": "1회"
+          },
+          {
+            "id": "19",
+            "value": "+25%"
+          }
+        ]
+      },
+      {
+        "awakened": 3,
+        "chosen": [
+          "W12",
+          "W27",
+          "W01"
+        ],
+        "grade": "prism",
+        "id": 71,
+        "imprints": [
+          {
+            "id": "majesty",
+            "level": 5
+          },
+          {
+            "id": "poison",
+            "level": 3
+          },
+          {
+            "id": "volley",
+            "level": 5
+          },
+          {
+            "id": "lifesteal",
+            "level": 5
+          },
+          {
+            "id": "earthquake",
+            "level": 1
+          }
+        ],
+        "level": 704,
+        "owner": "W09",
+        "rank": 3,
+        "symbol": "W",
+        "traits": [
+          {
+            "id": "24"
+          },
+          {
+            "id": "04",
+            "value": "+60%"
+          },
+          {
+            "id": "15",
+            "value": "+20%"
+          }
+        ]
+      },
+      {
+        "awakened": 0,
+        "chosen": {},
+        "grade": "advanced",
+        "id": 169,
+        "imprints": [
+          {
+            "id": "blind",
+            "level": 3
+          },
+          {
+            "id": "earthquake",
+            "level": 1
+          }
+        ],
+        "level": 16,
+        "owner": "A03",
+        "rank": 3,
+        "symbol": "A",
+        "traits": [
+          {
+            "id": "18",
+            "value": "+100"
+          },
+          {
+            "id": "10",
+            "value": "+7%"
+          },
+          {
+            "id": "07",
+            "value": "1회"
+          }
+        ]
+      },
+      {
+        "awakened": 0,
+        "chosen": {},
+        "grade": "advanced",
+        "id": 170,
+        "imprints": [
+          {
+            "id": "blind",
+            "level": 3
+          },
+          {
+            "id": "earthquake",
+            "level": 1
+          }
+        ],
+        "level": 17,
+        "owner": "A03",
+        "rank": 3,
+        "symbol": "A",
+        "traits": [
+          {
+            "id": "11",
+            "value": "+5%"
+          },
+          {
+            "id": "31",
+            "value": "+6"
+          },
+          {
+            "id": "07",
+            "value": "1회"
+          }
+        ]
+      },
+      {
+        "awakened": 0,
+        "chosen": {},
+        "grade": "advanced",
+        "id": 188,
+        "imprints": [
+          {
+            "id": "blind",
+            "level": 2
+          },
+          {
+            "id": "brace",
+            "level": 5
+          }
+        ],
+        "level": 14,
+        "owner": "A03",
+        "rank": 3,
+        "symbol": "A",
+        "traits": [
+          {
+            "id": "07",
+            "value": "1회"
+          },
+          {
+            "id": "31",
+            "value": "+5"
+          },
+          {
+            "id": "28"
+          }
+        ]
+      },
+      {
+        "awakened": 3,
+        "chosen": [
+          "A04",
+          "A01",
+          "A24"
+        ],
+        "grade": "prism",
+        "id": 201,
+        "imprints": [
+          {
+            "id": "execute",
+            "level": 1
+          },
+          {
+            "id": "overlord",
+            "level": 2
+          },
+          {
+            "id": "relentless",
+            "level": 5
+          },
+          {
+            "id": "transfer",
+            "level": 4
+          },
+          {
+            "id": "majesty",
+            "level": 5
+          }
+        ],
+        "level": 3911,
+        "owner": "A09",
+        "rank": 3,
+        "symbol": "A",
+        "traits": [
+          {
+            "id": "11",
+            "value": "+5%"
+          },
+          {
+            "id": "25"
+          },
+          {
+            "id": "09",
+            "value": "+25%"
+          }
+        ]
+      },
+      {
+        "awakened": 0,
+        "chosen": {},
+        "grade": "advanced",
+        "id": 242,
+        "imprints": [
+          {
+            "id": "blind",
+            "level": 3
+          },
+          {
+            "id": "earthquake",
+            "level": 1
+          }
+        ],
+        "level": 21,
+        "owner": "A03",
+        "rank": 3,
+        "symbol": "A",
+        "traits": [
+          {
+            "id": "07",
+            "value": "1회"
+          },
+          {
+            "id": "09",
+            "value": "+30%"
+          },
+          {
+            "id": "30",
+            "value": "-30%"
+          }
+        ]
+      },
+      {
+        "awakened": 0,
+        "chosen": {},
+        "grade": "normal",
+        "id": 1702,
+        "imprints": {},
+        "level": 1,
+        "rank": 1,
+        "symbol": "D",
+        "traits": [
+          {
+            "id": "03",
+            "value": "+4%"
+          }
+        ]
+      }
+    ],
+    "positions": [
+      {
+        "id": 47,
+        "role": "support",
+        "x": 357,
+        "y": 176
+      },
+      {
+        "id": 71,
+        "role": "carry",
+        "x": 380,
+        "y": 209
+      },
+      {
+        "id": 169,
+        "role": "support",
+        "x": 357,
+        "y": 209
+      },
+      {
+        "id": 170,
+        "role": "support",
+        "x": 357,
+        "y": 242
+      },
+      {
+        "id": 188,
+        "role": "support",
+        "x": 317,
+        "y": 176
+      },
+      {
+        "id": 201,
+        "role": "seraph",
+        "x": 362,
+        "y": 209
+      },
+      {
+        "id": 242,
+        "role": "support",
+        "x": 317,
+        "y": 209
+      },
+      {
+        "id": 1702,
+        "role": "seal",
+        "x": 295,
+        "y": 231
+      }
+    ],
+    "gear": [
+      {
+        "id": "51",
+        "level": 2
+      },
+      {
+        "id": "03",
+        "level": 3
+      },
+      {
+        "id": "02",
+        "level": 3
+      },
+      {
+        "id": "07",
+        "level": 3
+      },
+      {
+        "id": "32",
+        "level": 3
+      },
+      {
+        "id": "25",
+        "level": 1
+      },
+      {
+        "id": "11",
+        "level": 2
+      },
+      {
+        "id": "38",
+        "level": 2
+      }
+    ],
+    "held": [
+      "15",
+      "27",
+      "04",
+      "26",
+      "07",
+      "45",
+      "12",
+      "22"
+    ],
+    "hp": 7,
+    "shield": false,
+    "coins": 93,
+    "essence": 322
+  },
+  "stats": [
+    {
+      "id": 47,
+      "sym": "A",
+      "grade": "advanced",
+      "rank": 3,
+      "maxhp": 273,
+      "dmg": 36.660000000000004,
+      "atkPeriod": 0.3798057293694275,
+      "absorbLV": 54,
+      "x": 357,
+      "y": 176
+    },
+    {
+      "id": 71,
+      "sym": "W",
+      "grade": "prism",
+      "rank": 3,
+      "maxhp": 3443,
+      "dmg": 644.1983999999993,
+      "atkPeriod": 0.2110951616988942,
+      "absorbLV": 704,
+      "x": 380,
+      "y": 209
+    },
+    {
+      "id": 169,
+      "sym": "A",
+      "grade": "advanced",
+      "rank": 3,
+      "maxhp": 209,
+      "dmg": 29.899999999999995,
+      "atkPeriod": 0.42573572454898634,
+      "absorbLV": 16,
+      "x": 357,
+      "y": 209
+    },
+    {
+      "id": 170,
+      "sym": "A",
+      "grade": "advanced",
+      "rank": 3,
+      "maxhp": 212,
+      "dmg": 30.159999999999997,
+      "atkPeriod": 0.4237647258242225,
+      "absorbLV": 17,
+      "x": 357,
+      "y": 242
+    },
+    {
+      "id": 188,
+      "sym": "A",
+      "grade": "advanced",
+      "rank": 3,
+      "maxhp": 203,
+      "dmg": 20.565999999999995,
+      "atkPeriod": 0.3069523164923946,
+      "absorbLV": 14,
+      "x": 317,
+      "y": 176
+    },
+    {
+      "id": 201,
+      "sym": "A",
+      "grade": "prism",
+      "rank": 3,
+      "maxhp": 8205,
+      "dmg": 1738.3799999999944,
+      "atkPeriod": 0.16923373082105814,
+      "absorbLV": 3911,
+      "x": 362,
+      "y": 209
+    },
+    {
+      "id": 242,
+      "sym": "A",
+      "grade": "advanced",
+      "rank": 3,
+      "maxhp": 222,
+      "dmg": 31.199999999999992,
+      "atkPeriod": 0.4160599126274185,
+      "absorbLV": 21,
+      "x": 317,
+      "y": 209
+    },
+    {
+      "id": 1702,
+      "sym": "D",
+      "grade": "normal",
+      "rank": 1,
+      "maxhp": 120,
+      "dmg": 23,
+      "atkPeriod": 0.8012820512820513,
+      "absorbLV": 1,
+      "x": 295,
+      "y": 231
+    }
+  ],
+  "cases": [
+    {
+      "label": 7321,
+      "arm": "keep"
+    },
+    {
+      "label": 7321,
+      "arm": "repeat"
+    },
+    {
+      "label": 7321,
+      "arm": "absorb"
+    },
+    {
+      "label": 7433,
+      "arm": "absorb"
+    },
+    {
+      "label": 7433,
+      "arm": "keep"
+    },
+    {
+      "label": 7507,
+      "arm": "keep"
+    },
+    {
+      "label": 7507,
+      "arm": "absorb"
+    }
+  ],
+  "waves": [
+    {"grants":[["H","normal",1,"01","+6%"],["H","normal",1,"11","+4%"]],"transfers":[]},
+    {"grants":[["W","normal",1,"02","+11%"],["H","normal",1,"01","+7%"],["H","rare",1,"06","+15%"],["S","normal",1,"31","+8"]],"transfers":[[5,1,2,null,null],[5,2,3,null,null]]},
+    {"grants":[["M","normal",1,"12","+3"],["W","rare",1,"06","+25%"],["W","normal",1,"31","+8"],["S","normal",1,"18","+50"]],"transfers":[[5,3,4,null,null],[8,4,2,null,null],[8,6,3,null,null],[8,10,4,null,null]]},
+    {"grants":[["W","normal",1,"03","+4%"],["W","normal",1,"27","+20%"],["W","normal",1,"24",null],["W","normal",1,"05","+12%"]],"transfers":[[8,9,5,null,null],[8,12,6,null,null],[8,13,7,null,null],[8,14,8,null,null]]},
+    {"grants":[["W","normal",1,"27","+15%"]],"transfers":[[8,11,9,null,null]]},
+    {"grants":[["S","normal",1,"23","+1%"],["W","normal",1,"05","+15%"],["M","normal",1,"04","+60%"],["W","normal",1,"02","+9%"]],"transfers":[[8,15,11,null,null],[8,16,12,null,null]]},
+    {"grants":[["W","advanced",1,"12","+3"],["W","normal",1,"24",null],["W","normal",1,"07","1회"],["M","normal",1,"04","+60%"]],"transfers":[[8,17,14,null,null],[8,7,19,"convert",null],[8,18,21,"convert",null],[8,23,23,"convert",null]]},
+    {"grants":[["W","normal",1,"09","+30%"]],"transfers":[[8,19,25,null,null]]},
+    {"grants":[["W","normal",1,"04","+75%"],["W","normal",1,"20","+30%"],["W","advanced",1,"24",null],["H","normal",1,"27","+20%"],["A","normal",1,"08","+26%"],["A","normal",1,"06","+15%"]],"transfers":[[8,21,27,null,null],[8,28,28,null,null],[8,24,30,null,null],[8,25,32,null,null],[8,26,34,null,null],[8,29,35,"replace",1]]},
+    {"grants":[["W","normal",1,"03","+4%"]],"transfers":[[8,22,37,null,null]]},
+    {"grants":[["S","rare",1,"07","1회"]],"transfers":[[8,31,39,null,null]]},
+    {"grants":[["W","normal",1,"01","+7%"]],"transfers":[[8,20,43,"replace",2]]},
+    {"grants":[["W","rare",1,"24",null]],"transfers":[[8,33,45,null,null]]},
+    {"grants":[["W","normal",1,"13","+4"],["W","normal",1,"24",null],["W","normal",1,"01","+8%"],["W","advanced",1,"31","+5"],["W","normal",1,"21","+40%"],["H","normal",1,"27","+20%"],["S","normal",1,"02","+10%"],["S","normal",1,"04","+90%"]],"transfers":[[8,27,46,null,null],[8,40,48,"convert",null],[8,36,50,null,null],[8,37,52,null,null],[8,41,54,"convert",null],[8,42,56,"convert",null],[8,39,58,null,null],[8,30,59,null,null]]},
+    {"grants":[["W","advanced",1,"27","+15%"],["M","normal",1,"31","+7"],["M","normal",1,"01","+8%"],["M","advanced",1,"06","+25%"],["A","advanced",1,"13","+1"]],"transfers":[[8,35,61,null,null],[8,44,63,"convert",null],[8,45,65,"convert",null],[8,46,66,"replace",1],[47,43,2,null,null]]},
+    {"grants":[["W","advanced",1,"08","+18%"],["S","normal",1,"21","+35%"],["W","normal",1,"01","+9%"],["W","advanced",1,"20","+45%"],["W","normal",1,"24",null],["W","normal",1,"01","+6%"]],"transfers":[[47,38,3,null,null],[8,49,68,"convert",null],[8,52,70,null,null],[8,53,72,null,null],[47,48,4,null,null],[47,51,5,null,null]]},
+    {"grants":[["W","advanced",1,"07","1회"],["H","normal",1,"04","+60%"]],"transfers":[[8,50,74,null,null],[8,55,76,"convert",null]]},
+    {"grants":[["W","normal",1,"01","+7%"],["W","normal",1,"13","+3"],["W","advanced",1,"24",null],["W","normal",1,"03","+7%"],["W","advanced",1,"21","+35%"],["W","advanced",1,"04","+60%"],["D","normal",1,"12","+2"],["W","normal",1,"03","+4%"]],"transfers":[[47,54,6,null,null],[8,57,78,null,null],[8,59,80,null,null],[8,58,81,null,null],[8,62,85,"convert",null],[8,63,87,null,null],[8,60,88,null,null],[8,61,89,null,null]]},
+    {"grants":[["W","normal",1,"23","+1%"],["W","normal",1,"01","+6%"],["W","normal",1,"24",null],["W","normal",1,"31","+9"],["W","normal",1,"24",null],["W","rare",1,"08","+18%"],["W","normal",1,"24",null],["W","prism",1,"24",null],["H","legendary",1,"05","+12%"]],"transfers":[[8,56,91,null,null],[71,65,2,null,null],[71,66,3,null,null],[71,67,4,null,null],[71,68,5,null,null],[71,70,6,null,null],[71,32,7,null,null],[71,34,8,null,null],[71,69,9,null,null],[71,5,14,null,null]]},
+    {"grants":[["W","legendary",1,"27","+20%"],["W","rare",1,"02","+9%"],["W","normal",1,"20","+35%"],["W","normal",1,"24",null],["W","advanced",1,"18","+100"],["M","advanced",1,"04","+90%"]],"transfers":[[71,64,16,null,null],[71,73,17,null,null],[71,76,19,null,null],[71,78,20,"replace",2],[71,77,21,"replace",3]]},
+    {"grants":[["W","normal",1,"07","1회"],["W","advanced",1,"07","1회"],["W","normal",1,"18","+50"],["W","normal",1,"25",null],["M","normal",1,"31","+7"],["W","normal",1,"23","+1%"]],"transfers":[[71,75,23,null,null],[71,81,25,null,null],[71,83,26,"replace",4],[71,82,28,null,null],[71,84,30,null,null],[71,80,31,null,null]]},
+    {"grants":[["W","normal",1,"05","+12%"],["W","advanced",1,"13","+1"],["W","normal",1,"02","+8%"]],"transfers":[[71,79,33,null,null],[71,87,35,null,null],[71,86,36,null,null]]},
+    {"grants":[["W","normal",1,"20","+35%"],["W","normal",1,"10","+3%"],["W","advanced",1,"13","+3"],["W","normal",1,"01","+7%"],["W","advanced",1,"23","+1%"],["W","normal",1,"08","+26%"],["W","normal",1,"01","+6%"],["W","normal",1,"09","+25%"],["W","normal",1,"07","1회"],["W","normal",1,"08","+26%"]],"transfers":[[71,85,38,null,null],[71,89,40,null,null],[71,91,42,null,null],[71,93,44,null,null],[71,94,46,null,null],[71,95,48,null,null],[71,96,50,null,null],[71,97,52,null,null],[71,90,53,null,null],[71,92,54,null,null]]},
+    {"grants":[["W","advanced",1,"27","+35%"],["W","normal",1,"05","+12%"],["W","normal",1,"02","+8%"],["W","rare",1,"08","+26%"],["W","advanced",1,"03","+4%"],["W","normal",1,"02","+9%"],["W","normal",1,"31","+6"],["W","advanced",1,"02","+9%"],["W","normal",1,"25",null],["W","advanced",1,"01","+9%"],["W","normal",1,"01","+7%"],["W","normal",1,"09","+40%"],["W","normal",1,"05","+12%"],["W","normal",1,"31","+9"],["W","normal",1,"24",null],["W","prism",1,"03","+5%"],["W","prism",1,"23","+1%"]],"transfers":[[71,88,56,null,null],[71,100,58,null,null],[71,103,60,null,null],[71,104,62,null,null],[71,106,64,null,null],[71,108,66,null,null],[71,109,68,null,null],[71,110,70,null,null],[71,111,72,null,null],[71,112,74,null,null],[71,98,77,null,null],[71,102,80,null,null],[71,105,83,null,null],[71,107,86,null,null],[71,74,90,"convert",null],[71,101,94,"convert",null],[71,72,100,"convert",null],[47,8,50,null,null],[71,113,101,"replace",1],[71,114,102,null,null]]},
+    {"grants":[["W","rare",1,"01","+6%"],["W","normal",1,"18","+50"],["W","normal",1,"06","+30%"],["W","normal",1,"11","+5%"],["W","normal",1,"02","+8%"],["W","normal",1,"24",null],["W","normal",1,"06","+15%"],["W","normal",1,"01","+8%"],["W","normal",1,"13","+2"],["W","normal",1,"09","+30%"],["W","normal",1,"03","+7%"],["W","normal",1,"21","+30%"],["W","advanced",1,"04","+60%"]],"transfers":[[71,99,104,"convert",null],[71,117,106,"convert",null],[71,118,108,"convert",null],[71,119,110,"convert",null],[71,120,112,"convert",null],[71,121,114,"convert",null],[71,122,116,"convert",null],[71,123,118,"convert",null],[71,124,120,"convert",null],[71,125,122,"convert",null],[71,126,124,"convert",null],[71,127,127,null,null],[71,115,131,"convert",null]]},
+    {"grants":[["W","normal",1,"07","1회"],["W","normal",1,"13","+2"],["W","advanced",1,"02","+9%"],["W","normal",1,"13","+2"],["W","normal",1,"25",null],["W","normal",1,"07","1회"],["W","normal",1,"12","+1"],["W","normal",1,"11","+4%"],["W","normal",1,"02","+9%"],["W","normal",1,"08","+18%"]],"transfers":[[71,116,133,"convert",null],[71,129,135,"convert",null],[71,131,137,"convert",null],[71,132,139,"convert",null],[71,133,141,"convert",null],[71,134,144,"convert",null],[71,135,146,"convert",null],[71,136,148,"convert",null],[71,137,150,"convert",null],[71,130,153,null,null]]},
+    {"grants":[["W","normal",1,"25",null],["W","normal",1,"01","+6%"],["W","normal",1,"13","+3"],["W","normal",1,"27","+35%"],["W","normal",1,"03","+4%"],["W","normal",1,"12","+1"],["W","rare",1,"24",null],["W","normal",1,"07","1회"],["W","normal",1,"13","+5"],["W","advanced",1,"24",null],["W","advanced",1,"24",null],["W","advanced",1,"07","1회"],["W","normal",1,"04","+60%"],["W","normal",1,"10","+4%"],["W","prism",1,"01","+6%"],["W","prism",1,"27","+20%"],["A","normal",1,"03","+5%"]],"transfers":[[71,128,155,"convert",null],[71,139,157,"convert",null],[71,140,159,"convert",null],[71,141,161,"convert",null],[71,142,163,"convert",null],[71,143,166,"convert",null],[71,145,168,"convert",null],[71,146,170,"convert",null],[71,150,172,"convert",null],[71,151,174,"convert",null],[71,147,177,null,null],[71,154,178,"replace",3],[71,148,181,"convert",null],[71,149,184,"convert",null],[71,144,188,"convert",null],[71,152,189,null,null],[71,153,190,null,null]]},
+    {"grants":[["W","normal",1,"04","+60%"],["W","advanced",1,"12","+1"],["W","normal",1,"18","+50"],["W","normal",1,"31","+5"],["W","normal",1,"11","+4%"],["W","advanced",1,"09","+40%"],["W","advanced",1,"12","+1"],["W","normal",1,"01","+8%"],["W","normal",1,"01","+6%"],["W","normal",1,"01","+6%"],["W","normal",1,"18","+75"],["W","advanced",1,"12","+2"],["W","normal",1,"12","+1"],["W","normal",1,"07","1회"]],"transfers":[[71,138,192,"convert",null],[71,157,194,"convert",null],[71,158,196,"convert",null],[71,159,198,"convert",null],[71,162,200,"convert",null],[71,163,202,"convert",null],[71,164,204,"convert",null],[71,165,206,"convert",null],[71,167,209,"convert",null],[71,168,211,"convert",null],[71,156,215,"convert",null],[71,160,218,"convert",null],[71,161,222,"convert",null],[71,166,227,"convert",null]]},
+    {"grants":[["A","advanced",1,"18","+100"],["A","advanced",1,"11","+5%"],["W","normal",1,"05","+12%"],["W","normal",1,"03","+4%"],["W","normal",1,"31","+6"],["W","normal",1,"18","+75"],["W","normal",1,"27","+15%"],["W","normal",1,"21","+50%"],["W","normal",1,"04","+60%"],["W","advanced",1,"16","5%"],["W","rare",1,"13","+3"],["W","normal",1,"04","+60%"],["W","advanced",1,"03","+5%"],["W","normal",1,"27","+20%"],["W","advanced",1,"09","+40%"],["W","normal",1,"02","+10%"],["W","prism",1,"11","+6%"],["W","prism",1,"16","4%"]],"transfers":[[169,155,2,null,null],[170,172,2,null,null],[169,173,3,null,null],[170,174,3,null,null],[169,175,4,null,null],[170,176,4,null,null],[169,177,5,null,null],[170,180,5,null,null],[169,182,6,null,null],[170,184,6,null,null],[169,178,7,null,null],[170,181,7,null,null],[169,183,8,null,null],[170,179,11,"convert",null],[71,185,228,null,null],[71,186,237,null,null],[169,171,10,null,null]]},
+    {"grants":[["A","normal",1,"21","+30%"],["A","advanced",1,"07","1회"],["A","advanced",1,"08","+22%"],["A","normal",1,"07","1회"],["A","normal",1,"08","+18%"],["A","normal",1,"05","+18%"],["A","normal",1,"18","+100"],["A","advanced",1,"05","+18%"],["A","normal",1,"06","+25%"],["A","normal",1,"24",null],["A","normal",1,"12","+1"],["A","normal",1,"05","+12%"],["A","normal",1,"07","1회"],["A","normal",1,"05","+15%"],["A","prism",1,"11","+5%"],["A","prism",1,"27","+35%"],["A","normal",1,"03","+7%"]],"transfers":[[201,190,2,null,null],[201,191,3,null,null],[201,192,4,null,null],[201,193,5,null,null],[201,195,6,null,null],[201,196,8,null,null],[201,197,11,null,null],[201,198,13,null,null],[201,199,15,null,null],[201,200,17,null,null],[47,194,51,"replace",2],[201,202,18,null,null],[201,203,20,null,null]]},
+    {"grants":[["H","normal",1,"11","+7%"],["A","normal",1,"24",null],["A","normal",1,"31","+6"],["A","advanced",1,"06","+25%"],["A","normal",1,"24",null],["A","normal",1,"10","+4%"],["A","advanced",1,"24",null],["A","normal",1,"12","+4"],["A","normal",1,"11","+4%"],["A","normal",1,"12","+3"],["A","normal",1,"16","7%"],["A","advanced",1,"13","+4"],["A","normal",1,"08","+26%"]],"transfers":[[201,187,22,null,null],[201,204,23,null,null],[201,206,25,null,null],[201,208,27,null,null],[201,209,29,null,null],[201,211,35,null,null],[71,212,238,null,null],[71,213,242,null,null],[71,214,243,null,null],[71,216,244,null,null],[170,207,12,"replace",1],[169,210,11,"replace",1],[188,215,2,null,null]]},
+    {"grants":[["W","normal",1,"18","+100"],["M","normal",1,"03","+4%"],["M","normal",1,"02","+9%"],["M","normal",1,"03","+7%"],["M","normal",1,"25",null],["M","advanced",1,"16","4%"],["M","normal",1,"08","+22%"],["M","normal",1,"09","+25%"],["M","normal",1,"18","+50"],["M","rare",1,"01","+6%"],["M","advanced",1,"24",null],["M","normal",1,"07","1회"],["M","normal",1,"06","+20%"],["M","normal",1,"02","+8%"],["M","normal",1,"13","+1"],["M","prism",1,"04","+90%"],["M","prism",1,"03","+4%"]],"transfers":[[71,205,246,null,null],[201,218,36,null,null],[201,219,37,null,null],[201,220,38,null,null],[201,221,39,null,null],[71,223,247,null,null],[71,224,248,null,null],[71,225,249,null,null],[71,228,250,null,null],[71,229,252,null,null],[71,230,254,null,null],[71,231,256,null,null],[188,217,3,null,null],[71,222,257,null,null],[71,227,258,null,null],[71,226,262,"convert",null],[71,232,271,"convert",null],[71,233,280,"convert",null]]},
+    {"grants":[["H","normal",1,"12","+2"],["A","normal",1,"13","+2"],["A","normal",1,"31","+7"],["A","normal",1,"13","+3"],["A","normal",1,"11","+7%"],["A","normal",1,"03","+4%"],["A","normal",1,"09","+25%"],["A","normal",1,"08","+32%"],["A","advanced",1,"07","1회"],["A","normal",1,"09","+30%"],["A","normal",1,"27","+15%"],["A","rare",1,"01","+6%"],["A","normal",1,"21","+30%"],["A","normal",1,"31","+7"]],"transfers":[[47,189,52,null,null],[242,234,4,null,null],[71,236,282,null,null],[71,237,284,null,null],[71,238,286,null,null],[71,239,288,null,null],[71,240,290,null,null],[71,241,292,null,null],[71,243,294,null,null],[71,244,296,null,null],[71,246,298,null,null],[71,245,302,"convert",null],[71,247,304,null,null]]},
+    {"grants":[["S","normal",1,"23","+1%"],["S","normal",1,"01","+7%"],["S","normal",1,"23","+1%"],["A","normal",1,"03","+4%"],["A","normal",1,"16","7%"],["A","normal",1,"01","+8%"],["A","normal",1,"21","+30%"],["A","advanced",1,"02","+10%"],["A","normal",1,"12","+2"],["A","normal",1,"09","+25%"],["A","normal",1,"13","+1"],["A","normal",1,"27","+15%"],["A","advanced",1,"20","+30%"]],"transfers":[[71,235,306,null,null],[188,248,5,"convert",null],[242,249,5,null,null],[188,250,7,"convert",null],[71,252,308,null,null],[71,253,310,null,null],[71,254,312,null,null],[71,256,316,null,null],[71,257,318,null,null],[71,258,320,null,null],[71,259,322,null,null],[242,255,6,"replace",1],[170,260,13,null,null]]},
+    {"grants":[["A","normal",1,"12","+1"],["A","normal",1,"24",null],["A","normal",1,"04","+60%"],["A","normal",1,"02","+9%"],["A","normal",1,"02","+8%"],["A","normal",1,"27","+15%"],["A","normal",1,"04","+60%"],["A","advanced",1,"05","+15%"],["A","normal",1,"03","+5%"],["A","rare",1,"23","+1%"],["A","normal",1,"31","+5"],["A","advanced",1,"16","7%"],["A","normal",1,"27","+20%"],["A","normal",1,"09","+25%"],["A","prism",1,"03","+4%"],["A","prism",1,"07","1회"]],"transfers":[[71,251,324,null,null],[71,262,326,null,null],[71,263,328,null,null],[71,264,330,null,null],[71,265,332,null,null],[71,266,334,null,null],[71,267,336,null,null],[71,269,338,null,null],[71,271,340,null,null],[71,273,342,null,null],[71,274,344,null,null],[169,268,12,null,null],[71,261,347,null,null],[71,270,351,"convert",null],[71,275,360,"convert",null],[71,276,369,"convert",null]]},
+    {"grants":[["W","legendary",1,"21","+30%"],["W","normal",1,"25",null],["W","normal",1,"09","+25%"],["W","normal",1,"03","+5%"],["W","normal",1,"07","1회"],["W","normal",1,"27","+30%"],["W","normal",1,"25",null],["W","normal",1,"20","+30%"],["W","advanced",1,"24",null]],"transfers":[[242,279,8,"convert",null],[188,280,8,null,null],[188,281,9,null,null],[242,282,10,"convert",null],[188,283,10,null,null],[188,272,11,null,null],[47,277,53,"replace",1],[242,284,12,"convert",null],[71,285,372,"convert",null]]},
+    {"grants":[["W","normal",1,"02","+11%"],["W","normal",1,"07","1회"],["W","normal",1,"21","+35%"],["W","advanced",1,"16","6%"],["W","normal",1,"09","+25%"],["W","normal",1,"13","+1"],["W","advanced",1,"23","+1%"],["W","normal",1,"21","+40%"],["W","normal",1,"11","+4%"],["W","normal",1,"27","+20%"],["W","normal",1,"20","+30%"],["W","normal",1,"16","4%"],["W","normal",1,"11","+5%"],["W","advanced",1,"07","1회"],["W","normal",1,"18","+100"],["W","prism",1,"27","+30%"],["W","prism",1,"04","+60%"]],"transfers":[[188,278,12,null,null],[169,287,14,"convert",null],[188,288,14,null,null],[242,290,14,"convert",null],[170,291,15,"convert",null],[71,293,374,"convert",null],[71,294,376,"convert",null],[71,295,378,"convert",null],[71,296,380,"convert",null],[71,297,382,"convert",null],[71,298,384,"convert",null],[71,300,386,"convert",null],[71,289,389,"convert",null],[71,292,392,"convert",null],[71,299,395,"convert",null],[201,301,40,null,null],[201,302,41,null,null]]},
+    {"grants":[["W","normal",1,"11","+4%"],["W","advanced",1,"24",null],["W","normal",1,"27","+15%"],["W","normal",1,"01","+8%"],["W","normal",1,"05","+12%"],["W","advanced",1,"05","+24%"],["W","rare",1,"27","+20%"],["W","normal",1,"16","5%"],["W","normal",1,"01","+8%"],["W","normal",1,"03","+7%"],["W","normal",1,"02","+10%"],["W","normal",1,"11","+6%"],["W","normal",1,"07","1회"],["W","normal",1,"31","+6"],["W","normal",1,"13","+3"],["W","prism",1,"01","+6%"],["W","prism",1,"05","+21%"]],"transfers":[[71,286,397,"convert",null],[71,305,399,"convert",null],[71,306,401,"convert",null],[71,307,403,"convert",null],[71,310,405,"convert",null],[71,311,407,"convert",null],[71,312,409,"convert",null],[71,313,411,"convert",null],[71,314,413,"convert",null],[71,315,415,"convert",null],[71,316,417,"convert",null],[71,317,419,"convert",null],[71,304,422,"convert",null],[71,308,425,"convert",null],[71,309,429,"convert",null],[201,318,42,null,null],[201,319,43,null,null]]},
+    {"grants":[["W","normal",1,"05","+21%"],["W","normal",1,"10","+5%"],["W","normal",1,"03","+4%"],["W","rare",1,"25",null],["W","normal",1,"04","+90%"],["W","normal",1,"11","+4%"],["W","normal",1,"16","4%"],["W","normal",1,"18","+100"],["W","normal",1,"03","+4%"],["W","normal",1,"04","+75%"],["W","normal",1,"05","+12%"],["W","normal",1,"12","+3"],["W","normal",1,"23","+1%"],["W","normal",1,"07","1회"],["W","advanced",1,"24",null],["W","prism",1,"24",null],["W","prism",1,"07","1회"]],"transfers":[[71,303,431,"convert",null],[71,321,433,"convert",null],[71,322,435,"convert",null],[71,324,437,"convert",null],[71,325,439,"convert",null],[71,326,441,"convert",null],[71,327,443,"convert",null],[71,328,445,"convert",null],[71,329,447,"convert",null],[71,330,449,"convert",null],[71,331,454,"convert",null],[71,332,456,"convert",null],[71,333,458,"convert",null],[71,334,461,"convert",null],[71,323,465,"convert",null],[201,335,44,null,null],[201,336,53,null,null]]},
+    {"grants":[["W","normal",1,"25",null],["W","advanced",1,"08","+22%"],["W","normal",1,"05","+12%"],["W","normal",1,"09","+25%"],["W","normal",1,"27","+20%"],["W","normal",1,"24",null],["W","normal",1,"05","+15%"],["W","normal",1,"31","+7"],["W","normal",1,"03","+4%"],["W","normal",1,"12","+1"],["W","normal",1,"23","+1%"],["W","normal",1,"05","+21%"],["W","normal",1,"05","+12%"],["W","advanced",1,"21","+30%"],["W","normal",1,"07","1회"],["W","prism",1,"02","+8%"],["W","prism",1,"02","+12%"]],"transfers":[[71,320,467,"convert",null],[71,339,469,"convert",null],[71,340,471,"convert",null],[71,341,473,"convert",null],[71,342,475,"convert",null],[71,343,477,"convert",null],[71,344,479,"convert",null],[71,345,481,"convert",null],[71,346,484,"convert",null],[71,347,486,"convert",null],[71,348,488,"convert",null],[71,349,490,"convert",null],[71,351,492,"convert",null],[71,338,495,"convert",null],[71,350,498,"convert",null],[201,352,62,null,null],[201,353,71,null,null]]},
+    {"grants":[["W","rare",1,"04","+105%"],["W","normal",1,"24",null],["W","rare",1,"11","+6%"],["W","normal",1,"04","+60%"],["W","normal",1,"04","+60%"],["W","advanced",1,"11","+6%"],["W","normal",1,"13","+2"],["W","normal",1,"31","+5"],["W","normal",1,"05","+12%"],["W","normal",1,"24",null],["W","normal",1,"04","+105%"],["W","normal",1,"04","+60%"],["W","normal",1,"01","+8%"],["W","normal",1,"16","4%"],["W","rare",1,"01","+6%"],["W","normal",1,"03","+5%"],["W","prism",1,"04","+60%"],["W","prism",1,"27","+15%"],["W","normal",1,"05","+12%"],["W","normal",1,"18","+50"],["W","normal",1,"27","+25%"]],"transfers":[[71,337,500,"convert",null],[71,357,502,"convert",null],[71,358,504,"convert",null],[71,360,506,"convert",null],[71,361,508,"convert",null],[71,362,510,"convert",null],[71,363,512,"convert",null],[71,364,514,"convert",null],[71,365,516,"convert",null],[71,366,518,"convert",null],[71,367,520,"convert",null],[71,369,522,"convert",null],[71,359,525,"convert",null],[71,354,529,"convert",null],[71,356,533,"convert",null],[71,368,537,"convert",null],[201,370,80,null,null],[201,371,89,null,null],[71,372,539,"convert",null],[71,373,541,"convert",null],[71,374,543,"convert",null]]},
+    {"grants":[["S","normal",1,"24",null],["S","normal",1,"03","+6%"],["S","normal",1,"07","1회"],["S","normal",1,"06","+25%"],["W","normal",1,"10","+3%"],["W","advanced",1,"25",null],["W","normal",1,"11","+4%"],["W","advanced",1,"10","+4%"],["W","normal",1,"13","+1"],["W","normal",1,"23","+1%"],["W","advanced",1,"24",null],["W","normal",1,"01","+6%"],["W","normal",1,"27","+35%"],["W","normal",1,"03","+6%"],["W","normal",1,"13","+1"],["W","advanced",1,"04","+105%"],["W","normal",1,"11","+6%"],["W","normal",1,"11","+5%"],["W","prism",1,"27","+15%"],["W","prism",1,"05","+12%"]],"transfers":[[71,355,545,"convert",null],[71,375,547,"convert",null],[71,376,549,"convert",null],[71,377,551,"convert",null],[71,378,553,"convert",null],[71,381,555,"convert",null],[71,383,557,"convert",null],[71,384,559,"convert",null],[71,386,561,"convert",null],[71,387,563,"convert",null],[71,388,565,"convert",null],[71,389,567,"convert",null],[71,391,569,"convert",null],[71,392,571,"convert",null],[71,380,574,"convert",null],[71,382,577,"convert",null],[71,385,580,"convert",null],[71,390,583,"convert",null],[201,393,98,null,null],[201,394,107,null,null]]},
+    {"grants":[["W","normal",1,"09","+30%"],["W","normal",1,"01","+7%"],["W","normal",1,"08","+29%"],["W","normal",1,"12","+2"],["W","normal",1,"01","+6%"],["W","normal",1,"10","+3%"],["W","normal",1,"02","+8%"],["W","normal",1,"23","+1%"],["W","normal",1,"02","+12%"],["W","normal",1,"13","+1"],["W","normal",1,"25",null],["W","normal",1,"04","+105%"],["W","advanced",1,"04","+60%"],["W","normal",1,"01","+7%"],["W","normal",1,"13","+1"],["W","prism",1,"03","+4%"],["W","prism",1,"27","+25%"]],"transfers":[[71,379,585,"convert",null],[71,396,587,"convert",null],[71,397,589,"convert",null],[71,398,593,"convert",null],[71,399,595,"convert",null],[71,400,597,"convert",null],[71,401,599,"convert",null],[71,402,601,"convert",null],[71,403,603,"convert",null],[71,404,605,"convert",null],[71,405,607,"convert",null],[71,406,609,"convert",null],[71,408,611,"convert",null],[71,409,613,"convert",null],[71,407,616,"convert",null],[201,410,116,null,null],[201,411,125,null,null]]},
+    {"grants":[["H","legendary",1,"02","+8%"],["W","advanced",1,"01","+7%"],["W","advanced",1,"05","+15%"],["W","normal",1,"27","+25%"],["W","normal",1,"13","+1"],["W","normal",1,"02","+10%"],["W","advanced",1,"31","+6"],["W","normal",1,"02","+10%"],["W","normal",1,"04","+75%"],["W","advanced",1,"27","+15%"],["W","advanced",1,"12","+3"],["A","normal",1,"27","+15%"]],"transfers":[[71,395,618,"convert",null],[71,416,620,"convert",null],[71,417,622,"convert",null],[71,419,624,"convert",null],[71,420,626,"convert",null],[71,413,629,"convert",null],[71,414,632,"convert",null],[71,418,635,"convert",null],[71,421,638,"convert",null],[71,412,644,"convert",null],[71,422,650,"convert",null],[71,423,652,null,null]]},
+    {"grants":[["W","normal",1,"02","+9%"],["W","normal",1,"31","+5"],["W","normal",1,"09","+45%"],["W","normal",1,"13","+4"],["W","normal",1,"07","1회"],["W","normal",1,"03","+4%"],["W","normal",1,"04","+60%"],["W","normal",1,"27","+25%"],["W","normal",1,"13","+3"],["W","normal",1,"27","+15%"],["W","normal",1,"24",null],["W","rare",1,"03","+4%"],["W","advanced",1,"09","+35%"],["W","normal",1,"31","+9"],["W","normal",1,"04","+75%"],["W","normal",1,"08","+29%"],["W","advanced",1,"16","5%"],["W","normal",1,"23","+1%"],["W","prism",1,"07","1회"],["W","prism",1,"24",null]],"transfers":[[71,415,654,"convert",null],[71,425,656,"convert",null],[71,426,658,"convert",null],[71,427,660,"convert",null],[71,428,662,"convert",null],[71,429,664,"convert",null],[71,430,666,"convert",null],[71,431,668,"convert",null],[71,432,670,"convert",null],[71,433,672,"convert",null],[71,434,674,"convert",null],[71,437,676,"convert",null],[71,438,678,"convert",null],[71,439,680,"convert",null],[71,441,682,"convert",null],[201,436,128,"convert",null],[201,440,131,"convert",null],[201,435,135,"convert",null],[201,442,144,null,null],[201,443,153,null,null]]},
+    {"grants":[["W","rare",1,"12","+2"],["W","normal",1,"16","4%"],["W","normal",1,"11","+5%"],["W","advanced",1,"13","+2"],["W","advanced",1,"12","+1"],["W","normal",1,"23","+1%"],["W","advanced",1,"24",null],["W","normal",1,"05","+12%"],["W","normal",1,"03","+5%"],["W","rare",1,"05","+18%"],["W","normal",1,"02","+8%"],["W","normal",1,"18","+150"],["W","normal",1,"13","+2"],["W","normal",1,"06","+35%"],["W","normal",1,"01","+7%"],["W","rare",1,"23","+1%"],["W","prism",1,"01","+6%"],["W","prism",1,"16","5%"]],"transfers":[[201,424,155,"convert",null],[201,446,157,"convert",null],[201,449,159,"convert",null],[201,451,161,"convert",null],[201,452,163,"convert",null],[201,454,165,"convert",null],[201,455,167,"convert",null],[201,456,169,"convert",null],[201,457,171,"convert",null],[201,458,173,"convert",null],[201,447,176,"convert",null],[201,448,180,"convert",null],[201,450,183,"convert",null],[201,444,189,"convert",null],[201,453,193,"convert",null],[201,459,197,"convert",null],[201,460,206,null,null],[201,461,215,null,null]]},
+    {"grants":[["W","normal",1,"18","+50"],["W","normal",1,"02","+8%"],["W","normal",1,"31","+7"],["W","advanced",1,"06","+15%"],["W","advanced",1,"27","+15%"],["W","rare",1,"02","+9%"],["W","advanced",1,"27","+15%"],["W","normal",1,"13","+5"],["W","normal",1,"10","+3%"],["W","normal",1,"23","+1%"],["W","normal",1,"24",null],["W","normal",1,"11","+8%"],["W","normal",1,"01","+7%"],["W","normal",1,"06","+20%"],["W","normal",1,"05","+12%"],["W","prism",1,"25",null],["W","prism",1,"02","+9%"]],"transfers":[[201,445,217,"convert",null],[201,463,219,"convert",null],[201,464,221,"convert",null],[201,469,223,"convert",null],[201,470,225,"convert",null],[201,471,227,"convert",null],[201,472,229,"convert",null],[201,473,231,"convert",null],[201,474,233,"convert",null],[201,475,235,"convert",null],[201,476,237,"convert",null],[201,465,240,"convert",null],[201,466,243,"convert",null],[201,468,246,"convert",null],[201,467,250,"convert",null],[201,477,259,null,null],[201,478,268,null,null]]},
+    {"grants":[["W","advanced",1,"04","+75%"],["W","normal",1,"01","+6%"],["W","advanced",1,"24",null],["W","normal",1,"04","+90%"],["W","advanced",1,"08","+22%"],["W","normal",1,"06","+20%"],["W","normal",1,"04","+75%"],["W","normal",1,"03","+4%"],["W","normal",1,"03","+4%"],["W","normal",1,"01","+8%"],["W","advanced",1,"11","+4%"],["W","normal",1,"06","+15%"],["W","normal",1,"07","1회"],["W","normal",1,"25",null],["W","normal",1,"04","+75%"],["W","prism",1,"09","+25%"],["W","prism",1,"25",null]],"transfers":[[201,462,270,"convert",null],[201,482,272,"convert",null],[201,484,274,"convert",null],[201,485,276,"convert",null],[201,486,278,"convert",null],[201,487,280,"convert",null],[201,488,282,"convert",null],[201,490,284,"convert",null],[201,491,286,"convert",null],[201,492,288,"convert",null],[201,493,290,"convert",null],[201,479,293,"convert",null],[201,481,296,"convert",null],[201,483,299,"convert",null],[201,489,302,"convert",null],[201,494,311,null,null],[201,495,320,null,null]]},
+    {"grants":[["W","normal",1,"05","+18%"],["W","normal",1,"31","+8"],["W","normal",1,"02","+8%"],["W","normal",1,"20","+30%"],["W","normal",1,"02","+8%"],["W","normal",1,"06","+30%"],["W","normal",1,"31","+7"],["W","normal",1,"13","+1"],["W","normal",1,"07","1회"],["W","advanced",1,"04","+75%"],["W","normal",1,"24",null],["W","advanced",1,"02","+8%"],["W","normal",1,"21","+40%"],["W","normal",1,"03","+4%"],["W","normal",1,"25",null],["W","prism",1,"04","+60%"],["W","prism",1,"04","+105%"]],"transfers":[[201,480,322,"convert",null],[201,497,324,"convert",null],[201,498,326,"convert",null],[201,499,328,"convert",null],[201,500,330,"convert",null],[201,501,332,"convert",null],[201,502,334,"convert",null],[201,503,336,"convert",null],[201,504,338,"convert",null],[201,506,340,"convert",null],[201,508,342,"convert",null],[201,509,344,"convert",null],[201,510,346,"convert",null],[201,505,349,"convert",null],[201,507,352,"convert",null],[201,511,361,null,null],[201,512,370,null,null]]},
+    {"grants":[["A","normal",1,"07","1회"],["A","advanced",1,"24",null],["A","normal",1,"02","+9%"],["W","normal",1,"02","+10%"],["W","normal",1,"01","+6%"],["W","normal",1,"11","+5%"],["W","normal",1,"25",null],["W","normal",1,"31","+7"],["W","normal",1,"12","+3"],["W","normal",1,"18","+100"],["W","rare",1,"12","+4"],["W","advanced",1,"04","+105%"],["W","normal",1,"24",null],["W","normal",1,"13","+3"],["W","advanced",1,"31","+7"],["W","rare",1,"12","+4"],["W","advanced",1,"23","+1%"],["W","prism",1,"03","+5%"],["W","prism",1,"24",null]],"transfers":[[201,496,372,"convert",null],[201,513,374,null,null],[201,515,376,null,null],[201,517,378,"convert",null],[201,518,380,"convert",null],[201,519,382,"convert",null],[201,520,384,"convert",null],[201,521,389,"convert",null],[201,522,391,"convert",null],[201,525,393,"convert",null],[201,526,395,"convert",null],[201,524,398,"convert",null],[201,527,401,"convert",null],[201,529,404,"convert",null],[242,514,15,null,null],[201,523,412,"convert",null],[201,528,420,"convert",null],[201,530,429,null,null],[201,531,438,null,null]]},
+    {"grants":[["W","rare",1,"07","1회"],["W","normal",1,"02","+8%"],["W","normal",1,"01","+6%"],["W","normal",1,"16","4%"],["W","normal",1,"02","+10%"],["W","normal",1,"13","+3"],["W","normal",1,"02","+10%"],["W","normal",1,"01","+7%"],["W","normal",1,"11","+7%"],["W","normal",1,"02","+9%"],["W","advanced",1,"01","+6%"],["W","advanced",1,"03","+5%"],["W","normal",1,"03","+5%"],["W","normal",1,"01","+7%"],["W","prism",1,"03","+4%"],["W","prism",1,"24",null]],"transfers":[[201,516,440,"convert",null],[201,534,442,"convert",null],[201,535,444,"convert",null],[201,536,446,"convert",null],[201,537,448,"convert",null],[201,538,450,"convert",null],[201,539,452,"convert",null],[201,540,454,"convert",null],[201,541,456,"convert",null],[201,544,458,"convert",null],[201,545,460,"convert",null],[201,542,463,"convert",null],[201,543,466,"convert",null],[201,532,470,"convert",null],[201,546,479,null,null],[201,547,488,null,null]]},
+    {"grants":[["H","normal",1,"03","+5%"],["W","normal",1,"23","+1%"],["W","normal",1,"18","+75"],["W","normal",1,"12","+1"],["W","normal",1,"31","+5"],["W","normal",1,"21","+40%"],["W","advanced",1,"11","+4%"],["W","normal",1,"27","+20%"],["W","normal",1,"27","+15%"],["W","advanced",1,"09","+35%"],["W","normal",1,"31","+5"],["W","normal",1,"18","+150"],["W","normal",1,"27","+30%"],["W","normal",1,"08","+29%"],["W","normal",1,"23","+1%"],["W","prism",1,"08","+22%"],["W","prism",1,"06","+20%"],["W","normal",1,"07","1회"],["S","normal",1,"01","+8%"]],"transfers":[[201,533,490,"convert",null],[201,548,491,null,null],[201,550,493,"convert",null],[201,551,496,"convert",null],[201,552,498,"convert",null],[201,553,500,"convert",null],[201,555,502,"convert",null],[201,556,504,"convert",null],[201,558,506,"convert",null],[201,559,508,"convert",null],[201,560,510,"convert",null],[201,561,512,"convert",null],[201,562,514,"convert",null],[201,554,517,"convert",null],[201,557,520,"convert",null],[201,563,529,null,null],[201,564,538,null,null],[201,566,540,"convert",null],[201,565,542,"convert",null]]},
+    {"grants":[["W","normal",1,"06","+30%"],["W","advanced",1,"13","+1"],["W","normal",1,"10","+3%"],["W","normal",1,"24",null],["W","advanced",1,"27","+15%"],["W","normal",1,"05","+12%"],["W","advanced",1,"04","+60%"],["W","normal",1,"31","+5"],["W","normal",1,"24",null],["W","normal",1,"16","8%"],["W","normal",1,"25",null],["W","normal",1,"18","+50"],["W","normal",1,"01","+6%"],["W","normal",1,"12","+2"],["W","prism",1,"27","+15%"],["W","prism",1,"06","+15%"]],"transfers":[[201,549,544,"convert",null],[201,569,546,"convert",null],[201,570,548,"convert",null],[201,572,550,"convert",null],[201,574,552,"convert",null],[201,575,554,"convert",null],[201,576,556,"convert",null],[201,577,558,"convert",null],[201,578,560,"convert",null],[201,579,562,"convert",null],[201,580,566,"convert",null],[201,568,569,"convert",null],[201,571,572,"convert",null],[201,573,575,"convert",null],[201,581,584,null,null],[201,582,593,null,null]]},
+    {"grants":[["W","normal",1,"01","+6%"],["W","normal",1,"13","+4"],["W","normal",1,"02","+8%"],["W","normal",1,"09","+40%"],["W","advanced",1,"24",null],["W","advanced",1,"25",null],["W","normal",1,"13","+1"],["W","normal",1,"13","+1"],["W","normal",1,"11","+4%"],["W","normal",1,"25",null],["W","normal",1,"27","+20%"],["W","normal",1,"13","+2"],["W","legendary",1,"24",null],["W","normal",1,"10","+7%"],["W","normal",1,"03","+5%"],["W","normal",1,"05","+18%"],["W","prism",1,"02","+10%"],["W","prism",1,"03","+5%"]],"transfers":[[201,567,595,"convert",null],[201,584,597,"convert",null],[201,585,599,"convert",null],[201,586,601,"convert",null],[201,589,603,"convert",null],[201,590,605,"convert",null],[201,591,607,"convert",null],[201,592,609,"convert",null],[201,593,611,"convert",null],[201,594,613,"convert",null],[201,596,615,"convert",null],[201,597,617,"convert",null],[201,598,619,"convert",null],[201,587,622,"convert",null],[201,588,625,"convert",null],[170,595,16,"replace",2],[201,599,634,null,null],[201,600,643,null,null]]},
+    {"grants":[["H","normal",1,"04","+75%"],["H","advanced",1,"13","+1"],["H","normal",1,"31","+9"],["H","normal",1,"09","+35%"],["W","normal",1,"12","+5"],["W","normal",1,"11","+4%"],["W","normal",1,"04","+75%"],["W","normal",1,"03","+4%"],["W","normal",1,"01","+6%"],["W","normal",1,"18","+50"],["W","normal",1,"02","+11%"],["W","normal",1,"11","+4%"],["W","normal",1,"13","+1"],["W","normal",1,"07","1회"],["W","advanced",1,"04","+105%"],["W","normal",1,"04","+75%"],["W","normal",1,"07","1회"],["W","advanced",1,"23","+1%"],["W","normal",1,"24",null],["W","normal",1,"03","+4%"],["W","normal",1,"06","+35%"],["W","normal",1,"05","+21%"],["W","prism",1,"05","+21%"],["W","prism",1,"21","+35%"],["A","normal",1,"21","+40%"]],"transfers":[[201,583,645,"convert",null],[201,601,646,null,null],[201,603,647,null,null],[201,604,648,null,null],[201,606,650,"convert",null],[201,607,652,"convert",null],[201,608,654,"convert",null],[201,609,656,"convert",null],[201,610,658,"convert",null],[201,611,660,"convert",null],[201,612,662,"convert",null],[201,613,664,"convert",null],[201,614,666,"convert",null],[201,616,668,"convert",null],[201,617,670,"convert",null],[201,619,672,"convert",null],[201,620,674,"convert",null],[201,621,676,"convert",null],[201,622,678,"convert",null],[201,602,681,"convert",null],[201,615,684,"convert",null],[201,618,687,"convert",null],[201,623,696,null,null],[201,624,705,null,null],[201,625,707,null,null]]},
+    {"grants":[["W","rare",1,"24",null],["W","normal",1,"07","1회"],["W","normal",1,"11","+5%"],["W","normal",1,"23","+1%"],["W","normal",1,"01","+7%"],["W","normal",1,"10","+6%"],["W","normal",1,"12","+1"],["W","normal",1,"08","+29%"],["W","normal",1,"07","1회"],["W","normal",1,"27","+15%"],["W","normal",1,"04","+60%"],["W","advanced",1,"08","+22%"],["W","normal",1,"03","+4%"]],"transfers":[[201,605,714,"convert",null],[201,628,716,"convert",null],[201,629,718,"convert",null],[201,630,720,"convert",null],[201,631,722,"convert",null],[201,632,725,"convert",null],[201,633,727,"convert",null],[201,634,729,"convert",null],[201,635,731,"convert",null],[201,636,733,"convert",null],[201,638,735,"convert",null],[201,637,738,"convert",null],[201,626,742,"convert",null]]},
+    {"grants":[["A","advanced",1,"24",null],["W","normal",1,"05","+18%"],["W","normal",1,"03","+4%"],["W","normal",1,"18","+75"],["W","normal",1,"05","+12%"],["W","normal",1,"01","+8%"],["W","normal",1,"27","+25%"],["W","normal",1,"13","+4"],["W","normal",1,"07","1회"],["W","rare",1,"13","+1"],["W","normal",1,"27","+20%"],["W","normal",1,"04","+105%"],["W","normal",1,"16","6%"],["W","normal",1,"05","+15%"],["W","normal",1,"06","+25%"],["W","prism",1,"03","+5%"],["W","prism",1,"08","+22%"]],"transfers":[[201,627,744,"convert",null],[201,641,746,"convert",null],[201,642,748,"convert",null],[201,643,750,"convert",null],[201,644,752,"convert",null],[201,645,754,"convert",null],[201,646,756,"convert",null],[201,647,758,"convert",null],[201,649,760,"convert",null],[201,650,762,"convert",null],[201,651,764,"convert",null],[201,652,766,"convert",null],[201,653,768,"convert",null],[47,639,54,null,null],[201,648,772,"convert",null],[201,654,781,null,null],[201,655,790,null,null]]},
+    {"grants":[["W","normal",1,"18","+75"],["W","normal",1,"31","+6"],["W","normal",1,"25",null],["W","normal",1,"05","+12%"],["W","normal",1,"18","+75"],["W","normal",1,"23","+1%"],["W","normal",1,"20","+45%"],["W","normal",1,"07","1회"],["W","normal",1,"07","1회"],["W","advanced",1,"05","+12%"],["W","normal",1,"18","+50"],["W","normal",1,"31","+6"],["W","normal",1,"16","6%"],["W","normal",1,"31","+7"],["W","prism",1,"03","+5%"],["W","prism",1,"27","+15%"]],"transfers":[[201,640,792,"convert",null],[201,657,794,"convert",null],[201,658,796,"convert",null],[201,659,798,"convert",null],[201,660,800,"convert",null],[201,661,802,"convert",null],[201,662,804,"convert",null],[201,663,806,"convert",null],[201,664,808,"convert",null],[201,666,810,"convert",null],[201,667,812,"convert",null],[201,668,814,"convert",null],[201,669,816,"convert",null],[201,665,819,"convert",null],[201,670,828,null,null],[201,671,837,null,null]]},
+    {"grants":[["H","normal",1,"08","+22%"],["H","normal",1,"16","6%"],["W","normal",1,"25",null],["W","advanced",1,"03","+6%"],["W","advanced",1,"09","+30%"],["W","normal",1,"27","+25%"],["W","normal",1,"03","+6%"],["W","normal",1,"04","+60%"],["W","normal",1,"23","+1%"],["W","normal",1,"20","+30%"],["W","normal",1,"01","+8%"],["W","normal",1,"27","+20%"],["W","normal",1,"13","+1"],["W","rare",1,"23","+1%"],["W","normal",1,"24",null],["W","normal",1,"07","1회"],["W","prism",1,"05","+18%"],["W","prism",1,"07","1회"],["S","normal",1,"24",null],["S","normal",1,"13","+4"],["W","rare",1,"08","+22%"],["W","normal",1,"18","+150"],["A","normal",1,"02","+8%"],["A","normal",1,"31","+5"],["W","normal",1,"21","+40%"],["W","normal",1,"18","+50"],["W","normal",1,"18","+150"]],"transfers":[[201,656,839,"convert",null],[201,672,841,null,null],[201,673,843,null,null],[201,677,845,"convert",null],[201,678,847,"convert",null],[201,679,849,"convert",null],[201,680,851,"convert",null],[201,681,853,"convert",null],[201,682,855,"convert",null],[201,683,857,"convert",null],[201,684,859,"convert",null],[201,686,861,"convert",null],[201,687,863,"convert",null],[201,675,866,"convert",null],[201,676,869,"convert",null],[201,685,873,"convert",null],[201,688,882,null,null],[201,689,891,null,null],[201,690,893,"convert",null],[201,691,895,"convert",null],[201,693,897,"convert",null],[201,694,899,null,null],[201,695,901,null,null],[201,692,905,"convert",null],[201,696,907,"convert",null],[201,697,909,"convert",null],[201,698,911,"convert",null]]},
+    {"grants":[["W","advanced",1,"06","+25%"],["W","advanced",1,"11","+4%"],["W","normal",1,"23","+1%"],["W","advanced",1,"01","+7%"],["W","normal",1,"27","+15%"],["W","normal",1,"25",null],["W","advanced",1,"27","+15%"],["W","normal",1,"13","+2"],["W","normal",1,"27","+15%"],["W","normal",1,"03","+5%"],["W","normal",1,"09","+40%"],["W","normal",1,"11","+4%"],["W","normal",1,"25",null],["W","normal",1,"12","+1"],["W","normal",1,"31","+6"],["W","normal",1,"03","+7%"],["W","rare",1,"05","+12%"],["W","normal",1,"13","+2"],["W","normal",1,"08","+22%"],["W","normal",1,"02","+9%"],["W","prism",1,"25",null],["W","prism",1,"07","1회"]],"transfers":[[201,674,913,"convert",null],[201,703,915,"convert",null],[201,704,917,"convert",null],[201,699,920,"convert",null],[201,700,923,"convert",null],[201,702,926,"convert",null],[201,706,928,"convert",null],[201,707,930,"convert",null],[201,708,932,"convert",null],[201,709,934,"convert",null],[201,710,936,"convert",null],[201,711,938,"convert",null],[201,712,941,"convert",null],[201,713,943,"convert",null],[201,714,945,"convert",null],[201,716,947,"convert",null],[201,717,949,"convert",null],[201,718,951,"convert",null],[201,705,954,"convert",null],[201,715,958,"convert",null],[201,719,967,null,null],[201,720,976,null,null]]},
+    {"grants":[["W","advanced",1,"31","+8"],["W","normal",1,"06","+25%"],["W","normal",1,"18","+250"],["W","normal",1,"03","+4%"],["W","normal",1,"18","+75"],["W","normal",1,"03","+7%"],["W","normal",1,"27","+20%"],["W","normal",1,"10","+5%"],["W","normal",1,"23","+1%"],["W","normal",1,"16","4%"],["W","normal",1,"09","+40%"],["W","advanced",1,"01","+7%"],["W","advanced",1,"31","+5"],["W","normal",1,"11","+4%"],["W","normal",1,"09","+25%"],["W","normal",1,"13","+1"],["W","normal",1,"12","+1"],["W","prism",1,"07","1회"],["W","prism",1,"01","+9%"],["M","normal",1,"12","+1"]],"transfers":[[201,701,978,"convert",null],[201,723,980,"convert",null],[201,724,982,"convert",null],[201,725,984,"convert",null],[201,726,986,"convert",null],[201,727,988,"convert",null],[201,728,990,"convert",null],[201,729,992,"convert",null],[201,730,994,"convert",null],[201,731,996,"convert",null],[201,734,998,"convert",null],[201,735,1000,"convert",null],[201,736,1002,"convert",null],[201,737,1005,"convert",null],[201,721,1008,"convert",null],[201,732,1011,"convert",null],[201,733,1014,"convert",null],[201,738,1023,null,null],[201,739,1032,null,null],[71,740,685,null,null]]},
+    {"grants":[["W","normal",1,"03","+4%"],["W","normal",1,"31","+5"],["W","normal",1,"05","+15%"],["W","normal",1,"07","1회"],["W","rare",1,"31","+7"],["W","normal",1,"18","+150"],["W","normal",1,"01","+8%"],["W","normal",1,"04","+60%"],["W","normal",1,"31","+5"],["W","advanced",1,"06","+15%"],["W","normal",1,"23","+1%"],["W","normal",1,"24",null],["W","normal",1,"10","+4%"],["W","normal",1,"27","+30%"],["W","advanced",1,"31","+5"],["W","rare",1,"24",null],["W","normal",1,"24",null],["W","normal",1,"27","+20%"],["W","advanced",1,"03","+5%"],["W","prism",1,"01","+6%"],["W","prism",1,"24",null]],"transfers":[[201,722,1034,"convert",null],[201,742,1036,"convert",null],[201,743,1038,"convert",null],[201,744,1040,"convert",null],[201,746,1042,"convert",null],[201,747,1044,"convert",null],[201,748,1046,"convert",null],[201,749,1048,"convert",null],[201,751,1050,"convert",null],[201,752,1052,"convert",null],[201,753,1054,"convert",null],[201,754,1056,"convert",null],[201,757,1058,"convert",null],[201,758,1060,"convert",null],[201,750,1063,"convert",null],[201,755,1066,"convert",null],[201,759,1069,"convert",null],[201,745,1073,"convert",null],[201,756,1077,"convert",null],[201,760,1086,null,null],[201,761,1095,null,null]]},
+    {"grants":[["W","advanced",1,"24",null],["W","normal",1,"12","+3"],["W","normal",1,"02","+8%"],["W","normal",1,"07","1회"],["W","normal",1,"04","+60%"],["W","normal",1,"31","+8"],["W","normal",1,"10","+5%"],["W","normal",1,"25",null],["W","normal",1,"23","+1%"],["W","normal",1,"31","+7"],["W","normal",1,"24",null],["W","normal",1,"09","+30%"],["W","normal",1,"20","+45%"],["W","normal",1,"02","+10%"],["W","prism",1,"03","+5%"],["W","prism",1,"25",null]],"transfers":[[201,741,1097,"convert",null],[201,764,1099,"convert",null],[201,765,1101,"convert",null],[201,766,1103,"convert",null],[201,767,1105,"convert",null],[201,768,1107,"convert",null],[201,769,1109,"convert",null],[201,770,1111,"convert",null],[201,771,1113,"convert",null],[201,772,1115,"convert",null],[201,773,1117,"convert",null],[201,774,1119,"convert",null],[201,775,1121,"convert",null],[201,762,1124,"convert",null],[201,776,1133,null,null],[201,777,1142,null,null]]},
+    {"grants":[["W","rare",1,"08","+22%"],["W","rare",1,"24",null],["W","normal",1,"20","+50%"],["W","rare",1,"13","+1"],["W","normal",1,"02","+11%"],["W","normal",1,"23","+1%"],["W","advanced",1,"04","+60%"],["W","normal",1,"09","+25%"],["W","normal",1,"31","+5"],["W","advanced",1,"03","+6%"],["W","advanced",1,"04","+90%"],["W","rare",1,"27","+30%"],["W","normal",1,"11","+4%"],["W","advanced",1,"08","+18%"],["W","prism",1,"05","+18%"],["W","prism",1,"04","+90%"]],"transfers":[[201,763,1147,"convert",null],[201,782,1149,"convert",null],[201,783,1151,"convert",null],[201,785,1153,"convert",null],[201,786,1155,"convert",null],[201,790,1157,"convert",null],[201,784,1160,"convert",null],[201,787,1163,"convert",null],[201,788,1166,"convert",null],[201,791,1169,"convert",null],[201,778,1173,"convert",null],[201,779,1177,"convert",null],[201,781,1181,"convert",null],[201,789,1185,"convert",null],[201,792,1194,null,null],[201,793,1203,null,null]]},
+    {"grants":[["M","advanced",1,"25",null],["W","normal",1,"12","+2"],["W","normal",1,"04","+60%"],["W","normal",1,"31","+5"],["W","normal",1,"20","+30%"],["W","normal",1,"01","+7%"],["W","normal",1,"21","+40%"],["W","normal",1,"25",null],["W","normal",1,"21","+35%"],["W","normal",1,"31","+5"],["W","advanced",1,"23","+1%"],["W","rare",1,"12","+4"],["W","normal",1,"06","+20%"],["W","normal",1,"23","+1%"],["W","normal",1,"03","+8%"],["W","prism",1,"02","+9%"],["W","prism",1,"02","+9%"]],"transfers":[[201,780,1205,"convert",null],[201,796,1207,"convert",null],[201,797,1209,"convert",null],[201,798,1211,"convert",null],[201,799,1213,"convert",null],[201,800,1215,"convert",null],[201,801,1217,"convert",null],[201,802,1219,"convert",null],[201,803,1221,"convert",null],[201,806,1223,"convert",null],[201,807,1225,"convert",null],[201,808,1227,"convert",null],[201,794,1230,"convert",null],[201,804,1233,"convert",null],[201,805,1241,"convert",null],[201,809,1250,null,null],[201,810,1259,null,null]]},
+    {"grants":[["W","normal",1,"06","+15%"],["W","normal",1,"27","+15%"],["W","normal",1,"23","+1%"],["W","normal",1,"20","+30%"],["W","normal",1,"13","+1"],["W","normal",1,"03","+4%"],["W","normal",1,"10","+4%"],["W","normal",1,"27","+15%"],["W","normal",1,"02","+11%"],["W","normal",1,"12","+2"],["W","advanced",1,"04","+75%"],["W","normal",1,"27","+25%"],["W","normal",1,"08","+22%"],["W","normal",1,"20","+30%"],["W","prism",1,"07","1회"],["W","prism",1,"03","+4%"]],"transfers":[[201,795,1263,"convert",null],[201,812,1265,"convert",null],[201,813,1267,"convert",null],[201,814,1269,"convert",null],[201,815,1271,"convert",null],[201,816,1273,"convert",null],[201,817,1275,"convert",null],[201,818,1277,"convert",null],[201,819,1279,"convert",null],[201,820,1283,"convert",null],[201,822,1285,"convert",null],[201,823,1287,"convert",null],[201,824,1289,"convert",null],[201,821,1292,"convert",null],[201,825,1301,null,null],[201,826,1310,null,null]]},
+    {"grants":[["M","normal",5,"24",null],["W","normal",1,"10","+3%"],["W","normal",1,"08","+29%"],["W","normal",1,"08","+29%"],["W","normal",1,"13","+2"],["W","normal",1,"01","+6%"],["W","normal",1,"11","+6%"],["W","normal",1,"24",null],["W","normal",1,"09","+35%"],["W","normal",1,"07","1회"],["W","normal",1,"03","+4%"],["M","normal",1,"31","+8"],["M","advanced",1,"12","+2"],["W","normal",1,"07","1회"]],"transfers":[[201,811,1312,"convert",null],[71,838,687,null,null],[201,829,1314,"convert",null],[201,830,1316,"convert",null],[201,831,1318,"convert",null],[201,832,1320,"convert",null],[201,833,1322,"convert",null],[201,834,1324,"convert",null],[201,835,1326,"convert",null],[201,836,1328,"convert",null],[201,837,1330,"convert",null],[201,839,1335,"convert",null],[71,827,690,null,null],[201,840,1337,"convert",null]]},
+    {"grants":[["W","rare",1,"04","+90%"],["W","normal",1,"13","+1"],["W","normal",1,"27","+20%"],["W","normal",1,"31","+5"],["W","normal",1,"04","+60%"],["W","normal",1,"31","+6"],["W","advanced",1,"25",null],["W","normal",1,"02","+9%"],["W","normal",1,"09","+35%"],["W","normal",1,"04","+60%"],["W","normal",1,"12","+1"],["W","normal",1,"16","4%"],["W","normal",1,"07","1회"],["W","advanced",1,"02","+11%"],["W","prism",1,"07","1회"],["W","prism",1,"27","+20%"]],"transfers":[[201,828,1339,"convert",null],[201,843,1341,"convert",null],[201,844,1343,"convert",null],[201,845,1345,"convert",null],[201,846,1347,"convert",null],[201,848,1349,"convert",null],[201,849,1351,"convert",null],[201,850,1353,"convert",null],[201,851,1356,"convert",null],[201,852,1358,"convert",null],[201,853,1360,"convert",null],[201,847,1363,"convert",null],[201,854,1366,"convert",null],[201,841,1370,"convert",null],[201,855,1379,null,null],[201,856,1388,null,null]]},
+    {"grants":[["W","advanced",1,"21","+30%"],["W","normal",1,"01","+7%"],["W","advanced",1,"23","+1%"],["W","advanced",1,"09","+25%"],["W","normal",1,"03","+4%"],["W","normal",1,"04","+75%"],["W","advanced",1,"07","1회"],["W","normal",1,"07","1회"],["W","normal",1,"03","+7%"],["W","normal",1,"05","+21%"],["W","normal",1,"06","+25%"],["W","normal",1,"27","+15%"],["W","normal",1,"31","+9"],["W","normal",1,"24",null],["W","advanced",1,"05","+12%"],["W","normal",1,"27","+15%"],["W","normal",1,"05","+18%"],["W","normal",1,"06","+20%"],["W","normal",1,"06","+20%"],["W","prism",1,"07","1회"],["W","prism",1,"05","+15%"]],"transfers":[[201,842,1390,"convert",null],[201,861,1392,"convert",null],[201,862,1394,"convert",null],[201,864,1396,"convert",null],[201,865,1398,"convert",null],[201,866,1400,"convert",null],[201,867,1402,"convert",null],[201,868,1404,"convert",null],[201,869,1406,"convert",null],[201,870,1408,"convert",null],[201,872,1410,"convert",null],[201,873,1412,"convert",null],[201,874,1414,"convert",null],[201,875,1416,"convert",null],[201,857,1419,"convert",null],[201,859,1422,"convert",null],[201,860,1425,"convert",null],[201,863,1428,"convert",null],[201,871,1431,"convert",null],[201,876,1440,null,null],[201,877,1449,null,null]]},
+    {"grants":[["W","normal",1,"07","1회"],["W","normal",1,"05","+18%"],["W","normal",1,"02","+8%"],["W","normal",1,"25",null],["W","normal",1,"02","+8%"],["W","normal",1,"16","4%"],["W","normal",1,"13","+1"],["W","normal",1,"02","+12%"],["W","normal",1,"09","+25%"],["W","normal",1,"04","+75%"],["W","advanced",1,"03","+6%"],["W","normal",1,"01","+6%"]],"transfers":[[201,858,1451,"convert",null],[201,879,1453,"convert",null],[201,880,1455,"convert",null],[201,881,1457,"convert",null],[201,882,1459,"convert",null],[201,883,1461,"convert",null],[201,884,1463,"convert",null],[201,885,1465,"convert",null],[201,886,1467,"convert",null],[201,887,1469,"convert",null],[201,889,1471,"convert",null],[201,888,1474,"convert",null]]},
+    {"grants":[["S","normal",1,"23","+1%"],["S","normal",1,"31","+6"],["S","normal",1,"27","+20%"],["W","normal",1,"13","+1"],["W","normal",1,"13","+3"],["W","advanced",1,"18","+50"],["W","normal",1,"03","+6%"],["W","normal",1,"13","+1"],["W","advanced",1,"07","1회"],["W","rare",1,"13","+1"],["W","normal",1,"24",null],["W","normal",1,"05","+15%"],["W","advanced",1,"31","+7"],["W","normal",1,"13","+2"],["W","normal",1,"04","+60%"],["W","normal",1,"18","+150"],["W","normal",1,"02","+11%"],["W","prism",1,"05","+18%"],["W","prism",1,"02","+8%"]],"transfers":[[201,878,1476,"convert",null],[201,890,1478,"convert",null],[201,891,1480,"convert",null],[201,892,1482,"convert",null],[201,894,1484,"convert",null],[201,896,1486,"convert",null],[201,897,1488,"convert",null],[201,900,1490,"convert",null],[201,901,1492,"convert",null],[201,903,1494,"convert",null],[201,904,1496,"convert",null],[201,905,1498,"convert",null],[201,906,1500,"convert",null],[201,895,1503,"convert",null],[201,898,1506,"convert",null],[201,902,1509,"convert",null],[201,899,1513,"convert",null],[201,907,1522,null,null],[201,908,1531,null,null]]},
+    {"grants":[["W","normal",1,"18","+150"],["W","normal",1,"16","5%"],["W","normal",1,"27","+25%"],["W","normal",1,"03","+6%"],["W","advanced",1,"02","+9%"],["W","normal",1,"18","+50"],["W","normal",1,"24",null],["W","normal",1,"02","+9%"],["W","advanced",1,"02","+9%"],["W","normal",1,"24",null],["W","normal",1,"05","+12%"],["W","normal",1,"25",null],["W","normal",1,"07","1회"],["W","normal",1,"08","+18%"],["W","prism",1,"23","+1%"],["W","prism",1,"24",null]],"transfers":[[201,893,1533,"convert",null],[201,910,1535,"convert",null],[201,911,1537,"convert",null],[201,912,1539,"convert",null],[201,914,1541,"convert",null],[201,915,1543,"convert",null],[201,916,1545,"convert",null],[201,918,1547,"convert",null],[201,919,1549,"convert",null],[201,920,1551,"convert",null],[201,921,1553,"convert",null],[201,922,1555,"convert",null],[201,913,1558,"convert",null],[201,917,1561,"convert",null],[201,923,1570,null,null],[201,924,1579,null,null]]},
+    {"grants":[["W","normal",1,"27","+20%"],["W","normal",1,"12","+3"],["H","normal",1,"18","+50"],["H","normal",1,"02","+10%"],["A","normal",1,"05","+15%"],["A","advanced",1,"03","+7%"],["W","normal",1,"27","+20%"],["W","advanced",1,"23","+1%"],["W","advanced",1,"27","+20%"],["W","normal",1,"03","+5%"],["W","advanced",1,"27","+35%"],["W","advanced",1,"05","+15%"],["W","advanced",1,"05","+15%"],["W","normal",1,"25",null],["W","normal",1,"01","+8%"],["W","normal",1,"31","+7"],["W","advanced",1,"24",null],["W","rare",1,"11","+4%"],["W","normal",1,"05","+12%"],["W","normal",1,"21","+40%"],["W","prism",1,"25",null],["W","prism",1,"04","+75%"]],"transfers":[[201,909,1581,"convert",null],[201,927,1583,null,null],[201,928,1585,null,null],[201,926,1590,"convert",null],[201,929,1592,null,null],[170,930,17,null,null],[201,931,1594,"convert",null],[201,934,1596,"convert",null],[201,938,1598,"convert",null],[201,939,1600,"convert",null],[201,940,1602,"convert",null],[201,943,1604,"convert",null],[201,944,1606,"convert",null],[201,932,1609,"convert",null],[201,933,1612,"convert",null],[201,935,1615,"convert",null],[201,936,1618,"convert",null],[201,937,1621,"convert",null],[201,941,1624,"convert",null],[201,942,1628,"convert",null],[201,945,1637,null,null],[201,946,1646,null,null]]},
+    {"grants":[["H","normal",1,"24",null],["H","normal",1,"13","+1"],["H","normal",1,"02","+8%"],["H","normal",1,"25",null],["W","normal",1,"13","+3"],["W","normal",1,"07","1회"],["W","normal",1,"07","1회"],["W","normal",1,"01","+7%"],["W","normal",1,"20","+30%"],["W","advanced",1,"24",null],["W","advanced",1,"12","+1"],["W","normal",1,"13","+1"],["W","advanced",1,"11","+6%"],["W","normal",1,"01","+8%"],["W","normal",1,"31","+6"],["W","normal",1,"12","+1"],["W","advanced",1,"13","+3"],["W","advanced",1,"04","+90%"],["W","prism",1,"03","+6%"],["W","prism",1,"02","+11%"]],"transfers":[[201,925,1648,"convert",null],[201,947,1650,null,null],[201,948,1652,null,null],[201,949,1654,null,null],[201,950,1656,null,null],[201,952,1658,"convert",null],[201,953,1660,"convert",null],[201,954,1662,"convert",null],[201,955,1664,"convert",null],[201,958,1666,"convert",null],[201,960,1668,"convert",null],[201,961,1670,"convert",null],[201,962,1673,"convert",null],[201,956,1676,"convert",null],[201,957,1680,"convert",null],[201,959,1683,"convert",null],[201,963,1686,"convert",null],[201,964,1689,"convert",null],[201,965,1698,null,null],[201,966,1707,null,null]]},
+    {"grants":[["S","normal",1,"02","+8%"],["W","normal",1,"24",null],["W","advanced",1,"01","+6%"],["W","normal",1,"16","5%"],["W","normal",1,"13","+2"],["W","advanced",1,"01","+6%"],["W","normal",1,"01","+8%"],["W","normal",1,"31","+5"],["W","normal",1,"27","+20%"],["W","rare",1,"05","+18%"],["W","advanced",1,"27","+25%"],["W","normal",1,"03","+4%"],["W","normal",1,"04","+75%"],["W","normal",1,"04","+60%"],["W","advanced",1,"23","+1%"],["W","prism",1,"24",null],["W","prism",1,"11","+4%"],["W","normal",1,"13","+1"]],"transfers":[[201,951,1709,"convert",null],[201,967,1711,"convert",null],[201,970,1713,"convert",null],[201,971,1715,"convert",null],[201,973,1717,"convert",null],[201,974,1719,"convert",null],[201,975,1721,"convert",null],[201,978,1723,"convert",null],[201,979,1725,"convert",null],[201,980,1727,"convert",null],[201,969,1730,"convert",null],[201,972,1733,"convert",null],[201,977,1736,"convert",null],[201,981,1739,"convert",null],[201,976,1743,"convert",null],[201,982,1752,null,null],[201,983,1761,null,null],[201,984,1763,"convert",null]]},
+    {"grants":[["W","normal",1,"05","+15%"],["W","normal",1,"31","+5"],["W","normal",1,"24",null],["W","normal",1,"13","+2"],["W","advanced",1,"12","+2"],["W","normal",1,"02","+10%"],["W","normal",1,"11","+7%"],["W","advanced",1,"05","+15%"],["W","normal",1,"01","+6%"],["W","normal",1,"13","+1"],["W","normal",1,"09","+35%"],["W","normal",1,"07","1회"],["W","normal",1,"02","+8%"],["W","normal",1,"08","+18%"],["W","prism",1,"04","+75%"],["W","prism",1,"04","+120%"]],"transfers":[[201,968,1765,"convert",null],[201,986,1767,"convert",null],[201,987,1769,"convert",null],[201,988,1771,"convert",null],[201,990,1773,"convert",null],[201,991,1775,"convert",null],[201,993,1777,"convert",null],[201,994,1779,"convert",null],[201,995,1781,"convert",null],[201,996,1783,"convert",null],[201,997,1785,"convert",null],[201,998,1787,"convert",null],[201,989,1792,"convert",null],[201,992,1795,"convert",null],[201,999,1804,null,null],[201,1000,1813,null,null]]},
+    {"grants":[["D","advanced",1,"16","5%"],["W","normal",1,"13","+5"],["W","rare",1,"04","+75%"],["W","advanced",1,"03","+4%"],["W","normal",1,"11","+5%"],["W","normal",1,"09","+45%"],["W","normal",1,"04","+105%"],["W","normal",1,"01","+7%"],["W","normal",1,"06","+15%"],["W","normal",1,"03","+4%"],["W","normal",1,"13","+2"],["W","normal",1,"04","+60%"],["W","rare",1,"25",null],["W","advanced",1,"18","+75"],["W","normal",1,"08","+22%"],["W","advanced",1,"01","+8%"],["W","normal",1,"18","+50"],["A","normal",1,"11","+7%"],["A","normal",1,"09","+25%"],["W","normal",1,"12","+2"],["W","normal",1,"12","+1"],["W","normal",1,"07","1회"]],"transfers":[[201,985,1815,"convert",null],[201,1005,1817,"convert",null],[201,1006,1819,"convert",null],[201,1007,1821,"convert",null],[201,1008,1823,"convert",null],[201,1009,1825,"convert",null],[201,1010,1827,"convert",null],[201,1011,1829,"convert",null],[201,1012,1831,"convert",null],[201,1015,1833,"convert",null],[201,1017,1835,"convert",null],[201,1020,1839,"convert",null],[201,1021,1842,"convert",null],[201,1018,1844,null,null],[201,1019,1846,null,null],[71,1001,691,"replace",4],[201,1004,1849,"convert",null],[201,1014,1852,"convert",null],[201,1016,1855,"convert",null],[201,1003,1859,"convert",null],[201,1013,1863,"convert",null],[201,1022,1865,"convert",null]]},
+    {"grants":[["W","normal",1,"03","+5%"],["H","normal",1,"09","+25%"],["W","normal",1,"02","+8%"],["W","normal",1,"06","+15%"],["W","advanced",1,"10","+5%"],["W","normal",1,"11","+5%"],["W","rare",1,"24",null],["W","normal",1,"20","+35%"],["W","advanced",1,"12","+1"],["W","normal",1,"16","4%"],["W","normal",1,"27","+25%"],["W","normal",1,"27","+35%"],["W","normal",1,"24",null],["W","advanced",1,"07","1회"],["W","advanced",1,"03","+4%"],["W","normal",1,"25",null],["W","prism",1,"25",null],["W","prism",1,"21","+30%"],["S","normal",1,"01","+6%"]],"transfers":[[201,1002,1867,"convert",null],[201,1024,1869,null,null],[201,1025,1871,"convert",null],[201,1026,1873,"convert",null],[201,1028,1875,"convert",null],[201,1030,1877,"convert",null],[201,1032,1879,"convert",null],[201,1033,1881,"convert",null],[201,1034,1883,"convert",null],[201,1035,1885,"convert",null],[201,1038,1887,"convert",null],[201,1027,1890,"convert",null],[201,1031,1894,"convert",null],[201,1036,1897,"convert",null],[201,1037,1900,"convert",null],[201,1029,1904,"convert",null],[201,1039,1913,null,null],[201,1040,1922,null,null],[201,1041,1924,"convert",null]]},
+    {"grants":[["W","normal",1,"04","+105%"],["W","normal",1,"27","+15%"],["W","normal",1,"12","+3"],["W","rare",1,"01","+8%"],["W","normal",1,"02","+8%"],["W","rare",1,"05","+15%"],["W","normal",1,"07","1회"],["W","normal",1,"05","+18%"],["W","normal",1,"12","+1"],["W","normal",1,"09","+30%"],["W","normal",1,"27","+25%"],["W","advanced",1,"18","+100"],["W","normal",1,"11","+5%"],["W","normal",1,"10","+5%"],["W","prism",1,"27","+20%"],["W","prism",1,"24",null]],"transfers":[[201,1023,1926,"convert",null],[201,1043,1928,"convert",null],[201,1044,1933,"convert",null],[201,1046,1935,"convert",null],[201,1048,1937,"convert",null],[201,1049,1939,"convert",null],[201,1050,1942,"convert",null],[201,1051,1944,"convert",null],[201,1052,1946,"convert",null],[201,1054,1948,"convert",null],[201,1055,1950,"convert",null],[201,1053,1953,"convert",null],[201,1045,1957,"convert",null],[201,1047,1961,"convert",null],[201,1056,1970,null,null],[201,1057,1979,null,null]]},
+    {"grants":[["S","normal",1,"02","+8%"],["W","normal",1,"01","+6%"],["W","normal",1,"02","+10%"],["W","normal",1,"02","+11%"],["W","normal",1,"07","1회"],["W","normal",1,"12","+1"],["W","rare",1,"11","+4%"],["W","normal",1,"12","+2"],["W","normal",1,"02","+10%"],["W","normal",1,"11","+5%"],["W","normal",1,"05","+12%"],["W","normal",1,"03","+4%"],["W","normal",1,"07","1회"],["W","normal",1,"12","+3"],["W","advanced",1,"04","+60%"],["W","prism",1,"02","+10%"],["W","prism",1,"04","+75%"],["H","normal",1,"09","+30%"]],"transfers":[[201,1042,1981,"convert",null],[201,1058,1983,"convert",null],[201,1060,1985,"convert",null],[201,1061,1987,"convert",null],[201,1062,1989,"convert",null],[201,1063,1992,"convert",null],[201,1065,1996,"convert",null],[201,1066,1998,"convert",null],[201,1067,2000,"convert",null],[201,1068,2002,"convert",null],[201,1069,2004,"convert",null],[201,1070,2006,"convert",null],[201,1071,2011,"convert",null],[201,1072,2014,"convert",null],[201,1064,2018,"convert",null],[201,1073,2027,null,null],[201,1074,2036,null,null],[201,1075,2038,null,null]]},
+    {"grants":[["W","normal",1,"10","+3%"],["W","advanced",1,"03","+4%"],["W","normal",1,"31","+6"],["W","advanced",1,"07","1회"],["W","normal",1,"24",null],["W","normal",1,"04","+75%"],["W","normal",1,"03","+6%"],["W","normal",1,"27","+15%"],["W","normal",1,"10","+3%"],["W","normal",1,"11","+4%"],["W","normal",1,"24",null],["W","normal",1,"24",null],["W","advanced",1,"31","+5"],["W","normal",1,"13","+4"],["W","prism",1,"07","1회"],["W","prism",1,"27","+15%"],["S","normal",1,"09","+25%"],["S","normal",1,"24",null],["S","normal",1,"24",null],["S","normal",1,"31","+8"]],"transfers":[[201,1059,2040,"convert",null],[201,1078,2042,"convert",null],[201,1080,2044,"convert",null],[201,1081,2046,"convert",null],[201,1082,2048,"convert",null],[201,1083,2050,"convert",null],[201,1084,2052,"convert",null],[201,1085,2054,"convert",null],[201,1086,2056,"convert",null],[201,1087,2058,"convert",null],[201,1089,2060,"convert",null],[201,1077,2063,"convert",null],[201,1079,2066,"convert",null],[201,1088,2069,"convert",null],[201,1090,2078,null,null],[201,1091,2087,null,null],[201,1092,2089,"convert",null],[201,1093,2091,"convert",null],[201,1094,2093,"convert",null],[201,1095,2095,"convert",null]]},
+    {"grants":[["W","normal",1,"01","+6%"],["W","normal",1,"31","+8"],["W","normal",1,"23","+1%"],["W","normal",1,"09","+30%"],["W","normal",1,"27","+15%"],["W","normal",1,"27","+25%"],["W","normal",1,"12","+2"],["W","rare",1,"24",null],["W","normal",1,"02","+12%"],["W","normal",1,"13","+2"],["W","normal",1,"27","+30%"],["W","advanced",1,"09","+30%"],["W","normal",1,"13","+1"],["W","normal",1,"07","1회"],["W","advanced",1,"06","+30%"],["W","normal",1,"10","+4%"],["W","normal",1,"01","+9%"],["W","prism",1,"07","1회"],["W","prism",1,"01","+8%"],["H","normal",1,"12","+4"]],"transfers":[[201,1076,2097,"convert",null],[201,1097,2099,"convert",null],[201,1098,2101,"convert",null],[201,1099,2103,"convert",null],[201,1100,2105,"convert",null],[201,1101,2107,"convert",null],[201,1102,2111,"convert",null],[201,1104,2113,"convert",null],[201,1105,2115,"convert",null],[201,1106,2117,"convert",null],[201,1108,2119,"convert",null],[201,1109,2121,"convert",null],[201,1111,2123,"convert",null],[201,1112,2125,"convert",null],[201,1107,2128,"convert",null],[201,1110,2131,"convert",null],[201,1103,2135,"convert",null],[201,1113,2144,null,null],[201,1114,2153,null,null],[201,1115,2159,null,null]]},
+    {"grants":[["W","normal",1,"08","+32%"],["W","normal",1,"16","5%"],["W","rare",1,"31","+5"],["W","advanced",1,"31","+5"],["W","normal",1,"31","+5"],["W","advanced",1,"07","1회"],["W","normal",1,"12","+1"],["W","normal",1,"18","+100"],["W","normal",1,"07","1회"],["W","normal",1,"05","+18%"],["W","normal",1,"11","+7%"],["W","advanced",1,"07","1회"],["W","advanced",1,"09","+30%"],["W","rare",1,"02","+8%"],["W","prism",1,"10","+4%"],["W","prism",1,"25",null]],"transfers":[[201,1096,2161,"convert",null],[201,1117,2163,"convert",null],[201,1120,2165,"convert",null],[201,1122,2168,"convert",null],[201,1123,2170,"convert",null],[201,1124,2172,"convert",null],[201,1125,2174,"convert",null],[201,1126,2176,"convert",null],[201,1119,2179,"convert",null],[201,1121,2182,"convert",null],[201,1127,2185,"convert",null],[201,1128,2188,"convert",null],[201,1118,2192,"convert",null],[201,1129,2196,"convert",null],[201,1130,2205,null,null],[201,1131,2214,null,null]]},
+    {"grants":[["W","normal",1,"04","+90%"],["W","normal",1,"18","+50"],["W","normal",1,"01","+6%"],["W","normal",1,"12","+2"],["W","normal",1,"07","1회"],["W","rare",1,"03","+5%"],["W","rare",1,"09","+35%"],["W","rare",1,"11","+5%"],["W","normal",1,"08","+26%"],["W","normal",1,"11","+4%"],["W","advanced",1,"01","+6%"],["W","normal",1,"03","+5%"],["W","normal",1,"04","+60%"],["W","advanced",1,"27","+15%"],["W","prism",1,"03","+4%"],["W","normal",1,"12","+1"],["W","normal",1,"23","+1%"],["W","normal",1,"18","+100"],["W","normal",1,"18","+50"],["W","advanced",1,"31","+5"]],"transfers":[[201,1116,2216,"convert",null],[201,1133,2218,"convert",null],[201,1134,2220,"convert",null],[201,1135,2224,"convert",null],[201,1136,2226,"convert",null],[201,1140,2228,"convert",null],[201,1141,2230,"convert",null],[201,1143,2232,"convert",null],[201,1142,2235,"convert",null],[201,1137,2239,"convert",null],[201,1138,2243,"convert",null],[201,1139,2247,"convert",null],[201,1144,2249,"convert",null],[201,1147,2252,"convert",null],[201,1148,2254,"convert",null],[201,1149,2256,"convert",null],[201,1150,2258,"convert",null],[201,1145,2261,"convert",null],[201,1151,2264,"convert",null],[201,1146,2273,null,null]]},
+    {"grants":[["D","normal",5,"20","+35%"],["W","normal",1,"24",null],["W","normal",1,"03","+5%"],["W","normal",1,"08","+26%"],["W","normal",1,"13","+4"],["W","normal",1,"04","+75%"],["W","normal",1,"09","+45%"],["W","advanced",1,"24",null],["W","advanced",1,"31","+5"],["W","normal",1,"01","+6%"],["W","advanced",1,"18","+150"],["W","normal",1,"02","+11%"],["W","normal",1,"07","1회"],["W","advanced",1,"18","+50"],["W","normal",1,"07","1회"],["W","normal",1,"24",null],["W","normal",1,"12","+2"],["W","normal",1,"23","+1%"],["W","prism",1,"05","+12%"],["W","prism",1,"09","+30%"],["H","normal",1,"24",null],["H","normal",1,"24",null]],"transfers":[[201,1132,2275,"convert",null],[201,1154,2277,"convert",null],[201,1155,2279,"convert",null],[201,1156,2281,"convert",null],[201,1157,2283,"convert",null],[201,1158,2285,"convert",null],[201,1161,2287,"convert",null],[201,1163,2289,"convert",null],[201,1164,2291,"convert",null],[201,1166,2293,"convert",null],[201,1167,2295,"convert",null],[201,1168,2299,"convert",null],[201,1169,2301,"convert",null],[201,1159,2304,"convert",null],[201,1160,2307,"convert",null],[201,1162,2310,"convert",null],[201,1165,2313,"convert",null],[201,1152,2315,"replace",3],[201,1170,2324,null,null],[201,1171,2333,null,null],[201,1172,2335,"convert",null],[201,1173,2337,"convert",null]]},
+    {"grants":[["W","normal",1,"12","+5"],["W","normal",1,"05","+15%"],["W","normal",1,"12","+1"],["W","normal",1,"27","+20%"],["W","normal",1,"31","+8"],["W","rare",1,"04","+120%"],["W","normal",1,"18","+50"],["W","advanced",1,"24",null],["W","normal",1,"06","+15%"],["W","normal",1,"31","+6"],["W","normal",1,"12","+4"],["W","normal",1,"31","+6"],["W","normal",1,"18","+250"],["W","advanced",1,"27","+15%"],["W","prism",1,"03","+5%"],["W","prism",1,"04","+105%"]],"transfers":[[201,1153,2339,"convert",null],[201,1175,2341,"convert",null],[201,1176,2344,"convert",null],[201,1177,2346,"convert",null],[201,1178,2348,"convert",null],[201,1180,2350,"convert",null],[201,1182,2352,"convert",null],[201,1183,2354,"convert",null],[201,1184,2360,"convert",null],[201,1185,2362,"convert",null],[201,1186,2364,"convert",null],[201,1181,2367,"convert",null],[201,1187,2370,"convert",null],[201,1179,2374,"convert",null],[201,1188,2383,null,null],[201,1189,2392,null,null]]},
+    {"grants":[["W","normal",1,"07","1회"],["W","normal",1,"18","+100"],["W","normal",1,"04","+60%"],["W","normal",1,"11","+7%"],["W","normal",1,"23","+1%"],["W","advanced",1,"01","+7%"],["W","normal",1,"23","+1%"],["W","normal",1,"23","+1%"],["W","normal",1,"02","+10%"],["W","normal",1,"24",null],["W","advanced",1,"04","+105%"],["W","normal",1,"20","+40%"],["W","advanced",1,"05","+12%"],["W","normal",1,"24",null],["W","advanced",1,"24",null],["W","normal",1,"07","1회"],["W","normal",1,"18","+50"],["W","normal",1,"04","+90%"],["W","prism",1,"01","+7%"],["W","prism",1,"01","+7%"],["S","normal",1,"04","+60%"]],"transfers":[[201,1174,2399,"convert",null],[201,1191,2401,"convert",null],[201,1192,2403,"convert",null],[201,1193,2405,"convert",null],[201,1194,2407,"convert",null],[201,1196,2409,"convert",null],[201,1197,2411,"convert",null],[201,1198,2413,"convert",null],[201,1199,2415,"convert",null],[201,1201,2417,"convert",null],[201,1203,2419,"convert",null],[201,1205,2421,"convert",null],[201,1206,2423,"convert",null],[201,1207,2425,"convert",null],[201,1195,2428,"convert",null],[201,1200,2431,"convert",null],[201,1202,2434,"convert",null],[201,1204,2437,"convert",null],[201,1208,2446,null,null],[201,1209,2455,null,null],[201,1210,2457,"convert",null]]},
+    {"grants":[["W","rare",1,"04","+105%"],["W","advanced",1,"07","1회"],["W","normal",1,"20","+30%"],["W","normal",1,"03","+4%"],["W","normal",1,"01","+8%"],["W","normal",1,"06","+15%"],["W","normal",1,"06","+15%"],["W","normal",1,"01","+6%"],["W","normal",1,"31","+8"],["W","normal",1,"13","+2"],["W","normal",1,"05","+12%"],["W","normal",1,"01","+6%"],["W","normal",1,"13","+1"],["W","advanced",1,"01","+9%"],["W","prism",1,"04","+60%"],["W","prism",1,"11","+6%"],["W","rare",1,"31","+5"]],"transfers":[[201,1190,2459,"convert",null],[201,1214,2461,"convert",null],[201,1215,2463,"convert",null],[201,1216,2465,"convert",null],[201,1217,2467,"convert",null],[201,1218,2469,"convert",null],[201,1219,2471,"convert",null],[201,1220,2473,"convert",null],[201,1221,2475,"convert",null],[201,1222,2477,"convert",null],[201,1223,2479,"convert",null],[201,1212,2482,"convert",null],[201,1224,2485,"convert",null],[201,1211,2489,"convert",null],[201,1225,2498,null,null],[201,1226,2507,null,null],[201,1227,2511,"convert",null]]},
+    {"grants":[["S","advanced",1,"04","+60%"],["S","normal",1,"12","+2"],["W","normal",1,"01","+6%"],["W","normal",1,"10","+6%"],["W","normal",1,"12","+1"],["W","normal",1,"24",null],["W","advanced",1,"24",null],["W","normal",1,"12","+1"],["W","rare",1,"07","1회"],["W","advanced",1,"16","4%"],["W","rare",1,"18","+50"],["W","normal",1,"10","+3%"],["W","normal",1,"12","+4"],["W","normal",1,"12","+3"],["W","advanced",1,"05","+18%"],["W","normal",1,"02","+9%"],["A","normal",1,"10","+5%"],["A","normal",1,"02","+9%"],["W","normal",1,"05","+21%"]],"transfers":[[201,1213,2513,"convert",null],[201,1229,2517,"convert",null],[201,1231,2519,"convert",null],[201,1232,2522,"convert",null],[201,1233,2524,"convert",null],[201,1235,2527,"convert",null],[201,1239,2529,"convert",null],[201,1240,2535,"convert",null],[201,1241,2540,"convert",null],[201,1243,2542,"convert",null],[201,1244,2544,null,null],[201,1245,2546,null,null],[201,1228,2549,"convert",null],[201,1234,2552,"convert",null],[201,1237,2555,"convert",null],[201,1242,2558,"convert",null],[201,1236,2562,"convert",null],[201,1238,2566,"convert",null],[201,1246,2568,"convert",null]]},
+    {"grants":[["W","advanced",1,"03","+6%"],["W","normal",1,"21","+45%"],["W","normal",1,"05","+12%"],["W","normal",1,"25",null],["W","normal",1,"24",null],["W","normal",1,"04","+60%"],["W","legendary",1,"23","+1%"],["W","normal",1,"24",null],["W","rare",1,"31","+5"],["W","normal",1,"21","+30%"],["W","advanced",1,"21","+30%"],["W","normal",1,"09","+30%"],["W","advanced",1,"12","+4"],["W","normal",1,"25",null],["W","advanced",1,"04","+60%"],["W","normal",1,"18","+150"],["W","prism",1,"05","+12%"],["W","prism",1,"20","+35%"]],"transfers":[[201,1230,2570,"convert",null],[201,1249,2572,"convert",null],[201,1250,2574,"convert",null],[201,1251,2576,"convert",null],[201,1252,2578,"convert",null],[201,1254,2580,"convert",null],[201,1256,2582,"convert",null],[201,1258,2584,"convert",null],[201,1260,2586,"convert",null],[201,1262,2588,"convert",null],[201,1247,2591,"convert",null],[201,1257,2594,"convert",null],[201,1259,2601,"convert",null],[201,1261,2604,"convert",null],[201,1255,2608,"convert",null],[242,1253,16,"replace",2],[201,1263,2617,null,null],[201,1264,2626,null,null]]},
+    {"grants":[["W","advanced",1,"05","+15%"],["H","advanced",1,"25",null],["A","normal",1,"04","+105%"],["W","normal",1,"13","+1"],["W","normal",1,"04","+105%"],["W","normal",1,"21","+40%"],["W","normal",1,"27","+15%"],["W","normal",1,"12","+1"],["W","normal",1,"03","+6%"],["W","normal",1,"07","1회"],["W","normal",1,"21","+30%"],["W","advanced",1,"04","+90%"],["W","normal",1,"03","+5%"],["W","normal",1,"27","+20%"],["W","normal",1,"06","+15%"],["W","normal",1,"03","+6%"],["W","normal",1,"05","+12%"],["W","prism",1,"11","+4%"],["W","prism",1,"21","+50%"],["W","normal",1,"10","+3%"],["W","advanced",1,"12","+1"],["W","normal",1,"12","+2"],["W","advanced",1,"03","+5%"],["W","normal",1,"03","+4%"],["W","normal",1,"03","+4%"]],"transfers":[[201,1248,2628,"convert",null],[201,1267,2630,null,null],[201,1266,2633,"convert",null],[201,1269,2635,"convert",null],[201,1270,2637,"convert",null],[201,1271,2639,"convert",null],[201,1272,2642,"convert",null],[201,1273,2644,"convert",null],[201,1274,2646,"convert",null],[201,1275,2648,"convert",null],[201,1277,2650,"convert",null],[201,1278,2652,"convert",null],[201,1279,2654,"convert",null],[201,1280,2656,"convert",null],[201,1281,2658,"convert",null],[201,1265,2661,"convert",null],[201,1276,2664,"convert",null],[201,1282,2673,null,null],[201,1283,2682,null,null],[201,1284,2684,"convert",null],[201,1286,2688,"convert",null],[201,1288,2690,"convert",null],[201,1289,2692,"convert",null],[201,1285,2696,"convert",null],[201,1287,2699,"convert",null]]},
+    {"grants":[["W","advanced",1,"04","+90%"],["W","advanced",1,"16","5%"],["W","normal",1,"07","1회"],["W","advanced",1,"27","+15%"],["W","normal",1,"18","+75"],["W","normal",1,"03","+5%"],["W","normal",1,"02","+11%"],["W","normal",1,"04","+60%"],["W","advanced",1,"11","+4%"],["W","normal",1,"05","+21%"],["W","normal",1,"02","+10%"],["W","normal",1,"07","1회"],["W","normal",1,"04","+75%"],["W","advanced",1,"05","+12%"],["W","normal",1,"12","+2"],["W","normal",1,"13","+3"],["W","normal",1,"02","+11%"],["W","normal",1,"01","+8%"],["W","prism",1,"02","+8%"],["W","prism",1,"16","5%"],["A","normal",1,"24",null],["W","normal",1,"25",null],["W","normal",1,"08","+29%"],["W","normal",1,"20","+40%"],["W","normal",1,"05","+18%"]],"transfers":[[201,1268,2701,"convert",null],[201,1294,2703,"convert",null],[201,1295,2705,"convert",null],[201,1296,2707,"convert",null],[201,1297,2709,"convert",null],[201,1299,2711,"convert",null],[201,1300,2713,"convert",null],[201,1301,2715,"convert",null],[201,1302,2717,"convert",null],[201,1304,2721,"convert",null],[201,1305,2723,"convert",null],[201,1306,2725,"convert",null],[201,1307,2727,"convert",null],[201,1290,2730,"convert",null],[201,1291,2733,"convert",null],[201,1293,2736,"convert",null],[201,1298,2739,"convert",null],[201,1303,2742,"convert",null],[201,1308,2751,null,null],[201,1309,2760,null,null],[201,1311,2762,"convert",null],[201,1312,2764,"convert",null],[201,1310,2766,null,null],[201,1313,2768,"convert",null],[201,1314,2770,"convert",null]]},
+    {"grants":[["A","normal",1,"02","+10%"],["W","normal",1,"04","+60%"],["W","advanced",1,"01","+8%"],["W","normal",1,"08","+26%"],["W","normal",1,"18","+100"],["W","normal",1,"10","+3%"],["W","advanced",1,"18","+150"],["W","advanced",1,"08","+22%"],["W","normal",1,"03","+7%"],["W","normal",1,"18","+75"],["W","normal",1,"08","+26%"],["H","normal",1,"31","+5"]],"transfers":[[201,1292,2772,"convert",null],[201,1318,2774,"convert",null],[201,1319,2776,"convert",null],[201,1320,2778,"convert",null],[201,1323,2780,"convert",null],[201,1324,2782,"convert",null],[201,1315,2784,null,null],[201,1317,2787,"convert",null],[201,1321,2790,"convert",null],[201,1322,2793,"convert",null],[201,1325,2795,"convert",null],[201,1326,2797,"convert",null]]},
+    {"grants":[["S","advanced",1,"12","+4"],["W","normal",1,"31","+5"],["W","normal",1,"08","+29%"],["W","normal",1,"11","+7%"],["W","normal",1,"27","+15%"],["W","normal",1,"23","+1%"],["W","normal",1,"08","+18%"],["W","normal",1,"02","+10%"],["W","normal",1,"04","+105%"],["W","rare",1,"18","+150"],["W","normal",1,"21","+45%"],["W","normal",1,"31","+7"],["W","normal",1,"09","+25%"],["W","normal",1,"20","+45%"],["W","normal",1,"18","+75"],["W","normal",1,"13","+3"],["W","normal",1,"06","+15%"],["W","advanced",1,"05","+15%"],["W","prism",1,"23","+1%"],["W","prism",1,"03","+4%"],["S","normal",1,"10","+4%"],["S","normal",1,"07","1회"],["M","normal",1,"12","+3"],["M","advanced",1,"21","+30%"],["W","normal",1,"05","+12%"],["W","normal",1,"01","+9%"],["W","normal",1,"20","+30%"],["W","normal",1,"31","+5"]],"transfers":[[201,1316,2799,"convert",null],[201,1329,2801,"convert",null],[201,1330,2803,"convert",null],[201,1331,2805,"convert",null],[201,1332,2807,"convert",null],[201,1333,2809,"convert",null],[201,1334,2811,"convert",null],[201,1335,2813,"convert",null],[201,1337,2815,"convert",null],[201,1338,2817,"convert",null],[201,1339,2819,"convert",null],[201,1340,2821,"convert",null],[201,1341,2823,"convert",null],[201,1342,2825,"convert",null],[201,1343,2827,"convert",null],[201,1327,2834,"convert",null],[201,1344,2837,"convert",null],[201,1336,2841,"convert",null],[201,1345,2850,null,null],[201,1346,2859,null,null],[201,1347,2861,"convert",null],[201,1348,2863,"convert",null],[71,1349,696,"convert",null],[201,1350,2866,"convert",null],[201,1351,2868,"convert",null],[201,1352,2870,"convert",null],[201,1353,2872,"convert",null],[201,1354,2874,"convert",null]]},
+    {"grants":[["A","normal",1,"18","+150"],["A","normal",1,"27","+15%"],["W","advanced",1,"03","+4%"],["W","normal",1,"31","+5"],["W","normal",1,"10","+4%"],["W","normal",1,"27","+25%"],["W","normal",1,"25",null],["W","normal",1,"24",null],["W","advanced",1,"13","+2"],["W","normal",1,"06","+15%"],["W","normal",1,"18","+250"],["W","advanced",1,"31","+7"],["W","normal",1,"18","+100"],["W","normal",1,"02","+9%"],["W","normal",1,"13","+3"],["W","normal",1,"03","+4%"],["W","prism",1,"01","+6%"],["W","prism",1,"03","+5%"]],"transfers":[[201,1328,2876,"convert",null],[201,1355,2878,null,null],[201,1359,2880,"convert",null],[201,1360,2882,"convert",null],[201,1361,2884,"convert",null],[201,1362,2886,"convert",null],[201,1364,2888,"convert",null],[201,1365,2890,"convert",null],[201,1367,2892,"convert",null],[201,1368,2894,"convert",null],[201,1369,2896,"convert",null],[201,1370,2898,"convert",null],[201,1356,2900,null,null],[201,1357,2903,"convert",null],[201,1363,2906,"convert",null],[201,1366,2909,"convert",null],[201,1371,2918,null,null],[201,1372,2927,null,null]]},
+    {"grants":[["H","advanced",14,"08","+18%"],["A","advanced",1,"07","1회"],["A","normal",1,"07","1회"],["A","normal",1,"03","+4%"],["A","normal",1,"01","+6%"],["A","normal",1,"24",null],["A","normal",1,"13","+1"],["A","advanced",1,"24",null],["A","normal",1,"18","+150"],["A","normal",1,"01","+8%"],["A","normal",1,"24",null],["A","advanced",1,"10","+5%"],["A","normal",1,"02","+8%"],["A","normal",1,"03","+6%"],["A","normal",1,"18","+100"],["A","prism",1,"27","+30%"],["A","prism",1,"03","+5%"]],"transfers":[[201,1358,2929,"convert",null],[201,1375,2931,null,null],[201,1376,2933,null,null],[201,1377,2935,null,null],[201,1378,2937,null,null],[201,1379,2939,null,null],[201,1381,2941,null,null],[201,1382,2943,null,null],[201,1383,2945,null,null],[201,1385,2947,null,null],[201,1386,2949,null,null],[201,1387,2951,null,null],[1374,1380,2,null,null],[1374,1384,3,null,null],[201,1373,2958,"convert",null],[201,1388,2959,null,null],[201,1389,2960,null,null]]},
+    {"grants":[["W","normal",1,"02","+10%"],["W","normal",1,"25",null],["W","normal",1,"25",null],["W","normal",1,"07","1회"],["W","normal",1,"10","+3%"],["W","normal",1,"23","+1%"],["W","normal",1,"18","+100"],["W","normal",1,"05","+12%"],["W","normal",1,"31","+8"],["W","rare",1,"12","+1"],["W","normal",1,"25",null],["W","advanced",1,"18","+150"],["W","normal",1,"24",null],["W","normal",1,"31","+5"],["W","prism",1,"11","+4%"],["W","prism",1,"08","+22%"],["W","normal",1,"25",null]],"transfers":[[201,1391,2962,"convert",null],[201,1392,2964,"convert",null],[201,1393,2966,"convert",null],[201,1394,2968,"convert",null],[201,1395,2970,"convert",null],[201,1396,2972,"convert",null],[201,1397,2974,"convert",null],[201,1398,2976,"convert",null],[201,1400,2978,"convert",null],[201,1402,2980,"convert",null],[201,1403,2982,"convert",null],[201,1401,2985,"convert",null],[242,1374,21,null,null],[201,1399,2990,"convert",null],[201,1404,2999,null,null],[201,1405,3008,null,null],[201,1406,3010,"convert",null]]},
+    {"grants":[["W","advanced",1,"18","+75"],["W","normal",1,"16","5%"],["W","normal",1,"01","+7%"],["W","normal",1,"08","+26%"],["W","normal",1,"18","+150"],["W","normal",1,"11","+6%"],["W","advanced",1,"01","+7%"],["W","normal",1,"09","+25%"],["W","normal",1,"08","+18%"],["W","normal",1,"02","+9%"],["W","rare",1,"23","+1%"],["W","normal",1,"24",null],["W","advanced",1,"18","+100"],["W","normal",1,"12","+4"],["W","prism",1,"01","+6%"],["W","prism",1,"27","+20%"],["D","normal",1,"08","+18%"],["D","advanced",1,"01","+7%"],["D","normal",1,"07","1회"]],"transfers":[[201,1390,3012,"convert",null],[201,1409,3014,"convert",null],[201,1410,3016,"convert",null],[201,1411,3018,"convert",null],[201,1412,3020,"convert",null],[201,1414,3022,"convert",null],[201,1415,3024,"convert",null],[201,1416,3026,"convert",null],[201,1418,3028,"convert",null],[201,1420,3034,"convert",null],[201,1407,3037,"convert",null],[201,1413,3040,"convert",null],[201,1419,3043,"convert",null],[201,1417,3047,"convert",null],[201,1421,3056,null,null],[201,1422,3065,null,null],[201,1423,3066,null,null],[201,1425,3067,null,null],[71,1424,697,null,null]]},
+    {"grants":[["M","normal",1,"31","+6"],["M","advanced",1,"27","+25%"],["H","advanced",1,"12","+1"],["H","advanced",1,"05","+18%"],["W","normal",1,"18","+100"],["W","normal",1,"09","+25%"],["W","normal",1,"13","+1"],["W","normal",1,"08","+26%"],["W","normal",1,"11","+7%"],["W","normal",1,"31","+5"],["W","rare",1,"01","+6%"],["W","advanced",1,"01","+8%"],["W","advanced",1,"03","+5%"],["W","normal",1,"24",null],["W","rare",1,"06","+15%"],["W","rare",1,"03","+7%"],["W","normal",1,"24",null],["W","normal",1,"12","+4"],["W","prism",1,"23","+1%"],["W","prism",1,"07","1회"]],"transfers":[[201,1408,3069,"convert",null],[71,1426,699,"convert",null],[201,1428,3073,"convert",null],[201,1429,3076,"convert",null],[201,1431,3078,"convert",null],[201,1432,3080,"convert",null],[201,1433,3082,"convert",null],[201,1434,3084,"convert",null],[201,1435,3086,"convert",null],[201,1439,3088,"convert",null],[201,1442,3090,"convert",null],[201,1443,3096,"convert",null],[201,1427,3099,"convert",null],[201,1437,3102,"convert",null],[201,1438,3105,"convert",null],[201,1436,3109,"convert",null],[201,1440,3113,"convert",null],[201,1441,3117,"convert",null],[201,1444,3126,null,null],[201,1445,3135,null,null]]},
+    {"grants":[["W","normal",1,"12","+2"],["W","normal",1,"01","+6%"],["W","normal",1,"02","+11%"],["W","normal",1,"27","+20%"],["W","normal",1,"04","+60%"],["W","advanced",1,"04","+60%"],["W","advanced",1,"13","+2"],["W","rare",1,"01","+6%"],["W","normal",1,"31","+5"],["W","advanced",1,"02","+8%"],["W","normal",1,"04","+105%"],["W","advanced",1,"18","+100"],["W","normal",1,"01","+8%"],["W","normal",1,"24",null],["W","prism",1,"07","1회"],["W","prism",1,"23","+1%"],["S","normal",1,"01","+8%"]],"transfers":[[201,1430,3137,"convert",null],[201,1447,3139,"convert",null],[201,1448,3141,"convert",null],[201,1449,3143,"convert",null],[201,1450,3145,"convert",null],[201,1454,3147,"convert",null],[201,1456,3149,"convert",null],[201,1458,3151,"convert",null],[201,1459,3153,"convert",null],[201,1451,3156,"convert",null],[201,1452,3159,"convert",null],[201,1455,3162,"convert",null],[201,1457,3165,"convert",null],[201,1453,3169,"convert",null],[201,1460,3178,null,null],[201,1461,3187,null,null],[201,1462,3189,"convert",null]]},
+    {"grants":[["A","rare",1,"31","+8"],["W","normal",1,"01","+6%"],["W","normal",1,"24",null],["W","normal",1,"12","+2"],["W","advanced",1,"27","+30%"],["W","normal",1,"12","+4"],["W","normal",1,"09","+25%"],["W","normal",1,"06","+25%"],["W","normal",1,"20","+45%"],["W","normal",1,"02","+9%"],["W","normal",1,"18","+100"],["W","advanced",1,"13","+2"],["W","normal",1,"13","+1"],["W","normal",1,"31","+6"],["W","rare",1,"20","+40%"],["W","normal",1,"02","+9%"],["W","normal",1,"04","+75%"],["W","prism",1,"01","+9%"],["W","prism",1,"03","+4%"],["W","normal",1,"02","+9%"],["W","normal",1,"31","+5"]],"transfers":[[201,1446,3193,"convert",null],[201,1465,3195,"convert",null],[201,1466,3199,"convert",null],[201,1468,3205,"convert",null],[201,1469,3207,"convert",null],[201,1470,3209,"convert",null],[201,1471,3211,"convert",null],[201,1472,3213,"convert",null],[201,1473,3215,"convert",null],[201,1475,3217,"convert",null],[201,1476,3219,"convert",null],[201,1478,3221,"convert",null],[201,1479,3223,"convert",null],[201,1467,3226,"convert",null],[201,1474,3229,"convert",null],[201,1477,3233,"convert",null],[201,1463,3237,"convert",null],[201,1480,3246,null,null],[201,1481,3255,null,null],[201,1482,3257,"convert",null],[201,1483,3259,"convert",null]]},
+    {"grants":[["D","normal",1,"24",null],["D","normal",1,"13","+2"],["S","normal",1,"20","+35%"],["S","advanced",1,"20","+45%"],["S","normal",1,"08","+22%"],["S","normal",1,"07","1회"],["W","normal",1,"18","+100"],["W","normal",1,"10","+4%"],["W","advanced",1,"25",null],["W","normal",1,"31","+6"],["W","normal",1,"12","+1"],["W","normal",1,"05","+21%"],["W","rare",1,"03","+5%"],["W","normal",1,"31","+5"],["W","normal",1,"03","+4%"],["W","normal",1,"07","1회"],["W","normal",1,"06","+20%"],["W","normal",1,"18","+50"],["W","normal",1,"27","+25%"],["W","normal",1,"02","+10%"],["W","prism",1,"05","+18%"],["W","prism",1,"24",null],["A","normal",1,"23","+1%"]],"transfers":[[201,1464,3261,"convert",null],[201,1486,3263,"convert",null],[201,1488,3265,"convert",null],[201,1489,3267,"convert",null],[201,1484,3268,null,null],[201,1485,3269,null,null],[201,1491,3271,"convert",null],[201,1493,3273,"convert",null],[201,1494,3276,"convert",null],[201,1495,3278,"convert",null],[201,1497,3280,"convert",null],[201,1498,3282,"convert",null],[201,1499,3284,"convert",null],[201,1500,3286,"convert",null],[201,1501,3288,"convert",null],[201,1502,3290,"convert",null],[201,1503,3292,"convert",null],[201,1487,3295,"convert",null],[201,1492,3298,"convert",null],[201,1496,3302,"convert",null],[201,1504,3311,null,null],[201,1505,3320,null,null],[201,1506,3322,null,null]]},
+    {"grants":[["A","advanced",1,"04","+90%"],["W","advanced",1,"13","+3"],["W","normal",1,"07","1회"],["W","normal",1,"04","+105%"],["W","normal",1,"01","+6%"],["W","normal",1,"05","+15%"],["W","normal",1,"09","+30%"],["W","advanced",1,"10","+5%"],["W","normal",1,"07","1회"],["W","normal",1,"09","+35%"],["W","normal",1,"11","+4%"],["W","advanced",1,"11","+7%"],["W","normal",1,"23","+1%"],["W","normal",1,"04","+120%"],["W","normal",1,"18","+75"],["W","prism",1,"27","+25%"],["W","prism",1,"01","+6%"],["H","normal",1,"31","+5"],["H","normal",1,"16","7%"],["M","normal",1,"13","+2"],["M","rare",1,"24",null],["A","normal",1,"07","1회"],["A","normal",1,"09","+40%"],["H","normal",1,"12","+2"],["H","rare",1,"05","+21%"]],"transfers":[[201,1490,3324,"convert",null],[201,1510,3326,"convert",null],[201,1511,3328,"convert",null],[201,1512,3330,"convert",null],[201,1513,3332,"convert",null],[201,1515,3334,"convert",null],[201,1516,3336,"convert",null],[201,1517,3338,"convert",null],[201,1519,3340,"convert",null],[201,1520,3342,"convert",null],[201,1521,3344,"convert",null],[201,1508,3347,"convert",null],[201,1514,3350,"convert",null],[201,1518,3353,"convert",null],[169,1507,15,null,null],[201,1522,3362,null,null],[201,1523,3371,null,null],[201,1524,3373,"convert",null],[201,1525,3375,"convert",null],[71,1526,701,"convert",null],[201,1528,3377,null,null],[201,1529,3379,null,null],[201,1527,3383,"convert",null],[201,1530,3387,"convert",null],[201,1531,3391,"convert",null]]},
+    {"grants":[["D","normal",1,"03","+5%"],["W","normal",1,"24",null],["W","normal",1,"08","+18%"],["W","normal",1,"11","+4%"],["W","normal",1,"12","+2"],["W","advanced",1,"27","+30%"],["W","normal",1,"13","+1"],["W","normal",1,"24",null],["W","normal",1,"02","+10%"],["W","normal",1,"18","+50"],["W","normal",1,"18","+50"],["W","normal",1,"09","+35%"],["W","normal",1,"18","+50"],["W","normal",1,"09","+30%"],["W","normal",1,"06","+20%"],["W","prism",1,"03","+4%"],["W","prism",1,"27","+20%"],["W","normal",1,"25",null],["W","advanced",1,"27","+15%"]],"transfers":[[201,1509,3393,"convert",null],[201,1532,3395,null,null],[201,1534,3397,"convert",null],[201,1535,3399,"convert",null],[201,1536,3403,"convert",null],[201,1538,3405,"convert",null],[201,1539,3407,"convert",null],[201,1540,3409,"convert",null],[201,1541,3411,"convert",null],[201,1542,3413,"convert",null],[201,1543,3415,"convert",null],[201,1544,3417,"convert",null],[201,1545,3419,"convert",null],[201,1546,3421,"convert",null],[201,1537,3424,"convert",null],[201,1547,3433,null,null],[201,1548,3442,null,null],[201,1549,3444,"convert",null],[201,1550,3447,"convert",null]]},
+    {"grants":[["W","normal",1,"13","+2"],["W","normal",1,"24",null],["W","advanced",1,"31","+8"],["W","normal",1,"24",null],["W","normal",1,"24",null],["W","normal",1,"02","+9%"],["W","advanced",1,"04","+105%"],["W","normal",1,"18","+150"],["W","normal",1,"31","+7"],["W","normal",1,"18","+75"],["W","normal",1,"25",null],["W","normal",1,"07","1회"],["W","normal",1,"12","+2"],["W","advanced",1,"04","+75%"],["W","prism",1,"06","+15%"],["W","prism",1,"11","+7%"]],"transfers":[[201,1533,3449,"convert",null],[201,1552,3451,"convert",null],[201,1554,3453,"convert",null],[201,1555,3455,"convert",null],[201,1556,3457,"convert",null],[201,1558,3459,"convert",null],[201,1559,3461,"convert",null],[201,1560,3463,"convert",null],[201,1561,3465,"convert",null],[201,1562,3467,"convert",null],[201,1563,3471,"convert",null],[201,1553,3474,"convert",null],[201,1557,3477,"convert",null],[201,1564,3480,"convert",null],[201,1565,3489,null,null],[201,1566,3498,null,null]]},
+    {"grants":[["S","advanced",1,"12","+3"],["W","normal",1,"07","1회"],["W","normal",1,"13","+3"],["W","normal",1,"10","+3%"],["W","normal",1,"07","1회"],["W","normal",1,"05","+12%"],["W","normal",1,"03","+6%"],["W","normal",1,"01","+9%"],["W","normal",1,"27","+30%"],["W","normal",1,"03","+6%"],["W","normal",1,"04","+60%"],["W","normal",1,"13","+1"],["W","normal",1,"23","+1%"],["W","normal",1,"03","+4%"],["W","normal",1,"12","+1"],["W","normal",1,"05","+21%"],["W","normal",1,"24",null],["W","advanced",1,"10","+4%"],["W","prism",1,"03","+4%"],["W","prism",1,"11","+4%"],["W","normal",1,"27","+30%"],["S","advanced",1,"06","+30%"]],"transfers":[[201,1551,3500,"convert",null],[201,1569,3502,"convert",null],[201,1570,3504,"convert",null],[201,1571,3506,"convert",null],[201,1572,3508,"convert",null],[201,1573,3510,"convert",null],[201,1574,3512,"convert",null],[201,1575,3514,"convert",null],[201,1576,3516,"convert",null],[201,1577,3518,"convert",null],[201,1578,3520,"convert",null],[201,1579,3522,"convert",null],[201,1580,3524,"convert",null],[201,1581,3527,"convert",null],[201,1582,3529,"convert",null],[201,1583,3531,"convert",null],[201,1567,3537,"convert",null],[201,1584,3540,"convert",null],[201,1585,3549,null,null],[201,1586,3558,null,null],[201,1587,3560,"convert",null],[201,1588,3563,"convert",null]]},
+    {"grants":[["W","normal",1,"18","+100"],["W","normal",1,"09","+30%"],["W","normal",1,"10","+3%"],["W","advanced",1,"02","+9%"],["W","advanced",1,"01","+8%"],["W","advanced",1,"27","+15%"],["W","advanced",1,"04","+105%"],["W","normal",1,"03","+8%"],["W","normal",1,"20","+30%"],["W","normal",1,"16","4%"],["W","normal",1,"18","+50"],["W","normal",1,"27","+20%"]],"transfers":[[201,1568,3565,"convert",null],[201,1590,3567,"convert",null],[201,1591,3569,"convert",null],[201,1596,3571,"convert",null],[201,1597,3573,"convert",null],[201,1598,3575,"convert",null],[201,1599,3577,"convert",null],[201,1600,3579,"convert",null],[201,1592,3582,"convert",null],[201,1593,3585,"convert",null],[201,1594,3588,"convert",null],[201,1595,3591,"convert",null]]},
+    {"grants":[["W","normal",1,"27","+15%"],["W","normal",1,"07","1회"],["W","normal",1,"31","+6"],["W","normal",1,"25",null],["W","normal",1,"07","1회"],["W","normal",1,"04","+75%"],["W","normal",1,"02","+10%"],["W","normal",1,"20","+50%"],["W","normal",1,"24",null],["W","normal",1,"13","+4"],["W","rare",1,"03","+4%"],["W","normal",1,"05","+12%"],["W","normal",1,"24",null],["W","normal",1,"13","+1"],["W","prism",1,"21","+35%"],["W","prism",1,"20","+30%"]],"transfers":[[201,1589,3593,"convert",null],[201,1602,3595,"convert",null],[201,1603,3597,"convert",null],[201,1604,3599,"convert",null],[201,1605,3601,"convert",null],[201,1606,3603,"convert",null],[201,1607,3605,"convert",null],[201,1608,3607,"convert",null],[201,1609,3609,"convert",null],[201,1610,3611,"convert",null],[201,1612,3613,"convert",null],[201,1613,3615,"convert",null],[201,1614,3617,"convert",null],[201,1611,3621,"convert",null],[201,1615,3630,null,null],[201,1616,3639,null,null]]},
+    {"grants":[["W","normal",1,"24",null],["W","advanced",1,"27","+15%"],["W","advanced",1,"01","+6%"],["W","advanced",1,"31","+5"],["W","normal",1,"13","+3"],["W","normal",1,"07","1회"],["W","normal",1,"24",null],["W","normal",1,"11","+5%"],["W","normal",1,"12","+1"],["W","normal",1,"06","+15%"],["W","normal",1,"09","+25%"],["W","normal",1,"31","+8"],["W","normal",1,"04","+75%"],["W","normal",1,"08","+22%"],["W","prism",1,"03","+4%"],["W","prism",1,"01","+6%"]],"transfers":[[201,1601,3641,"convert",null],[201,1621,3643,"convert",null],[201,1622,3645,"convert",null],[201,1623,3647,"convert",null],[201,1624,3649,"convert",null],[201,1625,3652,"convert",null],[201,1626,3654,"convert",null],[201,1627,3656,"convert",null],[201,1628,3658,"convert",null],[201,1629,3660,"convert",null],[201,1630,3662,"convert",null],[201,1618,3665,"convert",null],[201,1619,3668,"convert",null],[201,1620,3671,"convert",null],[201,1631,3680,null,null],[201,1632,3689,null,null]]},
+    {"grants":[["W","normal",1,"02","+11%"],["W","normal",1,"21","+35%"],["W","normal",1,"21","+45%"],["W","normal",1,"24",null],["W","advanced",1,"04","+75%"],["W","normal",1,"31","+7"],["W","normal",1,"04","+60%"],["W","normal",1,"07","1회"],["W","normal",1,"08","+26%"],["W","normal",1,"05","+15%"],["W","advanced",1,"08","+22%"],["W","normal",1,"11","+7%"],["W","normal",1,"18","+75"],["W","normal",1,"05","+15%"],["W","prism",1,"07","1회"],["W","prism",1,"06","+15%"]],"transfers":[[201,1617,3691,"convert",null],[201,1634,3693,"convert",null],[201,1635,3695,"convert",null],[201,1636,3697,"convert",null],[201,1638,3699,"convert",null],[201,1639,3701,"convert",null],[201,1640,3703,"convert",null],[201,1641,3705,"convert",null],[201,1642,3707,"convert",null],[201,1644,3709,"convert",null],[201,1645,3711,"convert",null],[201,1646,3713,"convert",null],[201,1637,3716,"convert",null],[201,1643,3719,"convert",null],[201,1647,3728,null,null],[201,1648,3737,null,null]]},
+    {"grants":[["M","advanced",1,"10","+3%"],["W","normal",1,"25",null],["W","normal",1,"01","+6%"],["W","advanced",1,"12","+3"],["W","advanced",1,"12","+1"],["W","normal",1,"31","+7"],["W","normal",1,"03","+4%"],["W","normal",1,"08","+18%"],["W","normal",1,"03","+6%"],["W","normal",1,"20","+30%"],["W","advanced",1,"07","1회"],["W","normal",1,"13","+2"],["W","normal",1,"18","+100"],["W","normal",1,"10","+6%"],["W","normal",1,"27","+20%"],["W","prism",1,"27","+20%"],["W","prism",1,"03","+8%"]],"transfers":[[201,1633,3739,"convert",null],[201,1651,3741,"convert",null],[201,1654,3743,"convert",null],[201,1655,3745,"convert",null],[201,1656,3747,"convert",null],[201,1657,3749,"convert",null],[201,1658,3751,"convert",null],[201,1660,3753,"convert",null],[201,1661,3755,"convert",null],[201,1662,3757,"convert",null],[201,1663,3759,"convert",null],[201,1649,3762,"convert",null],[201,1652,3768,"convert",null],[201,1653,3772,"convert",null],[201,1659,3775,"convert",null],[201,1664,3784,null,null],[201,1665,3793,null,null]]},
+    {"grants":[["D","rare",1,"03","+5%"],["W","advanced",1,"04","+60%"],["W","normal",1,"01","+7%"],["W","normal",1,"12","+1"],["W","normal",1,"27","+15%"],["W","normal",1,"04","+120%"],["W","normal",1,"10","+5%"],["W","normal",1,"16","4%"],["W","normal",1,"11","+4%"],["W","normal",1,"04","+120%"],["W","advanced",1,"07","1회"],["W","normal",1,"31","+6"],["W","normal",1,"13","+2"],["A","normal",1,"09","+40%"],["A","normal",1,"27","+15%"],["W","normal",1,"18","+50"],["W","advanced",1,"24",null]],"transfers":[[201,1650,3795,"convert",null],[201,1669,3798,"convert",null],[201,1670,3800,"convert",null],[201,1671,3802,"convert",null],[201,1672,3804,"convert",null],[201,1673,3806,"convert",null],[201,1674,3808,"convert",null],[201,1675,3810,"convert",null],[201,1677,3812,"convert",null],[201,1678,3814,"convert",null],[201,1679,3816,null,null],[201,1680,3818,null,null],[201,1667,3821,"convert",null],[201,1676,3824,"convert",null],[201,1666,3825,"replace",1],[201,1681,3827,"convert",null],[201,1682,3830,"convert",null]]},
+    {"grants":[["W","normal",1,"21","+30%"],["W","normal",1,"18","+50"],["W","normal",1,"24",null],["W","legendary",1,"27","+30%"],["W","normal",1,"11","+4%"],["W","advanced",1,"20","+30%"],["W","normal",1,"27","+15%"],["W","normal",1,"18","+50"],["W","normal",1,"08","+22%"],["W","normal",1,"08","+29%"],["W","normal",1,"07","1회"],["W","normal",1,"27","+15%"],["W","normal",1,"20","+35%"],["W","normal",1,"31","+5"],["W","rare",1,"01","+7%"],["W","advanced",1,"12","+2"],["W","normal",1,"03","+5%"],["W","prism",1,"27","+25%"],["W","prism",1,"02","+8%"]],"transfers":[[201,1668,3832,"convert",null],[201,1684,3834,"convert",null],[201,1685,3836,"convert",null],[201,1687,3838,"convert",null],[201,1689,3840,"convert",null],[201,1690,3842,"convert",null],[201,1691,3844,"convert",null],[201,1692,3846,"convert",null],[201,1693,3848,"convert",null],[201,1694,3850,"convert",null],[201,1695,3852,"convert",null],[201,1696,3854,"convert",null],[201,1699,3856,"convert",null],[201,1688,3859,"convert",null],[201,1698,3864,"convert",null],[201,1697,3868,"convert",null],[169,1686,16,"replace",2],[201,1683,3870,"convert",null],[201,1700,3879,null,null],[201,1701,3888,null,null]]},
+    {"grants":[["D","normal",1,"03","+4%"],["D","normal",1,"13","+2"],["D","advanced",1,"01","+9%"],["D","normal",1,"21","+30%"],["D","advanced",1,"25",null],["D","normal",1,"27","+20%"],["D","normal",1,"03","+7%"],["D","advanced",1,"31","+7"],["D","normal",1,"04","+60%"],["D","normal",1,"20","+35%"],["D","normal",1,"03","+5%"],["D","normal",1,"12","+1"],["D","normal",1,"08","+18%"],["D","normal",1,"11","+7%"],["D","prism",1,"02","+10%"],["D","prism",1,"02","+9%"]],"transfers":[[201,1703,3890,null,null],[201,1705,3892,null,null],[201,1707,3894,null,null],[201,1708,3896,null,null],[201,1710,3898,null,null],[201,1711,3900,null,null],[201,1712,3902,null,null],[201,1713,3905,null,null],[201,1714,3907,null,null],[201,1715,3909,null,null],[71,1704,702,null,null],[71,1706,703,null,null],[71,1709,704,null,null],[201,1716,3910,"replace",2],[201,1717,3911,null,null]]}
+  ]
+}

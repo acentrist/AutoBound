@@ -3,51 +3,7 @@
 do
 local fixed=assert(Expedition.sample)
 local order={"majesty","earthquake","brace","lifesteal","bash","poison","shadow_clone","relentless","volley"}
-local function option(x)
-   for _,d in ipairs(R.catalog)do
-      if d.id==x.id then
-         local p=0
-         for _,v in ipairs(d.variants)do
-            if v.value==x.value then
-               local o=assert(R.rollForId(x.id,function()return p+v.chance/2 end))
-               assert(o.id==x.id and o.variant.value==x.value,"Unknown trait variant")
-               return o
-            end
-            p=p+v.chance
-         end
-      end
-   end
-   error("Missing observed trait "..x.id)
-end
-local function configure(s,case)
-   s.rect=StageField.configure(s.b,s.ui)
-   s.phase="fixture"
-   s.promoteChoice=function(m)
-      local id=Journey.identity(s,m.ru)
-      for _,x in ipairs(case.promotions)do
-         if x.id==id and m.targetRank==x.rank then
-            local o=assert(m.options[x.pos])
-            assert(not o.locked)
-            o.randomOption=option(x.trait)
-            return x.pos
-         end
-      end
-      -- A new promotion gets a real new hand. Use the first legal offer
-      -- so no new trait is selected in light of the combat outcome.
-      for j,o in ipairs(m.options)do if not o.locked then return j end end
-      error("Missing promotion")
-   end
-   s.awakenChoice=function(u,hand)
-      local id=Journey.identity(s,u)
-      for _,x in ipairs(case.awakenings)do
-         if id==x.id and x.slot==A.stage(u)+1 then
-            hand[1]=x.choice
-            break
-         end
-      end
-      return 1
-   end
-end
+local option,configure=Expedition.fixtureOption,Expedition.fixtureChoices
 local function make(s,case,target,arm)
    configure(s,case)
    local b,raw,history=s.b,{},{}

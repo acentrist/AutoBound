@@ -16,6 +16,7 @@ import expedition_store as store
 import policy_replay
 import roster_replay
 import openingcase
+import relaycase
 import private_study
 import sprint
 import tempo
@@ -91,7 +92,7 @@ def audit(root, library=None):
     totals.update({k:data[k] for k in ("waves","starts","clears","perfect","unresolved")})
     require(not library or totals["eligible_waves"] == decisions["waves"], "Missed a policy replay")
     experiments = []
-    for module in (tempo, sprint, openingcase, atlas):
+    for module in (tempo, sprint, openingcase, relaycase, atlas):
         for folder in sorted((root.parent / "experiments").glob(module.__name__ + "-*-*")):
             extra = private_study.replay(folder, module.analyze, module.OUTPUTS)
             require(extra["build"] == data["build"], "Different experiment build")

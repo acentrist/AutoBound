@@ -48,6 +48,9 @@ def check(stage, library):
     elif files["study"] == "openingcase":
         from openingcase import config
         count = config(files)
+    elif files["study"] == "relaycase":
+        from relaycase import config
+        count = config(files)
     else:
         count = validate(files,load(HERE / "evaluation.json"))
     catalog_for(files)
