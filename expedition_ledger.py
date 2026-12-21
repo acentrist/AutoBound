@@ -28,6 +28,33 @@ def preparation(c, key, row, limit, cores):
         for unit in grant["joined"]:
             units[unit["id"]] = unit
 
+    steps = arr(row["steps"])
+    cursor = 0
+
+    def transfers(phase, *, grants=False):
+        nonlocal cursor, cash, essence
+        while cursor < len(steps):
+            x = steps[cursor]
+            if x["kind"] == "intake" and x["phase"] != phase:
+                break
+            # Promotions from a Stone are applied before its receipt.
+            # A later Stone can add a different recipient in the same phase.
+            if grants and x["before"]["id"] not in units:
+                break
+            path = f"{key}/{phase}/{cursor}"
+            uid = x["before"]["id"]
+            c.check("availability", path + "/receiver", units.get(uid), x["before"])
+            if x["kind"] == "intake":
+                c.fields("availability", path, x, dict(cash=cash, essence=essence))
+                v = x["victim"]
+                c.check("availability", path + "/donor", units.pop(v["id"], None), v)
+                c.check("availability", path + "/paid", not (v.get("follower") or x["before"].get("follower")), True)
+                cash += x["gold"]
+                essence += x["gain"]
+            units[uid] = x["after"]
+            cursor += 1
+
+    transfers("open", grants=True)
     for index, stone in enumerate(row["stones"], 1):
         at = f"stone{index}"
         admit(at, stone["before"])
@@ -41,6 +68,7 @@ def preparation(c, key, row, limit, cores):
                 c.check("availability", key + "/" + at + "/payout", actual,
                         [(x["symbol"], x["grade"]) for x in stone["draw"]["members"]])
             collect(stone)
+            transfers(at, grants=True)
             admit(at + "/receipt", stone["after"])
 
     hire = row.get("contract")
@@ -60,28 +88,6 @@ def preparation(c, key, row, limit, cores):
     if "shop" in row:
         c.check("availability", key + "/shop", row["shop"]["initial"], essence)
         essence = row["shop"]["final"]
-
-    steps = arr(row["steps"])
-    cursor = 0
-
-    def transfers(phase):
-        nonlocal cursor, cash, essence
-        while cursor < len(steps):
-            x = steps[cursor]
-            if x["kind"] == "intake" and x["phase"] != phase:
-                break
-            path = f"{key}/{phase}/{cursor}"
-            uid = x["before"]["id"]
-            c.check("availability", path + "/receiver", units.get(uid), x["before"])
-            if x["kind"] == "intake":
-                c.fields("availability", path, x, dict(cash=cash, essence=essence))
-                v = x["victim"]
-                c.check("availability", path + "/donor", units.pop(v["id"], None), v)
-                c.check("availability", path + "/paid", not (v.get("follower") or x["before"].get("follower")), True)
-                cash += x["gold"]
-                essence += x["gain"]
-            units[uid] = x["after"]
-            cursor += 1
 
     held = arr(hire["post"]["cores"]) if hire and "member" in hire else cores
     for i, spin in enumerate(row["spins"], 1):
