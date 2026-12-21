@@ -1,0 +1,211 @@
+"""Negative checks against the same raw, detached runs used for strategy work."""
+import copy
+import tempfile
+import unittest
+from pathlib import Path
+
+import expedition as ex
+import expedition_ledger as ledger
+import expedition_store as store
+import measure
+from settlement import shift
+
+ROOT = ex.HERE / "output" / "stage1-27477013" / "expeditions"
+BRIDGE = ROOT / "expedition-27477013-8c2c2d07efa2"
+BASE = ROOT / "expedition-27477013-d87da84679c6"
+
+
+def review(records, catalog):
+    return ex.Review(1, records[0]["value"], catalog)
+
+
+class FirstTrip(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as work:
+            stage = Path(work) / "capture"
+            store.unpack(BRIDGE, Path(work))
+            cls.catalog = ex.catalog_for(store.load(stage / "files.json"))
+            cls.records = []
+            for row in ex.read_lines(stage / "mods/waves.jsonl"):
+                cls.records.append(row)
+                if row["kind"] == "end":
+                    break
+            cls.waves = [x["value"] for x in cls.records if x["kind"] == "wave"]
+
+    def prefix(self, count):
+        r = review(self.records, self.catalog)
+        for w in self.waves[:count]:
+            r.wave(w)
+        self.assertFalse(r.c.failures, r.c.examples[:2])
+        return r
+
+    def assert_detected(self, ordinal, mutate, suite):
+        r = self.prefix(ordinal-1)
+        bad = copy.deepcopy(self.waves[ordinal-1])
+        mutate(bad)
+        r.wave(bad)
+        self.assertIn(suite, r.c.failures, r.c.examples[:2])
+
+    def test_old_map_and_control(self):
+        start = copy.deepcopy(self.records[0]["value"])
+        start["geometry"]["bounds"][0] -= 1
+        start["options"]["control"] = True
+        self.assertGreaterEqual(ex.Review(1, start, self.catalog).c.failures["setup"], 2)
+
+    def test_skip_rewind_or_replay_after_defeat(self):
+        r = self.prefix(1)
+        for off in (0, 2):
+            with self.assertRaisesRegex(ValueError, "order"):
+                r.wave(self.waves[off])
+        r.last = dict(r.last, terminal=True)
+        with self.assertRaisesRegex(ValueError, "order"):
+            r.wave(self.waves[1])
+
+    def test_separate_recovery_and_confirmation(self):
+        r = self.prefix(20)
+        self.assertEqual((r.first_hit["wave"], r.rows[-1]["hp"], r.totals["hp_lost"]), (18, 3, 5))
+        self.assertFalse(r.rows[-1]["clean"])
+        hidden = dict(config=r.config, waves=20, error="Battle timeout", terminal=False,
+                      victory=True, hp=3, firstHit=r.first_hit)
+        result = r.result(hidden)
+        self.assertEqual(result["outcome"], "unresolved")
+        self.assertIn("end", result["audit"]["failures"])  # The first-hit event was withheld.
+
+    def test_recovery_does_not_hide_loss(self):
+        self.assert_detected(18, lambda w: w.update(hpChanges={}), "health")
+        self.assert_detected(20, lambda w: w["settle"].update(hp=7), "health")
+
+    def test_timeout_does_not_count_as_a_defeat_or_win(self):
+        r = self.prefix(17)
+        partial = dict(self.waves[17], partial=True)
+        r.signal = partial["hpChanges"][0]
+        end = dict(config=r.config, waves=17, error="Battle timeout", terminal=False, victory=True,
+                   hp=7, firstHit=r.signal)
+        result = r.result(end, partial)
+        self.assertEqual((result["outcome"], result["audit"]["failed"]), ("unresolved", 0))
+        self.assertFalse(result["clean_clear"] or result["continuous_clear"])
+        self.assertEqual(result["firstHit"]["wave"], 18)
+        with self.assertRaisesRegex(ValueError, "Bad partial"):
+            r.result(end, dict(partial, wave=19))
+
+    def test_spending_before_acquisition(self):
+        self.assert_detected(7, lambda w: next(x for x in w["steps"] if x.get("phase") == "draw4").update(phase="draw1"),
+                  "availability")
+        def shave_one_gold(w):
+            w["spins"][0]["before"]["coins"] -= 1
+
+        self.assert_detected(7, shave_one_gold, "availability")
+        self.assert_detected(7, lambda w: next(x for x in w["steps"] if x["kind"] == "intake").update(cash=999),
+                  "availability")
+
+    def test_refused_spin(self):
+        n = next(w["wave"] for w in self.waves if w["spins"] and not w["spins"][-1]["ok"])
+        self.assert_detected(n, lambda w: w["spins"][-1].update(balance=999), "run_spin")
+
+    def test_admission_inventory_timing(self):
+        self.assert_detected(1, lambda w: w.update(entered=False), "continuity")
+        self.assert_detected(1, lambda w: w.update(ticks=108001), "continuity")
+        self.assert_detected(1, lambda w: w["pre"].update(slots=9), "roster")
+        self.assert_detected(25, lambda w: w["equipment"].append(dict(id="01", level=1)), "run_shop")
+        self.assert_detected(25, lambda w: w.update(source=24), "continuity")
+        self.assert_detected(40, lambda w: w.pop("door"), "door")
+
+    def test_early_horizon_and_identity(self):
+        r = self.prefix(1)
+        summary = r.result(dict(config=r.config, waves=1, victory=True, hp=7, terminal=False, randomCalls=r.rng))
+        self.assertEqual(summary["outcome"], "invalid")
+        self.assert_detected(1, lambda w: w["fighters"][0].update(id=12345), "roster")
+        self.assert_detected(2, lambda w: w["openRoster"][0].update(id=87), "continuity")
+
+    def test_empty_and_double_slots(self):
+        self.assertEqual(ex.slot_count([dict(follower=True), dict(traits=[dict(id="14")]),
+                                        dict(traits={}), dict(traits=[dict(id="32")])]), 3)
+
+
+class FollowerTests(unittest.TestCase):
+    def case(self):
+        field = [dict(follower=True, id=i, stats=dict(atk=120), base=dict(atk=100)) for i in range(4)]
+        arrived = dict(field[0], id=4)
+        trace = [dict(x, initial=True, tick=0) for x in field] + [dict(arrived, initial=False, tick=128)]
+        return dict(openRoster=field, field=field, finalRoster=[*field[1:], arrived], ticks=156,
+                    combat=dict(followers=trace))
+
+    def test_replacement_and_unobserved_body(self):
+        row = self.case()
+        c = measure.Checks()
+        change = ledger.follower_history(c, "turnover", row)
+        self.assertFalse(c.failures)
+        self.assertEqual(change, dict(at_cap=True, left=[0], stayed=[1, 2, 3], added=[4], new=[4]))
+        row["combat"]["followers"].pop()
+        ledger.follower_history(c, "missing", row)
+        self.assertTrue(c.failures["followers"])
+
+    def test_late_recruit_is_invalid(self):
+        row = self.case()
+        row["combat"]["followers"][-1]["tick"] = 157
+        c = measure.Checks()
+        ledger.follower_history(c, "after", row)
+        self.assertTrue(c.failures["followers"])
+
+
+class EvidenceTests(unittest.TestCase):
+    def test_strict_input(self):
+        for bad in ('{"a":1,"a":2}', "NaN", "-Infinity", "1e999", '{"$nonfinite": "inf"}'):
+            with self.subTest(value=bad), self.assertRaises(ValueError):
+                ex.parse_line(bad)
+
+    def test_tail_never_certified(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "waves.jsonl"
+            p.write_bytes(b'{"wave":999}\n{"wave":1000')
+            self.assertEqual(list(ex.read_lines(p, tail=True)), [dict(wave=999)])
+            with self.assertRaisesRegex(ValueError, "Incomplete"):
+                list(ex.read_lines(p))
+
+    def test_stale_archive(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            store.unpack(BASE, p)
+            self.assertEqual(len(store.progress(p)), 2)
+            summary = ex.inspect(p, quiet=True)
+            self.assertEqual(summary, store.load(BASE / "report.json"))
+            with (p / "capture/mods/Catalog/observe.lua").open("ab") as out:
+                out.write(b"\n-- changed\n")
+            with self.assertRaisesRegex(ValueError, "Driver changed"):
+                ex.inspect(p, quiet=True)
+
+    def test_hash_check(self):
+        m = store.load(BASE / "manifest.json")
+        for part in ("tables", "inputs"):
+            with self.subTest(part=part), self.assertRaisesRegex(ValueError, "changed"):
+                v = copy.deepcopy(m)
+                if part == "tables":
+                    v[part]["waves.csv"] = "0" * 64
+                else:
+                    v[part]["files.json"]["gzip"] = "1" * 64
+                store.verify_inputs(BASE, v)
+
+    def test_prediction_is_not_a_receipt(self):
+        # W21 in the first Hammer panel. The first reel refreshed cells before settling.
+        strips = [
+            "HSWWWMMHWAWDAMADWHDWDHWWMMWAHHWHMAAHAAWMDDHMWAAWMWHMAHAAAAWHHHAM",
+            "WHMMAMAMDHAAMDHADMAMAWADADHMWMWMMWMHHAHHMMHHAAWWMAMDWDDWAWHAHAWH",
+            "HHMWWAMHMHMWHWMHHAMWMDDHDAHHAHWAMWHMHWHWAAWDAWWWHWHHWWAHWAAHWMWD"]
+        actual = [dict(shift(t), tick=t, speed=8, accel=.12, period=64) for t in (460, 130, 137)]
+        for a in actual:
+            a["pos"] = a.pop("position")
+        hammer = dict(strips=strips, actual=actual, stops=[3, 47, 46], intent="WWWWWWWMW", lines=6, symbol="W")
+        stage = dict(code="WWWMWWWMW", calls=[dict(line=1, sym="W")])
+        spin = dict(armedHammer=True, mods=dict(hammerFate=True), ok=True, hammer=hammer, stages=[stage])
+        c = measure.Checks()
+        ex.audit_hammer(c, "changed", spin)
+        self.assertFalse(c.failures, c.examples)
+        stage["calls"][0]["sym"] = "A"
+        actual[1]["tick"] = 4
+        ex.audit_hammer(c, "forged", spin)
+        self.assertGreaterEqual(c.failures["hammer"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

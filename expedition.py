@@ -8,7 +8,9 @@ from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
+import analyze
 import budget
+import formations
 import journey
 import measure
 import road
@@ -16,17 +18,32 @@ import rules
 from settlement import shift
 from journey import arr
 from transactions import interest
+from expedition_ledger import follower_history, preparation, slot_count
 
 HERE = Path(__file__).resolve().parent
 TIMERS = ("prepare", "spin", "combat", "settle")
 GAME_FILES = ("Slotbound.dat", "Slotbound.exe", "love.dll", "lua51.dll")
 
 
-def catalog_for(files):
+def catalog_for(files, source=None):
+    """Require a known build and reconcile the live export with its labeled catalog."""
     for path in (HERE / "output").glob(f"build-{files['build']}-*"):
-        manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+        manifest = parse_line((path / "manifest.json").read_text(encoding="utf-8"))
         if all(files[k] == manifest["files"].get(k) for k in GAME_FILES):
-            return {k: json.loads((path / (k + ".json")).read_text(encoding="utf-8"))
+            require(manifest["app_id"] == 4459590 and manifest["stage"] == 1 and
+                    str(manifest["steam_build"]) == str(files["build"]), "Unexpected game catalog")
+            if source is not None:
+                live = analyze.normalize(*analyze.parse(source))
+                for k, table in live.items():
+                    stored = parse_line((path / (k + ".json")).read_text(encoding="utf-8"))
+                    if k == "module_tables":
+                        # The runtime packs one named parameter into this secondary index.
+                        # Preserve the exact export and check every named array in awakenings.
+                        for obj in (stored, table):
+                            obj["src.game.awakening"].pop("valuesV10", None)
+                    require(table == stored, "Catalog drift in " + k + ". Refresh the game data.")
+                return {k: v for k, v in live.items() if k != "module_tables"}
+            return {k: parse_line((path / (k + ".json")).read_text(encoding="utf-8"))
                     for k in ("cores", "items_stage1", "constants", "signature_queries", "stones",
                               "quests", "awakening_owners")}
     raise ValueError("No matching game catalog. Run Capture.ps1 to refresh the build first.")
@@ -42,21 +59,22 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def read_lines(path):
+def parse_line(line):
+    return json.loads(line, object_pairs_hook=measure.unique, parse_float=measure.finite,
+                      parse_constant=measure.reject)
+
+
+def read_lines(path, *, tail=False):
     with path.open(encoding="utf-8") as file:
         for line in file:
-            yield json.loads(line)
+            if not line.endswith("\n"):
+                require(tail, "Incomplete last record in " + path.name)
+                return
+            yield parse_line(line)
 
 
 def without_followers(units):
     return {u["id"]: u for u in units if not u.get("follower")}
-
-
-def slot_count(units):
-    def slots(u):
-        traits = {x["id"] for x in u["traits"]}
-        return 0 if "14" in traits else 1 + int("32" in traits)
-    return sum(slots(u) for u in units if not u.get("follower"))
 
 
 def encounter(w):
@@ -85,6 +103,7 @@ def audit_hammer(c, key, spin):
     intended = [""] * 9
     for i, (stop, strip, actual) in enumerate(zip(h["stops"], h["strips"], h["actual"])):
         col = f"{key}/reel{i+1}"
+        require(type(stop) is int and 1 <= stop <= 64, "Invalid planned position " + col)
         require(len(strip) == actual["period"] == 64 and set(strip) <= set("WASMDHJ"), "Invalid strip " + col)
         require(type(actual["tick"]) is int and 0 <= actual["tick"] <= 600, "Invalid stop tick " + col)
         p = reel_position(actual["tick"], actual["speed"], actual["accel"], actual["period"])
@@ -148,14 +167,20 @@ def follow_roster(c, key, r, known, catalog):
         c.check("roster", key + "/" + point + "/unique", len({u["id"] for u in r[bodies]}), len(r[bodies]))
     if "roles" in r:
         c.check("roster", key + "/roles", [u["id"] for u in r["roles"]], [u["id"] for u in r["field"]])
+        for u in r["roles"]:
+            xy = [u["x"], u["y"]]
+            c.check("roster", key + "/bounds", xy, formations.clamp(xy))
     actors = r["fighters"]
-    if isinstance(actors, list):
-        for i, u in enumerate(actors):
-            c.check("roster", f"{key}/actor{i}", u["id"], r["field"][i]["id"])
-    else:
-        for i, u in actors.items():
-            c.check("roster", f"{key}/actor{i}", u["id"], r["field"][int(i)-1]["id"])
+    c.check("roster", key + "/bodies", len(actors), len(r["field"]))
+    for i, u in enumerate(arr(actors)):
+        member = r["field"][i]
+        fields = dict(id=member["id"], follower=member.get("follower"))
+        if not member.get("follower"):
+            fields.update(sym=member["symbol"], grade=member["grade"], rank=member["rank"], absorbLV=member["level"])
+        c.fields("roster", f"{key}/actor{i}", u, fields)
     c.check("roster", key + "/actors", r["actors"], len(actors) + len(r["guests"]))
+    c.check("roster", key + "/decoy", sum(bool(x.get("isDecoyDummy")) for x in r["guests"]),
+            int(any(x["id"] == "51" for x in r["equipment"])))
     for u in r.get("combat", {}).get("followers", []):
         uid = u["id"]
         c.check("followers", key + "/identity", uid in known, u["initial"])
@@ -186,15 +211,19 @@ def money(c, key, r, pending):
              spinCount=start["spinCount"] + len(draws), mode="spin", finished=r["wave"] - 1,
              count=len(r["field"])))
     c.fields("payments", key + "/entry", enter, dict(coins=gold + interest(gold), jungsu=essence + pending,
-             mode="battle", finished=r["wave"]))
+             mode="battle", finished=r["wave"], count=pre["count"], slots=pre["slots"], hp=pre["hp"]))
     c.fields("payments", key + "/settle", end, dict(coins=enter["coins"] + sum(r["income"]), jungsu=enter["jungsu"]))
     c.check("payments", key + "/events", [a["amount"] for a in r["credits"]], arr(r["income"]))
+    bounties = {u["id"]: int(t["value"]) for u in r["field"] for t in u.get("traits", []) if t["id"] == "31"}
+    for award in r["credits"]:
+        c.check("payments", key + "/bounty", award["amount"], bounties.get(award.get("owner")))
     paid = budget.settlement(r["wave"], event["victory"], event["duration"], event["allyDeaths"],
                              r.get("loot", 0), 5, 150, close["terminal"])
     c.check("payments", key + "/battle", r["payments"], [*arr(r["income"]), paid["reward"], paid["grant"]])
     c.fields("payments", key + "/close", close, dict(coins=end["coins"] + paid["total"],
              jungsu=end["jungsu"] + paid["essence"], terminal=close["hp"] <= 0,
-             mode="spin", finished=r["wave"], count=len(r["finalRoster"])))
+             mode="spin", finished=r["wave"], count=len(r["finalRoster"]), spinCost=100,
+             spinsLeft=6, paidSpinsInWave=0, spinsInWave=0))
 
 
 class Review:
@@ -210,6 +239,8 @@ class Review:
         self.known = set()
         self.balance = (begin["cores"], 0, 2)
         self.stock = None
+        self.board = None
+        self.shield = None
         self.items = []
         self.last = begin["initial"]
         self.roster = {}
@@ -224,8 +255,11 @@ class Review:
         self.windows = Counter()
         self.stops = Counter()
         self.c.fields("setup", "initial", self.last, dict(coins=550, jungsu=2, hp=7, slots=0, count=0,
-                      finished=0, spinCount=0, terminal=False, mode="spin", coreFreeRerollsRemaining=2))
-        self.c.fields("setup", "profile", begin, dict(map=44, mode="full", difficulty=3, cores=["10"], limit=8))
+                      finished=0, spinCount=0, terminal=False, mode="spin", coreFreeRerollsRemaining=2,
+                      paidSpinsInWave=0, spinsInWave=0, spinCost=100, spinsLeft=6, coreSelectionsMade=0,
+                      freeSpinCredits=0, wait=4))
+        self.c.fields("setup", "profile", begin, dict(map=44, mode="full", difficulty=3, cores=["10"], limit=8,
+                      geometry=formations.FIELD))
         self.c.fields("setup", "options", begin["options"], {"from": None, "control": None,
                       "firstHand": None, "waves": self.config["waves"]})
         self.c.check("setup", "bounds", 1 <= self.config["waves"] <= 1000, True)
@@ -256,6 +290,10 @@ class Review:
                 self.divergence = dict(wave=w, fields=fields)
         c.check("continuity", key + "/open", r["open"], self.last)
         c.check("continuity", key + "/units", r["openRoster"], self.roster)
+        if self.board is not None:
+            c.check("continuity", key + "/quests", r["board"], self.board)
+            c.check("health", key + "/shield", r["shield"], self.shield)
+        self.board, self.shield = r["closing"], r["shieldAfter"]
         c.fields("continuity", key + "/admission", r, dict(can=True, armed=True, entered=True))
         c.check("continuity", key + "/space", r["pre"]["slots"] <= self.begin["limit"], True)
         c.check("continuity", key + "/duration", 0 < r["ticks"] <= self.begin["options"]["battleLimit"], True)
@@ -273,6 +311,8 @@ class Review:
         c.check("continuity", key + "/timers", all(math.isfinite(r["timing"][k]) and
                 r["timing"][k] >= 0 for k in TIMERS), True)
         c.check("continuity", key + "/next", r["final"], r.get("door", {}).get("final", r["close"]))
+        c.check("continuity", key + "/after", r.get("after"), None if r["close"]["terminal"] else r["final"])
+        c.check("door", key + "/due", "door" in r, bool(w >= 40 and w % 10 == 0 and r["event"]["victory"]))
         if self.rng is not None:
             c.check("continuity", key + "/draws", r["calls"]["open"], self.rng)
         self.rng = r["calls"].get("close", r["calls"]["battle"])
@@ -286,15 +326,24 @@ class Review:
                 self.first_hit = change
             hp = change["after"]
         c.check("health", key + "/hp", hp, r["final"]["hp"])
+        c.check("health", key + "/settlement", r["settle"]["hp"], hp)
+        c.check("health", key + "/boundary", r["close"]["hp"], hp)
+        if r["event"]["victory"]:
+            c.check("health", key + "/recovery", hp, min(7, self.last["hp"] + int(w % 5 == 0)))
+        else:
+            c.check("health", key + "/breach", hp <= self.last["hp"], True)
         if w % 5 == 0 and not r["event"]["victory"]:
             c.check("health", key + "/sudden-death", r["final"]["terminal"], True)
         held, counter, free = self.balance
+        preparation(c, key, r, self.begin["limit"], held)
         if "member" in r.get("contract", {}):
             held = arr(r["contract"]["post"]["cores"])
         d = dict(opts=self.begin["options"], limit=self.begin["limit"], machine=self.begin["machine"])
         self.balance = road.validate_hands(c, key, d, self.catalog["cores"], "countdown", r["hands"],
                                            (held, counter, free), None)
         c.check("inventory", key, self.balance[0], arr(r["held"]))
+        c.fields("inventory", key, r["pre"], dict(coreSelectionsMade=self.balance[1],
+                 coreFreeRerollsRemaining=self.balance[2]))
         self.stock, self.items = road.validate_shop(c, key, r, self.catalog, self.stock, self.items)
         pending = road.validate_draws(c, key, r, d, self.catalog, held)
         stopped = 0
@@ -304,7 +353,6 @@ class Review:
             c.check("hammer", f"{key}/{i}/action", "hammer" in spin, bool(spin["mods"].get("hammerFate")))
             if "hammer" in spin:
                 stopped += 1
-                c.check("hammer", f"{key}/{i}/owned", "26" in r["held"], True)
                 audit_hammer(c, f"{key}/{i}", spin)
                 actual = spin["stages"][0]["code"]
                 ordinary = set(actual) - {"J"}
@@ -312,6 +360,10 @@ class Review:
                                   jackpot=int(len(ordinary) <= 1), target=int(ordinary == {r["target"]}))
         c.check("hammer", key + "/limit", stopped <= 1, True)
         follow_roster(c, key, r, self.known, self.catalog)
+        changes = follower_history(c, key, r)
+        if changes["at_cap"]:
+            self.first.setdefault("replacement_at_cap", w)
+            self.totals["cap_changes"] += 1
         money(c, key, r, pending)
         if "door" in r:
             door = r["door"]
@@ -319,9 +371,9 @@ class Review:
             road.validate_door(c, key, door, self.balance, d, self.catalog["cores"])
             self.balance = arr(door["held"]), door["final"]["coreSelectionsMade"], door["final"]["coreFreeRerollsRemaining"]
         self.last, self.roster = r["final"], r["finalRoster"]
-        self.record(r)
+        self.record(r, changes)
 
-    def record(self, r):
+    def record(self, r, changes):
         w, e = r["wave"], r["event"]
         self.totals.update(wins=int(e["victory"]), spins=sum(x["ok"] for x in r["spins"]),
                            ticks=r["ticks"], simulated=e["duration"])
@@ -336,16 +388,25 @@ class Review:
         log = r.get("combat", {})
         damage = {k: v["clipped"] for k, v in log.get("damage", {}).items()}
         share = damage.get("follower", 0) / (sum(damage.values()) or 1)
-        recruits = sum(not x["initial"] for x in log.get("followers", []))
+        recruits = len(changes["new"])
+        for role, values in log.get("damage", {}).items():
+            self.c.check("damage", f"{w}/{role}", 0 <= values["clipped"] <= values["raw"] and values["count"] > 0, True)
+        if "26" in r["held"] or "26" in r.get("door", {}).get("held", []):
+            self.first.setdefault("hammer", w)
+        if r["shieldAfter"] and not r["shield"]:
+            self.first.setdefault("shield", w)
         if recruits:
             self.first.setdefault("recruit", w)
             self.totals["recruits"] += recruits
         if share > 0.5 and w >= 100 and w % 50 == 0:
             self.first.setdefault("follower_gate", w)
+        if share > 0.5:
+            self.first.setdefault("majority", w)
         if not e["victory"]:
             self.first.setdefault("loss", w)
         fighters = without_followers(r["field"]).values()
         seraph = next((u for u in fighters if u.get("owner") == "A09"), {})
+        hero = next((u for u in fighters if u.get("owner") == "W09"), {})
         bet = bet_details(r, self.begin["options"].get("consumeAt", 1))
         self.windows[bet["target"] + "/" + bet["preparation"]] += 1
         hp_lost = sum(max(0, x["before"]-x["after"]) for x in r["hpChanges"])
@@ -356,7 +417,11 @@ class Review:
         self.rows.append(dict(run=self.index, wave=w, victory=e["victory"], hp=r["final"]["hp"],
                          clean=self.first_hit is None, gold=r["final"]["coins"], essence=r["final"]["jungsu"],
                          encounter=encounter(w), lost=hp_lost, deaths=e["allyDeaths"], **bet,
+                         shield=r["shieldAfter"] and not r["shield"], slots=r["pre"]["slots"],
                          phantom=levels.get("W09"), seraph=levels.get("A09"),
+                         phantom_id=hero.get("id"), seraph_id=seraph.get("id"),
+                         phantom_kills=log.get("kills", {}).get(str(hero.get("id")), 0),
+                         seraph_majesty=crest(seraph, "majesty"),
                          overlord=crest(seraph, "overlord"), majesty=max((crest(u, "majesty") for u in fighters), default=0),
                          earthquake=sum(crest(u, "earthquake") > 0 for u in fighters),
                          blind=sum(crest(u, "blind") == 5 for u in fighters),
@@ -366,6 +431,11 @@ class Review:
                          hammer=next((x["stages"][0]["code"] for x in r["spins"] if "hammer" in x), None),
                          elves=sum(u.get("owner") == "A03" for u in fighters),
                          followers=sum(bool(u.get("follower")) for u in self.roster),
+                         follower_ids=" ".join(str(u["id"]) for u in self.roster if u.get("follower")),
+                         at_cap=changes["at_cap"], turnover=len(changes["added"]),
+                         follower_damage=damage.get("follower", 0), paid_damage=damage.get("paid", 0),
+                         other_damage=sum(v for k, v in damage.items() if k not in ("follower", "paid")),
+                         combat_trace="combat" in r, memory_kb=r["timing"].get("memoryKB"),
                          recruited=recruits, follower_share=share, ticks=r["ticks"], duration=e["duration"],
                          **{k: r["timing"][k] for k in TIMERS}))
 
@@ -394,16 +464,17 @@ class Review:
                     comparison=(self.divergence or "matched") if self.ref else None, audit=review)
 
 
-def inspect(folder):
+def inspect(folder, *, allow_unresolved=False, quiet=False):
     stage = Path(folder) / "capture"
     mods = stage / "mods"
-    files = json.loads((stage / "files.json").read_text(encoding="utf-8"))
+    files = parse_line((stage / "files.json").read_text(encoding="utf-8"))
+    require(files["study"] == "expedition", "Wrong source")
     require(files["combined.lua"] == digest(mods / "Catalog" / "observe.lua"), "Driver changed")
     meta, results, done = read_lines(mods / "results.jsonl")
     require([meta["name"], results["name"], done["name"]] == ["meta", "expedition", "done"], "Wrong suite")
     require(meta["data"]["catalog_sha256"] == digest(mods / "tables.tsv"), "Catalog changed")
     require(done["data"]["count"] == 1 and meta["data"]["stage"] == 1, "Incomplete capture")
-    catalog = catalog_for(files)
+    catalog = catalog_for(files, mods / "tables.tsv")
     reference = active = partial = None
     summaries, waves = [], []
     path = mods / "waves.jsonl"
@@ -453,14 +524,17 @@ def inspect(folder):
     report = dict(schema=2, build=files["build"], revision=files["revision"], not_started=expected[len(summaries):],
                   game=meta["data"], program=files["combined.lua"], stream=digest(path), runs=summaries)
     with (Path(folder) / "waves.csv").open("w", encoding="utf-8", newline="") as file:
-        out = csv.DictWriter(file, fieldnames=list(waves[0]) if waves else ["run", "wave"])
+        out = csv.DictWriter(file, fieldnames=list(waves[0]) if waves else ["run", "wave"], lineterminator="\n")
         out.writeheader()
         out.writerows(waves)
-    (Path(folder) / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    for r in summaries:
-        print(r["config"], r["waves"], "waves,", round(r["elapsed"], 2), "s, first hit", r.get("firstHit"),
-              "audit", r["audit"]["failed"], "/", r["audit"]["checks"], "comparison", r["comparison"])
-    require(not aborted and not any(r["audit"]["failed"] for r in summaries),
+    (Path(folder) / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False)
+                                              + "\n", encoding="utf-8", newline="\n")
+    if not quiet:
+        for r in summaries:
+            print(r["config"], r["outcome"], r["waves"], "waves,", round(r["elapsed"], 2), "s, first hit",
+                  r.get("firstHit"), "audit", r["audit"]["failed"], "/", r["audit"]["checks"],
+                  "comparison", r["comparison"])
+    require((allow_unresolved or not aborted) and not any(r["audit"]["failed"] for r in summaries),
             "See report.json for unresolved attempts or discrepancies")
     return report
 

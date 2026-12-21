@@ -1,0 +1,325 @@
+{
+  "schema": 2,
+  "build": "27477013",
+  "revision": "2dc569e291a2c1b58d49552a0616b34a177bd8b4",
+  "not_started": [],
+  "game": {
+    "catalog_sha256": "9f808ebc18cd5907a6e1dc29b32c529278f6648ec07b17240cd7c453a7a0c388",
+    "hotfix": 0,
+    "love": "11.5",
+    "luajit": "LuaJIT 2.1.1700008891",
+    "schema": 2,
+    "stage": 1,
+    "version": "1.0.5"
+  },
+  "program": "17af8467645345b6d80c739939b3de326d159c110dd556a6df825c3019385b23",
+  "stream": "bbd650561362915566ffc50d60d0b56ddca83c24ede662813461cbbad9811ff5",
+  "runs": [
+    {
+      "config": {
+        "label": 137,
+        "policy": "verify",
+        "waves": 2
+      },
+      "elapsed": 0.46457560000000075,
+      "hp": 7,
+      "randomCalls": 6010,
+      "terminal": false,
+      "victory": true,
+      "waves": 2,
+      "writeTime": 0.0018745999999998375,
+      "outcome": "horizon",
+      "continuous_clear": false,
+      "clean_clear": false,
+      "windows": {
+        "W/seal": 2
+      },
+      "hammer": {},
+      "all_waves_won": false,
+      "first": {
+        "normal_D": 1,
+        "normal_M": 1,
+        "normal_W": 2,
+        "normal_S": 2
+      },
+      "materials": {
+        "normal_D": 2,
+        "normal_M": 2,
+        "normal_W": 1,
+        "normal_S": 1
+      },
+      "timing": {
+        "prepare": 0.0065882000000021534,
+        "spin": 0.012640699999997729,
+        "combat": 0.1822203,
+        "settle": 0.0013727000000001155
+      },
+      "totals": {
+        "wins": 2,
+        "spins": 5,
+        "ticks": 779,
+        "simulated": 12.334166666666572,
+        "hp_lost": 0,
+        "losses": 0,
+        "ally_deaths": 0
+      },
+      "comparison": {
+        "wave": 1,
+        "fields": [
+          "calls"
+        ]
+      },
+      "audit": {
+        "checks": 731,
+        "failed": 0,
+        "totals": {
+          "setup": 30,
+          "continuity": 36,
+          "door": 2,
+          "health": 9,
+          "run_calls": 20,
+          "availability": 116,
+          "inventory": 6,
+          "run_shop": 55,
+          "market_cycle": 22,
+          "run_spin": 162,
+          "run_board": 35,
+          "hammer": 7,
+          "receipts": 6,
+          "roster": 79,
+          "followers": 10,
+          "payments": 56,
+          "damage": 2,
+          "run_hand": 18,
+          "development": 30,
+          "intake_value": 14,
+          "intake": 7,
+          "end": 9
+        },
+        "failures": {},
+        "examples": []
+      }
+    },
+    {
+      "config": {
+        "label": 563,
+        "policy": "verify",
+        "waves": 35
+      },
+      "elapsed": 5.5593447000000005,
+      "firstHit": {
+        "after": 0,
+        "before": 7,
+        "phase": "settlement",
+        "tick": 1756,
+        "wave": 10
+      },
+      "hp": 0,
+      "randomCalls": 9691,
+      "terminal": true,
+      "victory": false,
+      "waves": 10,
+      "writeTime": 0.01103139999999847,
+      "outcome": "defeat",
+      "continuous_clear": false,
+      "clean_clear": false,
+      "windows": {
+        "W/seal": 2,
+        "W/single": 8
+      },
+      "hammer": {},
+      "all_waves_won": false,
+      "first": {
+        "normal_W": 1,
+        "normal_A": 1,
+        "A01": 4,
+        "normal_H": 5,
+        "advanced_W": 6,
+        "normal_D": 7,
+        "normal_S": 10,
+        "loss": 10
+      },
+      "materials": {
+        "normal_W": 18,
+        "normal_A": 7,
+        "normal_H": 1,
+        "advanced_W": 1,
+        "normal_D": 1,
+        "normal_S": 1
+      },
+      "timing": {
+        "prepare": 0.014763500000010588,
+        "spin": 0.03666269999999461,
+        "combat": 2.4147645999999963,
+        "settle": 0.008097000000001131
+      },
+      "totals": {
+        "wins": 9,
+        "spins": 30,
+        "ticks": 7662,
+        "simulated": 121.31499999999882,
+        "hp_lost": 7,
+        "losses": 1,
+        "ally_deaths": 9
+      },
+      "comparison": {
+        "wave": 2,
+        "fields": [
+          "calls",
+          "refresh"
+        ]
+      },
+      "audit": {
+        "checks": 4028,
+        "failed": 0,
+        "totals": {
+          "setup": 30,
+          "continuity": 188,
+          "door": 10,
+          "health": 53,
+          "run_calls": 110,
+          "availability": 639,
+          "inventory": 30,
+          "run_shop": 277,
+          "market_cycle": 71,
+          "run_spin": 953,
+          "run_board": 212,
+          "hammer": 40,
+          "receipts": 29,
+          "roster": 430,
+          "followers": 50,
+          "payments": 280,
+          "damage": 10,
+          "run_hand": 66,
+          "development": 272,
+          "intake_value": 175,
+          "intake": 78,
+          "run_stone": 16,
+          "end": 9
+        },
+        "failures": {},
+        "examples": []
+      }
+    },
+    {
+      "config": {
+        "label": 137,
+        "policy": "focus",
+        "waves": 90
+      },
+      "elapsed": 28.7598725,
+      "hp": 7,
+      "randomCalls": 184359,
+      "terminal": false,
+      "victory": true,
+      "waves": 90,
+      "writeTime": 0.2676422000000276,
+      "outcome": "horizon",
+      "continuous_clear": false,
+      "clean_clear": false,
+      "windows": {
+        "W/seal": 12,
+        "W/single": 15,
+        "W/unmarked": 63
+      },
+      "hammer": {},
+      "all_waves_won": false,
+      "first": {
+        "normal_D": 1,
+        "normal_M": 1,
+        "normal_W": 2,
+        "normal_S": 2,
+        "advanced_H": 4,
+        "W01": 4,
+        "advanced_W": 5,
+        "rare_W": 6,
+        "prism_W": 6,
+        "normal_H": 9,
+        "W09": 10,
+        "normal_A": 11,
+        "rare_M": 11,
+        "advanced_A": 16,
+        "legendary_W": 30,
+        "rare_S": 34,
+        "legendary_S": 36,
+        "advanced_M": 42,
+        "advanced_S": 51,
+        "advanced_D": 69,
+        "rare_D": 82,
+        "legendary_M": 84,
+        "rare_H": 90
+      },
+      "materials": {
+        "normal_D": 13,
+        "normal_M": 21,
+        "normal_W": 427,
+        "normal_S": 35,
+        "advanced_H": 9,
+        "advanced_W": 80,
+        "rare_W": 35,
+        "prism_W": 7,
+        "normal_H": 28,
+        "normal_A": 21,
+        "rare_M": 1,
+        "advanced_A": 5,
+        "legendary_W": 6,
+        "rare_S": 3,
+        "legendary_S": 2,
+        "advanced_M": 3,
+        "advanced_S": 4,
+        "advanced_D": 1,
+        "rare_D": 1,
+        "legendary_M": 1,
+        "rare_H": 1
+      },
+      "timing": {
+        "prepare": 0.3616551999999693,
+        "spin": 1.2058484000000291,
+        "combat": 26.74941290000001,
+        "settle": 0.15305550000000245
+      },
+      "totals": {
+        "wins": 90,
+        "spins": 301,
+        "ticks": 82045,
+        "simulated": 1299.04583333332,
+        "hp_lost": 0,
+        "losses": 0,
+        "ally_deaths": 140
+      },
+      "comparison": null,
+      "audit": {
+        "checks": 49392,
+        "failed": 0,
+        "totals": {
+          "setup": 30,
+          "continuity": 1708,
+          "door": 96,
+          "health": 449,
+          "run_calls": 1050,
+          "availability": 8281,
+          "inventory": 270,
+          "run_shop": 2515,
+          "market_cycle": 670,
+          "run_spin": 9521,
+          "run_board": 2116,
+          "hammer": 391,
+          "receipts": 704,
+          "roster": 3849,
+          "followers": 450,
+          "payments": 2520,
+          "damage": 90,
+          "run_hand": 570,
+          "development": 6772,
+          "intake_value": 4900,
+          "intake": 2109,
+          "run_stone": 208,
+          "run_door": 114,
+          "end": 9
+        },
+        "failures": {},
+        "examples": []
+      }
+    }
+  ]
+}
