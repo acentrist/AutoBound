@@ -36,7 +36,10 @@ def load_capture(folder, name):
     require(meta["data"]["catalog_sha256"] == digest(mods / "tables.tsv"), "Catalog changed")
     require(done["data"]["count"] == 1 and meta["data"]["stage"] == 1, "Incomplete capture")
     catalog_for(files, mods / "tables.tsv")
-    require("error" not in results["data"], str(results["data"].get("error")))
+    data = results["data"]
+    require(isinstance(data, (dict, list)) and data, "Missing study records")
+    if isinstance(data, dict):
+        require("error" not in data, str(data.get("error")))
     info = {
         "schema": 1,
         "study": name,

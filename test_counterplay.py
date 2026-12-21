@@ -18,7 +18,10 @@ class ControlledGate(unittest.TestCase):
             for rel in (*c.CONDITIONS, "Counterplay/supply.json")
         }
         files.update(build="27477013", study="counterplay")
-        self.assertEqual(c.config(files), 5)
+        self.assertEqual(c.config(files), 6)
+        self.assertEqual(
+            c.config(files | {"Counterplay/90_cases.lua": c.COLD_PROGRAM}), 5
+        )
         for change in (
             {"clock": "get:1"},
             {"spec": "hammer:947:1000"},
@@ -40,6 +43,9 @@ class ControlledGate(unittest.TestCase):
             c.verify_supply(raw)
 
     def test_treatment_is_local(self):
+        self.assertEqual(c.loadout(self.data, "heart")[6], {"id": "48", "level": 1})
+        self.assertEqual(c.loadout(self.data, "keep")[6], {"id": "11", "level": 2})
+        self.assertEqual(c.expected(self.data, "heart"), c.expected(self.data, "keep"))
         for arm in ("timeless", "block"):
             field = c.expected(self.data, arm)
             self.assertEqual(field[1]["imprints"][1], {"id": arm, "level": 5})

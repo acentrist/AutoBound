@@ -1,0 +1,6 @@
+arm,matched_entrants,same_recruits,same_as_repeat,paid_max_hp,follower_max_hp,follower_atk,win,hp,base_drops,duration,first_lock,first_blind,after_lock_gap,stop_ticks,stop_intervals,first_stop,first_swing,last_swing,casts,first_team,team_hits,follower_hits,deaths,follower_share,time_stop_attacks,ordinary_attacks,observed_stats_diff
+keep,True,True,False,114060,1026367694502,14453880259.529999,True,7,0,370.911666666674,362,362,0,0,0,,352,23352,62,,0,7,0,0.9999932123169808,0,1902,16
+repeat,False,False,True,114060,1026367694502,13167105573,True,7,0,370.911666666674,328,328,0,0,0,,352,23352,62,,0,4,0,0.9999932120813141,0,1902,16
+timeless,False,False,True,114060,1026367694502,13167105573,True,7,0,378.0683333333342,328,328,0,9096,24,428,352,23804,39,,0,4,0,0.9999928223920318,0,1190,16
+block,False,False,True,114060,1026367694502,13167105573,True,7,0,370.911666666674,328,328,0,0,0,,352,23352,62,,0,4,0,0.9999932113791007,0,1902,16
+deadeye,False,False,True,114035,1026367694502,13167105573,True,7,0,369.42333333334204,346,346,0,0,0,,352,23258,62,,0,7,0,0.9999927849595482,0,1895,18

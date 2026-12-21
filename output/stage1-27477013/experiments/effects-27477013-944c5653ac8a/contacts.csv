@@ -1,0 +1,61 @@
+case,wave,boss,kind,owner,imprint,attack,max_hp,updates,enemy_casts,hurts,skill_starts,input_counts,applied,loss
+1/A03,1,False,Goblin,A03,,1000,100000000,520,0,10,2,"{""850"": 6, ""1000"": 13}",galeBowSlow,18100
+1/A04,1,False,Goblin,A04,,1000,100000000,520,0,10,2,"{""1000"": 3, ""1150"": 2, ""2000"": 2}",deadlyBulletVulnerability,9300
+1/A05,1,False,Goblin,A05,,1000,100000000,520,0,10,2,"{""1000"": 6, ""2000"": 1}",_shatterCannon,8000
+1/D05,1,False,Goblin,D05,,1000,100000000,520,0,10,1,"{""1000"": 8, ""1800"": 1}",_condemningSealT,9800
+1/D06,1,False,Goblin,D06,,1000,100000000,520,0,9,1,"{""700"": 1, ""800"": 1, ""1000"": 10}",_condemningSealT _frostSpikeFreezeT _frostSpikePose stunT,11500
+1/D07,1,False,Goblin,D07,,1000,100000000,520,0,10,0,"{""1000"": 5, ""1400"": 2}",_shrinkRay _shrinkScalePoof,7800
+1/H09,1,False,Goblin,H09,,1000,100000000,520,0,5,1,"{""1000"": 10, ""1400"": 1}",_brambleFreeAt _bramblePrison,11400
+1/J01,1,False,Goblin,J01,,1000,100000000,520,0,7,1,"{""1000"": 5}",_tricksterCharm _tricksterCharmControlled,5000
+1/M03,1,False,Goblin,M03,,1000,100000000,520,0,10,2,"{""900"": 2, ""1000"": 11}",bindingT,12800
+1/S02,1,False,Goblin,S02,,1000,100000000,520,0,10,2,"{""150"": 11, ""1000"": 11, ""1300"": 2}",_bleed bleedHitFlash,15250
+1/S02/atk,1,False,Goblin,S02,,2000,100000000,520,0,10,2,"{""300"": 11, ""2000"": 11, ""2600"": 2}",_bleed bleedHitFlash,30500
+1/S02/hp,1,False,Goblin,S02,,1000,10000000000,520,0,10,2,"{""150"": 11, ""1000"": 11, ""1300"": 2}",_bleed bleedHitFlash,15250
+1/S07,1,False,Goblin,S07,,1000,100000000,520,0,10,1,"{""100"": 6, ""1000"": 10, ""1800"": 1}",_bleed bleedHitFlash,12400
+1/S07/atk,1,False,Goblin,S07,,2000,100000000,520,0,10,1,"{""200"": 6, ""2000"": 10, ""3600"": 1}",_bleed bleedHitFlash,24800
+1/S07/hp,1,False,Goblin,S07,,1000,10000000000,520,0,10,1,"{""100"": 6, ""1000"": 10, ""1800"": 1}",_bleed bleedHitFlash,12400
+1/W06,1,False,Goblin,W06,,1000,100000000,520,0,10,2,"{""150"": 3, ""1000"": 14}",_flameEruptionBurn,14450
+1/W06/atk,1,False,Goblin,W06,,2000,100000000,520,0,10,2,"{""300"": 3, ""2000"": 14}",_flameEruptionBurn,28900
+1/W06/hp,1,False,Goblin,W06,,1000,10000000000,520,0,10,2,"{""150"": 3, ""1000"": 14}",_flameEruptionBurn,14450
+1/bash,1,False,Goblin,W09,bash,1000,100000000,520,0,7,2,"{""1000"": 18, ""3000"": 2}",_stunIdleApplied stunT,24000
+1/blind,1,False,Goblin,W09,blind,1000,100000000,520,0,7,2,"{""1000"": 18, ""3000"": 2}",blindT,24000
+1/chill,1,False,Goblin,W09,chill,1000,100000000,520,0,6,2,"{""1000"": 18, ""3000"": 2}",chill,24000
+1/earthquake,1,False,Goblin,W09,earthquake,1000,100000000,520,0,8,2,"{""1000"": 18, ""1800"": 1, ""3000"": 2}",_stunIdleApplied stunT,25800
+1/fear,1,False,Goblin,W09,fear,1000,100000000,520,0,9,2,"{""1000"": 18, ""3000"": 2}",fearT,24000
+1/poison,1,False,Goblin,W09,poison,1000,100000000,520,0,10,2,"{""1000"": 18, ""3000"": 2, ""2000000"": 11}",poison poisonHitFlash,22024000
+1/poison/atk,1,False,Goblin,W09,poison,2000,100000000,520,0,10,2,"{""2000"": 18, ""6000"": 2, ""2000000"": 11}",poison poisonHitFlash,22048000
+1/poison/hp,1,False,Goblin,W09,poison,1000,10000000000,520,0,10,2,"{""1000"": 18, ""3000"": 2, ""200000000"": 11}",poison poisonHitFlash,2200024000
+1/ruin,1,False,Goblin,W09,ruin,1000,100000000,520,0,10,2,"{""200"": 9, ""1000"": 18, ""3000"": 2}",,25800
+1/ruin/atk,1,False,Goblin,W09,ruin,2000,100000000,520,0,10,2,"{""400"": 9, ""2000"": 18, ""6000"": 2}",,51600
+1/ruin/hp,1,False,Goblin,W09,ruin,1000,10000000000,520,0,10,2,"{""200"": 9, ""1000"": 18, ""3000"": 2}",,25800
+1/shrink,1,False,Goblin,W09,shrink,1000,100000000,520,0,10,2,"{""1000"": 18, ""3000"": 2}",_shrinkScalePoof shrinkDebuff,24000
+1000/A03,1000,True,Orc Arch Shaman,A03,,1000,100000000,520,1,11,2,"{""850"": 6, ""1000"": 13}",galeBowSlow,10860
+1000/A04,1000,True,Orc Arch Shaman,A04,,1000,100000000,520,1,11,2,"{""1000"": 3, ""1150"": 2, ""2000"": 2}",deadlyBulletVulnerability,5580
+1000/A05,1000,True,Orc Arch Shaman,A05,,1000,100000000,520,1,11,2,"{""1000"": 6, ""2000"": 1}",_shatterCannon,4800
+1000/D05,1000,True,Orc Arch Shaman,D05,,1000,100000000,520,1,11,1,"{""1000"": 8, ""1800"": 1}",_condemningSealT,5880
+1000/D06,1000,True,Orc Arch Shaman,D06,,1000,100000000,520,1,11,1,"{""700"": 1, ""800"": 1, ""1000"": 10}",,6900
+1000/D07,1000,True,Orc Arch Shaman,D07,,1000,100000000,520,1,11,0,"{""1000"": 5, ""1400"": 2}",_shrinkRay _shrinkScalePoof,4680
+1000/H09,1000,True,Orc Arch Shaman,H09,,1000,100000000,520,1,9,1,"{""1000"": 10, ""1400"": 1}",_brambleFreeAt _bramblePrison,6840
+1000/J01,1000,True,Orc Arch Shaman,J01,,1000,100000000,520,1,11,0,"{""1000"": 8}",,4800
+1000/M03,1000,True,Orc Arch Shaman,M03,,1000,100000000,520,1,11,2,"{""900"": 2, ""1000"": 11}",bindingT,7680
+1000/S02,1000,True,Orc Arch Shaman,S02,,1000,100000000,520,1,11,2,"{""150"": 11, ""1000"": 11, ""1300"": 2}",_bleed bleedHitFlash,9810
+1000/S02/atk,1000,True,Orc Arch Shaman,S02,,2000,100000000,520,1,11,2,"{""300"": 11, ""2000"": 11, ""2600"": 2}",_bleed bleedHitFlash,19620
+1000/S02/hp,1000,True,Orc Arch Shaman,S02,,1000,10000000000,520,1,11,2,"{""150"": 11, ""1000"": 11, ""1300"": 2}",_bleed bleedHitFlash,9810
+1000/S07,1000,True,Orc Arch Shaman,S07,,1000,100000000,520,1,11,1,"{""100"": 6, ""1000"": 10, ""1800"": 1}",_bleed bleedHitFlash,7680
+1000/S07/atk,1000,True,Orc Arch Shaman,S07,,2000,100000000,520,1,11,1,"{""200"": 6, ""2000"": 10, ""3600"": 1}",_bleed bleedHitFlash,15360
+1000/S07/hp,1000,True,Orc Arch Shaman,S07,,1000,10000000000,520,1,11,1,"{""100"": 6, ""1000"": 10, ""1800"": 1}",_bleed bleedHitFlash,7680
+1000/W06,1000,True,Orc Arch Shaman,W06,,1000,100000000,520,1,11,2,"{""150"": 3, ""1000"": 14}",_flameEruptionBurn,8850
+1000/W06/atk,1000,True,Orc Arch Shaman,W06,,2000,100000000,520,1,11,2,"{""300"": 3, ""2000"": 14}",_flameEruptionBurn,17700
+1000/W06/hp,1000,True,Orc Arch Shaman,W06,,1000,10000000000,520,1,11,2,"{""150"": 3, ""1000"": 14}",_flameEruptionBurn,8850
+1000/bash,1000,True,Orc Arch Shaman,W09,bash,1000,100000000,520,1,8,2,"{""1000"": 18, ""3000"": 2}",_stunIdleApplied stunT,14400
+1000/blind,1000,True,Orc Arch Shaman,W09,blind,1000,100000000,520,1,8,2,"{""1000"": 18, ""3000"": 2}",blindT,14400
+1000/chill,1000,True,Orc Arch Shaman,W09,chill,1000,100000000,520,1,9,2,"{""1000"": 18, ""3000"": 2}",chill,14400
+1000/earthquake,1000,True,Orc Arch Shaman,W09,earthquake,1000,100000000,520,1,10,2,"{""1000"": 18, ""1800"": 1, ""3000"": 2}",_stunIdleApplied stunT,15480
+1000/fear,1000,True,Orc Arch Shaman,W09,fear,1000,100000000,520,1,9,2,"{""1000"": 18, ""3000"": 2}",fearT,14400
+1000/poison,1000,True,Orc Arch Shaman,W09,poison,1000,100000000,520,1,11,2,"{""3"": 10, ""1000"": 18, ""3000"": 2}",poison poisonHitFlash,14430
+1000/poison/atk,1000,True,Orc Arch Shaman,W09,poison,2000,100000000,520,1,11,2,"{""3"": 9, ""2000"": 18, ""6000"": 2}",poison poisonHitFlash,28827
+1000/poison/hp,1000,True,Orc Arch Shaman,W09,poison,1000,10000000000,520,1,11,2,"{""3"": 10, ""1000"": 18, ""3000"": 2}",poison poisonHitFlash,14430
+1000/ruin,1000,True,Orc Arch Shaman,W09,ruin,1000,100000000,520,1,11,2,"{""200"": 9, ""1000"": 18, ""3000"": 2}",,15480
+1000/ruin/atk,1000,True,Orc Arch Shaman,W09,ruin,2000,100000000,520,1,11,2,"{""400"": 9, ""2000"": 18, ""6000"": 2}",,30960
+1000/ruin/hp,1000,True,Orc Arch Shaman,W09,ruin,1000,10000000000,520,1,11,2,"{""200"": 9, ""1000"": 18, ""3000"": 2}",,15480
+1000/shrink,1000,True,Orc Arch Shaman,W09,shrink,1000,100000000,520,1,11,2,"{""1000"": 18, ""3000"": 2}",_shrinkScalePoof shrinkDebuff,14400

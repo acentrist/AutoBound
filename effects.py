@@ -12,9 +12,17 @@ import private_study
 from campaign_report import write_csv
 from expedition import HERE, digest, require
 from expedition_store import write
+from roster_index import DEFAULT, SOURCE, catalog, load
 
 SOURCES = ("Effects/10_contact.lua", "Effects/20_followers.lua", "Effects/90_study.lua")
-OUTPUTS = ("effects.json", "contacts.csv", "hits.csv", "relay.csv")
+OUTPUTS = (
+    "effects.json",
+    "contacts.csv",
+    "hits.csv",
+    "relay.csv",
+    "pulses.csv",
+    "multipliers.csv",
+)
 ACTORS = [
     "W06",
     "S02",
@@ -58,7 +66,19 @@ def config(files):
     return sum(map(len, DESIGN.values()))
 
 
+def loadout(item, items):
+    if item == "none":
+        return []
+    v = items[item]
+    require(
+        v["maxLevel"] == len(v["prices"]) and str(v["maxLevel"]) in v["effects_en"],
+        "Check item cap " + item,
+    )
+    return [{"id": item, "level": v["maxLevel"]}]
+
+
 def validate(raw):
+    items = catalog(load(DEFAULT / SOURCE))["items_stage1"]
     require(set(raw) == set(DESIGN), "Wrong set of studies")
     for topic, keys in DESIGN.items():
         require(set(raw[topic]) == keys, "Missing conditions for " + topic)
@@ -87,11 +107,7 @@ def validate(raw):
                 r["owner"] == "A03" and r["mode"] == "in" and r["item"] == gear,
                 "Wrong item test",
             )
-            expected = (
-                []
-                if gear == "none"
-                else [{"id": gear, "level": {"44": 1, "48": 2, "53": 2}[gear]}]
-            )
+            expected = loadout(gear, items)
             require((r["gear"] or []) == expected, "Unconfirmed item " + key)
             ref = raw["followers"]["gear/none"]
         else:
@@ -153,6 +169,109 @@ def hit_rows(raw):
             }
 
 
+def pulse(r, key):
+    """Classify measured pre-mitigation inputs by source and type, independent of the expected ratio."""
+
+    def match(t):
+        if key == "W06":
+            return t.get("burn") and t.get("dot")
+        if key in ("S02", "S07"):
+            return t.get("bleed") and t.get("dot")
+        if key == "poison":
+            return not t["owner"]
+        if key == "ruin":
+            # W09 in this fixture also attacks at 100% and uses its own skill.
+            # The untagged repeated small inputs precede Phantom's first contact.
+            return (
+                t["owner"]
+                and not (t.get("basicAttack") or t.get("battleSkillDamage"))
+                and t["n"] < r["atk"]
+            )
+        raise ValueError("Unknown pulse")
+
+    hits = [t["n"] for t in r["inputs"] if match(t)]
+    require(
+        len(hits) >= 2 and len(set(hits)) == 1 and hits[0] > 0,
+        "Ambiguous " + key + " pulse",
+    )
+    return hits[0], len(hits)
+
+
+def pulse_rows(raw):
+    for w in (1, 1000):
+        for tag in VARIED:
+            x = [
+                raw["contacts"][f"{w}/{tag}" + suffix] for suffix in ("", "/hp", "/atk")
+            ]
+            require(
+                all(
+                    (r["kind"], r["ticks"], r["owner"], r.get("mark"))
+                    == (x[0]["kind"], 520, x[0]["owner"], x[0].get("mark"))
+                    for r in x
+                ),
+                "Mismatched contact " + tag,
+            )
+            (a, n), (b, m), (c, j) = [pulse(r, tag) for r in x]
+            yield {
+                "wave": w,
+                "case": tag,
+                "enemy": x[0]["kind"],
+                "attack": x[0]["atk"],
+                "max_hp": x[0]["cap"],
+                "base": a,
+                "hp_x100": b,
+                "attack_x2": c,
+                "hp_ratio": b / a,
+                "attack_ratio": c / a,
+                "base_count": n,
+                "hp_count": m,
+                "attack_count": j,
+            }
+
+
+def multiplier_rows(raw):
+    labels = {
+        "A04": "deadlyBulletVulnerability",
+        "D05": "_condemningSealT",
+        "D06": "_frostSpikeFreezeT",
+        "A03": "galeBowSlow",
+    }
+    source = raw["followers"]
+    for k, x in sorted(source.items()):
+        gear = "item" in x
+        control = "gear/none" if gear else x["owner"] + "/out"
+        old = source[control]
+        require(
+            x["ticks"] == old["ticks"] == 1350
+            and all(t["basicAttack"] for t in x["hits"]),
+            "Unmatched follower sample " + k,
+        )
+        base = {t["n"] for t in old["hits"]}
+        require(len(base) == 1 and min(base) > 0, "Nonconstant baseline")
+        reference = next(iter(base))
+        label = None if gear else labels[x["owner"]]
+        for active in [None] if gear else [False, True]:
+            hits = [
+                t["n"] for t in x["hits"] if gear or (label in t["active"]) == active
+            ]
+            total = sum(hits)
+            yield {
+                "case": k,
+                "reference": control,
+                "effect": label,
+                "active": active,
+                "swings": len(hits),
+                "raw_reference": reference,
+                "mean_damage": total / len(hits) if hits else None,
+                "ratio": total / (reference * len(hits)) if hits else None,
+                "all_swings": len(x["hits"]),
+                "total": sum(t["n"] for t in x["hits"]),
+                "reference_swings": len(old["hits"]),
+                "reference_total": reference * len(old["hits"]),
+                "lifetime": x["states"].get(label, {}).get("count") if label else None,
+            }
+
+
 def relay_rows(raw):
     for key in sorted(RELAY, key=int):
         r = raw["relay"][key]
@@ -177,7 +296,11 @@ def analyze(folder):
     info["conditions"] = config(files)
     validate(raw)
     write(folder / OUTPUTS[0], raw)
-    for name, fn in zip(OUTPUTS[1:], (contact_rows, hit_rows, relay_rows), strict=True):
+    for name, fn in zip(
+        OUTPUTS[1:],
+        (contact_rows, hit_rows, relay_rows, pulse_rows, multiplier_rows),
+        strict=True,
+    ):
         write_csv(folder / name, list(fn(raw)))
     return info
 

@@ -1,0 +1,297 @@
+case,recruit,tick,attack,resolved,basic,active
+A03/in,Orc Veteran,10,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/in,Orc Veteran,65,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/in,Orc Veteran,121,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/in,Orc Veteran,177,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+A03/in,Orc Veteran,233,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+A03/in,Orc Veteran,289,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+A03/in,Orc Veteran,344,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/in,Orc Veteran,400,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/in,Orc Veteran,456,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+A03/in,Orc Veteran,512,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+A03/in,Orc Veteran,567,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+A03/in,Orc Veteran,623,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/in,Orc Veteran,679,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/in,Orc Veteran,735,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/in,Orc Veteran,791,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+A03/in,Orc Veteran,846,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+A03/in,Orc Veteran,902,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+A03/in,Orc Veteran,958,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/in,Orc Veteran,1014,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/in,Orc Veteran,1070,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+A03/in,Orc Veteran,1125,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+A03/in,Orc Veteran,1181,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+A03/in,Orc Veteran,1237,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/in,Orc Veteran,1293,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/in,Orc Veteran,1349,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,10,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,65,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,121,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,177,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,233,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,289,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,344,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,400,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,456,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,512,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,567,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,623,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,679,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,735,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,791,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,846,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,902,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,958,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,1014,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,1070,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,1125,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,1181,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,1237,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,1293,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A03/out,Orc Veteran,1349,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/in,Orc Veteran,14,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/in,Orc Veteran,69,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/in,Orc Veteran,125,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/in,Orc Veteran,181,4209731800,2904714942,True,_stunIdleApplied blindT deadlyBulletVulnerability stunT
+A04/in,Orc Veteran,237,4209731800,2904714942,True,_stunIdleApplied blindT deadlyBulletVulnerability stunT
+A04/in,Orc Veteran,293,4209731800,2904714942,True,_stunIdleApplied blindT deadlyBulletVulnerability stunT
+A04/in,Orc Veteran,348,4209731800,2904714942,True,_stunIdleApplied blindT deadlyBulletVulnerability stunT
+A04/in,Orc Veteran,404,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/in,Orc Veteran,460,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/in,Orc Veteran,516,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/in,Orc Veteran,571,4209731800,2904714942,True,_stunIdleApplied blindT deadlyBulletVulnerability stunT
+A04/in,Orc Veteran,627,4209731800,2904714942,True,_stunIdleApplied blindT deadlyBulletVulnerability stunT
+A04/in,Orc Veteran,683,4209731800,2904714942,True,_stunIdleApplied blindT deadlyBulletVulnerability stunT
+A04/in,Orc Veteran,739,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/in,Orc Veteran,795,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/in,Orc Veteran,850,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/in,Orc Veteran,906,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/in,Orc Veteran,962,4209731800,2904714942,True,_stunIdleApplied blindT deadlyBulletVulnerability stunT
+A04/in,Orc Veteran,1018,4209731800,2904714942,True,_stunIdleApplied blindT deadlyBulletVulnerability stunT
+A04/in,Orc Veteran,1074,4209731800,2904714942,True,_stunIdleApplied blindT deadlyBulletVulnerability stunT
+A04/in,Orc Veteran,1129,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/in,Orc Veteran,1185,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/in,Orc Veteran,1241,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/in,Orc Veteran,1297,4209731800,2904714942,True,_stunIdleApplied blindT deadlyBulletVulnerability stunT
+A04/out,Orc Veteran,14,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,69,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,125,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,181,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,237,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,293,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,348,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,404,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,460,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,516,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,571,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,627,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,683,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,739,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,795,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,850,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,906,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,962,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,1018,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,1074,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,1129,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,1185,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,1241,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+A04/out,Orc Veteran,1297,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,10,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,65,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,121,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,184,4209731800,2652131034,True,_condemningSealT _stunIdleApplied blindT stunT
+D05/in,Orc Veteran,240,4209731800,2652131034,True,_condemningSealT _stunIdleApplied blindT stunT
+D05/in,Orc Veteran,296,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,351,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,407,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,463,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,519,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,574,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,630,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,686,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,749,4209731800,2652131034,True,_condemningSealT _stunIdleApplied blindT stunT
+D05/in,Orc Veteran,805,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,860,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,916,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,972,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,1028,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,1084,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,1139,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,1195,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/in,Orc Veteran,1258,4209731800,2652131034,True,_condemningSealT _stunIdleApplied blindT stunT
+D05/in,Orc Veteran,1314,4209731800,2652131034,True,_condemningSealT _stunIdleApplied blindT stunT
+D05/out,Orc Veteran,10,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,65,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,121,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,177,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,233,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,289,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,344,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,400,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,456,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,512,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,567,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,623,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,679,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,735,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,791,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,846,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,902,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,958,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,1014,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,1070,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,1125,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,1181,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,1237,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,1293,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D05/out,Orc Veteran,1349,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,10,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,65,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,121,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,177,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,233,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,289,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,344,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,400,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,456,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,512,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,567,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,623,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,679,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,735,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,791,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,846,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,902,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,958,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,1014,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,1070,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,1125,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,1181,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,1237,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,1293,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/in,Orc Veteran,1349,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,10,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,65,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,121,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,177,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,233,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,289,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,344,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,400,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,456,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,512,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,567,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,623,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,679,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,735,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,791,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,846,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,902,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,958,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,1014,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,1070,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,1125,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,1181,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,1237,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,1293,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+D06/out,Orc Veteran,1349,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/44,Orc Veteran,14,4209731800,2727906206,True,_stunIdleApplied blindT stunT
+gear/44,Orc Veteran,69,4209731800,2727906206,True,_stunIdleApplied blindT stunT
+gear/44,Orc Veteran,125,4209731800,2727906206,True,_stunIdleApplied blindT stunT
+gear/44,Orc Veteran,181,4209731800,2727906206,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/44,Orc Veteran,237,4209731800,2727906206,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/44,Orc Veteran,293,4209731800,2727906206,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/44,Orc Veteran,348,4209731800,2727906206,True,_stunIdleApplied blindT stunT
+gear/44,Orc Veteran,404,4209731800,2727906206,True,_stunIdleApplied blindT stunT
+gear/44,Orc Veteran,460,4209731800,2727906206,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/44,Orc Veteran,516,4209731800,2727906206,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/44,Orc Veteran,571,4209731800,2727906206,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/44,Orc Veteran,627,4209731800,2727906206,True,_stunIdleApplied blindT stunT
+gear/44,Orc Veteran,683,4209731800,2727906206,True,_stunIdleApplied blindT stunT
+gear/44,Orc Veteran,739,4209731800,2727906206,True,_stunIdleApplied blindT stunT
+gear/44,Orc Veteran,795,4209731800,2727906206,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/44,Orc Veteran,850,4209731800,2727906206,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/44,Orc Veteran,906,4209731800,2727906206,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/44,Orc Veteran,962,4209731800,2727906206,True,_stunIdleApplied blindT stunT
+gear/44,Orc Veteran,1018,4209731800,2727906206,True,_stunIdleApplied blindT stunT
+gear/44,Orc Veteran,1074,4209731800,2727906206,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/44,Orc Veteran,1129,4209731800,2727906206,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/44,Orc Veteran,1185,4209731800,2727906206,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/44,Orc Veteran,1241,4209731800,2727906206,True,_stunIdleApplied blindT stunT
+gear/44,Orc Veteran,1297,4209731800,2727906206,True,_stunIdleApplied blindT stunT
+gear/48,Orc Veteran,10,4209731800,3788758620,True,_stunIdleApplied blindT stunT
+gear/48,Orc Veteran,65,4209731800,3788758620,True,_stunIdleApplied blindT stunT
+gear/48,Orc Veteran,121,4209731800,3788758620,True,_stunIdleApplied blindT stunT
+gear/48,Orc Veteran,177,4209731800,3788758620,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/48,Orc Veteran,233,4209731800,3788758620,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/48,Orc Veteran,289,4209731800,3788758620,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/48,Orc Veteran,344,4209731800,3788758620,True,_stunIdleApplied blindT stunT
+gear/48,Orc Veteran,400,4209731800,3788758620,True,_stunIdleApplied blindT stunT
+gear/48,Orc Veteran,456,4209731800,3788758620,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/48,Orc Veteran,512,4209731800,3788758620,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/48,Orc Veteran,567,4209731800,3788758620,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/48,Orc Veteran,623,4209731800,3788758620,True,_stunIdleApplied blindT stunT
+gear/48,Orc Veteran,679,4209731800,3788758620,True,_stunIdleApplied blindT stunT
+gear/48,Orc Veteran,735,4209731800,3788758620,True,_stunIdleApplied blindT stunT
+gear/48,Orc Veteran,791,4209731800,3788758620,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/48,Orc Veteran,846,4209731800,3788758620,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/48,Orc Veteran,902,4209731800,3788758620,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/48,Orc Veteran,958,4209731800,3788758620,True,_stunIdleApplied blindT stunT
+gear/48,Orc Veteran,1014,4209731800,3788758620,True,_stunIdleApplied blindT stunT
+gear/48,Orc Veteran,1070,4209731800,3788758620,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/48,Orc Veteran,1125,4209731800,3788758620,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/48,Orc Veteran,1181,4209731800,3788758620,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/48,Orc Veteran,1237,4209731800,3788758620,True,_stunIdleApplied blindT stunT
+gear/48,Orc Veteran,1293,4209731800,3788758620,True,_stunIdleApplied blindT stunT
+gear/48,Orc Veteran,1349,4209731800,3788758620,True,_stunIdleApplied blindT stunT
+gear/53,Orc Veteran,10,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/53,Orc Veteran,65,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/53,Orc Veteran,121,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/53,Orc Veteran,177,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/53,Orc Veteran,233,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/53,Orc Veteran,289,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/53,Orc Veteran,344,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/53,Orc Veteran,400,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/53,Orc Veteran,456,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/53,Orc Veteran,512,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/53,Orc Veteran,567,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/53,Orc Veteran,623,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/53,Orc Veteran,679,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/53,Orc Veteran,735,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/53,Orc Veteran,791,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/53,Orc Veteran,846,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/53,Orc Veteran,902,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/53,Orc Veteran,958,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/53,Orc Veteran,1014,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/53,Orc Veteran,1070,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/53,Orc Veteran,1125,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/53,Orc Veteran,1181,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/53,Orc Veteran,1237,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/53,Orc Veteran,1293,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/53,Orc Veteran,1349,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/none,Orc Veteran,10,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/none,Orc Veteran,65,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/none,Orc Veteran,121,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/none,Orc Veteran,177,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/none,Orc Veteran,233,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/none,Orc Veteran,289,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/none,Orc Veteran,344,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/none,Orc Veteran,400,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/none,Orc Veteran,456,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/none,Orc Veteran,512,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/none,Orc Veteran,567,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/none,Orc Veteran,623,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/none,Orc Veteran,679,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/none,Orc Veteran,735,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/none,Orc Veteran,791,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/none,Orc Veteran,846,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/none,Orc Veteran,902,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/none,Orc Veteran,958,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/none,Orc Veteran,1014,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/none,Orc Veteran,1070,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/none,Orc Veteran,1125,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/none,Orc Veteran,1181,4209731800,2525839080,True,_stunIdleApplied blindT galeBowSlow stunT
+gear/none,Orc Veteran,1237,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/none,Orc Veteran,1293,4209731800,2525839080,True,_stunIdleApplied blindT stunT
+gear/none,Orc Veteran,1349,4209731800,2525839080,True,_stunIdleApplied blindT stunT

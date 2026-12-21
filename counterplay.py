@@ -16,6 +16,8 @@ from roster_index import lua_value
 
 SOURCE = HERE / "Counterplay/supply.json"
 ARMS = ["keep", "repeat", "timeless", "block", "deadeye"]
+WARM_ARMS = ARMS + ["heart"]
+COLD_PROGRAM = "dd6e1a510263afefe2464681291afd38592ab54a4581bb21a6253d891d350c23"
 OUTPUTS = ("study.json", "gate.csv")
 STATS = ("hp", "maxhp", "dmg", "atkPeriod", "x", "y")
 CONDITIONS = (
@@ -139,20 +141,31 @@ def config(files):
         and "clock" not in files,
         "Unknown fixed experiment",
     )
+    cold = files["Counterplay/90_cases.lua"] == COLD_PROGRAM
     for k in (*CONDITIONS, "Counterplay/supply.json"):
+        if cold and k == "Counterplay/90_cases.lua":
+            continue
         require(files[k] == digest(HERE / k), "Changed source " + k)
     verify_supply(load(SOURCE))
-    return len(ARMS)
+    return len(ARMS if cold else WARM_ARMS)
 
 
 def expected(data, arm):
-    require(arm in ARMS, "Unknown intervention")
+    require(arm in WARM_ARMS, "Unknown intervention")
     bodies = copy.deepcopy(data["bodies"])
     if arm in ["timeless", "block"]:
         bodies[1]["imprints"][1] = {"id": arm, "level": 5}
     if arm == "deadeye":
         bodies[2]["owner"] = "A04"
     return bodies
+
+
+def loadout(data, arm):
+    gear = copy.deepcopy(data["gear"])
+    if arm == "heart":
+        require(gear[6] == {"id": "11", "level": 2}, "Missing Healing Spring")
+        gear[6] = {"id": "48", "level": 1}
+    return gear
 
 
 def deviations(stats, baseline):
@@ -165,7 +178,7 @@ def deviations(stats, baseline):
 
 
 def admit(stats, base, arm, data):
-    """Allow the class intervention to change its own combat attributes only."""
+    """Check the intervention against its expected scope at battle start."""
     require(
         len(stats) == 8
         and all(
@@ -179,7 +192,15 @@ def admit(stats, base, arm, data):
     require(not any(d["key"] in ("x", "y") for d in source), "Deployment drift " + arm)
     errors = deviations(stats, base)
     require(
-        all(arm == "deadeye" and d["index"] == 3 for d in errors),
+        all(
+            (arm == "deadeye" and d["index"] == 3)
+            or (
+                arm == "heart"
+                and d["key"] in ("hp", "maxhp")
+                and d["observed"] < d["target"]
+            )
+            for d in errors
+        ),
         "Unplanned attribute change " + arm,
     )
     if arm == "deadeye":
@@ -211,9 +232,18 @@ def comparable(r, ref):
 
 def analyze(folder):
     files, info, raw = private_study.load_capture(folder, "counterplay")
-    config(files)
+    count = config(files)
     data = load(SOURCE)
-    require([r["arm"] for r in raw] == ARMS, "Arm order")
+    warm = count == len(WARM_ARMS)
+    if warm:
+        require(
+            raw["warm"]["setup"]["waveId"] == 999
+            and raw["warm"]["setup"]["victory"]
+            and len(raw["warm"]["entrants"]) == 4,
+            "Missing first W999",
+        )
+        raw = raw["trials"]
+    require([r["arm"] for r in raw] == (WARM_ARMS if warm else ARMS), "Arm order")
     results = []
     for r in raw:
         arm = r["arm"]
@@ -222,7 +252,7 @@ def analyze(folder):
         ref = raw[0]
         require(
             r["paid"] == expected(data, arm)
-            and q["gear"] == data["gear"]
+            and q["gear"] == loadout(data, arm)
             and r["held"] == data["held"],
             "Invalid paid field " + arm,
         )
@@ -270,6 +300,13 @@ def analyze(folder):
             {
                 "arm": arm,
                 "matched_entrants": matched,
+                "same_recruits": r["entrants"] == ref["entrants"],
+                "same_as_repeat": comparable(r, raw[1]),
+                "paid_max_hp": sum(u["maxhp"] for u in stats),
+                "follower_max_hp": sum(
+                    q["friends"][str(i)]["maxhp"] for i in range(9, 13)
+                ),
+                "follower_atk": sum(q["friends"][str(i)]["dmg"] for i in range(9, 13)),
                 "win": battle.get("victory"),
                 "hp": q["final"],
                 "base_drops": len(q["breaches"]),
@@ -299,6 +336,7 @@ def analyze(folder):
         "wave": 1000,
         "supplied": True,
         "source": 950,
+        "warmed": warm,
         "controls_repeat": dict(raw[0], arm="repeat") == raw[1],
         "from_source": deviations(
             [raw[0]["gate"]["friends"][str(i)] for i in range(1, 9)], data["stats"]

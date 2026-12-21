@@ -1,0 +1,156 @@
+code,name,family,symbol,grade,rank,minimum,children,parent,owner,hp,attack,period,reach,speed,role,faction,skills,primary,signature,slots,category
+A/advanced/1,Scout,A/advanced,A,advanced,1,1,A/advanced/2.1 A/advanced/2.2,,,60,14,0.8333333333333334,150,45,archer,,,,blind,2,
+A/advanced/2.1,Elf Archer,A/advanced,A,advanced,2,6,A/advanced/3.1.1,A/advanced/1,,90,18,0.5882352941176471,150,45,archer,forest,shackle_arrow,shackle_arrow,blind,2,attack_disrupt
+A/advanced/2.2,Ranger,A/advanced,A,advanced,2,6,A/advanced/3.2.1,A/advanced/1,,85,32,1.25,110,45,archer,outlaw,piercing_bullet,piercing_bullet,blind,2,attack
+A/advanced/3.1.1,High Elf,A/advanced,A,advanced,3,14,,A/advanced/2.1,A03,170,26,0.5263157894736842,150,45,archer,forest,gale_bow,gale_bow,blind,2,attack_disrupt
+A/advanced/3.2.1,Deadeye,A/advanced,A,advanced,3,14,,A/advanced/2.2,A04,150,62,1.1764705882352942,110,45,archer,outlaw,deadly_bullet,deadly_bullet,blind,2,attack_debuff
+A/legendary/1,Skeleton Archer,A/legendary,A,legendary,1,1,A/legendary/2.1 A/legendary/2.2,,,95,36,0.9090909090909091,150,45,archer,,,,skyward_strike,4,
+A/legendary/2.1,Dark Archer,A/legendary,A,legendary,2,10,A/legendary/3.1.1,A/legendary/1,,135,44,0.7142857142857143,150,45,archer,abyss,arrow_rain,arrow_rain,skyward_strike,4,attack_disrupt
+A/legendary/2.2,Illusion Archer,A/legendary,A,legendary,2,10,A/legendary/3.2.1,A/legendary/1,,115,72,1.25,160,45,archer,undead,hollow_arrow,hollow_arrow,skyward_strike,4,attack_defense
+A/legendary/3.1.1,Raven,A/legendary,A,legendary,3,20,,A/legendary/2.1,A07,210,60,0.5882352941176471,150,45,archer,abyss,twilight_barrage,twilight_barrage,skyward_strike,4,attack_disrupt
+A/legendary/3.2.1,Mirage,A/legendary,A,legendary,3,20,,A/legendary/2.2,A08,175,112,1.25,160,45,archer,undead,devouring_arrow,devouring_arrow,skyward_strike,4,attack_defense
+A/normal/1,Archer,A/normal,A,normal,1,1,A/normal/2.1 A/normal/2.2,,,40,8,0.7692307692307692,150,45,archer,,,,volley,1,
+A/normal/2.1,Crossbowman,A/normal,A,normal,2,5,A/normal/3.1.1,A/normal/1,,70,16,0.9090909090909091,150,45,archer,empire,twin_bolt,twin_bolt,volley,1,attack
+A/normal/2.2,Patroller,A/normal,A,normal,2,5,A/normal/3.2.1,A/normal/1,,60,12,0.625,150,45,archer,tribe,precision_shot,precision_shot,volley,1,attack
+A/normal/3.1.1,Longbowman,A/normal,A,normal,3,12,,A/normal/2.1,A01,120,26,0.8333333333333334,150,45,archer,empire,triple_shot,triple_shot,volley,1,attack
+A/normal/3.2.1,Marksman,A/normal,A,normal,3,12,,A/normal/2.2,A02,110,24,0.6666666666666666,150,45,archer,tribe,headshot,headshot,volley,1,attack
+A/prism/1,Sharpshooter,A/prism,A,prism,1,1,A/prism/2.1 A/prism/2.2,,,130,46,0.8333333333333334,150,45,archer,,,,timeless,5,
+A/prism/2.1,Cupid,A/prism,A,prism,2,16,A/prism/3.1.1,A/prism/1,,190,58,0.7142857142857143,150,45,archer,celestial,salvation_arrow,salvation_arrow,timeless,5,support_revive
+A/prism/2.2,Silver Sniper,A/prism,A,prism,2,16,A/prism/3.2.1,A/prism/1,,160,104,1.25,200,45,archer,engineer,chain_snipe,chain_snipe,timeless,5,attack_finisher
+A/prism/3.1.1,Seraph,A/prism,A,prism,3,28,,A/prism/2.1,A09,280,84,0.6666666666666666,150,45,archer,celestial,celestial_return,celestial_return,timeless,5,support_revive
+A/prism/3.2.1,Eclipse,A/prism,A,prism,3,28,,A/prism/2.2,A10,220,130,1.25,250,45,archer,engineer,eclipse_snipe,eclipse_snipe,timeless,5,attack_finisher
+A/rare/1,Gunslinger,A/rare,A,rare,1,1,A/rare/2.1 A/rare/2.2,,,70,26,1.25,145,45,archer,,,,chain,3,
+A/rare/2.1,Artillerist,A/rare,A,rare,2,8,A/rare/3.1.1,A/rare/1,,95,38,1.25,160,45,archer,outlaw,suppressive_round,suppressive_round,chain,3,attack_debuff
+A/rare/2.2,Grenadier,A/rare,A,rare,2,8,A/rare/3.2.1,A/rare/1,,85,28,2.5,140,45,archer,engineer,timed_keg,timed_keg,chain,3,aoe_disrupt
+A/rare/3.1.1,Cannoneer,A/rare,A,rare,3,18,,A/rare/2.1,A05,125,52,1.25,160,45,archer,outlaw,shatter_cannon,shatter_cannon,chain,3,attack_debuff
+A/rare/3.2.1,Demolitionist,A/rare,A,rare,3,18,,A/rare/2.2,A06,115,36,2.2222222222222223,140,45,archer,engineer,concussion_bomb,concussion_bomb,chain,3,attack_disrupt
+D/advanced/1,Druid,D/advanced,D,advanced,1,1,D/advanced/2.1 D/advanced/2.2,,,160,34,0.7692307692307692,60,55,warrior,,,,lifesteal,2,
+D/advanced/2.1,Ent,D/advanced,D,advanced,2,6,D/advanced/3.1.1,D/advanced/1,,300,48,0.9090909090909091,60,55,warrior,forest,life_sap,life_sap,lifesteal,2,attack_heal
+D/advanced/2.2,Victor,D/advanced,D,advanced,2,6,D/advanced/3.2.1,D/advanced/1,,180,40,0.8333333333333334,60,55,warrior,engineer,volt_saw,volt_saw,lifesteal,2,attack_aoe
+D/advanced/3.1.1,Ent Lord,D/advanced,D,advanced,3,14,,D/advanced/2.1,D03,480,58,0.9090909090909091,60,55,warrior,forest,root_drain,root_drain,lifesteal,2,attack_heal
+D/advanced/3.2.1,Frankenstein,D/advanced,D,advanced,3,14,,D/advanced/2.2,D04,280,65,0.8333333333333334,60,55,warrior,engineer,overload_discharge,overload_discharge,lifesteal,2,attack_chain
+D/legendary/1,Shade,D/legendary,D,legendary,1,1,D/legendary/2.1 D/legendary/2.2,,,250,54,0.7692307692307692,60,55,warrior,,,,shadow_clone,4,
+D/legendary/2.1,Specter,D/legendary,D,legendary,2,10,D/legendary/3.1.1,D/legendary/1,,430,86,1.1111111111111112,60,55,warrior,abyss,shrink_ray,shrink_ray,shadow_clone,4,attack_debuff
+D/legendary/2.2,Reaper,D/legendary,D,legendary,2,10,D/legendary/3.2.1,D/legendary/1,,300,90,0.9090909090909091,60,55,warrior,undead,reapers_dance,reapers_dance,shadow_clone,4,aoe_attack
+D/legendary/3.1.1,Titan,D/legendary,D,legendary,3,20,,D/legendary/2.1,D07,650,124,1.25,60,55,warrior,abyss,titans_gaze,titans_gaze,shadow_clone,4,attack_debuff
+D/legendary/3.2.1,Soul Reaper,D/legendary,D,legendary,3,20,,D/legendary/2.2,D08,430,128,0.9090909090909091,60,55,warrior,undead,soul_severance,soul_severance,shadow_clone,4,aoe_attack
+D/normal/1,Duelist,D/normal,D,normal,1,1,D/normal/2.1 D/normal/2.2,,,120,23,0.8333333333333334,60,55,warrior,,,,relentless,1,
+D/normal/2.1,Emperor,D/normal,D,normal,2,5,D/normal/3.1.1,D/normal/1,,180,34,0.8,60,55,warrior,empire,blood_surge,blood_surge,relentless,1,attack
+D/normal/2.2,Veteran,D/normal,D,normal,2,5,D/normal/3.2.1,D/normal/1,,210,30,0.8333333333333334,60,55,warrior,outlaw,piercing_thrust,piercing_thrust,relentless,1,attack
+D/normal/3.1.1,Sword Emperor,D/normal,D,normal,3,12,,D/normal/2.1,D01,260,44,0.7142857142857143,60,55,warrior,empire,emperors_roar,emperors_roar,relentless,1,attack
+D/normal/3.2.1,General,D/normal,D,normal,3,12,,D/normal/2.2,D02,360,40,0.8333333333333334,60,55,warrior,outlaw,earth_crush,earth_crush,relentless,1,attack
+D/prism/1,Angel,D/prism,D,prism,1,1,D/prism/2.1 D/prism/2.2,,,320,66,0.7692307692307692,60,55,warrior,,,,overlord,5,
+D/prism/2.1,Archangel,D/prism,D,prism,2,16,D/prism/3.1.1,D/prism/1,,460,92,0.8333333333333334,60,55,warrior,celestial,heavens_judgment,heavens_judgment,overlord,5,attack_focus
+D/prism/2.2,Fallen Angel,D/prism,D,prism,2,16,D/prism/3.2.1,D/prism/1,,350,72,1,60,55,warrior,abyss,rupturing_descent,rupturing_descent,overlord,5,attack_aoe_echo
+D/prism/3.1.1,Dominion,D/prism,D,prism,3,28,,D/prism/2.1,D09,700,124,0.8333333333333334,65,55,warrior,celestial,absolute_judgment,absolute_judgment,overlord,5,attack_focus
+D/prism/3.2.1,Angel of Ruin,D/prism,D,prism,3,28,,D/prism/2.2,D10,560,108,1.1111111111111112,65,55,warrior,abyss,doom_resonance,doom_resonance,overlord,5,attack_aoe_echo
+D/rare/1,Guardian,D/rare,D,rare,1,1,D/rare/2.1 D/rare/2.2,,,220,46,0.7692307692307692,60,55,warrior,,,,execute,3,
+D/rare/2.1,Paladin,D/rare,D,rare,2,8,D/rare/3.1.1,D/rare/1,,340,60,0.9090909090909091,60,55,warrior,holy,condemning_strike,condemning_strike,execute,3,attack_disrupt
+D/rare/2.2,Frostblade,D/rare,D,rare,2,8,D/rare/3.2.1,D/rare/1,,260,54,0.7142857142857143,60,55,warrior,arcane,frost_spike,frost_spike,execute,3,attack_freeze
+D/rare/3.1.1,Arbiter,D/rare,D,rare,3,18,,D/rare/2.1,D05,520,84,0.9090909090909091,60,55,warrior,holy,judgments_radiance,judgments_radiance,execute,3,attack_disrupt
+D/rare/3.2.1,Frost Empress,D/rare,D,rare,3,18,,D/rare/2.2,D06,360,74,0.7142857142857143,60,55,warrior,arcane,glacial_shatter,glacial_shatter,execute,3,attack_freeze
+H/advanced/1,Iron Cavalry,H/advanced,H,advanced,1,1,H/advanced/2.1 H/advanced/2.2,,,125,25,0.819672131147541,55,70,warrior,,,,block,2,
+H/advanced/2.1,Elf Cavalry,H/advanced,H,advanced,2,6,H/advanced/3.1.1,H/advanced/1,,190,30,0.7142857142857143,55,70,warrior,forest,assault_guard,assault_guard,block,2,attack_defense
+H/advanced/2.2,Savage Cavalry,H/advanced,H,advanced,2,6,H/advanced/3.2.1,H/advanced/1,,150,50,0.8695652173913044,55,70,warrior,tribe,assault_strike,assault_strike,block,2,attack_disrupt
+H/advanced/3.1.1,High Elf Cavalry,H/advanced,H,advanced,3,14,,H/advanced/2.1,H03,340,38,0.6666666666666666,55,70,warrior,forest,assault_barrier,assault_barrier,block,2,attack_defense
+H/advanced/3.2.1,Raging Cavalry,H/advanced,H,advanced,3,14,,H/advanced/2.2,H04,220,75,0.8333333333333334,55,70,warrior,tribe,frenzied_assault,frenzied_assault,block,2,attack_disrupt_buff
+H/legendary/1,Dread Cavalry,H/legendary,H,legendary,1,1,H/legendary/2.1 H/legendary/2.2,,,220,46,0.8333333333333334,55,70,warrior,,,,revival,4,
+H/legendary/2.1,Nightmare,H/legendary,H,legendary,2,10,H/legendary/3.1.1,H/legendary/1,,300,72,0.9090909090909091,55,70,warrior,undead,nightmare_flurry,nightmare_flurry,revival,4,attack_combo
+H/legendary/2.2,Moon Priestess,H/legendary,H,legendary,2,10,H/legendary/3.2.1,H/legendary/1,,230,50,0.8333333333333334,150,70,archer,celestial,moonlit_memory,moonlit_memory,revival,4,support_heal
+H/legendary/3.1.1,Apocalypse,H/legendary,H,legendary,3,20,,H/legendary/2.1,H07,430,104,0.9090909090909091,55,70,warrior,undead,cataclysm_flurry,cataclysm_flurry,revival,4,attack_combo
+H/legendary/3.2.1,Crescent Queen,H/legendary,H,legendary,3,20,,H/legendary/2.2,H08,320,70,0.7692307692307692,160,70,archer,celestial,crescent_requital,crescent_requital,revival,4,support_heal_attack
+H/normal/1,Cavalry,H/normal,H,normal,1,1,H/normal/2.1 H/normal/2.2,,,90,17,0.8810572687224669,55,70,warrior,,,,overdrive,1,
+H/normal/2.1,Charger,H/normal,H,normal,2,5,H/normal/3.1.1,H/normal/1,,150,28,0.8333333333333334,55,70,warrior,empire,ground_slam,ground_slam,overdrive,1,attack
+H/normal/2.2,Axe Cavalry,H/normal,H,normal,2,5,H/normal/3.2.1,H/normal/1,,110,38,0.8333333333333334,55,70,warrior,outlaw,blood_price,blood_price,overdrive,1,attack
+H/normal/3.1.1,Heavy Cavalry,H/normal,H,normal,3,12,,H/normal/2.1,H01,320,34,0.9090909090909091,55,70,warrior,empire,crushing_slam,crushing_slam,overdrive,1,attack
+H/normal/3.2.1,Outlaw Cavalry,H/normal,H,normal,3,12,,H/normal/2.2,H02,180,58,0.8333333333333334,55,70,warrior,outlaw,blood_rampage,blood_rampage,overdrive,1,attack
+H/prism/1,Beast Cavalry,H/prism,H,prism,1,1,H/prism/2.1 H/prism/2.2,,,280,54,0.7692307692307692,55,70,warrior,,,,ruin,5,
+H/prism/2.1,Sylvan,H/prism,H,prism,2,16,H/prism/3.1.1,H/prism/1,,420,66,0.8333333333333334,55,65,warrior,forest,bramble_prison,bramble_prison,ruin,5,defense_disrupt_attack
+H/prism/2.2,Phase,H/prism,H,prism,2,16,H/prism/3.2.1,H/prism/1,,320,78,0.7142857142857143,55,75,warrior,arcane,dimensional_duel,dimensional_duel,ruin,5,attack_isolate_buff
+H/prism/3.1.1,Wildheart,H/prism,H,prism,3,28,,H/prism/2.1,H09,680,94,0.8333333333333334,60,65,warrior,forest,elderwood_prison,elderwood_prison,ruin,5,defense_disrupt_attack
+H/prism/3.2.1,Chrono Walker,H/prism,H,prism,3,28,,H/prism/2.2,H10,440,108,0.7142857142857143,60,75,warrior,arcane,temporal_assault,temporal_assault,ruin,5,attack_isolate_support
+H/rare/1,Light Cavalry,H/rare,H,rare,1,1,H/rare/2.1 H/rare/2.2,,,170,32,0.8333333333333334,55,70,warrior,,,,enlarge,3,
+H/rare/2.1,Steppe Cavalry,H/rare,H,rare,2,8,H/rare/3.1.1,H/rare/1,,210,48,1.4285714285714286,55,70,warrior,tribe,call_of_the_plains,call_of_the_plains,enlarge,3,attack_aoe_disrupt
+H/rare/2.2,Hussar,H/rare,H,rare,2,8,H/rare/3.2.1,H/rare/1,,260,34,0.7142857142857143,55,70,warrior,empire,victory_signal,victory_signal,enlarge,3,support_buff
+H/rare/3.1.1,Centaur,H/rare,H,rare,3,18,,H/rare/2.1,H05,300,68,1.25,60,70,warrior,tribe,wild_stampede,wild_stampede,enlarge,3,attack_aoe_disrupt
+H/rare/3.2.1,Winged Hussar,H/rare,H,rare,3,18,,H/rare/2.2,H06,400,44,0.7142857142857143,55,70,warrior,empire,wings_of_victory,wings_of_victory,enlarge,3,support_buff
+Joker/special/1,Jester,Joker/special,Joker,special,1,1,Joker/special/2.1 Joker/special/2.2,,,90,32,1,140,55,archer,,two_faced_card,two_faced_card,shrink,3,trick_disrupt_support
+Joker/special/2.1,Trickster,Joker/special,Joker,special,2,8,Joker/special/3.1.1,Joker/special/1,,125,42,1.0526315789473684,145,55,archer,,charm two_faced_card,charm,shrink,3,disrupt_trick
+Joker/special/2.2,Ferret Tamer,Joker/special,Joker,special,2,8,Joker/special/3.2.1,Joker/special/1,,155,34,1,140,55,archer,,ferret_courier two_faced_card,ferret_courier,shrink,3,support
+Joker/special/3.1.1,Illusionist,Joker/special,Joker,special,3,18,,Joker/special/2.1,J01,210,66,1.0526315789473684,150,55,archer,,mass_charm two_faced_card,mass_charm,shrink,3,disrupt_trick
+Joker/special/3.2.1,Ringmaster,Joker/special,Joker,special,3,18,,Joker/special/2.2,J02,275,50,1,140,55,archer,,ferret_express two_faced_card,ferret_express,shrink,3,support
+M/advanced/1,Sorcerer,M/advanced,M,advanced,1,1,M/advanced/2.1 M/advanced/2.2,,,80,25,0.8333333333333334,140,45,archer,,,,poison,2,
+M/advanced/2.1,Elf Mage,M/advanced,M,advanced,2,6,M/advanced/3.1.1,M/advanced/1,,100,30,0.7407407407407407,140,45,archer,forest,binding_bolt,binding_bolt,poison,2,attack_bind
+M/advanced/2.2,Wild Mage,M/advanced,M,advanced,2,6,M/advanced/3.2.1,M/advanced/1,,130,42,1,50,45,archer,tribe,savage_tusk,savage_tusk,poison,2,summon
+M/advanced/3.1.1,Elf Sage,M/advanced,M,advanced,3,14,,M/advanced/2.1,M03,150,40,0.625,140,45,archer,forest,binding_circle,binding_circle,poison,2,attack_bind
+M/advanced/3.2.1,Primitive Mage,M/advanced,M,advanced,3,14,,M/advanced/2.2,M04,230,75,1.1111111111111112,50,45,archer,tribe,mountain_roar,mountain_roar,poison,2,summon_disrupt
+M/legendary/1,Bone Mage,M/legendary,M,legendary,1,1,M/legendary/2.1 M/legendary/2.2,,,125,46,0.8333333333333334,140,45,archer,,,,meteor,4,
+M/legendary/2.1,Abyss Mage,M/legendary,M,legendary,2,10,M/legendary/3.1.1,M/legendary/1,,150,72,1.1111111111111112,140,45,archer,abyss,abyssal_ray,abyssal_ray,meteor,4,attack_channel
+M/legendary/2.2,Dark Mage,M/legendary,M,legendary,2,10,M/legendary/3.2.1,M/legendary/1,,175,48,0.8333333333333334,140,45,archer,undead,life_siphon,life_siphon,meteor,4,attack_heal_support
+M/legendary/3.1.1,Archmage,M/legendary,M,legendary,3,20,,M/legendary/2.1,M07,220,110,1,140,45,archer,abyss,arcane_unleashing,arcane_unleashing,meteor,4,attack_channel
+M/legendary/3.2.1,Warlock,M/legendary,M,legendary,3,20,,M/legendary/2.2,M08,245,72,0.8333333333333334,140,45,archer,undead,soul_feast,soul_feast,meteor,4,attack_heal_support
+M/normal/1,Mage,M/normal,M,normal,1,1,M/normal/2.1 M/normal/2.2,,,55,17,0.8810572687224669,140,45,archer,,,,transfer,1,
+M/normal/2.1,Shaman,M/normal,M,normal,2,5,M/normal/3.1.1,M/normal/1,,80,25,0.8333333333333334,140,45,archer,tribe,arcane_orb,arcane_orb,transfer,1,attack
+M/normal/2.2,Healer,M/normal,M,normal,2,5,M/normal/3.2.1,M/normal/1,,90,18,0.7692307692307692,115,45,archer,holy,healing_field,healing_field,transfer,1,heal
+M/normal/3.1.1,Arch-Shaman,M/normal,M,normal,3,12,,M/normal/2.1,M01,140,36,0.8333333333333334,140,45,archer,tribe,arcane_core,arcane_core,transfer,1,attack
+M/normal/3.2.1,High Priest,M/normal,M,normal,3,12,,M/normal/2.2,M02,160,30,0.7692307692307692,115,45,archer,holy,healing_sanctuary,healing_sanctuary,transfer,1,heal
+M/prism/1,Forbidden Mage,M/prism,M,prism,1,1,M/prism/2.1 M/prism/2.2,,,160,62,0.8333333333333334,140,45,archer,,,,colossus_descent,5,
+M/prism/2.1,Diviner,M/prism,M,prism,2,16,M/prism/3.1.1,M/prism/1,,220,80,0.8333333333333334,150,45,archer,arcane,spell_echo,spell_echo,colossus_descent,5,support
+M/prism/2.2,Lich,M/prism,M,prism,2,16,M/prism/3.2.1,M/prism/1,,200,68,0.9090909090909091,150,45,archer,undead,call_of_the_dead,call_of_the_dead,colossus_descent,5,summon
+M/prism/3.1.1,Oracle,M/prism,M,prism,3,28,,M/prism/2.1,M09,320,112,0.8333333333333334,150,45,archer,arcane,prophetic_mirror,prophetic_mirror,colossus_descent,5,support
+M/prism/3.2.1,Lich Lord,M/prism,M,prism,3,28,,M/prism/2.2,M10,280,96,0.9090909090909091,150,45,archer,undead,legion_of_the_dead,legion_of_the_dead,colossus_descent,5,summon
+M/rare/1,Arcanist,M/rare,M,rare,1,1,M/rare/2.1 M/rare/2.2,,,105,36,0.8333333333333334,140,45,archer,,,,chill,3,
+M/rare/2.1,Crystal Mage,M/rare,M,rare,2,8,M/rare/3.1.1,M/rare/1,,140,44,0.8333333333333334,140,45,archer,forest,cleansing_wave,cleansing_wave,chill,3,attack_disrupt_support
+M/rare/2.2,Flamecaller,M/rare,M,rare,2,8,M/rare/3.2.1,M/rare/1,,125,38,0.9090909090909091,140,45,archer,arcane,flame_call,flame_call,chill,3,summon_attack
+M/rare/3.1.1,Undine,M/rare,M,rare,3,18,,M/rare/2.1,M05,190,58,0.8,140,45,archer,forest,triple_tide,triple_tide,chill,3,attack_disrupt_heal_support
+M/rare/3.2.1,Salamander,M/rare,M,rare,3,18,,M/rare/2.2,M06,165,48,0.9090909090909091,140,45,archer,arcane,flame_descent,flame_descent,chill,3,summon_attack
+S/advanced/1,Infantry,S/advanced,S,advanced,1,1,S/advanced/2.1 S/advanced/2.2,,,90,21,0.8333333333333334,55,40,spear,,,,knockback,2,
+S/advanced/2.1,Elf Infantry,S/advanced,S,advanced,2,6,S/advanced/3.1.1,S/advanced/1,,165,24,0.7142857142857143,55,40,spear,forest,guardian_challenge,guardian_challenge,knockback,2,taunt_defense
+S/advanced/2.2,Viking,S/advanced,S,advanced,2,6,S/advanced/3.2.1,S/advanced/1,,135,36,0.8333333333333334,55,40,spear,tribe,battle_cry,battle_cry,knockback,2,buff_debuff
+S/advanced/3.1.1,High Elf Infantry,S/advanced,S,advanced,3,14,,S/advanced/2.1,S03,290,30,0.625,55,40,spear,forest,ironwall_challenge,ironwall_challenge,knockback,2,defense_taunt
+S/advanced/3.2.1,Barbarian,S/advanced,S,advanced,3,14,,S/advanced/2.2,S04,200,60,0.8333333333333334,55,40,spear,tribe,berserk_axe,berserk_axe,knockback,2,attack_buff
+S/legendary/1,Bone Spearman,S/legendary,S,legendary,1,1,S/legendary/2.1 S/legendary/2.2,,,175,42,0.8333333333333334,60,40,spear,,,,soul_split,4,
+S/legendary/2.1,Black Guard,S/legendary,S,legendary,2,10,S/legendary/3.1.1,S/legendary/1,,300,56,0.9090909090909091,75,40,spear,abyss,chain_spear,chain_spear,soul_split,4,attack_disrupt
+S/legendary/2.2,Wraithspear,S/legendary,S,legendary,2,10,S/legendary/3.2.1,S/legendary/1,,220,68,0.7142857142857143,60,40,spear,undead,spectral_rush,spectral_rush,soul_split,4,attack_pierce
+S/legendary/3.1.1,Executioner,S/legendary,S,legendary,3,20,,S/legendary/2.1,S07,460,82,0.8333333333333334,80,40,spear,abyss,execution_chain,execution_chain,soul_split,4,attack_disrupt
+S/legendary/3.2.1,Revenant,S/legendary,S,legendary,3,20,,S/legendary/2.2,S08,300,90,0.6666666666666666,65,40,spear,undead,spectral_return,spectral_return,soul_split,4,attack_pierce
+S/normal/1,Spearman,S/normal,S,normal,1,1,S/normal/2.1 S/normal/2.2,,,65,12,0.8,55,40,spear,,,,pierce,1,
+S/normal/2.1,Spearguard,S/normal,S,normal,2,5,S/normal/3.1.1,S/normal/1,,120,18,0.7407407407407407,55,40,spear,empire,down_strike,down_strike,pierce,1,attack
+S/normal/2.2,Raider,S/normal,S,normal,2,5,S/normal/3.2.1,S/normal/1,,95,20,0.6666666666666666,55,40,spear,outlaw,bleeding_strike,bleeding_strike,pierce,1,attack_dot
+S/normal/3.1.1,Guard,S/normal,S,normal,3,12,,S/normal/2.1,S01,240,26,0.8,55,40,spear,empire,impact_strike,impact_strike,pierce,1,attack
+S/normal/3.2.1,Outlaw,S/normal,S,normal,3,12,,S/normal/2.2,S02,180,34,0.6666666666666666,55,40,spear,outlaw,savage_slash,savage_slash,pierce,1,attack_dot
+S/prism/1,Lancer,S/prism,S,prism,1,1,S/prism/2.1 S/prism/2.2,,,220,52,0.7142857142857143,60,40,spear,,,,undying_soul,5,
+S/prism/2.1,Sky Spearman,S/prism,S,prism,2,16,S/prism/3.1.1,S/prism/1,,320,68,0.7142857142857143,65,40,spear,celestial,rift_arsenal,rift_arsenal,undying_soul,5,attack_combo
+S/prism/2.2,Spear Adept,S/prism,S,prism,2,16,S/prism/3.2.1,S/prism/1,,290,68,0.9090909090909091,80,40,spear,empire,lance_extension,lance_extension,undying_soul,5,enhance_pierce
+S/prism/3.1.1,Valkyrie,S/prism,S,prism,3,28,,S/prism/2.1,S09,480,104,0.6666666666666666,70,40,spear,celestial,celestial_arsenal,celestial_arsenal,undying_soul,5,attack_combo
+S/prism/3.2.1,Lance Master,S/prism,S,prism,3,28,,S/prism/2.2,S10,380,110,0.9090909090909091,90,40,spear,empire,peerless_spear,peerless_spear,undying_soul,5,enhance_pierce
+S/rare/1,Spear Fighter,S/rare,S,rare,1,1,S/rare/2.1 S/rare/2.2,,,130,30,0.7692307692307692,60,40,spear,,,,fear,3,
+S/rare/2.1,Elder Spearman,S/rare,S,rare,2,8,S/rare/3.1.1,S/rare/1,,210,38,0.7692307692307692,60,40,spear,empire,burst_thrust,burst_thrust,fear,3,attack_disrupt
+S/rare/2.2,Arena Spearman,S/rare,S,rare,2,8,S/rare/3.2.1,S/rare/1,,185,44,0.7142857142857143,60,40,spear,outlaw,collision_drive,collision_drive,fear,3,attack_disrupt
+S/rare/3.1.1,Spartan,S/rare,S,rare,3,18,,S/rare/2.1,S05,380,64,1.25,60,40,spear,empire,crushing_counter,crushing_counter,fear,3,defense_attack
+S/rare/3.2.1,Gladiator,S/rare,S,rare,3,18,,S/rare/2.2,S06,250,58,0.6666666666666666,60,40,spear,outlaw,spear_cyclone,spear_cyclone,fear,3,attack_defense
+W/advanced/1,Mace Soldier,W/advanced,W,advanced,1,1,W/advanced/2.1 W/advanced/2.2,,,100,16,0.7142857142857143,50,55,warrior,,,,bash,2,
+W/advanced/2.1,Elf Soldier,W/advanced,W,advanced,2,6,W/advanced/3.1.1,W/advanced/1,,160,26,0.625,50,55,warrior,forest,guard_thrust,guard_thrust,bash,2,attack_debuff
+W/advanced/2.2,Bowman,W/advanced,W,advanced,2,6,W/advanced/3.2.1,W/advanced/1,,150,24,0.5555555555555556,50,55,warrior,tribe,heavy_kick,heavy_kick,bash,2,attack_disrupt
+W/advanced/3.1.1,Elf Knight,W/advanced,W,advanced,3,14,,W/advanced/2.1,W03,320,32,0.6666666666666666,50,55,warrior,forest,guardblade,guardblade,bash,2,attack_defense
+W/advanced/3.2.1,Bagg,W/advanced,W,advanced,3,14,,W/advanced/2.2,W04,280,40,0.6666666666666666,50,55,warrior,tribe,beast_kick,beast_kick,bash,2,attack_disrupt
+W/legendary/1,Skull Fighter,W/legendary,W,legendary,1,1,W/legendary/2.1 W/legendary/2.2,,,180,38,0.6666666666666666,50,55,warrior,,,,earthquake,4,
+W/legendary/2.1,Spellblade,W/legendary,W,legendary,2,10,W/legendary/3.1.1,W/legendary/1,,280,50,0.625,50,55,warrior,abyss,spellblade_vortex,spellblade_vortex,earthquake,4,attack_disrupt
+W/legendary/2.2,Dark Swordsman,W/legendary,W,legendary,2,10,W/legendary/3.2.1,W/legendary/1,,240,76,0.8333333333333334,50,55,warrior,abyss,shadow_harvest,shadow_harvest,earthquake,4,lethal_survival
+W/legendary/3.1.1,Gaze,W/legendary,W,legendary,3,20,,W/legendary/2.1,W07,340,78,0.5882352941176471,50,55,warrior,abyss,arcane_collapse,arcane_collapse,earthquake,4,aoe_disrupt_amplify
+W/legendary/3.2.1,Magnus,W/legendary,W,legendary,3,20,,W/legendary/2.2,W08,500,135,1.6666666666666667,55,55,warrior,abyss,ruin_tremor,ruin_tremor,earthquake,4,aoe_survival
+W/normal/1,Warrior,W/normal,W,normal,1,1,W/normal/2.1 W/normal/2.2,,,70,9,0.6666666666666666,50,55,warrior,,,,brace,1,
+W/normal/2.1,Soldier,W/normal,W,normal,2,5,W/normal/3.1.1,W/normal/1,,120,15,0.625,50,55,warrior,empire,guard_stance,guard_stance,brace,1,defense
+W/normal/2.2,Pirate,W/normal,W,normal,2,5,W/normal/3.2.1,W/normal/1,,90,22,0.5882352941176471,50,55,warrior,outlaw,blade_wave,blade_wave,brace,1,attack
+W/normal/3.1.1,Knight,W/normal,W,normal,3,12,,W/normal/2.1,W01,300,25,0.7692307692307692,50,55,warrior,empire,counter_stance,counter_stance,brace,1,defense_counter
+W/normal/3.2.1,Pirate King,W/normal,W,normal,3,12,,W/normal/2.2,W02,160,36,0.5555555555555556,50,55,warrior,outlaw,storm_blade,storm_blade,brace,1,attack
+W/prism/1,Slayer,W/prism,W,prism,1,1,W/prism/2.1 W/prism/2.2,,,240,46,0.625,50,55,warrior,,,,majesty,5,
+W/prism/2.1,Dullahan,W/prism,W,prism,2,16,W/prism/3.1.1,W/prism/1,,300,56,0.45454545454545453,50,55,warrior,undead,flash_slash,flash_slash,majesty,5,attack_assault
+W/prism/2.2,White Knight,W/prism,W,prism,2,16,W/prism/3.2.1,W/prism/1,,430,64,0.7142857142857143,50,55,warrior,holy,guardian_swordfall,guardian_swordfall,majesty,5,defense_support_aoe
+W/prism/3.1.1,Phantom,W/prism,W,prism,3,28,,W/prism/2.1,W09,520,72,0.3846153846153846,50,55,warrior,undead,flash_barrage,flash_barrage,majesty,5,attack_assault_aoe
+W/prism/3.2.1,Grail Knight,W/prism,W,prism,3,28,,W/prism/2.2,W10,780,88,0.8333333333333334,50,55,warrior,holy,grail_swordfall,grail_swordfall,majesty,5,defense_support_aoe
+W/rare/1,Fighter,W/rare,W,rare,1,1,W/rare/2.1 W/rare/2.2,,,140,25,0.6666666666666666,50,55,warrior,,,,self_destruct,3,
+W/rare/2.1,Holy Knight,W/rare,W,rare,2,8,W/rare/3.1.1,W/rare/1,,240,32,0.6666666666666666,50,55,warrior,holy,holy_barrier,holy_barrier,self_destruct,3,defense_support
+W/rare/2.2,Flame Fighter,W/rare,W,rare,2,8,W/rare/3.2.1,W/rare/1,,190,40,0.5882352941176471,50,55,warrior,arcane,flame_eruption,flame_eruption,self_destruct,3,aoe_dot
+W/rare/3.1.1,Templar,W/rare,W,rare,3,18,,W/rare/2.1,W05,420,44,0.7142857142857143,50,55,warrior,holy,guardian_oath,guardian_oath,self_destruct,3,defense_support
+W/rare/3.2.1,Flare,W/rare,W,rare,3,18,,W/rare/2.2,W06,260,64,0.5882352941176471,50,55,warrior,arcane,combustion_blast,combustion_blast,self_destruct,3,aoe_dot

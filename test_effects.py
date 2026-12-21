@@ -6,6 +6,62 @@ import status_index
 from roster_index import load_book
 
 
+class MeasuredEffects(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        folder = (
+            effects.HERE
+            / "output/stage1-27477013/experiments/effects-27477013-944c5653ac8a"
+        )
+        cls.raw = effects.load(folder / "effects.json")
+        effects.validate(cls.raw)
+
+    def test_pulse_owner_and_target_axes(self):
+        rows = list(effects.pulse_rows(self.raw))
+        self.assertEqual(len(rows), 10)
+        for row in rows:
+            if row["case"] != "poison":
+                self.assertEqual((row["hp_ratio"], row["attack_ratio"]), (1, 2))
+            elif row["wave"] == 1:
+                self.assertEqual((row["hp_ratio"], row["attack_ratio"]), (100, 1))
+            else:
+                self.assertEqual(
+                    (row["base"], row["hp_x100"], row["attack_x2"]), (3, 3, 3)
+                )
+
+    def test_mixed_pulses_and_ambiguous_baselines_are_rejected(self):
+        contact = copy.deepcopy(self.raw["contacts"]["1/S02"])
+        next(h for h in contact["inputs"] if h.get("bleed") and h.get("dot"))["n"] += 1
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            effects.pulse(contact, "S02")
+        raw = copy.deepcopy(self.raw)
+        raw["followers"]["A04/out"]["hits"][0]["n"] += 1
+        with self.assertRaisesRegex(ValueError, "Nonconstant"):
+            list(effects.multiplier_rows(raw))
+
+    def test_active_hits_are_a_subset_of_swings(self):
+        by_case = {
+            (r["case"], r["active"]): r for r in effects.multiplier_rows(self.raw)
+        }
+        for name, expected, ratio in (
+            ("A04", 11, 1.15),
+            ("D05", 5, 1.05),
+            ("D06", 0, None),
+            ("A03", 12, 1),
+        ):
+            active, idle = (by_case[name + "/in", key] for key in (True, False))
+            self.assertEqual((active["swings"], active["ratio"]), (expected, ratio))
+            self.assertEqual(active["swings"] + idle["swings"], active["all_swings"])
+        deadeye = by_case["A04/in", True]
+        self.assertAlmostEqual(deadeye["total"] / deadeye["reference_total"], 1.06875)
+        self.assertEqual(by_case["gear/48", None]["ratio"], 1.5)
+        transfer = list(effects.relay_rows(self.raw))[-1]
+        self.assertEqual(
+            (transfer["wave"], transfer["inputs"], transfer["first_input"]),
+            (1001, 10, 13928),
+        )
+
+
 class EvidencePlan(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -46,6 +102,15 @@ class EvidencePlan(unittest.TestCase):
         self.assertIn("12%", at["awakening", "D15"]["last"])
         self.assertEqual(at["awakening", "A04"]["name"], "Focus Fire")
         self.assertEqual(at["item", "44"]["name"], "Necklace of Unity")
+        self.assertEqual(at["item", "48"]["last_level"], 1)
+        self.assertEqual(at["item", "48"]["extra_text_levels"], "2")
+        self.assertIn("50%", at["item", "48"]["last"])
+        items = effects.catalog(effects.load(effects.DEFAULT / effects.SOURCE))[
+            "items_stage1"
+        ]
+        self.assertEqual(effects.loadout("48", items), [{"id": "48", "level": 1}])
+        self.assertEqual(effects.loadout("none", items), [])
+        self.assertEqual(effects.loadout("08", items), [{"id": "08", "level": 3}])
         self.assertEqual(at["item", "10"]["effect"], "root")
 
     def test_surplus_conversions(self):

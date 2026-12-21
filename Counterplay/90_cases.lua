@@ -1,4 +1,4 @@
--- Four alternatives, including the reference, and a repeat. Reconstruct
+-- Five alternatives, including the reference, and a repeat. Reconstruct
 -- eight supplied paid units. W999 only supplies followers. No altered
 -- health, clocks or contact after W1000 starts.
 do
@@ -96,6 +96,7 @@ local function scenario(create,cache,arm)
    local setup=seeded(217,late.drive,s,999,3000,true)
    s.tick=tick
    assert(setup.result and setup.result.victory and #setup.post.followers==4,"Expected four recruits")
+   if arm=="warm"then return {setup=setup.result,entrants=setup.post.followers}end
    local r={arm=arm,setup=setup.result,entrants=setup.post.followers,paid={},
             attacks={moving=0,stopped=0},lastStop=0,preStop=0}
    seeded(217,function()Journey.transition(s.up,s.ui,true,999,nil,I.offer);return {}end)
@@ -103,6 +104,11 @@ local function scenario(create,cache,arm)
       local x=b.rosterUnits[2]
       assert(x.imprints[2].id=="poison")
       x.imprints[2]=copy(cache[arm])
+   elseif arm=="heart"then
+      assert(s.ui._itemPurchased[7].id=="11")
+      local x=copy(assert(I.getById("48")))
+      assert(x.maxLevel==1)
+      x.level=1;s.ui._itemPurchased[7]=x
    end
    r.held=Journey.owned()
    for i,x in ipairs(case.bodies)do
@@ -141,7 +147,11 @@ end
 suites={counterplay=function()
    local cache=marks()
    local out={}
-   for _,arm in ipairs(case.arms)do
+   -- The first recruitment after launch has a different trait sequence.
+   -- Keep that W999 record outside all measured W1000 conditions.
+   local warm=Journey.profile("blast","full",function(create)return scenario(create,cache,"warm")end)
+   local arms=copy(case.arms);arms[#arms+1]="heart"
+   for _,arm in ipairs(arms)do
       status("counterplay "..arm)
       local ok,r=xpcall(function()
          return Journey.profile("blast","full",function(create)return scenario(create,cache,arm)end)
@@ -149,6 +159,6 @@ suites={counterplay=function()
       if not ok then status(tostring(r));error(r)end
       out[#out+1]=r
    end
-   return out
+   return {warm=warm,trials=out}
 end}
 end

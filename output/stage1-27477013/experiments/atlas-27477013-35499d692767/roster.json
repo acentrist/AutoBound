@@ -1,0 +1,6209 @@
+{
+  "schema": 1,
+  "build": "27477013",
+  "measured": "34f498a3d318d87d8ab83993f2cd6c1bcfcc7c00c115d56471442b4e2446da9c",
+  "forms": {
+    "A/advanced/1": {
+      "code": "A/advanced/1",
+      "name": "Scout",
+      "family": "A/advanced",
+      "symbol": "A",
+      "grade": "advanced",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "A/advanced/2.1",
+        "A/advanced/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 60,
+      "attack": 14,
+      "period": 0.8333333333333334,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "blind",
+      "slots": 2
+    },
+    "A/advanced/2.1": {
+      "code": "A/advanced/2.1",
+      "name": "Elf Archer",
+      "family": "A/advanced",
+      "symbol": "A",
+      "grade": "advanced",
+      "rank": 2,
+      "minimum": 6,
+      "children": [
+        "A/advanced/3.1.1"
+      ],
+      "parent": "A/advanced/1",
+      "owner": null,
+      "hp": 90,
+      "attack": 18,
+      "period": 0.5882352941176471,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": "forest",
+      "skills": [
+        "shackle_arrow"
+      ],
+      "primary": "shackle_arrow",
+      "signature": "blind",
+      "slots": 2
+    },
+    "A/advanced/2.2": {
+      "code": "A/advanced/2.2",
+      "name": "Ranger",
+      "family": "A/advanced",
+      "symbol": "A",
+      "grade": "advanced",
+      "rank": 2,
+      "minimum": 6,
+      "children": [
+        "A/advanced/3.2.1"
+      ],
+      "parent": "A/advanced/1",
+      "owner": null,
+      "hp": 85,
+      "attack": 32,
+      "period": 1.25,
+      "reach": 110,
+      "speed": 45,
+      "role": "archer",
+      "faction": "outlaw",
+      "skills": [
+        "piercing_bullet"
+      ],
+      "primary": "piercing_bullet",
+      "signature": "blind",
+      "slots": 2
+    },
+    "A/advanced/3.1.1": {
+      "code": "A/advanced/3.1.1",
+      "name": "High Elf",
+      "family": "A/advanced",
+      "symbol": "A",
+      "grade": "advanced",
+      "rank": 3,
+      "minimum": 14,
+      "children": [],
+      "parent": "A/advanced/2.1",
+      "owner": "A03",
+      "hp": 170,
+      "attack": 26,
+      "period": 0.5263157894736842,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": "forest",
+      "skills": [
+        "gale_bow"
+      ],
+      "primary": "gale_bow",
+      "signature": "blind",
+      "slots": 2
+    },
+    "A/advanced/3.2.1": {
+      "code": "A/advanced/3.2.1",
+      "name": "Deadeye",
+      "family": "A/advanced",
+      "symbol": "A",
+      "grade": "advanced",
+      "rank": 3,
+      "minimum": 14,
+      "children": [],
+      "parent": "A/advanced/2.2",
+      "owner": "A04",
+      "hp": 150,
+      "attack": 62,
+      "period": 1.1764705882352942,
+      "reach": 110,
+      "speed": 45,
+      "role": "archer",
+      "faction": "outlaw",
+      "skills": [
+        "deadly_bullet"
+      ],
+      "primary": "deadly_bullet",
+      "signature": "blind",
+      "slots": 2
+    },
+    "A/legendary/1": {
+      "code": "A/legendary/1",
+      "name": "Skeleton Archer",
+      "family": "A/legendary",
+      "symbol": "A",
+      "grade": "legendary",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "A/legendary/2.1",
+        "A/legendary/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 95,
+      "attack": 36,
+      "period": 0.9090909090909091,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "skyward_strike",
+      "slots": 4
+    },
+    "A/legendary/2.1": {
+      "code": "A/legendary/2.1",
+      "name": "Dark Archer",
+      "family": "A/legendary",
+      "symbol": "A",
+      "grade": "legendary",
+      "rank": 2,
+      "minimum": 10,
+      "children": [
+        "A/legendary/3.1.1"
+      ],
+      "parent": "A/legendary/1",
+      "owner": null,
+      "hp": 135,
+      "attack": 44,
+      "period": 0.7142857142857143,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": "abyss",
+      "skills": [
+        "arrow_rain"
+      ],
+      "primary": "arrow_rain",
+      "signature": "skyward_strike",
+      "slots": 4
+    },
+    "A/legendary/2.2": {
+      "code": "A/legendary/2.2",
+      "name": "Illusion Archer",
+      "family": "A/legendary",
+      "symbol": "A",
+      "grade": "legendary",
+      "rank": 2,
+      "minimum": 10,
+      "children": [
+        "A/legendary/3.2.1"
+      ],
+      "parent": "A/legendary/1",
+      "owner": null,
+      "hp": 115,
+      "attack": 72,
+      "period": 1.25,
+      "reach": 160,
+      "speed": 45,
+      "role": "archer",
+      "faction": "undead",
+      "skills": [
+        "hollow_arrow"
+      ],
+      "primary": "hollow_arrow",
+      "signature": "skyward_strike",
+      "slots": 4
+    },
+    "A/legendary/3.1.1": {
+      "code": "A/legendary/3.1.1",
+      "name": "Raven",
+      "family": "A/legendary",
+      "symbol": "A",
+      "grade": "legendary",
+      "rank": 3,
+      "minimum": 20,
+      "children": [],
+      "parent": "A/legendary/2.1",
+      "owner": "A07",
+      "hp": 210,
+      "attack": 60,
+      "period": 0.5882352941176471,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": "abyss",
+      "skills": [
+        "twilight_barrage"
+      ],
+      "primary": "twilight_barrage",
+      "signature": "skyward_strike",
+      "slots": 4
+    },
+    "A/legendary/3.2.1": {
+      "code": "A/legendary/3.2.1",
+      "name": "Mirage",
+      "family": "A/legendary",
+      "symbol": "A",
+      "grade": "legendary",
+      "rank": 3,
+      "minimum": 20,
+      "children": [],
+      "parent": "A/legendary/2.2",
+      "owner": "A08",
+      "hp": 175,
+      "attack": 112,
+      "period": 1.25,
+      "reach": 160,
+      "speed": 45,
+      "role": "archer",
+      "faction": "undead",
+      "skills": [
+        "devouring_arrow"
+      ],
+      "primary": "devouring_arrow",
+      "signature": "skyward_strike",
+      "slots": 4
+    },
+    "A/normal/1": {
+      "code": "A/normal/1",
+      "name": "Archer",
+      "family": "A/normal",
+      "symbol": "A",
+      "grade": "normal",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "A/normal/2.1",
+        "A/normal/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 40,
+      "attack": 8,
+      "period": 0.7692307692307692,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "volley",
+      "slots": 1
+    },
+    "A/normal/2.1": {
+      "code": "A/normal/2.1",
+      "name": "Crossbowman",
+      "family": "A/normal",
+      "symbol": "A",
+      "grade": "normal",
+      "rank": 2,
+      "minimum": 5,
+      "children": [
+        "A/normal/3.1.1"
+      ],
+      "parent": "A/normal/1",
+      "owner": null,
+      "hp": 70,
+      "attack": 16,
+      "period": 0.9090909090909091,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": "empire",
+      "skills": [
+        "twin_bolt"
+      ],
+      "primary": "twin_bolt",
+      "signature": "volley",
+      "slots": 1
+    },
+    "A/normal/2.2": {
+      "code": "A/normal/2.2",
+      "name": "Patroller",
+      "family": "A/normal",
+      "symbol": "A",
+      "grade": "normal",
+      "rank": 2,
+      "minimum": 5,
+      "children": [
+        "A/normal/3.2.1"
+      ],
+      "parent": "A/normal/1",
+      "owner": null,
+      "hp": 60,
+      "attack": 12,
+      "period": 0.625,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": "tribe",
+      "skills": [
+        "precision_shot"
+      ],
+      "primary": "precision_shot",
+      "signature": "volley",
+      "slots": 1
+    },
+    "A/normal/3.1.1": {
+      "code": "A/normal/3.1.1",
+      "name": "Longbowman",
+      "family": "A/normal",
+      "symbol": "A",
+      "grade": "normal",
+      "rank": 3,
+      "minimum": 12,
+      "children": [],
+      "parent": "A/normal/2.1",
+      "owner": "A01",
+      "hp": 120,
+      "attack": 26,
+      "period": 0.8333333333333334,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": "empire",
+      "skills": [
+        "triple_shot"
+      ],
+      "primary": "triple_shot",
+      "signature": "volley",
+      "slots": 1
+    },
+    "A/normal/3.2.1": {
+      "code": "A/normal/3.2.1",
+      "name": "Marksman",
+      "family": "A/normal",
+      "symbol": "A",
+      "grade": "normal",
+      "rank": 3,
+      "minimum": 12,
+      "children": [],
+      "parent": "A/normal/2.2",
+      "owner": "A02",
+      "hp": 110,
+      "attack": 24,
+      "period": 0.6666666666666666,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": "tribe",
+      "skills": [
+        "headshot"
+      ],
+      "primary": "headshot",
+      "signature": "volley",
+      "slots": 1
+    },
+    "A/prism/1": {
+      "code": "A/prism/1",
+      "name": "Sharpshooter",
+      "family": "A/prism",
+      "symbol": "A",
+      "grade": "prism",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "A/prism/2.1",
+        "A/prism/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 130,
+      "attack": 46,
+      "period": 0.8333333333333334,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "timeless",
+      "slots": 5
+    },
+    "A/prism/2.1": {
+      "code": "A/prism/2.1",
+      "name": "Cupid",
+      "family": "A/prism",
+      "symbol": "A",
+      "grade": "prism",
+      "rank": 2,
+      "minimum": 16,
+      "children": [
+        "A/prism/3.1.1"
+      ],
+      "parent": "A/prism/1",
+      "owner": null,
+      "hp": 190,
+      "attack": 58,
+      "period": 0.7142857142857143,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": "celestial",
+      "skills": [
+        "salvation_arrow"
+      ],
+      "primary": "salvation_arrow",
+      "signature": "timeless",
+      "slots": 5
+    },
+    "A/prism/2.2": {
+      "code": "A/prism/2.2",
+      "name": "Silver Sniper",
+      "family": "A/prism",
+      "symbol": "A",
+      "grade": "prism",
+      "rank": 2,
+      "minimum": 16,
+      "children": [
+        "A/prism/3.2.1"
+      ],
+      "parent": "A/prism/1",
+      "owner": null,
+      "hp": 160,
+      "attack": 104,
+      "period": 1.25,
+      "reach": 200,
+      "speed": 45,
+      "role": "archer",
+      "faction": "engineer",
+      "skills": [
+        "chain_snipe"
+      ],
+      "primary": "chain_snipe",
+      "signature": "timeless",
+      "slots": 5
+    },
+    "A/prism/3.1.1": {
+      "code": "A/prism/3.1.1",
+      "name": "Seraph",
+      "family": "A/prism",
+      "symbol": "A",
+      "grade": "prism",
+      "rank": 3,
+      "minimum": 28,
+      "children": [],
+      "parent": "A/prism/2.1",
+      "owner": "A09",
+      "hp": 280,
+      "attack": 84,
+      "period": 0.6666666666666666,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": "celestial",
+      "skills": [
+        "celestial_return"
+      ],
+      "primary": "celestial_return",
+      "signature": "timeless",
+      "slots": 5
+    },
+    "A/prism/3.2.1": {
+      "code": "A/prism/3.2.1",
+      "name": "Eclipse",
+      "family": "A/prism",
+      "symbol": "A",
+      "grade": "prism",
+      "rank": 3,
+      "minimum": 28,
+      "children": [],
+      "parent": "A/prism/2.2",
+      "owner": "A10",
+      "hp": 220,
+      "attack": 130,
+      "period": 1.25,
+      "reach": 250,
+      "speed": 45,
+      "role": "archer",
+      "faction": "engineer",
+      "skills": [
+        "eclipse_snipe"
+      ],
+      "primary": "eclipse_snipe",
+      "signature": "timeless",
+      "slots": 5
+    },
+    "A/rare/1": {
+      "code": "A/rare/1",
+      "name": "Gunslinger",
+      "family": "A/rare",
+      "symbol": "A",
+      "grade": "rare",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "A/rare/2.1",
+        "A/rare/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 70,
+      "attack": 26,
+      "period": 1.25,
+      "reach": 145,
+      "speed": 45,
+      "role": "archer",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "chain",
+      "slots": 3
+    },
+    "A/rare/2.1": {
+      "code": "A/rare/2.1",
+      "name": "Artillerist",
+      "family": "A/rare",
+      "symbol": "A",
+      "grade": "rare",
+      "rank": 2,
+      "minimum": 8,
+      "children": [
+        "A/rare/3.1.1"
+      ],
+      "parent": "A/rare/1",
+      "owner": null,
+      "hp": 95,
+      "attack": 38,
+      "period": 1.25,
+      "reach": 160,
+      "speed": 45,
+      "role": "archer",
+      "faction": "outlaw",
+      "skills": [
+        "suppressive_round"
+      ],
+      "primary": "suppressive_round",
+      "signature": "chain",
+      "slots": 3
+    },
+    "A/rare/2.2": {
+      "code": "A/rare/2.2",
+      "name": "Grenadier",
+      "family": "A/rare",
+      "symbol": "A",
+      "grade": "rare",
+      "rank": 2,
+      "minimum": 8,
+      "children": [
+        "A/rare/3.2.1"
+      ],
+      "parent": "A/rare/1",
+      "owner": null,
+      "hp": 85,
+      "attack": 28,
+      "period": 2.5,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": "engineer",
+      "skills": [
+        "timed_keg"
+      ],
+      "primary": "timed_keg",
+      "signature": "chain",
+      "slots": 3
+    },
+    "A/rare/3.1.1": {
+      "code": "A/rare/3.1.1",
+      "name": "Cannoneer",
+      "family": "A/rare",
+      "symbol": "A",
+      "grade": "rare",
+      "rank": 3,
+      "minimum": 18,
+      "children": [],
+      "parent": "A/rare/2.1",
+      "owner": "A05",
+      "hp": 125,
+      "attack": 52,
+      "period": 1.25,
+      "reach": 160,
+      "speed": 45,
+      "role": "archer",
+      "faction": "outlaw",
+      "skills": [
+        "shatter_cannon"
+      ],
+      "primary": "shatter_cannon",
+      "signature": "chain",
+      "slots": 3
+    },
+    "A/rare/3.2.1": {
+      "code": "A/rare/3.2.1",
+      "name": "Demolitionist",
+      "family": "A/rare",
+      "symbol": "A",
+      "grade": "rare",
+      "rank": 3,
+      "minimum": 18,
+      "children": [],
+      "parent": "A/rare/2.2",
+      "owner": "A06",
+      "hp": 115,
+      "attack": 36,
+      "period": 2.2222222222222223,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": "engineer",
+      "skills": [
+        "concussion_bomb"
+      ],
+      "primary": "concussion_bomb",
+      "signature": "chain",
+      "slots": 3
+    },
+    "D/advanced/1": {
+      "code": "D/advanced/1",
+      "name": "Druid",
+      "family": "D/advanced",
+      "symbol": "D",
+      "grade": "advanced",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "D/advanced/2.1",
+        "D/advanced/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 160,
+      "attack": 34,
+      "period": 0.7692307692307692,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "lifesteal",
+      "slots": 2
+    },
+    "D/advanced/2.1": {
+      "code": "D/advanced/2.1",
+      "name": "Ent",
+      "family": "D/advanced",
+      "symbol": "D",
+      "grade": "advanced",
+      "rank": 2,
+      "minimum": 6,
+      "children": [
+        "D/advanced/3.1.1"
+      ],
+      "parent": "D/advanced/1",
+      "owner": null,
+      "hp": 300,
+      "attack": 48,
+      "period": 0.9090909090909091,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "forest",
+      "skills": [
+        "life_sap"
+      ],
+      "primary": "life_sap",
+      "signature": "lifesteal",
+      "slots": 2
+    },
+    "D/advanced/2.2": {
+      "code": "D/advanced/2.2",
+      "name": "Victor",
+      "family": "D/advanced",
+      "symbol": "D",
+      "grade": "advanced",
+      "rank": 2,
+      "minimum": 6,
+      "children": [
+        "D/advanced/3.2.1"
+      ],
+      "parent": "D/advanced/1",
+      "owner": null,
+      "hp": 180,
+      "attack": 40,
+      "period": 0.8333333333333334,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "engineer",
+      "skills": [
+        "volt_saw"
+      ],
+      "primary": "volt_saw",
+      "signature": "lifesteal",
+      "slots": 2
+    },
+    "D/advanced/3.1.1": {
+      "code": "D/advanced/3.1.1",
+      "name": "Ent Lord",
+      "family": "D/advanced",
+      "symbol": "D",
+      "grade": "advanced",
+      "rank": 3,
+      "minimum": 14,
+      "children": [],
+      "parent": "D/advanced/2.1",
+      "owner": "D03",
+      "hp": 480,
+      "attack": 58,
+      "period": 0.9090909090909091,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "forest",
+      "skills": [
+        "root_drain"
+      ],
+      "primary": "root_drain",
+      "signature": "lifesteal",
+      "slots": 2
+    },
+    "D/advanced/3.2.1": {
+      "code": "D/advanced/3.2.1",
+      "name": "Frankenstein",
+      "family": "D/advanced",
+      "symbol": "D",
+      "grade": "advanced",
+      "rank": 3,
+      "minimum": 14,
+      "children": [],
+      "parent": "D/advanced/2.2",
+      "owner": "D04",
+      "hp": 280,
+      "attack": 65,
+      "period": 0.8333333333333334,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "engineer",
+      "skills": [
+        "overload_discharge"
+      ],
+      "primary": "overload_discharge",
+      "signature": "lifesteal",
+      "slots": 2
+    },
+    "D/legendary/1": {
+      "code": "D/legendary/1",
+      "name": "Shade",
+      "family": "D/legendary",
+      "symbol": "D",
+      "grade": "legendary",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "D/legendary/2.1",
+        "D/legendary/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 250,
+      "attack": 54,
+      "period": 0.7692307692307692,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "shadow_clone",
+      "slots": 4
+    },
+    "D/legendary/2.1": {
+      "code": "D/legendary/2.1",
+      "name": "Specter",
+      "family": "D/legendary",
+      "symbol": "D",
+      "grade": "legendary",
+      "rank": 2,
+      "minimum": 10,
+      "children": [
+        "D/legendary/3.1.1"
+      ],
+      "parent": "D/legendary/1",
+      "owner": null,
+      "hp": 430,
+      "attack": 86,
+      "period": 1.1111111111111112,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "abyss",
+      "skills": [
+        "shrink_ray"
+      ],
+      "primary": "shrink_ray",
+      "signature": "shadow_clone",
+      "slots": 4
+    },
+    "D/legendary/2.2": {
+      "code": "D/legendary/2.2",
+      "name": "Reaper",
+      "family": "D/legendary",
+      "symbol": "D",
+      "grade": "legendary",
+      "rank": 2,
+      "minimum": 10,
+      "children": [
+        "D/legendary/3.2.1"
+      ],
+      "parent": "D/legendary/1",
+      "owner": null,
+      "hp": 300,
+      "attack": 90,
+      "period": 0.9090909090909091,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "undead",
+      "skills": [
+        "reapers_dance"
+      ],
+      "primary": "reapers_dance",
+      "signature": "shadow_clone",
+      "slots": 4
+    },
+    "D/legendary/3.1.1": {
+      "code": "D/legendary/3.1.1",
+      "name": "Titan",
+      "family": "D/legendary",
+      "symbol": "D",
+      "grade": "legendary",
+      "rank": 3,
+      "minimum": 20,
+      "children": [],
+      "parent": "D/legendary/2.1",
+      "owner": "D07",
+      "hp": 650,
+      "attack": 124,
+      "period": 1.25,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "abyss",
+      "skills": [
+        "titans_gaze"
+      ],
+      "primary": "titans_gaze",
+      "signature": "shadow_clone",
+      "slots": 4
+    },
+    "D/legendary/3.2.1": {
+      "code": "D/legendary/3.2.1",
+      "name": "Soul Reaper",
+      "family": "D/legendary",
+      "symbol": "D",
+      "grade": "legendary",
+      "rank": 3,
+      "minimum": 20,
+      "children": [],
+      "parent": "D/legendary/2.2",
+      "owner": "D08",
+      "hp": 430,
+      "attack": 128,
+      "period": 0.9090909090909091,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "undead",
+      "skills": [
+        "soul_severance"
+      ],
+      "primary": "soul_severance",
+      "signature": "shadow_clone",
+      "slots": 4
+    },
+    "D/normal/1": {
+      "code": "D/normal/1",
+      "name": "Duelist",
+      "family": "D/normal",
+      "symbol": "D",
+      "grade": "normal",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "D/normal/2.1",
+        "D/normal/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 120,
+      "attack": 23,
+      "period": 0.8333333333333334,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "relentless",
+      "slots": 1
+    },
+    "D/normal/2.1": {
+      "code": "D/normal/2.1",
+      "name": "Emperor",
+      "family": "D/normal",
+      "symbol": "D",
+      "grade": "normal",
+      "rank": 2,
+      "minimum": 5,
+      "children": [
+        "D/normal/3.1.1"
+      ],
+      "parent": "D/normal/1",
+      "owner": null,
+      "hp": 180,
+      "attack": 34,
+      "period": 0.8,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "empire",
+      "skills": [
+        "blood_surge"
+      ],
+      "primary": "blood_surge",
+      "signature": "relentless",
+      "slots": 1
+    },
+    "D/normal/2.2": {
+      "code": "D/normal/2.2",
+      "name": "Veteran",
+      "family": "D/normal",
+      "symbol": "D",
+      "grade": "normal",
+      "rank": 2,
+      "minimum": 5,
+      "children": [
+        "D/normal/3.2.1"
+      ],
+      "parent": "D/normal/1",
+      "owner": null,
+      "hp": 210,
+      "attack": 30,
+      "period": 0.8333333333333334,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "outlaw",
+      "skills": [
+        "piercing_thrust"
+      ],
+      "primary": "piercing_thrust",
+      "signature": "relentless",
+      "slots": 1
+    },
+    "D/normal/3.1.1": {
+      "code": "D/normal/3.1.1",
+      "name": "Sword Emperor",
+      "family": "D/normal",
+      "symbol": "D",
+      "grade": "normal",
+      "rank": 3,
+      "minimum": 12,
+      "children": [],
+      "parent": "D/normal/2.1",
+      "owner": "D01",
+      "hp": 260,
+      "attack": 44,
+      "period": 0.7142857142857143,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "empire",
+      "skills": [
+        "emperors_roar"
+      ],
+      "primary": "emperors_roar",
+      "signature": "relentless",
+      "slots": 1
+    },
+    "D/normal/3.2.1": {
+      "code": "D/normal/3.2.1",
+      "name": "General",
+      "family": "D/normal",
+      "symbol": "D",
+      "grade": "normal",
+      "rank": 3,
+      "minimum": 12,
+      "children": [],
+      "parent": "D/normal/2.2",
+      "owner": "D02",
+      "hp": 360,
+      "attack": 40,
+      "period": 0.8333333333333334,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "outlaw",
+      "skills": [
+        "earth_crush"
+      ],
+      "primary": "earth_crush",
+      "signature": "relentless",
+      "slots": 1
+    },
+    "D/prism/1": {
+      "code": "D/prism/1",
+      "name": "Angel",
+      "family": "D/prism",
+      "symbol": "D",
+      "grade": "prism",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "D/prism/2.1",
+        "D/prism/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 320,
+      "attack": 66,
+      "period": 0.7692307692307692,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "overlord",
+      "slots": 5
+    },
+    "D/prism/2.1": {
+      "code": "D/prism/2.1",
+      "name": "Archangel",
+      "family": "D/prism",
+      "symbol": "D",
+      "grade": "prism",
+      "rank": 2,
+      "minimum": 16,
+      "children": [
+        "D/prism/3.1.1"
+      ],
+      "parent": "D/prism/1",
+      "owner": null,
+      "hp": 460,
+      "attack": 92,
+      "period": 0.8333333333333334,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "celestial",
+      "skills": [
+        "heavens_judgment"
+      ],
+      "primary": "heavens_judgment",
+      "signature": "overlord",
+      "slots": 5
+    },
+    "D/prism/2.2": {
+      "code": "D/prism/2.2",
+      "name": "Fallen Angel",
+      "family": "D/prism",
+      "symbol": "D",
+      "grade": "prism",
+      "rank": 2,
+      "minimum": 16,
+      "children": [
+        "D/prism/3.2.1"
+      ],
+      "parent": "D/prism/1",
+      "owner": null,
+      "hp": 350,
+      "attack": 72,
+      "period": 1,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "abyss",
+      "skills": [
+        "rupturing_descent"
+      ],
+      "primary": "rupturing_descent",
+      "signature": "overlord",
+      "slots": 5
+    },
+    "D/prism/3.1.1": {
+      "code": "D/prism/3.1.1",
+      "name": "Dominion",
+      "family": "D/prism",
+      "symbol": "D",
+      "grade": "prism",
+      "rank": 3,
+      "minimum": 28,
+      "children": [],
+      "parent": "D/prism/2.1",
+      "owner": "D09",
+      "hp": 700,
+      "attack": 124,
+      "period": 0.8333333333333334,
+      "reach": 65,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "celestial",
+      "skills": [
+        "absolute_judgment"
+      ],
+      "primary": "absolute_judgment",
+      "signature": "overlord",
+      "slots": 5
+    },
+    "D/prism/3.2.1": {
+      "code": "D/prism/3.2.1",
+      "name": "Angel of Ruin",
+      "family": "D/prism",
+      "symbol": "D",
+      "grade": "prism",
+      "rank": 3,
+      "minimum": 28,
+      "children": [],
+      "parent": "D/prism/2.2",
+      "owner": "D10",
+      "hp": 560,
+      "attack": 108,
+      "period": 1.1111111111111112,
+      "reach": 65,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "abyss",
+      "skills": [
+        "doom_resonance"
+      ],
+      "primary": "doom_resonance",
+      "signature": "overlord",
+      "slots": 5
+    },
+    "D/rare/1": {
+      "code": "D/rare/1",
+      "name": "Guardian",
+      "family": "D/rare",
+      "symbol": "D",
+      "grade": "rare",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "D/rare/2.1",
+        "D/rare/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 220,
+      "attack": 46,
+      "period": 0.7692307692307692,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "execute",
+      "slots": 3
+    },
+    "D/rare/2.1": {
+      "code": "D/rare/2.1",
+      "name": "Paladin",
+      "family": "D/rare",
+      "symbol": "D",
+      "grade": "rare",
+      "rank": 2,
+      "minimum": 8,
+      "children": [
+        "D/rare/3.1.1"
+      ],
+      "parent": "D/rare/1",
+      "owner": null,
+      "hp": 340,
+      "attack": 60,
+      "period": 0.9090909090909091,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "holy",
+      "skills": [
+        "condemning_strike"
+      ],
+      "primary": "condemning_strike",
+      "signature": "execute",
+      "slots": 3
+    },
+    "D/rare/2.2": {
+      "code": "D/rare/2.2",
+      "name": "Frostblade",
+      "family": "D/rare",
+      "symbol": "D",
+      "grade": "rare",
+      "rank": 2,
+      "minimum": 8,
+      "children": [
+        "D/rare/3.2.1"
+      ],
+      "parent": "D/rare/1",
+      "owner": null,
+      "hp": 260,
+      "attack": 54,
+      "period": 0.7142857142857143,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "arcane",
+      "skills": [
+        "frost_spike"
+      ],
+      "primary": "frost_spike",
+      "signature": "execute",
+      "slots": 3
+    },
+    "D/rare/3.1.1": {
+      "code": "D/rare/3.1.1",
+      "name": "Arbiter",
+      "family": "D/rare",
+      "symbol": "D",
+      "grade": "rare",
+      "rank": 3,
+      "minimum": 18,
+      "children": [],
+      "parent": "D/rare/2.1",
+      "owner": "D05",
+      "hp": 520,
+      "attack": 84,
+      "period": 0.9090909090909091,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "holy",
+      "skills": [
+        "judgments_radiance"
+      ],
+      "primary": "judgments_radiance",
+      "signature": "execute",
+      "slots": 3
+    },
+    "D/rare/3.2.1": {
+      "code": "D/rare/3.2.1",
+      "name": "Frost Empress",
+      "family": "D/rare",
+      "symbol": "D",
+      "grade": "rare",
+      "rank": 3,
+      "minimum": 18,
+      "children": [],
+      "parent": "D/rare/2.2",
+      "owner": "D06",
+      "hp": 360,
+      "attack": 74,
+      "period": 0.7142857142857143,
+      "reach": 60,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "arcane",
+      "skills": [
+        "glacial_shatter"
+      ],
+      "primary": "glacial_shatter",
+      "signature": "execute",
+      "slots": 3
+    },
+    "H/advanced/1": {
+      "code": "H/advanced/1",
+      "name": "Iron Cavalry",
+      "family": "H/advanced",
+      "symbol": "H",
+      "grade": "advanced",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "H/advanced/2.1",
+        "H/advanced/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 125,
+      "attack": 25,
+      "period": 0.819672131147541,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "block",
+      "slots": 2
+    },
+    "H/advanced/2.1": {
+      "code": "H/advanced/2.1",
+      "name": "Elf Cavalry",
+      "family": "H/advanced",
+      "symbol": "H",
+      "grade": "advanced",
+      "rank": 2,
+      "minimum": 6,
+      "children": [
+        "H/advanced/3.1.1"
+      ],
+      "parent": "H/advanced/1",
+      "owner": null,
+      "hp": 190,
+      "attack": 30,
+      "period": 0.7142857142857143,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": "forest",
+      "skills": [
+        "assault_guard"
+      ],
+      "primary": "assault_guard",
+      "signature": "block",
+      "slots": 2
+    },
+    "H/advanced/2.2": {
+      "code": "H/advanced/2.2",
+      "name": "Savage Cavalry",
+      "family": "H/advanced",
+      "symbol": "H",
+      "grade": "advanced",
+      "rank": 2,
+      "minimum": 6,
+      "children": [
+        "H/advanced/3.2.1"
+      ],
+      "parent": "H/advanced/1",
+      "owner": null,
+      "hp": 150,
+      "attack": 50,
+      "period": 0.8695652173913044,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": "tribe",
+      "skills": [
+        "assault_strike"
+      ],
+      "primary": "assault_strike",
+      "signature": "block",
+      "slots": 2
+    },
+    "H/advanced/3.1.1": {
+      "code": "H/advanced/3.1.1",
+      "name": "High Elf Cavalry",
+      "family": "H/advanced",
+      "symbol": "H",
+      "grade": "advanced",
+      "rank": 3,
+      "minimum": 14,
+      "children": [],
+      "parent": "H/advanced/2.1",
+      "owner": "H03",
+      "hp": 340,
+      "attack": 38,
+      "period": 0.6666666666666666,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": "forest",
+      "skills": [
+        "assault_barrier"
+      ],
+      "primary": "assault_barrier",
+      "signature": "block",
+      "slots": 2
+    },
+    "H/advanced/3.2.1": {
+      "code": "H/advanced/3.2.1",
+      "name": "Raging Cavalry",
+      "family": "H/advanced",
+      "symbol": "H",
+      "grade": "advanced",
+      "rank": 3,
+      "minimum": 14,
+      "children": [],
+      "parent": "H/advanced/2.2",
+      "owner": "H04",
+      "hp": 220,
+      "attack": 75,
+      "period": 0.8333333333333334,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": "tribe",
+      "skills": [
+        "frenzied_assault"
+      ],
+      "primary": "frenzied_assault",
+      "signature": "block",
+      "slots": 2
+    },
+    "H/legendary/1": {
+      "code": "H/legendary/1",
+      "name": "Dread Cavalry",
+      "family": "H/legendary",
+      "symbol": "H",
+      "grade": "legendary",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "H/legendary/2.1",
+        "H/legendary/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 220,
+      "attack": 46,
+      "period": 0.8333333333333334,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "revival",
+      "slots": 4
+    },
+    "H/legendary/2.1": {
+      "code": "H/legendary/2.1",
+      "name": "Nightmare",
+      "family": "H/legendary",
+      "symbol": "H",
+      "grade": "legendary",
+      "rank": 2,
+      "minimum": 10,
+      "children": [
+        "H/legendary/3.1.1"
+      ],
+      "parent": "H/legendary/1",
+      "owner": null,
+      "hp": 300,
+      "attack": 72,
+      "period": 0.9090909090909091,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": "undead",
+      "skills": [
+        "nightmare_flurry"
+      ],
+      "primary": "nightmare_flurry",
+      "signature": "revival",
+      "slots": 4
+    },
+    "H/legendary/2.2": {
+      "code": "H/legendary/2.2",
+      "name": "Moon Priestess",
+      "family": "H/legendary",
+      "symbol": "H",
+      "grade": "legendary",
+      "rank": 2,
+      "minimum": 10,
+      "children": [
+        "H/legendary/3.2.1"
+      ],
+      "parent": "H/legendary/1",
+      "owner": null,
+      "hp": 230,
+      "attack": 50,
+      "period": 0.8333333333333334,
+      "reach": 150,
+      "speed": 70,
+      "role": "archer",
+      "faction": "celestial",
+      "skills": [
+        "moonlit_memory"
+      ],
+      "primary": "moonlit_memory",
+      "signature": "revival",
+      "slots": 4
+    },
+    "H/legendary/3.1.1": {
+      "code": "H/legendary/3.1.1",
+      "name": "Apocalypse",
+      "family": "H/legendary",
+      "symbol": "H",
+      "grade": "legendary",
+      "rank": 3,
+      "minimum": 20,
+      "children": [],
+      "parent": "H/legendary/2.1",
+      "owner": "H07",
+      "hp": 430,
+      "attack": 104,
+      "period": 0.9090909090909091,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": "undead",
+      "skills": [
+        "cataclysm_flurry"
+      ],
+      "primary": "cataclysm_flurry",
+      "signature": "revival",
+      "slots": 4
+    },
+    "H/legendary/3.2.1": {
+      "code": "H/legendary/3.2.1",
+      "name": "Crescent Queen",
+      "family": "H/legendary",
+      "symbol": "H",
+      "grade": "legendary",
+      "rank": 3,
+      "minimum": 20,
+      "children": [],
+      "parent": "H/legendary/2.2",
+      "owner": "H08",
+      "hp": 320,
+      "attack": 70,
+      "period": 0.7692307692307692,
+      "reach": 160,
+      "speed": 70,
+      "role": "archer",
+      "faction": "celestial",
+      "skills": [
+        "crescent_requital"
+      ],
+      "primary": "crescent_requital",
+      "signature": "revival",
+      "slots": 4
+    },
+    "H/normal/1": {
+      "code": "H/normal/1",
+      "name": "Cavalry",
+      "family": "H/normal",
+      "symbol": "H",
+      "grade": "normal",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "H/normal/2.1",
+        "H/normal/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 90,
+      "attack": 17,
+      "period": 0.8810572687224669,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "overdrive",
+      "slots": 1
+    },
+    "H/normal/2.1": {
+      "code": "H/normal/2.1",
+      "name": "Charger",
+      "family": "H/normal",
+      "symbol": "H",
+      "grade": "normal",
+      "rank": 2,
+      "minimum": 5,
+      "children": [
+        "H/normal/3.1.1"
+      ],
+      "parent": "H/normal/1",
+      "owner": null,
+      "hp": 150,
+      "attack": 28,
+      "period": 0.8333333333333334,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": "empire",
+      "skills": [
+        "ground_slam"
+      ],
+      "primary": "ground_slam",
+      "signature": "overdrive",
+      "slots": 1
+    },
+    "H/normal/2.2": {
+      "code": "H/normal/2.2",
+      "name": "Axe Cavalry",
+      "family": "H/normal",
+      "symbol": "H",
+      "grade": "normal",
+      "rank": 2,
+      "minimum": 5,
+      "children": [
+        "H/normal/3.2.1"
+      ],
+      "parent": "H/normal/1",
+      "owner": null,
+      "hp": 110,
+      "attack": 38,
+      "period": 0.8333333333333334,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": "outlaw",
+      "skills": [
+        "blood_price"
+      ],
+      "primary": "blood_price",
+      "signature": "overdrive",
+      "slots": 1
+    },
+    "H/normal/3.1.1": {
+      "code": "H/normal/3.1.1",
+      "name": "Heavy Cavalry",
+      "family": "H/normal",
+      "symbol": "H",
+      "grade": "normal",
+      "rank": 3,
+      "minimum": 12,
+      "children": [],
+      "parent": "H/normal/2.1",
+      "owner": "H01",
+      "hp": 320,
+      "attack": 34,
+      "period": 0.9090909090909091,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": "empire",
+      "skills": [
+        "crushing_slam"
+      ],
+      "primary": "crushing_slam",
+      "signature": "overdrive",
+      "slots": 1
+    },
+    "H/normal/3.2.1": {
+      "code": "H/normal/3.2.1",
+      "name": "Outlaw Cavalry",
+      "family": "H/normal",
+      "symbol": "H",
+      "grade": "normal",
+      "rank": 3,
+      "minimum": 12,
+      "children": [],
+      "parent": "H/normal/2.2",
+      "owner": "H02",
+      "hp": 180,
+      "attack": 58,
+      "period": 0.8333333333333334,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": "outlaw",
+      "skills": [
+        "blood_rampage"
+      ],
+      "primary": "blood_rampage",
+      "signature": "overdrive",
+      "slots": 1
+    },
+    "H/prism/1": {
+      "code": "H/prism/1",
+      "name": "Beast Cavalry",
+      "family": "H/prism",
+      "symbol": "H",
+      "grade": "prism",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "H/prism/2.1",
+        "H/prism/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 280,
+      "attack": 54,
+      "period": 0.7692307692307692,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "ruin",
+      "slots": 5
+    },
+    "H/prism/2.1": {
+      "code": "H/prism/2.1",
+      "name": "Sylvan",
+      "family": "H/prism",
+      "symbol": "H",
+      "grade": "prism",
+      "rank": 2,
+      "minimum": 16,
+      "children": [
+        "H/prism/3.1.1"
+      ],
+      "parent": "H/prism/1",
+      "owner": null,
+      "hp": 420,
+      "attack": 66,
+      "period": 0.8333333333333334,
+      "reach": 55,
+      "speed": 65,
+      "role": "warrior",
+      "faction": "forest",
+      "skills": [
+        "bramble_prison"
+      ],
+      "primary": "bramble_prison",
+      "signature": "ruin",
+      "slots": 5
+    },
+    "H/prism/2.2": {
+      "code": "H/prism/2.2",
+      "name": "Phase",
+      "family": "H/prism",
+      "symbol": "H",
+      "grade": "prism",
+      "rank": 2,
+      "minimum": 16,
+      "children": [
+        "H/prism/3.2.1"
+      ],
+      "parent": "H/prism/1",
+      "owner": null,
+      "hp": 320,
+      "attack": 78,
+      "period": 0.7142857142857143,
+      "reach": 55,
+      "speed": 75,
+      "role": "warrior",
+      "faction": "arcane",
+      "skills": [
+        "dimensional_duel"
+      ],
+      "primary": "dimensional_duel",
+      "signature": "ruin",
+      "slots": 5
+    },
+    "H/prism/3.1.1": {
+      "code": "H/prism/3.1.1",
+      "name": "Wildheart",
+      "family": "H/prism",
+      "symbol": "H",
+      "grade": "prism",
+      "rank": 3,
+      "minimum": 28,
+      "children": [],
+      "parent": "H/prism/2.1",
+      "owner": "H09",
+      "hp": 680,
+      "attack": 94,
+      "period": 0.8333333333333334,
+      "reach": 60,
+      "speed": 65,
+      "role": "warrior",
+      "faction": "forest",
+      "skills": [
+        "elderwood_prison"
+      ],
+      "primary": "elderwood_prison",
+      "signature": "ruin",
+      "slots": 5
+    },
+    "H/prism/3.2.1": {
+      "code": "H/prism/3.2.1",
+      "name": "Chrono Walker",
+      "family": "H/prism",
+      "symbol": "H",
+      "grade": "prism",
+      "rank": 3,
+      "minimum": 28,
+      "children": [],
+      "parent": "H/prism/2.2",
+      "owner": "H10",
+      "hp": 440,
+      "attack": 108,
+      "period": 0.7142857142857143,
+      "reach": 60,
+      "speed": 75,
+      "role": "warrior",
+      "faction": "arcane",
+      "skills": [
+        "temporal_assault"
+      ],
+      "primary": "temporal_assault",
+      "signature": "ruin",
+      "slots": 5
+    },
+    "H/rare/1": {
+      "code": "H/rare/1",
+      "name": "Light Cavalry",
+      "family": "H/rare",
+      "symbol": "H",
+      "grade": "rare",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "H/rare/2.1",
+        "H/rare/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 170,
+      "attack": 32,
+      "period": 0.8333333333333334,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "enlarge",
+      "slots": 3
+    },
+    "H/rare/2.1": {
+      "code": "H/rare/2.1",
+      "name": "Steppe Cavalry",
+      "family": "H/rare",
+      "symbol": "H",
+      "grade": "rare",
+      "rank": 2,
+      "minimum": 8,
+      "children": [
+        "H/rare/3.1.1"
+      ],
+      "parent": "H/rare/1",
+      "owner": null,
+      "hp": 210,
+      "attack": 48,
+      "period": 1.4285714285714286,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": "tribe",
+      "skills": [
+        "call_of_the_plains"
+      ],
+      "primary": "call_of_the_plains",
+      "signature": "enlarge",
+      "slots": 3
+    },
+    "H/rare/2.2": {
+      "code": "H/rare/2.2",
+      "name": "Hussar",
+      "family": "H/rare",
+      "symbol": "H",
+      "grade": "rare",
+      "rank": 2,
+      "minimum": 8,
+      "children": [
+        "H/rare/3.2.1"
+      ],
+      "parent": "H/rare/1",
+      "owner": null,
+      "hp": 260,
+      "attack": 34,
+      "period": 0.7142857142857143,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": "empire",
+      "skills": [
+        "victory_signal"
+      ],
+      "primary": "victory_signal",
+      "signature": "enlarge",
+      "slots": 3
+    },
+    "H/rare/3.1.1": {
+      "code": "H/rare/3.1.1",
+      "name": "Centaur",
+      "family": "H/rare",
+      "symbol": "H",
+      "grade": "rare",
+      "rank": 3,
+      "minimum": 18,
+      "children": [],
+      "parent": "H/rare/2.1",
+      "owner": "H05",
+      "hp": 300,
+      "attack": 68,
+      "period": 1.25,
+      "reach": 60,
+      "speed": 70,
+      "role": "warrior",
+      "faction": "tribe",
+      "skills": [
+        "wild_stampede"
+      ],
+      "primary": "wild_stampede",
+      "signature": "enlarge",
+      "slots": 3
+    },
+    "H/rare/3.2.1": {
+      "code": "H/rare/3.2.1",
+      "name": "Winged Hussar",
+      "family": "H/rare",
+      "symbol": "H",
+      "grade": "rare",
+      "rank": 3,
+      "minimum": 18,
+      "children": [],
+      "parent": "H/rare/2.2",
+      "owner": "H06",
+      "hp": 400,
+      "attack": 44,
+      "period": 0.7142857142857143,
+      "reach": 55,
+      "speed": 70,
+      "role": "warrior",
+      "faction": "empire",
+      "skills": [
+        "wings_of_victory"
+      ],
+      "primary": "wings_of_victory",
+      "signature": "enlarge",
+      "slots": 3
+    },
+    "Joker/special/1": {
+      "code": "Joker/special/1",
+      "name": "Jester",
+      "family": "Joker/special",
+      "symbol": "Joker",
+      "grade": "special",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "Joker/special/2.1",
+        "Joker/special/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 90,
+      "attack": 32,
+      "period": 1,
+      "reach": 140,
+      "speed": 55,
+      "role": "archer",
+      "faction": null,
+      "skills": [
+        "two_faced_card"
+      ],
+      "primary": "two_faced_card",
+      "signature": "shrink",
+      "slots": 3
+    },
+    "Joker/special/2.1": {
+      "code": "Joker/special/2.1",
+      "name": "Trickster",
+      "family": "Joker/special",
+      "symbol": "Joker",
+      "grade": "special",
+      "rank": 2,
+      "minimum": 8,
+      "children": [
+        "Joker/special/3.1.1"
+      ],
+      "parent": "Joker/special/1",
+      "owner": null,
+      "hp": 125,
+      "attack": 42,
+      "period": 1.0526315789473684,
+      "reach": 145,
+      "speed": 55,
+      "role": "archer",
+      "faction": null,
+      "skills": [
+        "charm",
+        "two_faced_card"
+      ],
+      "primary": "charm",
+      "signature": "shrink",
+      "slots": 3
+    },
+    "Joker/special/2.2": {
+      "code": "Joker/special/2.2",
+      "name": "Ferret Tamer",
+      "family": "Joker/special",
+      "symbol": "Joker",
+      "grade": "special",
+      "rank": 2,
+      "minimum": 8,
+      "children": [
+        "Joker/special/3.2.1"
+      ],
+      "parent": "Joker/special/1",
+      "owner": null,
+      "hp": 155,
+      "attack": 34,
+      "period": 1,
+      "reach": 140,
+      "speed": 55,
+      "role": "archer",
+      "faction": null,
+      "skills": [
+        "ferret_courier",
+        "two_faced_card"
+      ],
+      "primary": "ferret_courier",
+      "signature": "shrink",
+      "slots": 3
+    },
+    "Joker/special/3.1.1": {
+      "code": "Joker/special/3.1.1",
+      "name": "Illusionist",
+      "family": "Joker/special",
+      "symbol": "Joker",
+      "grade": "special",
+      "rank": 3,
+      "minimum": 18,
+      "children": [],
+      "parent": "Joker/special/2.1",
+      "owner": "J01",
+      "hp": 210,
+      "attack": 66,
+      "period": 1.0526315789473684,
+      "reach": 150,
+      "speed": 55,
+      "role": "archer",
+      "faction": null,
+      "skills": [
+        "mass_charm",
+        "two_faced_card"
+      ],
+      "primary": "mass_charm",
+      "signature": "shrink",
+      "slots": 3
+    },
+    "Joker/special/3.2.1": {
+      "code": "Joker/special/3.2.1",
+      "name": "Ringmaster",
+      "family": "Joker/special",
+      "symbol": "Joker",
+      "grade": "special",
+      "rank": 3,
+      "minimum": 18,
+      "children": [],
+      "parent": "Joker/special/2.2",
+      "owner": "J02",
+      "hp": 275,
+      "attack": 50,
+      "period": 1,
+      "reach": 140,
+      "speed": 55,
+      "role": "archer",
+      "faction": null,
+      "skills": [
+        "ferret_express",
+        "two_faced_card"
+      ],
+      "primary": "ferret_express",
+      "signature": "shrink",
+      "slots": 3
+    },
+    "M/advanced/1": {
+      "code": "M/advanced/1",
+      "name": "Sorcerer",
+      "family": "M/advanced",
+      "symbol": "M",
+      "grade": "advanced",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "M/advanced/2.1",
+        "M/advanced/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 80,
+      "attack": 25,
+      "period": 0.8333333333333334,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "poison",
+      "slots": 2
+    },
+    "M/advanced/2.1": {
+      "code": "M/advanced/2.1",
+      "name": "Elf Mage",
+      "family": "M/advanced",
+      "symbol": "M",
+      "grade": "advanced",
+      "rank": 2,
+      "minimum": 6,
+      "children": [
+        "M/advanced/3.1.1"
+      ],
+      "parent": "M/advanced/1",
+      "owner": null,
+      "hp": 100,
+      "attack": 30,
+      "period": 0.7407407407407407,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": "forest",
+      "skills": [
+        "binding_bolt"
+      ],
+      "primary": "binding_bolt",
+      "signature": "poison",
+      "slots": 2
+    },
+    "M/advanced/2.2": {
+      "code": "M/advanced/2.2",
+      "name": "Wild Mage",
+      "family": "M/advanced",
+      "symbol": "M",
+      "grade": "advanced",
+      "rank": 2,
+      "minimum": 6,
+      "children": [
+        "M/advanced/3.2.1"
+      ],
+      "parent": "M/advanced/1",
+      "owner": null,
+      "hp": 130,
+      "attack": 42,
+      "period": 1,
+      "reach": 50,
+      "speed": 45,
+      "role": "archer",
+      "faction": "tribe",
+      "skills": [
+        "savage_tusk"
+      ],
+      "primary": "savage_tusk",
+      "signature": "poison",
+      "slots": 2
+    },
+    "M/advanced/3.1.1": {
+      "code": "M/advanced/3.1.1",
+      "name": "Elf Sage",
+      "family": "M/advanced",
+      "symbol": "M",
+      "grade": "advanced",
+      "rank": 3,
+      "minimum": 14,
+      "children": [],
+      "parent": "M/advanced/2.1",
+      "owner": "M03",
+      "hp": 150,
+      "attack": 40,
+      "period": 0.625,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": "forest",
+      "skills": [
+        "binding_circle"
+      ],
+      "primary": "binding_circle",
+      "signature": "poison",
+      "slots": 2
+    },
+    "M/advanced/3.2.1": {
+      "code": "M/advanced/3.2.1",
+      "name": "Primitive Mage",
+      "family": "M/advanced",
+      "symbol": "M",
+      "grade": "advanced",
+      "rank": 3,
+      "minimum": 14,
+      "children": [],
+      "parent": "M/advanced/2.2",
+      "owner": "M04",
+      "hp": 230,
+      "attack": 75,
+      "period": 1.1111111111111112,
+      "reach": 50,
+      "speed": 45,
+      "role": "archer",
+      "faction": "tribe",
+      "skills": [
+        "mountain_roar"
+      ],
+      "primary": "mountain_roar",
+      "signature": "poison",
+      "slots": 2
+    },
+    "M/legendary/1": {
+      "code": "M/legendary/1",
+      "name": "Bone Mage",
+      "family": "M/legendary",
+      "symbol": "M",
+      "grade": "legendary",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "M/legendary/2.1",
+        "M/legendary/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 125,
+      "attack": 46,
+      "period": 0.8333333333333334,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "meteor",
+      "slots": 4
+    },
+    "M/legendary/2.1": {
+      "code": "M/legendary/2.1",
+      "name": "Abyss Mage",
+      "family": "M/legendary",
+      "symbol": "M",
+      "grade": "legendary",
+      "rank": 2,
+      "minimum": 10,
+      "children": [
+        "M/legendary/3.1.1"
+      ],
+      "parent": "M/legendary/1",
+      "owner": null,
+      "hp": 150,
+      "attack": 72,
+      "period": 1.1111111111111112,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": "abyss",
+      "skills": [
+        "abyssal_ray"
+      ],
+      "primary": "abyssal_ray",
+      "signature": "meteor",
+      "slots": 4
+    },
+    "M/legendary/2.2": {
+      "code": "M/legendary/2.2",
+      "name": "Dark Mage",
+      "family": "M/legendary",
+      "symbol": "M",
+      "grade": "legendary",
+      "rank": 2,
+      "minimum": 10,
+      "children": [
+        "M/legendary/3.2.1"
+      ],
+      "parent": "M/legendary/1",
+      "owner": null,
+      "hp": 175,
+      "attack": 48,
+      "period": 0.8333333333333334,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": "undead",
+      "skills": [
+        "life_siphon"
+      ],
+      "primary": "life_siphon",
+      "signature": "meteor",
+      "slots": 4
+    },
+    "M/legendary/3.1.1": {
+      "code": "M/legendary/3.1.1",
+      "name": "Archmage",
+      "family": "M/legendary",
+      "symbol": "M",
+      "grade": "legendary",
+      "rank": 3,
+      "minimum": 20,
+      "children": [],
+      "parent": "M/legendary/2.1",
+      "owner": "M07",
+      "hp": 220,
+      "attack": 110,
+      "period": 1,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": "abyss",
+      "skills": [
+        "arcane_unleashing"
+      ],
+      "primary": "arcane_unleashing",
+      "signature": "meteor",
+      "slots": 4
+    },
+    "M/legendary/3.2.1": {
+      "code": "M/legendary/3.2.1",
+      "name": "Warlock",
+      "family": "M/legendary",
+      "symbol": "M",
+      "grade": "legendary",
+      "rank": 3,
+      "minimum": 20,
+      "children": [],
+      "parent": "M/legendary/2.2",
+      "owner": "M08",
+      "hp": 245,
+      "attack": 72,
+      "period": 0.8333333333333334,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": "undead",
+      "skills": [
+        "soul_feast"
+      ],
+      "primary": "soul_feast",
+      "signature": "meteor",
+      "slots": 4
+    },
+    "M/normal/1": {
+      "code": "M/normal/1",
+      "name": "Mage",
+      "family": "M/normal",
+      "symbol": "M",
+      "grade": "normal",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "M/normal/2.1",
+        "M/normal/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 55,
+      "attack": 17,
+      "period": 0.8810572687224669,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "transfer",
+      "slots": 1
+    },
+    "M/normal/2.1": {
+      "code": "M/normal/2.1",
+      "name": "Shaman",
+      "family": "M/normal",
+      "symbol": "M",
+      "grade": "normal",
+      "rank": 2,
+      "minimum": 5,
+      "children": [
+        "M/normal/3.1.1"
+      ],
+      "parent": "M/normal/1",
+      "owner": null,
+      "hp": 80,
+      "attack": 25,
+      "period": 0.8333333333333334,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": "tribe",
+      "skills": [
+        "arcane_orb"
+      ],
+      "primary": "arcane_orb",
+      "signature": "transfer",
+      "slots": 1
+    },
+    "M/normal/2.2": {
+      "code": "M/normal/2.2",
+      "name": "Healer",
+      "family": "M/normal",
+      "symbol": "M",
+      "grade": "normal",
+      "rank": 2,
+      "minimum": 5,
+      "children": [
+        "M/normal/3.2.1"
+      ],
+      "parent": "M/normal/1",
+      "owner": null,
+      "hp": 90,
+      "attack": 18,
+      "period": 0.7692307692307692,
+      "reach": 115,
+      "speed": 45,
+      "role": "archer",
+      "faction": "holy",
+      "skills": [
+        "healing_field"
+      ],
+      "primary": "healing_field",
+      "signature": "transfer",
+      "slots": 1
+    },
+    "M/normal/3.1.1": {
+      "code": "M/normal/3.1.1",
+      "name": "Arch-Shaman",
+      "family": "M/normal",
+      "symbol": "M",
+      "grade": "normal",
+      "rank": 3,
+      "minimum": 12,
+      "children": [],
+      "parent": "M/normal/2.1",
+      "owner": "M01",
+      "hp": 140,
+      "attack": 36,
+      "period": 0.8333333333333334,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": "tribe",
+      "skills": [
+        "arcane_core"
+      ],
+      "primary": "arcane_core",
+      "signature": "transfer",
+      "slots": 1
+    },
+    "M/normal/3.2.1": {
+      "code": "M/normal/3.2.1",
+      "name": "High Priest",
+      "family": "M/normal",
+      "symbol": "M",
+      "grade": "normal",
+      "rank": 3,
+      "minimum": 12,
+      "children": [],
+      "parent": "M/normal/2.2",
+      "owner": "M02",
+      "hp": 160,
+      "attack": 30,
+      "period": 0.7692307692307692,
+      "reach": 115,
+      "speed": 45,
+      "role": "archer",
+      "faction": "holy",
+      "skills": [
+        "healing_sanctuary"
+      ],
+      "primary": "healing_sanctuary",
+      "signature": "transfer",
+      "slots": 1
+    },
+    "M/prism/1": {
+      "code": "M/prism/1",
+      "name": "Forbidden Mage",
+      "family": "M/prism",
+      "symbol": "M",
+      "grade": "prism",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "M/prism/2.1",
+        "M/prism/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 160,
+      "attack": 62,
+      "period": 0.8333333333333334,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "colossus_descent",
+      "slots": 5
+    },
+    "M/prism/2.1": {
+      "code": "M/prism/2.1",
+      "name": "Diviner",
+      "family": "M/prism",
+      "symbol": "M",
+      "grade": "prism",
+      "rank": 2,
+      "minimum": 16,
+      "children": [
+        "M/prism/3.1.1"
+      ],
+      "parent": "M/prism/1",
+      "owner": null,
+      "hp": 220,
+      "attack": 80,
+      "period": 0.8333333333333334,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": "arcane",
+      "skills": [
+        "spell_echo"
+      ],
+      "primary": "spell_echo",
+      "signature": "colossus_descent",
+      "slots": 5
+    },
+    "M/prism/2.2": {
+      "code": "M/prism/2.2",
+      "name": "Lich",
+      "family": "M/prism",
+      "symbol": "M",
+      "grade": "prism",
+      "rank": 2,
+      "minimum": 16,
+      "children": [
+        "M/prism/3.2.1"
+      ],
+      "parent": "M/prism/1",
+      "owner": null,
+      "hp": 200,
+      "attack": 68,
+      "period": 0.9090909090909091,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": "undead",
+      "skills": [
+        "call_of_the_dead"
+      ],
+      "primary": "call_of_the_dead",
+      "signature": "colossus_descent",
+      "slots": 5
+    },
+    "M/prism/3.1.1": {
+      "code": "M/prism/3.1.1",
+      "name": "Oracle",
+      "family": "M/prism",
+      "symbol": "M",
+      "grade": "prism",
+      "rank": 3,
+      "minimum": 28,
+      "children": [],
+      "parent": "M/prism/2.1",
+      "owner": "M09",
+      "hp": 320,
+      "attack": 112,
+      "period": 0.8333333333333334,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": "arcane",
+      "skills": [
+        "prophetic_mirror"
+      ],
+      "primary": "prophetic_mirror",
+      "signature": "colossus_descent",
+      "slots": 5
+    },
+    "M/prism/3.2.1": {
+      "code": "M/prism/3.2.1",
+      "name": "Lich Lord",
+      "family": "M/prism",
+      "symbol": "M",
+      "grade": "prism",
+      "rank": 3,
+      "minimum": 28,
+      "children": [],
+      "parent": "M/prism/2.2",
+      "owner": "M10",
+      "hp": 280,
+      "attack": 96,
+      "period": 0.9090909090909091,
+      "reach": 150,
+      "speed": 45,
+      "role": "archer",
+      "faction": "undead",
+      "skills": [
+        "legion_of_the_dead"
+      ],
+      "primary": "legion_of_the_dead",
+      "signature": "colossus_descent",
+      "slots": 5
+    },
+    "M/rare/1": {
+      "code": "M/rare/1",
+      "name": "Arcanist",
+      "family": "M/rare",
+      "symbol": "M",
+      "grade": "rare",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "M/rare/2.1",
+        "M/rare/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 105,
+      "attack": 36,
+      "period": 0.8333333333333334,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "chill",
+      "slots": 3
+    },
+    "M/rare/2.1": {
+      "code": "M/rare/2.1",
+      "name": "Crystal Mage",
+      "family": "M/rare",
+      "symbol": "M",
+      "grade": "rare",
+      "rank": 2,
+      "minimum": 8,
+      "children": [
+        "M/rare/3.1.1"
+      ],
+      "parent": "M/rare/1",
+      "owner": null,
+      "hp": 140,
+      "attack": 44,
+      "period": 0.8333333333333334,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": "forest",
+      "skills": [
+        "cleansing_wave"
+      ],
+      "primary": "cleansing_wave",
+      "signature": "chill",
+      "slots": 3
+    },
+    "M/rare/2.2": {
+      "code": "M/rare/2.2",
+      "name": "Flamecaller",
+      "family": "M/rare",
+      "symbol": "M",
+      "grade": "rare",
+      "rank": 2,
+      "minimum": 8,
+      "children": [
+        "M/rare/3.2.1"
+      ],
+      "parent": "M/rare/1",
+      "owner": null,
+      "hp": 125,
+      "attack": 38,
+      "period": 0.9090909090909091,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": "arcane",
+      "skills": [
+        "flame_call"
+      ],
+      "primary": "flame_call",
+      "signature": "chill",
+      "slots": 3
+    },
+    "M/rare/3.1.1": {
+      "code": "M/rare/3.1.1",
+      "name": "Undine",
+      "family": "M/rare",
+      "symbol": "M",
+      "grade": "rare",
+      "rank": 3,
+      "minimum": 18,
+      "children": [],
+      "parent": "M/rare/2.1",
+      "owner": "M05",
+      "hp": 190,
+      "attack": 58,
+      "period": 0.8,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": "forest",
+      "skills": [
+        "triple_tide"
+      ],
+      "primary": "triple_tide",
+      "signature": "chill",
+      "slots": 3
+    },
+    "M/rare/3.2.1": {
+      "code": "M/rare/3.2.1",
+      "name": "Salamander",
+      "family": "M/rare",
+      "symbol": "M",
+      "grade": "rare",
+      "rank": 3,
+      "minimum": 18,
+      "children": [],
+      "parent": "M/rare/2.2",
+      "owner": "M06",
+      "hp": 165,
+      "attack": 48,
+      "period": 0.9090909090909091,
+      "reach": 140,
+      "speed": 45,
+      "role": "archer",
+      "faction": "arcane",
+      "skills": [
+        "flame_descent"
+      ],
+      "primary": "flame_descent",
+      "signature": "chill",
+      "slots": 3
+    },
+    "S/advanced/1": {
+      "code": "S/advanced/1",
+      "name": "Infantry",
+      "family": "S/advanced",
+      "symbol": "S",
+      "grade": "advanced",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "S/advanced/2.1",
+        "S/advanced/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 90,
+      "attack": 21,
+      "period": 0.8333333333333334,
+      "reach": 55,
+      "speed": 40,
+      "role": "spear",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "knockback",
+      "slots": 2
+    },
+    "S/advanced/2.1": {
+      "code": "S/advanced/2.1",
+      "name": "Elf Infantry",
+      "family": "S/advanced",
+      "symbol": "S",
+      "grade": "advanced",
+      "rank": 2,
+      "minimum": 6,
+      "children": [
+        "S/advanced/3.1.1"
+      ],
+      "parent": "S/advanced/1",
+      "owner": null,
+      "hp": 165,
+      "attack": 24,
+      "period": 0.7142857142857143,
+      "reach": 55,
+      "speed": 40,
+      "role": "spear",
+      "faction": "forest",
+      "skills": [
+        "guardian_challenge"
+      ],
+      "primary": "guardian_challenge",
+      "signature": "knockback",
+      "slots": 2
+    },
+    "S/advanced/2.2": {
+      "code": "S/advanced/2.2",
+      "name": "Viking",
+      "family": "S/advanced",
+      "symbol": "S",
+      "grade": "advanced",
+      "rank": 2,
+      "minimum": 6,
+      "children": [
+        "S/advanced/3.2.1"
+      ],
+      "parent": "S/advanced/1",
+      "owner": null,
+      "hp": 135,
+      "attack": 36,
+      "period": 0.8333333333333334,
+      "reach": 55,
+      "speed": 40,
+      "role": "spear",
+      "faction": "tribe",
+      "skills": [
+        "battle_cry"
+      ],
+      "primary": "battle_cry",
+      "signature": "knockback",
+      "slots": 2
+    },
+    "S/advanced/3.1.1": {
+      "code": "S/advanced/3.1.1",
+      "name": "High Elf Infantry",
+      "family": "S/advanced",
+      "symbol": "S",
+      "grade": "advanced",
+      "rank": 3,
+      "minimum": 14,
+      "children": [],
+      "parent": "S/advanced/2.1",
+      "owner": "S03",
+      "hp": 290,
+      "attack": 30,
+      "period": 0.625,
+      "reach": 55,
+      "speed": 40,
+      "role": "spear",
+      "faction": "forest",
+      "skills": [
+        "ironwall_challenge"
+      ],
+      "primary": "ironwall_challenge",
+      "signature": "knockback",
+      "slots": 2
+    },
+    "S/advanced/3.2.1": {
+      "code": "S/advanced/3.2.1",
+      "name": "Barbarian",
+      "family": "S/advanced",
+      "symbol": "S",
+      "grade": "advanced",
+      "rank": 3,
+      "minimum": 14,
+      "children": [],
+      "parent": "S/advanced/2.2",
+      "owner": "S04",
+      "hp": 200,
+      "attack": 60,
+      "period": 0.8333333333333334,
+      "reach": 55,
+      "speed": 40,
+      "role": "spear",
+      "faction": "tribe",
+      "skills": [
+        "berserk_axe"
+      ],
+      "primary": "berserk_axe",
+      "signature": "knockback",
+      "slots": 2
+    },
+    "S/legendary/1": {
+      "code": "S/legendary/1",
+      "name": "Bone Spearman",
+      "family": "S/legendary",
+      "symbol": "S",
+      "grade": "legendary",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "S/legendary/2.1",
+        "S/legendary/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 175,
+      "attack": 42,
+      "period": 0.8333333333333334,
+      "reach": 60,
+      "speed": 40,
+      "role": "spear",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "soul_split",
+      "slots": 4
+    },
+    "S/legendary/2.1": {
+      "code": "S/legendary/2.1",
+      "name": "Black Guard",
+      "family": "S/legendary",
+      "symbol": "S",
+      "grade": "legendary",
+      "rank": 2,
+      "minimum": 10,
+      "children": [
+        "S/legendary/3.1.1"
+      ],
+      "parent": "S/legendary/1",
+      "owner": null,
+      "hp": 300,
+      "attack": 56,
+      "period": 0.9090909090909091,
+      "reach": 75,
+      "speed": 40,
+      "role": "spear",
+      "faction": "abyss",
+      "skills": [
+        "chain_spear"
+      ],
+      "primary": "chain_spear",
+      "signature": "soul_split",
+      "slots": 4
+    },
+    "S/legendary/2.2": {
+      "code": "S/legendary/2.2",
+      "name": "Wraithspear",
+      "family": "S/legendary",
+      "symbol": "S",
+      "grade": "legendary",
+      "rank": 2,
+      "minimum": 10,
+      "children": [
+        "S/legendary/3.2.1"
+      ],
+      "parent": "S/legendary/1",
+      "owner": null,
+      "hp": 220,
+      "attack": 68,
+      "period": 0.7142857142857143,
+      "reach": 60,
+      "speed": 40,
+      "role": "spear",
+      "faction": "undead",
+      "skills": [
+        "spectral_rush"
+      ],
+      "primary": "spectral_rush",
+      "signature": "soul_split",
+      "slots": 4
+    },
+    "S/legendary/3.1.1": {
+      "code": "S/legendary/3.1.1",
+      "name": "Executioner",
+      "family": "S/legendary",
+      "symbol": "S",
+      "grade": "legendary",
+      "rank": 3,
+      "minimum": 20,
+      "children": [],
+      "parent": "S/legendary/2.1",
+      "owner": "S07",
+      "hp": 460,
+      "attack": 82,
+      "period": 0.8333333333333334,
+      "reach": 80,
+      "speed": 40,
+      "role": "spear",
+      "faction": "abyss",
+      "skills": [
+        "execution_chain"
+      ],
+      "primary": "execution_chain",
+      "signature": "soul_split",
+      "slots": 4
+    },
+    "S/legendary/3.2.1": {
+      "code": "S/legendary/3.2.1",
+      "name": "Revenant",
+      "family": "S/legendary",
+      "symbol": "S",
+      "grade": "legendary",
+      "rank": 3,
+      "minimum": 20,
+      "children": [],
+      "parent": "S/legendary/2.2",
+      "owner": "S08",
+      "hp": 300,
+      "attack": 90,
+      "period": 0.6666666666666666,
+      "reach": 65,
+      "speed": 40,
+      "role": "spear",
+      "faction": "undead",
+      "skills": [
+        "spectral_return"
+      ],
+      "primary": "spectral_return",
+      "signature": "soul_split",
+      "slots": 4
+    },
+    "S/normal/1": {
+      "code": "S/normal/1",
+      "name": "Spearman",
+      "family": "S/normal",
+      "symbol": "S",
+      "grade": "normal",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "S/normal/2.1",
+        "S/normal/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 65,
+      "attack": 12,
+      "period": 0.8,
+      "reach": 55,
+      "speed": 40,
+      "role": "spear",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "pierce",
+      "slots": 1
+    },
+    "S/normal/2.1": {
+      "code": "S/normal/2.1",
+      "name": "Spearguard",
+      "family": "S/normal",
+      "symbol": "S",
+      "grade": "normal",
+      "rank": 2,
+      "minimum": 5,
+      "children": [
+        "S/normal/3.1.1"
+      ],
+      "parent": "S/normal/1",
+      "owner": null,
+      "hp": 120,
+      "attack": 18,
+      "period": 0.7407407407407407,
+      "reach": 55,
+      "speed": 40,
+      "role": "spear",
+      "faction": "empire",
+      "skills": [
+        "down_strike"
+      ],
+      "primary": "down_strike",
+      "signature": "pierce",
+      "slots": 1
+    },
+    "S/normal/2.2": {
+      "code": "S/normal/2.2",
+      "name": "Raider",
+      "family": "S/normal",
+      "symbol": "S",
+      "grade": "normal",
+      "rank": 2,
+      "minimum": 5,
+      "children": [
+        "S/normal/3.2.1"
+      ],
+      "parent": "S/normal/1",
+      "owner": null,
+      "hp": 95,
+      "attack": 20,
+      "period": 0.6666666666666666,
+      "reach": 55,
+      "speed": 40,
+      "role": "spear",
+      "faction": "outlaw",
+      "skills": [
+        "bleeding_strike"
+      ],
+      "primary": "bleeding_strike",
+      "signature": "pierce",
+      "slots": 1
+    },
+    "S/normal/3.1.1": {
+      "code": "S/normal/3.1.1",
+      "name": "Guard",
+      "family": "S/normal",
+      "symbol": "S",
+      "grade": "normal",
+      "rank": 3,
+      "minimum": 12,
+      "children": [],
+      "parent": "S/normal/2.1",
+      "owner": "S01",
+      "hp": 240,
+      "attack": 26,
+      "period": 0.8,
+      "reach": 55,
+      "speed": 40,
+      "role": "spear",
+      "faction": "empire",
+      "skills": [
+        "impact_strike"
+      ],
+      "primary": "impact_strike",
+      "signature": "pierce",
+      "slots": 1
+    },
+    "S/normal/3.2.1": {
+      "code": "S/normal/3.2.1",
+      "name": "Outlaw",
+      "family": "S/normal",
+      "symbol": "S",
+      "grade": "normal",
+      "rank": 3,
+      "minimum": 12,
+      "children": [],
+      "parent": "S/normal/2.2",
+      "owner": "S02",
+      "hp": 180,
+      "attack": 34,
+      "period": 0.6666666666666666,
+      "reach": 55,
+      "speed": 40,
+      "role": "spear",
+      "faction": "outlaw",
+      "skills": [
+        "savage_slash"
+      ],
+      "primary": "savage_slash",
+      "signature": "pierce",
+      "slots": 1
+    },
+    "S/prism/1": {
+      "code": "S/prism/1",
+      "name": "Lancer",
+      "family": "S/prism",
+      "symbol": "S",
+      "grade": "prism",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "S/prism/2.1",
+        "S/prism/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 220,
+      "attack": 52,
+      "period": 0.7142857142857143,
+      "reach": 60,
+      "speed": 40,
+      "role": "spear",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "undying_soul",
+      "slots": 5
+    },
+    "S/prism/2.1": {
+      "code": "S/prism/2.1",
+      "name": "Sky Spearman",
+      "family": "S/prism",
+      "symbol": "S",
+      "grade": "prism",
+      "rank": 2,
+      "minimum": 16,
+      "children": [
+        "S/prism/3.1.1"
+      ],
+      "parent": "S/prism/1",
+      "owner": null,
+      "hp": 320,
+      "attack": 68,
+      "period": 0.7142857142857143,
+      "reach": 65,
+      "speed": 40,
+      "role": "spear",
+      "faction": "celestial",
+      "skills": [
+        "rift_arsenal"
+      ],
+      "primary": "rift_arsenal",
+      "signature": "undying_soul",
+      "slots": 5
+    },
+    "S/prism/2.2": {
+      "code": "S/prism/2.2",
+      "name": "Spear Adept",
+      "family": "S/prism",
+      "symbol": "S",
+      "grade": "prism",
+      "rank": 2,
+      "minimum": 16,
+      "children": [
+        "S/prism/3.2.1"
+      ],
+      "parent": "S/prism/1",
+      "owner": null,
+      "hp": 290,
+      "attack": 68,
+      "period": 0.9090909090909091,
+      "reach": 80,
+      "speed": 40,
+      "role": "spear",
+      "faction": "empire",
+      "skills": [
+        "lance_extension"
+      ],
+      "primary": "lance_extension",
+      "signature": "undying_soul",
+      "slots": 5
+    },
+    "S/prism/3.1.1": {
+      "code": "S/prism/3.1.1",
+      "name": "Valkyrie",
+      "family": "S/prism",
+      "symbol": "S",
+      "grade": "prism",
+      "rank": 3,
+      "minimum": 28,
+      "children": [],
+      "parent": "S/prism/2.1",
+      "owner": "S09",
+      "hp": 480,
+      "attack": 104,
+      "period": 0.6666666666666666,
+      "reach": 70,
+      "speed": 40,
+      "role": "spear",
+      "faction": "celestial",
+      "skills": [
+        "celestial_arsenal"
+      ],
+      "primary": "celestial_arsenal",
+      "signature": "undying_soul",
+      "slots": 5
+    },
+    "S/prism/3.2.1": {
+      "code": "S/prism/3.2.1",
+      "name": "Lance Master",
+      "family": "S/prism",
+      "symbol": "S",
+      "grade": "prism",
+      "rank": 3,
+      "minimum": 28,
+      "children": [],
+      "parent": "S/prism/2.2",
+      "owner": "S10",
+      "hp": 380,
+      "attack": 110,
+      "period": 0.9090909090909091,
+      "reach": 90,
+      "speed": 40,
+      "role": "spear",
+      "faction": "empire",
+      "skills": [
+        "peerless_spear"
+      ],
+      "primary": "peerless_spear",
+      "signature": "undying_soul",
+      "slots": 5
+    },
+    "S/rare/1": {
+      "code": "S/rare/1",
+      "name": "Spear Fighter",
+      "family": "S/rare",
+      "symbol": "S",
+      "grade": "rare",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "S/rare/2.1",
+        "S/rare/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 130,
+      "attack": 30,
+      "period": 0.7692307692307692,
+      "reach": 60,
+      "speed": 40,
+      "role": "spear",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "fear",
+      "slots": 3
+    },
+    "S/rare/2.1": {
+      "code": "S/rare/2.1",
+      "name": "Elder Spearman",
+      "family": "S/rare",
+      "symbol": "S",
+      "grade": "rare",
+      "rank": 2,
+      "minimum": 8,
+      "children": [
+        "S/rare/3.1.1"
+      ],
+      "parent": "S/rare/1",
+      "owner": null,
+      "hp": 210,
+      "attack": 38,
+      "period": 0.7692307692307692,
+      "reach": 60,
+      "speed": 40,
+      "role": "spear",
+      "faction": "empire",
+      "skills": [
+        "burst_thrust"
+      ],
+      "primary": "burst_thrust",
+      "signature": "fear",
+      "slots": 3
+    },
+    "S/rare/2.2": {
+      "code": "S/rare/2.2",
+      "name": "Arena Spearman",
+      "family": "S/rare",
+      "symbol": "S",
+      "grade": "rare",
+      "rank": 2,
+      "minimum": 8,
+      "children": [
+        "S/rare/3.2.1"
+      ],
+      "parent": "S/rare/1",
+      "owner": null,
+      "hp": 185,
+      "attack": 44,
+      "period": 0.7142857142857143,
+      "reach": 60,
+      "speed": 40,
+      "role": "spear",
+      "faction": "outlaw",
+      "skills": [
+        "collision_drive"
+      ],
+      "primary": "collision_drive",
+      "signature": "fear",
+      "slots": 3
+    },
+    "S/rare/3.1.1": {
+      "code": "S/rare/3.1.1",
+      "name": "Spartan",
+      "family": "S/rare",
+      "symbol": "S",
+      "grade": "rare",
+      "rank": 3,
+      "minimum": 18,
+      "children": [],
+      "parent": "S/rare/2.1",
+      "owner": "S05",
+      "hp": 380,
+      "attack": 64,
+      "period": 1.25,
+      "reach": 60,
+      "speed": 40,
+      "role": "spear",
+      "faction": "empire",
+      "skills": [
+        "crushing_counter"
+      ],
+      "primary": "crushing_counter",
+      "signature": "fear",
+      "slots": 3
+    },
+    "S/rare/3.2.1": {
+      "code": "S/rare/3.2.1",
+      "name": "Gladiator",
+      "family": "S/rare",
+      "symbol": "S",
+      "grade": "rare",
+      "rank": 3,
+      "minimum": 18,
+      "children": [],
+      "parent": "S/rare/2.2",
+      "owner": "S06",
+      "hp": 250,
+      "attack": 58,
+      "period": 0.6666666666666666,
+      "reach": 60,
+      "speed": 40,
+      "role": "spear",
+      "faction": "outlaw",
+      "skills": [
+        "spear_cyclone"
+      ],
+      "primary": "spear_cyclone",
+      "signature": "fear",
+      "slots": 3
+    },
+    "W/advanced/1": {
+      "code": "W/advanced/1",
+      "name": "Mace Soldier",
+      "family": "W/advanced",
+      "symbol": "W",
+      "grade": "advanced",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "W/advanced/2.1",
+        "W/advanced/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 100,
+      "attack": 16,
+      "period": 0.7142857142857143,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "bash",
+      "slots": 2
+    },
+    "W/advanced/2.1": {
+      "code": "W/advanced/2.1",
+      "name": "Elf Soldier",
+      "family": "W/advanced",
+      "symbol": "W",
+      "grade": "advanced",
+      "rank": 2,
+      "minimum": 6,
+      "children": [
+        "W/advanced/3.1.1"
+      ],
+      "parent": "W/advanced/1",
+      "owner": null,
+      "hp": 160,
+      "attack": 26,
+      "period": 0.625,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "forest",
+      "skills": [
+        "guard_thrust"
+      ],
+      "primary": "guard_thrust",
+      "signature": "bash",
+      "slots": 2
+    },
+    "W/advanced/2.2": {
+      "code": "W/advanced/2.2",
+      "name": "Bowman",
+      "family": "W/advanced",
+      "symbol": "W",
+      "grade": "advanced",
+      "rank": 2,
+      "minimum": 6,
+      "children": [
+        "W/advanced/3.2.1"
+      ],
+      "parent": "W/advanced/1",
+      "owner": null,
+      "hp": 150,
+      "attack": 24,
+      "period": 0.5555555555555556,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "tribe",
+      "skills": [
+        "heavy_kick"
+      ],
+      "primary": "heavy_kick",
+      "signature": "bash",
+      "slots": 2
+    },
+    "W/advanced/3.1.1": {
+      "code": "W/advanced/3.1.1",
+      "name": "Elf Knight",
+      "family": "W/advanced",
+      "symbol": "W",
+      "grade": "advanced",
+      "rank": 3,
+      "minimum": 14,
+      "children": [],
+      "parent": "W/advanced/2.1",
+      "owner": "W03",
+      "hp": 320,
+      "attack": 32,
+      "period": 0.6666666666666666,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "forest",
+      "skills": [
+        "guardblade"
+      ],
+      "primary": "guardblade",
+      "signature": "bash",
+      "slots": 2
+    },
+    "W/advanced/3.2.1": {
+      "code": "W/advanced/3.2.1",
+      "name": "Bagg",
+      "family": "W/advanced",
+      "symbol": "W",
+      "grade": "advanced",
+      "rank": 3,
+      "minimum": 14,
+      "children": [],
+      "parent": "W/advanced/2.2",
+      "owner": "W04",
+      "hp": 280,
+      "attack": 40,
+      "period": 0.6666666666666666,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "tribe",
+      "skills": [
+        "beast_kick"
+      ],
+      "primary": "beast_kick",
+      "signature": "bash",
+      "slots": 2
+    },
+    "W/legendary/1": {
+      "code": "W/legendary/1",
+      "name": "Skull Fighter",
+      "family": "W/legendary",
+      "symbol": "W",
+      "grade": "legendary",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "W/legendary/2.1",
+        "W/legendary/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 180,
+      "attack": 38,
+      "period": 0.6666666666666666,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "earthquake",
+      "slots": 4
+    },
+    "W/legendary/2.1": {
+      "code": "W/legendary/2.1",
+      "name": "Spellblade",
+      "family": "W/legendary",
+      "symbol": "W",
+      "grade": "legendary",
+      "rank": 2,
+      "minimum": 10,
+      "children": [
+        "W/legendary/3.1.1"
+      ],
+      "parent": "W/legendary/1",
+      "owner": null,
+      "hp": 280,
+      "attack": 50,
+      "period": 0.625,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "abyss",
+      "skills": [
+        "spellblade_vortex"
+      ],
+      "primary": "spellblade_vortex",
+      "signature": "earthquake",
+      "slots": 4
+    },
+    "W/legendary/2.2": {
+      "code": "W/legendary/2.2",
+      "name": "Dark Swordsman",
+      "family": "W/legendary",
+      "symbol": "W",
+      "grade": "legendary",
+      "rank": 2,
+      "minimum": 10,
+      "children": [
+        "W/legendary/3.2.1"
+      ],
+      "parent": "W/legendary/1",
+      "owner": null,
+      "hp": 240,
+      "attack": 76,
+      "period": 0.8333333333333334,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "abyss",
+      "skills": [
+        "shadow_harvest"
+      ],
+      "primary": "shadow_harvest",
+      "signature": "earthquake",
+      "slots": 4
+    },
+    "W/legendary/3.1.1": {
+      "code": "W/legendary/3.1.1",
+      "name": "Gaze",
+      "family": "W/legendary",
+      "symbol": "W",
+      "grade": "legendary",
+      "rank": 3,
+      "minimum": 20,
+      "children": [],
+      "parent": "W/legendary/2.1",
+      "owner": "W07",
+      "hp": 340,
+      "attack": 78,
+      "period": 0.5882352941176471,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "abyss",
+      "skills": [
+        "arcane_collapse"
+      ],
+      "primary": "arcane_collapse",
+      "signature": "earthquake",
+      "slots": 4
+    },
+    "W/legendary/3.2.1": {
+      "code": "W/legendary/3.2.1",
+      "name": "Magnus",
+      "family": "W/legendary",
+      "symbol": "W",
+      "grade": "legendary",
+      "rank": 3,
+      "minimum": 20,
+      "children": [],
+      "parent": "W/legendary/2.2",
+      "owner": "W08",
+      "hp": 500,
+      "attack": 135,
+      "period": 1.6666666666666667,
+      "reach": 55,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "abyss",
+      "skills": [
+        "ruin_tremor"
+      ],
+      "primary": "ruin_tremor",
+      "signature": "earthquake",
+      "slots": 4
+    },
+    "W/normal/1": {
+      "code": "W/normal/1",
+      "name": "Warrior",
+      "family": "W/normal",
+      "symbol": "W",
+      "grade": "normal",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "W/normal/2.1",
+        "W/normal/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 70,
+      "attack": 9,
+      "period": 0.6666666666666666,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "brace",
+      "slots": 1
+    },
+    "W/normal/2.1": {
+      "code": "W/normal/2.1",
+      "name": "Soldier",
+      "family": "W/normal",
+      "symbol": "W",
+      "grade": "normal",
+      "rank": 2,
+      "minimum": 5,
+      "children": [
+        "W/normal/3.1.1"
+      ],
+      "parent": "W/normal/1",
+      "owner": null,
+      "hp": 120,
+      "attack": 15,
+      "period": 0.625,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "empire",
+      "skills": [
+        "guard_stance"
+      ],
+      "primary": "guard_stance",
+      "signature": "brace",
+      "slots": 1
+    },
+    "W/normal/2.2": {
+      "code": "W/normal/2.2",
+      "name": "Pirate",
+      "family": "W/normal",
+      "symbol": "W",
+      "grade": "normal",
+      "rank": 2,
+      "minimum": 5,
+      "children": [
+        "W/normal/3.2.1"
+      ],
+      "parent": "W/normal/1",
+      "owner": null,
+      "hp": 90,
+      "attack": 22,
+      "period": 0.5882352941176471,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "outlaw",
+      "skills": [
+        "blade_wave"
+      ],
+      "primary": "blade_wave",
+      "signature": "brace",
+      "slots": 1
+    },
+    "W/normal/3.1.1": {
+      "code": "W/normal/3.1.1",
+      "name": "Knight",
+      "family": "W/normal",
+      "symbol": "W",
+      "grade": "normal",
+      "rank": 3,
+      "minimum": 12,
+      "children": [],
+      "parent": "W/normal/2.1",
+      "owner": "W01",
+      "hp": 300,
+      "attack": 25,
+      "period": 0.7692307692307692,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "empire",
+      "skills": [
+        "counter_stance"
+      ],
+      "primary": "counter_stance",
+      "signature": "brace",
+      "slots": 1
+    },
+    "W/normal/3.2.1": {
+      "code": "W/normal/3.2.1",
+      "name": "Pirate King",
+      "family": "W/normal",
+      "symbol": "W",
+      "grade": "normal",
+      "rank": 3,
+      "minimum": 12,
+      "children": [],
+      "parent": "W/normal/2.2",
+      "owner": "W02",
+      "hp": 160,
+      "attack": 36,
+      "period": 0.5555555555555556,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "outlaw",
+      "skills": [
+        "storm_blade"
+      ],
+      "primary": "storm_blade",
+      "signature": "brace",
+      "slots": 1
+    },
+    "W/prism/1": {
+      "code": "W/prism/1",
+      "name": "Slayer",
+      "family": "W/prism",
+      "symbol": "W",
+      "grade": "prism",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "W/prism/2.1",
+        "W/prism/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 240,
+      "attack": 46,
+      "period": 0.625,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "majesty",
+      "slots": 5
+    },
+    "W/prism/2.1": {
+      "code": "W/prism/2.1",
+      "name": "Dullahan",
+      "family": "W/prism",
+      "symbol": "W",
+      "grade": "prism",
+      "rank": 2,
+      "minimum": 16,
+      "children": [
+        "W/prism/3.1.1"
+      ],
+      "parent": "W/prism/1",
+      "owner": null,
+      "hp": 300,
+      "attack": 56,
+      "period": 0.45454545454545453,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "undead",
+      "skills": [
+        "flash_slash"
+      ],
+      "primary": "flash_slash",
+      "signature": "majesty",
+      "slots": 5
+    },
+    "W/prism/2.2": {
+      "code": "W/prism/2.2",
+      "name": "White Knight",
+      "family": "W/prism",
+      "symbol": "W",
+      "grade": "prism",
+      "rank": 2,
+      "minimum": 16,
+      "children": [
+        "W/prism/3.2.1"
+      ],
+      "parent": "W/prism/1",
+      "owner": null,
+      "hp": 430,
+      "attack": 64,
+      "period": 0.7142857142857143,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "holy",
+      "skills": [
+        "guardian_swordfall"
+      ],
+      "primary": "guardian_swordfall",
+      "signature": "majesty",
+      "slots": 5
+    },
+    "W/prism/3.1.1": {
+      "code": "W/prism/3.1.1",
+      "name": "Phantom",
+      "family": "W/prism",
+      "symbol": "W",
+      "grade": "prism",
+      "rank": 3,
+      "minimum": 28,
+      "children": [],
+      "parent": "W/prism/2.1",
+      "owner": "W09",
+      "hp": 520,
+      "attack": 72,
+      "period": 0.3846153846153846,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "undead",
+      "skills": [
+        "flash_barrage"
+      ],
+      "primary": "flash_barrage",
+      "signature": "majesty",
+      "slots": 5
+    },
+    "W/prism/3.2.1": {
+      "code": "W/prism/3.2.1",
+      "name": "Grail Knight",
+      "family": "W/prism",
+      "symbol": "W",
+      "grade": "prism",
+      "rank": 3,
+      "minimum": 28,
+      "children": [],
+      "parent": "W/prism/2.2",
+      "owner": "W10",
+      "hp": 780,
+      "attack": 88,
+      "period": 0.8333333333333334,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "holy",
+      "skills": [
+        "grail_swordfall"
+      ],
+      "primary": "grail_swordfall",
+      "signature": "majesty",
+      "slots": 5
+    },
+    "W/rare/1": {
+      "code": "W/rare/1",
+      "name": "Fighter",
+      "family": "W/rare",
+      "symbol": "W",
+      "grade": "rare",
+      "rank": 1,
+      "minimum": 1,
+      "children": [
+        "W/rare/2.1",
+        "W/rare/2.2"
+      ],
+      "parent": null,
+      "owner": null,
+      "hp": 140,
+      "attack": 25,
+      "period": 0.6666666666666666,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": null,
+      "skills": [],
+      "primary": null,
+      "signature": "self_destruct",
+      "slots": 3
+    },
+    "W/rare/2.1": {
+      "code": "W/rare/2.1",
+      "name": "Holy Knight",
+      "family": "W/rare",
+      "symbol": "W",
+      "grade": "rare",
+      "rank": 2,
+      "minimum": 8,
+      "children": [
+        "W/rare/3.1.1"
+      ],
+      "parent": "W/rare/1",
+      "owner": null,
+      "hp": 240,
+      "attack": 32,
+      "period": 0.6666666666666666,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "holy",
+      "skills": [
+        "holy_barrier"
+      ],
+      "primary": "holy_barrier",
+      "signature": "self_destruct",
+      "slots": 3
+    },
+    "W/rare/2.2": {
+      "code": "W/rare/2.2",
+      "name": "Flame Fighter",
+      "family": "W/rare",
+      "symbol": "W",
+      "grade": "rare",
+      "rank": 2,
+      "minimum": 8,
+      "children": [
+        "W/rare/3.2.1"
+      ],
+      "parent": "W/rare/1",
+      "owner": null,
+      "hp": 190,
+      "attack": 40,
+      "period": 0.5882352941176471,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "arcane",
+      "skills": [
+        "flame_eruption"
+      ],
+      "primary": "flame_eruption",
+      "signature": "self_destruct",
+      "slots": 3
+    },
+    "W/rare/3.1.1": {
+      "code": "W/rare/3.1.1",
+      "name": "Templar",
+      "family": "W/rare",
+      "symbol": "W",
+      "grade": "rare",
+      "rank": 3,
+      "minimum": 18,
+      "children": [],
+      "parent": "W/rare/2.1",
+      "owner": "W05",
+      "hp": 420,
+      "attack": 44,
+      "period": 0.7142857142857143,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "holy",
+      "skills": [
+        "guardian_oath"
+      ],
+      "primary": "guardian_oath",
+      "signature": "self_destruct",
+      "slots": 3
+    },
+    "W/rare/3.2.1": {
+      "code": "W/rare/3.2.1",
+      "name": "Flare",
+      "family": "W/rare",
+      "symbol": "W",
+      "grade": "rare",
+      "rank": 3,
+      "minimum": 18,
+      "children": [],
+      "parent": "W/rare/2.2",
+      "owner": "W06",
+      "hp": 260,
+      "attack": 64,
+      "period": 0.5882352941176471,
+      "reach": 50,
+      "speed": 55,
+      "role": "warrior",
+      "faction": "arcane",
+      "skills": [
+        "combustion_blast"
+      ],
+      "primary": "combustion_blast",
+      "signature": "self_destruct",
+      "slots": 3
+    }
+  },
+  "families": {
+    "A/advanced": "A/advanced/1",
+    "A/legendary": "A/legendary/1",
+    "A/normal": "A/normal/1",
+    "A/prism": "A/prism/1",
+    "A/rare": "A/rare/1",
+    "D/advanced": "D/advanced/1",
+    "D/legendary": "D/legendary/1",
+    "D/normal": "D/normal/1",
+    "D/prism": "D/prism/1",
+    "D/rare": "D/rare/1",
+    "H/advanced": "H/advanced/1",
+    "H/legendary": "H/legendary/1",
+    "H/normal": "H/normal/1",
+    "H/prism": "H/prism/1",
+    "H/rare": "H/rare/1",
+    "Joker/special": "Joker/special/1",
+    "M/advanced": "M/advanced/1",
+    "M/legendary": "M/legendary/1",
+    "M/normal": "M/normal/1",
+    "M/prism": "M/prism/1",
+    "M/rare": "M/rare/1",
+    "S/advanced": "S/advanced/1",
+    "S/legendary": "S/legendary/1",
+    "S/normal": "S/normal/1",
+    "S/prism": "S/prism/1",
+    "S/rare": "S/rare/1",
+    "W/advanced": "W/advanced/1",
+    "W/legendary": "W/legendary/1",
+    "W/normal": "W/normal/1",
+    "W/prism": "W/prism/1",
+    "W/rare": "W/rare/1"
+  },
+  "owners": {
+    "A03": "A/advanced/3.1.1",
+    "A04": "A/advanced/3.2.1",
+    "A07": "A/legendary/3.1.1",
+    "A08": "A/legendary/3.2.1",
+    "A01": "A/normal/3.1.1",
+    "A02": "A/normal/3.2.1",
+    "A09": "A/prism/3.1.1",
+    "A10": "A/prism/3.2.1",
+    "A05": "A/rare/3.1.1",
+    "A06": "A/rare/3.2.1",
+    "D03": "D/advanced/3.1.1",
+    "D04": "D/advanced/3.2.1",
+    "D07": "D/legendary/3.1.1",
+    "D08": "D/legendary/3.2.1",
+    "D01": "D/normal/3.1.1",
+    "D02": "D/normal/3.2.1",
+    "D09": "D/prism/3.1.1",
+    "D10": "D/prism/3.2.1",
+    "D05": "D/rare/3.1.1",
+    "D06": "D/rare/3.2.1",
+    "H03": "H/advanced/3.1.1",
+    "H04": "H/advanced/3.2.1",
+    "H07": "H/legendary/3.1.1",
+    "H08": "H/legendary/3.2.1",
+    "H01": "H/normal/3.1.1",
+    "H02": "H/normal/3.2.1",
+    "H09": "H/prism/3.1.1",
+    "H10": "H/prism/3.2.1",
+    "H05": "H/rare/3.1.1",
+    "H06": "H/rare/3.2.1",
+    "J01": "Joker/special/3.1.1",
+    "J02": "Joker/special/3.2.1",
+    "M03": "M/advanced/3.1.1",
+    "M04": "M/advanced/3.2.1",
+    "M07": "M/legendary/3.1.1",
+    "M08": "M/legendary/3.2.1",
+    "M01": "M/normal/3.1.1",
+    "M02": "M/normal/3.2.1",
+    "M09": "M/prism/3.1.1",
+    "M10": "M/prism/3.2.1",
+    "M05": "M/rare/3.1.1",
+    "M06": "M/rare/3.2.1",
+    "S03": "S/advanced/3.1.1",
+    "S04": "S/advanced/3.2.1",
+    "S07": "S/legendary/3.1.1",
+    "S08": "S/legendary/3.2.1",
+    "S01": "S/normal/3.1.1",
+    "S02": "S/normal/3.2.1",
+    "S09": "S/prism/3.1.1",
+    "S10": "S/prism/3.2.1",
+    "S05": "S/rare/3.1.1",
+    "S06": "S/rare/3.2.1",
+    "W03": "W/advanced/3.1.1",
+    "W04": "W/advanced/3.2.1",
+    "W07": "W/legendary/3.1.1",
+    "W08": "W/legendary/3.2.1",
+    "W01": "W/normal/3.1.1",
+    "W02": "W/normal/3.2.1",
+    "W09": "W/prism/3.1.1",
+    "W10": "W/prism/3.2.1",
+    "W05": "W/rare/3.1.1",
+    "W06": "W/rare/3.2.1"
+  },
+  "classes": {
+    "엘프 궁수": "A/advanced/2.1",
+    "레인저": "A/advanced/2.2",
+    "암흑사수": "A/legendary/2.1",
+    "환영사수": "A/legendary/2.2",
+    "MiniArcherMan02": "A/normal/2.1",
+    "순찰자": "A/normal/2.2",
+    "큐피드": "A/prism/2.1",
+    "은빛사수": "A/prism/2.2",
+    "화포수": "A/rare/2.1",
+    "척탄병": "A/rare/2.2",
+    "엔트": "D/advanced/2.1",
+    "빅터": "D/advanced/2.2",
+    "LegendarySpecter": "D/legendary/2.1",
+    "리퍼": "D/legendary/2.2",
+    "황제": "D/normal/2.1",
+    "베테랑": "D/normal/2.2",
+    "대천사": "D/prism/2.1",
+    "타락천사": "D/prism/2.2",
+    "RarePaladin": "D/rare/2.1",
+    "서리칼날": "D/rare/2.2",
+    "엘프 기병": "H/advanced/2.1",
+    "야만 기병": "H/advanced/2.2",
+    "나이트메어": "H/legendary/2.1",
+    "월광사제": "H/legendary/2.2",
+    "돌격병": "H/normal/2.1",
+    "도끼 기병": "H/normal/2.2",
+    "실반": "H/prism/2.1",
+    "페이즈": "H/prism/2.2",
+    "초원 기병": "H/rare/2.1",
+    "후사르": "H/rare/2.2",
+    "Trickster": "Joker/special/2.1",
+    "FerretTamer": "Joker/special/2.2",
+    "엘프법사": "M/advanced/2.1",
+    "야생법사": "M/advanced/2.2",
+    "심연술사": "M/legendary/2.1",
+    "흑마법사": "M/legendary/2.2",
+    "주술사": "M/normal/2.1",
+    "치유술사": "M/normal/2.2",
+    "예지술사": "M/prism/2.1",
+    "리치": "M/prism/2.2",
+    "수정술사": "M/rare/2.1",
+    "화령술사": "M/rare/2.2",
+    "엘프 보병": "S/advanced/2.1",
+    "바이킹": "S/advanced/2.2",
+    "흑위병": "S/legendary/2.1",
+    "망령병": "S/legendary/2.2",
+    "MiniSpearMan02": "S/normal/2.1",
+    "약탈자": "S/normal/2.2",
+    "천공병": "S/prism/2.1",
+    "창술사": "S/prism/2.2",
+    "고대 창병": "S/rare/2.1",
+    "투기 창병": "S/rare/2.2",
+    "엘프병사": "W/advanced/2.1",
+    "사수 병사": "W/advanced/2.2",
+    "마검사": "W/legendary/2.1",
+    "암검사": "W/legendary/2.2",
+    "MiniSwordMan02": "W/normal/2.1",
+    "해적": "W/normal/2.2",
+    "듀라한": "W/prism/2.1",
+    "백기사": "W/prism/2.2",
+    "성기사": "W/rare/2.1",
+    "염투사": "W/rare/2.2"
+  },
+  "grades": {
+    "blind": "advanced",
+    "skyward_strike": "legendary",
+    "volley": "normal",
+    "timeless": "prism",
+    "chain": "rare",
+    "lifesteal": "advanced",
+    "shadow_clone": "legendary",
+    "relentless": "normal",
+    "overlord": "prism",
+    "execute": "rare",
+    "block": "advanced",
+    "revival": "legendary",
+    "overdrive": "normal",
+    "ruin": "prism",
+    "enlarge": "rare",
+    "shrink": "special",
+    "poison": "advanced",
+    "meteor": "legendary",
+    "transfer": "normal",
+    "colossus_descent": "prism",
+    "chill": "rare",
+    "knockback": "advanced",
+    "soul_split": "legendary",
+    "pierce": "normal",
+    "undying_soul": "prism",
+    "fear": "rare",
+    "bash": "advanced",
+    "earthquake": "legendary",
+    "brace": "normal",
+    "majesty": "prism",
+    "self_destruct": "rare"
+  },
+  "ranks": {
+    "advanced": {
+      "2": 6,
+      "3": 14
+    },
+    "legendary": {
+      "2": 10,
+      "3": 20
+    },
+    "normal": {
+      "2": 5,
+      "3": 12
+    },
+    "prism": {
+      "2": 16,
+      "3": 28
+    },
+    "rare": {
+      "2": 8,
+      "3": 18
+    },
+    "special": {
+      "2": 8,
+      "3": 18
+    }
+  },
+  "slots": {
+    "advanced": 2,
+    "legendary": 4,
+    "normal": 1,
+    "prism": 5,
+    "rare": 3,
+    "special": 3
+  },
+  "conversion": {
+    "normal": 1,
+    "advanced": 2,
+    "rare": 3,
+    "special": 3,
+    "legendary": 5,
+    "prism": 8
+  },
+  "inherited": {
+    "normal": 0,
+    "advanced": 1,
+    "rare": 2,
+    "special": 2,
+    "legendary": 3,
+    "prism": 4
+  },
+  "skills": {
+    "absolute_judgment": {
+      "category": "attack_focus",
+      "active": true,
+      "dmgMul": [
+        4.5,
+        6.5,
+        8.5
+      ],
+      "cooldown": 9,
+      "range": 160
+    },
+    "abyssal_ray": {
+      "category": "attack_channel",
+      "active": true,
+      "maxTargets": 1,
+      "cooldown": 6,
+      "interval": 0.5
+    },
+    "arcane_collapse": {
+      "category": "aoe_disrupt_amplify",
+      "active": true,
+      "dmgMul": 0.9,
+      "maxTargets": 3,
+      "cooldown": 7,
+      "duration": 1
+    },
+    "arcane_core": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 0.4,
+      "maxTargets": 3,
+      "cooldown": 4,
+      "duration": 2
+    },
+    "arcane_orb": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 1.1,
+      "maxTargets": 3,
+      "cooldown": 4
+    },
+    "arcane_unleashing": {
+      "category": "attack_channel",
+      "active": true,
+      "maxTargets": 3,
+      "cooldown": 6,
+      "interval": 0.5
+    },
+    "arrow_rain": {
+      "category": "attack_disrupt",
+      "active": true,
+      "dmgMul": 0.7,
+      "maxTargets": 3,
+      "cooldown": 7
+    },
+    "assault_barrier": {
+      "category": "attack_defense",
+      "active": true,
+      "dmgMul": 1,
+      "maxTargets": 2,
+      "cooldown": 5,
+      "duration": 2.5,
+      "damageReduction": 0.2,
+      "range": 160
+    },
+    "assault_guard": {
+      "category": "attack_defense",
+      "active": true,
+      "dmgMul": 1.3,
+      "maxTargets": 1,
+      "cooldown": 4,
+      "duration": 2,
+      "damageReduction": 0.2
+    },
+    "assault_strike": {
+      "category": "attack_disrupt",
+      "active": true,
+      "dmgMul": 1.6,
+      "maxTargets": 1,
+      "cooldown": 4,
+      "duration": 0.5,
+      "stunDur": 0.5
+    },
+    "battle_cry": {
+      "category": "buff_debuff",
+      "active": true,
+      "maxTargets": 3,
+      "cooldown": 5,
+      "duration": 3,
+      "range": 140
+    },
+    "beast_kick": {
+      "category": "attack_disrupt",
+      "active": true,
+      "dmgMul": 1.1,
+      "maxTargets": 2,
+      "cooldown": 4,
+      "duration": 3,
+      "moveSlowFrac": 0.4
+    },
+    "berserk_axe": {
+      "category": "attack_buff",
+      "active": true,
+      "dmgMul": 1.6,
+      "maxTargets": 1,
+      "cooldown": 5,
+      "duration": 3,
+      "range": 180
+    },
+    "binding_bolt": {
+      "category": "attack_bind",
+      "active": true,
+      "dmgMul": 1.25,
+      "maxTargets": 1,
+      "cooldown": 4,
+      "duration": 1
+    },
+    "binding_circle": {
+      "category": "attack_bind",
+      "active": true,
+      "dmgMul": 0.9,
+      "maxTargets": 3,
+      "cooldown": 5,
+      "duration": 1.2
+    },
+    "blade_wave": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 1,
+      "maxTargets": 2,
+      "cooldown": 4
+    },
+    "bleeding_strike": {
+      "category": "attack_dot",
+      "active": true,
+      "maxTargets": 1,
+      "cooldown": 4
+    },
+    "blood_price": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 2,
+      "maxTargets": 2,
+      "cooldown": 4
+    },
+    "blood_rampage": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 2.2,
+      "maxTargets": 3,
+      "cooldown": 4
+    },
+    "blood_surge": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 0.8,
+      "maxTargets": 1,
+      "cooldown": 4,
+      "duration": 2,
+      "range": 35
+    },
+    "bramble_prison": {
+      "category": "defense_disrupt_attack",
+      "active": true,
+      "dmgMul": 1.2,
+      "cooldown": 7,
+      "duration": 3,
+      "range": 70,
+      "bossDuration": 1
+    },
+    "burst_thrust": {
+      "category": "attack_disrupt",
+      "active": true,
+      "dmgMul": 1.2,
+      "maxTargets": 2,
+      "cooldown": 5,
+      "duration": 0.5
+    },
+    "call_of_the_dead": {
+      "category": "summon",
+      "active": true,
+      "cooldown": 8
+    },
+    "call_of_the_plains": {
+      "category": "attack_aoe_disrupt",
+      "active": true,
+      "dmgMul": 1.2,
+      "maxTargets": 3,
+      "cooldown": 7
+    },
+    "cataclysm_flurry": {
+      "category": "attack_combo",
+      "active": false,
+      "cooldown": 0
+    },
+    "celestial_arsenal": {
+      "category": "attack_combo",
+      "active": true,
+      "dmgMul": 2,
+      "cooldown": 8,
+      "duration": 5,
+      "range": 180
+    },
+    "celestial_return": {
+      "category": "support_revive",
+      "active": false,
+      "cooldown": 0,
+      "duration": 0
+    },
+    "chain_snipe": {
+      "category": "attack_finisher",
+      "active": true,
+      "dmgMul": 2.4,
+      "maxTargets": 2,
+      "cooldown": 7
+    },
+    "chain_spear": {
+      "category": "attack_disrupt",
+      "active": true,
+      "dmgMul": 1.5,
+      "maxTargets": 1,
+      "cooldown": 7,
+      "range": 180
+    },
+    "charm": {
+      "category": "disrupt_trick",
+      "active": true,
+      "maxTargets": 1,
+      "cooldown": 7,
+      "duration": 3
+    },
+    "cleansing_wave": {
+      "category": "attack_disrupt_support",
+      "active": true,
+      "dmgMul": 1.1,
+      "maxTargets": 2,
+      "cooldown": 6
+    },
+    "collision_drive": {
+      "category": "attack_disrupt",
+      "active": true,
+      "dmgMul": 1.3,
+      "maxTargets": 2,
+      "cooldown": 5,
+      "duration": 0.5,
+      "stunDur": 0.5,
+      "range": 35
+    },
+    "combustion_blast": {
+      "category": "aoe_dot",
+      "active": true,
+      "dmgMul": 1,
+      "maxTargets": 3,
+      "cooldown": 6,
+      "range": 135
+    },
+    "concussion_bomb": {
+      "category": "attack_disrupt",
+      "active": true,
+      "dmgMul": 1.4,
+      "maxTargets": 3,
+      "cooldown": 7,
+      "stunDur": 0.5
+    },
+    "condemning_strike": {
+      "category": "attack_disrupt",
+      "active": true,
+      "dmgMul": 1.8,
+      "maxTargets": 1,
+      "cooldown": 6,
+      "duration": 2,
+      "range": 40,
+      "bossDuration": 1
+    },
+    "counter_stance": {
+      "category": "defense_counter",
+      "active": true,
+      "cooldown": 4,
+      "duration": 1.5
+    },
+    "crescent_requital": {
+      "category": "support_heal_attack",
+      "active": true,
+      "maxTargets": 3,
+      "cooldown": 9,
+      "duration": 5
+    },
+    "crushing_counter": {
+      "category": "defense_attack",
+      "active": true,
+      "dmgMul": 1.5,
+      "maxTargets": 2,
+      "cooldown": 6
+    },
+    "crushing_slam": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 0.7,
+      "maxTargets": 2,
+      "cooldown": 4,
+      "stunDur": 0.5
+    },
+    "deadly_bullet": {
+      "category": "attack_debuff",
+      "active": true,
+      "dmgMul": 2,
+      "maxTargets": 1,
+      "cooldown": 5,
+      "duration": 3
+    },
+    "devouring_arrow": {
+      "category": "attack_defense",
+      "active": true,
+      "dmgMul": 2.4,
+      "maxTargets": 1,
+      "cooldown": 8
+    },
+    "dimensional_duel": {
+      "category": "attack_isolate_buff",
+      "active": true,
+      "dmgMul": 2,
+      "cooldown": 8,
+      "duration": 2.5,
+      "range": 70,
+      "aspdBonus": 0.5
+    },
+    "doom_resonance": {
+      "category": "attack_aoe_echo",
+      "active": true,
+      "dmgMul": 2,
+      "maxTargets": 4,
+      "cooldown": 9,
+      "range": 120
+    },
+    "down_strike": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 1.4,
+      "maxTargets": 1,
+      "cooldown": 4
+    },
+    "earth_crush": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 1.6,
+      "maxTargets": 2,
+      "cooldown": 4
+    },
+    "eclipse_snipe": {
+      "category": "attack_finisher",
+      "active": true,
+      "dmgMul": 3,
+      "maxTargets": 3,
+      "cooldown": 8
+    },
+    "elderwood_prison": {
+      "category": "defense_disrupt_attack",
+      "active": true,
+      "dmgMul": 1.4,
+      "maxTargets": 2,
+      "cooldown": 8,
+      "duration": 3.5,
+      "range": 100,
+      "bossDuration": 1.5
+    },
+    "emperors_roar": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 3,
+      "maxTargets": 1,
+      "cooldown": 5,
+      "range": 35
+    },
+    "execution_chain": {
+      "category": "attack_disrupt",
+      "active": true,
+      "dmgMul": 1.8,
+      "maxTargets": 1,
+      "cooldown": 7,
+      "range": 180
+    },
+    "ferret_courier": {
+      "category": "support",
+      "active": true,
+      "maxTargets": 1,
+      "cooldown": 7,
+      "duration": 0
+    },
+    "ferret_express": {
+      "category": "support",
+      "active": true,
+      "maxTargets": 2,
+      "cooldown": 8,
+      "duration": 0
+    },
+    "flame_call": {
+      "category": "summon_attack",
+      "active": true,
+      "dmgMul": 0.7,
+      "maxTargets": 2,
+      "cooldown": 8
+    },
+    "flame_descent": {
+      "category": "summon_attack",
+      "active": true,
+      "dmgMul": 1.1,
+      "maxTargets": 3,
+      "cooldown": 8
+    },
+    "flame_eruption": {
+      "category": "aoe_dot",
+      "active": true,
+      "dmgMul": 1.1,
+      "maxTargets": 3,
+      "cooldown": 5
+    },
+    "flash_barrage": {
+      "category": "attack_assault_aoe",
+      "active": false,
+      "dmgMul": 3,
+      "maxTargets": 3,
+      "cooldown": 0
+    },
+    "flash_slash": {
+      "category": "attack_assault",
+      "active": false,
+      "dmgMul": 1.5,
+      "cooldown": 0
+    },
+    "frenzied_assault": {
+      "category": "attack_disrupt_buff",
+      "active": true,
+      "dmgMul": 1.8,
+      "maxTargets": 1,
+      "cooldown": 5,
+      "duration": 2,
+      "stunDur": 0.5,
+      "aspdBonus": 0.2
+    },
+    "frost_spike": {
+      "category": "attack_freeze",
+      "active": true,
+      "dmgMul": 1.1,
+      "maxTargets": 2,
+      "cooldown": 6,
+      "duration": 1,
+      "range": 130
+    },
+    "gale_bow": {
+      "category": "attack_disrupt",
+      "active": true,
+      "dmgMul": 0.85,
+      "maxTargets": 3,
+      "cooldown": 4,
+      "duration": 2,
+      "moveSlowFrac": 0.25
+    },
+    "glacial_shatter": {
+      "category": "attack_freeze",
+      "active": true,
+      "dmgMul": 0.8,
+      "maxTargets": 3,
+      "cooldown": 7,
+      "duration": 1.5,
+      "range": 130
+    },
+    "grail_swordfall": {
+      "category": "defense_support_aoe",
+      "active": true,
+      "dmgMul": 0.7,
+      "maxTargets": 3,
+      "cooldown": 8,
+      "duration": 6
+    },
+    "ground_slam": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 0.6,
+      "maxTargets": 2,
+      "cooldown": 4
+    },
+    "guard_stance": {
+      "category": "defense",
+      "active": true,
+      "cooldown": 4,
+      "duration": 1
+    },
+    "guard_thrust": {
+      "category": "attack_debuff",
+      "active": true,
+      "dmgMul": 1.2,
+      "maxTargets": 1,
+      "cooldown": 4,
+      "duration": 2
+    },
+    "guardblade": {
+      "category": "attack_defense",
+      "active": true,
+      "dmgMul": 1,
+      "maxTargets": 2,
+      "cooldown": 4,
+      "duration": 2,
+      "damageReduction": 0.2
+    },
+    "guardian_challenge": {
+      "category": "taunt_defense",
+      "active": true,
+      "maxTargets": 3,
+      "cooldown": 5,
+      "duration": 3,
+      "damageReduction": 0.3,
+      "range": 140
+    },
+    "guardian_oath": {
+      "category": "defense_support",
+      "active": true,
+      "maxTargets": 3,
+      "cooldown": 6,
+      "duration": 3
+    },
+    "guardian_swordfall": {
+      "category": "defense_support_aoe",
+      "active": true,
+      "dmgMul": 0.6,
+      "maxTargets": 2,
+      "cooldown": 7,
+      "duration": 5
+    },
+    "headshot": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 2,
+      "maxTargets": 1,
+      "cooldown": 4
+    },
+    "healing_field": {
+      "category": "heal",
+      "active": true,
+      "maxTargets": 2,
+      "cooldown": 4,
+      "duration": 3,
+      "range": 120,
+      "healFrac": 0.05,
+      "interval": 0.5
+    },
+    "healing_sanctuary": {
+      "category": "heal",
+      "active": true,
+      "maxTargets": 3,
+      "cooldown": 4,
+      "duration": 3,
+      "range": 120,
+      "healFrac": 0.07,
+      "interval": 0.5
+    },
+    "heavens_judgment": {
+      "category": "attack_focus",
+      "active": true,
+      "dmgMul": [
+        4,
+        5.5,
+        7
+      ],
+      "cooldown": 8,
+      "range": 150
+    },
+    "heavy_kick": {
+      "category": "attack_disrupt",
+      "active": true,
+      "dmgMul": 1,
+      "maxTargets": 1,
+      "cooldown": 4,
+      "duration": 4,
+      "moveSlowFrac": 0.3
+    },
+    "hollow_arrow": {
+      "category": "attack_defense",
+      "active": true,
+      "dmgMul": 1.7,
+      "maxTargets": 1,
+      "cooldown": 7
+    },
+    "holy_barrier": {
+      "category": "defense_support",
+      "active": true,
+      "maxTargets": 1,
+      "cooldown": 5,
+      "duration": 1
+    },
+    "impact_strike": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 1.7,
+      "maxTargets": 1,
+      "cooldown": 4
+    },
+    "ironwall_challenge": {
+      "category": "defense_taunt",
+      "active": true,
+      "maxTargets": 4,
+      "cooldown": 5,
+      "duration": 3,
+      "range": 160
+    },
+    "judgments_radiance": {
+      "category": "attack_disrupt",
+      "active": true,
+      "dmgMul": 1.8,
+      "maxTargets": 2,
+      "cooldown": 7,
+      "duration": 3,
+      "range": 40,
+      "bossDuration": 1.5
+    },
+    "lance_extension": {
+      "category": "enhance_pierce",
+      "active": true,
+      "dmgMul": 1.3,
+      "maxTargets": 2,
+      "cooldown": 7,
+      "duration": 3,
+      "range": 130
+    },
+    "legion_of_the_dead": {
+      "category": "summon",
+      "active": true,
+      "cooldown": 8
+    },
+    "life_sap": {
+      "category": "attack_heal",
+      "active": true,
+      "dmgMul": 1.15,
+      "maxTargets": 1,
+      "cooldown": 5,
+      "duration": 0.5
+    },
+    "life_siphon": {
+      "category": "attack_heal_support",
+      "active": true,
+      "dmgMul": 1.6,
+      "maxTargets": 1,
+      "cooldown": 6
+    },
+    "mass_charm": {
+      "category": "disrupt_trick",
+      "active": true,
+      "maxTargets": 2,
+      "cooldown": 10,
+      "duration": 3
+    },
+    "moonlit_memory": {
+      "category": "support_heal",
+      "active": true,
+      "maxTargets": 2,
+      "cooldown": 8,
+      "duration": 4
+    },
+    "mountain_roar": {
+      "category": "summon_disrupt",
+      "active": true,
+      "cooldown": 10,
+      "duration": 1.05
+    },
+    "nightmare_flurry": {
+      "category": "attack_combo",
+      "active": false,
+      "cooldown": 0
+    },
+    "overload_discharge": {
+      "category": "attack_chain",
+      "active": true,
+      "dmgMul": 0.9,
+      "maxTargets": 4,
+      "cooldown": 5,
+      "duration": 0.4
+    },
+    "peerless_spear": {
+      "category": "enhance_pierce",
+      "active": true,
+      "dmgMul": 1.3,
+      "maxTargets": 3,
+      "cooldown": 8,
+      "duration": 4,
+      "range": 160
+    },
+    "piercing_bullet": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 1.2,
+      "maxTargets": 2,
+      "cooldown": 4
+    },
+    "piercing_thrust": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 1.2,
+      "maxTargets": 2,
+      "cooldown": 4
+    },
+    "precision_shot": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 1.8,
+      "maxTargets": 1,
+      "cooldown": 4
+    },
+    "prophetic_mirror": {
+      "category": "support",
+      "active": true,
+      "maxTargets": 2,
+      "cooldown": 9,
+      "duration": 6
+    },
+    "reapers_dance": {
+      "category": "aoe_attack",
+      "active": true,
+      "dmgMul": 1.6,
+      "maxTargets": 3,
+      "cooldown": 7
+    },
+    "rift_arsenal": {
+      "category": "attack_combo",
+      "active": true,
+      "dmgMul": 1.8,
+      "cooldown": 7,
+      "duration": 4,
+      "range": 170
+    },
+    "root_drain": {
+      "category": "attack_heal",
+      "active": true,
+      "dmgMul": 0.8,
+      "maxTargets": 3,
+      "cooldown": 5,
+      "duration": 0.64
+    },
+    "ruin_tremor": {
+      "category": "aoe_survival",
+      "active": false,
+      "dmgMul": 0.7,
+      "maxTargets": 3,
+      "cooldown": 5,
+      "duration": 3
+    },
+    "rupturing_descent": {
+      "category": "attack_aoe_echo",
+      "active": true,
+      "dmgMul": 1.8,
+      "maxTargets": 3,
+      "cooldown": 8,
+      "range": 110
+    },
+    "salvation_arrow": {
+      "category": "support_revive",
+      "active": false,
+      "cooldown": 0,
+      "duration": 0
+    },
+    "savage_slash": {
+      "category": "attack_dot",
+      "active": true,
+      "maxTargets": 1,
+      "cooldown": 4
+    },
+    "savage_tusk": {
+      "category": "summon",
+      "active": true,
+      "cooldown": 8,
+      "duration": 1.05,
+      "healFrac": 1
+    },
+    "shackle_arrow": {
+      "category": "attack_disrupt",
+      "active": true,
+      "dmgMul": 1.2,
+      "maxTargets": 1,
+      "cooldown": 4,
+      "duration": 3,
+      "moveSlowFrac": 0.35
+    },
+    "shadow_harvest": {
+      "category": "lethal_survival",
+      "active": false,
+      "cooldown": 0,
+      "duration": 2
+    },
+    "shatter_cannon": {
+      "category": "attack_debuff",
+      "active": true,
+      "dmgMul": 2,
+      "maxTargets": 1,
+      "cooldown": 6,
+      "duration": 4
+    },
+    "shrink_ray": {
+      "category": "attack_debuff",
+      "active": true,
+      "dmgMul": 1.4,
+      "cooldown": 7,
+      "duration": 3,
+      "range": 150
+    },
+    "soul_feast": {
+      "category": "attack_heal_support",
+      "active": true,
+      "dmgMul": 1.8,
+      "maxTargets": 2,
+      "cooldown": 7,
+      "range": 200
+    },
+    "soul_severance": {
+      "category": "aoe_attack",
+      "active": true,
+      "dmgMul": 1.8,
+      "maxTargets": 4,
+      "cooldown": 8
+    },
+    "spear_cyclone": {
+      "category": "attack_defense",
+      "active": true,
+      "dmgMul": 0.25,
+      "maxTargets": 3,
+      "cooldown": 6,
+      "duration": 1,
+      "range": 40
+    },
+    "spectral_return": {
+      "category": "attack_pierce",
+      "active": true,
+      "dmgMul": 1,
+      "maxTargets": 4,
+      "cooldown": 8,
+      "range": 150
+    },
+    "spectral_rush": {
+      "category": "attack_pierce",
+      "active": true,
+      "dmgMul": 1.3,
+      "maxTargets": 3,
+      "cooldown": 7,
+      "range": 150
+    },
+    "spell_echo": {
+      "category": "support",
+      "active": true,
+      "maxTargets": 1,
+      "cooldown": 8,
+      "duration": 5
+    },
+    "spellblade_vortex": {
+      "category": "attack_disrupt",
+      "active": true,
+      "dmgMul": 1.4,
+      "maxTargets": 2,
+      "cooldown": 6,
+      "duration": 0.8
+    },
+    "storm_blade": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 1.3,
+      "maxTargets": 3,
+      "cooldown": 4
+    },
+    "suppressive_round": {
+      "category": "attack_debuff",
+      "active": true,
+      "dmgMul": 1.5,
+      "maxTargets": 1,
+      "cooldown": 5,
+      "duration": 3
+    },
+    "temporal_assault": {
+      "category": "attack_isolate_support",
+      "active": true,
+      "dmgMul": 2.4,
+      "cooldown": 9,
+      "duration": 3,
+      "range": 70,
+      "aspdBonus": 0.5
+    },
+    "timed_keg": {
+      "category": "aoe_disrupt",
+      "active": true,
+      "dmgMul": 1.1,
+      "maxTargets": 3,
+      "cooldown": 6,
+      "duration": 1.5
+    },
+    "titans_gaze": {
+      "category": "attack_debuff",
+      "active": true,
+      "dmgMul": 1.4,
+      "maxTargets": 2,
+      "cooldown": 7,
+      "duration": 3,
+      "range": 190
+    },
+    "triple_shot": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 1,
+      "maxTargets": 3,
+      "cooldown": 4
+    },
+    "triple_tide": {
+      "category": "attack_disrupt_heal_support",
+      "active": true,
+      "dmgMul": 1.1,
+      "maxTargets": 3,
+      "cooldown": 7
+    },
+    "twilight_barrage": {
+      "category": "attack_disrupt",
+      "active": true,
+      "dmgMul": 0.6,
+      "maxTargets": 4,
+      "cooldown": 8
+    },
+    "twin_bolt": {
+      "category": "attack",
+      "active": true,
+      "dmgMul": 0.8,
+      "maxTargets": 2,
+      "cooldown": 4
+    },
+    "two_faced_card": {
+      "category": "trick_disrupt_support",
+      "active": true,
+      "maxTargets": 1,
+      "cooldown": 6
+    },
+    "victory_signal": {
+      "category": "support_buff",
+      "active": false,
+      "cooldown": 0,
+      "duration": 4,
+      "aspdBonus": 0.15
+    },
+    "volt_saw": {
+      "category": "attack_aoe",
+      "active": true,
+      "dmgMul": 1.5,
+      "maxTargets": 3,
+      "cooldown": 4,
+      "duration": 0.4
+    },
+    "wild_stampede": {
+      "category": "attack_aoe_disrupt",
+      "active": true,
+      "dmgMul": 1.6,
+      "maxTargets": 4,
+      "cooldown": 8
+    },
+    "wings_of_victory": {
+      "category": "support_buff",
+      "active": false,
+      "cooldown": 0,
+      "duration": 4,
+      "aspdBonus": 0.25
+    }
+  },
+  "imprints": {
+    "amplify": [
+      {
+        "skillRangeMult": 1.3
+      },
+      {
+        "skillRangeMult": 1.35
+      },
+      {
+        "skillRangeMult": 1.4
+      },
+      {
+        "skillRangeMult": 1.45
+      },
+      {
+        "skillRangeMult": 1.5
+      }
+    ],
+    "bash": [
+      {
+        "chance": 0.18,
+        "icd": 2,
+        "stunDur": 0.5
+      },
+      {
+        "chance": 0.18,
+        "icd": 2,
+        "stunDur": 0.7
+      },
+      {
+        "chance": 0.18,
+        "icd": 2,
+        "stunDur": 0.9
+      },
+      {
+        "chance": 0.18,
+        "icd": 2,
+        "stunDur": 1.1
+      },
+      {
+        "chance": 0.18,
+        "icd": 2,
+        "stunDur": 1.3
+      }
+    ],
+    "blind": [
+      {
+        "blindDur": 0.4,
+        "chance": 0.16,
+        "icd": 2
+      },
+      {
+        "blindDur": 0.6,
+        "chance": 0.16,
+        "icd": 2
+      },
+      {
+        "blindDur": 0.8,
+        "chance": 0.16,
+        "icd": 2
+      },
+      {
+        "blindDur": 1,
+        "chance": 0.16,
+        "icd": 2
+      },
+      {
+        "blindDur": 1.3,
+        "chance": 0.16,
+        "icd": 2
+      }
+    ],
+    "block": [
+      {
+        "blockProb": 0.15
+      },
+      {
+        "blockProb": 0.18
+      },
+      {
+        "blockProb": 0.22
+      },
+      {
+        "blockProb": 0.26
+      },
+      {
+        "blockProb": 0.3
+      }
+    ],
+    "brace": [
+      {
+        "afterAttackDelay": 0.25,
+        "nextHitDamageMult": 1.25
+      },
+      {
+        "afterAttackDelay": 0.25,
+        "nextHitDamageMult": 1.35
+      },
+      {
+        "afterAttackDelay": 0.25,
+        "nextHitDamageMult": 1.5
+      },
+      {
+        "afterAttackDelay": 0.25,
+        "nextHitDamageMult": 1.65
+      },
+      {
+        "afterAttackDelay": 0.25,
+        "nextHitDamageMult": 1.8
+      }
+    ],
+    "chain": [
+      {
+        "bounceDamageFrac": 0.4,
+        "bounces": 1,
+        "chance": 0.3
+      },
+      {
+        "bounceDamageFrac": 0.4,
+        "bounces": 2,
+        "chance": 0.3
+      },
+      {
+        "bounceDamageFrac": 0.4,
+        "bounces": 3,
+        "chance": 0.3
+      },
+      {
+        "bounceDamageFrac": 0.4,
+        "bounces": 4,
+        "chance": 0.3
+      },
+      {
+        "bounceDamageFrac": 0.4,
+        "bounces": 5,
+        "chance": 0.3
+      }
+    ],
+    "chill": [
+      {
+        "bossSlowFrac": 0.125,
+        "dur": 2,
+        "slowFrac": 0.25
+      },
+      {
+        "bossSlowFrac": 0.15,
+        "dur": 2,
+        "slowFrac": 0.3
+      },
+      {
+        "bossSlowFrac": 0.175,
+        "dur": 2,
+        "slowFrac": 0.35
+      },
+      {
+        "bossSlowFrac": 0.2,
+        "dur": 2,
+        "slowFrac": 0.4
+      },
+      {
+        "bossSlowFrac": 0.225,
+        "dur": 2,
+        "slowFrac": 0.45
+      }
+    ],
+    "colossus_descent": [
+      {
+        "atkFrac": 0.4,
+        "hpFrac": 2,
+        "knockback": 20,
+        "respawn": 3,
+        "skillDmg": 1,
+        "skillEvery": 5,
+        "skillTargets": 5,
+        "stun": 0
+      },
+      {
+        "atkFrac": 0.5,
+        "hpFrac": 2.4,
+        "knockback": 22,
+        "respawn": 3,
+        "skillDmg": 1.4,
+        "skillEvery": 5,
+        "skillTargets": 5,
+        "stun": 0
+      },
+      {
+        "atkFrac": 0.6,
+        "hpFrac": 3,
+        "knockback": 25,
+        "respawn": 3,
+        "skillDmg": 2,
+        "skillEvery": 5,
+        "skillTargets": 5,
+        "stun": 0.4
+      },
+      {
+        "atkFrac": 0.75,
+        "hpFrac": 3.4,
+        "knockback": 28,
+        "respawn": 3,
+        "skillDmg": 2.4,
+        "skillEvery": 5,
+        "skillTargets": 5,
+        "stun": 0.6
+      },
+      {
+        "atkFrac": 0.9,
+        "hpFrac": 4,
+        "knockback": 32,
+        "respawn": 3,
+        "skillDmg": 3,
+        "skillEvery": 5,
+        "skillTargets": 5,
+        "stun": 0.8
+      }
+    ],
+    "earthquake": [
+      {
+        "chance": 0.12,
+        "damageMult": 1,
+        "icd": 7,
+        "stunDur": 0.8
+      },
+      {
+        "chance": 0.12,
+        "damageMult": 1.2,
+        "icd": 7,
+        "stunDur": 0.8
+      },
+      {
+        "chance": 0.12,
+        "damageMult": 1.4,
+        "icd": 6.5,
+        "stunDur": 0.8
+      },
+      {
+        "chance": 0.12,
+        "damageMult": 1.6,
+        "icd": 6.5,
+        "stunDur": 0.8
+      },
+      {
+        "chance": 0.12,
+        "damageMult": 1.8,
+        "icd": 6,
+        "stunDur": 0.8
+      }
+    ],
+    "enlarge": [
+      {
+        "atkBoost": 0.25,
+        "chance": 0.15,
+        "duration": 3,
+        "hpBoost": 0.3
+      },
+      {
+        "atkBoost": 0.27,
+        "chance": 0.15,
+        "duration": 3.5,
+        "hpBoost": 0.32
+      },
+      {
+        "atkBoost": 0.3,
+        "chance": 0.15,
+        "duration": 4,
+        "hpBoost": 0.35
+      },
+      {
+        "atkBoost": 0.33,
+        "chance": 0.15,
+        "duration": 4.5,
+        "hpBoost": 0.38
+      },
+      {
+        "atkBoost": 0.35,
+        "chance": 0.15,
+        "duration": 5,
+        "hpBoost": 0.4
+      }
+    ],
+    "execute": [
+      {
+        "icd": 1.5,
+        "threshold": 0.1
+      },
+      {
+        "icd": 1.3,
+        "threshold": 0.12
+      },
+      {
+        "icd": 1.1,
+        "threshold": 0.14
+      },
+      {
+        "icd": 0.9,
+        "threshold": 0.16
+      },
+      {
+        "icd": 0.7,
+        "threshold": 0.18
+      }
+    ],
+    "fear": [
+      {
+        "chance": 0.15,
+        "duration": 0.8,
+        "icd": 3
+      },
+      {
+        "chance": 0.17,
+        "duration": 0.9,
+        "icd": 3
+      },
+      {
+        "chance": 0.19,
+        "duration": 1,
+        "icd": 2.8
+      },
+      {
+        "chance": 0.22,
+        "duration": 1.1,
+        "icd": 2.6
+      },
+      {
+        "chance": 0.25,
+        "duration": 1.2,
+        "icd": 2.4
+      }
+    ],
+    "fortify": [
+      {
+        "damageReduction": 0.15
+      },
+      {
+        "damageReduction": 0.22
+      },
+      {
+        "damageReduction": 0.27
+      },
+      {
+        "damageReduction": 0.31
+      },
+      {
+        "damageReduction": 0.34
+      }
+    ],
+    "knockback": [
+      {
+        "chance": 0.18,
+        "icd": 2,
+        "knockbackDist": 10
+      },
+      {
+        "chance": 0.18,
+        "icd": 2,
+        "knockbackDist": 12
+      },
+      {
+        "chance": 0.18,
+        "icd": 2,
+        "knockbackDist": 14
+      },
+      {
+        "chance": 0.18,
+        "icd": 2,
+        "knockbackDist": 16
+      },
+      {
+        "chance": 0.18,
+        "icd": 2,
+        "knockbackDist": 18
+      }
+    ],
+    "lifesteal": [
+      {
+        "stealFrac": 0.04
+      },
+      {
+        "stealFrac": 0.06
+      },
+      {
+        "stealFrac": 0.08
+      },
+      {
+        "stealFrac": 0.1
+      },
+      {
+        "stealFrac": 0.12
+      }
+    ],
+    "majesty": [
+      {
+        "atkDebuff": 0.12,
+        "hpDebuff": 0.15
+      },
+      {
+        "atkDebuff": 0.2,
+        "hpDebuff": 0.23
+      },
+      {
+        "atkDebuff": 0.27,
+        "hpDebuff": 0.3
+      },
+      {
+        "atkDebuff": 0.35,
+        "hpDebuff": 0.38
+      },
+      {
+        "atkDebuff": 0.42,
+        "hpDebuff": 0.45
+      }
+    ],
+    "meteor": [
+      {
+        "chance": 0.1,
+        "damageMult": 1.8,
+        "icd": 6
+      },
+      {
+        "chance": 0.1,
+        "damageMult": 2.1,
+        "icd": 6
+      },
+      {
+        "chance": 0.1,
+        "damageMult": 2.4,
+        "icd": 6
+      },
+      {
+        "chance": 0.1,
+        "damageMult": 2.7,
+        "icd": 6
+      },
+      {
+        "chance": 0.1,
+        "damageMult": 3,
+        "icd": 6
+      }
+    ],
+    "overdrive": [
+      {
+        "killDamageBoost": 1
+      },
+      {
+        "killDamageBoost": 1.5
+      },
+      {
+        "killDamageBoost": 2
+      },
+      {
+        "killDamageBoost": 2.5
+      },
+      {
+        "killDamageBoost": 3
+      }
+    ],
+    "overlord": [
+      {
+        "maxFollowers": 2,
+        "pwrMul": 1
+      },
+      {
+        "maxFollowers": 3,
+        "pwrMul": 1
+      },
+      {
+        "maxFollowers": 4,
+        "pwrMul": 1
+      },
+      {
+        "maxFollowers": 4,
+        "pwrMul": 1.25
+      },
+      {
+        "maxFollowers": 4,
+        "pwrMul": 1.5
+      }
+    ],
+    "pierce": [
+      {
+        "maxPierceTargets": 1,
+        "pierceDamageFrac": 0.25
+      },
+      {
+        "maxPierceTargets": 1,
+        "pierceDamageFrac": 0.35
+      },
+      {
+        "maxPierceTargets": 2,
+        "pierceDamageFrac": 0.35
+      },
+      {
+        "maxPierceTargets": 2,
+        "pierceDamageFrac": 0.45
+      },
+      {
+        "maxPierceTargets": 3,
+        "pierceDamageFrac": 0.35
+      }
+    ],
+    "poison": [
+      {
+        "chance": 0.25,
+        "duration": 2,
+        "maxHPFrac": 0.012,
+        "maxStacks": 1,
+        "tickInterval": 0.5
+      },
+      {
+        "chance": 0.25,
+        "duration": 2.5,
+        "maxHPFrac": 0.014,
+        "maxStacks": 1,
+        "tickInterval": 0.5
+      },
+      {
+        "chance": 0.25,
+        "duration": 3,
+        "maxHPFrac": 0.016,
+        "maxStacks": 1,
+        "tickInterval": 0.5
+      },
+      {
+        "chance": 0.25,
+        "duration": 4,
+        "maxHPFrac": 0.018,
+        "maxStacks": 1,
+        "tickInterval": 0.5
+      },
+      {
+        "chance": 0.25,
+        "duration": 5,
+        "maxHPFrac": 0.02,
+        "maxStacks": 1,
+        "tickInterval": 0.5
+      }
+    ],
+    "relentless": [
+      {
+        "aspdPerStack": 0.04,
+        "maxStacks": 4,
+        "resetAfter": 0.5
+      },
+      {
+        "aspdPerStack": 0.05,
+        "maxStacks": 4,
+        "resetAfter": 0.5
+      },
+      {
+        "aspdPerStack": 0.05,
+        "maxStacks": 5,
+        "resetAfter": 0.5
+      },
+      {
+        "aspdPerStack": 0.06,
+        "maxStacks": 5,
+        "resetAfter": 0.5
+      },
+      {
+        "aspdPerStack": 0.06,
+        "maxStacks": 6,
+        "resetAfter": 0.5
+      }
+    ],
+    "revival": [
+      {
+        "atkBoost": 0.2,
+        "duration": 8,
+        "hpFrac": 0.4
+      },
+      {
+        "atkBoost": 0.25,
+        "duration": 10,
+        "hpFrac": 0.5
+      },
+      {
+        "atkBoost": 0.3,
+        "duration": 12,
+        "hpFrac": 0.6
+      },
+      {
+        "atkBoost": 0.35,
+        "duration": 14,
+        "hpFrac": 0.7
+      },
+      {
+        "atkBoost": 0.4,
+        "duration": 16,
+        "hpFrac": 0.8
+      }
+    ],
+    "ruin": [
+      {
+        "dotRatio": 0.06
+      },
+      {
+        "dotRatio": 0.09
+      },
+      {
+        "dotRatio": 0.12
+      },
+      {
+        "dotRatio": 0.16
+      },
+      {
+        "dotRatio": 0.2
+      }
+    ],
+    "self_destruct": [
+      {
+        "hpDamageFrac": 0.6,
+        "stunDur": 1
+      },
+      {
+        "hpDamageFrac": 0.7,
+        "stunDur": 1
+      },
+      {
+        "hpDamageFrac": 0.8,
+        "stunDur": 1
+      },
+      {
+        "hpDamageFrac": 0.9,
+        "stunDur": 1
+      },
+      {
+        "hpDamageFrac": 1,
+        "stunDur": 1
+      }
+    ],
+    "shadow_clone": [
+      {
+        "atkFrac": 0.7,
+        "dur": 8,
+        "hpFrac": 0.55,
+        "respawn": 2
+      },
+      {
+        "atkFrac": 0.75,
+        "dur": 8,
+        "hpFrac": 0.6,
+        "respawn": 2
+      },
+      {
+        "atkFrac": 0.8,
+        "dur": 8,
+        "hpFrac": 0.65,
+        "respawn": 2
+      },
+      {
+        "atkFrac": 0.85,
+        "dur": 8,
+        "hpFrac": 0.7,
+        "respawn": 2
+      },
+      {
+        "atkFrac": 0.9,
+        "dur": 8,
+        "hpFrac": 0.75,
+        "respawn": 2
+      }
+    ],
+    "shrink": [
+      {
+        "atkReduction": 0.2,
+        "chance": 0.1,
+        "duration": 3,
+        "visualScale": 0.75
+      },
+      {
+        "atkReduction": 0.25,
+        "chance": 0.12,
+        "duration": 3,
+        "visualScale": 0.75
+      },
+      {
+        "atkReduction": 0.3,
+        "chance": 0.14,
+        "duration": 3,
+        "visualScale": 0.75
+      },
+      {
+        "atkReduction": 0.35,
+        "chance": 0.16,
+        "duration": 3,
+        "visualScale": 0.75
+      },
+      {
+        "atkReduction": 0.4,
+        "chance": 0.2,
+        "duration": 3,
+        "visualScale": 0.75
+      }
+    ],
+    "skyward_strike": [
+      {
+        "airDur": 0.8,
+        "chance": 0.12,
+        "damageMult": 1.1,
+        "icd": 6
+      },
+      {
+        "airDur": 0.9,
+        "chance": 0.12,
+        "damageMult": 1.3,
+        "icd": 6
+      },
+      {
+        "airDur": 1,
+        "chance": 0.12,
+        "damageMult": 1.5,
+        "icd": 6
+      },
+      {
+        "airDur": 1.1,
+        "chance": 0.12,
+        "damageMult": 1.75,
+        "icd": 6
+      },
+      {
+        "airDur": 1.2,
+        "chance": 0.12,
+        "damageMult": 2,
+        "icd": 6
+      }
+    ],
+    "soul_split": [
+      {
+        "duration": 3,
+        "icd": 8
+      },
+      {
+        "duration": 3.5,
+        "icd": 8
+      },
+      {
+        "duration": 4,
+        "icd": 8
+      },
+      {
+        "duration": 4.5,
+        "icd": 8
+      },
+      {
+        "duration": 5,
+        "icd": 8
+      }
+    ],
+    "timeless": [
+      {
+        "chance": 0.08,
+        "duration": 3,
+        "icd": 8
+      },
+      {
+        "chance": 0.1,
+        "duration": 3.5,
+        "icd": 8
+      },
+      {
+        "chance": 0.12,
+        "duration": 4,
+        "icd": 8
+      },
+      {
+        "chance": 0.15,
+        "duration": 5,
+        "icd": 8
+      },
+      {
+        "chance": 0.18,
+        "duration": 6,
+        "icd": 8
+      }
+    ],
+    "transfer": [
+      {
+        "spreadFrac": 0.3,
+        "spreadRange": 36,
+        "spreadTargets": 1
+      },
+      {
+        "spreadFrac": 0.4,
+        "spreadRange": 36,
+        "spreadTargets": 1
+      },
+      {
+        "spreadFrac": 0.35,
+        "spreadRange": 36,
+        "spreadTargets": 2
+      },
+      {
+        "spreadFrac": 0.4,
+        "spreadRange": 36,
+        "spreadTargets": 2
+      },
+      {
+        "spreadFrac": 0.3,
+        "spreadRange": 36,
+        "spreadTargets": 3
+      }
+    ],
+    "undying_soul": [
+      {
+        "atkFrac": 0.4
+      },
+      {
+        "atkFrac": 0.5
+      },
+      {
+        "atkFrac": 0.6
+      },
+      {
+        "atkFrac": 0.7
+      },
+      {
+        "atkFrac": 0.8
+      }
+    ],
+    "volley": [
+      {
+        "every": 3,
+        "extraHitFrac": 0.4
+      },
+      {
+        "every": 3,
+        "extraHitFrac": 0.6
+      },
+      {
+        "every": 3,
+        "extraHitFrac": 0.8
+      },
+      {
+        "every": 3,
+        "extraHitFrac": 1
+      },
+      {
+        "every": 3,
+        "extraHitFrac": 1.3
+      }
+    ]
+  },
+  "factions": {
+    "abyss": {
+      "thresholds": [
+        2,
+        3,
+        4
+      ],
+      "values": [
+        20,
+        30,
+        40
+      ]
+    },
+    "arcane": {
+      "thresholds": [
+        2,
+        3,
+        4
+      ],
+      "values": [
+        12,
+        22,
+        40
+      ]
+    },
+    "celestial": {
+      "thresholds": [
+        2,
+        3
+      ],
+      "values": [
+        20,
+        40
+      ]
+    },
+    "empire": {
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "values": [
+        10,
+        20,
+        35
+      ]
+    },
+    "engineer": {
+      "thresholds": [
+        2,
+        3
+      ],
+      "values": [
+        1,
+        1
+      ]
+    },
+    "forest": {
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "values": [
+        10,
+        18,
+        30
+      ]
+    },
+    "holy": {
+      "thresholds": [
+        2,
+        3
+      ],
+      "values": [
+        20,
+        35
+      ]
+    },
+    "outlaw": {
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "values": [
+        15,
+        35,
+        60
+      ]
+    },
+    "tribe": {
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "values": [
+        8,
+        16,
+        30
+      ]
+    },
+    "undead": {
+      "thresholds": [
+        2,
+        3,
+        4
+      ],
+      "values": [
+        3,
+        4,
+        5
+      ]
+    }
+  }
+}
