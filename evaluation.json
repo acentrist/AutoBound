@@ -1,0 +1,32 @@
+{
+  "build": "27477013",
+  "revision": "07810d448e78fd54f6202c1b05b5c347d5537d0c",
+  "files": {
+    "Expedition/20_policy.lua": "2b158a9443b488d40603e865fe5218ba7f5502189a70f99f8fae5a33411b5f5d",
+    "Expedition/22_choices.lua": "85b7d5a8c77fd7885329e3fde95304d36c362e21d6f7eb68391d8111b700ec27",
+    "Expedition/24_hammer.lua": "121283f6c3c2528fc61f15c6fb8c6149b9787428fb31cdfcc858a80ac4b7676d",
+    "Expedition/30_adapter.lua": "53aeedae15a06815a21996cd003ea829a82709c35d93c836d0f351c926cb1d84",
+    "Expedition/journey.patch": "e78aebc74721efbeb329ce5f3195116160d87c6e690d91afa9b4d29ed650976f"
+  },
+  "opening": "hammer:3109:151,seek:3109:151,seek:3221:151,hammer:3221:151,hammer:3343:151,seek:3343:151,seek:3467:151,hammer:3467:151,hammer:3581:151,seek:3581:151,seek:3709:151,hammer:3709:151,hammer:3833:151,seek:3833:151,seek:3967:151,hammer:3967:151,hammer:4079:151,seek:4079:151,seek:4201:151,hammer:4201:151",
+  "comparison": "keep:947:151,keep:947:151,absorb:947:151",
+  "battle_limit": 108000,
+  "milestones": [
+    10,
+    25,
+    50,
+    100,
+    150,
+    151
+  ],
+  "primary": 151,
+  "prerequisites": [
+    "hammer",
+    "W09",
+    "A09",
+    "prism_D",
+    "eligible",
+    "recruit",
+    "replacement_at_cap"
+  ]
+}

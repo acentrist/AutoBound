@@ -1,0 +1,29 @@
+# Stage 1 transition evaluation
+
+The [frozen schedule](evaluation.json) was set before trying these opening labels. It fixes the policy inputs, adapter, journey hooks, order, battle step limit and observation horizon on build 27477013. The development run with label 947 and its five companions are outside this set.
+
+## One opening question
+
+How often does the policy get through the second gatekeeper and the following wave, with an unbroken sequence of wins at full base HP? Use W1–151. Ten previously unused public draw labels each start once under each policy. Alternate which policy runs first. A label influences two public random functions. It does not determine every game choice, so report counts for each policy without assuming their trajectories were matched.
+
+* **hammer** uses the best of the eight planned cores on offer. Redraw a weaker hand if affordable. Keep both trained owners when they fit.
+* **seek** keeps the initial free redraws for later hands on a first miss. On choices 2–6, continue looking for Hammer within the redraw budget. Hold three Essence while shopping, except for Decoy Dummy. This tests the combined search and purchase policy. It cannot isolate either change.
+* Both use the same map 44, full detached research, Blast, W1 admission and legal action handlers. No supplied units, equipment, preloaded reserve or forced draw outcomes. Leave every cost and grant in the run.
+
+Count an entry when its run starts. Include defeats, unresolved starts and unfunded opportunities. A run can use the early shield or recover HP and finish a milestone without earning the perfect result. Track every observed base drop and every loss separately. Report the numerator, number started and number not started. For secondary diagnostics, record W10, 25, 50, 100 and 150, time to Hammer, Phantom, Seraph, Prism D, the first transfer opportunity, a recruit and replacement at capacity. Count clean survival through W151 per start and per eligible start. W151 cannot estimate W1000 reliability.
+
+## One transfer question
+
+The separate control starts from W1 using the development label 947. Run keep twice, then absorb once. If the label misses the decision, repeat the same three arms for the first eligible label in the opening schedule, in schedule order with its original search policy. A failure to reach the decision remains a result.
+
+Take the first legal opportunity after trimming and before battle with a W09, an A09 at LV95 or higher, Overlord on A09, and enough Majesty to preserve the stronger of their auras. Keep the formation or have Seraph absorb Phantom. Hold Seraph as the successor so that a newly drawn W cannot replace it. No recruit is required before this decision. The freed space may be used by the ordinary policy.
+
+Require the same build, profile, options, public label, collector, every recorded wave before the decision, and the same partial preparation before absorption. Exclude host elapsed time and sampled memory. Repeated controls also need the same later observations. If a comparison fails, describe the earliest mismatch. A clean A/B comparison requires a matching control repeat. Separate nonmatching outcomes from controlled evidence.
+
+Compare the decision wave through the next gatekeeper and following ordinary wave. The W151 cutoff can censor a late decision. Record the levels gained, first base loss, wins, deaths, hits on paid fighters, control gaps, kills, new followers and their share of effective damage. A survivor in one arm cannot prove the other would have failed.
+
+## Decisions after the test
+
+Keep Phantom by default if it fits and Seraph can renew followers. Change that recommendation only if measured benefits to survival, recruitment or control justify the irreversible transfer. If the opening still fails, identify the first limiting event before selecting a further test. Do not relabel a development attempt as a new start.
+
+Keep every archived run even if the policy changes. For a new revision, make a separate schedule. Use a new capture directory for each invocation and verify the previous evidence without a game launch.
