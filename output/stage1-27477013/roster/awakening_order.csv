@@ -1,0 +1,700 @@
+owner,unit,role,priority,id,effect,first_stage
+A01,Longbowman,archer,1,A08,Long Reach,Basic attack {dist.png} +12.
+A01,Longbowman,archer,2,A07,Range Pressure,Your basic attacks reduce the ranged target’s basic attack {dist.png} by 18.
+A01,Longbowman,archer,3,A11,Extra Volley,Shooting skills hit 1 additional enemy. Additional shot damage: 30% of one original shot.
+A01,Longbowman,archer,4,A04,Focus Fire,Deal 6% more basic attack damage to enemies an ally is also attacking.
+A01,Longbowman,archer,5,A01,Long Shot,Deal 5% more basic attack damage to distant enemies.
+A01,Longbowman,archer,6,A14,Spread Fire,Skills that attack multiple enemies deal 8% more damage.
+A01,Longbowman,archer,7,A05,Solo Shot,Deal 8% more basic attack damage while no other ally is beside you.
+A01,Longbowman,archer,8,A02,Close Shot,Deal 16% more basic attack damage to enemies beside you.
+A01,Longbowman,archer,9,A12,Spread Out,Take 12% less area damage while no other ally is beside you.
+A01,Longbowman,archer,10,A09,Heavy Shot,Basic attack damage +15%. {aspd.png} -10%.
+A02,Marksman,archer,1,A08,Long Reach,Basic attack {dist.png} +12.
+A02,Marksman,archer,2,A07,Range Pressure,Your basic attacks reduce the ranged target’s basic attack {dist.png} by 18.
+A02,Marksman,archer,3,A04,Focus Fire,Deal 6% more basic attack damage to enemies an ally is also attacking.
+A02,Marksman,archer,4,A01,Long Shot,Deal 5% more basic attack damage to distant enemies.
+A02,Marksman,archer,5,A13,Follow-up Shot,Fire 1 additional projectile at an enemy hit by your skill. Additional damage: 30% of your {atk.png}.
+A02,Marksman,archer,6,A05,Solo Shot,Deal 8% more basic attack damage while no other ally is beside you.
+A02,Marksman,archer,7,A02,Close Shot,Deal 16% more basic attack damage to enemies beside you.
+A02,Marksman,archer,8,A12,Spread Out,Take 12% less area damage while no other ally is beside you.
+A02,Marksman,archer,9,A09,Heavy Shot,Basic attack damage +15%. {aspd.png} -10%.
+A03,High Elf,control,1,A08,Long Reach,Basic attack {dist.png} +12.
+A03,High Elf,control,2,A07,Range Pressure,Your basic attacks reduce the ranged target’s basic attack {dist.png} by 18.
+A03,High Elf,control,3,A11,Extra Volley,Shooting skills hit 1 additional enemy. Additional shot damage: 30% of one original shot.
+A03,High Elf,control,4,A04,Focus Fire,Deal 6% more basic attack damage to enemies an ally is also attacking.
+A03,High Elf,control,5,A01,Long Shot,Deal 5% more basic attack damage to distant enemies.
+A03,High Elf,control,6,A14,Spread Fire,Skills that attack multiple enemies deal 8% more damage.
+A03,High Elf,control,7,A05,Solo Shot,Deal 8% more basic attack damage while no other ally is beside you.
+A03,High Elf,control,8,A02,Close Shot,Deal 16% more basic attack damage to enemies beside you.
+A03,High Elf,control,9,A12,Spread Out,Take 12% less area damage while no other ally is beside you.
+A03,High Elf,control,10,A09,Heavy Shot,Basic attack damage +15%. {aspd.png} -10%.
+A04,Deadeye,archer,1,A08,Long Reach,Basic attack {dist.png} +12.
+A04,Deadeye,archer,2,A07,Range Pressure,Your basic attacks reduce the ranged target’s basic attack {dist.png} by 18.
+A04,Deadeye,archer,3,A04,Focus Fire,Deal 6% more basic attack damage to enemies an ally is also attacking.
+A04,Deadeye,archer,4,A01,Long Shot,Deal 5% more basic attack damage to distant enemies.
+A04,Deadeye,archer,5,A13,Follow-up Shot,Fire 1 additional projectile at an enemy hit by your skill. Additional damage: 30% of your {atk.png}.
+A04,Deadeye,archer,6,A05,Solo Shot,Deal 8% more basic attack damage while no other ally is beside you.
+A04,Deadeye,archer,7,A02,Close Shot,Deal 16% more basic attack damage to enemies beside you.
+A04,Deadeye,archer,8,A12,Spread Out,Take 12% less area damage while no other ally is beside you.
+A04,Deadeye,archer,9,A09,Heavy Shot,Basic attack damage +15%. {aspd.png} -10%.
+A05,Cannoneer,control,1,A08,Long Reach,Basic attack {dist.png} +12.
+A05,Cannoneer,control,2,A07,Range Pressure,Your basic attacks reduce the ranged target’s basic attack {dist.png} by 18.
+A05,Cannoneer,control,3,A17,Piercing Shell,"Before reaching its target, Shatter Cannon deals 50% {atk.png} damage to 1 other enemy in its path."
+A05,Cannoneer,control,4,A04,Focus Fire,Deal 6% more basic attack damage to enemies an ally is also attacking.
+A05,Cannoneer,control,5,A16,Cannon Pursuit,Prioritize enemies suppressed by Shatter Cannon. Basic attack damage against them +10%.
+A05,Cannoneer,control,6,A01,Long Shot,Deal 5% more basic attack damage to distant enemies.
+A05,Cannoneer,control,7,A13,Follow-up Shot,Fire 1 additional projectile at an enemy hit by your skill. Additional damage: 30% of your {atk.png}.
+A05,Cannoneer,control,8,A05,Solo Shot,Deal 8% more basic attack damage while no other ally is beside you.
+A05,Cannoneer,control,9,A02,Close Shot,Deal 16% more basic attack damage to enemies beside you.
+A05,Cannoneer,control,10,A12,Spread Out,Take 12% less area damage while no other ally is beside you.
+A05,Cannoneer,control,11,A09,Heavy Shot,Basic attack damage +15%. {aspd.png} -10%.
+A06,Demolitionist,control,1,A19,Scatter Charge,Concussion Bomb hits 5 enemies instead of 3. Each takes 115% {atk.png} damage.
+A06,Demolitionist,control,2,A18,Repelling Bomb,Concussion Bomb knocks enemies back. Bosses and knockback-immune enemies only take damage.
+A06,Demolitionist,control,3,A08,Long Reach,Basic attack {dist.png} +12.
+A06,Demolitionist,control,4,A07,Range Pressure,Your basic attacks reduce the ranged target’s basic attack {dist.png} by 18.
+A06,Demolitionist,control,5,A15,Double Blast,Skill explosions detonate once more. The extra blast hits 2 nearby enemies for 15% of your {atk.png}.
+A06,Demolitionist,control,6,A04,Focus Fire,Deal 6% more basic attack damage to enemies an ally is also attacking.
+A06,Demolitionist,control,7,A01,Long Shot,Deal 5% more basic attack damage to distant enemies.
+A06,Demolitionist,control,8,A14,Spread Fire,Skills that attack multiple enemies deal 8% more damage.
+A06,Demolitionist,control,9,A05,Solo Shot,Deal 8% more basic attack damage while no other ally is beside you.
+A06,Demolitionist,control,10,A02,Close Shot,Deal 16% more basic attack damage to enemies beside you.
+A06,Demolitionist,control,11,A12,Spread Out,Take 12% less area damage while no other ally is beside you.
+A06,Demolitionist,control,12,A09,Heavy Shot,Basic attack damage +15%. {aspd.png} -10%.
+A07,Raven,archer,1,A08,Long Reach,Basic attack {dist.png} +12.
+A07,Raven,archer,2,A07,Range Pressure,Your basic attacks reduce the ranged target’s basic attack {dist.png} by 18.
+A07,Raven,archer,3,A11,Extra Volley,Shooting skills hit 1 additional enemy. Additional shot damage: 30% of one original shot.
+A07,Raven,archer,4,A21,Rapid Descent,Twilight Barrage: casting and falling speed +20%. Damage +5%.
+A07,Raven,archer,5,A04,Focus Fire,Deal 6% more basic attack damage to enemies an ally is also attacking.
+A07,Raven,archer,6,A01,Long Shot,Deal 5% more basic attack damage to distant enemies.
+A07,Raven,archer,7,A14,Spread Fire,Skills that attack multiple enemies deal 8% more damage.
+A07,Raven,archer,8,A20,Focused Barrage,Twilight Barrage focuses on the enemy with the most HP. Total damage +8%.
+A07,Raven,archer,9,A05,Solo Shot,Deal 8% more basic attack damage while no other ally is beside you.
+A07,Raven,archer,10,A02,Close Shot,Deal 16% more basic attack damage to enemies beside you.
+A07,Raven,archer,11,A12,Spread Out,Take 12% less area damage while no other ally is beside you.
+A07,Raven,archer,12,A09,Heavy Shot,Basic attack damage +15%. {aspd.png} -10%.
+A08,Mirage,archer,1,A08,Long Reach,Basic attack {dist.png} +12.
+A08,Mirage,archer,2,A07,Range Pressure,Your basic attacks reduce the ranged target’s basic attack {dist.png} by 18.
+A08,Mirage,archer,3,A22,Devouring Ward,"When Devouring Arrow hits an enemy, gain a shield equal to 8% of your max {hp.png}."
+A08,Mirage,archer,4,A04,Focus Fire,Deal 6% more basic attack damage to enemies an ally is also attacking.
+A08,Mirage,archer,5,A01,Long Shot,Deal 5% more basic attack damage to distant enemies.
+A08,Mirage,archer,6,A23,Void Pierce,Devouring Arrow pierces its first enemy and deals 50% {atk.png} damage to 1 enemy behind it.
+A08,Mirage,archer,7,A13,Follow-up Shot,Fire 1 additional projectile at an enemy hit by your skill. Additional damage: 30% of your {atk.png}.
+A08,Mirage,archer,8,A05,Solo Shot,Deal 8% more basic attack damage while no other ally is beside you.
+A08,Mirage,archer,9,A02,Close Shot,Deal 16% more basic attack damage to enemies beside you.
+A08,Mirage,archer,10,A12,Spread Out,Take 12% less area damage while no other ally is beside you.
+A08,Mirage,archer,11,A09,Heavy Shot,Basic attack damage +15%. {aspd.png} -10%.
+A09,Seraph,recruit,1,A08,Long Reach,Basic attack {dist.png} +12.
+A09,Seraph,recruit,2,A07,Range Pressure,Your basic attacks reduce the ranged target’s basic attack {dist.png} by 18.
+A09,Seraph,recruit,3,A24,Return Ward,An ally revived by Celestial Return gains a shield equal to 12% of their max {hp.png}.
+A09,Seraph,recruit,4,A25,Hymn of the Living,"While Celestial Return remains unused, basic attack damage +8%."
+A09,Seraph,recruit,5,A04,Focus Fire,Deal 6% more basic attack damage to enemies an ally is also attacking.
+A09,Seraph,recruit,6,A01,Long Shot,Deal 5% more basic attack damage to distant enemies.
+A09,Seraph,recruit,7,A05,Solo Shot,Deal 8% more basic attack damage while no other ally is beside you.
+A09,Seraph,recruit,8,A02,Close Shot,Deal 16% more basic attack damage to enemies beside you.
+A09,Seraph,recruit,9,A12,Spread Out,Take 12% less area damage while no other ally is beside you.
+A09,Seraph,recruit,10,A09,Heavy Shot,Basic attack damage +15%. {aspd.png} -10%.
+A10,Eclipse,archer,1,A08,Long Reach,Basic attack {dist.png} +12.
+A10,Eclipse,archer,2,A07,Range Pressure,Your basic attacks reduce the ranged target’s basic attack {dist.png} by 18.
+A10,Eclipse,archer,3,A04,Focus Fire,Deal 6% more basic attack damage to enemies an ally is also attacking.
+A10,Eclipse,archer,4,A01,Long Shot,Deal 5% more basic attack damage to distant enemies.
+A10,Eclipse,archer,5,A14,Spread Fire,Skills that attack multiple enemies deal 8% more damage.
+A10,Eclipse,archer,6,A27,Loaded Aftershot,A snipe kill adds 30% {atk.png} damage to your next basic attack. Stores only 1 charge.
+A10,Eclipse,archer,7,A05,Solo Shot,Deal 8% more basic attack damage while no other ally is beside you.
+A10,Eclipse,archer,8,A02,Close Shot,Deal 16% more basic attack damage to enemies beside you.
+A10,Eclipse,archer,9,A12,Spread Out,Take 12% less area damage while no other ally is beside you.
+A10,Eclipse,archer,10,A26,Duel Snipe,"Eclipse Snipe deals 390% {atk.png} damage to 1 enemy, with no follow-up shots."
+A10,Eclipse,archer,11,A09,Heavy Shot,Basic attack damage +15%. {aspd.png} -10%.
+D01,Sword Emperor,warrior,1,D06,Impact Guard,"If a single hit would deal at least 10% of your max {hp.png}, reduce that hit's damage by 10%."
+D01,Sword Emperor,warrior,2,D01,Focus,Each consecutive basic attack against the same enemy increases basic attack damage by 2%. Stacks up to 5 times.
+D01,Sword Emperor,warrior,3,D12,Ranged Guard,Take 10% less projectile damage.
+D01,Sword Emperor,warrior,4,D11,Back to Back,"With an ally right behind you, take 10% less melee damage."
+D01,Sword Emperor,warrior,5,D08,Blade Focus,Basic attack damage +5%.
+D01,Sword Emperor,warrior,6,D05,Face-off,Deal 6% more basic attack damage to enemies attacking you.
+D01,Sword Emperor,warrior,7,D04,Paired Strike,"When using basic attacks against the same enemy as a melee ally beside you, deal extra damage equal to 8% of your {atk.png} to that enemy."
+D01,Sword Emperor,warrior,8,D10,Isolated Guard,Take 8% less damage from enemies separated from other enemies.
+D01,Sword Emperor,warrior,9,D03,Isolation,Deal 8% more basic attack damage to enemies separated from other enemies.
+D01,Sword Emperor,warrior,10,D02,Exploit Opening,Deal 20% more basic attack damage to enemies using a skill.
+D02,General,warrior,1,D06,Impact Guard,"If a single hit would deal at least 10% of your max {hp.png}, reduce that hit's damage by 10%."
+D02,General,warrior,2,D01,Focus,Each consecutive basic attack against the same enemy increases basic attack damage by 2%. Stacks up to 5 times.
+D02,General,warrior,3,D12,Ranged Guard,Take 10% less projectile damage.
+D02,General,warrior,4,D11,Back to Back,"With an ally right behind you, take 10% less melee damage."
+D02,General,warrior,5,D08,Blade Focus,Basic attack damage +5%.
+D02,General,warrior,6,D05,Face-off,Deal 6% more basic attack damage to enemies attacking you.
+D02,General,warrior,7,D04,Paired Strike,"When using basic attacks against the same enemy as a melee ally beside you, deal extra damage equal to 8% of your {atk.png} to that enemy."
+D02,General,warrior,8,D10,Isolated Guard,Take 8% less damage from enemies separated from other enemies.
+D02,General,warrior,9,D03,Isolation,Deal 8% more basic attack damage to enemies separated from other enemies.
+D02,General,warrior,10,D14,Long Arc,Attack skills gain 10 {dist.png}.
+D02,General,warrior,11,D02,Exploit Opening,Deal 20% more basic attack damage to enemies using a skill.
+D03,Ent Lord,sustain,1,D06,Impact Guard,"If a single hit would deal at least 10% of your max {hp.png}, reduce that hit's damage by 10%."
+D03,Ent Lord,sustain,2,D13,Shared Roots,Share 10% of the healing you would receive from Root Drain with 1 injured ally beside you.
+D03,Ent Lord,sustain,3,D12,Ranged Guard,Take 10% less projectile damage.
+D03,Ent Lord,sustain,4,D11,Back to Back,"With an ally right behind you, take 10% less melee damage."
+D03,Ent Lord,sustain,5,D01,Focus,Each consecutive basic attack against the same enemy increases basic attack damage by 2%. Stacks up to 5 times.
+D03,Ent Lord,sustain,6,D08,Blade Focus,Basic attack damage +5%.
+D03,Ent Lord,sustain,7,D05,Face-off,Deal 6% more basic attack damage to enemies attacking you.
+D03,Ent Lord,sustain,8,D04,Paired Strike,"When using basic attacks against the same enemy as a melee ally beside you, deal extra damage equal to 8% of your {atk.png} to that enemy."
+D03,Ent Lord,sustain,9,D10,Isolated Guard,Take 8% less damage from enemies separated from other enemies.
+D03,Ent Lord,sustain,10,D03,Isolation,Deal 8% more basic attack damage to enemies separated from other enemies.
+D03,Ent Lord,sustain,11,D02,Exploit Opening,Deal 20% more basic attack damage to enemies using a skill.
+D04,Frankenstein,warrior,1,D06,Impact Guard,"If a single hit would deal at least 10% of your max {hp.png}, reduce that hit's damage by 10%."
+D04,Frankenstein,warrior,2,D01,Focus,Each consecutive basic attack against the same enemy increases basic attack damage by 2%. Stacks up to 5 times.
+D04,Frankenstein,warrior,3,D12,Ranged Guard,Take 10% less projectile damage.
+D04,Frankenstein,warrior,4,D11,Back to Back,"With an ally right behind you, take 10% less melee damage."
+D04,Frankenstein,warrior,5,D08,Blade Focus,Basic attack damage +5%.
+D04,Frankenstein,warrior,6,D05,Face-off,Deal 6% more basic attack damage to enemies attacking you.
+D04,Frankenstein,warrior,7,D04,Paired Strike,"When using basic attacks against the same enemy as a melee ally beside you, deal extra damage equal to 8% of your {atk.png} to that enemy."
+D04,Frankenstein,warrior,8,D10,Isolated Guard,Take 8% less damage from enemies separated from other enemies.
+D04,Frankenstein,warrior,9,D03,Isolation,Deal 8% more basic attack damage to enemies separated from other enemies.
+D04,Frankenstein,warrior,10,D02,Exploit Opening,Deal 20% more basic attack damage to enemies using a skill.
+D05,Arbiter,silence,1,D15,Seal Assault,Allies deal 5% more damage to enemies you have silenced or frozen.
+D05,Arbiter,silence,2,D16,Weight of Silence,Enemies silenced by your judgment also deal 15% less basic attack damage.
+D05,Arbiter,silence,3,D06,Impact Guard,"If a single hit would deal at least 10% of your max {hp.png}, reduce that hit's damage by 10%."
+D05,Arbiter,silence,4,D01,Focus,Each consecutive basic attack against the same enemy increases basic attack damage by 2%. Stacks up to 5 times.
+D05,Arbiter,silence,5,D12,Ranged Guard,Take 10% less projectile damage.
+D05,Arbiter,silence,6,D11,Back to Back,"With an ally right behind you, take 10% less melee damage."
+D05,Arbiter,silence,7,D08,Blade Focus,Basic attack damage +5%.
+D05,Arbiter,silence,8,D05,Face-off,Deal 6% more basic attack damage to enemies attacking you.
+D05,Arbiter,silence,9,D17,Stern Judgment,Judgment’s Radiance: damage +15%.
+D05,Arbiter,silence,10,D04,Paired Strike,"When using basic attacks against the same enemy as a melee ally beside you, deal extra damage equal to 8% of your {atk.png} to that enemy."
+D05,Arbiter,silence,11,D10,Isolated Guard,Take 8% less damage from enemies separated from other enemies.
+D05,Arbiter,silence,12,D03,Isolation,Deal 8% more basic attack damage to enemies separated from other enemies.
+D06,Frost Empress,freeze,1,D15,Seal Assault,Allies deal 5% more damage to enemies you have silenced or frozen.
+D06,Frost Empress,freeze,2,D18,Glacial Armor,"When Glacial Shatter bursts on an enemy, gain a shield equal to 6% of your max {hp.png}. Triggers 1 time per cast."
+D06,Frost Empress,freeze,3,D06,Impact Guard,"If a single hit would deal at least 10% of your max {hp.png}, reduce that hit's damage by 10%."
+D06,Frost Empress,freeze,4,D19,Instant Shatter,The second hit of Glacial Shatter triggers immediately.
+D06,Frost Empress,freeze,5,D01,Focus,Each consecutive basic attack against the same enemy increases basic attack damage by 2%. Stacks up to 5 times.
+D06,Frost Empress,freeze,6,D12,Ranged Guard,Take 10% less projectile damage.
+D06,Frost Empress,freeze,7,D08,Blade Focus,Basic attack damage +5%.
+D06,Frost Empress,freeze,8,D05,Face-off,Deal 6% more basic attack damage to enemies attacking you.
+D06,Frost Empress,freeze,9,D04,Paired Strike,"When using basic attacks against the same enemy as a melee ally beside you, deal extra damage equal to 8% of your {atk.png} to that enemy."
+D06,Frost Empress,freeze,10,D10,Isolated Guard,Take 8% less damage from enemies separated from other enemies.
+D06,Frost Empress,freeze,11,D03,Isolation,Deal 8% more basic attack damage to enemies separated from other enemies.
+D06,Frost Empress,freeze,12,D14,Long Arc,Attack skills gain 10 {dist.png}.
+D07,Titan,warrior,1,D20,Lingering Gaze,Titan's Gaze: shrink duration becomes 3.5 seconds.
+D07,Titan,warrior,2,D06,Impact Guard,"If a single hit would deal at least 10% of your max {hp.png}, reduce that hit's damage by 10%."
+D07,Titan,warrior,3,D01,Focus,Each consecutive basic attack against the same enemy increases basic attack damage by 2%. Stacks up to 5 times.
+D07,Titan,warrior,4,D12,Ranged Guard,Take 10% less projectile damage.
+D07,Titan,warrior,5,D11,Back to Back,"With an ally right behind you, take 10% less melee damage."
+D07,Titan,warrior,6,D08,Blade Focus,Basic attack damage +5%.
+D07,Titan,warrior,7,D05,Face-off,Deal 6% more basic attack damage to enemies attacking you.
+D07,Titan,warrior,8,D04,Paired Strike,"When using basic attacks against the same enemy as a melee ally beside you, deal extra damage equal to 8% of your {atk.png} to that enemy."
+D07,Titan,warrior,9,D10,Isolated Guard,Take 8% less damage from enemies separated from other enemies.
+D07,Titan,warrior,10,D03,Isolation,Deal 8% more basic attack damage to enemies separated from other enemies.
+D07,Titan,warrior,11,D21,Gaze Hunt,Prioritize enemies you shrank. Basic attack damage against them +8%.
+D07,Titan,warrior,12,D02,Exploit Opening,Deal 20% more basic attack damage to enemies using a skill.
+D08,Soul Reaper,warrior,1,D06,Impact Guard,"If a single hit would deal at least 10% of your max {hp.png}, reduce that hit's damage by 10%."
+D08,Soul Reaper,warrior,2,D01,Focus,Each consecutive basic attack against the same enemy increases basic attack damage by 2%. Stacks up to 5 times.
+D08,Soul Reaper,warrior,3,D12,Ranged Guard,Take 10% less projectile damage.
+D08,Soul Reaper,warrior,4,D11,Back to Back,"With an ally right behind you, take 10% less melee damage."
+D08,Soul Reaper,warrior,5,D08,Blade Focus,Basic attack damage +5%.
+D08,Soul Reaper,warrior,6,D05,Face-off,Deal 6% more basic attack damage to enemies attacking you.
+D08,Soul Reaper,warrior,7,D04,Paired Strike,"When using basic attacks against the same enemy as a melee ally beside you, deal extra damage equal to 8% of your {atk.png} to that enemy."
+D08,Soul Reaper,warrior,8,D10,Isolated Guard,Take 8% less damage from enemies separated from other enemies.
+D08,Soul Reaper,warrior,9,D03,Isolation,Deal 8% more basic attack damage to enemies separated from other enemies.
+D08,Soul Reaper,warrior,10,D02,Exploit Opening,Deal 20% more basic attack damage to enemies using a skill.
+D08,Soul Reaper,warrior,11,D22,Inner Harvest,Soul Severance hits only the 2 nearest enemies. Each takes 220% {atk.png} damage.
+D08,Soul Reaper,warrior,12,D23,Soul Draw,Soul Severance pulls enemies it hits toward you. Bosses are not moved.
+D09,Dominion,warrior,1,D06,Impact Guard,"If a single hit would deal at least 10% of your max {hp.png}, reduce that hit's damage by 10%."
+D09,Dominion,warrior,2,D01,Focus,Each consecutive basic attack against the same enemy increases basic attack damage by 2%. Stacks up to 5 times.
+D09,Dominion,warrior,3,D12,Ranged Guard,Take 10% less projectile damage.
+D09,Dominion,warrior,4,D11,Back to Back,"With an ally right behind you, take 10% less melee damage."
+D09,Dominion,warrior,5,D08,Blade Focus,Basic attack damage +5%.
+D09,Dominion,warrior,6,D05,Face-off,Deal 6% more basic attack damage to enemies attacking you.
+D09,Dominion,warrior,7,D25,Shared Verdict,Absolute Judgment also deals 60% {atk.png} damage to 1 nearby enemy.
+D09,Dominion,warrior,8,D04,Paired Strike,"When using basic attacks against the same enemy as a melee ally beside you, deal extra damage equal to 8% of your {atk.png} to that enemy."
+D09,Dominion,warrior,9,D10,Isolated Guard,Take 8% less damage from enemies separated from other enemies.
+D09,Dominion,warrior,10,D03,Isolation,Deal 8% more basic attack damage to enemies separated from other enemies.
+D09,Dominion,warrior,11,D24,Opening Verdict,Absolute Judgment: first damage tier +10%.
+D09,Dominion,warrior,12,D02,Exploit Opening,Deal 20% more basic attack damage to enemies using a skill.
+D10,Angel of Ruin,warrior,1,D06,Impact Guard,"If a single hit would deal at least 10% of your max {hp.png}, reduce that hit's damage by 10%."
+D10,Angel of Ruin,warrior,2,D01,Focus,Each consecutive basic attack against the same enemy increases basic attack damage by 2%. Stacks up to 5 times.
+D10,Angel of Ruin,warrior,3,D12,Ranged Guard,Take 10% less projectile damage.
+D10,Angel of Ruin,warrior,4,D11,Back to Back,"With an ally right behind you, take 10% less melee damage."
+D10,Angel of Ruin,warrior,5,D08,Blade Focus,Basic attack damage +5%.
+D10,Angel of Ruin,warrior,6,D05,Face-off,Deal 6% more basic attack damage to enemies attacking you.
+D10,Angel of Ruin,warrior,7,D26,Empowered Descent,Doom Resonance: landing slam damage +15%.
+D10,Angel of Ruin,warrior,8,D04,Paired Strike,"When using basic attacks against the same enemy as a melee ally beside you, deal extra damage equal to 8% of your {atk.png} to that enemy."
+D10,Angel of Ruin,warrior,9,D10,Isolated Guard,Take 8% less damage from enemies separated from other enemies.
+D10,Angel of Ruin,warrior,10,D03,Isolation,Deal 8% more basic attack damage to enemies separated from other enemies.
+D10,Angel of Ruin,warrior,11,D27,Ruinous Landing,Doom Resonance landing slam area +5%.
+D10,Angel of Ruin,warrior,12,D02,Exploit Opening,Deal 20% more basic attack damage to enemies using a skill.
+H01,Heavy Cavalry,warrior,1,H13,Breakthrough,Your first basic attack against each enemy deals 15% more damage. That attack also slightly knocks the enemy back.
+H01,Heavy Cavalry,warrior,2,H03,Lead Guard,"With an ally right behind you, take 6% less damage."
+H01,Heavy Cavalry,warrior,3,H05,Trample,"After moving, your basic attack also hits 1 other enemy beside the target for extra damage equal to 20% of your {atk.png}."
+H01,Heavy Cavalry,warrior,4,H08,Pursuit,Basic attacks aimed at moving enemies deal 20% more damage.
+H01,Heavy Cavalry,warrior,5,H02,Steady Charge,You cannot be knocked back while moving. Take 4% less damage while moving.
+H01,Heavy Cavalry,warrior,6,H04,Ranged Hunter,Deal 10% more basic attack damage to ranged enemies.
+H01,Heavy Cavalry,warrior,7,H07,Side by Side,Deal 5% more basic attack damage while another ally is beside you.
+H01,Heavy Cavalry,warrior,8,H01,Mobile Vanguard,Gain 10% {spd.png}.
+H01,Heavy Cavalry,warrior,9,H09,Mobility,Movement slows on you are 20% weaker.
+H01,Heavy Cavalry,warrior,10,H10,Pathfinder,1 ally right behind you: {spd.png} +15%.
+H02,Outlaw Cavalry,warrior,1,H03,Lead Guard,"With an ally right behind you, take 6% less damage."
+H02,Outlaw Cavalry,warrior,2,H05,Trample,"After moving, your basic attack also hits 1 other enemy beside the target for extra damage equal to 20% of your {atk.png}."
+H02,Outlaw Cavalry,warrior,3,H11,Restraint,Skills cost 10% less {hp.png}.
+H02,Outlaw Cavalry,warrior,4,H08,Pursuit,Basic attacks aimed at moving enemies deal 20% more damage.
+H02,Outlaw Cavalry,warrior,5,H02,Steady Charge,You cannot be knocked back while moving. Take 4% less damage while moving.
+H02,Outlaw Cavalry,warrior,6,H04,Ranged Hunter,Deal 10% more basic attack damage to ranged enemies.
+H02,Outlaw Cavalry,warrior,7,H07,Side by Side,Deal 5% more basic attack damage while another ally is beside you.
+H02,Outlaw Cavalry,warrior,8,H01,Mobile Vanguard,Gain 10% {spd.png}.
+H02,Outlaw Cavalry,warrior,9,H09,Mobility,Movement slows on you are 20% weaker.
+H02,Outlaw Cavalry,warrior,10,H10,Pathfinder,1 ally right behind you: {spd.png} +15%.
+H03,High Elf Cavalry,warrior,1,H03,Lead Guard,"With an ally right behind you, take 6% less damage."
+H03,High Elf Cavalry,warrior,2,H05,Trample,"After moving, your basic attack also hits 1 other enemy beside the target for extra damage equal to 20% of your {atk.png}."
+H03,High Elf Cavalry,warrior,3,H08,Pursuit,Basic attacks aimed at moving enemies deal 20% more damage.
+H03,High Elf Cavalry,warrior,4,H02,Steady Charge,You cannot be knocked back while moving. Take 4% less damage while moving.
+H03,High Elf Cavalry,warrior,5,H04,Ranged Hunter,Deal 10% more basic attack damage to ranged enemies.
+H03,High Elf Cavalry,warrior,6,H07,Side by Side,Deal 5% more basic attack damage while another ally is beside you.
+H03,High Elf Cavalry,warrior,7,H01,Mobile Vanguard,Gain 10% {spd.png}.
+H03,High Elf Cavalry,warrior,8,H09,Mobility,Movement slows on you are 20% weaker.
+H03,High Elf Cavalry,warrior,9,H10,Pathfinder,1 ally right behind you: {spd.png} +15%.
+H04,Rampage Cavalry,warrior,1,H03,Lead Guard,"With an ally right behind you, take 6% less damage."
+H04,Rampage Cavalry,warrior,2,H05,Trample,"After moving, your basic attack also hits 1 other enemy beside the target for extra damage equal to 20% of your {atk.png}."
+H04,Rampage Cavalry,warrior,3,H08,Pursuit,Basic attacks aimed at moving enemies deal 20% more damage.
+H04,Rampage Cavalry,warrior,4,H02,Steady Charge,You cannot be knocked back while moving. Take 4% less damage while moving.
+H04,Rampage Cavalry,warrior,5,H04,Ranged Hunter,Deal 10% more basic attack damage to ranged enemies.
+H04,Rampage Cavalry,warrior,6,H07,Side by Side,Deal 5% more basic attack damage while another ally is beside you.
+H04,Rampage Cavalry,warrior,7,H01,Mobile Vanguard,Gain 10% {spd.png}.
+H04,Rampage Cavalry,warrior,8,H09,Mobility,Movement slows on you are 20% weaker.
+H04,Rampage Cavalry,warrior,9,H10,Pathfinder,1 ally right behind you: {spd.png} +15%.
+H05,Centaur,warrior,1,H16,Fivefold Stampede,Summon 1 more wild horse and hit up to 5 enemies.
+H05,Centaur,warrior,2,H13,Breakthrough,Your first basic attack against each enemy deals 15% more damage. That attack also slightly knocks the enemy back.
+H05,Centaur,warrior,3,H03,Lead Guard,"With an ally right behind you, take 6% less damage."
+H05,Centaur,warrior,4,H15,Formation Guard,You and 1 melee ally beside you take 6% less projectile damage.
+H05,Centaur,warrior,5,H05,Trample,"After moving, your basic attack also hits 1 other enemy beside the target for extra damage equal to 20% of your {atk.png}."
+H05,Centaur,warrior,6,H08,Pursuit,Basic attacks aimed at moving enemies deal 20% more damage.
+H05,Centaur,warrior,7,H17,Heavy Breakthrough,Wild horses deal an extra 50% {atk.png} damage to enemies immune to their knockback.
+H05,Centaur,warrior,8,H02,Steady Charge,You cannot be knocked back while moving. Take 4% less damage while moving.
+H05,Centaur,warrior,9,H04,Ranged Hunter,Deal 10% more basic attack damage to ranged enemies.
+H05,Centaur,warrior,10,H07,Side by Side,Deal 5% more basic attack damage while another ally is beside you.
+H05,Centaur,warrior,11,H01,Mobile Vanguard,Gain 10% {spd.png}.
+H05,Centaur,warrior,12,H09,Mobility,Movement slows on you are 20% weaker.
+H06,Winged Hussar,signal,1,H18,Quick Signal,Send the signal at 2 wing charges. Its attack speed bonus becomes 12%.
+H06,Winged Hussar,signal,2,H14,Wing Charge,Gain 1 wing segment for every 7 basic attacks against non-boss enemies.
+H06,Winged Hussar,signal,3,H19,Rallying Signal,"When you send the signal, remove 1 stun, silence or fear from each of 1 allies receiving it."
+H06,Winged Hussar,signal,4,H03,Lead Guard,"With an ally right behind you, take 6% less damage."
+H06,Winged Hussar,signal,5,H12,Wing Guard,Allies buffed by your wings take 6% less area damage.
+H06,Winged Hussar,signal,6,H05,Trample,"After moving, your basic attack also hits 1 other enemy beside the target for extra damage equal to 20% of your {atk.png}."
+H06,Winged Hussar,signal,7,H08,Pursuit,Basic attacks aimed at moving enemies deal 20% more damage.
+H06,Winged Hussar,signal,8,H02,Steady Charge,You cannot be knocked back while moving. Take 4% less damage while moving.
+H06,Winged Hussar,signal,9,H07,Side by Side,Deal 5% more basic attack damage while another ally is beside you.
+H06,Winged Hussar,signal,10,H01,Mobile Vanguard,Gain 10% {spd.png}.
+H06,Winged Hussar,signal,11,H09,Mobility,Movement slows on you are 20% weaker.
+H06,Winged Hussar,signal,12,H10,Pathfinder,1 ally right behind you: {spd.png} +15%.
+H07,Apocalypse,warrior,1,H21,Opening Cataclysm,Your first basic attack each battle always becomes Cataclysm Flurry.
+H07,Apocalypse,warrior,2,H13,Breakthrough,Your first basic attack against each enemy deals 15% more damage. That attack also slightly knocks the enemy back.
+H07,Apocalypse,warrior,3,H03,Lead Guard,"With an ally right behind you, take 6% less damage."
+H07,Apocalypse,warrior,4,H05,Trample,"After moving, your basic attack also hits 1 other enemy beside the target for extra damage equal to 20% of your {atk.png}."
+H07,Apocalypse,warrior,5,H08,Pursuit,Basic attacks aimed at moving enemies deal 20% more damage.
+H07,Apocalypse,warrior,6,H20,Relentless Thrust,"If your flurry kills its target, transfer the remaining hits to 1 nearby enemy, once. Transferred damage: 50%."
+H07,Apocalypse,warrior,7,H02,Steady Charge,You cannot be knocked back while moving. Take 4% less damage while moving.
+H07,Apocalypse,warrior,8,H04,Ranged Hunter,Deal 10% more basic attack damage to ranged enemies.
+H07,Apocalypse,warrior,9,H07,Side by Side,Deal 5% more basic attack damage while another ally is beside you.
+H07,Apocalypse,warrior,10,H01,Mobile Vanguard,Gain 10% {spd.png}.
+H07,Apocalypse,warrior,11,H09,Mobility,Movement slows on you are 20% weaker.
+H07,Apocalypse,warrior,12,H10,Pathfinder,1 ally right behind you: {spd.png} +15%.
+H08,Crescent Queen,sustain,1,H22,Lunar Veil,Crescent Requital divides 15% of its stored amount into shields for its healing targets.
+H08,Crescent Queen,sustain,2,H15,Formation Guard,You and 1 melee ally beside you take 6% less projectile damage.
+H08,Crescent Queen,sustain,3,H03,Lead Guard,"With an ally right behind you, take 6% less damage."
+H08,Crescent Queen,sustain,4,H05,Trample,"After moving, your basic attack also hits 1 other enemy beside the target for extra damage equal to 20% of your {atk.png}."
+H08,Crescent Queen,sustain,5,H08,Pursuit,Basic attacks aimed at moving enemies deal 20% more damage.
+H08,Crescent Queen,sustain,6,H02,Steady Charge,You cannot be knocked back while moving. Take 4% less damage while moving.
+H08,Crescent Queen,sustain,7,H04,Ranged Hunter,Deal 10% more basic attack damage to ranged enemies.
+H08,Crescent Queen,sustain,8,H07,Side by Side,Deal 5% more basic attack damage while another ally is beside you.
+H08,Crescent Queen,sustain,9,H23,Cradled Moon,Crescent Requital heals only 1 ally: the one with the lowest HP percentage. Total healing: 110%.
+H08,Crescent Queen,sustain,10,H01,Mobile Vanguard,Gain 10% {spd.png}.
+H08,Crescent Queen,sustain,11,H09,Mobility,Movement slows on you are 20% weaker.
+H08,Crescent Queen,sustain,12,H10,Pathfinder,1 ally right behind you: {spd.png} +15%.
+H09,Wildheart,warrior,1,H25,Spreading Roots,Elderwood Prison imprisons 3 enemies. Each takes 110% {atk.png} damage.
+H09,Wildheart,warrior,2,H03,Lead Guard,"With an ally right behind you, take 6% less damage."
+H09,Wildheart,warrior,3,H15,Formation Guard,You and 1 melee ally beside you take 6% less projectile damage.
+H09,Wildheart,warrior,4,H24,Thick Roots,Cage durability becomes 20% of your max {hp.png}.
+H09,Wildheart,warrior,5,H05,Trample,"After moving, your basic attack also hits 1 other enemy beside the target for extra damage equal to 20% of your {atk.png}."
+H09,Wildheart,warrior,6,H08,Pursuit,Basic attacks aimed at moving enemies deal 20% more damage.
+H09,Wildheart,warrior,7,H02,Steady Charge,You cannot be knocked back while moving. Take 4% less damage while moving.
+H09,Wildheart,warrior,8,H04,Ranged Hunter,Deal 10% more basic attack damage to ranged enemies.
+H09,Wildheart,warrior,9,H07,Side by Side,Deal 5% more basic attack damage while another ally is beside you.
+H09,Wildheart,warrior,10,H01,Mobile Vanguard,Gain 10% {spd.png}.
+H09,Wildheart,warrior,11,H09,Mobility,Movement slows on you are 20% weaker.
+H09,Wildheart,warrior,12,H10,Pathfinder,1 ally right behind you: {spd.png} +15%.
+H10,Chrono Walker,warrior,1,H26,Shared Time,"During Temporal Assault, your companion's {aspd.png} +15%."
+H10,Chrono Walker,warrior,2,H27,Expedition Ward,Starting Temporal Assault shields you and your companion for 40% of your {atk.png} each.
+H10,Chrono Walker,warrior,3,H13,Breakthrough,Your first basic attack against each enemy deals 15% more damage. That attack also slightly knocks the enemy back.
+H10,Chrono Walker,warrior,4,H03,Lead Guard,"With an ally right behind you, take 6% less damage."
+H10,Chrono Walker,warrior,5,H05,Trample,"After moving, your basic attack also hits 1 other enemy beside the target for extra damage equal to 20% of your {atk.png}."
+H10,Chrono Walker,warrior,6,H08,Pursuit,Basic attacks aimed at moving enemies deal 20% more damage.
+H10,Chrono Walker,warrior,7,H02,Steady Charge,You cannot be knocked back while moving. Take 4% less damage while moving.
+H10,Chrono Walker,warrior,8,H04,Ranged Hunter,Deal 10% more basic attack damage to ranged enemies.
+H10,Chrono Walker,warrior,9,H07,Side by Side,Deal 5% more basic attack damage while another ally is beside you.
+H10,Chrono Walker,warrior,10,H01,Mobile Vanguard,Gain 10% {spd.png}.
+H10,Chrono Walker,warrior,11,H09,Mobility,Movement slows on you are 20% weaker.
+H10,Chrono Walker,warrior,12,H10,Pathfinder,1 ally right behind you: {spd.png} +15%.
+J01,Illusionist,archer,1,J08,Misdirection,Basic attacks redirect the target’s next basic attack toward another enemy. Power: 60%. 1 time per enemy. Excludes bosses.
+J01,Illusionist,archer,2,J04,Support Card,Follow up the basic attacks of 1 ally of a different class beside you. Additional projectile damage: 5% of that ally's basic attack damage.
+J01,Illusionist,archer,3,J02,Weakening Card,Basic attacks reduce the target’s next attack damage by 5%. Also affects attack skills.
+J01,Illusionist,archer,4,J09,Betrayal,Enemies you charm deal 10% more basic attack damage.
+J01,Illusionist,archer,5,J11,Spite,"Against enemies immune to charm, deal 60% of your {atk.png} as damage instead."
+J01,Illusionist,archer,6,J01,Mischief,Enemies attacking you lose 10% {aspd.png}.
+J01,Illusionist,archer,7,J05,Rear Card,"With an ally right in front of you, basic attack {dist.png} +10."
+J01,Illusionist,archer,8,J12,Parting Trick,"When your charm ends, deal 50% of your {atk.png} as damage to that enemy."
+J01,Illusionist,archer,9,J10,Puppet,Enemies you charm take 15% less damage.
+J01,Illusionist,archer,10,J06,Return to Sender,"When hit by an enemy projectile, reflect 15% of the damage taken back to the attacker."
+J01,Illusionist,archer,11,J07,Trick Cloak,"Take 20% less poison, bleed, and burn damage."
+J02,Ringmaster,delivery,1,J14,Extra Delivery,Deliveries reach 1 additional ally. Additional delivery effect: 30% of the original.
+J02,Ringmaster,delivery,2,J08,Misdirection,Basic attacks redirect the target’s next basic attack toward another enemy. Power: 60%. 1 time per enemy. Excludes bosses.
+J02,Ringmaster,delivery,3,J04,Support Card,Follow up the basic attacks of 1 ally of a different class beside you. Additional projectile damage: 5% of that ally's basic attack damage.
+J02,Ringmaster,delivery,4,J15,Send-off,"At the start of battle, grant 1 ally of a different class beside you a shield equal to 8% of their max {hp.png}."
+J02,Ringmaster,delivery,5,J02,Weakening Card,Basic attacks reduce the target’s next attack damage by 5%. Also affects attack skills.
+J02,Ringmaster,delivery,6,J16,Encourage,1 ally of a different class beside you has stuns last 30% less time.
+J02,Ringmaster,delivery,7,J01,Mischief,Enemies attacking you lose 10% {aspd.png}.
+J02,Ringmaster,delivery,8,J05,Rear Card,"With an ally right in front of you, basic attack {dist.png} +10."
+J02,Ringmaster,delivery,9,J13,Express Delivery,Your delivery ferret gains 20% {spd.png}.
+J02,Ringmaster,delivery,10,J06,Return to Sender,"When hit by an enemy projectile, reflect 15% of the damage taken back to the attacker."
+J02,Ringmaster,delivery,11,J07,Trick Cloak,"Take 20% less poison, bleed, and burn damage."
+M01,Arch-Shaman,archer,1,M06,Frontline Aid,1 melee ally of another class beside you deals 5% more basic attack damage.
+M01,Arch-Shaman,archer,2,M03,Spell Ward,1 ally beside you takes 8% less skill damage.
+M01,Arch-Shaman,archer,3,M08,Wide Spell,Attack skill area +10%.
+M01,Arch-Shaman,archer,4,M12,Spell Weaken,Basic attacks reduce the target’s next skill damage by 6%.
+M01,Arch-Shaman,archer,5,M01,Clear Mind,Stuns and silences on you last 10% less time.
+M01,Arch-Shaman,archer,6,M05,Magic Wall,Take 6% less projectile damage. Projectiles cannot pierce through you.
+M01,Arch-Shaman,archer,7,M02,Shelter,"With an ally right in front of you, take 8% less projectile damage."
+M01,Arch-Shaman,archer,8,M10,Mixed Magic,"Skill damage +3% for each other class beside you, up to 3 classes."
+M01,Arch-Shaman,archer,9,M11,Core Burst,"When the Arcane Core disappears, it explodes. The blast hits 2 enemies near the core for 25% of your {atk.png}."
+M01,Arch-Shaman,archer,10,M04,Unbind,1 ally of a different class beside you suffers 25% weaker movement slows.
+M02,High Priest,heal,1,M18,Wide Healing,Heal 1 additional ally. Healing per ally -20%.
+M02,High Priest,heal,2,M13,Healing Relay,Transfer 60% of a fully healed ally's remaining healing to an injured ally beside you.
+M02,High Priest,heal,3,M14,Shared Healing,Share 20% of excess healing with 1 injured ally beside you.
+M02,High Priest,heal,4,M17,Shared Ward,2 allies beside you take 6% less area damage.
+M02,High Priest,heal,5,M06,Frontline Aid,1 melee ally of another class beside you deals 5% more basic attack damage.
+M02,High Priest,heal,6,M03,Spell Ward,1 ally beside you takes 8% less skill damage.
+M02,High Priest,heal,7,M01,Clear Mind,Stuns and silences on you last 10% less time.
+M02,High Priest,heal,8,M05,Magic Wall,Take 6% less projectile damage. Projectiles cannot pierce through you.
+M02,High Priest,heal,9,M02,Shelter,"With an ally right in front of you, take 8% less projectile damage."
+M02,High Priest,heal,10,M16,Wound Guard,"1 most injured ally beside you takes 20% less poison, bleed, and burn damage."
+M02,High Priest,heal,11,M04,Unbind,1 ally of a different class beside you suffers 25% weaker movement slows.
+M02,High Priest,heal,12,M15,Focused Heal,Heal 1 fewer ally. Healing per ally +30%.
+M03,Elf Sage,archer,1,M06,Frontline Aid,1 melee ally of another class beside you deals 5% more basic attack damage.
+M03,Elf Sage,archer,2,M03,Spell Ward,1 ally beside you takes 8% less skill damage.
+M03,Elf Sage,archer,3,M08,Wide Spell,Attack skill area +10%.
+M03,Elf Sage,archer,4,M12,Spell Weaken,Basic attacks reduce the target’s next skill damage by 6%.
+M03,Elf Sage,archer,5,M01,Clear Mind,Stuns and silences on you last 10% less time.
+M03,Elf Sage,archer,6,M05,Magic Wall,Take 6% less projectile damage. Projectiles cannot pierce through you.
+M03,Elf Sage,archer,7,M02,Shelter,"With an ally right in front of you, take 8% less projectile damage."
+M03,Elf Sage,archer,8,M10,Mixed Magic,"Skill damage +3% for each other class beside you, up to 3 classes."
+M03,Elf Sage,archer,9,M04,Unbind,1 ally of a different class beside you suffers 25% weaker movement slows.
+M04,Primitive Mage,summon,1,M23,Pack Defense,A summon takes 10% less damage while at least 2 enemies are beside it.
+M04,Primitive Mage,summon,2,M19,Successor,Your next summon appears where the previous summon fell. It gains a shield equal to 8% of its max {hp.png}.
+M04,Primitive Mage,summon,3,M24,Close Guard,Take 8% less damage while your summon is beside you.
+M04,Primitive Mage,summon,4,M06,Frontline Aid,1 melee ally of another class beside you deals 5% more basic attack damage.
+M04,Primitive Mage,summon,5,M03,Spell Ward,1 ally beside you takes 8% less skill damage.
+M04,Primitive Mage,summon,6,M01,Clear Mind,Stuns and silences on you last 10% less time.
+M04,Primitive Mage,summon,7,M05,Magic Wall,Take 6% less projectile damage. Projectiles cannot pierce through you.
+M04,Primitive Mage,summon,8,M02,Shelter,"With an ally right in front of you, take 8% less projectile damage."
+M04,Primitive Mage,summon,9,M22,Summoned Guard,1 of your summons prioritizes enemies attacking you. It deals 6% more basic attack damage to those enemies.
+M04,Primitive Mage,summon,10,M20,Quick Arrival,Your summons gain 15% {spd.png}.
+M04,Primitive Mage,summon,11,M04,Unbind,1 ally of a different class beside you suffers 25% weaker movement slows.
+M05,Undine,cleanse,1,M25,Deep Cleansing,Triple Tide removes 1 additional debuff. Healing +15%.
+M05,Undine,cleanse,2,M18,Wide Healing,Heal 1 additional ally. Healing per ally -20%.
+M05,Undine,cleanse,3,M17,Shared Ward,2 allies beside you take 6% less area damage.
+M05,Undine,cleanse,4,M03,Spell Ward,1 ally beside you takes 8% less skill damage.
+M05,Undine,cleanse,5,M08,Wide Spell,Attack skill area +10%.
+M05,Undine,cleanse,6,M14,Shared Healing,Share 20% of excess healing with 1 injured ally beside you.
+M05,Undine,cleanse,7,M26,Forceful Tide,Triple Tide: damage +5%. Knocks enemies farther back.
+M05,Undine,cleanse,8,M12,Spell Weaken,Basic attacks reduce the target’s next skill damage by 6%.
+M05,Undine,cleanse,9,M01,Clear Mind,Stuns and silences on you last 10% less time.
+M05,Undine,cleanse,10,M02,Shelter,"With an ally right in front of you, take 8% less projectile damage."
+M05,Undine,cleanse,11,M10,Mixed Magic,"Skill damage +3% for each other class beside you, up to 3 classes."
+M05,Undine,cleanse,12,M15,Focused Heal,Heal 1 fewer ally. Healing per ally +30%.
+M06,Salamander,summon,1,M27,Undying Ember,Your Flame Spirit gains max {hp.png} equal to 20% of your max {hp.png}.
+M06,Salamander,summon,2,M28,Flaming Arrival,"Summoning a Flame Spirit also fires a fireball, dealing 50% of its usual damage."
+M06,Salamander,summon,3,M23,Pack Defense,A summon takes 10% less damage while at least 2 enemies are beside it.
+M06,Salamander,summon,4,M08,Wide Spell,Attack skill area +10%.
+M06,Salamander,summon,5,M12,Spell Weaken,Basic attacks reduce the target’s next skill damage by 6%.
+M06,Salamander,summon,6,M01,Clear Mind,Stuns and silences on you last 10% less time.
+M06,Salamander,summon,7,M05,Magic Wall,Take 6% less projectile damage. Projectiles cannot pierce through you.
+M06,Salamander,summon,8,M19,Successor,Your next summon appears where the previous summon fell. It gains a shield equal to 8% of its max {hp.png}.
+M06,Salamander,summon,9,M10,Mixed Magic,"Skill damage +3% for each other class beside you, up to 3 classes."
+M06,Salamander,summon,10,M22,Summoned Guard,1 of your summons prioritizes enemies attacking you. It deals 6% more basic attack damage to those enemies.
+M06,Salamander,summon,11,M24,Close Guard,Take 8% less damage while your summon is beside you.
+M06,Salamander,summon,12,M20,Quick Arrival,Your summons gain 15% {spd.png}.
+M07,Archmage,archer,1,M30,Fourfold Unleashing,"Arcane Unleashing splits into four beams. Total damage +5%. With fewer enemies, multiple beams focus on the same target."
+M07,Archmage,archer,2,M06,Frontline Aid,1 melee ally of another class beside you deals 5% more basic attack damage.
+M07,Archmage,archer,3,M17,Shared Ward,2 allies beside you take 6% less area damage.
+M07,Archmage,archer,4,M03,Spell Ward,1 ally beside you takes 8% less skill damage.
+M07,Archmage,archer,5,M12,Spell Weaken,Basic attacks reduce the target’s next skill damage by 6%.
+M07,Archmage,archer,6,M01,Clear Mind,Stuns and silences on you last 10% less time.
+M07,Archmage,archer,7,M05,Magic Wall,Take 6% less projectile damage. Projectiles cannot pierce through you.
+M07,Archmage,archer,8,M02,Shelter,"With an ally right in front of you, take 8% less projectile damage."
+M07,Archmage,archer,9,M29,Reversed Beam,Arcane Unleashing starts at full strength and grows weaker. Total damage +5%.
+M07,Archmage,archer,10,M10,Mixed Magic,"Skill damage +3% for each other class beside you, up to 3 classes."
+M07,Archmage,archer,11,M16,Wound Guard,"1 most injured ally beside you takes 20% less poison, bleed, and burn damage."
+M07,Archmage,archer,12,M04,Unbind,1 ally of a different class beside you suffers 25% weaker movement slows.
+M08,Warlock,archer,1,M06,Frontline Aid,1 melee ally of another class beside you deals 5% more basic attack damage.
+M08,Warlock,archer,2,M17,Shared Ward,2 allies beside you take 6% less area damage.
+M08,Warlock,archer,3,M03,Spell Ward,1 ally beside you takes 8% less skill damage.
+M08,Warlock,archer,4,M31,Soul Armor,An ally receiving a life orb gains a shield equal to 20% of your {atk.png}.
+M08,Warlock,archer,5,M14,Shared Healing,Share 20% of excess healing with 1 injured ally beside you.
+M08,Warlock,archer,6,M12,Spell Weaken,Basic attacks reduce the target’s next skill damage by 6%.
+M08,Warlock,archer,7,M01,Clear Mind,Stuns and silences on you last 10% less time.
+M08,Warlock,archer,8,M05,Magic Wall,Take 6% less projectile damage. Projectiles cannot pierce through you.
+M08,Warlock,archer,9,M02,Shelter,"With an ally right in front of you, take 8% less projectile damage."
+M08,Warlock,archer,10,M10,Mixed Magic,"Skill damage +3% for each other class beside you, up to 3 classes."
+M08,Warlock,archer,11,M04,Unbind,1 ally of a different class beside you suffers 25% weaker movement slows.
+M08,Warlock,archer,12,M32,Lone Feast,Soul Feast deals 220% {atk.png} damage to 1 enemy and creates 1 life orb.
+M09,Oracle,archer,1,M34,Swift Prophecy,Prophetic Mirror: cooldown becomes 8 seconds.
+M09,Oracle,archer,2,M06,Frontline Aid,1 melee ally of another class beside you deals 5% more basic attack damage.
+M09,Oracle,archer,3,M17,Shared Ward,2 allies beside you take 6% less area damage.
+M09,Oracle,archer,4,M03,Spell Ward,1 ally beside you takes 8% less skill damage.
+M09,Oracle,archer,5,M12,Spell Weaken,Basic attacks reduce the target’s next skill damage by 6%.
+M09,Oracle,archer,6,M01,Clear Mind,Stuns and silences on you last 10% less time.
+M09,Oracle,archer,7,M05,Magic Wall,Take 6% less projectile damage. Projectiles cannot pierce through you.
+M09,Oracle,archer,8,M02,Shelter,"With an ally right in front of you, take 8% less projectile damage."
+M09,Oracle,archer,9,M10,Mixed Magic,"Skill damage +3% for each other class beside you, up to 3 classes."
+M09,Oracle,archer,10,M16,Wound Guard,"1 most injured ally beside you takes 20% less poison, bleed, and burn damage."
+M09,Oracle,archer,11,M04,Unbind,1 ally of a different class beside you suffers 25% weaker movement slows.
+M09,Oracle,archer,12,M33,Single Prophecy,"Copy an attack spell from 1 ally: the nearest. Copy power: 120%, based on your {atk.png}."
+M10,Lich Lord,summon,1,M35,Relentless Legion,Legion of the Dead: cooldown becomes 7 seconds.
+M10,Lich Lord,summon,2,M36,Focus Order,Your undead prioritize your attack target. Their basic attack damage against it +8%.
+M10,Lich Lord,summon,3,M23,Pack Defense,A summon takes 10% less damage while at least 2 enemies are beside it.
+M10,Lich Lord,summon,4,M06,Frontline Aid,1 melee ally of another class beside you deals 5% more basic attack damage.
+M10,Lich Lord,summon,5,M03,Spell Ward,1 ally beside you takes 8% less skill damage.
+M10,Lich Lord,summon,6,M01,Clear Mind,Stuns and silences on you last 10% less time.
+M10,Lich Lord,summon,7,M05,Magic Wall,Take 6% less projectile damage. Projectiles cannot pierce through you.
+M10,Lich Lord,summon,8,M19,Successor,Your next summon appears where the previous summon fell. It gains a shield equal to 8% of its max {hp.png}.
+M10,Lich Lord,summon,9,M02,Shelter,"With an ally right in front of you, take 8% less projectile damage."
+M10,Lich Lord,summon,10,M22,Summoned Guard,1 of your summons prioritizes enemies attacking you. It deals 6% more basic attack damage to those enemies.
+M10,Lich Lord,summon,11,M24,Close Guard,Take 8% less damage while your summon is beside you.
+M10,Lich Lord,summon,12,M20,Quick Arrival,Your summons gain 15% {spd.png}.
+S01,Guard,spear,1,S04,Brace for Impact,Take 20% less damage from each enemy's first melee attack. Slightly knock that attacker back.
+S01,Guard,spear,2,S11,Guard Piercer,Basic attacks ignore 40% of enemy defenses.
+S01,Guard,spear,3,S05,Slowing Presence,Enemies beside you lose 10% {spd.png}.
+S01,Guard,spear,4,S07,Break the Front,Deal 20% more basic attack damage to enemies at 70% {hp.png} or higher.
+S01,Guard,spear,5,S06,Pierce,Basic attacks also hit 1 enemy behind the target for 10% of your {atk.png}.
+S01,Guard,spear,6,S12,Side Thrust,Basic attacks also hit 1 other enemy beside the target for extra damage equal to 8% of your {atk.png}.
+S01,Guard,spear,7,S08,Rear Cover,1 ally right behind you takes 6% less melee damage.
+S01,Guard,spear,8,S01,Spear Tip,Deal 6% more basic attack damage to enemies not beside you.
+S01,Guard,spear,9,S03,Second Rank,"With an ally right in front of you, deal 5% more basic attack damage."
+S01,Guard,spear,10,S09,Long Thrust,"With an ally right in front of you, basic attack {dist.png} +8."
+S02,Outlaw,spear,1,S04,Brace for Impact,Take 20% less damage from each enemy's first melee attack. Slightly knock that attacker back.
+S02,Outlaw,spear,2,S11,Guard Piercer,Basic attacks ignore 40% of enemy defenses.
+S02,Outlaw,spear,3,S07,Break the Front,Deal 20% more basic attack damage to enemies at 70% {hp.png} or higher.
+S02,Outlaw,spear,4,S06,Pierce,Basic attacks also hit 1 enemy behind the target for 10% of your {atk.png}.
+S02,Outlaw,spear,5,S12,Side Thrust,Basic attacks also hit 1 other enemy beside the target for extra damage equal to 8% of your {atk.png}.
+S02,Outlaw,spear,6,S08,Rear Cover,1 ally right behind you takes 6% less melee damage.
+S02,Outlaw,spear,7,S01,Spear Tip,Deal 6% more basic attack damage to enemies not beside you.
+S02,Outlaw,spear,8,S03,Second Rank,"With an ally right in front of you, deal 5% more basic attack damage."
+S02,Outlaw,spear,9,S09,Long Thrust,"With an ally right in front of you, basic attack {dist.png} +8."
+S02,Outlaw,spear,10,S14,Rapid Bleeding,Bleeds you inflict deal their damage in half the time. Total bleed damage +5%.
+S03,High Elf Infantry,spear,1,S04,Brace for Impact,Take 20% less damage from each enemy's first melee attack. Slightly knock that attacker back.
+S03,High Elf Infantry,spear,2,S11,Guard Piercer,Basic attacks ignore 40% of enemy defenses.
+S03,High Elf Infantry,spear,3,S10,Ally Guard,1 melee ally beside you takes 12% less projectile damage.
+S03,High Elf Infantry,spear,4,S07,Break the Front,Deal 20% more basic attack damage to enemies at 70% {hp.png} or higher.
+S03,High Elf Infantry,spear,5,S06,Pierce,Basic attacks also hit 1 enemy behind the target for 10% of your {atk.png}.
+S03,High Elf Infantry,spear,6,S12,Side Thrust,Basic attacks also hit 1 other enemy beside the target for extra damage equal to 8% of your {atk.png}.
+S03,High Elf Infantry,spear,7,S08,Rear Cover,1 ally right behind you takes 6% less melee damage.
+S03,High Elf Infantry,spear,8,S01,Spear Tip,Deal 6% more basic attack damage to enemies not beside you.
+S03,High Elf Infantry,spear,9,S03,Second Rank,"With an ally right in front of you, deal 5% more basic attack damage."
+S03,High Elf Infantry,spear,10,S13,Shield Riposte,Your first basic attack after a shield skill deals extra damage equal to 25% of your {atk.png}.
+S03,High Elf Infantry,spear,11,S09,Long Thrust,"With an ally right in front of you, basic attack {dist.png} +8."
+S04,Barbarian,spear,1,S04,Brace for Impact,Take 20% less damage from each enemy's first melee attack. Slightly knock that attacker back.
+S04,Barbarian,spear,2,S11,Guard Piercer,Basic attacks ignore 40% of enemy defenses.
+S04,Barbarian,spear,3,S07,Break the Front,Deal 20% more basic attack damage to enemies at 70% {hp.png} or higher.
+S04,Barbarian,spear,4,S06,Pierce,Basic attacks also hit 1 enemy behind the target for 10% of your {atk.png}.
+S04,Barbarian,spear,5,S12,Side Thrust,Basic attacks also hit 1 other enemy beside the target for extra damage equal to 8% of your {atk.png}.
+S04,Barbarian,spear,6,S08,Rear Cover,1 ally right behind you takes 6% less melee damage.
+S04,Barbarian,spear,7,S01,Spear Tip,Deal 6% more basic attack damage to enemies not beside you.
+S04,Barbarian,spear,8,S03,Second Rank,"With an ally right in front of you, deal 5% more basic attack damage."
+S04,Barbarian,spear,9,S09,Long Thrust,"With an ally right in front of you, basic attack {dist.png} +8."
+S05,Spartan,spear,1,S04,Brace for Impact,Take 20% less damage from each enemy's first melee attack. Slightly knock that attacker back.
+S05,Spartan,spear,2,S11,Guard Piercer,Basic attacks ignore 40% of enemy defenses.
+S05,Spartan,spear,3,S16,Side Shield,"During your shield stance, block 1 basic hit for 1 melee ally beside you. Absorb up to 8% of your max {hp.png}."
+S05,Spartan,spear,4,S10,Ally Guard,1 melee ally beside you takes 12% less projectile damage.
+S05,Spartan,spear,5,S07,Break the Front,Deal 20% more basic attack damage to enemies at 70% {hp.png} or higher.
+S05,Spartan,spear,6,S06,Pierce,Basic attacks also hit 1 enemy behind the target for 10% of your {atk.png}.
+S05,Spartan,spear,7,S08,Rear Cover,1 ally right behind you takes 6% less melee damage.
+S05,Spartan,spear,8,S01,Spear Tip,Deal 6% more basic attack damage to enemies not beside you.
+S05,Spartan,spear,9,S03,Second Rank,"With an ally right in front of you, deal 5% more basic attack damage."
+S05,Spartan,spear,10,S13,Shield Riposte,Your first basic attack after a shield skill deals extra damage equal to 25% of your {atk.png}.
+S05,Spartan,spear,11,S09,Long Thrust,"With an ally right in front of you, basic attack {dist.png} +8."
+S05,Spartan,spear,12,S17,Focused Counter,"Crushing Counter focuses on 1 enemy, dealing 190% {atk.png} damage."
+S06,Gladiator,spear,1,S18,Guarding Cyclone,"During Spear Cyclone, take 10% less direct damage. Deflect up to 3 enemy basic attack projectiles."
+S06,Gladiator,spear,2,S04,Brace for Impact,Take 20% less damage from each enemy's first melee attack. Slightly knock that attacker back.
+S06,Gladiator,spear,3,S11,Guard Piercer,Basic attacks ignore 40% of enemy defenses.
+S06,Gladiator,spear,4,S07,Break the Front,Deal 20% more basic attack damage to enemies at 70% {hp.png} or higher.
+S06,Gladiator,spear,5,S06,Pierce,Basic attacks also hit 1 enemy behind the target for 10% of your {atk.png}.
+S06,Gladiator,spear,6,S12,Side Thrust,Basic attacks also hit 1 other enemy beside the target for extra damage equal to 8% of your {atk.png}.
+S06,Gladiator,spear,7,S15,Spinning Finish,The final hit of a spinning skill deals 40% more damage.
+S06,Gladiator,spear,8,S08,Rear Cover,1 ally right behind you takes 6% less melee damage.
+S06,Gladiator,spear,9,S01,Spear Tip,Deal 6% more basic attack damage to enemies not beside you.
+S06,Gladiator,spear,10,S03,Second Rank,"With an ally right in front of you, deal 5% more basic attack damage."
+S06,Gladiator,spear,11,S09,Long Thrust,"With an ally right in front of you, basic attack {dist.png} +8."
+S06,Gladiator,spear,12,S19,Drawing Cyclone,The first hit of Spear Cyclone pulls enemies a short distance toward you. Bosses and enemies immune to forced movement only take damage.
+S07,Executioner,spear,1,S04,Brace for Impact,Take 20% less damage from each enemy's first melee attack. Slightly knock that attacker back.
+S07,Executioner,spear,2,S11,Guard Piercer,Basic attacks ignore 40% of enemy defenses.
+S07,Executioner,spear,3,S07,Break the Front,Deal 20% more basic attack damage to enemies at 70% {hp.png} or higher.
+S07,Executioner,spear,4,S06,Pierce,Basic attacks also hit 1 enemy behind the target for 10% of your {atk.png}.
+S07,Executioner,spear,5,S12,Side Thrust,Basic attacks also hit 1 other enemy beside the target for extra damage equal to 8% of your {atk.png}.
+S07,Executioner,spear,6,S08,Rear Cover,1 ally right behind you takes 6% less melee damage.
+S07,Executioner,spear,7,S01,Spear Tip,Deal 6% more basic attack damage to enemies not beside you.
+S07,Executioner,spear,8,S21,Unyielding Chain,Execution Chain deals 25% more direct damage to enemies that cannot be pulled.
+S07,Executioner,spear,9,S03,Second Rank,"With an ally right in front of you, deal 5% more basic attack damage."
+S07,Executioner,spear,10,S20,Barbed Chain,"As Execution Chain flies, deal 40% {atk.png} damage to 1 other enemy in its path."
+S07,Executioner,spear,11,S09,Long Thrust,"With an ally right in front of you, basic attack {dist.png} +8."
+S07,Executioner,spear,12,S14,Rapid Bleeding,Bleeds you inflict deal their damage in half the time. Total bleed damage +5%.
+S08,Revenant,spear,1,S23,Anchored Guard,"While your specter is outside your body, take 15% less direct damage."
+S08,Revenant,spear,2,S04,Brace for Impact,Take 20% less damage from each enemy's first melee attack. Slightly knock that attacker back.
+S08,Revenant,spear,3,S11,Guard Piercer,Basic attacks ignore 40% of enemy defenses.
+S08,Revenant,spear,4,S05,Slowing Presence,Enemies beside you lose 10% {spd.png}.
+S08,Revenant,spear,5,S22,Returning Essence,"When your specter returns, restore 3% of your max {hp.png}."
+S08,Revenant,spear,6,S07,Break the Front,Deal 20% more basic attack damage to enemies at 70% {hp.png} or higher.
+S08,Revenant,spear,7,S06,Pierce,Basic attacks also hit 1 enemy behind the target for 10% of your {atk.png}.
+S08,Revenant,spear,8,S12,Side Thrust,Basic attacks also hit 1 other enemy beside the target for extra damage equal to 8% of your {atk.png}.
+S08,Revenant,spear,9,S08,Rear Cover,1 ally right behind you takes 6% less melee damage.
+S08,Revenant,spear,10,S01,Spear Tip,Deal 6% more basic attack damage to enemies not beside you.
+S08,Revenant,spear,11,S03,Second Rank,"With an ally right in front of you, deal 5% more basic attack damage."
+S08,Revenant,spear,12,S09,Long Thrust,"With an ally right in front of you, basic attack {dist.png} +8."
+S09,Valkyrie,spear,1,S04,Brace for Impact,Take 20% less damage from each enemy's first melee attack. Slightly knock that attacker back.
+S09,Valkyrie,spear,2,S11,Guard Piercer,Basic attacks ignore 40% of enemy defenses.
+S09,Valkyrie,spear,3,S10,Ally Guard,1 melee ally beside you takes 12% less projectile damage.
+S09,Valkyrie,spear,4,S07,Break the Front,Deal 20% more basic attack damage to enemies at 70% {hp.png} or higher.
+S09,Valkyrie,spear,5,S06,Pierce,Basic attacks also hit 1 enemy behind the target for 10% of your {atk.png}.
+S09,Valkyrie,spear,6,S12,Side Thrust,Basic attacks also hit 1 other enemy beside the target for extra damage equal to 8% of your {atk.png}.
+S09,Valkyrie,spear,7,S25,Shared Arsenal,Extra spears follow the attack target of the ally who cast a skill. Extra spear damage +12%.
+S09,Valkyrie,spear,8,S08,Rear Cover,1 ally right behind you takes 6% less melee damage.
+S09,Valkyrie,spear,9,S01,Spear Tip,Deal 6% more basic attack damage to enemies not beside you.
+S09,Valkyrie,spear,10,S03,Second Rank,"With an ally right in front of you, deal 5% more basic attack damage."
+S09,Valkyrie,spear,11,S09,Long Thrust,"With an ally right in front of you, basic attack {dist.png} +8."
+S09,Valkyrie,spear,12,S24,Opening Spear,Celestial Arsenal: first spear damage +10%.
+S10,Lance Master,spear,1,S04,Brace for Impact,Take 20% less damage from each enemy's first melee attack. Slightly knock that attacker back.
+S10,Lance Master,spear,2,S27,Unshaken Spear,"During Peerless Spear, resist knockback and take 8% less direct damage."
+S10,Lance Master,spear,3,S11,Guard Piercer,Basic attacks ignore 40% of enemy defenses.
+S10,Lance Master,spear,4,S05,Slowing Presence,Enemies beside you lose 10% {spd.png}.
+S10,Lance Master,spear,5,S07,Break the Front,Deal 20% more basic attack damage to enemies at 70% {hp.png} or higher.
+S10,Lance Master,spear,6,S06,Pierce,Basic attacks also hit 1 enemy behind the target for 10% of your {atk.png}.
+S10,Lance Master,spear,7,S12,Side Thrust,Basic attacks also hit 1 other enemy beside the target for extra damage equal to 8% of your {atk.png}.
+S10,Lance Master,spear,8,S08,Rear Cover,1 ally right behind you takes 6% less melee damage.
+S10,Lance Master,spear,9,S01,Spear Tip,Deal 6% more basic attack damage to enemies not beside you.
+S10,Lance Master,spear,10,S03,Second Rank,"With an ally right in front of you, deal 5% more basic attack damage."
+S10,Lance Master,spear,11,S09,Long Thrust,"With an ally right in front of you, basic attack {dist.png} +8."
+S10,Lance Master,spear,12,S26,Focused Spear,"During Peerless Spear, basic attacks hit only 1 enemy for 160% {atk.png} damage."
+W01,Knight,warrior,1,W11,Crowd Guard,Take 10% less damage while at least 2 enemies are beside you.
+W01,Knight,warrior,2,W01,Front Guard,Take 15% less damage from enemy projectiles coming from the front.
+W01,Knight,warrior,3,W12,Finisher,Deal 20% more basic attack damage to enemies at 30% {hp.png} or lower.
+W01,Knight,warrior,4,W05,Single Focus,"When your basic attack hits only 1 enemy, basic attack damage +5%."
+W01,Knight,warrior,5,W04,Breakout,Deal 10% more basic attack damage while at least 2 enemies are beside you.
+W01,Knight,warrior,6,W02,Riposte,"After taking an enemy hit, your next basic attack deals 5% more damage."
+W01,Knight,warrior,7,W10,Rescue Shield,Grant 1 ally beside you at 35% {hp.png} or lower a shield equal to 10% of their max {hp.png}. 1 use per battle.
+W01,Knight,warrior,8,W03,Rear Guard,1 ally right behind you takes 12% less projectile damage.
+W01,Knight,warrior,9,W18,Covering Offense,1 ally right behind you: basic attack damage +6%.
+W01,Knight,warrior,10,W09,Counterblow,"When hit by an enemy attack, reflect 8% of the damage taken."
+W01,Knight,warrior,11,W13,Guarding Shield,"While your defensive skill is active, 1 ally right behind you takes 10% less damage."
+W01,Knight,warrior,12,W06,Bodyguard,Take 12% of the damage meant for 1 ally right behind you.
+W02,Pirate King,warrior,1,W11,Crowd Guard,Take 10% less damage while at least 2 enemies are beside you.
+W02,Pirate King,warrior,2,W01,Front Guard,Take 15% less damage from enemy projectiles coming from the front.
+W02,Pirate King,warrior,3,W17,Guardbreaker,Basic attacks ignore 40% of enemy defenses.
+W02,Pirate King,warrior,4,W12,Finisher,Deal 20% more basic attack damage to enemies at 30% {hp.png} or lower.
+W02,Pirate King,warrior,5,W05,Single Focus,"When your basic attack hits only 1 enemy, basic attack damage +5%."
+W02,Pirate King,warrior,6,W04,Breakout,Deal 10% more basic attack damage while at least 2 enemies are beside you.
+W02,Pirate King,warrior,7,W14,Wide Cleave,Area attacks hit 1 additional enemy. Additional damage: 15% of your {atk.png}.
+W02,Pirate King,warrior,8,W02,Riposte,"After taking an enemy hit, your next basic attack deals 5% more damage."
+W02,Pirate King,warrior,9,W10,Rescue Shield,Grant 1 ally beside you at 35% {hp.png} or lower a shield equal to 10% of their max {hp.png}. 1 use per battle.
+W02,Pirate King,warrior,10,W03,Rear Guard,1 ally right behind you takes 12% less projectile damage.
+W02,Pirate King,warrior,11,W09,Counterblow,"When hit by an enemy attack, reflect 8% of the damage taken."
+W02,Pirate King,warrior,12,W06,Bodyguard,Take 12% of the damage meant for 1 ally right behind you.
+W03,Elf Knight,warrior,1,W11,Crowd Guard,Take 10% less damage while at least 2 enemies are beside you.
+W03,Elf Knight,warrior,2,W01,Front Guard,Take 15% less damage from enemy projectiles coming from the front.
+W03,Elf Knight,warrior,3,W17,Guardbreaker,Basic attacks ignore 40% of enemy defenses.
+W03,Elf Knight,warrior,4,W12,Finisher,Deal 20% more basic attack damage to enemies at 30% {hp.png} or lower.
+W03,Elf Knight,warrior,5,W05,Single Focus,"When your basic attack hits only 1 enemy, basic attack damage +5%."
+W03,Elf Knight,warrior,6,W04,Breakout,Deal 10% more basic attack damage while at least 2 enemies are beside you.
+W03,Elf Knight,warrior,7,W14,Wide Cleave,Area attacks hit 1 additional enemy. Additional damage: 15% of your {atk.png}.
+W03,Elf Knight,warrior,8,W02,Riposte,"After taking an enemy hit, your next basic attack deals 5% more damage."
+W03,Elf Knight,warrior,9,W10,Rescue Shield,Grant 1 ally beside you at 35% {hp.png} or lower a shield equal to 10% of their max {hp.png}. 1 use per battle.
+W03,Elf Knight,warrior,10,W03,Rear Guard,1 ally right behind you takes 12% less projectile damage.
+W03,Elf Knight,warrior,11,W18,Covering Offense,1 ally right behind you: basic attack damage +6%.
+W03,Elf Knight,warrior,12,W09,Counterblow,"When hit by an enemy attack, reflect 8% of the damage taken."
+W03,Elf Knight,warrior,13,W13,Guarding Shield,"While your defensive skill is active, 1 ally right behind you takes 10% less damage."
+W03,Elf Knight,warrior,14,W06,Bodyguard,Take 12% of the damage meant for 1 ally right behind you.
+W04,Bagg,warrior,1,W11,Crowd Guard,Take 10% less damage while at least 2 enemies are beside you.
+W04,Bagg,warrior,2,W01,Front Guard,Take 15% less damage from enemy projectiles coming from the front.
+W04,Bagg,warrior,3,W17,Guardbreaker,Basic attacks ignore 40% of enemy defenses.
+W04,Bagg,warrior,4,W12,Finisher,Deal 20% more basic attack damage to enemies at 30% {hp.png} or lower.
+W04,Bagg,warrior,5,W05,Single Focus,"When your basic attack hits only 1 enemy, basic attack damage +5%."
+W04,Bagg,warrior,6,W04,Breakout,Deal 10% more basic attack damage while at least 2 enemies are beside you.
+W04,Bagg,warrior,7,W14,Wide Cleave,Area attacks hit 1 additional enemy. Additional damage: 15% of your {atk.png}.
+W04,Bagg,warrior,8,W02,Riposte,"After taking an enemy hit, your next basic attack deals 5% more damage."
+W04,Bagg,warrior,9,W10,Rescue Shield,Grant 1 ally beside you at 35% {hp.png} or lower a shield equal to 10% of their max {hp.png}. 1 use per battle.
+W04,Bagg,warrior,10,W03,Rear Guard,1 ally right behind you takes 12% less projectile damage.
+W04,Bagg,warrior,11,W09,Counterblow,"When hit by an enemy attack, reflect 8% of the damage taken."
+W04,Bagg,warrior,12,W06,Bodyguard,Take 12% of the damage meant for 1 ally right behind you.
+W05,Templar,protect,1,W19,Wider Oath,Guardian Oath protects 1 additional ally. Shared shield +5%.
+W05,Templar,protect,2,W20,Deep Oath,Guardian Oath: shared shield +10%.
+W05,Templar,protect,3,W11,Crowd Guard,Take 10% less damage while at least 2 enemies are beside you.
+W05,Templar,protect,4,W01,Front Guard,Take 15% less damage from enemy projectiles coming from the front.
+W05,Templar,protect,5,W05,Single Focus,"When your basic attack hits only 1 enemy, basic attack damage +5%."
+W05,Templar,protect,6,W02,Riposte,"After taking an enemy hit, your next basic attack deals 5% more damage."
+W05,Templar,protect,7,W10,Rescue Shield,Grant 1 ally beside you at 35% {hp.png} or lower a shield equal to 10% of their max {hp.png}. 1 use per battle.
+W05,Templar,protect,8,W03,Rear Guard,1 ally right behind you takes 12% less projectile damage.
+W05,Templar,protect,9,W18,Covering Offense,1 ally right behind you: basic attack damage +6%.
+W05,Templar,protect,10,W09,Counterblow,"When hit by an enemy attack, reflect 8% of the damage taken."
+W05,Templar,protect,11,W13,Guarding Shield,"While your defensive skill is active, 1 ally right behind you takes 10% less damage."
+W05,Templar,protect,12,W06,Bodyguard,Take 12% of the damage meant for 1 ally right behind you.
+W06,Flare,warrior,1,W11,Crowd Guard,Take 10% less damage while at least 2 enemies are beside you.
+W06,Flare,warrior,2,W01,Front Guard,Take 15% less damage from enemy projectiles coming from the front.
+W06,Flare,warrior,3,W17,Guardbreaker,Basic attacks ignore 40% of enemy defenses.
+W06,Flare,warrior,4,W12,Finisher,Deal 20% more basic attack damage to enemies at 30% {hp.png} or lower.
+W06,Flare,warrior,5,W04,Breakout,Deal 10% more basic attack damage while at least 2 enemies are beside you.
+W06,Flare,warrior,6,W14,Wide Cleave,Area attacks hit 1 additional enemy. Additional damage: 15% of your {atk.png}.
+W06,Flare,warrior,7,W02,Riposte,"After taking an enemy hit, your next basic attack deals 5% more damage."
+W06,Flare,warrior,8,W10,Rescue Shield,Grant 1 ally beside you at 35% {hp.png} or lower a shield equal to 10% of their max {hp.png}. 1 use per battle.
+W06,Flare,warrior,9,W22,Fuel Burst,Combustion Blast: direct damage +15%.
+W06,Flare,warrior,10,W09,Counterblow,"When hit by an enemy attack, reflect 8% of the damage taken."
+W06,Flare,warrior,11,W21,Blazing Blade,Basic attacks burn their main target for 3 seconds. Burn damage: 5% {atk.png} each second.
+W06,Flare,warrior,12,W16,Spreading Fire,Burns you inflict spread to 1 nearby enemy. Spread burn damage: 40% of the original.
+W07,Gaze,warrior,1,W11,Crowd Guard,Take 10% less damage while at least 2 enemies are beside you.
+W07,Gaze,warrior,2,W01,Front Guard,Take 15% less damage from enemy projectiles coming from the front.
+W07,Gaze,warrior,3,W12,Finisher,Deal 20% more basic attack damage to enemies at 30% {hp.png} or lower.
+W07,Gaze,warrior,4,W05,Single Focus,"When your basic attack hits only 1 enemy, basic attack damage +5%."
+W07,Gaze,warrior,5,W04,Breakout,Deal 10% more basic attack damage while at least 2 enemies are beside you.
+W07,Gaze,warrior,6,W02,Riposte,"After taking an enemy hit, your next basic attack deals 5% more damage."
+W07,Gaze,warrior,7,W10,Rescue Shield,Grant 1 ally beside you at 35% {hp.png} or lower a shield equal to 10% of their max {hp.png}. 1 use per battle.
+W07,Gaze,warrior,8,W03,Rear Guard,1 ally right behind you takes 12% less projectile damage.
+W07,Gaze,warrior,9,W09,Counterblow,"When hit by an enemy attack, reflect 8% of the damage taken."
+W07,Gaze,warrior,10,W24,Core Rupture,Arcane Collapse deals an extra 30% {atk.png} damage to its central target.
+W07,Gaze,warrior,11,W06,Bodyguard,Take 12% of the damage meant for 1 ally right behind you.
+W07,Gaze,warrior,12,W23,Frontline Collapse,Arcane Collapse targets the nearest enemy. Pull area +10%.
+W08,Magnus,warrior,1,W11,Crowd Guard,Take 10% less damage while at least 2 enemies are beside you.
+W08,Magnus,warrior,2,W01,Front Guard,Take 15% less damage from enemy projectiles coming from the front.
+W08,Magnus,warrior,3,W12,Finisher,Deal 20% more basic attack damage to enemies at 30% {hp.png} or lower.
+W08,Magnus,warrior,4,W05,Single Focus,"When your basic attack hits only 1 enemy, basic attack damage +5%."
+W08,Magnus,warrior,5,W04,Breakout,Deal 10% more basic attack damage while at least 2 enemies are beside you.
+W08,Magnus,warrior,6,W26,Tremor Shelter,Using Ruin Tremor shields 1 ally beside you for 4% of your max {hp.png}.
+W08,Magnus,warrior,7,W14,Wide Cleave,Area attacks hit 1 additional enemy. Additional damage: 15% of your {atk.png}.
+W08,Magnus,warrior,8,W02,Riposte,"After taking an enemy hit, your next basic attack deals 5% more damage."
+W08,Magnus,warrior,9,W10,Rescue Shield,Grant 1 ally beside you at 35% {hp.png} or lower a shield equal to 10% of their max {hp.png}. 1 use per battle.
+W08,Magnus,warrior,10,W09,Counterblow,"When hit by an enemy attack, reflect 8% of the damage taken."
+W08,Magnus,warrior,11,W25,Shattering Armor,"When an enemy breaks your Ruin Tremor shield, deal 40% {atk.png} damage to 1 enemy: the nearest."
+W08,Magnus,warrior,12,W15,Wide Strike,Basic attack area +12%. The target limit stays the same.
+W09,Phantom,carry,1,W11,Crowd Guard,Take 10% less damage while at least 2 enemies are beside you.
+W09,Phantom,carry,2,W01,Front Guard,Take 15% less damage from enemy projectiles coming from the front.
+W09,Phantom,carry,3,W28,Gathered Afterimages,"If Flash Barrage lacks enough targets, add 20% of its unused slash power to the first slash."
+W09,Phantom,carry,4,W27,Twin Flash,Flash Barrage strikes only 2 enemies. First: 340% {atk.png}. Second: 150%.
+W09,Phantom,carry,5,W12,Finisher,Deal 20% more basic attack damage to enemies at 30% {hp.png} or lower.
+W09,Phantom,carry,6,W05,Single Focus,"When your basic attack hits only 1 enemy, basic attack damage +5%."
+W09,Phantom,carry,7,W04,Breakout,Deal 10% more basic attack damage while at least 2 enemies are beside you.
+W09,Phantom,carry,8,W02,Riposte,"After taking an enemy hit, your next basic attack deals 5% more damage."
+W09,Phantom,carry,9,W10,Rescue Shield,Grant 1 ally beside you at 35% {hp.png} or lower a shield equal to 10% of their max {hp.png}. 1 use per battle.
+W09,Phantom,carry,10,W03,Rear Guard,1 ally right behind you takes 12% less projectile damage.
+W09,Phantom,carry,11,W09,Counterblow,"When hit by an enemy attack, reflect 8% of the damage taken."
+W09,Phantom,carry,12,W06,Bodyguard,Take 12% of the damage meant for 1 ally right behind you.
+W10,Grail Knight,warrior,1,W11,Crowd Guard,Take 10% less damage while at least 2 enemies are beside you.
+W10,Grail Knight,warrior,2,W29,Stalwart Swords,"Each guardian sword fully blocks the first hit, then blocks 20% of a second hit before vanishing."
+W10,Grail Knight,warrior,3,W01,Front Guard,Take 15% less damage from enemy projectiles coming from the front.
+W10,Grail Knight,warrior,4,W30,Wider Swordfall,Place a guardian sword over 1 additional ally. Swords last 6 seconds.
+W10,Grail Knight,warrior,5,W12,Finisher,Deal 20% more basic attack damage to enemies at 30% {hp.png} or lower.
+W10,Grail Knight,warrior,6,W05,Single Focus,"When your basic attack hits only 1 enemy, basic attack damage +5%."
+W10,Grail Knight,warrior,7,W02,Riposte,"After taking an enemy hit, your next basic attack deals 5% more damage."
+W10,Grail Knight,warrior,8,W10,Rescue Shield,Grant 1 ally beside you at 35% {hp.png} or lower a shield equal to 10% of their max {hp.png}. 1 use per battle.
+W10,Grail Knight,warrior,9,W03,Rear Guard,1 ally right behind you takes 12% less projectile damage.
+W10,Grail Knight,warrior,10,W18,Covering Offense,1 ally right behind you: basic attack damage +6%.
+W10,Grail Knight,warrior,11,W09,Counterblow,"When hit by an enemy attack, reflect 8% of the damage taken."
+W10,Grail Knight,warrior,12,W06,Bodyguard,Take 12% of the damage meant for 1 ally right behind you.

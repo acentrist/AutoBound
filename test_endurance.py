@@ -28,7 +28,7 @@ class LongRun(unittest.TestCase):
         files = dict(frozen["files"], spec="endurance:6181:1450", study="expedition")
         with self.assertRaises(ValueError):
             launch.validate(files, frozen)
-        for filename in (replay.ENDURANCE, "Endurance/20_adapter.lua"):
+        for filename in (*replay.LONG_POLICY, "Endurance/20_adapter.lua"):
             files[filename] = ex.digest(ex.HERE / filename)
         self.assertEqual(launch.validate(files, frozen), 1)
         self.assertTrue(battle_clock.control(files))

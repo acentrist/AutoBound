@@ -8,6 +8,9 @@ function Expedition.configure(driver,opts,cfg)
    local start=driver.onOpen
    function driver:onOpen(s,r)
       start(self,s,r)
+      s.awakenChoice=function(unit,hand)
+         return Expedition.policy.awaken(hand,Journey.describe(s,unit))
+      end
       function s.decisions.door(cards)
          return Expedition.choices.door(cards,r.wave,Journey.roster(s))
       end

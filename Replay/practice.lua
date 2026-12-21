@@ -43,7 +43,7 @@ function practiceCheck(row)
             assert(T.form(r.member).parent==p.before.form,"Unexpected promoted owner")
          end
       else assert(C.promotion(p.rank,p.cards)==p.pos,"Class differs")end
-   elseif kind=="awaken"then assert(P.awaken(p.cards)==p.pos,"Awakening differs")
+   elseif kind=="awaken"then assert(P.awaken(p.cards,p.before)==p.pos,"Awakening differs")
    elseif kind=="hire_pick"then
       local pos=V and V.hire(p.cards,p.field.units,context(p.field))or C.hire(p.cards,"W")
       assert(pos==p.pos,"Mercenary differs")

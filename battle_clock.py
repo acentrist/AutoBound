@@ -27,7 +27,8 @@ def control(files):
         require(len(policies) == 1 and files.get("study") == "expedition",
                 "mixed policies")
         if "endurance" in policies:
-            for name in ("Endurance/10_policy.lua", "Endurance/20_adapter.lua"):
+            from policy_replay import LONG_POLICY
+            for name in (*LONG_POLICY, "Endurance/20_adapter.lua"):
                 require(files.get(name) == digest(HERE / name), "changed long-run adapter")
         require(files[SOURCE] == digest(HERE / SOURCE), "changed fixed-step observer")
         require("clock" not in files and not any(k.startswith(("Sprint/", "Tempo/")) for k in files),

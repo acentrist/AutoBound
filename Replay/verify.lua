@@ -109,7 +109,7 @@ function verifyWave(log)
             for _,u in ipairs(units)do if u.id==e.receiver then present=true end end
             if not present then return end
          end
-         if e.kind=="awakening"then equal(P.awaken(e.choices),e.choice,"awakening")end
+         if e.kind=="awakening"then equal(P.awaken(e.choices,e.before),e.choice,"awakening")end
          if e.kind=="promotion"then
             local i
             if V then

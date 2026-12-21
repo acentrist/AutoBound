@@ -201,7 +201,7 @@ function Run.classes()
       local hand=modal.choices or modal.options or modal.offer or modal.ids
       assert(type(hand)=="table" and #hand>0 and type(hand[1])=="string",
          "Unknown awakening hand at "..table.concat(sortedKeys(modal),","))
-      local pos=policy.awaken(hand)
+      local pos=policy.awaken(hand,before)
       local key=assert(hand[pos])
       Run.issue("awaken",{before=before,cards=copy(hand),pos=pos},function()
          assert(rawequal(b.awakeningModal,modal) and hand[pos]==key,"Awakening hand changed")

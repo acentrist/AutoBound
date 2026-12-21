@@ -17,6 +17,7 @@ POLICY = ("Expedition/20_policy.lua", "Expedition/22_choices.lua", "Expedition/2
 AUDITOR = "Replay/verify.lua"
 PRIORITIES = "Pivot/25_priorities.lua"
 ENDURANCE = "Endurance/10_policy.lua"
+LONG_POLICY = ("Endurance/05_orders.lua", ENDURANCE, "Endurance/15_prompts.lua")
 VANGUARD = ("Roster/10_transfer.lua", "Roster/20_field.lua", "Roster/30_plan.lua", "Roster/35_choices.lua")
 POLICIES = {"hammer", "seek", "keep", "absorb", "seekkeep", "seekabsorb", "vanguard", "pivot", "vanguardpivot", "endurance"}
 
@@ -131,7 +132,8 @@ class Lua:
         self.execute((HERE / PRIORITIES).read_text(encoding="utf-8"), b"@" + PRIORITIES.encode("ascii"))
 
     def endurance(self):
-        self.execute((HERE / ENDURANCE).read_text(encoding="utf-8"), b"@" + ENDURANCE.encode("ascii"))
+        for path in LONG_POLICY:
+            self.execute((HERE / path).read_text(encoding="utf-8"), b"@" + path.encode("ascii"))
 
 
 def core_path(row, held):
@@ -246,7 +248,7 @@ def verify(path, library=LIBRARY, run=None):
                     if vanguard and not loaded:
                         lua.vanguard()
                         if policy == "endurance":
-                            ex.require(PRIORITIES in defs and defs[ENDURANCE] == ex.digest(HERE / ENDURANCE),
+                            ex.require(PRIORITIES in defs and all(defs.get(k) == ex.digest(HERE / k) for k in LONG_POLICY),
                                        "Changed Endurance policy")
                             lua.endurance()
                         loaded = True

@@ -7,7 +7,7 @@ from pathlib import Path
 import private_study as study
 from expedition import HERE, admit_units, arr, digest, horizon, read_lines, require
 from expedition_store import write
-from policy_replay import ENDURANCE, PRIORITIES, VANGUARD
+from policy_replay import ENDURANCE, LONG_POLICY, PRIORITIES, VANGUARD
 
 OUTPUTS = ("practice.json",)
 PARTS = (
@@ -31,7 +31,7 @@ def decisions(policy):
     if policy in ("vanguardpivot", "endurance"):
         parts.add(PRIORITIES)
     if policy == "endurance":
-        parts.add(ENDURANCE)
+        parts.update(LONG_POLICY)
     return parts
 
 
@@ -68,6 +68,9 @@ def config(files, *, launch=True):
         "Unexpected practice sources",
     )
     if launch:
+        if files.get("policy") == "endurance":
+            from finite_choices import check_orders
+            check_orders()
         require(
             modules
             == rules

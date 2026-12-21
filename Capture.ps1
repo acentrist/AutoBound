@@ -184,7 +184,9 @@ if ($collectLab) {
             $sources+='roster.lua','Roster/10_transfer.lua','Roster/20_field.lua','Roster/30_plan.lua','Roster/35_choices.lua'
         }
         if ($PracticePolicy -in 'vanguardpivot','endurance') { $sources+='Pivot/25_priorities.lua' }
-        if ($PracticePolicy -eq 'endurance') { $sources+='Endurance/10_policy.lua' }
+        if ($PracticePolicy -eq 'endurance') {
+            $sources+='Endurance/05_orders.lua','Endurance/10_policy.lua','Endurance/15_prompts.lua'
+        }
         $sources+=@($practice | ForEach-Object { 'Practice/'+$_.Name })
         foreach ($relative in $sources) {
             $path=Join-Path $PSScriptRoot $relative
@@ -246,7 +248,10 @@ if ($collectLab) {
             }
             if ($combined -or $extended) {
                 $adapters=@('Pivot/25_priorities.lua','Pivot/30_vanguard.lua','Clock/10_receipts.lua')
-                if ($extended) { $adapters+='Endurance/10_policy.lua','Endurance/20_adapter.lua' }
+                if ($extended) {
+                    $adapters+='Endurance/05_orders.lua','Endurance/10_policy.lua',
+                               'Endurance/15_prompts.lua','Endurance/20_adapter.lua'
+                }
                 foreach ($relative in $adapters) {
                     $path=Join-Path $PSScriptRoot $relative
                     $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
