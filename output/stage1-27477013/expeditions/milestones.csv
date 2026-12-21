@@ -1,4 +1,14 @@
 archive,policy,horizon,wave,starts,reached,won,undamaged,perfect,unresolved_before
+expedition-27477013-318c59e4265e,seekabsorb,151,10,1,1,1,1,1,0
+expedition-27477013-318c59e4265e,seekabsorb,151,25,1,1,1,1,1,0
+expedition-27477013-318c59e4265e,seekabsorb,151,50,1,1,1,1,1,0
+expedition-27477013-318c59e4265e,seekabsorb,151,100,1,1,1,1,1,0
+expedition-27477013-318c59e4265e,seekabsorb,151,150,1,0,0,0,0,0
+expedition-27477013-318c59e4265e,seekkeep,151,10,2,2,2,2,2,0
+expedition-27477013-318c59e4265e,seekkeep,151,25,2,2,2,2,2,0
+expedition-27477013-318c59e4265e,seekkeep,151,50,2,2,2,2,2,0
+expedition-27477013-318c59e4265e,seekkeep,151,100,2,2,2,2,2,0
+expedition-27477013-318c59e4265e,seekkeep,151,150,2,1,1,1,1,0
 expedition-27477013-5df1ebb50d72,guard,1000,10,2,2,2,2,2,0
 expedition-27477013-5df1ebb50d72,guard,1000,25,2,1,1,1,1,0
 expedition-27477013-5df1ebb50d72,guard,1000,50,2,1,1,1,1,0

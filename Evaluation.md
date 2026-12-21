@@ -32,6 +32,8 @@ Compare the decision wave through the next gatekeeper and following ordinary wav
 
 The [three 947 starts](output/stage1-27477013/experiments/clock_review-27477013-e63afe309566/diagnostics.json) ended at W145, W147 and W149. None acquired Overlord or reached the decision. The first control also had two winning encounters at W7 and W10 whose reported duration was four update intervals short. The reason is unknown. All three remain together in the diagnostic archive, excluded from verified campaigns. The normal validator still rejects both clock discrepancies. The second and third starts agreed through W146, then diverged even though neither had made a transfer. The fallback label is Seek 3109, the first eligible arm of the original opening panel.
 
+The [three fallback starts](output/stage1-27477013/expeditions/expedition-27477013-318c59e4265e/report.json) completed 445 battles with 366,077 consistency checks and no discrepancy. The first keep run qualified at W76 and won through W151 without a base hit. The repeat keep and intended absorb runs had identical recorded play through their W147 defeats. Neither reached the decision. Their public call counters already differed from the first control in W1 combat (2,090 against 2,102). No actual transfer took place in the six W1 attempts. This comparison supports no causal claim about absorption. The supplied W114 test below remains the direct evidence.
+
 ## Full roster opening
 
 The independent [Vanguard schedule](vanguard.json) fixes the complete W151 collector, including the versioned roster, before any of the three policies see these ten labels. The 25-wave pilot uses the earlier development labels 137, 563 and 947. Keep the pilot separate. A shorter campaign, a technical failure or a later policy revision cannot replace a declared result.
@@ -43,6 +45,8 @@ $v = Get-Content -Raw .\vanguard.json | ConvertFrom-Json
 .\Capture.ps1 -Study expedition -RunSpec $v.pilot -LovelyZip $lovely -OutDir $pilot
 .\Capture.ps1 -Study expedition -RunSpec $v.opening -LovelyZip $lovely -OutDir $validation
 ```
+
+All three [pilot starts](output/stage1-27477013/experiments/clock_review-27477013-3f57d865679f/diagnostics.json) won W1–25 without a base hit. The independent Lua replay checked 598 intakes and 54 promotions. The event clock on 22 victories was short by five, ten or twenty update intervals. Those are diagnostic outcomes only. Keep the original decision records and the shorter durations. Do not recompute a battle clock from its victory.
 
 ## Pivot allocation check
 

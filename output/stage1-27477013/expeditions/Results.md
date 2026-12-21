@@ -2,7 +2,7 @@
 
 **1 continuous W1000 clear. 1 won every wave without losing base HP.**
 
-The archives contain 54 starts and 3,967 completed battles on Steam build 27477013. 24 starts had a W1000 horizon. 0 attempts ended unresolved. Short reference checks, exploratory changes and repeated draw labels are included. These counts describe the archive and do not estimate a new player's odds.
+The archives contain 57 starts and 4,412 completed battles on Steam build 27477013. 24 starts had a W1000 horizon. 0 attempts ended unresolved. Short reference checks, exploratory changes and repeated draw labels are included. These counts describe the archive and do not estimate a new player's odds.
 
 Each attempt starts at W1 with an empty Stage 1 roster, map seed 44, full synthetic research, 550 Gold, 2 Essence, 7 base HP, Merc Contract and two free core redraws. A private fixed-step driver calls the installed game’s handlers. Saves, achievements and score reporting stay outside the experiment. The simulator does not establish a Steam score.
 
@@ -167,6 +167,8 @@ The W25 column counts 25 consecutive wins with no base loss. Eligibility require
 
 | Archive | Policy | Goal | Starts | W25 | Hammer | Seraph | Prism D | Eligible | Recruit | Gate >50% | Best wave | Clears | Perfect |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 318c59e4265e | seekabsorb | 151 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 147 | 0 | 0 |
+| 318c59e4265e | seekkeep | 151 | 2 | 2 | 2 | 2 | 1 | 1 | 1 | 0 | 151 | 0 | 0 |
 | 5df1ebb50d72 | guard | 1000 | 2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 119 | 0 | 0 |
 | 5df1ebb50d72 | relay | 1000 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 19 | 0 | 0 |
 | 69f2f1cd19b5 | hammer | 1000 | 6 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 1000 | 1 | 1 |
@@ -238,7 +240,13 @@ The first eligible setup and later gatekeepers show the immediate trade. Only th
 | 950 | 1274 | 50832 | 5 → 5 | 1 | 461 | 0.90% | Forecast |
 | 1000 | 1317 | 53911 | 5 → 5 | 1 | 476 | 0.88% | Forecast |
 
-No controlled comparison is archived. Coexistence on a winning path cannot establish the effect of absorbing Phantom.
+| Draw label | Actions | History | First difference | Decision wave | Keep repeated |
+|---|---|---|---|---|---|
+| 3109 | keep / keep | prefix_mismatch | 1 | — | — |
+| 3109 | keep / absorb | prefix_mismatch | 1 | — | — |
+| 3109 | keep / absorb | not_eligible | — | — | — |
+
+No opposite-arm pair had both a matching history and a verified identical keep repeat.
 
 The comparison checks all recorded play before the decision, excluding wall time. Different draws, traits or prices invalidate a pair. A repeated label alone gives no guarantee of a match.
 

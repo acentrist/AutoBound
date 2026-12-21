@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "study": "clock_review",
+  "build": "27477013",
+  "revision": "03eaafdafcfcf8b1b3aee0a5ef1260dff28ff5e4",
+  "game": {
+    "catalog_sha256": "0ccf4a35fb24e63edac6534b4f3dad0b6a0d79c1112fdf92535e313d8ee736bb",
+    "hotfix": 0,
+    "love": "11.5",
+    "luajit": "LuaJIT 2.1.1700008891",
+    "schema": 2,
+    "stage": 1,
+    "version": "1.0.5"
+  },
+  "program": "a640d21e7c42a46b4f067822af24e52eeeebac4d953c580a768bd350044bab5f",
+  "stream": "3f57d865679f1349c191c98460aeaa5e964221894812cc9593baf5a7c0268654",
+  "eligible_for_clear": false,
+  "rejected_panel": "vanguard:137:25,vanguard:563:25,vanguard:947:25",
+  "violations": [
+    {
+      "run": 1,
+      "wave": 9,
+      "ticks": 582,
+      "duration": 9.13583333333325,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 1,
+      "wave": 13,
+      "ticks": 594,
+      "duration": 9.325833333333248,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 1,
+      "wave": 14,
+      "ticks": 700,
+      "duration": 11.004166666666562,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 1,
+      "wave": 15,
+      "ticks": 817,
+      "duration": 12.85666666666654,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 1,
+      "wave": 16,
+      "ticks": 700,
+      "duration": 11.004166666666562,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 1,
+      "wave": 17,
+      "ticks": 819,
+      "duration": 12.888333333333206,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 1,
+      "wave": 19,
+      "ticks": 843,
+      "duration": 13.268333333333201,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 1,
+      "wave": 20,
+      "ticks": 1761,
+      "duration": 27.565833333333032,
+      "difference_in_updates": -20.0
+    },
+    {
+      "run": 1,
+      "wave": 21,
+      "ticks": 903,
+      "duration": 14.21833333333319,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 1,
+      "wave": 22,
+      "ticks": 788,
+      "duration": 12.318333333333213,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 1,
+      "wave": 23,
+      "ticks": 891,
+      "duration": 14.028333333333192,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 1,
+      "wave": 24,
+      "ticks": 771,
+      "duration": 12.04916666666655,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 2,
+      "wave": 7,
+      "ticks": 507,
+      "duration": 7.948333333333265,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 2,
+      "wave": 8,
+      "ticks": 491,
+      "duration": 7.694999999999935,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 2,
+      "wave": 9,
+      "ticks": 554,
+      "duration": 8.692499999999923,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 2,
+      "wave": 10,
+      "ticks": 577,
+      "duration": 9.056666666666585,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 2,
+      "wave": 11,
+      "ticks": 512,
+      "duration": 8.02749999999993,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 2,
+      "wave": 12,
+      "ticks": 481,
+      "duration": 7.536666666666603,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 3,
+      "wave": 4,
+      "ticks": 374,
+      "duration": 5.763333333333291,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 3,
+      "wave": 5,
+      "ticks": 565,
+      "duration": 8.787499999999921,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 3,
+      "wave": 6,
+      "ticks": 467,
+      "duration": 7.235833333333273,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 3,
+      "wave": 7,
+      "ticks": 477,
+      "duration": 7.394166666666605,
+      "difference_in_updates": -10.0
+    }
+  ],
+  "outcomes": [
+    {
+      "attempt": "clock_review-27477013-3f57d865679f/1",
+      "policy": "vanguard",
+      "label": 137,
+      "goal": 25,
+      "through": 25,
+      "perfect_151": false,
+      "first_problem": null,
+      "seraph": null,
+      "first_D_order": null,
+      "overlord": null,
+      "first_recruit": null,
+      "four_archers_with_earthquake": null,
+      "four_archers_with_both": null,
+      "end_dual_archers": 0,
+      "end_followers": 0,
+      "wait_for_earthquake": 0,
+      "longest_wait": 0,
+      "switches_before_recruit": 0,
+      "stun_spent": 1,
+      "stun_to_archer": 0,
+      "stun_new_archer": 0,
+      "stun_to_seraph": 0,
+      "stun_capped": 0,
+      "status": "horizon",
+      "waves": 25,
+      "hp": 7,
+      "decision": null,
+      "checks": 11976
+    },
+    {
+      "attempt": "clock_review-27477013-3f57d865679f/2",
+      "policy": "vanguard",
+      "label": 563,
+      "goal": 25,
+      "through": 25,
+      "perfect_151": false,
+      "first_problem": null,
+      "seraph": 23,
+      "first_D_order": null,
+      "overlord": null,
+      "first_recruit": null,
+      "four_archers_with_earthquake": null,
+      "four_archers_with_both": null,
+      "end_dual_archers": 0,
+      "end_followers": 0,
+      "wait_for_earthquake": 1,
+      "longest_wait": 1,
+      "switches_before_recruit": 2,
+      "stun_spent": 1,
+      "stun_to_archer": 0,
+      "stun_new_archer": 0,
+      "stun_to_seraph": 0,
+      "stun_capped": 0,
+      "status": "horizon",
+      "waves": 25,
+      "hp": 7,
+      "decision": null,
+      "checks": 15884
+    },
+    {
+      "attempt": "clock_review-27477013-3f57d865679f/3",
+      "policy": "vanguard",
+      "label": 947,
+      "goal": 25,
+      "through": 25,
+      "perfect_151": false,
+      "first_problem": null,
+      "seraph": 13,
+      "first_D_order": null,
+      "overlord": null,
+      "first_recruit": null,
+      "four_archers_with_earthquake": null,
+      "four_archers_with_both": null,
+      "end_dual_archers": 0,
+      "end_followers": 0,
+      "wait_for_earthquake": 0,
+      "longest_wait": 0,
+      "switches_before_recruit": 1,
+      "stun_spent": 0,
+      "stun_to_archer": 0,
+      "stun_new_archer": 0,
+      "stun_to_seraph": 0,
+      "stun_capped": 0,
+      "status": "horizon",
+      "waves": 25,
+      "hp": 7,
+      "decision": null,
+      "checks": 17157
+    }
+  ],
+  "pairs": []
+}
