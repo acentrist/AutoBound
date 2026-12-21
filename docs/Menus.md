@@ -1,0 +1,45 @@
+# Stage 1 · Decisions on visible offers
+
+The [menu table](../output/stage1-27477013/roster/menus.csv) covers 48 cores, 42 Stage 1 items, 15 Stones and eight hosts. The [awakening order](../output/stage1-27477013/roster/awakening_order.csv) covers 177 effects and all 699 eligible owner and effect pairs. Both files are generated from the reviewed catalog. Rebuilding after any relevant data change requires a new catalog review.
+
+A given observation and set of enabled actions give one choice. This is a deterministic policy for a game with random draws. The priorities express an acquisition strategy and are open to revision. They have no optimality guarantee. These additions leave the earlier expedition programs unchanged.
+
+## Choice rules
+
+| Situation | Decision |
+|---|---|
+| Initial and later core offers | Prefer Hammer of Fate, Bloodline Seal, X2, Ban Stamp, Old Crown, Wildcard, Black Note and Witch's Torch in that order. Save free redraws on the first offer. Until choice six seek Hammer when missing. After that seek any target. Cap at 12 attempts and 12 paid Essence per offer. |
+| Full core inventory | Keep the best eight by the same ordering. Replace a lower priority only after checking that the deferred offer and the held core still match. |
+| Hire, class, trait, awakening | Use the existing [promotion policy](../lua/policy/Endurance/15_prompts.lua). Account for front and back line coverage, the actual class, paid capacity, protected branches, zero and two-slot offers, locked cards and each owner's awakening pool. |
+| Shop | Preserve missing slots for items 01, 32, 48 and 51. Use current costs, ownership and upgrade caps. Keep cash for early core offers unless a protective purchase takes priority. Delay Burning Heart until after W100 with four followers, at least four dual archers, Overlord 3 or better and no pressure. Exit when all eight slots are fully upgraded. |
+| Multiple completed Stones | Order by opportunities at the required grade. Favor Advanced for Blind, Legendary for Earthquake and Prism for the primary carries and Overlord. Count the choices offered by Omen and the multiple summons of Twin and Constellation separately. Use grade quality, promotion rank and ID to break ties. These counts rank opportunities and do not estimate the chance of at least one exact class. |
+| Door | Prefer core, Gold and Essence in the opening. Exclude Fate. From W150 with the complete line, minimize HP divided by the sum of attack and the lowest eligible attack. Count distinct host effects once. Break equal host costs by reward and ordered host IDs. |
+| Equal options | Use stable IDs and retain the original physical card index. Unsupported items, unknown effects, incompatible machines and missing legal doors fail the policy check. |
+
+The [Stone export](../autobound/policy/menus.py) uses basis points. Special Stone 10 has 8,500 ordinary points plus a separate 1,500 special points. Normalizing the five ordinary entries to 100% would overstate each of them.
+
+## Nudge and payout
+
+Use the row-major order W, A, S, M, D, H and J. A downward shift takes an incoming symbol at the top. Upward motion takes it at the bottom. Cycle wraps the displaced cell. A visible Candle column gives J only for the downward noncyclic draw. Resonoscope applies to its revealed column in either direction without Cycle. Conflicting observations stop the calculation. When no incoming symbol is shown, use nominal 20/20/20/15/10/15 weights for the six ordinary symbols. This is a prior for comparing buttons. It does not predict hidden game draws.
+
+The [isolated slot trial](../lua/capture/Lab/81_jackpot_cores.lua) pre-registers paid lines and tests the event's new reward list. The [integrated delivery experiment](../lua/capture/Lab/88_delivery.lua) and campaign receipts answer the player-facing question. Nudge repays **all winning rows and diagonals plus the shifted column**. A win can pay twice. Torch has a different delivery rule. On the ten held-out VanguardPivot starts, all 1,510 Nudges and their 2,970 line calls matched this rule. Of those payments, 2,083 reused earlier paid line IDs across 842 Nudges. The verifier checks the line sequence, the actual calls and jackpot awards.
+
+Order legal moves by expected target Prism step, any Prism step, twice the paid line count plus matching lines, chance of any payout, matching lines and optional Pearl reward. A qualifying jackpot includes the last non-Joker payout and requires at least one paying row or diagonal. The all-Joker case has no Prism step. Preserve a weak attempt for another spin unless this is the last opportunity or the observed refund condition makes it worthwhile. Empty moves are skipped without a Pearl gain. Tie order is lower reel index, down before up and ordinary before Cycle. Only buttons supplied by the caller can be selected.
+
+### Same-board comparison
+
+On 1,494 archived **downward** actions, assume three enabled downward buttons and one final opportunity. The older journal lacks a full availability and preview observation. Exclude 16 upward actions from this comparison. There were 1,380 identical choices, 41 changed columns and 73 positions where none of the modeled inputs paid. On the 1,421 nonempty positions, estimated total lines changed from 2,880.55 to 2,881.25. Estimated matching lines changed from 2,447.95 to 2,460.15. Expected Prism steps stayed at 26. These numbers compare the immediate conditional expectation on the same boards. They do not measure an improvement in wave survival.
+
+The W151 callback journal also supplies 166 core decisions and 153 paid shop decisions or redraws. The new functions retained all 166 core decisions, reserved two open item slots instead of filling them in the W25 and W26 situations, and left the fully upgraded shop on 73 recorded redraw prompts. Each comparison uses the old inventory at that point. Changes to earlier decisions could lead to different subsequent offers.
+
+## Verify and inspect
+
+```powershell
+python -B -X utf8 -m autobound menus
+python -B -X utf8 -m autobound menus --nudge SDDWSADWW --target D --last
+python -B -X utf8 -m autobound menus --nudge WWWWWWAWW --target W --reverse --candle 1
+python -B -X utf8 -m autobound menus --compare .\output\stage1-27477013\expeditions\expedition-27477013-159ef7c7d772
+python -B -X utf8 -m unittest -q tests.policy.test_menus tests.policy.test_finite_choices
+```
+
+The [tests](../tests/policy/test_menus.py) evaluate all 9,139 first-hand subsets of the 39 remaining core IDs in all six orders, all item pairs, Stone pairs and host pair combinations. They cross-check [Lua](../lua/policy/Menus/20_nudge.lua) against [Python](../autobound/policy/nudge.py) on 9,216 single-blocker cases plus changing button lists, Cycle, preview, refund and invalid input controls. Use `python -B -X utf8 -m autobound menus --write` after reviewing the catalog hashes and decisions.

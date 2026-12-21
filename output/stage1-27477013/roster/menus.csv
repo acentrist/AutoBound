@@ -1,0 +1,114 @@
+kind,id,name,action,rank,detail
+core,01,Twisted Bell,skip,,both
+core,02,Double Ledger,skip,,both
+core,03,Twin Cherries,skip,,both
+core,04,Ban Stamp,target,4,both
+core,05,Coin Sack,skip,,both
+core,06,Lucky Nail,skip,,both
+core,07,X2,target,3,both
+core,08,Echo Mirror,reserve,10,both
+core,09,Greedy Tail,skip,,both
+core,10,Merc Contract,starting contract,,both
+core,11,Nutrient Leaf,reserve,8,both
+core,12,Old Crown,target,5,both
+core,13,Joker Seed,reserve,7,both
+core,14,Torn Note,skip,,both
+core,15,Bloodline Seal,target,2,both
+core,16,Rewind Clock,reserve,9,both
+core,17,Copycap,skip,,both
+core,18,Echo Lantern,reserve,6,both
+core,19,Black Note,target,7,both
+core,20,Resonant Anvil,reserve,3,both
+core,21,Crooked Fang,skip,,both
+core,22,Wildcard,target,6,both
+core,23,Golden Lever,reserve,2,both
+core,24,Magic Lamp,skip,,both
+core,25,Trickster's Cube,skip,,both
+core,26,Hammer of Fate,target,1,both
+core,27,Witch's Torch,target,8,both
+core,28,Chalice of Greed,skip,,both
+core,29,Joker's Grin,skip,,both
+core,30,Four-Leaf Clover,reserve,4,both
+core,31,Gold Tooth,reserve,5,both
+core,32,Echo Shell,skip,,both
+core,33,Resonoscope,skip,,nudge
+core,34,Spare Battery,skip,,nudge
+core,35,Rebound Axis,skip,,nudge
+core,36,Reverse Axis,reserve,11,nudge
+core,37,Cycle Bell,skip,,nudge
+core,38,Greedy Pearl,skip,,nudge
+core,39,Jester's Candle,reserve,1,nudge
+core,40,Golden Crest,skip,,nudge
+core,41,Hot Chili,other machine,,blast
+core,42,Oracle's Mirror,other machine,,blast
+core,43,Blast Cart,other machine,,blast
+core,44,Updraft Feather,other machine,,blast
+core,45,Spore Shroom,other machine,,blast
+core,46,Arsonist's Lighter,other machine,,blast
+core,47,Powder Keg,other machine,,blast
+core,48,Burstberry,other machine,,blast
+item,01,Sturdy Fist,reserve slot,,2 / 3 / 4
+item,02,Sturdy Shield,conditional,,2 / 3 / 4
+item,03,First Aid,conditional,,2 / 3 / 4
+item,04,Broken Shield,skip,,2 / 3 / 4
+item,05,Hunter’s Lens,skip,,2 / 3 / 4
+item,06,Frontline Armor,conditional,,2 / 3 / 4
+item,07,Dust Cloak,conditional,,2 / 3 / 4
+item,08,Cursed Mushroom,skip,,2 / 3 / 4
+item,09,Vanguard Drum,skip,,2 / 3 / 4
+item,10,Ankle Trap,skip,,2 / 3 / 4
+item,11,Healing Spring,conditional,,4 / 6
+item,14,Oath Helm,skip,,4 / 6
+item,15,Scatter Scope,skip,,4 / 6
+item,16,Solitary Oath,conditional,,4 / 6
+item,17,Ricochet Stone,skip,,4 / 6
+item,18,Tense String,skip,,4 / 6
+item,20,Command Banner,skip,,4 / 6
+item,23,Overflowing Chalice,skip,,7
+item,24,Guardian Totem,skip,,7
+item,25,Guardian Blades,conditional,,7
+item,27,Tunnel,skip,,7
+item,28,Reaper’s Hourglass,skip,,7
+item,29,Wooden Watchtower,skip,,7
+item,31,Warrior Manual,conditional,,3 / 4 / 5
+item,32,Archer Manual,reserve slot,,3 / 4 / 5
+item,33,Spearman Manual,conditional,,3 / 4 / 5
+item,34,Mage Manual,conditional,,3 / 4 / 5
+item,35,Cavalry Manual,conditional,,3 / 4 / 5
+item,36,Duelist Manual,conditional,,3 / 4 / 5
+item,37,Shield Manual,skip,,4 / 6
+item,38,Rapid Fire Manual,conditional,,4 / 6
+item,40,Magic Circle,skip,,4 / 6
+item,44,Necklace of Unity,conditional,,10
+item,45,Peddler’s Pack,skip,,10
+item,48,Burning Heart,reserve slot,,10
+item,49,Rockfall,skip,,2 / 3 / 4
+item,50,Escape Cloak,skip,,2 / 3 / 4
+item,51,Decoy Dummy,reserve slot,,4 / 6
+item,52,Branching Bloom,skip,,4 / 6
+item,53,Hunting Mask,skip,,7
+item,54,Guardian Golem,skip,,10
+item,57,Crossfire Flare,skip,,4 / 6
+stone,01,Origin Stone,when complete,1,advanced=3300 legendary=80 normal=5500 prism=20 rare=1100 draws=1 pick=0
+stone,02,Breeze Stone,when complete,1,advanced=1000 legendary=170 normal=7000 prism=30 rare=1800 draws=1 pick=0
+stone,03,Twin Stone,when complete,1,advanced=2400 legendary=40 normal=7000 prism=10 rare=550 draws=2 pick=0
+stone,04,Omen Stone,when complete,1,advanced=3300 legendary=80 normal=5500 prism=20 rare=1100 draws=3 pick=1
+stone,08,Milestone,when complete,1,advanced=7800 legendary=250 normal=0 prism=50 rare=1900 draws=1 pick=0
+stone,09,Rift Stone,when complete,1,advanced=0 legendary=900 normal=9000 prism=100 rare=0 draws=1 pick=0
+stone,10,Special Stone,when complete,1,advanced=3000 legendary=250 normal=3500 prism=50 rare=1700 special=1500 draws=1 pick=0
+stone,11,Mastery Stone,when complete,2,advanced=3000 legendary=80 normal=6000 prism=20 rare=900 draws=1 pick=0
+stone,14,Blessing Stone,when complete,1,advanced=6500 legendary=600 normal=0 prism=100 rare=2800 draws=1 pick=0
+stone,15,Gambit Stone,when complete,1,advanced=8500 legendary=1350 normal=0 prism=150 rare=0 draws=1 pick=0
+stone,16,Constellation Stone,when complete,1,advanced=4200 legendary=260 normal=4000 prism=40 rare=1500 draws=3 pick=0
+stone,17,Sanctum Stone,when complete,1,advanced=0 legendary=270 normal=0 prism=30 rare=9700 draws=1 pick=0
+stone,20,Zenith Stone,when complete,1,advanced=2000 legendary=1700 normal=0 prism=300 rare=6000 draws=1 pick=0
+stone,21,Eclipse Stone,when complete,1,advanced=5000 legendary=0 normal=0 prism=500 rare=4500 draws=1 pick=0
+stone,22,Galaxy Stone,when complete,3,advanced=6000 legendary=350 normal=0 prism=50 rare=3600 draws=1 pick=0
+host,ash,Ash Host,late cost,,HP 106% / ATK 100%
+host,blood,Blood Host,late cost,,HP 95% / ATK 112%
+host,deep,Deep Host,late cost,,HP 110% / ATK 100%
+host,frost,Frost Host,late cost,,HP 120% / ATK 100%
+host,royal,Gold Host,late cost,,HP 115% / ATK 100%
+host,sand,Sand Host,late cost,,HP 92% / ATK 100%
+host,shadow,Shadow Host,late cost,,HP 100% / ATK 100%
+host,venom,Venom Host,late cost,,HP 100% / ATK 106%

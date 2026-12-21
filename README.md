@@ -23,4 +23,6 @@ The earlier [strategy guide](docs/Strategy.md) covers supplied formations, contr
 
 The [Vanguard guide](docs/Vanguard.md) covers all 155 measured character forms, restricted two-donor promotion search, the fixed-resource calculator and the short roster refresh. Use this to inspect a field or refresh after an update.
 
+The [finite menu guide](docs/Menus.md) explains awakening and class choices, all 48 cores, 42 shop items, 15 Stones, eight hosts and legal Nudge directions. Compare a visible board or archived decisions without running the game.
+
 The [practice guide](docs/Practice.md) covers the local game adapter, temporary loader, transaction journal and save isolation. On the active Nudge profile the callback driver won W1–151 at 7 HP and settled 3,908 requests. These sessions use the active machine and unlocks. All results remain separate from verified expeditions and native input tests.

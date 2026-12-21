@@ -1,0 +1,287 @@
+"""All tested menu and Nudge decisions run with the game and RNG absent."""
+import gzip
+import itertools
+import json
+import os
+import unittest
+from collections import Counter
+from pathlib import Path
+
+from autobound.policy import menus, nudge
+from autobound.policy.policy_replay import LIBRARY, Lua
+from autobound.workspace import OUTPUT, source_file
+
+DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
+
+
+class MenuCatalog(unittest.TestCase):
+    def test_generation_and_mass(self):
+        menus.check_menus()
+        config, rows = menus.compile_menus(menus.sources())
+        self.assertEqual(len(rows), 48 + 42 + 15 + 8)
+        self.assertEqual(config["stones"]["10"]["rates"]["special"], 1500)
+        for entry in config["stones"].values():
+            self.assertEqual(sum(entry["rates"].values()), 10000)
+        self.assertEqual(config["stones"]["04"]["draws"], 3)
+        self.assertTrue(config["stones"]["04"]["pick"])
+        self.assertEqual(config["stones"]["22"]["rank"], 3)
+        self.assertEqual(config["weights"], dict(W=2000, A=2000, S=2000, M=1500, H=1500, D=1000))
+
+    def test_rejects_missing_mass(self):
+        data = menus.sources()
+        del data["stones"]["10"]["special"]
+        with self.assertRaisesRegex(ValueError, "distribution for 10"):
+            menus.compile_menus(data)
+
+    def test_integrated_payout_crosses_reel(self):
+        view = dict(target="W", grid="WDWWWWWSW", actions=nudge.moves(), last=True)
+        self.assertEqual(nudge.line_mask(view["grid"]), 186)
+        self.assertEqual(nudge.score(view, view["actions"][1])["lines"], 12000)
+        self.assertEqual(nudge.decide(view)["col"], 1)
+        self.assertEqual(nudge.decide(view)["lines"], 24000)
+        self.assertEqual(nudge.decide(dict(view, grid="WASMDHASM"))["reason"], "empty")
+        self.assertEqual(nudge.decide(dict(view, actions=[]))["reason"], "unavailable")
+        self.assertEqual(nudge.decide(dict(view, grid="JWJWWJJWJ"))["reason"], "jackpot")
+
+    def test_target_and_all_joker(self):
+        view = dict(target="W", grid="WWWWWWAWW", candle=1, last=True)
+        move = nudge.moves()[0]
+        value = nudge.score(view, move)
+        self.assertEqual(value["rank"][:2], [10000]*2)
+        self.assertEqual(nudge.score(dict(view, grid="JJJJJJAJJ"), move)["rank"][:2], [0, 0])
+        self.assertEqual(nudge.score(dict(view, target="D"), move)["rank"][:2], [0, 10000])
+
+    def test_archive_delivery_receipts(self):
+        control = OUTPUT / "stage1-27477013/expeditions/expedition-27477013-159ef7c7d772"
+        results = nudge.compare(control)["counts"]
+        self.assertEqual(results["recorded"], 1510)
+        self.assertEqual(results["confirmed_lines"], 2970)
+        self.assertEqual(results["repaid_lines"], 2083)
+        self.assertEqual(results["repaid_positions"], 842)
+        self.assertEqual(results["different_button"], 41)
+        self.assertEqual(results["no_yield"], 73)
+
+    def test_outgoing_preview_and_conflicts(self):
+        view = dict(grid="WASMDHASM", target="W", candle=1, preview=dict(col=2, symbol="D"))
+        down, up, right, reverse = nudge.moves(True)[:4]
+        for action, expected in zip((down, up, right, reverse, dict(right, cycle=True)),
+                                    ("candle", "nominal", "preview", "preview", "wrap")):
+            self.assertEqual(nudge.score(view, action)["source"], expected)
+        self.assertEqual(nudge.score(dict(view, pearl=True), down)["rank"][-1], 50)
+        self.assertEqual(nudge.score(dict(view, pearl=True), dict(down, cycle=True))["rank"][-1], 0)
+        with self.assertRaisesRegex(ValueError, "Conflicting"):
+            nudge.decide(dict(view, actions=[down], preview=dict(col=1, symbol="D")))
+
+
+@unittest.skipUnless(DLL.is_file(), "Use Slotbound's LuaJIT")
+class Decisions(unittest.TestCase):
+    def setUp(self):
+        v = self.vm = self.enterContext(Lua(DLL))
+        v.prepare()
+        v.pivot()
+        v.vanguard()
+        v.priorities()
+        v.endurance()
+        for f in menus.MENU_FILES:
+            v.execute(source_file(f).read_text(encoding="utf8"))
+        v.execute("""
+        M=Expedition.menus; F=Expedition.pilot; V=Expedition.vanguard
+        function validateMenu(view)F.nudge(view)end
+        function compare(o)
+           local y=F.nudge(o.view)
+           local e=o.expected
+           assert(y.kind==e.kind and y.reason==e.reason,o.view.grid.." kind")
+           if e.kind=="nudge"then
+              for _,k in ipairs({"col","direction","cycle","source","lines"})do
+                 assert(y[k]==e[k],o.view.grid.." "..k)
+              end
+              for i,n in ipairs(e.rank)do assert(y.rank[i]==n,o.view.grid.." rank "..i)end
+           end
+        end
+        """)
+
+    def check(self, **view):
+        wanted = nudge.decide(view)
+        self.vm.call("compare", dict(view=view, expected=wanted))
+        return wanted
+
+    def test_all_single_blocker_masks(self):
+        # Whole-grid checks are independent of the full measurement fixture.
+        count = 0
+        for target in nudge.ORDINARY:
+            other = "A" if target == "W" else "W"
+            for col in (1, 2, 3):
+                for direction in (1, -1):
+                    i = col - 1 + (6 if direction == 1 else 0)
+                    move = dict(col=col, direction=direction, cycle=False)
+                    for mask in range(256):
+                        row = "".join("J" if mask & 1 << j else target for j in range(8))
+                        grid = row[:i] + other + row[i:]
+                        self.check(grid=grid, target=target, last=True, actions=[move],
+                                   preview=dict(col=col, symbol=target))
+                        count += 1
+        self.assertEqual(count, 9216)
+
+    def test_invariant_under_button_order(self):
+        for grid in ("WWAAMWHDW", "WDWWWWWSW", "WJWAWJHJM", "WWJJJAWWJ", "HHHJHHHHD", "JDHASMWWA"):
+            for target in nudge.ORDINARY:
+                for flags in ({}, dict(candle=2), dict(preview=dict(col=1, symbol="J"), battery=True),
+                              dict(last=True, pearl=True), dict(crest=True)):
+                    actions = nudge.moves(True) + nudge.moves(True, True)
+                    v = dict(grid=grid, target=target, **flags)
+                    a = self.check(actions=actions, **v)
+                    b = self.check(actions=actions[::-1], **v)
+                    self.assertEqual(a, b)
+
+    def test_reject_unknown_and_duplicate_input(self):
+        base = dict(grid="WASMDHASM", target="W", actions=nudge.moves())
+        for extra in (dict(target="J"), dict(grid="A"), dict(actions=nudge.moves()*2),
+                      dict(candle=1, preview=dict(col=1, symbol="D")), dict(paid=256), dict(candle=4),
+                      dict(last=0), dict(actions=[dict(col=1, direction=0, cycle=False)])):
+            with self.assertRaises(ValueError):
+                nudge.decide(dict(base, **extra))
+            with self.assertRaises(ValueError):
+                self.vm.call("validateMenu", dict(base, **extra))
+
+    def test_active_profile_offers(self):
+        self.vm.execute("""
+        function checkAction(e)
+           local p=e.proposal
+           if e.kind=="door"then
+              local i=F.door(p.cards,e.wave-1,{})
+              assert(p.cards[i].reward==p.cards[p.pos].reward)
+              return "true"
+           end
+           local a
+           if e.kind:match("^core_")then a=F.core(p.input)
+           else
+              local b={}
+              for _,u in ipairs(p.field.units)do if u.form then b[u.id]=u.form end end
+              local ctx=V.context(p.field.wave,p.field.gear,p.field.pressure,b)
+              a=F.shop(p.input,p.field.units,ctx)
+           end
+           for _,k in ipairs({"kind","id","pos","discard"})do
+              if a[k]~=p.action[k]then return "false"end
+           end
+           return "true"
+        end
+        """)
+        results = Counter()
+        folder = OUTPUT / "stage1-27477013/experiments/practice-27477013-abf136dc33c5"
+        with gzip.open(folder / "raw/mods/practice.jsonl.gz", "rt", encoding="utf8") as stream:
+            for line in stream:
+                event = json.loads(line)
+                x = event["data"]
+                if event["kind"] == "request" and x["kind"] in (
+                    "core_select", "core_skip", "core_defer", "core_reroll", "shop_buy", "shop_reroll", "door"
+                ):
+                    if x["kind"] == "door":
+                        # Old journal did not save the full door context. Check early rewards only.
+                        if x["wave"] > 150:
+                            continue
+                    results[x["kind"].split("_")[0], self.vm.read_json("checkAction", x)] += 1
+        self.assertEqual(results, {("core", True): 166, ("shop", True): 78, ("shop", False): 75,
+                                   ("door", True): 11})
+
+    def test_all_possible_first_core_hands(self):
+        # Contract is already held. All ordinary three-card subsets and permutations.
+        accepted = [k for k, kind in menus.compile_menus(menus.sources())[0]["cores"].items()
+                    if kind not in {"other machine", "starting contract"}]
+        self.assertEqual(len(accepted), 39)
+        self.vm.execute("""
+        function hands(data)
+           local v={held={"10"},order=1,attempt=1,price=0,spent=0,essence=2,free=2}
+           for _,hand in ipairs(data)do
+              local a,b,c,w=unpack(hand)
+              for _,t in ipairs({{a,b,c},{a,c,b},{b,a,c},{b,c,a},{c,a,b},{c,b,a}})do
+                 v.cards=t
+                 local k=F.core(v)
+                 if w==""then assert(k.kind=="skip")
+                 else assert(k.kind=="select"and k.id==w and t[k.pos]==w)end
+              end
+           end
+        end
+        """)
+        choices = menus.TARGETS + menus.RESERVES
+        self.vm.call("hands", [[*t, next((c for c in choices if c in t), "")]
+                               for t in itertools.combinations(accepted, 3)])
+
+    def test_core_budget_and_replacement(self):
+        self.vm.execute("""
+        local v={held={"10"},cards={"01","15","02"},order=2,attempt=1,price=0,spent=0,essence=2,free=2}
+        assert(F.core(v).kind=="reroll")
+        v.price,v.spent,v.essence=2,11,25
+        assert(F.core(v).id=="15")
+        v.held={"18","26","30","16","20","23","27","19"}
+        assert(F.core(v).discard=="16")
+        v.cards={"01","02","03"};v.price=30
+        assert(F.core(v).kind=="skip")
+        v.cards[1]="41"
+        assert(not pcall(F.core,v))
+        """)
+
+    def test_all_gear_pairs_with_capacity(self):
+        self.vm.execute("""
+        local v={cards={},step=1,order=7,price=2,essence=25,free=false,hammer=true}
+        local c=V.context(151,{})
+        local function pick(x,y)
+           v.cards={{id=x,available=true,cost=2},{id=y,available=true,cost=2}}
+           local a=F.shop(v,{},c)
+           if a.kind=="buy"then
+              assert(v.cards[a.pos].id==a.id and M.items[a.id].action~="skip")
+              return a.id
+           end
+           return a.kind
+        end
+        for x in pairs(M.items)do
+           for y in pairs(M.items)do assert(pick(x,y)==pick(y,x))end
+        end
+        c.gear={["01"]=3,["02"]=3,["03"]=3,["06"]=3,["07"]=3,["32"]=3,["51"]=2}
+        assert(pick("44","11")=="leave")
+        c.gear["48"]=1
+        assert(pick("44","48")=="leave")
+        c.gear["02"]=1
+        assert(pick("02","44")=="02")
+        v.essence=1
+        assert(pick("02","44")=="leave")
+        v.cards={{id="02",available=true,cost=1,level=0}}
+        assert(not pcall(F.shop,v,{},c))
+        """)
+
+    def test_stones_and_all_host_pairs(self):
+        self.vm.execute("""
+        for x in pairs(M.stones)do
+           for y in pairs(M.stones)do
+              if x~=y then
+                 local a,b={id=x,ready=true},{id=y,ready=true}
+                 for _,task in ipairs({"foundation","archers","earthquake","seraph","recruits","first_recruit",
+                                       "aura","blind","power","support"})do
+                    assert(F.stone({a,b},task)~=F.stone({b,a},task))
+                    assert(F.stone({a,{id=y,ready=false}},task)==1)
+                 end
+              end
+           end
+        end
+        local x,y={id="15",ready=true},{id="21",ready=true}
+        assert(F.stone({x,y},"archers")==1 and F.stone({x,y},"seraph")==2)
+        local units={{owner="A09",imprints={{id="overlord",level=3}}}}
+        for i=1,4 do
+           units[#units+1]={follower=true}
+           units[#units+1]={symbol="A",grade="advanced",imprints={{id="blind",level=1},{id="earthquake",level=1}}}
+        end
+        local cards={}
+        for a in pairs(M.hosts)do for b in pairs(M.hosts)do
+           cards[#cards+1]={body=a,gear=b,reward="gold"}
+        end end
+        for i,x in ipairs(cards)do for j,y in ipairs(cards)do
+           if i<j then
+              for _,wave in ipairs({149,150})do
+                 assert(F.door({x,y},wave,units)~=F.door({y,x},wave,units))
+              end
+           end
+        end end
+        local a,b,d={body="frost",gear="royal",reward="core"},{body="sand",gear="blood",reward="gold"},
+            {body="sand",gear="blood",reward="fate"}
+        assert(F.door({a,b,d},150,{})==1 and F.door({a,b,d},150,units)==2)
+        assert(not pcall(F.door,{d},150,units))
+        """)
