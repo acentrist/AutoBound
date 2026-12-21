@@ -46,9 +46,12 @@ def svg(gates):
         for v in range(0,high+1,step):
             text(left-16,y(v)+5,f"{v}{unit}",14,FAINT,anchor="end")
             line(left,y(v),right,y(v),FAINT if v==0 else LINE)
+        spacing = 100
+        while spacing * (right-left) / (last-first) < 68:
+            spacing *= 2
         for g in gates:
             w = g["wave"]
-            if w%100==0 or w in (first,last):
+            if w in (first,last) or (w % spacing == 0 and min(x(w) - left, right - x(w)) >= 60):
                 text(x(w),top+200,f"W{w}",14,FAINT,anchor="middle")
         return y
     def series(rows,field,y,color,scale=1.0,dashed=False):
@@ -85,6 +88,8 @@ def svg(gates):
     key(633,463,"Elapsed combat time",RUST)
     maximum = max(max(g["duration"],g["wall"]) for g in gates)
     step = 100 if maximum>300 else 50 if maximum>150 else 25
+    while maximum > 5 * step:
+        step *= 2
     y2 = panel(490,max(step,step*ceil(maximum/step)),step,"s")
     series(gates,"duration",y2,INK)
     series(gates,"wall",y2,RUST)

@@ -11,6 +11,7 @@ from autobound.campaign import expedition_store as store
 from autobound.core.records import load, packed, parse_line, require, write, write_csv
 from autobound.policy.policy_replay import observations
 from autobound.reports import (
+    distance,
     evaluation,
     gate_forecast,
     gate_plot,
@@ -167,6 +168,9 @@ def render(data, best):
              f"{t['lost']} base HP lost before healing, {t['shield']} shield activations and {t['deaths']} "
              f"ally deaths. Final base HP was {t['hp']}. The first base loss was "
              + (f"W{t['first_hit']}." if t["first_hit"] else "never observed."), ""]
+    if data.get("distance"):
+        section = lines.index("## Longest verified path")
+        lines[section:section] = distance.present(data["distance"], table, elapsed)
     if t["hammer"]:
         lines.extend([f"Hammer of Fate was used on {t['hammer']} spins. The intended nine cells matched the "
                       f"revealed board on {t['correct']} spins. {t['jackpot']} reveals were jackpot boards, "
@@ -375,6 +379,10 @@ def build(root, *, verify=True):
                 clears=sum(g["clears"] for g in groups), perfect=sum(g["perfect"] for g in groups),
                 unresolved=sum(g["unresolved"] for g in groups), cohorts=groups, evaluation=evaluation.evaluate(root,paths),
                 comparisons=compare(paths), attempts=[p.summary() for p in paths])
+    if any(p.cfg["waves"] > 1000 for p in paths):
+        data["distance"] = [distance.summary(p) for p in paths
+                            if p.run["continuous_clear"] or p.cfg["waves"] > 1000]
+        write_csv(root / "distance.csv", data["distance"])
     receipts = {p.id: recruitment.row(p) for p in paths}
     write_csv(root / "recruitment.csv", list(receipts.values()))
     for panel in data["evaluation"]:

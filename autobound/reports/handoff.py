@@ -275,6 +275,7 @@ class PathAudit:
         self.root = signature(dict(build=report["build"], profile={k: v for k, v in begin.items() if k != "config"},
                                    label=self.cfg["label"], waves=self.cfg["waves"]))
         self.rows, self.trace = [], [self.root]
+        self.times, self.partial_wave = [], None
         self.grades, self.previews = grades, []
         self.births, self.gate_log = {}, []
         self.fork = None
@@ -376,6 +377,9 @@ def attempts(archive):
                 active = PathAudit(archive.name, report, event["run"], event["value"], grades)
             elif event["kind"] == "wave":
                 active.append(event["value"])
+                active.times.append(event["at"])
+            elif event["kind"] == "partial":
+                active.partial_wave = event["value"]["wave"]
             elif event["kind"] == "end":
                 if active is None:
                     require("error" in event["value"], "Missing begin")
