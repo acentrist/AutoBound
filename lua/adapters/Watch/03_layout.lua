@@ -48,7 +48,9 @@ local allowed={}
 for k in ("x y w h width height left top right bottom cx cy sx sy scale scaleX scaleY offsetX offsetY W H "
           .."active enabled visible locked disabled selected page index pos state phase mode id key kind button "
           .."stage stageIndex timer time t col row x1 y1 x2 y2 amount rank level count targetRank "
-          .."rect hit hitbox slots cards choice buttons cost value speed direction action name_en"):gmatch("%S+")do
+          .."rect hit hitbox slots cards choice buttons cost value speed direction action name_en slot offerIdx "
+          .."canClaim pressed completed failed _manualCoreTargetingKey _oldCrownTargetSym _banStampPendingSym "
+          .."_bloodlinePendingSym _armed _x2Armed _held _absorbAim sym grade rank stateKey"):gmatch("%S+")do
    allowed[k]=true
 end
 local function useful(k)
@@ -58,6 +60,7 @@ local function useful(k)
           or s:find("btn")or s:find("button")or s:find("select")or s:find("speed")or s:find("stage")
           or s:find("confirm")or s:find("intro")or s:find("inventory")or s:find("modal")or s:find("card")
           or s:find("nudge")or s:find("hammer")or s:find("equipped")or s:find("owned")or s:find("toggle")
+          or s:find("absorb")or s:find("hit")or s:find("shop")or s:find("stone")or s:find("spin")
           or s:find("start")or s:find("menu")or s:find("battle")or s:find("door")or s:find("roster")
 end
 local function view(t,depth,seen)
@@ -93,6 +96,20 @@ function W.inspectLayout(label,force)
    add("virtual",(ui and ui.virtual)or virtual,2)
    add("menu",main);add("ui",ui);add("battle",battlefield);add("slot",slot)
    add("mainmenu",mainmenu);add("scrollIntroAnim",scrollIntroAnim,2);add("waveTimer",waveTimer,2)
+   add("layout",lastLayout,3)
+   add("imprint",package.loaded["src.ui.imprint"],3)
+   add("drag",drag,2)
+   if ui then
+      add("section",ui.battlefieldSections,2)
+      add("control",ui._coreSelect,3)
+      add("stones",ui._stoneQuestCardHitAreas,3)
+      add("equipped",ui._equippedCoreRects,3)
+   end
+   if battlefield then
+      add("class",battlefield.classSelect,3)
+      add("awakening",battlefield.awakeningModal,3)
+      add("intake",battlefield.imprintModal,3)
+   end
    local more={}
    for k,v in pairs(_G)do
       if type(k)=="string"and useful(k)and not k:lower():find("save")then

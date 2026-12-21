@@ -32,7 +32,7 @@ function W.door()
    for i,d in ipairs(source)do cards[i]={body=d.body,gear=d.gear,reward=d.reward,locked=not not d.locked}end
    local f=W.field()
    local pos=F.door(cards,W.closed,f.units)
-   local p=W.button(m,"cardRects doorRects",pos)
+   local p=W.button(m,"rects cardRects doorRects",pos)
    return button("door",p,"door",{cards=cards,pos=pos},function()
       if not b.endless.doorDepth then return {reward=cards[pos].reward}end
    end,function()return b.awakeningModal==m and b.endless.doorOffer==offer end)
@@ -101,7 +101,7 @@ function W.cores()
       assert(kind=="select"and hand.replacement==a.id,"Different replacement after discard")
    end
    local p
-   if kind=="select"then p=W.button(h,"choiceRects cardRects",a.pos)or W.button(ui,"_coreSelectChoiceRects",a.pos)
+   if kind=="select"then p=W.button(h,"_padCardRects choiceRects cardRects",a.pos)or W.button(ui,"_coreSelectChoiceRects",a.pos)
    elseif kind=="defer"then p=W.button(h,"backRect")
    else p=W.button(h,kind.."Rect")end
    return button("core "..kind,p,"core_"..kind,{input=v,choice=a},function()

@@ -13,7 +13,7 @@ local function selectUnit(m)
    else pos=V.hire(cards,f.units,c)end
    local name=m.stonePick and "omen"or "hire_pick"
    W.present(name)
-   local p=W.button(m,"cardRects optionRects",pos)or W.button(W.b,"_classSelectRects",pos)
+   local p=W.button(m,"rects cardRects optionRects options",pos)or W.button(W.b,"_classSelectRects",pos)
    if not p then return W.wait(name.." cards")end
    local n=#W.b.rosterUnits
    local selected=m.options[pos].mercCandidate
@@ -43,7 +43,7 @@ local function promote(m)
    local branch=assert(c.classes[before.id],"Unknown branch")
    local form=rank==2 and branch or assert(Expedition.book.forms[branch].children[1])
    W.present("promote "..rank)
-   local p=W.button(m,"cardRects optionRects",pos)or W.button(W.b,"_classSelectRects",pos)
+   local p=W.button(m,"rects cardRects optionRects options",pos)or W.button(W.b,"_classSelectRects",pos)
    if not p then return W.wait("class cards")end
    local card=m.options[pos]
    W.click("promote",p,{id=before.id,rank=rank,cards=cards,pos=pos,form=form,traits=#before.traits},function()
@@ -92,7 +92,7 @@ function W.classes()
    local before=W.member(assert(unit,"Missing awakening recipient"))
    local cards=assert(m.choices or m.options or m.offer or m.ids)
    local pos=P.awaken(cards,before)
-   local p=W.button(m,"cardRects optionRects",pos)or W.button(b,"_awakeningRects",pos)
+   local p=W.button(m,"rects cardRects optionRects",pos)or W.button(b,"_awakeningRects",pos)
    if not p then return W.wait("awakening cards")end
    local chosen=cards[pos]
    W.click("awaken",p,{id=before.id,owner=before.owner,cards=cards,pos=pos,stage=before.awakened},function()

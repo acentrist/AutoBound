@@ -44,12 +44,13 @@ function W.hire(t)
 end
 local function stoneCards(t)
    local result,keys={},{}
-   for i,r in ipairs(ui._stoneCardRects or {})do
-      local card=r.stone or r.card
+   for i,r in ipairs(ui._stoneQuestCardHitAreas or ui._stoneCardRects or {})do
+      local card=r.stoneDef or r.stone or r.card
       if card and card.id then
          local quest=r.quest or (ui._stoneQuestStates or {})[(ui._stoneQuests or {})[card.key]]
-         local ready=quest and quest.completed and not quest.failed and not r.disabled
-                     and (ui._ownedStones or {})[i]==0 and not t.stones[i]
+         local done=r.canClaim
+         if done==nil and type(quest)=="table"then done=quest.completed and not quest.failed end
+         local ready=done==true and not r.disabled and (ui._ownedStones or {})[i]==0 and not t.stones[i]
          keys[#result+1]=i
          result[#result+1]={id=card.id,ready=not not ready}
       end
@@ -73,7 +74,7 @@ function W.stone(t)
    W.present("stone")
    local index=keys[pos]
    local credits=freeSpinCredits
-   local p=W.button(ui,"_stoneCardRects",index)
+   local p=W.button(ui,"_stoneQuestCardHitAreas _stoneCardRects",index)
    if not p then return W.wait("Stone card")end
    W.click("stone",p,{id=cards[pos].id,pos=index,credits=credits,task=objective},function()
       if freeSpinCredits==credits+1 then
@@ -117,10 +118,10 @@ local function armed(id,target)
    local r=W.core(id)
    if not r then return false end
    local inst=r.inst
-   if id=="12"then return inst._oldCrownSymbol==target end
-   if id=="04"then return inst._banStampSymbol==target end
+   if id=="12"then return inst._oldCrownTargetSym==target end
+   if id=="04"then return inst._banStampPendingWave==W.wave and inst._banStampPendingSym==target end
    if id=="07"then return r.armed or inst._x2Armed end
-   if id=="26"then return r.armed or inst._hammerFateArmed end
+   if id=="26"then return r.armed or inst._hammerFateArmedWave==W.wave end
 end
 local function arm(t,v)
    local id,target,r=choose(t,v)
@@ -147,7 +148,8 @@ local function arm(t,v)
          t.selecting=nil;t.armed[id]=target
          return {id=id,target=target}
       end
-      if picking and not t.selecting and (ui._symbolSelect or ui._coreSymbolSelect)then
+      local key=ui._manualCoreTargetingKey or _manualCoreTargetingKey
+      if picking and not t.selecting and key==(id=="12"and "OldCrown"or "BanStamp")then
          t.selecting=id
          return {id=id,selecting=true}
       end
@@ -244,7 +246,7 @@ local function stopHammer(t,s)
    local before,at=r.stopIndex
    W.record("state",{hammer=plan,target=view.target,col=i,fixed=view.fixed,latest=view.latest})
    W.click("hammer_stop",p,{col=i,requested=goal},function()
-      if r.stopIndex~=before or r.stopping or r.stopped or not active()then
+      if r.stopIndex~=before or r.hammerStopRequested or r.stopping or r.stopped or not active()then
          local actual=r.stopIndex
          assert(type(actual)=="number"and actual>=6 and actual<=64,"Missing accepted Hammer stop")
          view.fixed[i]=actual

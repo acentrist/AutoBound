@@ -18,7 +18,8 @@ local function battle()
       return
    end
    W.present("battle speed")
-   local p=W.button(W.b,"battleFastForwardRect _fastForwardRect")or W.button(ui,"_battleFastForwardRect")
+   local p=W.button(W.b,"_battleFastForwardButtonRect battleFastForwardRect _fastForwardRect")
+        or W.button(ui,"_battleFastForwardButtonRect _battleFastForwardRect")
    if not p then return W.wait("3x button")end
    W.click("speed",p,{before=current},function()
       if speed()~=current then return {after=speed()}end

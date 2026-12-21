@@ -93,9 +93,9 @@ end
 function spinStone()
    local t={spins=0,stones={},armed={}}
    local a,z=rect(340),rect(350)
-   a.stone={id="01"};z.stone={id="20"}
-   a.quest={completed=true};z.quest={completed=true}
-   ui._stoneCardRects={a,z};ui._ownedStones={0,0};ui._spinButtonRect=rect(360)
+   a.stoneDef={id="01"};z.stoneDef={id="20"}
+   a.canClaim=true;z.canClaim=true
+   ui._stoneQuestCardHitAreas={a,z};ui._ownedStones={0,0};ui._spinButtonRect=rect(360)
    assert(W.stone(t))
    act("stone",350,function()
       freeSpinCredits=1;ui._stoneActivated={phase="active"}
@@ -146,15 +146,18 @@ function armSpin(stale)
       act(name,point,apply)
    end
    -- Crown was already selected. Pressing it a second time would cancel it.
-   held[1].inst._oldCrownSymbol="W"
+   held[1].inst._oldCrownTargetSym="W"
    assert(W.spin(t)and not W.pending)
-   nextAction("arm",110,function()ui._symbolSelect=true end)
-   nextAction("core_symbol",570,function()ui._symbolSelect=nil;held[2].inst._banStampSymbol="A"end)
+   held[2].inst._banStampPendingSym="A";held[2].inst._banStampPendingWave=0
+   nextAction("arm",110,function()ui._manualCoreTargetingKey="BanStamp"end)
+   nextAction("core_symbol",570,function()
+      ui._manualCoreTargetingKey=nil;held[2].inst._banStampPendingWave=1
+   end)
    nextAction("arm",120,function()
       held[3].inst._x2Armed=true
       if stale then coins=coins-1 end
    end)
-   nextAction("arm",130,function()held[4].inst._hammerFateArmed=true end)
+   nextAction("arm",130,function()held[4].inst._hammerFateArmedWave=1 end)
    nextAction("spin",600,function()
       coins=250;paidSpinsInWave=1;slot.spin.active=true
    end)
