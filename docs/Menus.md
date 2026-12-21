@@ -32,6 +32,21 @@ On 1,494 archived **downward** actions, assume three enabled downward buttons an
 
 The W151 callback journal also supplies 166 core decisions and 153 paid shop decisions or redraws. The revised rule retains 54 core decisions. The other 112 were redraws after all eight targets had been acquired, across 21 waves and 280 Essence of actual fees. Each such offer is now skipped. The shop rule reserves two open item slots instead of filling them in the W25 and W26 situations, and leaves the fully upgraded shop on 73 recorded redraw prompts. Each comparison uses the old inventory at that point. Changes to earlier decisions could lead to different subsequent offers.
 
+## Hammer stop selection
+
+The private run and earlier practice used the [original planner](../lua/policy/Expedition/24_hammer.lua). The [input policy](../lua/policy/Menus/30_hammer.lua) reads the three current circular strips from game state. Both have more information than a player looking at the screen. Neither needs the next RNG draw. Stopping a reel at the requested index does not guarantee that the original cells are still there.
+
+The [receipt audit](../autobound/policy/reels.py) compares each requested stop with the accepted stop and the column at the first reveal. At 8 cells per second with 1/60 updates, the first pass starts at index 64 and moves toward 1. Late in the pass the first few strip positions can change.
+
+| Archived observations | Spins with Hammer | Columns changed at stops 1–5 | Columns changed at stops 6–64 |
+|---|---:|---:|---:|
+| VanguardPivot, ten Nudge starts | 1,389 | 90 / 98 | 0 / 4,069 |
+| Hammer, five Blast starts | 1,138 | 30 / 38 | 0 / 3,376 |
+
+Keep candidate stops 6–64 and already accepted stops. Group each column by which of its three cells match the symbol or Joker and which are Joker. The earliest reachable stop in a group dominates later ones for this objective. Prefer an immediate jackpot for the target, then D, W or A, then another ordinary symbol. All Jokers have no guaranteed Prism. If none is available, favor a board one legal shift from a target jackpot, with the incoming weight from the visible hint or nominal draw. Break ties by lines for the chosen symbol, the earliest final stop, total travel and ordered indices. The policy scores only the initial strips and supplied actions. The game can change the available buttons or resolve another effect before the actual Nudge. Recalculate from the displayed result.
+
+On the Nudge sample the historical plans projected 482 direct target jackpots and the actual first reveals supplied 447. The restricted windows contain 442 direct target jackpots. With these windows, adding a downward Nudge opportunity to the score raises the sum of nominal target jackpot probabilities from 28.4 to 75.7 across the 1,389 spins. It reduces lines for the chosen symbol from 8,630 to 8,389. Both calculations assume three available downward buttons and no hints. The 47.3 difference is conditional on those assumptions. It does not measure additional recruits or victories. Keep the observed direct result separate from the model.
+
 ## Verify and inspect
 
 ```powershell
@@ -39,7 +54,8 @@ python -B -X utf8 -m autobound menus
 python -B -X utf8 -m autobound menus --nudge SDDWSADWW --target D --last
 python -B -X utf8 -m autobound menus --nudge WWWWWWAWW --target W --reverse --candle 1
 python -B -X utf8 -m autobound menus --compare .\output\stage1-27477013\expeditions\expedition-27477013-159ef7c7d772
-python -B -X utf8 -m unittest -q tests.policy.test_menus tests.policy.test_finite_choices
+python -B -X utf8 -m autobound reels .\output\stage1-27477013\expeditions\expedition-27477013-159ef7c7d772
+python -B -X utf8 -m unittest -q tests.policy.test_menus tests.policy.test_finite_choices tests.policy.test_reels
 ```
 
 The [tests](../tests/policy/test_menus.py) evaluate all 9,139 first-hand subsets of the 39 remaining core IDs in all six orders, all item pairs, Stone pairs and host pair combinations. They cross-check [Lua](../lua/policy/Menus/20_nudge.lua) against [Python](../autobound/policy/nudge.py) on 9,216 single-blocker cases plus changing button lists, Cycle, preview, refund and invalid input controls. Use `python -B -X utf8 -m autobound menus --write` after reviewing the catalog hashes and decisions.
