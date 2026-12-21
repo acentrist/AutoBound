@@ -7,7 +7,7 @@ local function rect(x,y)return {x=x-10,y=(y or 60)-10,w=20,h=20}end
 package.loaded["src.save"]={save=refuse}
 package.loaded["src.game.endless"]={noteDefeat=refuse}
 package.loaded["src.game.run_report"]={publish=refuse}
-package.loaded["src.game.achievements"]={unlock=refuse}
+package.loaded["src.game.achievements"]={unlock=refuse,onWaveEnd=refuse}
 __slotTakeRunCheckpoint=refuse;__slotRunCheckpointTick=refuse
 love={
    timer={getTime=function()return time end},keyboard={isDown=function()return false end},
@@ -86,6 +86,12 @@ function testFrames()
       end
       if battle and tick-battle==60 then
          assert(battlefield.battleFastForwardLevel==3)
+         if battlefield.wave.id==1 then
+            package.loaded["src.game.achievements"].onWaveEnd(battlefield,
+               {waveId=1,victory=true,duration=3,allyDeaths=0})
+         else
+            package.loaded["src.game.achievements"].onWaveEnd({victory=true})
+         end
          battlefield.mode="spin";battle=nil
          jungsu=5;spinsInWave=0;paidSpinsInWave=0;spinsLeft=1
          ui._equippedCoreRects={}

@@ -34,12 +34,13 @@ local function admit()
           and not b.awakeningModal and not ui._shopMode and not W.spinning(),"Unsafe battle entry")
    local p=W.button(ui,"_battleStartRect _startBattleButtonRect")or W.button(b,"battleStartRect")
    if not p then return W.wait("battle start button")end
+   local shield=not not b._earlyBaseShieldUsed
    W.click("battle",p,{wave=W.wave,units=#v.units,paid=v.used,gear=v.gear,cores=W.inventory()},function()
       if b.mode~="battle"then return end
       assert(b.wave.id==W.wave,"Battle number changed")
       W.inBattle=W.wave
       W.startedBattle=W.time()
-      W.shield=not not b._earlyBaseShieldUsed
+      W.shield=shield
       local ids
       ids,W.paid=W.admission(v.units)
       return {wave=b.wave.id,hp=b.baseHP,ids=ids,fighters=#W.paid}
@@ -52,14 +53,24 @@ local function settle()
    local shield=not W.shield and not not b._earlyBaseShieldUsed
    local lost=0
    for _,u in ipairs(W.paid or {})do if not u.alive then lost=lost+1 end end
-   W.pressure=W.dropped or shield or #W.paid>0 and 2*lost>=#W.paid
+   local result=W.notice
+   local resolved,breach
+   if type(b._waveResolvedVictory)=="boolean"then resolved=b._waveResolvedVictory end
+   if type(b._waveEnemyBreached)=="boolean"then breach=b._waveEnemyBreached end
+   if result then
+      assert(not W.repeated and result.wave==W.wave and not (terminal and result.victory),
+             "Wave result conflicts with observed battle")
+   end
+   W.pressure=W.dropped or shield or result and not result.victory or #W.paid>0 and 2*lost>=#W.paid
    local short=W.fast~=W.wave
    local outcome=terminal and "defeat"or (W.dropped or shield)and "damage"or "no base loss"
    W.record("closed",{wave=W.wave,hp=W.hp,outcome=outcome,shield=shield,short=short,
                       fighters=#W.paid,lost=lost,pressure=W.pressure,hpDrop=not not W.dropped,
+                      notice=result,resolved=resolved,breach=breach,
                       elapsed=W.time()-W.startedBattle,terminal=terminal})
+   W.notice=nil
    W.closed=W.wave;W.inBattle=nil;W.turn=nil;W.paid=nil;W.dropped=false
-   W.status("finished - "..outcome,true)
+   W.status((result and (result.victory and "won"or "lost")or "finished").." - "..outcome,true)
    if terminal then W.finish("defeat");return end
    if W.waves>0 and W.closed>=W.waves then W.finish("horizon");return end
    W.wave=W.closed+1

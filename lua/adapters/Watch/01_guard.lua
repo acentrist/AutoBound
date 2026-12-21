@@ -6,6 +6,20 @@ local function mute(name,value)
       return value
    end
 end
+-- The achievement sink remains disabled. Read only a complete result packet
+-- when the game delivers one here, without dispatching any battle callback.
+local function waveNotice(...)
+   W.muted.achievement=(W.muted.achievement or 0)+1
+   if not W.inBattle then return end
+   for i=1,select("#",...)do
+      local x=select(i,...)
+      if type(x)=="table"and type(rawget(x,"waveId"))=="number"and type(rawget(x,"victory"))=="boolean"then
+         if W.notice then W.repeated=true end
+         W.notice={wave=x.waveId,victory=x.victory,duration=rawget(x,"duration"),deaths=rawget(x,"allyDeaths")}
+         return
+      end
+   end
+end
 local fs=assert(love.filesystem)
 local function quiet()
    for _,key in ipairs({"write","append","remove","createDirectory"})do fs[key]=mute("filesystem",true)end
@@ -43,7 +57,7 @@ function W.isolate()
    for key,fn in pairs(achievements)do
       if type(fn)=="function"and type(key)=="string"and
          (key:match("^on%u")or key=="unlock"or key=="update")then
-         guard(achievements,key,mute("achievement",nil))
+         guard(achievements,key,key=="onWaveEnd"and waveNotice or mute("achievement",nil))
       end
    end
    local report=package.loaded["src.game.run_report"]

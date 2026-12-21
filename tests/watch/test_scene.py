@@ -54,6 +54,7 @@ class Scene(unittest.TestCase):
         report = self.session(False)
         self.assertEqual(report["reason"], "horizon")
         self.assertEqual(report["waves"], 2)
+        self.assertEqual((report["observed_wins"], report["observed_losses"], report["without_result"]), (1, 0, 1))
         self.assertEqual(report["last_3x"], 2)
         actions = report["transactions"]
         self.assertEqual(actions["shop_buy"], 1)

@@ -43,6 +43,7 @@ def verify(events, result, options):
     speed = None
     spin = merge = stone = hp = fighters = None
     tripled = total_spent = shop_spent = damage = 0
+    wins = losses = 0
     terminal = dropped = False
     for num, ev in enumerate(events, 1):
         require(not done and ev["n"] == num and number(ev["frame"]) and ev["frame"] >= frame
@@ -147,7 +148,15 @@ def verify(events, result, options):
             require(x["short"] is (speed != battle) and (not x["short"] or x["elapsed"] < 1), "Unverified speed")
             require(x["hp"] == hp and x["hpDrop"] is dropped and fighters == x["fighters"]
                     and 0 <= x["lost"] <= fighters, "Inconsistent outcome")
-            require(x["pressure"] is (dropped or x["shield"] or (fighters > 0 and 2*x["lost"] >= fighters)),
+            result_packet = x.get("notice")
+            lost = False
+            if result_packet is not None:
+                require(result_packet["wave"] == battle and type(result_packet["victory"]) is bool
+                        and not (x["terminal"] and result_packet["victory"]), "Inconsistent wave result")
+                lost = not result_packet["victory"]
+                wins += int(not lost)
+                losses += int(lost)
+            require(x["pressure"] is (dropped or x["shield"] or lost or (fighters > 0 and 2*x["lost"] >= fighters)),
                     "Pressure mismatch")
             terminal = x["terminal"]
             expected = "defeat" if terminal else "damage" if dropped or x["shield"] else "no base loss"
@@ -184,6 +193,7 @@ def verify(events, result, options):
             require(kind in ("plan", "state", "transition"), "Unknown journal event")
     require(done, "Session has no final receipt")
     return dict(reason=result["reason"], waves=closed, actions=actions, transactions=dict(counts),
+                observed_wins=wins, observed_losses=losses, without_result=closed-wins-losses,
                 frames=frame, events=num, minimum_hp=minimum, last_3x=speed, elapsed_s=round(at, 3),
                 battles_3x=tripled, damage_waves=damage, spin_gold=total_spent, shop_essence=shop_spent,
                 detail=result.get("detail"))
