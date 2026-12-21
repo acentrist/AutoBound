@@ -25,7 +25,7 @@ These observations establish feasible combat states. Acquisition from W1, repeat
 
 The archived W1 panel contains 64 starts with two shared labels across 32 policies. Only the two focused W paths reached W90 without defeat. Each won all 90 battles, kept 7 HP and obtained eight or nine W Prisms. No path supplied a Prism A or D. Even with perfect storage, neither surviving path supplied the 42 Advanced A required below. An intermediate [six-archer allocation](Opening.md#use-surplus-w-to-train-six-archers) reached the material and level thresholds for Bash 5 and Earthquake 1 on both streams while excluding all reserved donors. Its combat performance is unknown.
 
-Look for a spare Normal D and an opening for a target change before filling the last paid slot. The [two decision points](Opening.md#when-to-try-a-different-symbol) show the actual prior receipts and next visible grids. The W1 paths, the W41 funding tests and the supplied late teams are separate experiments.
+While aiming for W, [ban S before A](Opening.md#change-the-ban-while-farming-w) when both are visible and Blind is still needed. This preserves the modeled direct W jackpot chance. Look for a spare Normal D and an opening for a target change before filling the last paid slot. The [two decision points](Opening.md#when-to-try-a-different-symbol) show the actual prior receipts and next visible grids. The W1 paths, the W41 funding tests and the supplied late teams are separate experiments.
 
 ## Build the five-Prism roster
 

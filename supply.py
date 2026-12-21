@@ -13,6 +13,7 @@ from pathlib import Path
 from statistics import median
 
 import analyze
+import bans
 import bridge
 import measure
 import query
@@ -315,10 +316,16 @@ def evaluate(runs, catalog, seeds):
         choices.extend(screen)
     require(len(paths) == len(seeds) * len(road.POLICIES), "Wrong start count")
     profiles = {}
+    alternatives = {}
+    ban_rows = []
     staging = {}
     transfers = []
     for label in seeds:
         key = f"focus/{label}"
+        alternatives[key], bans_by_wave = bans.audit(
+            runs[key], d["target_windows"][key], catalog["constants"]["slot"]["symbolWeights"]
+        )
+        ban_rows.extend({"run": key, **r} for r in bans_by_wave)
         staging[key], ordered = bridge.allocate(runs[key], catalog)
         transfers.extend({"run": key, **r} for r in ordered)
         field = runs[key]["rows"][-1]["field"]
@@ -356,6 +363,7 @@ def evaluate(runs, catalog, seeds):
         },
         "first_difference": comparison,
         "six_archer_budget": staging,
+        "equal_weight_bans": alternatives,
         "last_focus_leader_if_absorbed": profiles,
         "highest_observed_donor_level": max(
             (
@@ -393,6 +401,7 @@ def evaluate(runs, catalog, seeds):
             "receipts": receipts,
             "options": choices,
             "archers": transfers,
+            "bans": ban_rows,
         },
     )
 
@@ -411,6 +420,7 @@ def write_reports(dest, meta, report):
         file: analyze.digest(HERE / file)
         for file in (
             "supply.py",
+            "bans.py",
             "bridge.py",
             "road.py",
             "journey.py",

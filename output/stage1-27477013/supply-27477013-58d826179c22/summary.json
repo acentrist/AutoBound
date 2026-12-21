@@ -1,4 +1,36 @@
 {
+  "equal_weight_bans": {
+    "focus/137": {
+      "A_on_initial_board": 0,
+      "A_receipts_including_followups": 12,
+      "banned_A": 59,
+      "choices": {
+        "S": 44
+      },
+      "expected_A_lines_if_lighter": 0.7819754939594293,
+      "expected_A_lines_on_alternatives": 2.587333074988621,
+      "expected_W_direct_lost_if_lighter": 0.010439864333514794,
+      "lighter_only": 15,
+      "no_S_H_M": 0,
+      "same_weight_alternative": 44,
+      "x2_from_reserve": 70
+    },
+    "focus/563": {
+      "A_on_initial_board": 0,
+      "A_receipts_including_followups": 4,
+      "banned_A": 41,
+      "choices": {
+        "S": 34
+      },
+      "expected_A_lines_if_lighter": 0.4777751614395193,
+      "expected_A_lines_on_alternatives": 2.619200363677743,
+      "expected_W_direct_lost_if_lighter": 0.005338088296485655,
+      "lighter_only": 7,
+      "no_S_H_M": 0,
+      "same_weight_alternative": 34,
+      "x2_from_reserve": 48
+    }
+  },
   "exact_demand": {
     "A_advanced": {
       "maximum": 7,

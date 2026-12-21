@@ -38,6 +38,16 @@ The H count can be reduced with other sources of levels. Each High Elf with Blin
 
 Across 2,106 observed waves, 6,333 accepted spins and 9,781 receipts including stones and hires, the 30 Prisms were W × 27, S × 2 and M × 1. Most policies favored W. The first D bottleneck appeared before choosing an Overlord recipient. Improving transfers alone cannot produce absent donors.
 
+## Change the ban while farming W
+
+**Ban S ahead of A when both are visible and A is still needed.** The tested rule picked the first visible off-target symbol. On the two focused W paths, 118 X2 openings had three fixed W cells traced to a saved donor. The rule banned A on **100** of them. None of those first boards contained A. Later stages on those spins still delivered 16 A bodies across all grades.
+
+On 78 of those 100 boards, S was visible too. A and S each have base weight 20%. With W selected on Old Crown and no Spore, banning either one leaves W at `4/13` of ordinary outcomes. Banning S leaves A at `3/13`. With independent draws, a random Joker chance j and b fixed Jokers in addition to three fixed W cells, the direct W jackpot probability stays `(j + (1 − j) × 4/13)^(6 − b)`. This equality refers to the initial draw. Specific outcomes, follow-ups, available materials and subsequent waves can change.
+
+On the remaining 22 boards, H or M was visible. Both have base weight **15%**. Banning one instead of A reduces W to `16/55` of ordinary outcomes. Decide whether to accept that cost based on the need for A. H is easier to replace for the leveling step if M is still needed for Transfer.
+
+The [per-draw calculation](output/stage1-27477013/supply-27477013-58d826179c22/bans.csv) uses the actual fixed positions and Joker rates. Over the 78 equivalent-weight substitutions, the independent model predicts **5.21 initial A lines** in total, about 10.4 base X2 bodies across both starts and all grades. For a line with no fixed W and k unfixed cells, its contribution is `(pA + j)^k − j^k`, where pA is the unconditional A probability on a free cell. The second term removes all-Joker lines. The estimate excludes pity edits, assists, extra grants and changes to later draws. A dedicated A phase still has a role.
+
 ## Use surplus W to train six archers
 
 **Budget to test first** — one carry, six archers and one paid position for the next reserve. A Legendary W gives Earthquake 1. Five Advanced W give Bash 5. Both fit on an Advanced A. A Rare A has a third slot for Blind. This replaces much of the demand for Advanced A with an ingredient these W-heavy starts produced often. It changes the control effects. Bash 5 lists an 18% on-attack chance for a 1.3 s single-target stun with a 2 s cooldown. It does not provide Blind's miss checks. No survival result is available for this formation.

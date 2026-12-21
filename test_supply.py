@@ -4,6 +4,7 @@ import csv
 import unittest
 from collections import Counter
 from pathlib import Path
+from typing import ClassVar
 
 import analyze
 import supply
@@ -230,3 +231,61 @@ class ConnectedStarts(unittest.TestCase):
         self.assertEqual([e["input"] for e in ledger], [3, 4])
         self.assertEqual((plan["ready_count"], plan["all_six_by"]), (0, None))
         self.assertEqual(plan["excluded_ids"], [6])
+
+
+class BanChoices(unittest.TestCase):
+    weights: ClassVar[dict[str, float]] = {"W": 0.2, "A": 0.2, "S": 0.2, "M": 0.15, "H": 0.15, "D": 0.10}
+
+    def test_equal_weight_is_specific_to_S(self):
+        import bans
+
+        forced = [(1, "W"), (2, "W"), (3, "W")]
+        estimates = {k: bans.direct(self.weights, k, 0, forced) for k in "ASMH"}
+        self.assertAlmostEqual(estimates["A"]["p_match"], 4 / 13)
+        self.assertEqual(estimates["A"]["p_direct"], estimates["S"]["p_direct"])
+        self.assertEqual(estimates["A"]["expected_A_lines"], 0)
+        self.assertAlmostEqual(estimates["S"]["expected_A_lines"], 2 * (3 / 13) ** 3)
+        for k in "MH":
+            self.assertAlmostEqual(estimates[k]["p_match"], 16 / 55)
+            self.assertLess(estimates[k]["p_direct"], estimates["S"]["p_direct"])
+        with self.assertRaisesRegex(ValueError, "fixed"):
+            bans.direct(self.weights, "S", 0, [(1, "W"), (1, "W"), (3, "W")])
+
+    def test_direct_line_sum_against_exact_enumeration(self):
+        import itertools
+        import math
+
+        import bans
+        import rules
+
+        j = 0.015
+        calc = bans.direct(self.weights, "S", j, [(1, "W"), (2, "W"), (3, "W"), (4, "J")])
+        # After W Crown and an S ban, H, M and D are a single off-target outcome for this check.
+        mass = {"W": (1 - j) * 4 / 13, "A": (1 - j) * 3 / 13, "H": (1 - j) * 6 / 13, "J": j}
+        direct = total = 0
+        for cells in itertools.product(mass, repeat=5):
+            weight = math.prod(mass[t] for t in cells)
+            lines, jackpot = rules.evaluate("WWWJ" + "".join(cells))
+            total += weight * sum(sym == "A" for sym in lines.values())
+            direct += weight * jackpot
+        self.assertAlmostEqual(calc["p_direct"], direct)
+        self.assertAlmostEqual(calc["expected_A_lines"], total)
+
+    def test_distinct_initial_and_later_receipts(self):
+        rows = read_table("bans")
+        self.assertEqual(len(rows), 118)
+        denied = [v for v in rows if v["actual_ban"] == "A"]
+        self.assertEqual(len(denied), 100)
+        self.assertTrue(all("A" not in v["actual_first_board"] for v in denied))
+        self.assertEqual(sum(int(v["actual_total_A"]) for v in denied), 16)
+        self.assertEqual(sum(v["alternative"] == "S" for v in denied), 78)
+        self.assertEqual(sum(v["lighter_ban"] in ("H", "M") for v in denied), 22)
+        total = 0
+        for r in denied:
+            self.assertIn(r["alternative"] or r["lighter_ban"], r["grid"])
+            if r["alternative"]:
+                self.assertAlmostEqual(float(r["p_direct_actual_ban"]), float(r["p_direct_alternative"]))
+                total += float(r["alternative_A_lines"])
+            else:
+                self.assertGreater(float(r["p_direct_actual_ban"]), float(r["p_direct_lighter"]))
+        self.assertAlmostEqual(total, 5.206533438666364)

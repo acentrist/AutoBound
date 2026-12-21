@@ -1,6 +1,7 @@
 {
   "analyzer": {
     "analyze.py": "4140b7bff31e34f0cb27b90764132fc718c5ce35200cfea015951db41437926f",
+    "bans.py": "fe2cc418ddf758591e3a9d898666bf6141b5757b6065adbd0622735073ebdec7",
     "bridge.py": "b0f762aee9a5c5a06044db38d0427fb6856d57614e284701ccafdad5f47c05d5",
     "draws.py": "c7064926fb2429fe8a2b6bff17b9ebc4e1765d5fff3aad1b4f4fb9f93f18dcd0",
     "journey.py": "32e91e9211590e29e857a1ec62f5d92c0d33dcc945519c2ef6792046247d050c",
@@ -9,7 +10,7 @@
     "road.py": "e4295faa2ec4fdad4b93218a0c640f26547eef177bab3a3973a81c8a9a951135",
     "rules.py": "f2faff21a7b1ca3b78f62a0a0037bdd20779f0b55464b84cc75050d1a56fc2b3",
     "seal.py": "351d18d908e4d4d918bdbff80e8c4e3fc1a8ff0bb2c1b70e325ad2484ae927e3",
-    "supply.py": "96af0bbb66a2af8d6da1f3af1b56901fe884c50bf087fdaac6283f6cbe523a6c"
+    "supply.py": "6c4198b24e80c5dab822bf003d98153862f85756bc36c183d736ac44b1b58d7b"
   },
   "build": "27477013",
   "catalog": "build-27477013-d6a9d4c9e792",
@@ -17,10 +18,11 @@
   "hashes": {
     "archers.csv": "eb3e14c5f31b1c35ec48d40e0846480269fc678775251aa2d9d31687a48693fc",
     "audit.json": "4793ff76ccffb6754ae9bdd00a6e1b9c267dc063171aa7c0edb805ce92da0aa0",
+    "bans.csv": "734ee56383d172148b00bdf57c182498bb1ced0c7f2aee3c41a9ff0ee6925f46",
     "options.csv": "ae014fcacd6e7298e3b295fe1f77464773412cea23c2b03d9a92afe09496591f",
     "paths.csv": "60a0c20201bf7bcbd692be8bc257115b69fe7b8f6f62abd4255361caa976695a",
     "receipts.csv": "e79ac3dda663855040e5a7cb88c8faab8dfdc238b922cef363841039ed7b1f61",
-    "summary.json": "c772b092e57c4bb79f998d83357afadf7e66240ed861d5bea8ac58cc5f230eea",
+    "summary.json": "9bd96c7e5ad4f81aa8289bd50216fbd98793ec109b54bbd870a58ec0b8d72bbf",
     "waves.csv": "846c02f35623f7c56867670b55076fbbb389b335e3833ff1a1d4751b4f82e3fd"
   },
   "historical_harness": true,
