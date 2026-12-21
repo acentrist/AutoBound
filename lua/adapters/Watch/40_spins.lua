@@ -10,9 +10,17 @@ function W.spinning()
 end
 function W.price()
    if (freeSpinCredits or 0)>0 then return 0 end
-   local bound=type(ui._spinPrice)=="number"and ui._spinPrice or spinCost
-   assert(type(bound)=="number"and bound>=0,"Missing spin budget")
-   return bound
+   if type(ui._spinPrice)=="number"then
+      assert(ui._spinPrice>=0,"Invalid spin display")
+      return ui._spinPrice
+   end
+   -- A missing discount can leave this bound high. Verify the actual charge,
+   -- including a waived cost and the separate X2 surcharge, after admission.
+   local leaf=W.core("11")
+   local pending=leaf and leaf.inst._nutrientDiscountPending
+   return F.price({base=spinCost,left=spinsLeft or 0,credits=freeSpinCredits or 0,last=W.lastDiscount or 0,
+                   leaf=pending==true or type(pending)=="number"and pending>0,
+                   nudge=nudgeSpinDiscountPending==true})
 end
 function W.canSpin()
    return spinsLeft>0 and (freeSpinCredits>0 or coins>=W.price())

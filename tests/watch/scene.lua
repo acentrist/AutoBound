@@ -24,7 +24,7 @@ card.inst={id="10"}
 local function enter()
    phase="spin";stage=1
    coins=550;jungsu=2;coreFreeRerollsRemaining=2;coreSelectionsMade=0
-   spinCount=0;spinsInWave=0;paidSpinsInWave=0;freeSpinCredits=0;spinsLeft=1;spinCost=100
+   spinCount=0;spinsInWave=0;paidSpinsInWave=0;freeSpinCredits=0;spinsLeft=1;spinCost=150
    battlefield={stage=1,wave={id=0},baseHP=7,mode="spin",endless={seed=44},rosterUnits={},rosterSymbols={},
       battleFastForwardRect=rect(900),battleFastForwardLevel=1,allies={}}
    slot={grid={{"W","M","M"},{"A","H","A"},{"S","M","D"}},spin={active=false},result={checked=false}}

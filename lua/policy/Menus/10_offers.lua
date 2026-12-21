@@ -11,6 +11,20 @@ local function known(id)
    local k=assert(M.cores[id],"Unknown core "..tostring(id))
    assert(k~="other machine","Blast offer on Nudge")
 end
+
+-- Apply only observed reductions, in the order established by spin_discounts.
+-- Gold Tooth can waive the ordinary charge without spending a free credit.
+function F.price(v)
+   assert(integer(v.base)and integer(v.left)and integer(v.credits)and integer(v.last),
+          "Invalid spin budget")
+   if v.credits>0 or v.waived then return 0 end
+   local cost=v.leaf and math.floor(v.base/2)or v.base
+   if v.rewind then cost=cost-25 end
+   if v.nudge then cost=cost-50 end
+   if v.left==1 then cost=cost-v.last end
+   return math.max(0,cost)
+end
+
 function F.core(v)
    assert(#v.held<=8 and #v.cards==3 and integer(v.price)and integer(v.essence)
           and integer(v.spent)and integer(v.free)and integer(v.order)and v.order>0

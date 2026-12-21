@@ -105,6 +105,8 @@ function W.startProfile()
    assert(b.baseHP==7 and coins==550 and jungsu==2 and coreFreeRerollsRemaining==2,
           "This strategy requires the reviewed starting profile")
    W.b=b;W.limit=8;W.hp=b.baseHP;W.started=true;W.wave=1
+   -- All six observed final slots charged 300 against a 350 base cost.
+   W.lastDiscount=50
    W.waitSince=W.time()
    W.record("start",{wave=0,stage=1,empty=true,endless=true,hp=W.hp,machine="nudge",slots=W.limit})
    W.status("Stage 1 Endless",true)

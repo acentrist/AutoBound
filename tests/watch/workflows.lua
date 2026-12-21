@@ -118,6 +118,22 @@ function tryNudge()
    end)
    assert(not W.assist(t))
 end
+function checkDiscount()
+   spinCost=200;coins=150
+   spinsLeft=4;W.lastDiscount=50
+   assert(not W.canSpin())
+   nudgeSpinDiscountPending=true
+   assert(W.canSpin()and W.price()==150)
+   spinsLeft=1
+   assert(W.price()==100)
+   equip(1,"11")
+   ui._equippedCoreRects[1].inst._nutrientDiscountPending=.5
+   assert(W.price()==0 and freeSpinCredits==0)
+   ui._spinPrice=25
+   assert(W.price()==25)
+   freeSpinCredits=1
+   assert(W.price()==0)
+end
 local function unit(x,sym)
    return {x=x,y=200,sym=sym or "W",grade="normal",absorbLV=1,rank=1,imprints={},randomOptions={}}
 end

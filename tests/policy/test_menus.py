@@ -184,6 +184,20 @@ class Decisions(unittest.TestCase):
                         count += 1
         self.assertEqual(count, 9216)
 
+    def test_spin_budget(self):
+        self.vm.execute("function verifyCost(x) assert(F.price(x)==x.expected) end")
+        checked = 0
+        prices = (0, 25, 49, 50, 75, 99, 100, 101, 150, 199, 200, 250, 300, 350)
+        for base, left, last in itertools.product(prices, (1, 4), (0, 50)):
+            for leaf, rewind, nudge_due, credit, waived in itertools.product([False, True], repeat=5):
+                cut = 25*rewind + 50*nudge_due + last*(left == 1)
+                expected = 0 if credit or waived else max(0, base//(1+leaf) - cut)
+                self.vm.call("verifyCost", dict(base=base, left=left, last=last, leaf=leaf, rewind=rewind,
+                                               nudge=nudge_due, credits=int(credit), waived=waived,
+                                               expected=expected))
+                checked += 1
+        self.assertEqual(checked, 1792)
+
     def test_invariant_under_button_order(self):
         for grid in ("WWAAMWHDW", "WDWWWWWSW", "WJWAWJHJM", "WWJJJAWWJ", "HHHJHHHHD", "JDHASMWWA"):
             for target in nudge.ORDINARY:

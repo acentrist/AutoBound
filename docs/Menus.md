@@ -23,6 +23,12 @@ The [Stone export](../autobound/policy/menus.py) uses basis points. Special Ston
 
 Of the 107 actual Ban Stamp uses in the [W151 practice journal](../output/stage1-27477013/experiments/practice-27477013-abf136dc33c5/practice.json), 17 removed M or H at a nominal 15% while A at 20% was visible and was not the target. The revised rule would change eight of them, at W98, W107–109, W119, W123, W134 and W136. The other nine retain the archer opportunity because some Blind levels were still missing. This comparison uses the old boards and does not account for future changed draws. The menu tests cover all 64 symbol-presence masks with six targets and four different roster conditions. The planner rechecks visibility after every spin and consumes at most one Ban Stamp per wave.
 
+### Paying for a spin
+
+The [W151 Nudge callback session](Practice.md) recorded 457 ordinary spins. All matched the game's actual quote. Of those, 47 cost 50 Gold below the normal `100 + 50 × paid` price. In ten cases the balance covered the charge but was below the undiscounted price. All six last slots cost 300 against a base of 350. None of those observations proves the origin of every discount.
+
+The pure calculator follows the [measured order](Mechanics.md). Halve and floor for Leaf, apply Rewind and Nudge reductions, then the last-slot discount, with a floor of zero. A supplied waiver or credit also gives a zero ordinary quote. The visible driver uses the displayed quote if present, otherwise it applies observed Leaf, Nudge and reviewed final-slot reductions. If an effect cannot be observed it can miss an affordable spin. Check the actual charge and paid counter after pressing. An X2 payment is separate and a zero ordinary charge need not spend a credit.
+
 ## Nudge and payout
 
 Use the row-major order W, A, S, M, D, H and J. A downward shift takes an incoming symbol at the top. Upward motion takes it at the bottom. Cycle wraps the displaced cell. A visible Candle column gives J only for the downward noncyclic draw. Resonoscope applies to its revealed column in either direction without Cycle. Conflicting observations stop the calculation. When no incoming symbol is shown, use nominal 20/20/20/15/10/15 weights for the six ordinary symbols. This is a prior for comparing buttons. It does not predict hidden game draws.

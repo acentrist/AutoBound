@@ -56,6 +56,9 @@ class Workflows(unittest.TestCase):
     def test_nudge(self):
         self.assertEqual(self.play("tryNudge")["transactions"], {"nudge": 1})
 
+    def test_observed_discounts(self):
+        self.assertEqual(self.play("checkDiscount")["actions"], 0)
+
     def test_intake(self):
         self.assertEqual(self.play("mergeByDrag")["actions"], 3)
         self.assertEqual(self.play("mergeByDrag", True, "preview differs")["actions"], 1)
