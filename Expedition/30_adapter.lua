@@ -4,7 +4,7 @@ local P=Expedition.policy
 local function view(s,limit)
    local v={limit=limit,used=s.b:getOwnedUnitCount(),units=Journey.roster(s),
             gold=s.env.coins,price=s.price(),grid=gridString(s.slot.grid),
-            harvest=s.harvest,guard=s.guard,bastion=s.bastion,spore=K.isOwned(K.getById("45")),
+            harvest=s.harvest,guard=s.guard,bastion=s.bastion,knight=s.knight,spore=K.isOwned(K.getById("45")),
             seal=K.isOwned(K.getById("15")),double=K.isOwned(K.getById("07"))}
    local raw={}
    for i,u in ipairs(v.units)do
@@ -77,7 +77,8 @@ local function deploy(self,s,r,opts,limit)
    end
 end
 function Expedition.configure(driver,opts,cfg)
-   local bastion=cfg.policy=="bastion"
+   local knight=cfg.policy=="knight"
+   local bastion=cfg.policy=="bastion"or knight
    local guard=cfg.policy=="guard"or cfg.policy=="relay"or bastion
    assert(cfg.policy=="bridge"or cfg.policy=="harvest"or guard,"Unknown policy "..cfg.policy)
    driver.plan=plan;driver.prepare=prepare;driver.deploy=deploy
@@ -100,10 +101,11 @@ function Expedition.configure(driver,opts,cfg)
    end
    if bastion then
       driver.onOpen=function(self,s,r)
-         s.harvest=true;s.guard=true;s.bastion=true
+         s.harvest=true;s.guard=true;s.bastion=true;s.knight=knight
          s.awakenChoice=function(unit,hand)return P.awaken(hand)end
       end
    end
+   if knight then opts.items={"51","25","11","02","03","07","32","38"}end
 end
 Expedition.view=view
 end

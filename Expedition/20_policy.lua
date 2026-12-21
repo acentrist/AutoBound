@@ -7,6 +7,7 @@ local grade={normal=1,advanced=2,special=2,rare=3,legendary=4,prism=5}
 local carry={"majesty","lifesteal","earthquake","relentless","volley","poison","transfer","bash","brace","block","revival","shadow_clone","pierce"}
 local recruit={"overlord","majesty","execute","relentless","transfer","earthquake","timeless","blind","lifesteal","volley"}
 local control={"earthquake","blind","bash","relentless","volley","transfer"}
+local knight={"majesty","earthquake","brace","lifesteal","bash","poison","shadow_clone","relentless","volley"}
 local function count(u,key)
    if u then for _,m in ipairs(u.imprints)do if m.id==key then return m.level end end end
    return 0
@@ -91,6 +92,7 @@ function P.roster(v)
    team.harvest=v.harvest
    team.guard=v.guard
    team.bastion=v.bastion
+   team.knight=v.knight
    if v.harvest and hero and hero.level<31 then
       local previous=highest(team.paid,function(u)
          if u~=hero and u.level>=20 then return u.level end
@@ -213,6 +215,7 @@ local function recipient(t,d)
    if weak and (t.ready or not t.harvest)and (key=="brace"or key=="self_destruct"or key=="overdrive"or key=="pierce")then
       return weak,control
    end
+   if t.knight and hero.grade~="prism"and hero~=b then return hero,knight end
    if hero==b or t.bastion and b and t.ready and hero.level>680 and key~="lifesteal"and
       (key~="transfer"or count(b,"transfer")<4)then return b,recruit end
    return hero,carry
@@ -226,9 +229,16 @@ function P.absorb(v,t,donor,deploy)
       end
    end
    local floor=t.ready and 0 or t.harvest and not t.guard and t.hero.level>=15 and 2 or 4
-   if not donor and v.used<= (deploy and floor or v.limit)then return end
-   local d=highest(candidates,function(u)return -rating(u)end)
+   if t.knight and not t.ready and t.hero.level>=12 then floor=6 end
+   local d=highest(candidates,function(u)
+      if t.knight and not t.ready and u.signature=="earthquake"and count(t.hero,u.signature)==0 then return 5000 end
+      if t.knight and t.hero.grade~="prism"and u.signature=="brace"and count(t.hero,"brace")<5 then return 3000 end
+      return -rating(u)
+   end)
    if not d then return end
+   if not donor and v.used<= (deploy and floor or v.limit)then
+      if not (deploy and t.knight and not t.ready and d.signature=="earthquake"and count(t.hero,d.signature)==0)then return end
+   end
    local a,order=recipient(t,d)
    assert(a and a~=d and not d.follower)
    return {victim=d.id,receiver=a.id,imprints=order,reason=donor and "reserve"or deploy and "train"or"capacity"}
