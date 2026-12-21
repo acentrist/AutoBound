@@ -2,6 +2,7 @@
 import csv
 import hashlib
 import json
+import math
 import sys
 from collections import Counter
 from pathlib import Path
@@ -48,6 +49,41 @@ def without_followers(units):
     return {u["id"]: u for u in units if not u.get("follower")}
 
 
+def slot_count(units):
+    def slots(u):
+        traits = {x["id"] for x in u["traits"]}
+        return 0 if "14" in traits else 1 + int("32" in traits)
+    return sum(slots(u) for u in units if not u.get("follower"))
+
+
+def encounter(w):
+    if w >= 100 and w % 50 == 0:
+        return "gatekeeper"
+    if w % 10 == 0:
+        return "boss"
+    return "judgement" if w % 5 == 0 else "ordinary"
+
+
+def crest(u, name):
+    return next((x["level"] for x in u.get("imprints", []) if x["id"] == name), 0)
+
+
+def bet_details(r, default=1):
+    """Use the paid or declined draw at the decision, never a later lucky spin."""
+    plan = r.get("decision", {})
+    n = plan.get("bet", default)
+    target = r.get("target", "W")
+    spin = r["spins"][n-1] if len(r["spins"]) >= n else {}
+    fixed = sum(cell[1] == target for cell in spin.get("forced", []))
+    marked = spin.get("spore") == target
+    doubled = spin.get("mods", {}).get("rewardMul") == 2
+    first = ("declined" if not spin.get("ok") else "seal" if fixed < 3 else
+             "single" if not doubled else "unmarked" if not marked else "funded")
+    return dict(target=target, task=plan.get("task"), draw=n, donor=r.get("redeem"),
+                fixed=fixed, marked=marked, doubled=doubled, preparation=first,
+                prism=sum(u["symbol"] == target and u["grade"] == "prism" for u in spin.get("joined", [])))
+
+
 def first_difference(reference, wave):
     if wave["wave"] > len(reference):
         return ["missing reference wave"]
@@ -73,6 +109,19 @@ def follow_roster(c, key, r, known, catalog):
     c.check("roster", key + "/deployed", without_followers(r["field"]), units)
     c.check("roster", key + "/return", without_followers(r["finalRoster"]), units)
     c.check("roster", key + "/unique", len({u["id"] for u in r["field"]}), len(r["field"]))
+    for point, bodies in (("open", "openRoster"), ("pre", "field"), ("final", "finalRoster")):
+        c.fields("roster", key + "/" + point, r[point], dict(slots=slot_count(r[bodies]), count=len(r[bodies])))
+        c.check("roster", key + "/" + point + "/unique", len({u["id"] for u in r[bodies]}), len(r[bodies]))
+    if "roles" in r:
+        c.check("roster", key + "/roles", [u["id"] for u in r["roles"]], [u["id"] for u in r["field"]])
+    actors = r["fighters"]
+    if isinstance(actors, list):
+        for i, u in enumerate(actors):
+            c.check("roster", f"{key}/actor{i}", u["id"], r["field"][i]["id"])
+    else:
+        for i, u in actors.items():
+            c.check("roster", f"{key}/actor{i}", u["id"], r["field"][int(i)-1]["id"])
+    c.check("roster", key + "/actors", r["actors"], len(actors) + len(r["guests"]))
     for u in r.get("combat", {}).get("followers", []):
         uid = u["id"]
         c.check("followers", key + "/identity", uid in known, u["initial"])
@@ -136,11 +185,30 @@ class Review:
         self.totals = Counter()
         self.rows = []
         self.first_hit = None
+        self.signal = None
+        self.sources = set()
+        self.windows = Counter()
         self.c.fields("setup", "initial", self.last, dict(coins=550, jungsu=2, hp=7, slots=0, count=0,
                       finished=0, spinCount=0, terminal=False, mode="spin", coreFreeRerollsRemaining=2))
         self.c.fields("setup", "profile", begin, dict(map=44, mode="full", difficulty=3, cores=["10"], limit=8))
         self.c.fields("setup", "options", begin["options"], {"from": None, "control": None,
                       "firstHand": None, "waves": self.config["waves"]})
+        self.c.check("setup", "bounds", 1 <= self.config["waves"] <= 1000, True)
+        self.c.check("setup", "machine", begin["machine"], begin["options"].get("machine", "nudge"))
+        self.c.check("setup", "favorites", begin["choices"],
+                     {catalog["cores"][k]["key"]: True for k in begin["options"]["boost"]})
+
+    def check_source(self, w, source):
+        if w <= 30:
+            return source == w
+        if w % 10 == 0:
+            return source == (30 if encounter(w) == "gatekeeper" else 10 * (1 + (w // 10 - 1) % 3))
+        if w % 10 == 1:
+            self.sources.clear()
+        if source in self.sources or (source == 25) != (w % 10 == 5):
+            return False
+        self.sources.add(source)
+        return source in range(21, 30)
 
     def wave(self, r):
         c = self.c
@@ -157,17 +225,34 @@ class Review:
         c.check("continuity", key + "/space", r["pre"]["slots"] <= self.begin["limit"], True)
         c.check("continuity", key + "/duration", 0 < r["ticks"] <= self.begin["options"]["battleLimit"], True)
         c.check("continuity", key + "/event", r["event"]["waveId"], w)
+        c.check("continuity", key + "/schedule", self.check_source(w, r["source"]), True)
+        c.fields("continuity", key + "/stage", r, dict(geometry=self.begin["geometry"],
+                 admitted=self.begin["geometry"]["rect"]))
+        seconds = r["event"]["duration"]
+        # Wipe cleanup can advance remaining enemies faster than the fixed update clock.
+        c.check("continuity", key + "/seconds", math.isfinite(seconds) and seconds > 0, True)
+        c.check("continuity", key + "/draw-clock", all(isinstance(t, int) and t >= 0 for t in r["calls"].values()), True)
+        counts = [r["calls"][k] for k in ("open", "shop", "spins", "ready", "battle", "refresh", "close")
+                  if k in r["calls"]]
+        c.check("continuity", key + "/draw-order", counts, sorted(counts))
+        c.check("continuity", key + "/timers", all(math.isfinite(r["timing"][k]) and
+                r["timing"][k] >= 0 for k in TIMERS), True)
         c.check("continuity", key + "/next", r["final"], r.get("door", {}).get("final", r["close"]))
         if self.rng is not None:
             c.check("continuity", key + "/draws", r["calls"]["open"], self.rng)
         self.rng = r["calls"].get("close", r["calls"]["battle"])
         hp = self.last["hp"]
+        tick = 0
         for change in r["hpChanges"]:
             c.fields("health", key, change, dict(before=hp, wave=w))
+            c.check("health", key + "/order", tick <= change["tick"] <= r["ticks"], True)
+            tick = change["tick"]
             if change["after"] < hp and self.first_hit is None:
                 self.first_hit = change
             hp = change["after"]
         c.check("health", key + "/hp", hp, r["final"]["hp"])
+        if w % 5 == 0 and not r["event"]["victory"]:
+            c.check("health", key + "/sudden-death", r["final"]["terminal"], True)
         held, counter, free = self.balance
         if "member" in r.get("contract", {}):
             held = arr(r["contract"]["post"]["cores"])
@@ -211,24 +296,50 @@ class Review:
         if not e["victory"]:
             self.first.setdefault("loss", w)
         fighters = without_followers(r["field"]).values()
+        seraph = next((u for u in fighters if u.get("owner") == "A09"), {})
+        bet = bet_details(r, self.begin["options"].get("consumeAt", 1))
+        self.windows[bet["target"] + "/" + bet["preparation"]] += 1
+        hp_lost = sum(max(0, x["before"]-x["after"]) for x in r["hpChanges"])
+        self.totals["hp_lost"] += hp_lost
+        self.totals["losses"] += int(not e["victory"])
+        self.totals["ally_deaths"] += e["allyDeaths"]
         levels = {u["owner"]: u["level"] for u in fighters if "owner" in u}
         self.rows.append(dict(run=self.index, wave=w, victory=e["victory"], hp=r["final"]["hp"],
                          clean=self.first_hit is None, gold=r["final"]["coins"], essence=r["final"]["jungsu"],
-                         target=r.get("target", "W"), phantom=levels.get("W09"), seraph=levels.get("A09"),
+                         encounter=encounter(w), lost=hp_lost, deaths=e["allyDeaths"], **bet,
+                         phantom=levels.get("W09"), seraph=levels.get("A09"),
+                         overlord=crest(seraph, "overlord"), majesty=max((crest(u, "majesty") for u in fighters), default=0),
+                         earthquake=sum(crest(u, "earthquake") > 0 for u in fighters),
+                         blind=sum(crest(u, "blind") == 5 for u in fighters),
+                         exposed=sum(f.get("exposed", 0) for f in log.get("foes", [])),
+                         paid_hits=log.get("taken", {}).get("paid", {}).get("count", 0),
+                         seraph_kills=log.get("kills", {}).get(str(seraph.get("id")), 0),
                          elves=sum(u.get("owner") == "A03" for u in fighters),
                          followers=sum(bool(u.get("follower")) for u in self.roster),
                          recruited=recruits, follower_share=share, ticks=r["ticks"], duration=e["duration"],
                          **{k: r["timing"][k] for k in TIMERS}))
 
-    def result(self, final):
+    def result(self, final, partial=None):
         w = len(self.rows)
-        self.c.fields("end", "result", final, dict(waves=w, hp=self.last["hp"], firstHit=self.first_hit,
-                      terminal=self.last["terminal"], config=self.config, randomCalls=self.rng,
-                      victory=self.rows[-1]["victory"]))
-        self.c.check("end", "horizon", w == self.config["waves"] or self.last["terminal"], True)
+        unresolved = "error" in final
+        if partial:
+            require(unresolved and partial.get("partial") and partial["wave"] == w+1, "Bad partial wave")
+            if self.first_hit is None:
+                self.first_hit = next((x for x in partial["hpChanges"] if x["after"] < x["before"]), None)
+        self.c.fields("end", "result", final, dict(waves=w, firstHit=self.first_hit, config=self.config))
+        self.c.check("end", "notification", self.signal, self.first_hit)
+        if w:
+            self.c.fields("end", "result", final, dict(hp=self.last["hp"], terminal=self.last["terminal"],
+                          victory=self.rows[-1]["victory"]))
+        if not unresolved:
+            self.c.fields("end", "result", final, dict(randomCalls=self.rng))
+            self.c.check("end", "horizon", w == self.config["waves"] or self.last["terminal"], True)
         review = self.c.report()
-        clear = w == 1000 and final["victory"] and not final["terminal"] and not review["failed"]
-        return dict(**final, continuous_clear=clear, clean_clear=clear and self.first_hit is None,
+        clear = not unresolved and w == 1000 and final["victory"] and not final["terminal"] and not review["failed"]
+        outcome = ("unresolved" if unresolved else "invalid" if review["failed"] else "defeat" if final["terminal"]
+                   else "clear" if clear else "horizon")
+        return dict(**final, outcome=outcome, continuous_clear=clear, clean_clear=clear and self.first_hit is None,
+                    windows=dict(self.windows), all_waves_won=clear and self.totals["wins"] == w,
                     first=self.first, materials=dict(self.materials), timing=dict(self.time), totals=dict(self.totals),
                     comparison=(self.divergence or "matched") if self.ref else None, audit=review)
 
@@ -243,44 +354,64 @@ def inspect(folder):
     require(meta["data"]["catalog_sha256"] == digest(mods / "tables.tsv"), "Catalog changed")
     require(done["data"]["count"] == 1 and meta["data"]["stage"] == 1, "Incomplete capture")
     catalog = catalog_for(files)
-    reference = active = None
+    reference = active = partial = None
     summaries, waves = [], []
     path = mods / "waves.jsonl"
+    stamp = 0
     for event in read_lines(path):
         kind, value, index = event["kind"], event["value"], event["run"]
         require(index == len(summaries) + 1, "Run index mismatch")
+        require(stamp <= event["at"] and math.isfinite(event["at"]), "Nonmonotonic wall clock")
+        stamp = event["at"]
+        require(active is not None or kind in ("begin", "reference", "end"), "Missing initial state")
+        require(partial is None or kind == "end", "Continued after abort")
         if kind == "reference":
             require(active is None and reference is None, "Misplaced reference")
             reference = value
         elif kind == "begin":
             require(active is None, "Overlapping runs")
+            require((value["config"]["policy"] == "verify") == (reference is not None), "Reference mismatch")
+            require(value["options"]["battleLimit"] == files["battle_limit"], "Changed battle limit")
             active = Review(index, value, catalog, reference)
         elif kind == "wave":
             active.wave(value)
         elif kind == "first_hit":
-            require(active and not active.first_hit, "Out of order first HP loss")
+            require(active.signal is None and not active.first_hit and value["wave"] == len(active.rows)+1
+                    and value["after"] < value["before"], "Out of order first HP loss")
+            active.signal = value
+        elif kind == "partial":
+            partial = value
         elif kind == "end":
             require(value == results["data"][index - 1], "Final record mismatch")
-            require("error" not in value, value.get("error"))
-            summary = active.result(value)
+            if active:
+                summary = active.result(value, partial)
+                waves.extend(active.rows)
+            else:
+                require("error" in value and value["waves"] == 0, "Result without initial state")
+                summary = dict(**value, outcome="unresolved", continuous_clear=False, clean_clear=False,
+                               all_waves_won=False, comparison=None, audit=measure.Checks().report())
             summaries.append(summary)
-            waves.extend(active.rows)
-            reference = active = None
+            reference = active = partial = None
+            stamp = 0
         else:
             raise ValueError(f"Unresolved event {kind} in run {index}: {results['data'][index - 1].get('error')}")
     spec = ",".join(f"{x['config']['policy']}:{x['config']['label']}:{x['config']['waves']}" for x in summaries)
-    require(active is None and spec == files["spec"] and len(summaries) == len(results["data"]), "Incomplete panel")
-    report = dict(schema=1, build=files["build"], revision=files["revision"],
+    aborted = any(r["outcome"] == "unresolved" for r in summaries)
+    expected = files["spec"].split(",")
+    require(active is None and reference is None and summaries and spec == ",".join(expected[:len(summaries)])
+            and (aborted or len(expected) == len(summaries)) and len(summaries) == len(results["data"]), "Incomplete panel")
+    report = dict(schema=2, build=files["build"], revision=files["revision"], not_started=expected[len(summaries):],
                   game=meta["data"], program=files["combined.lua"], stream=digest(path), runs=summaries)
     with (Path(folder) / "waves.csv").open("w", encoding="utf-8", newline="") as file:
-        out = csv.DictWriter(file, fieldnames=list(waves[0]))
+        out = csv.DictWriter(file, fieldnames=list(waves[0]) if waves else ["run", "wave"])
         out.writeheader()
         out.writerows(waves)
     (Path(folder) / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for r in summaries:
         print(r["config"], r["waves"], "waves,", round(r["elapsed"], 2), "s, first hit", r.get("firstHit"),
               "audit", r["audit"]["failed"], "/", r["audit"]["checks"], "comparison", r["comparison"])
-    require(not any(r["audit"]["failed"] for r in summaries), "See report.json for discrepancies")
+    require(not aborted and not any(r["audit"]["failed"] for r in summaries),
+            "See report.json for unresolved attempts or discrepancies")
     return report
 
 
