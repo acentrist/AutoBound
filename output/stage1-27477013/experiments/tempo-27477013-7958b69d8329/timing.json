@@ -1,0 +1,671 @@
+{
+  "schema": 1,
+  "study": "tempo",
+  "build": "27477013",
+  "revision": "577e192dd3b05b2a4d653edec1221166b336ce8e",
+  "game": {
+    "catalog_sha256": "9a503e7b8b71b90db849ca9cd16ac6e3b22bfcf95154ff03e594583ed4e45640",
+    "hotfix": 0,
+    "love": "11.5",
+    "luajit": "LuaJIT 2.1.1700008891",
+    "schema": 2,
+    "stage": 1,
+    "version": "1.0.5"
+  },
+  "program": "c6e2fe9ddc92a2a10165c78380748963854faf8aa326577fb43f87000e225040",
+  "stream": "7958b69d8329e933af22bb1e635076f77b4a15a428dc5e42f032145d23d8438a",
+  "wave": 581,
+  "supplied": true,
+  "jit": [
+    false,
+    "SSE3",
+    "SSE4.1",
+    "BMI2",
+    "fold",
+    "cse",
+    "dce",
+    "fwd",
+    "dse",
+    "narrow",
+    "loop",
+    "abc",
+    "sink",
+    "fuse"
+  ],
+  "speed_api": [
+    "calmHits",
+    "cycle",
+    "level",
+    "multiplier",
+    "noteStart",
+    "noteWipe",
+    "onChoice",
+    "preferred",
+    "restore",
+    "rushFactor",
+    "rushed",
+    "setPreferred",
+    "steps",
+    "tripleAllowed",
+    "x1Now",
+    "x1Share"
+  ],
+  "controls_match": false,
+  "trials": [
+    {
+      "index": 1,
+      "mode": "get",
+      "rate": 1,
+      "wave": 581,
+      "same_input": true,
+      "same_foes": true,
+      "same_result": true,
+      "identical_observations": true,
+      "victory": true,
+      "hp": 7,
+      "breaches": 0,
+      "deaths": 1,
+      "followers": 3,
+      "hurt": 1,
+      "first_foe_tick": 64,
+      "first_lock_tick": 184,
+      "gap_enemy_ticks": 0,
+      "checks": 5,
+      "misses": 1,
+      "draws": 40526,
+      "reads": 25125,
+      "selected_level": 1,
+      "level_matched": true,
+      "speed_field": "unchanged",
+      "steps_calls": 25125,
+      "inner_updates": 0,
+      "multiplier_calls": 25125,
+      "ticks": 25125,
+      "battle_s": 397.8124999999829,
+      "wall_s": 23.426644000000003,
+      "ticks_s": 1072.4967690634646,
+      "effective_dt": 0.01583333333333265,
+      "clock_x": 16.981198843504124,
+      "same_result_wall_gain": 1.0
+    },
+    {
+      "index": 2,
+      "mode": "get",
+      "rate": 1,
+      "wave": 581,
+      "same_input": true,
+      "same_foes": true,
+      "same_result": true,
+      "identical_observations": false,
+      "victory": true,
+      "hp": 7,
+      "breaches": 0,
+      "deaths": 1,
+      "followers": 3,
+      "hurt": 1,
+      "first_foe_tick": 64,
+      "first_lock_tick": 193,
+      "gap_enemy_ticks": 0,
+      "checks": 4,
+      "misses": 0,
+      "draws": 41145,
+      "reads": 25115,
+      "selected_level": 1,
+      "level_matched": true,
+      "speed_field": "unchanged",
+      "steps_calls": 25115,
+      "inner_updates": 0,
+      "multiplier_calls": 25115,
+      "ticks": 25115,
+      "battle_s": 397.6541666666497,
+      "wall_s": 22.102723899999997,
+      "ticks_s": 1136.2852883485552,
+      "effective_dt": 0.015833333333332658,
+      "clock_x": 17.99118373218469,
+      "same_result_wall_gain": 1.0598985041839122
+    },
+    {
+      "index": 3,
+      "mode": "native",
+      "rate": 2,
+      "wave": 581,
+      "same_input": true,
+      "same_foes": true,
+      "same_result": true,
+      "identical_observations": false,
+      "victory": true,
+      "hp": 7,
+      "breaches": 0,
+      "deaths": 1,
+      "followers": 3,
+      "hurt": 1,
+      "first_foe_tick": 64,
+      "first_lock_tick": 193,
+      "gap_enemy_ticks": 0,
+      "checks": 4,
+      "misses": 0,
+      "draws": 41145,
+      "reads": 25115,
+      "selected_level": 1,
+      "level_matched": false,
+      "speed_field": "unavailable",
+      "steps_calls": 25115,
+      "inner_updates": 0,
+      "multiplier_calls": 25115,
+      "ticks": 25115,
+      "battle_s": 397.6541666666497,
+      "wall_s": 22.490754799999998,
+      "ticks_s": 1116.6810639899022,
+      "effective_dt": 0.015833333333332658,
+      "clock_x": 17.6807835131727,
+      "same_result_wall_gain": 1.041612173905342
+    },
+    {
+      "index": 4,
+      "mode": "native",
+      "rate": 3,
+      "wave": 581,
+      "same_input": true,
+      "same_foes": true,
+      "same_result": true,
+      "identical_observations": false,
+      "victory": true,
+      "hp": 7,
+      "breaches": 0,
+      "deaths": 1,
+      "followers": 3,
+      "hurt": 1,
+      "first_foe_tick": 64,
+      "first_lock_tick": 193,
+      "gap_enemy_ticks": 0,
+      "checks": 4,
+      "misses": 0,
+      "draws": 41145,
+      "reads": 25115,
+      "selected_level": 1,
+      "level_matched": false,
+      "speed_field": "unavailable",
+      "steps_calls": 25115,
+      "inner_updates": 0,
+      "multiplier_calls": 25115,
+      "ticks": 25115,
+      "battle_s": 397.6541666666497,
+      "wall_s": 22.527383900000004,
+      "ticks_s": 1114.8653617076236,
+      "effective_dt": 0.015833333333332658,
+      "clock_x": 17.652034893703288,
+      "same_result_wall_gain": 1.0399185322180264
+    },
+    {
+      "index": 5,
+      "mode": "get",
+      "rate": 3,
+      "wave": 581,
+      "same_input": true,
+      "same_foes": true,
+      "same_result": true,
+      "identical_observations": false,
+      "victory": true,
+      "hp": 7,
+      "breaches": 0,
+      "deaths": 0,
+      "followers": 3,
+      "hurt": 0,
+      "first_foe_tick": 21,
+      "first_lock_tick": 92,
+      "gap_enemy_ticks": 39,
+      "checks": 3,
+      "misses": 1,
+      "draws": 30914,
+      "reads": 7801,
+      "selected_level": 1,
+      "level_matched": true,
+      "speed_field": "unchanged",
+      "steps_calls": 7801,
+      "inner_updates": 0,
+      "multiplier_calls": 7801,
+      "ticks": 7801,
+      "battle_s": 383.549166666726,
+      "wall_s": 8.749299899999997,
+      "ticks_s": 891.6141964684515,
+      "effective_dt": 0.049166666666674276,
+      "clock_x": 43.83769799303898,
+      "same_result_wall_gain": 2.6775449770558226
+    },
+    {
+      "index": 6,
+      "mode": "get",
+      "rate": 8,
+      "wave": 581,
+      "same_input": true,
+      "same_foes": true,
+      "same_result": true,
+      "identical_observations": false,
+      "victory": true,
+      "hp": 7,
+      "breaches": 0,
+      "deaths": 0,
+      "followers": 3,
+      "hurt": 0,
+      "first_foe_tick": 8,
+      "first_lock_tick": 73,
+      "gap_enemy_ticks": 30,
+      "checks": 2,
+      "misses": 0,
+      "draws": 20879,
+      "reads": 2965,
+      "selected_level": 1,
+      "level_matched": true,
+      "speed_field": "unchanged",
+      "steps_calls": 2965,
+      "inner_updates": 0,
+      "multiplier_calls": 2965,
+      "ticks": 2965,
+      "battle_s": 392.86249999998324,
+      "wall_s": 3.5952019000000064,
+      "ticks_s": 824.7102895667681,
+      "effective_dt": 0.13249999999999434,
+      "clock_x": 109.27411336759211,
+      "same_result_wall_gain": 6.516085786447754
+    },
+    {
+      "index": 7,
+      "mode": "step",
+      "rate": 3,
+      "wave": 581,
+      "same_input": true,
+      "same_foes": true,
+      "same_result": true,
+      "identical_observations": false,
+      "victory": true,
+      "hp": 7,
+      "breaches": 0,
+      "deaths": 0,
+      "followers": 4,
+      "hurt": 0,
+      "first_foe_tick": 22,
+      "first_lock_tick": 93,
+      "gap_enemy_ticks": 170,
+      "checks": 6,
+      "misses": 4,
+      "draws": 30532,
+      "reads": 7844,
+      "selected_level": 1,
+      "level_matched": true,
+      "speed_field": "unchanged",
+      "steps_calls": 7844,
+      "inner_updates": 0,
+      "multiplier_calls": 7844,
+      "ticks": 7844,
+      "battle_s": 372.5900000000688,
+      "wall_s": 8.573813999999999,
+      "ticks_s": 914.8787225848381,
+      "effective_dt": 0.04750000000000877,
+      "clock_x": 43.45673932278783,
+      "same_result_wall_gain": 2.732348054203183
+    },
+    {
+      "index": 8,
+      "mode": "step",
+      "rate": 8,
+      "wave": 581,
+      "same_input": true,
+      "same_foes": true,
+      "same_result": true,
+      "identical_observations": false,
+      "victory": true,
+      "hp": 7,
+      "breaches": 0,
+      "deaths": 0,
+      "followers": 3,
+      "hurt": 0,
+      "first_foe_tick": 11,
+      "first_lock_tick": 83,
+      "gap_enemy_ticks": 55,
+      "checks": 3,
+      "misses": 1,
+      "draws": 27754,
+      "reads": 4068,
+      "selected_level": 1,
+      "level_matched": true,
+      "speed_field": "unchanged",
+      "steps_calls": 4068,
+      "inner_updates": 0,
+      "multiplier_calls": 4068,
+      "ticks": 4068,
+      "battle_s": 386.46000000003465,
+      "wall_s": 4.658744800000008,
+      "ticks_s": 873.1965743219059,
+      "effective_dt": 0.09500000000000852,
+      "clock_x": 82.95367456058851,
+      "same_result_wall_gain": 5.028531290230785
+    },
+    {
+      "index": 9,
+      "mode": "step",
+      "rate": 12,
+      "wave": 581,
+      "same_input": true,
+      "same_foes": true,
+      "same_result": true,
+      "identical_observations": false,
+      "victory": true,
+      "hp": 7,
+      "breaches": 0,
+      "deaths": 0,
+      "followers": 3,
+      "hurt": 0,
+      "first_foe_tick": 11,
+      "first_lock_tick": 83,
+      "gap_enemy_ticks": 55,
+      "checks": 3,
+      "misses": 1,
+      "draws": 28896,
+      "reads": 4069,
+      "selected_level": 1,
+      "level_matched": true,
+      "speed_field": "unchanged",
+      "steps_calls": 4069,
+      "inner_updates": 0,
+      "multiplier_calls": 4069,
+      "ticks": 4069,
+      "battle_s": 386.5550000000347,
+      "wall_s": 4.744282699999999,
+      "ticks_s": 857.6638993287648,
+      "effective_dt": 0.09500000000000852,
+      "clock_x": 81.47807043623996,
+      "same_result_wall_gain": 4.937868479043209
+    },
+    {
+      "index": 10,
+      "mode": "profile",
+      "rate": 1,
+      "wave": 581,
+      "same_input": true,
+      "same_foes": true,
+      "same_result": true,
+      "identical_observations": false,
+      "victory": true,
+      "hp": 7,
+      "breaches": 0,
+      "deaths": 1,
+      "followers": 3,
+      "hurt": 1,
+      "first_foe_tick": 64,
+      "first_lock_tick": 193,
+      "gap_enemy_ticks": 0,
+      "checks": 4,
+      "misses": 0,
+      "draws": 41145,
+      "reads": 25115,
+      "selected_level": 1,
+      "level_matched": true,
+      "speed_field": "unchanged",
+      "steps_calls": 25115,
+      "inner_updates": 0,
+      "multiplier_calls": 25115,
+      "ticks": 25115,
+      "battle_s": 397.6541666666497,
+      "wall_s": 22.7629242,
+      "ticks_s": 1103.3292462485992,
+      "effective_dt": 0.015833333333332658,
+      "clock_x": 17.46937973226874,
+      "same_result_wall_gain": 1.0291579321781514
+    }
+  ],
+  "samples": [
+    {
+      "active": true,
+      "count": 9115,
+      "stacks": [
+        {
+          "label": "_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;substituted;[lovely stage1_catalog \"observe.lua\"]:17592;",
+          "n": 1898
+        },
+        {
+          "label": "battlefield.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;substituted;",
+          "n": 907
+        },
+        {
+          "label": "require;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;substituted;",
+          "n": 309
+        },
+        {
+          "label": "combat.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;substituted;",
+          "n": 238
+        },
+        {
+          "label": ";battlefield.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;",
+          "n": 225
+        },
+        {
+          "label": "update;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;substituted;",
+          "n": 222
+        },
+        {
+          "label": "getPixel;battlefield.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;",
+          "n": 202
+        },
+        {
+          "label": "awakening.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;substituted;",
+          "n": 195
+        },
+        {
+          "label": "matches;getHandler;__slotBossRetainsAllyTarget;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;",
+          "n": 162
+        },
+        {
+          "label": ";_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;substituted;",
+          "n": 156
+        },
+        {
+          "label": "projectiles.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;substituted;",
+          "n": 144
+        },
+        {
+          "label": "entityGroundPoint;battlefield.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;",
+          "n": 121
+        },
+        {
+          "label": ";update;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;",
+          "n": 115
+        },
+        {
+          "label": ";__slotSeparateOpposingCombatants;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;",
+          "n": 108
+        },
+        {
+          "label": ";combat.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;",
+          "n": 106
+        },
+        {
+          "label": "getHandler;__slotBossRetainsAllyTarget;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;",
+          "n": 98
+        },
+        {
+          "label": "has;awakening.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;",
+          "n": 86
+        },
+        {
+          "label": ";awakening.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;",
+          "n": 65
+        },
+        {
+          "label": "tolua;getPixel;battlefield.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;",
+          "n": 63
+        },
+        {
+          "label": "unit_abilities.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;substituted;",
+          "n": 59
+        },
+        {
+          "label": "battlefield.lua:0;__slotRefreshStage4MarshDebuffs;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;",
+          "n": 57
+        },
+        {
+          "label": "value;awakening.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;",
+          "n": 57
+        },
+        {
+          "label": "require;battlefield.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;",
+          "n": 55
+        },
+        {
+          "label": "entityGroundPoint;;battlefield.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;",
+          "n": 54
+        },
+        {
+          "label": "__slotSeparateOpposingCombatants;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;substituted;",
+          "n": 53
+        },
+        {
+          "label": "_allyAssetCached;groundPoint;update;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;",
+          "n": 51
+        },
+        {
+          "label": ";speed;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;",
+          "n": 50
+        },
+        {
+          "label": "allyFrame;allyTransform;battlefield.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;",
+          "n": 49
+        },
+        {
+          "label": "groundPoint;update;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;",
+          "n": 48
+        },
+        {
+          "label": "__slotStage6RiftTargetAllowed;battlefield.lua:0;_updateBig;update;tick;tick;[lovely stage1_catalog \"observe.lua\"]:17723;pcall;",
+          "n": 46
+        }
+      ],
+      "states": {
+        "C": 144,
+        "G": 614,
+        "I": 8357
+      },
+      "top": [
+        {
+          "label": "_updateBig",
+          "n": 1898
+        },
+        {
+          "label": "unknown",
+          "n": 1391
+        },
+        {
+          "label": "battlefield.lua:0",
+          "n": 977
+        },
+        {
+          "label": "require",
+          "n": 631
+        },
+        {
+          "label": "update",
+          "n": 349
+        },
+        {
+          "label": "matches",
+          "n": 257
+        },
+        {
+          "label": "combat.lua:0",
+          "n": 238
+        },
+        {
+          "label": "awakening.lua:0",
+          "n": 209
+        },
+        {
+          "label": "getPixel",
+          "n": 202
+        },
+        {
+          "label": "entityGroundPoint",
+          "n": 198
+        },
+        {
+          "label": "projectiles.lua:0",
+          "n": 144
+        },
+        {
+          "label": "has",
+          "n": 136
+        },
+        {
+          "label": "getHandler",
+          "n": 126
+        },
+        {
+          "label": "groundPoint",
+          "n": 113
+        },
+        {
+          "label": "entitySpriteBoundsWorld",
+          "n": 107
+        },
+        {
+          "label": "value",
+          "n": 83
+        },
+        {
+          "label": "_allyAssetCached",
+          "n": 78
+        },
+        {
+          "label": "tolua",
+          "n": 63
+        },
+        {
+          "label": "__slotStage6RiftTargetAllowed",
+          "n": 61
+        },
+        {
+          "label": "unit_abilities.lua:0",
+          "n": 59
+        },
+        {
+          "label": "allyFrame",
+          "n": 57
+        },
+        {
+          "label": "__slotSeparateOpposingCombatants",
+          "n": 53
+        },
+        {
+          "label": "isV8Family",
+          "n": 52
+        },
+        {
+          "label": "updateWorld",
+          "n": 45
+        },
+        {
+          "label": "speed",
+          "n": 43
+        },
+        {
+          "label": "canBeTargeted",
+          "n": 42
+        },
+        {
+          "label": "state",
+          "n": 35
+        },
+        {
+          "label": "__slotIsGreatswordDismountLocked",
+          "n": 29
+        },
+        {
+          "label": "canBasicAttack",
+          "n": 29
+        },
+        {
+          "label": "present",
+          "n": 29
+        }
+      ]
+    }
+  ]
+}

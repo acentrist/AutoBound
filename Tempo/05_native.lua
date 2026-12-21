@@ -19,6 +19,23 @@ end
 local function selectLevel(b,api,rate,fields)
    local before=api.level(b)
    if before==rate then return "existing"end
+   local flag,selector
+   for _,key in ipairs(fields)do
+      if key=="battleFastForward"then flag=key end
+      if key=="battleFastForwardLevel"then selector=key end
+   end
+   -- This private object can require both the Boolean and the numeric
+   -- level. Save the raw values, including nil, until the end of combat.
+   if flag and selector then
+      local oldFlag,oldLevel=rawget(b,flag),rawget(b,selector)
+      rawset(b,flag,rate>1);rawset(b,selector,rate)
+      local function release()
+         rawset(b,flag,oldFlag);rawset(b,selector,oldLevel)
+      end
+      local ok,level=pcall(api.level,b)
+      if ok and level==rate then return "both",release end
+      release()
+   end
    for _,key in ipairs(fields)do
       if b[key]==nil or type(b[key])=="number"then
          local old=rawget(b,key)
@@ -91,6 +108,7 @@ function Tempo.observeSpeed(set,b,t)
    end)
    return function()
       rawset(b,"update",ownUpdate)
+      if v.selection=="both"then prior()end
       for _,key in ipairs(v.fields)do
          if v.selection==key then rawset(b,key,prior)end
       end

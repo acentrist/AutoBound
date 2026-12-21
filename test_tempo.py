@@ -18,9 +18,13 @@ LIBRARY = Path(os.getenv("AUTOBOUND_LUA", lua.LIBRARY))
 class ClockChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        path = next((HERE / "output/stage1-27477013").glob("tactics-*/raw/results.jsonl.gz"))
+        path = next(
+            (HERE / "output/stage1-27477013").glob("tactics-*/raw/results.jsonl.gz")
+        )
         with gzip.open(path, "rt", encoding="utf-8") as stream:
-            data = next(x["data"] for x in map(json.loads, stream) if x["name"] == "spread")
+            data = next(
+                x["data"] for x in map(json.loads, stream) if x["name"] == "spread"
+            )
         # Substitute only instrumentation fields missing from this earlier trial.
         q = dict(data["stages"][0], seed=217, randomCalls=1234)
         start = dict(
@@ -29,7 +33,13 @@ class ClockChecks(unittest.TestCase):
             **{k: data[k] for k in ("map", "gear", "supply", "held")},
         )
         cls.base = {
-            "speed": {"selected": 1, "selection": "unchanged", "steps": 1, "inner": 0, "multiplier": 1},
+            "speed": {
+                "selected": 1,
+                "selection": "unchanged",
+                "steps": 1,
+                "inner": 0,
+                "multiplier": 1,
+            },
             "start": start,
             "mode": "get",
             "rate": 1,
@@ -49,7 +59,11 @@ class ClockChecks(unittest.TestCase):
             "battle_limit": 30000,
         }
         self.assertEqual(tempo.schedule(files)[3], ("step", 7.5))
+        self.assertEqual(
+            tempo.schedule(dict(files, spec="get:1,get:1,get:1,jit:1"))[-1], ("jit", 1)
+        )
         for spec in (
+            "get:1,get:1,jit:1",
             "get:1",
             "step:1,get:1",
             "get:1,get:1,profile:3",
@@ -82,8 +96,23 @@ class ClockChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "fixture"):
             tempo.validate(r, ("get", 1), 581, 32000)
 
+    def test_compiler_state_is_reversible(self):
+        r = copy.deepcopy(self.base)
+        r.update(mode="jit", compiler={"before": False, "during": True, "after": False})
+        tempo.validate(r, ("jit", 1), 581, 32000)
+        with self.assertRaisesRegex(ValueError, "Invalid speed"):
+            tempo.parse_speed("jit:3")
+        r["compiler"]["after"] = True
+        with self.assertRaisesRegex(ValueError, "Compiler state"):
+            tempo.validate(r, ("jit", 1), 581, 32000)
+
     def test_sprint_excluded_and_wins_have_a_clock_invariant(self):
-        files = {"study": "sprint", "spec": "hammer:947:1000", "clock": "get:8", "Sprint/clock.lua": "present"}
+        files = {
+            "study": "sprint",
+            "spec": "hammer:947:1000",
+            "clock": "get:8",
+            "Sprint/clock.lua": "present",
+        }
         self.assertEqual(sprint.settings(files)[1], ("get", 8))
         for change in (
             {"spec": "hammer:947:1001"},
@@ -93,7 +122,12 @@ class ClockChecks(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 sprint.settings({**files, **change})
-        r = {"timing": {}, "event": {"duration": 9.5, "victory": True}, "ticks": 600, "wave": 1}
+        r = {
+            "timing": {},
+            "event": {"duration": 9.5, "victory": True},
+            "ticks": 600,
+            "wave": 1,
+        }
         fixed_clock(r)
         with self.assertRaisesRegex(ValueError, "clock drift"):
             fixed_clock({**r, "ticks": 200})
@@ -162,7 +196,11 @@ class ClockRuntime(unittest.TestCase):
 
     def test_only_rescale_battle_and_restore_both_getters(self):
         src = (HERE / "Lab/61_damage_order.lua").read_text(encoding="utf-8")
-        guard = src[src.index("local function substituted") : src.index("local function argLabel")]
+        guard = src[
+            src.index("local function substituted") : src.index(
+                "local function argLabel"
+            )
+        ]
         clock = (HERE / "Tempo/00_rates.lua").read_text(encoding="utf-8")
         with lua.Lua(LIBRARY) as vm:
             vm.execute(
@@ -197,6 +235,20 @@ class ClockRuntime(unittest.TestCase):
             restored()
             assert(not pcall(Tempo.timed,s,"get",2,function() error("cancelled")end))
             restored()
+            local before=jit.status()
+            for _,enabled in ipairs({false,true})do
+               if enabled then jit.on()else jit.off()end
+               local c=Tempo.timed(s,"jit",1,fight)
+               assert(c.compiler.before==enabled and c.compiler.during and c.compiler.after==enabled)
+               assert(jit.status()==enabled and c.battle.m==1 and c.battle.private==1)
+               restored()
+               local ok,msg=pcall(Tempo.timed,s,"jit",1,function()
+                  assert(jit.status());error("cancelled")
+               end)
+               assert(not ok and msg:find("cancelled") and jit.status()==enabled)
+               restored()
+            end
+            if before then jit.on()else jit.off()end
             """
             )
 

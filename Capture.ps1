@@ -8,8 +8,8 @@ param(
     [string]$Previous,
     [switch]$WithMechanics,
     [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo','sprint','openingcase','relaycase','atlas','effects','counterplay')][string]$Study,
-    [ValidatePattern('^(?:get|step|native):[0-9]+(?:\.[0-9]+)?$')][string]$BattleClock,
-    [ValidatePattern('^(?:(?:get|step|native|profile):[0-9]+(?:\.[0-9]+)?)(?:,(?:get|step|native|profile):[0-9]+(?:\.[0-9]+)?)*$')]
+    [ValidatePattern('^(?:get|step|native|jit):[0-9]+(?:\.[0-9]+)?$')][string]$BattleClock,
+    [ValidatePattern('^(?:(?:get|step|native|profile|jit):[0-9]+(?:\.[0-9]+)?)(?:,(?:get|step|native|profile|jit):[0-9]+(?:\.[0-9]+)?)*$')]
     [string]$TempoSpec = 'get:1,get:1,native:2,native:3,get:3,get:8,step:3,step:8,step:12,profile:1',
     [ValidateRange(1,1000)][int]$TempoWave = 581,
     [ValidatePattern('^[a-z][a-z0-9]*:[0-9]{1,9}:[0-9]{1,4}(,[a-z][a-z0-9]*:[0-9]{1,9}:[0-9]{1,4})*$')]

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "study": "sprint",
+  "build": "27477013",
+  "revision": "2a9273e984b8613f347972908a22a367cb13a12d",
+  "game": {
+    "catalog_sha256": "d0c2e5cae94daf8caa8e60f54bfe2d21ee413028c4f64a6c18c9344749dfb180",
+    "hotfix": 0,
+    "love": "11.5",
+    "luajit": "LuaJIT 2.1.1700008891",
+    "schema": 2,
+    "stage": 1,
+    "version": "1.0.5"
+  },
+  "program": "e9a8e0d5cac45f2bc9ebec397b4317735a021df9ed4b86ee3428bb23e38aec9b",
+  "stream": "56ccd86d64396fc982394999ba3cf4de32ecdde8c4316e30dac89f329eece6cd",
+  "experimental": true,
+  "eligible_for_clear": false,
+  "cfg": {
+    "policy": "hammer",
+    "label": 947,
+    "waves": 25
+  },
+  "clock": "native:3",
+  "waves": 25,
+  "wins": 25,
+  "hp": 7,
+  "first_hit": null,
+  "terminal": false,
+  "checks": 13908,
+  "native_levels_match": true,
+  "getter_reads": 24382,
+  "inner_updates": 24114,
+  "throughput": {
+    "elapsed_s": 10.202,
+    "battle_s": 386.048,
+    "combat_wall_s": 9.663,
+    "spin_wall_s": 0.311,
+    "other_wall_s": 0.228,
+    "combat_pct": 94.715,
+    "total_x": 37.839,
+    "combat_x": 39.951,
+    "ticks_per_second": 859.6,
+    "required_ticks_per_second": 2500.8,
+    "target_x": 100
+  }
+}

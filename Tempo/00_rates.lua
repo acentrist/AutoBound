@@ -48,7 +48,18 @@ function Tempo.timed(s,mode,rate,trial)
       assert(t.battle.t==t.ticks,"Unexpected clock path")
       return t
    end
+   local enabled=jit.status()
+   if mode=="jit"then
+      assert(rate==1,"JIT trials use the reference time step")
+      jit.on()
+      t.compiler={before=enabled,during=jit.status()}
+   end
    local ok,result=pcall(substituted,install,run)
+   if mode=="jit"then
+      if not enabled then jit.off()end
+      t.compiler.after=jit.status()
+      assert(t.compiler.during and enabled==t.compiler.after,"Failed to restore compiler state")
+   end
    if restore then restore()end
    if not ok then error(result)end
    return result
