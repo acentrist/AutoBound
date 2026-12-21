@@ -25,17 +25,34 @@ function W.door()
    local b=W.b
    local m=b.awakeningModal
    if not m or not m.doors then return W.wait("door reveal")end
-   local offer=b.endless.doorOffer
-   local source=offer and offer.doors
-   if type(source)~="table"or #source==0 then return W.wait("door cards")end
-   local cards={}
-   for i,d in ipairs(source)do cards[i]={body=d.body,gear=d.gear,reward=d.reward,locked=not not d.locked}end
+   local function read()
+      local offer=b.endless.doorOffer
+      local cards={}
+      for i,d in ipairs(offer and offer.doors or {})do
+         cards[i]={body=d.body,gear=d.gear,reward=d.reward,locked=not not d.locked}
+      end
+      return cards
+   end
+   local cards=read()
+   if #cards~=3 then return W.wait("door cards")end
+   local depth,gold,essence=b.endless.doorDepth,coins,jungsu
+   assert(depth==W.closed/10-3 and m.depth==depth,"Door depth changed")
    local f=W.field()
-   local pos=F.door(cards,W.closed,f.units)
+   local inventory=W.inventory()
+   local pos,complete,late=F.door(cards,W.closed,f.units,inventory)
+   local reward=cards[pos].reward
+   local details={cards=cards,pos=pos,held=inventory,complete=complete,late=late,depth=depth,gold=gold,essence=essence}
    local p=W.button(m,"rects cardRects doorRects",pos)
-   return button("door",p,"door",{cards=cards,pos=pos},function()
-      if not b.endless.doorDepth then return {reward=cards[pos].reward}end
-   end,function()return b.awakeningModal==m and b.endless.doorOffer==offer end)
+   return button("door",p,"door",details,function()
+      if b.endless.doorDepth then return end
+      if reward=="gold"and coins~=gold+900+300*depth then return end
+      if reward=="essence"and jungsu~=essence+6+2*depth then return end
+      if reward=="core"and not (ui._coreSelect and ui._coreSelect.active)then return end
+      return {reward=reward,gold=coins,essence=jungsu,hand=reward=="core"}
+   end,function()
+      return b.awakeningModal==m and W.json(read())==W.json(cards)and depth==b.endless.doorDepth
+          and held(inventory)and gold==coins and essence==jungsu
+   end)
 end
 local function swap(r,h,active)
    local old=r.old

@@ -144,8 +144,21 @@ class Receipts(unittest.TestCase):
                 confirm("intake", info, dict(ack, **change))
 
     def test_locked_or_wrong_door(self):
-        info = dict(cards=[dict(reward="gold"), dict(reward="core", locked=True), dict(reward="fate")], pos=1)
-        confirm("door", info, dict(reward="gold"))
+        info = dict(cards=[dict(reward="gold"), dict(reward="core", locked=True), dict(reward="fate")], pos=1,
+                    depth=1, gold=91, essence=12, late=False, complete=False, held=["15", "26"])
+        receipt = dict(reward="gold", gold=1291, essence=12, hand=False)
+        confirm("door", info, receipt)
         for pos, reward in [(2, "core"), (3, "fate"), (1, "essence"), (0, "gold")]:
             with self.assertRaises(ValueError):
-                confirm("door", dict(info, pos=pos), dict(reward=reward))
+                confirm("door", dict(info, pos=pos), dict(receipt, reward=reward))
+        for change in [dict(gold=1290), dict(essence=13), dict(hand=True)]:
+            with self.assertRaises(ValueError):
+                confirm("door", info, dict(receipt, **change))
+        info["cards"][1]["locked"] = False
+        with self.assertRaisesRegex(ValueError, "priority"):
+            confirm("door", info, receipt)
+        confirm("door", dict(info, pos=2), dict(receipt, reward="core", hand=True, gold=91))
+        full = dict(info, held="26 15 07 04 12 22 19 27".split(), complete=True)
+        confirm("door", full, receipt)
+        full["cards"][0]["reward"] = "essence"
+        confirm("door", full, dict(receipt, reward="essence", gold=91, essence=20))

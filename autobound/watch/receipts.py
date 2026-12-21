@@ -38,7 +38,7 @@ def verify(events, result, options):
     manual = ManualCores()
     started = guarded = done = False
     closed = actions = num = frame = at = 0
-    pending = battle = None
+    pending = battle = last_door = None
     minimum = None
     speed = None
     spin = merge = stone = hp = fighters = None
@@ -99,6 +99,9 @@ def verify(events, result, options):
                         and not merge and not stone, "Unexpected battle")
                 battle = receipt["wave"]
                 fighters = receipt["fighters"]
+            elif name == "door":
+                require(closed == 30 + 10 * info["depth"] and last_door != closed, "Unexpected door wave")
+                last_door = closed
             elif name in ("shop_buy", "shop_reroll"):
                 shop_spent += info["cost"]
             elif name == "stone":

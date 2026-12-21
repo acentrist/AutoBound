@@ -98,6 +98,18 @@ function F.shop(v,units,c)
 end
 
 local reward={core=1,gold=2,essence=3,fate=4}
+local supplied={gold=1,essence=2,core=3,fate=4}
+local function rewards(held)
+   local seen,n={},0
+   for _,k in ipairs(held or {})do
+      known(k)
+      assert(not seen[k],"Duplicate core at door")
+      seen[k]=true
+      if M.cores[k]=="target"then n=n+1 end
+   end
+   assert(not held or #held<=8,"Unexpected core capacity")
+   return n==#M.offers.targets and supplied or reward
+end
 local function late(wave,units)
    if wave<150 then return false end
    local n,dual,leader=0,0,0
@@ -118,10 +130,11 @@ local function better(a,b,low,ready)
    if a.key~=b.key then return a.key<b.key end
    return a.pos<b.pos
 end
-function F.door(cards,wave,units)
+function F.door(cards,wave,units,held)
    local options,low={},math.huge
+   local order=rewards(held)
    for i,x in ipairs(cards)do
-      local rank=assert(reward[x.reward],"Unknown door reward")
+      local rank=assert(order[x.reward],"Unknown door reward")
       local a,b=assert(M.hosts[x.body],"Unknown host"),assert(M.hosts[x.gear],"Unknown host")
       if not x.locked and x.reward~="fate"then
          local hp,atk=a.hp,a.atk
@@ -134,7 +147,7 @@ function F.door(cards,wave,units)
    for _,x in ipairs(options)do
       if not best or better(x,best,low,ready)then best=x end
    end
-   return assert(best,"No unlocked non-Fate door").pos
+   return assert(best,"No unlocked non-Fate door").pos,order==supplied,ready
 end
 
 -- When more than one quest has completed, prioritize the grade needed now.

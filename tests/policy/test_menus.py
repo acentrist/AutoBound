@@ -381,9 +381,10 @@ class Decisions(unittest.TestCase):
         function checkAction(e)
            local p=e.proposal
            if e.kind=="door"then
-              local i=F.door(p.cards,e.wave-1,{})
-              assert(p.cards[i].reward==p.cards[p.pos].reward)
-              return "true"
+              local i,complete=F.door(p.cards,e.wave-1,{},e.held)
+              local same=p.cards[i].reward==p.cards[p.pos].reward
+              assert(same or complete and p.cards[p.pos].reward=="core")
+              return same and "true"or "false"
            end
            local a
            if e.kind:match("^core_")then a=F.core(p.input)
@@ -407,11 +408,15 @@ class Decisions(unittest.TestCase):
         """)
         results = Counter()
         saved, windows = 0, set()
+        held = []
+        alternatives = Counter()
         folder = OUTPUT / "stage1-27477013/experiments/practice-27477013-abf136dc33c5"
         with gzip.open(folder / "raw/mods/practice.jsonl.gz", "rt", encoding="utf8") as stream:
             for line in stream:
                 event = json.loads(line)
                 x = event["data"]
+                if event["kind"] == "accepted" and x["kind"] in ("core_select", "core_skip"):
+                    held = x["receipt"]["held"]
                 if event["kind"] == "request" and x["kind"] in (
                     "core_select", "core_skip", "core_defer", "core_reroll", "shop_buy", "shop_reroll", "door"
                 ):
@@ -419,15 +424,20 @@ class Decisions(unittest.TestCase):
                         # Old journal did not save the full door context. Check early rewards only.
                         if x["wave"] > 150:
                             continue
+                        x["held"] = held
                     same = self.vm.read_json("checkAction", x)
                     results[x["kind"].split("_")[0], same] += 1
+                    if not same and x["kind"] == "door":
+                        options = {k["reward"] for k in x["proposal"]["cards"]}
+                        alternatives["gold" if "gold" in options else "essence"] += 1
                     if not same and x["kind"] == "core_reroll":
                         saved += x["proposal"]["input"]["price"]
                         windows.add(x["wave"])
         self.assertEqual((saved, len(windows)), (280, 21))
         self.assertEqual(results, {("core", True): 54, ("core", False): 112,
                                    ("shop", True): 78, ("shop", False): 75,
-                                   ("door", True): 11})
+                                   ("door", True): 3, ("door", False): 8})
+        self.assertEqual(alternatives, {"gold": 6, "essence": 2})
 
     def test_all_possible_first_core_hands(self):
         # Contract is already held. All ordinary three-card subsets and permutations.
@@ -531,5 +541,10 @@ class Decisions(unittest.TestCase):
         local a,b,d={body="frost",gear="royal",reward="core"},{body="sand",gear="blood",reward="gold"},
             {body="sand",gear="blood",reward="fate"}
         assert(F.door({a,b,d},150,{})==1 and F.door({a,b,d},150,units)==2)
+        local held=M.offers.targets
+        assert(F.door({a,b,d},140,{},held)==2 and F.door({b,a,d},140,{},held)==1)
+        a.body="sand";a.gear="blood";b.body="frost";b.gear="royal"
+        assert(F.door({a,b,d},150,units,held)==1)
+        assert(not pcall(F.door,{a},140,{},{"26","26"}))
         assert(not pcall(F.door,{d},150,units))
         """)

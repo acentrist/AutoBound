@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from autobound.core.records import require
+from autobound.mechanics.rules import depth
+from autobound.policy.menus import TARGETS
 
 
 def number(value):
@@ -18,6 +20,26 @@ def card(intent):
     choice = intent["cards"][pos-1]
     require(not choice.get("locked"), "Locked card")
     return choice
+
+
+def door(info, receipt):
+    selected = card(info)
+    key = selected["reward"]
+    require(key == receipt["reward"] and key in ("gold", "essence", "core"), "Unexpected door")
+    require(number(info["depth"]) and info["depth"] > 0, "Invalid door depth")
+    award = depth(info["depth"])
+    held = info["held"]
+    complete = set(held) == set(TARGETS)
+    require(len(held) == len(set(held)) <= 8 and complete is info["complete"], "Door inventory changed")
+    require(type(info["late"]) is bool and (not info["late"] or info["depth"] >= 12), "Early late door")
+    if not info["late"]:
+        priority = ("gold", "essence", "core") if complete else ("core", "gold", "essence")
+        eligible = {x["reward"] for x in info["cards"] if not x.get("locked")}
+        require(key == next(k for k in priority if k in eligible), "Door reward priority")
+    for currency in ("gold", "essence"):
+        require(number(info[currency]) and receipt[currency] == info[currency] + (award[key] if key == currency else 0),
+                "Wrong door payment")
+    require(receipt["hand"] is (key == "core"), "Unobserved bonus hand")
 
 
 def core(name, info, receipt):
@@ -154,8 +176,7 @@ def confirm(name, info, receipt):
         if name == "shop_buy":
             require(receipt["id"] == info["id"] and receipt["level"] == info["level"]+1, "Wrong purchase")
     elif name == "door":
-        chosen = card(info)
-        require(receipt["reward"] == chosen["reward"] != "fate", "Unexpected door")
+        door(info, receipt)
     elif name == "stone":
         require(receipt["id"] == info["id"] and receipt["credits"] == info["credits"]+1, "Missing Stone credit")
     elif name == "hire_open":

@@ -15,7 +15,7 @@ A given observation and set of enabled actions give one choice. This is a determ
 | Imprint | Keep the role priorities and the opening solver's requested replacement. When multiple held marks have no priority, evaluate the recipient after each legal replacement. Resolve equal estimates by removing the lowest level and then the first ID. |
 | Shop | Preserve missing slots for items 01, 32, 48 and 51. Use current costs, ownership and upgrade caps. Keep cash for early core offers unless a protective purchase takes priority. Delay Burning Heart until after W100 with four followers, at least four dual archers, Overlord 3 or better and no pressure. Exit when all eight slots are fully upgraded. |
 | Multiple completed Stones | Order by opportunities at the required grade. Favor Advanced for Blind, Legendary for Earthquake and Prism for the primary carries and Overlord. Count the choices offered by Omen and the multiple summons of Twin and Constellation separately. Use grade quality, promotion rank and ID to break ties. These counts rank opportunities and do not estimate the chance of at least one exact class. |
-| Door | Prefer core, Gold and Essence in the opening. Exclude Fate. From W150 with the complete line, minimize HP divided by the sum of attack and the lowest eligible attack. Count distinct host effects once. Break equal host costs by reward and ordered host IDs. |
+| Door | Prefer Core, Gold and Essence while collecting cores. Once all eight targets are equipped, order the rewards Gold, Essence and Core. Exclude Fate. From W150 with the complete line, minimize HP divided by the sum of attack and the lowest eligible attack. Count distinct host effects once. Break equal host costs by the current reward order and then ordered host IDs. |
 | Equal options | Use stable IDs and retain the original physical card index. Unsupported items, unknown effects, incompatible machines and missing legal doors fail the policy check. |
 
 The [Stone export](../autobound/policy/menus.py) uses basis points. Special Stone 10 has 8,500 ordinary points plus a separate 1,500 special points. Normalizing the five ordinary entries to 100% would overstate each of them.
@@ -25,6 +25,12 @@ The [Stone export](../autobound/policy/menus.py) uses basis points. Special Ston
 The [replacement decision](../lua/policy/Menus/14_imprints.lua) preserves the existing choice of donor, recipient and conversion versus replacement. A matching mark levels up or converts automatically at level five. On a full hand, the explicit priority list wins. Only when several marks fall outside that list do we need a tie breaker. From W151, discard unranked Poison or Ruin first. Compare the remaining possible results with the [recipient estimate](../lua/policy/Roster/20_field.lua) for that wave, equipment and class. This costs at most five evaluations.
 
 Of the 2,433 W151 practice intakes, 14 replaced a mark. On those recorded offers, two replacements would change. At W29, discard Self Destruct 1 to retain Brace 5 for the archer. At W32, discard Pierce 2 to retain Chain 2 on Seraph. Both changes keep the same immediate level gain. These are independent comparisons against the original hands. W33 would see a changed hand in a new run. Reversing the two candidate slots gives the same answer for all 496 pairs of the 32 marks distinct from Blind, across five level assignments both before and after W150.
+
+### Door receipts
+
+Core rewards offer one extra hand through depth four and two from depth five. Every hand would be skipped with the full set of eight targets. For the 11 doors before W150 in the [practice journal](Practice.md), the updated rule chooses six Gold and two Essence alternatives to Core. The other three choices agree. This compares the recorded offers with the earlier inventory. It does not hold future draws or the enemy hosts fixed. The original journal lacks the full roster at the W150 door, so that observation is excluded.
+
+After a selection, check the new offer or the actual currency. At depth `d`, Gold increases by `900 + 300 × d` or Essence increases by `6 + 2 × d`. A closed panel alone cannot confirm a reward. See the [door measurements](Mechanics.md) for the extra ordinary hand when the countdown reaches zero.
 
 ### Omen choices
 
