@@ -2,7 +2,7 @@
 
 **1 continuous W1000 clear. 1 won each of the first 1,000 waves without losing base HP.**
 
-The archives contain 59 starts and 4,588 completed battles on Steam build 27477013. 24 starts targeted W1000 or later. 0 attempts ended unresolved. Short reference checks, exploratory changes and repeated draw labels are included. These counts describe the archive and do not estimate a new player's odds.
+The archives contain 69 starts and 6,098 completed battles on Steam build 27477013. 24 starts targeted W1000 or later. 0 attempts ended unresolved. Short reference checks, exploratory changes and repeated draw labels are included. These counts describe the archive and do not estimate a new player's odds.
 
 Each attempt starts at W1 with an empty Stage 1 roster, map seed 44, full synthetic research, 550 Gold, 2 Essence, 7 base HP, Merc Contract and two free core redraws. A private fixed-step driver calls the installed game’s handlers. Saves, achievements and score reporting stay outside the experiment. The simulator does not establish a Steam score.
 
@@ -167,6 +167,7 @@ The W25 column counts 25 consecutive wins with no base loss. Eligibility require
 
 | Archive | Policy | Goal | Starts | W25 | Hammer | Seraph | Prism D | Eligible | Recruit | Gate >50% | Best wave | Clears | Perfect |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 159ef7c7d772 | vanguardpivot | 151 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 0 | 151 | 0 | 0 |
 | 318c59e4265e | seekabsorb | 151 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 147 | 0 | 0 |
 | 318c59e4265e | seekkeep | 151 | 2 | 2 | 2 | 2 | 1 | 1 | 1 | 0 | 151 | 0 | 0 |
 | 5d68d7cc09b9 | vanguardpivot | 25 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 25 | 0 | 0 |
@@ -186,6 +187,22 @@ The W25 column counts 25 consecutive wins with no base loss. Eligibility require
 | ef6462a29368 | verify | 25 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 | 0 |
 | f825321976b8 | hammer | 151 | 10 | 5 | 5 | 5 | 2 | 2 | 2 | 0 | 151 | 0 | 0 |
 | f825321976b8 | seek | 151 | 10 | 6 | 8 | 7 | 4 | 4 | 4 | 0 | 151 | 0 | 0 |
+
+## Vanguard and Pivot on new draws
+
+Ten previously unused labels test a single combined policy on Nudge. The pilot and earlier opening labels are outside this panel. The overlap with the late priority change is only W151. Count all started runs, including unresolved ones. The W columns require an uninterrupted chain of wins with zero base loss through that wave.
+
+Archive expedition-27477013-159ef7c7d772. See the [protocol](../../../Evaluation.md).
+
+| Policy | Started | Not started | Defeats | Unresolved | Survived | W10 | W25 | W50 | W100 | W150 | W151 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| vanguardpivot | 10 | 0 | 0 | 0 | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
+
+| Policy | Hammer by W20 | Phantom | Seraph | Prism D | Eligible | Recruit | Replacement | Perfect if eligible |
+|---|---|---|---|---|---|---|---|---|
+| vanguardpivot | 9 | 10 | 10 | 10 | 10 | 10 | 9 | 10/10 |
+
+The conditional column counts perfect W151 runs among starts that reached the transfer condition. The sample is small. Early Hammer access also depends on surviving to a hand, so comparisons by acquisition time alone cannot establish its effect.
 
 ## Frozen opening evaluation
 
@@ -211,6 +228,7 @@ Read across from clean W151 starts to those with at least one recruit. The two f
 
 | Policy | Started | Clean | Clean + recruit | Four followers | 4+ archers with both | Both at W151 | Waiting waves | Capped intakes |
 |---|---|---|---|---|---|---|---|---|
+| vanguardpivot | 10 | 10 | 10 | 9 | 9 | 9 | 0 | 0 |
 | hammer | 10 | 5 | 2 | 2 | 2 | 2 | 305 | 6 |
 | seek | 10 | 5 | 4 | 4 | 4 | 4 | 115 | 0 |
 

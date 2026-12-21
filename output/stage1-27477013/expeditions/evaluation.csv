@@ -1,4 +1,14 @@
 attempt,label,policy,status,last,first_hp_drop,first_bad,bad_type,hammer_at_failure,survived,clean,hammer,W09,A09,prism_D,eligible,recruit,replacement_at_cap,first_recruit,end_followers,end_dual_archers,wait_for_earthquake,stun_capped,joint_151,first_gap,battle_seconds,combat_wall_seconds
+expedition-27477013-159ef7c7d772/1,5201,vanguardpivot,horizon,151,,,,False,True,True,5,9,15,39,39,39,42,39,4,4,0,0,True,,2408.788,129.913
+expedition-27477013-159ef7c7d772/2,5202,vanguardpivot,horizon,151,,,,False,True,True,16,19,65,69,83,69,82,69,4,5,32,0,True,,2734.1,161.974
+expedition-27477013-159ef7c7d772/3,5203,vanguardpivot,horizon,151,,,,False,True,True,12,20,28,63,64,63,,63,3,3,0,0,False,four followers,2780.824,141.918
+expedition-27477013-159ef7c7d772/4,5204,vanguardpivot,horizon,151,,,,False,True,True,17,18,30,78,78,78,135,78,4,5,0,0,True,,2774.887,155.45
+expedition-27477013-159ef7c7d772/5,5205,vanguardpivot,horizon,151,,,,False,True,True,5,16,22,36,38,36,79,36,4,5,0,0,True,,2107.654,118.034
+expedition-27477013-159ef7c7d772/6,5206,vanguardpivot,horizon,151,,,,False,True,True,8,15,17,54,54,54,133,54,4,4,0,0,True,,2414.916,141.484
+expedition-27477013-159ef7c7d772/7,5207,vanguardpivot,horizon,151,,,,False,True,True,33,37,49,53,59,53,88,53,4,5,0,0,True,,3031.703,178.766
+expedition-27477013-159ef7c7d772/8,5208,vanguardpivot,horizon,151,,,,False,True,True,5,6,15,34,34,34,52,34,4,6,0,0,True,,2421.819,142.852
+expedition-27477013-159ef7c7d772/9,5209,vanguardpivot,horizon,151,,,,False,True,True,15,24,34,61,62,61,80,61,4,5,0,0,True,,2712.44,156.719
+expedition-27477013-159ef7c7d772/10,5210,vanguardpivot,horizon,151,,,,False,True,True,5,21,41,46,55,46,59,46,4,5,9,0,True,,2704.903,153.756
 expedition-27477013-f825321976b8/1,3109,hammer,horizon,151,,,,False,True,True,5,11,25,,,,,,0,3,122,0,False,Overlord,2830.905,127.298
 expedition-27477013-f825321976b8/4,3221,hammer,defeat,19,17,17,ordinary,False,False,False,,,,,,,,,0,0,0,0,False,loss or damage,287.438,7.492
 expedition-27477013-f825321976b8/5,3343,hammer,horizon,151,,,,False,True,True,5,16,33,111,111,111,113,111,4,4,72,0,True,,2409.152,132.106

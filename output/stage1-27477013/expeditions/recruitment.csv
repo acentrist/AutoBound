@@ -1,4 +1,14 @@
 attempt,policy,label,goal,through,perfect_151,joint_151,first_gap,battle_seconds,combat_wall_seconds,first_four_followers,first_joint_formation,first_problem,seraph,first_D_order,overlord,first_recruit,four_archers_with_earthquake,four_archers_with_both,end_dual_archers,end_followers,wait_for_earthquake,longest_wait,switches_before_recruit,stun_spent,stun_to_archer,stun_new_archer,stun_to_seraph,stun_capped
+expedition-27477013-159ef7c7d772/1,vanguardpivot,5201,151,151,True,True,,2408.788,129.913,41,45,,15,24,39,39,45,45,4,4,0,0,2,2,2,2,0,0
+expedition-27477013-159ef7c7d772/2,vanguardpivot,5202,151,151,True,True,,2734.1,161.974,81,81,,65,66,69,69,56,56,5,4,32,32,4,7,5,5,0,0
+expedition-27477013-159ef7c7d772/3,vanguardpivot,5203,151,151,True,False,four followers,2780.824,141.918,,,,28,28,63,63,,,3,3,0,0,2,2,0,0,0,0
+expedition-27477013-159ef7c7d772/4,vanguardpivot,5204,151,151,True,True,,2774.887,155.45,133,133,,30,40,78,78,124,124,5,4,0,0,2,1,1,1,0,0
+expedition-27477013-159ef7c7d772/5,vanguardpivot,5205,151,151,True,True,,2107.654,118.034,78,78,,22,29,36,36,74,74,5,4,0,0,2,2,0,0,0,0
+expedition-27477013-159ef7c7d772/6,vanguardpivot,5206,151,151,True,True,,2414.916,141.484,132,132,,17,38,54,54,121,121,4,4,0,0,2,1,0,0,0,0
+expedition-27477013-159ef7c7d772/7,vanguardpivot,5207,151,151,True,True,,3031.703,178.766,87,87,,49,26,53,53,78,78,5,4,0,0,2,1,1,1,0,0
+expedition-27477013-159ef7c7d772/8,vanguardpivot,5208,151,151,True,True,,2421.819,142.852,51,51,,15,27,34,34,45,45,6,4,0,0,2,1,1,1,0,0
+expedition-27477013-159ef7c7d772/9,vanguardpivot,5209,151,151,True,True,,2712.44,156.719,79,79,,34,35,61,61,75,75,5,4,0,0,2,3,1,1,0,0
+expedition-27477013-159ef7c7d772/10,vanguardpivot,5210,151,151,True,True,,2704.903,153.756,58,58,,41,41,46,46,50,50,5,4,9,9,3,4,1,1,0,0
 expedition-27477013-318c59e4265e/1,seekkeep,3109,151,151,True,True,,2350.49,133.318,118,118,,12,118,76,76,117,117,5,4,50,50,2,2,1,1,0,0
 expedition-27477013-318c59e4265e/2,seekkeep,3109,151,147,False,False,loss or damage,2103.442,93.173,,,146,25,,,,,,0,0,121,121,2,7,0,0,7,2
 expedition-27477013-318c59e4265e/3,seekabsorb,3109,151,147,False,False,loss or damage,2103.442,92.592,,,146,25,,,,,,0,0,121,121,2,7,0,0,7,2

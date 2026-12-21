@@ -58,6 +58,12 @@ The [combined schedule](vanguardpivot.json) fixes ten new labels 5201–5210 in 
 
 The policy uses Vanguard during the opening, then Pivot for recruiting and control. From W151 it gives Poison and Ruin no preference on a full imprint hand. A vacancy or duplicate still follows the game's automatic rule. The policy never buys a spin specifically to remove these imprints. The study tests the whole policy. Only one wave uses the late priority change. Any later performance claim requires a longer run.
 
+### Result on the ten new draws
+
+All ten [starts](output/stage1-27477013/expeditions/expedition-27477013-159ef7c7d772/report.json) won all 151 battles at 7 base HP, including W10, W15, W20 and W25. There were no missing or unresolved starts. All 1,337,458 ledger checks passed. Independent Lua replay agreed across 1,510 waves, including 27,011 intakes, 416 promotions, 100 awakenings, 23 Omen offers and 30 hires. The panel uses synthetic full research and a fixed map. Ten starts support a follow-up on real draws and longer horizons. They cannot establish universal survival.
+
+Nine of ten also met the [formation criterion](output/stage1-27477013/expeditions/recruitment.csv) at W151. Those nine first satisfied both counts between W45 and W133, with a median of W79. Every start recruited at least once, between W34 and W78. On 5203 Seraph arrived at W28 and began recruiting at W63. The remaining 88 waves targeted Earthquake. At W151 Overlord was still at LV2, capping the line at three followers. Three archers had both marks. A later policy should revisit the recruit cap while the fourth control mark is pending. Keep this panel separate from any such change.
+
 ## Pivot allocation check
 
 The [Pivot schedule](pivot.json) uses a W165 development pilot on 1193 and 947, followed by the ten previously studied opening labels through W151. The comparison with Hammer is descriptive. The new runs share the old labels, build, Blast and preparation budget. They can diverge before any new rule applies.

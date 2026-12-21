@@ -1,4 +1,14 @@
 archive,run,label,policy,waves,observed,goal,perfect,first_problem,prior_warning,first_hit,spins,empty,members,blast,nudge,assisted_blanks,nudge_geometry,seal_open,seal_first,seal_any,alternative,unbacked,unbacked_empty,unmatched_spend,rare_reserve,overlap
+expedition-27477013-159ef7c7d772,1,5201,vanguardpivot,151,25,25,True,,,,80,44,248,0,25,3,9,23,20,23,0,0,0,0,1,0
+expedition-27477013-159ef7c7d772,2,5202,vanguardpivot,151,25,25,True,,,,88,48,151,0,25,5,9,23,21,23,0,0,0,0,0,0
+expedition-27477013-159ef7c7d772,3,5203,vanguardpivot,151,25,25,True,,,,86,50,196,0,25,4,6,0,0,0,0,0,0,0,0,0
+expedition-27477013-159ef7c7d772,4,5204,vanguardpivot,151,25,25,True,,,,84,51,106,0,25,6,7,20,20,20,0,0,0,0,0,0
+expedition-27477013-159ef7c7d772,5,5205,vanguardpivot,151,25,25,True,,,,74,38,290,0,25,3,7,23,21,23,0,0,0,0,0,0
+expedition-27477013-159ef7c7d772,6,5206,vanguardpivot,151,25,25,True,,,,90,42,186,0,25,6,9,23,20,23,1,0,0,0,0,0
+expedition-27477013-159ef7c7d772,7,5207,vanguardpivot,151,25,25,True,,,,82,42,74,0,25,9,12,17,16,16,0,0,0,0,0,0
+expedition-27477013-159ef7c7d772,8,5208,vanguardpivot,151,25,25,True,,,,86,35,250,0,25,6,13,23,20,23,1,0,0,0,0,0
+expedition-27477013-159ef7c7d772,9,5209,vanguardpivot,151,25,25,True,,,,70,35,229,0,25,6,11,23,16,23,0,0,0,0,0,0
+expedition-27477013-159ef7c7d772,10,5210,vanguardpivot,151,25,25,True,,,,70,34,333,0,25,1,5,16,5,17,0,0,0,0,0,0
 expedition-27477013-318c59e4265e,1,3109,seekkeep,151,25,25,True,,,,71,31,270,23,0,3,6,0,0,0,0,0,0,4,0,8
 expedition-27477013-318c59e4265e,2,3109,seekkeep,151,25,25,True,,,,75,36,230,24,0,3,8,2,2,3,0,0,0,7,2,7
 expedition-27477013-318c59e4265e,3,3109,seekabsorb,151,25,25,True,,,,75,36,230,24,0,3,8,2,2,3,0,0,0,7,2,7
