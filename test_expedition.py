@@ -20,6 +20,16 @@ def review(records, catalog):
 
 
 class FirstTrip(unittest.TestCase):
+    def test_clock_budget_accounts_for_noncombat_work(self):
+        row = {"ticks": 60000, "duration": 950, "combat": 75, "spin": 2}
+        stats = store.throughput(row, 80)
+        self.assertEqual(stats["other_wall_s"], 3)
+        self.assertEqual(stats["ticks_per_second"], 800)
+        self.assertEqual(stats["required_ticks_per_second"], round(60000 / 4.5, 1))
+        self.assertIsNone(store.throughput(row, 85)["required_ticks_per_second"])
+        with self.assertRaises(ValueError):
+            store.throughput(row, 74)
+
     @classmethod
     def setUpClass(cls):
         with tempfile.TemporaryDirectory() as work:

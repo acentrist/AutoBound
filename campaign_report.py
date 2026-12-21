@@ -261,6 +261,15 @@ def render(data, best):
                   f"{t['prepare']:.2f} s, combat {t['combat']:.2f} s for {t['ticks']:,} updates, settlement "
                   f"{t['settle']:.2f} s and wave output {(best['write'] or 0):.2f} s. "
                   "Lua memory is sampled at the end of each wave.", ""])
+    speed = store.throughput(t, best["elapsed"])
+    if speed:
+        lines.extend([f"Combat accounted for **{speed['combat_pct']:.2f}%** of this attempt. "
+                      f"The battle loop processed {speed['ticks_per_second']:,.0f} updates per wall second. "
+                      f"Even with all noncombat costs removed, these updates would yield {speed['combat_x']:.2f}×. "
+                      + (f"At the same step and unchanged noncombat costs, reaching 100× end to end would need "
+                         f"about {speed['required_ticks_per_second']:,.0f} battle updates per wall second."
+                         if speed['required_ticks_per_second'] else
+                         "Noncombat work alone already consumes the full time budget at 100×."), ""])
     lines.extend(table(["Waves","Wins","Base loss","Recruits","Follower share","Majority fights","Combat speed",
                         "Peak Lua MiB"],
                        [[f"{b['start']}–{b['end']}",b["win"],b["lost"],b["recruits"],

@@ -31,15 +31,32 @@ def fingerprint(files):
     return {relative: digest(HERE / relative) for relative in files}
 
 
-def summary(check, status):
+def throughput(t, elapsed, target=100):
+    """Keep host throughput separate from the game's own fast-forward multiplier."""
+    if not elapsed or not t["combat"] or not t["ticks"]:
+        return None
+    require(target > 0 and elapsed >= t["combat"] > 0 and t["duration"] >= 0, "Invalid clock budget")
+    other = elapsed - t["combat"]
+    room = t["duration"] / target - other
+    return dict(elapsed_s=round(elapsed,3), battle_s=round(t["duration"],3),
+                combat_wall_s=round(t["combat"],3), spin_wall_s=round(t["spin"],3),
+                other_wall_s=round(other-t["spin"],3), combat_pct=round(t["combat"]*100/elapsed,3),
+                total_x=round(t["duration"]/elapsed,3), combat_x=round(t["duration"]/t["combat"],3),
+                ticks_per_second=round(t["ticks"]/t["combat"],1),
+                required_ticks_per_second=round(t["ticks"]/room,1) if room>0 else None, target_x=target)
+
+
+def summary(check, status, elapsed):
     last = check.rows[-1] if check.rows else {}
+    t = dict(check.time, duration=check.totals["simulated"], ticks=check.totals["ticks"])
     return dict(run=check.index, policy=check.config["policy"], label=check.config["label"],
                 status=status, waves=len(check.rows), hp=last.get("hp"), first_hit=check.first_hit,
                 wins=check.totals["wins"], hero=last.get("phantom"), seraph=last.get("seraph"),
                 overlord=last.get("overlord"), followers=last.get("followers"),
                 effective_follower_pct=round(last.get("follower_share", 0) * 100, 2),
                 first_gate_majority=check.first.get("follower_gate"),
-                hammer=dict(check.stops), checks=check.c.report()["checks"], failed=check.c.report()["failed"])
+                hammer=dict(check.stops), checks=check.c.report()["checks"], failed=check.c.report()["failed"],
+                throughput=throughput(t,elapsed) if check.rows else None)
 
 
 def progress(folder):
@@ -48,6 +65,7 @@ def progress(folder):
     files = load(stage / "files.json")
     catalog = catalog_for(files)
     active, prev = None, None
+    last_at = 0
     rows = []
     for event in read_lines(stage / "mods/waves.jsonl", tail=True):
         kind, index, v = event["kind"], event["run"], event["value"]
@@ -61,17 +79,19 @@ def progress(folder):
             active.signal = v
         elif kind == "wave":
             active.wave(v)
+            last_at = event["at"]
         elif kind == "end":
             if not active:
                 require("error" in v, "Missing initialization")
                 rows.append(dict(run=index, status="unresolved", waves=0))
             else:
-                rows.append(summary(active, "unresolved" if "error" in v else "finished"))
+                rows.append(summary(active, "unresolved" if "error" in v else "finished",last_at))
             active, prev = None, None
+            last_at = 0
         elif kind != "partial":
             raise ValueError("Unknown record " + kind)
     if active:
-        rows.append(summary(active, "prefix"))
+        rows.append(summary(active, "prefix",last_at))
     return rows
 
 

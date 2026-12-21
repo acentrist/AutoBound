@@ -96,6 +96,8 @@ Total time inside this attempt was **0h 07m 01s**. The game reported 2h 32m 39s 
 
 599 accepted spins took 4.80 s. Other preparation took 1.06 s, combat 414.49 s for 576,231 updates, settlement 0.34 s and wave output 0.60 s. Lua memory is sampled at the end of each wave.
 
+Combat accounted for **98.38%** of this attempt. The battle loop processed 1,390 updates per wall second. Even with all noncombat costs removed, these updates would yield 22.10×. At the same step and unchanged noncombat costs, reaching 100× end to end would need about 6,798 battle updates per wall second.
+
 | Waves | Wins | Base loss | Recruits | Follower share | Majority fights | Combat speed | Peak Lua MiB |
 |---|---|---|---|---|---|---|---|
 | 1–50 | 48 | 5 | 0 | 0.0% | 0 | 36.7× | 84.8 |
