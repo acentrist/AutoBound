@@ -23,15 +23,40 @@ def line():
 
 
 class LongRun(unittest.TestCase):
+    def test_credit_witness_must_match_the_receipt_and_both_identities(self):
+        note = dict(slot=2, actor=1366, live=1366, tick=923, amount=5)
+        row = dict(entryIds=[1138,1323,1366], ticks=1055, creditActors=[note],
+                   credits=[dict(amount=5, owner=1323)])
+        ex.check_credit_actors(row, True)
+        with self.assertRaisesRegex(ValueError, "unexpected credit"):
+            ex.check_credit_actors(row, False)
+        for change in (dict(slot=0), dict(slot=3), dict(slot=True), dict(live=1323),
+                       dict(actor=1385, live=1385), dict(tick=0), dict(tick=1056), dict(amount=6)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                ex.check_credit_actors(dict(row, creditActors=[note | change]), True)
+        with self.assertRaisesRegex(ValueError, "count"):
+            ex.check_credit_actors(dict(row, creditActors={}), True)
+        ex.check_credit_actors(dict(row, credits={}, creditActors={}), True)
+        with self.assertRaisesRegex(ValueError, "Missing"):
+            ex.check_credit_actors({}, True)
+
     def test_isolation_and_limits(self):
         frozen = load(ex.HERE / "vanguardpivot.json")
         files = dict(frozen["files"], spec="endurance:6181:1450", study="expedition")
         with self.assertRaises(ValueError):
             launch.validate(files, frozen)
-        for filename in (*replay.LONG_POLICY, "Endurance/20_adapter.lua"):
+        for filename in (*replay.LONG_POLICY, "Endurance/20_adapter.lua", battle_clock.CREDIT_SOURCE):
             files[filename] = ex.digest(ex.HERE / filename)
         self.assertEqual(launch.validate(files, frozen), 1)
         self.assertTrue(battle_clock.control(files))
+        changed = dict(files)
+        changed[battle_clock.CREDIT_SOURCE] = "changed"
+        with self.assertRaisesRegex(ValueError, "credit observer"):
+            battle_clock.control(changed)
+        del changed[battle_clock.CREDIT_SOURCE]
+        self.assertTrue(battle_clock.control(changed))  # Legacy journals
+        with self.assertRaisesRegex(ValueError, "Endurance overlay"):
+            launch.validate(changed, frozen)
         for spec in ("endurance:1:0", "endurance:1:10000", "endurance:1:1350,hammer:73:50",
                      "vanguardpivot:12:1200", "endurance:1:65,vanguardpivot:2:23"):
             with self.subTest(spec=spec), self.assertRaises(ValueError):
@@ -47,6 +72,35 @@ class Policy(unittest.TestCase):
         self.vm.vanguard()
         self.vm.priorities()
         self.vm.endurance()
+
+    def test_coin_event_after_compaction_retains_admitted_actor(self):
+        # A deterministic stand-in for the original control flow. The installed
+        # subscription is nested under the same scoped replacement as the lab.
+        sub = (ex.HERE / "Lab/61_damage_order.lua").read_text(encoding="utf8")
+        sub = sub[sub.index("local function substituted("):sub.index("local function argLabel(")]
+        source = (ex.HERE / battle_clock.CREDIT_SOURCE).read_text(encoding="utf8")
+        self.vm.execute(sub + """
+        local old,other,hero,arrived={},{},{},{}
+        local actor={rosterIndex=3}
+        local calls=0
+        local function original(e) calls=calls+1 return 101 end
+        local b={allies={actor}, rosterUnits={old,other,hero}, onCoinEvent=original}
+        local function enter()return true end
+        local s={b=b,enter=enter,identities={[old]=1138,[other]=1323,[hero]=1366,[arrived]=1385}}
+        Expedition.Driver={tick=922}
+        function Expedition.Driver:battle(s,opts,r)
+           assert(s.enter({}))
+           b.rosterUnits={other,hero,arrived}
+           actor.rosterIndex=2
+           assert(b.onCoinEvent({amount=5,source=actor})==101)
+        end
+        """ + source + """
+        local r={}
+        Expedition.Driver:battle(s,{},r)
+        local x=r.creditActors[1]
+        assert(x.actor==1366 and x.live==1366 and x.slot==2 and x.tick==923 and x.amount==5)
+        assert(s.enter==enter and b.onCoinEvent==original and calls==1)
+        """)
 
     def test_cross_check_hosts_with_duplicates_and_early_reward(self):
         hosts = load(next((ex.HERE / "output").glob("build-27477013-*/hosts.json")))

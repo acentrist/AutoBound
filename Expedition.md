@@ -38,6 +38,8 @@ Earlier captures label a battle credit by looking up the source's current positi
 
 The audit keeps the raw event and reports each inferred match in `audit.compacted_bounties`. This requires one observed replacement, the exact order after removing the old follower and appending the new one, a follower label at the shifted slot, one possible owner of that amount, a matching admission identity and enough kills to cover the payments. A second candidate or an unrelated change fails the check. The recorded amount, order of credits and final Gold must still match exactly.
 
+New Endurance captures record the actor object at admission, the live roster identity, the slot, the update number and the amount for each credit. The identities must agree. A missing observation fails verification even if an older entry slot would have matched. The new observer is separate from the frozen 6101 collector.
+
 ## How the policy changes targets
 
 The [policy](Expedition/20_policy.lua) ranks the existing units each time. For the Hammer family its decisions are state dependent. These rows describe its priority order, so a new gap can move the team back to an earlier row.

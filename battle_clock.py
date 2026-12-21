@@ -5,6 +5,7 @@ import math
 INPUT = 1 / 60
 ADVANCE = .95 / 60
 SOURCE = "Clock/10_receipts.lua"
+CREDIT_SOURCE = "Endurance/30_credits.lua"
 
 
 def require(condition, message):
@@ -23,6 +24,9 @@ def control(files):
     marked = SOURCE in files
     policies = {s.split(":", 1)[0] for s in files.get("spec", "").split(",")}
     require(marked == bool(policies & {"vanguardpivot", "endurance"}), "unexpected timing source")
+    if CREDIT_SOURCE in files:
+        require(policies == {"endurance"} and files[CREDIT_SOURCE] == digest(HERE / CREDIT_SOURCE),
+                "unexpected credit observer")
     if marked:
         require(len(policies) == 1 and files.get("study") == "expedition",
                 "mixed policies")

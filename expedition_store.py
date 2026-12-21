@@ -83,7 +83,7 @@ def progress(folder):
             active.signal = v
         elif kind == "wave":
             if files["study"] == "expedition":
-                fixed_clock(v, instrumented=marked)
+                fixed_clock(v, instrumented=marked, credit_actors=battle_clock.CREDIT_SOURCE in files)
             active.wave(v)
             last_at = event["at"]
         elif kind == "end":

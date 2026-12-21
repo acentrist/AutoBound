@@ -250,7 +250,7 @@ if ($collectLab) {
                 $adapters=@('Pivot/25_priorities.lua','Pivot/30_vanguard.lua','Clock/10_receipts.lua')
                 if ($extended) {
                     $adapters+='Endurance/05_orders.lua','Endurance/10_policy.lua',
-                               'Endurance/15_prompts.lua','Endurance/20_adapter.lua'
+                               'Endurance/15_prompts.lua','Endurance/20_adapter.lua','Endurance/30_credits.lua'
                 }
                 foreach ($relative in $adapters) {
                     $path=Join-Path $PSScriptRoot $relative

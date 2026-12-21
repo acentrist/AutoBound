@@ -241,9 +241,12 @@ def money(c, key, r, pending):
     c.check("payments", key + "/events", [a["amount"] for a in r["credits"]], arr(r["income"]))
     bounties = {u["id"]: int(t["value"]) for u in r["field"] for t in u.get("traits", []) if t["id"] == "31"}
     attributions = []
-    for award in r["credits"]:
-        owner = award.get("owner")
-        if owner not in bounties:
+    for i, award in enumerate(r["credits"]):
+        if "creditActors" in r:
+            owner = r["creditActors"][i]["actor"]
+        else:
+            owner = award.get("owner")
+        if "creditActors" not in r and owner not in bounties:
             match = compacted_bounty(r, award, bounties)
             if match:
                 attributions.append(match)
@@ -541,10 +544,31 @@ class Review:
                     comparison=(self.divergence or "matched") if self.ref else None, audit=review)
 
 
-def fixed_clock(row, *, instrumented=False):
+def check_credit_actors(row, expected):
+    """Bind each coin event to both the admitted actor and the live unit."""
+    require(("creditActors" in row) == expected, "Missing or unexpected credit observer")
+    if not expected:
+        return
+    observed = arr(row["creditActors"])
+    require(len(observed) == len(row["credits"]), "Wrong credit actor count")
+    tick = 0
+    for note, award in zip(observed, row["credits"]):
+        i = note.get("slot")
+        require(type(i) is int and 1 <= i <= len(row["entryIds"]), "Invalid live slot")
+        uid = note.get("actor")
+        require(uid in row["entryIds"] and uid == note.get("live"), "Credit actor differs from live unit")
+        require(row["entryIds"][i-1] == award.get("owner") and note["amount"] == award["amount"],
+                "Credit differs from original event")
+        require(type(note["tick"]) is int and max(1, tick) <= note["tick"] <= row["ticks"],
+                "Credit outside battle")
+        tick = note["tick"]
+
+
+def fixed_clock(row, *, instrumented=False, credit_actors=False):
     """On this build wins advance by .95/60 per update. Wipe cleanup can accelerate losses."""
     require("probe" not in row["timing"], "Exploratory clock in a campaign")
     require(("entryIds" in row) == instrumented, "Missing or unexpected roster at admission")
+    check_credit_actors(row, credit_actors)
     if instrumented:
         import battle_clock
         return battle_clock.validate(row)
@@ -624,7 +648,8 @@ def inspect(folder, *, allow_unresolved=False, quiet=False):
     import battle_clock
     setup = parse_line((Path(folder)/"capture/files.json").read_text(encoding="utf8"))
     marked = battle_clock.control(setup)
-    report, waves, aborted = review_stream(folder, lambda _, row: fixed_clock(row, instrumented=marked))
+    report, waves, aborted = review_stream(folder, lambda _, row: fixed_clock(
+        row, instrumented=marked, credit_actors=battle_clock.CREDIT_SOURCE in setup))
     summaries = report["runs"]
     with (Path(folder) / "waves.csv").open("w", encoding="utf-8", newline="") as file:
         out = csv.DictWriter(file, fieldnames=list(waves[0]) if waves else ["run", "wave"], lineterminator="\n")

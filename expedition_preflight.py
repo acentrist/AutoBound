@@ -8,6 +8,7 @@ import tomllib
 from expedition import HERE, catalog_for, digest, horizon, require
 from expedition_store import load
 from policy_replay import LONG_POLICY, Lua, PRIORITIES
+from battle_clock import CREDIT_SOURCE
 
 SUPPORTED = frozenset(("verify","focus","bridge","harvest","guard","relay","bastion","knight",
                        "hammer","seek","keep","absorb","seekkeep","seekabsorb","vanguard","pivot","vanguardpivot","endurance"))
@@ -19,7 +20,7 @@ def validate(files, plan):
     overlays = {k for k in files if k.startswith("Pivot/")}
     extended = "endurance" in arms
     extra = {k for k in files if k.startswith("Endurance/")}
-    require(extra == ({*LONG_POLICY, "Endurance/20_adapter.lua"} if extended else set()),
+    require(extra == ({*LONG_POLICY, "Endurance/20_adapter.lua", CREDIT_SOURCE} if extended else set()),
             "Unexpected Endurance overlay")
     if extended:
         from finite_choices import check_orders
