@@ -48,6 +48,43 @@ local function receiverPlan(opts,a)
    end
    return opts
 end
+-- Count only offers presented to a Prism on this path. Among eligible
+-- Prisms prefer a credit to a conversion, then fewer lost levels, then
+-- the more developed matching slot. Break ties in roster order.
+local function frequent(s,victim)
+   local seen=s.signatureCounts or {}
+   s.signatureCounts=seen
+   local tag=UIImp.getImprintFromUnit(victim).id
+   seen[tag]=(seen[tag]or 0)+1
+   local best,receiver,drop
+   for _,u in ipairs(s.b.rosterUnits)do
+      if u~=victim and u.grade=="prism"then
+         local rank,lowest,level
+         local held=u.imprints or {}
+         for _,imp in ipairs(held)do
+            if imp.id==tag then level=imp.level end
+            local n=seen[imp.id]or 0
+            if not rank or n<rank or n==rank and imp.level<lowest.level then
+               rank=n;lowest=imp
+            end
+         end
+         local old,score
+         if level then score=level==5 and 5 or 101+level
+         elseif #held<5 then score=101
+         elseif seen[tag]>rank then score=101-10*lowest.level;old=lowest.id
+         else score=0 end
+         if not best or score>best then best=score;receiver=u;drop=old end
+      end
+   end
+   local order={}
+   if drop then
+      order[1]=tag
+      for _,imp in ipairs(receiver.imprints)do
+         if imp.id~=drop then order[#order+1]=imp.id end
+      end
+   end
+   return assert(receiver),{imprints=order}
+end
 local function consume(s,opts,rec,victim)
    local b=s.b
    local a=pick(b,victim,1)
@@ -61,7 +98,10 @@ local function consume(s,opts,rec,victim)
       if alt then a=alt end
    end
    if s.hold==victim then s.hold=nil end
-   Journey.consume(s,receiverPlan(opts,a),a,victim,rec.steps)
+   local plan
+   if opts.train=="frequency"and a.grade=="prism"then a,plan=frequent(s,victim)
+   else plan=receiverPlan(opts,a)end
+   Journey.consume(s,plan,a,victim,rec.steps)
    s.update(1/60)
    return true
 end
@@ -434,13 +474,17 @@ function Journey.spin(s,opts,rec)
  Journey.arm(s,q,w,opts)
  q.mirror=K.isOwned(K.getById("08"))
  q.bloodline=K.isOwned(K.getById("15"))
+ q.sealBefore=Journey.seal()
  local buildGrid=slot.buildResultGrid
  slot.buildResultGrid=function(self,...)
     local g=buildGrid(self,...)
     q.generated=gridString(g)
     return g
  end
+ q.drawStart=drawCountNow()
  q.ok=s.start(false)
+ q.drawEnd=drawCountNow()
+ q.sealAfter=Journey.seal()
  slot.buildResultGrid=buildGrid
  q.admitEssence=env.jungsu
  q.balance=env.coins
@@ -500,7 +544,9 @@ function Journey.battle(s,opts,rec)
  rec.can=env.__slotCanStartBattleNow()
  s.request(true)
  rec.armed=env.waveTimer.manualStart
- rec.entered=s.enter(area())
+ rec.geometry=StageField.snapshot(b)
+ rec.entered=s.enter(copy(s.rect))
+ rec.admitted=take(b.area,"x y w h")
  rec.start=state(s)
  rec.actors=#b.allies
  rec.shield=b._earlyBaseShieldUsed==true
@@ -557,6 +603,8 @@ function Journey.series(data,build,opts)
  local s=build(opts)
  local b,env=s.b,s.env
  local state=Journey.snapshot
+ s.rect=StageField.configure(b,s.ui,opts.wide)
+ data.geometry=StageField.snapshot(b)
  data.limit=s.info.getMaxUnitBonus+5
  if opts.control then Journey.setup(s,opts,data)end
  data.initial=state(s);data.map=b.endless.seed;data.difficulty=b.difficulty
@@ -566,12 +614,16 @@ function Journey.series(data,build,opts)
     local w=b.wave.id+1
     local r={wave=w,spins={},steps={},hands={},open=state(s)}
     data.rows[k]=r
+    r.calls={open=drawCountNow()}
     s.phase="open"
+    r.sealOpen=Journey.seal()
     s.update(1/60)
     Journey.choices(s,opts,r.steps)
     if s.stone then Journey.rewards(s,opts,r)end
+    r.sealAfterStones=Journey.seal()
     if w<=3 and opts.contract then r.contract=Journey.hire(s,{},opts.target)end
     Journey.shop(s,opts,r)
+    r.calls.shop=drawCountNow()
     -- Only postpone a planned first-draw transfer on the one wave in
     -- which a pending Comeback Lever would overlap Bloodline Seal.
     local plan=opts
@@ -587,6 +639,7 @@ function Journey.series(data,build,opts)
        Journey.trim(s,opts,r,data.limit)
        if not Journey.spin(s,plan,r)then break end
     end
+    r.calls.spins=drawCountNow()
     s.phase="field"
     if s.hold then r.expired=Journey.identity(s,s.hold);s.hold=nil end
     Journey.reserve(s,opts,r)
@@ -595,15 +648,22 @@ function Journey.series(data,build,opts)
        assert(Journey.identity(s,s.hold)==r.reserve,"Unknown reserved donor")
     else r.reserve=nil end
     r.held=Journey.owned()
+    r.sealPre=Journey.seal()
     r.stock=Journey.marketState(s.ui)
+    r.calls.ready=drawCountNow()
     Journey.battle(s,opts,r)
+    r.calls.battle=drawCountNow()
+    r.sealClose=Journey.seal()
     if s.stone then r.closing=Journey.cards(s)end
     if b.gameOver then break end
     r.refresh=Journey.transition(s.up,s.ui,true,w,nil,I.offer)
+    r.calls.refresh=drawCountNow()
     if b.endless.doorDepth then
        Journey.door(s,opts,r)
     end
     r.after=state(s)
+    r.sealNext=Journey.seal()
+    r.calls.close=drawCountNow()
  end
  return data
 end
@@ -612,6 +672,12 @@ end
 do
 local families={
    reference={"15","12","07","04","13","19","39","22"},
+   freshClover={"15","12","07","04","13","19","22","30"},
+   goldOnly={"15","12","07","04","13","19","22","23"},
+   tornSeed={"15","12","07","04","13","19","22","14"},
+   tornGold={"15","12","07","04","19","22","14","23"},
+   tornWild={"15","12","07","04","19","22","14","27"},
+   tornClover={"15","12","07","04","19","22","14","30"},
    torchReverse={"15","27","12","07","04","19","39","36"},
    tornCandle={"15","27","12","07","04","19","39","14"},
    hotSecond={"15","45","27","12","07","04","41","22"},
@@ -620,11 +686,12 @@ local families={
    mixed={"15","27","12","07","04","13","19","39"},
 }
 local function optionsFor(name,map)
- local family=families[name]or families.mixed
+ local parent=({frequencyCandle="tornCandle",frequencySeed="tornSeed"})[name]
+ local family=families[parent or name]or families.mixed
  local index=(name=="hotSecond"or name=="tornHot")and 2 or 1
  local cfg={map=map,boost={family[1],family[2]},redraw=3,targets=family,
     other={"30","20","23","18","31","11","16","08","29","06","24"},
-    quests=true,claim=true,contract=true,waves=54,draws=6,save=true,consumeAt=index,double=index,
+    quests=true,claim=true,contract=true,waves=90,draws=6,save=true,consumeAt=index,double=index,
     target="W",trim=4,split=31,items={"02","25","16","11","44","28","06","01","52","51","03","50","49","09","04","10","17","07"},keep=0,
     imprints={"majesty","poison","ruin","shadow_clone","revival","lifesteal","relentless","volley","block","brace","pierce"}}
  if name=="control"then
@@ -632,7 +699,9 @@ local function optionsFor(name,map)
     cfg.draws=3;cfg.firstHand={"15","04","07"}
  elseif name=="empty"then
     cfg.waves=7;cfg.draws=0;cfg.quests=false;cfg.claim=false;cfg.contract=false;cfg.items=nil;cfg.empty=true
- elseif name=="growW"or name=="rotateW"or name=="growA"or name=="rotateA"then
+ elseif parent then
+    cfg.train="frequency"
+ elseif name=="growW"or name=="rotateW"or name=="growA"or name=="rotateA"or name=="frequencyW"or name=="frequencyA"then
     cfg.target=name:sub(-1);cfg.train=name:sub(1,-2)
  elseif name=="archer"then
     cfg.target="A"
@@ -672,8 +741,8 @@ local function sample(name,seed)
  return data
 end
 suites.road=function(save)
- for _,name in ipairs({"control","empty","reference","tornHot","torchReverse","tornCandle","hotSecond","mixed","deferLever","value","spread","focus","noHold","noMerc","noBet","noStones","noShop","archer","duelist","mage"})do
-    for _,seed in ipairs((name=="control"or name=="empty")and{611}or{137,259,431,563,719,821,947,1103})do
+ for _,name in ipairs({"control","empty","reference","tornHot","torchReverse","tornCandle","hotSecond","mixed","deferLever","value","spread","focus","noHold","noMerc","noBet","noStones","noShop","archer","duelist","mage","growW","growA","rotateW","rotateA","frequencyW","frequencyA","frequencyCandle","frequencySeed","freshClover","goldOnly","tornSeed","tornGold","tornWild","tornClover"})do
+    for _,seed in ipairs((name=="control"or name=="empty")and{611}or{137,259,431,563,719,821,947,1103,1193,1327,1459,1597,1699,1811,1933,2081})do
        local key=name.."/"..seed
        local ok,row=pcall(sample,name,seed)
        if not ok then

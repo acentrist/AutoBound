@@ -129,10 +129,22 @@ local function sessionTrial(reset,env,start,nudge,cfg)
    env.freeSpinCredits=0;env.spinsInWave=2;env.spinsLeft=4;env.paidSpinsInWave=2;env.spinCost=200
    trace.charges=setRound(env,b,{winBonus=0,refund=0})
  end
- for j=1,cfg.offset do
-   local c=spinContext(39,j==1,false,false)
-   c.spinIndexInWave=j
-   prepare(c)
+ -- For simultaneous fifth and sixth triggers, distribute the supplied
+ -- earlier counter advances over distinct waves of at most six spins.
+ local pending=cfg.offset
+ while pending>0 do
+   local w=40-math.ceil(pending/6)
+   local count=(pending-1)%6+1
+   for j=1,count do
+     local c=spinContext(w,j==1,false,false)
+     c.spinIndexInWave=j
+     prepare(c)
+   end
+   if w<39 then
+     K.onBattleStart({waveId=w,remainingBaseSpins=6-count,gold=0})
+     K.onBattleEnd({waveId=w,victory=true})
+   end
+   pending=pending-count
  end
  local index=cfg.second and 1 or 3
  if cfg.funded then
@@ -195,6 +207,7 @@ local function sessionTrial(reset,env,start,nudge,cfg)
  local m=assert(s._coreSpinMods)
  trace.forced=#m.forceCells;trace.jokers=#m.forceJokerCells
  trace.spore=m.sporeSymbol
+ trace.gold=m.goldenCell~=nil
  if cfg.funded then
    trace.baseCost=trace.cash-env.coins-(cfg.double and 200 or 0)
    trace.left=env.coins
@@ -281,6 +294,11 @@ local function trialGroup(cfg)
     flag("reward",t.reward==mult and t.kept==mult)
     flag("armed",t.cost==200*(mult-1))
     flag("forced",t.forced==3)
+    local golden=false
+    for _,id in ipairs(cfg.ids)do
+       if id=="23"and(cfg.offset+2)%5==0 then golden=true end
+    end
+    flag("golden",t.gold==golden)
     flag("spore",not t.blastMode and not t.spore or t.blastMode and t.spore==cfg.target)
     flag("ban",not t.ban or t.prepared:find(t.ban))
     flag("first",cfg.second or not t.blastMode)
@@ -406,6 +424,16 @@ suites.funded_trials=function()
  test("blastSecond","04 07 12 15 19 22 27 45",true)
  test("tornReverse","04 07 12 14 15 19 27 36",false,4)
  test("tornRebound","04 07 12 14 15 19 27 35",false,4)
+ -- Candidates also covered by the direct jackpot screen and W1 paths.
+ test("freshClover","04 07 12 13 15 19 22 30",false,0,"W",12000)
+ test("goldOnly","04 07 12 13 15 19 22 23",false,3,"W",12000)
+ test("tornSeed","04 07 12 13 14 15 19 22",false,4,"W",12000)
+ test("tornSeedOff","04 07 12 13 14 15 19 22",false,0,"W",12000)
+ test("tornGold","04 07 12 14 15 19 22 23",false,28,"W",12000)
+ test("tornGoldNote","04 07 12 14 15 19 22 23",false,4,"W",12000)
+ test("tornWild","04 07 12 14 15 19 22 27",false,4,"W",12000)
+ test("tornWildOff","04 07 12 14 15 19 22 27",false,0,"W",12000)
+ test("tornClover","04 07 12 14 15 19 22 30",false,4,"W",12000)
  for _,target in ipairs({"A","S","M","H","D"})do
    test("reference"..target,reference,false,0,target,5600)
    test("reverse"..target,reverse,false,0,target,5600)

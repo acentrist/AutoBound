@@ -560,6 +560,15 @@ local function request(u,v,imprints)
  if replace and preferred(key,imprints)>low then return "replace",replace end
  return "convert"
 end
+-- Resolve who actually armed Bloodline Seal before attributing a paid
+-- preparation to a body kept from the preceding wave.
+function Journey.seal()
+ for _,core in ipairs(K.exportState())do
+    if core.id=="15"then
+       return {used=core._bloodlineUsedWave,symbol=core._bloodlinePendingSym}
+    end
+ end
+end
 function Journey.consume(s,opts,a,v,steps)
  local b,env=s.b,s.env
  assert(a~=v and b.mode=="spin"and not b.gameOver)
@@ -569,11 +578,19 @@ function Journey.consume(s,opts,a,v,steps)
  local pos={}
  for i,x in ipairs(b.rosterUnits)do
     pos[x]={x.x,x.y}
-    x.x=600+7*i;x.y=315
+    if s.rect then
+       local x1,x2,y1,y2=b:getRosterClamp()
+       x.x=x2-(i%5)*7;x.y=y2-math.floor(i/5)*7
+    else x.x=600+7*i;x.y=315 end
  end
- a.x=130;a.y=220
+ if s.rect then
+    local x1,_,y1=b:getRosterClamp()
+    a.x=x1+10;a.y=y1+10
+ else a.x=130;a.y=220 end
  local op,slot=request(a,v,opts.imprints)
+ row.sealBefore=Journey.seal()
  local t=resolveVictim(b,a,v,op,slot)
+ row.sealAfter=Journey.seal()
  row.slot=slot;row.request=op
  row.tag=t.pending.id
  row.fromDonorLevel=t.bonusFromVictimLevel;row.fromDonorImprints=t.bonusFromVictimImprints

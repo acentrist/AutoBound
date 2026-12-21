@@ -8,6 +8,17 @@ import rules
 
 
 class JourneyRules(unittest.TestCase):
+    def test_door_interruptions(self):
+        self.assertEqual(road.next_countdown("door", 3, 1, 2, 18), 0)
+        self.assertEqual(road.next_countdown("door", 3, 2, 2, 19), 3)
+        self.assertEqual(road.next_countdown("door", 11, 1, 1, 6), 11)
+        # Two bonus deals and an ordinary deal are queued on an expired clock.
+        self.assertEqual([road.next_countdown("door", 0, i, 3, 4+i) for i in (1, 2, 3)],
+                         [0, 0, 20])
+        self.assertEqual(road.next_countdown("countdown", None, 1, 1, 8), 25)
+        with self.assertRaises(ValueError):
+            road.next_countdown("door", 3, 3, 2, 8)
+
     def test_inheritance(self):
         self.assertEqual(rules.inherit_value([1, 5]), 6)
         for grade, extra in {"normal": 0, "advanced": 1, "rare": 2, "special": 2,

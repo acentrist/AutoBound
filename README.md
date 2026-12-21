@@ -10,6 +10,19 @@ From the repository root use Python 3.11 or later. The analysis uses only the st
 
 ```powershell
 python -B -X utf8 query.py counts
+python -B -X utf8 query.py coverage
+python -B -X utf8 query.py coverage flagged/item
+python -B -X utf8 query.py coverage imprint/fortify --details
+python -B -X utf8 query.py coverage form/A/prism/3.1.1
+python -B -X utf8 query.py jackpot
+python -B -X utf8 query.py jackpot reference/fresh --details
+python -B -X utf8 query.py jackpot tornGold/both --details
+python -B -X utf8 query.py jackpot 04,07,12,13,14,15,19,22/note/A/S
+python -B -X utf8 query.py golden WJWWWWWWW/5/2/0/0/1 --details
+python -B -X utf8 query.py hammer assisted/137/18
+python -B -X utf8 query.py training A09/444444/2632 --details
+python -B -X utf8 query.py allocation
+python -B -X utf8 query.py journey frequencyW --details
 python -B -X utf8 query.py journey
 python -B -X utf8 query.py journey reference --details
 python -B -X utf8 query.py journey mixed/137
@@ -17,6 +30,10 @@ python -B -X utf8 query.py journey control/611/40 --details
 python -B -X utf8 query.py growth mixed
 python -B -X utf8 query.py groups --details
 python -B -X utf8 query.py rarity W1/majesty/31/40 --details
+python -B -X utf8 query.py trio 150/5/10
+python -B -X utf8 query.py trio share/100
+python -B -X utf8 query.py trio share500/100 --details
+python -B -X utf8 query.py trio anchor-06/150 --details
 python -B -X utf8 query.py lever HWSMMSSAS/W
 python -B -X utf8 query.py lever bloodline --details
 python -B -X utf8 query.py carry prepare
@@ -55,8 +72,12 @@ python -B -X utf8 report.py
 
 Use [the SQL examples](examples.sql) with the generated database. `query.py` checks the hash of every file it opens. `database.py`, `report.py`, `compare.py` and `replay.py` also verify the pair of streams and all normalized data files. Use `--snapshot .\output\mechanics-…` to select an explicit snapshot with the query, database, report and replay programs. Without it they use the newest accepted pair.
 
-* Start with `journey_summary` for the Stage 1 sample from W1, then `journey_opportunity` for one planned target position per wave. Look up the underlying transfer, actual board and each delivery phase in `journey_transfer`, `journey_board` and `journey_stage`. The `reference` priorities reconstruct one possible eight-core example. The policies carry missing cards, shop costs, refused actions and HP losses forward. Survivors are observed through W54. The granted team and empty team have their own controls.
+* Start with `journey_summary` for the Stage 1 sample from W1, then `journey_opportunity` for one planned target position per wave. Look up the underlying transfer, actual board and each delivery phase in `journey_transfer`, `journey_board` and `journey_stage`. The `reference` priorities reconstruct one possible eight-core example. The policies carry missing cards, shop costs, refused actions and HP losses forward. The 32 policies use 16 starts each. Observation ends on defeat or at the W90 boundary. The granted team and empty team have their own controls.
 * Use `growth policy/seed/actor` to inspect a Prism from receipt to the end of observation. `groups policy/seed/wave/draw` budgets the available donors jointly when several Prisms arrive together. Both commands accept shorter prefixes or no argument. Read `prism_payout`, `prism_material`, `prism_deployment` and `prism_group` for the underlying accounting. A supply ceiling is an optimistic limit given the observed stream.
+* `allocation_summary` compares the observed imprint assignments, three forward rules and an offline optimum for a fixed set of donors. Use `journey_training` for the separate policies that change the actual next action. Check `journey_by_panel` for both groups of seed labels and `field_layout` for the tested battlefield.
+* `jackpot` compares 924 eight-core subsets at four counter alignments. The direct draw assumes the needed donor and ability to pay. Check `direct_jackpot`, `jackpot_mask` and `jackpot_grant` for prepared settings and payment. Use the separate funded test for assists and the W1 test for acquisition.
+* `golden` starts from a known grid. Supply the final golden position, line multiplier, Rare counter, Legendary counter and Grin flag. `hammer` can display the marks that align at a tested stop schedule. Use `golden_draw`, `golden_unit` and `hammer_stop` for the observations.
+* `training` evaluates six manual levels in ID order from 31 to 36, with 0 for absent and 4 for Gear. The optional final digits are trait IDs. Check `manual_case`, `watchtower`, `bloom_delivery`, `golem`, `shield_step`, `support_event` and `undead_reinforcement` for individual effects.
 * Use `grade_summary`, `grade_battle` and `grade_donor` to compare a fifth imprint on a supplied Prism at fixed branch, wave and level. The Legendary treatment changes the class and abilities too. Use `skill_evidence` to distinguish runtime skill fields from combat signals. The separate `carry` and `lever` commands test the next draw and the effects of overwriting a generated win.
 * Use `trait_pool`, `trait_chance`, `trait_sample` and `trait_path` for promotion draws. `traits W10/22,32` requires both traits on one body in `target.can_finish`. The individual columns refer to one target at a time. The grade and class branch are fixed and both promotions are assumed. `--highest` requires the last variant of every requested trait. `--base-pool` disables research and `--no-room` excludes Heavyweight.
 * Use `core_window`, `core_offer`, `offer_sample`, `bundle_odds` and `shop_offer` for availability. `offer` and `shop` compute the chance of seeing one or more of the requested IDs in a deal. They assume all upgrades unlocked unless `--locked` or `--base-pool` restricts core eligibility. Supply already capped item IDs with `shop --held`. `bundle` instead requires a specified set from the first selections, starting empty. Its redraw tokens are shared across those selections.
@@ -96,7 +117,7 @@ pwsh -NoProfile -File .\Capture.ps1 -WithMechanics
 pwsh -NoProfile -File .\Capture.ps1
 ```
 
-Allow several hours for a full capture. The default in-game timeout is six hours. The temporary game instance can stop repainting while it handles a synchronous test. Watch `mods/status.txt` under the printed capture workspace. The catalog finishes before the lab tests. Each finished sequence is flushed to the temporary stream. Both streams must be complete for an accepted mechanics snapshot. Interrupted sequences remain diagnostic data under a separate `review-*` folder. Full capture requires a title screen without an active run loaded into its Lua modules.
+Allow several hours for a full capture. The default in-game timeout is eleven hours. Set `-TimeoutSeconds` to change it. The temporary game instance can stop repainting while it handles a synchronous test. Watch `mods/status.txt` under the printed capture workspace. The catalog finishes before the lab tests. Each finished sequence is flushed to the temporary stream. Both streams must be complete for an accepted mechanics snapshot. Interrupted sequences remain diagnostic data under a separate `review-*` folder. Full capture requires a title screen without an active run loaded into its Lua modules.
 
 To explicitly compare against the latest accepted pair in this checkout, save the path before launching the test.
 

@@ -14,6 +14,7 @@ import sys
 import analyze
 
 HERE = Path(__file__).resolve().parent
+RAW_LIMIT = 1_280_000_000  # Bound the complete W90 panel and instrument stream.
 CATEGORIES = {
     "form": "forms", "skill": "skills", "faction": "factions",
     "awakening": "awakenings", "owner": "awakening_owners",
@@ -53,6 +54,72 @@ def reference(data, catalog):
             def attach(label, dataset, *indices):
                 ref[label] = pointer("lab", dataset, *indices)
 
+            if "contact_triggers" in data:
+                import triggers
+                for case,attributes in triggers.CONTACT.items():
+                    if (kind=="skill" and attributes[-1]==key or
+                            kind=="item" and triggers.ITEMS.get(case)==key or
+                            kind=="trait" and triggers.CARRIED.get(case)==key):
+                        for lv in (0,1):
+                            attach(f"{case}_lv{lv}","contact_triggers",f"{case}/{lv}")
+                if kind=="trait":
+                    if key in ("14","32"):
+                        for layout in ("free","heavy","both"):
+                            attach("slot_"+layout,"slot_cost","0/"+layout+"/5")
+                    if key in ("23","24"):
+                        for panel in triggers.LUCK_MODES if key=="23" else triggers.KILL_MODES:
+                            attach("count_"+panel,"counter_trigger",f"{key}/{panel}/true")
+                if kind=="item":
+                    if key=="05":
+                        for lag in (0,12):
+                            attach("aim"+str(lag),"follow",f"1/20/turn/{lag}")
+                    if key=="08":
+                        for panel in ("plain","both","repeat","skip","rusty"):
+                            attach("relay_"+panel,"dot_relay","1/25/0.2/"+panel)
+                    if key=="20":
+                        for lv in range(4):
+                            attach("banner"+str(lv),"banner",lv)
+                    if key in ("11","40","24"):
+                        for sym in "WASMHD":
+                            attach("location_"+sym,"zones",key+"/1/"+sym)
+                        for layout in ("line","zones"):
+                            attach("placement_"+layout,"placement_rates",layout+"-"+key+"/150/100")
+                        if key!="24":
+                            attach("positions","zone_stats",key)
+                if kind=="form" and key.endswith("/normal/2.1") and key[0] in "WASMHD":
+                    for item_id in ("11","24","40"):
+                        attach("zone_"+item_id,"zones",item_id+"/1/"+key[0])
+            if kind == "form":
+                attach("gear", "gear_forms", key)
+                for case in ("none","26"):
+                    attach("manuals_"+case, "manuals", key+"/333333/fwd/"+case)
+            if kind == "skill":
+                for test in ("support","legion","bloom_hits"):
+                    for k in data[test]:
+                        if k.startswith(key+"/"):
+                            attach(test+"_"+k, test, k)
+            if kind == "item" and key in ("04","23","54"):
+                for k in ("base/1/24","base/4/200","secondary/1/60","poison/1/60","hurt/1/60"):
+                    attach("chain_"+k, "shield_chain", k)
+                if key=="54":
+                    for k in ("line5/false","contrast/true","contrast/false","mixed/false"):
+                        attach("stats_"+k, "golem_stats", k)
+            if kind == "item" and key in ("29","52"):
+                for form in ("A/prism/3.1.1","M/advanced/3.2.1","H/legendary/3.2.1","M/normal/3.1.1"):
+                    attach("gear_"+form,"gear_forms",form)
+                if key=="52":
+                    for layout in ("close","far"):
+                        attach("bloom_"+layout,"bloom_hits","earth_crush/"+layout+"/7/1")
+            if ((kind=="item" and key in {"31","32","33","34","35","36"})
+                    or (kind=="trait" and key in {"01","02","03","26","32"})):
+                for trait in ("none","26","0126","0226","0326","2632"):
+                    attach("manuals_"+trait,"manuals","A/prism/3.1.1/444444/fwd/"+trait)
+            if kind == "core" and key in ("15","19","26"):
+                for t in ("early","aligned","late"):
+                    attach("hammer_"+t,"hammer_summary","assisted/"+t)
+            if kind == "core" and key in ("07","23","29"):
+                for board in ("WJWAMDHAS","WJWWWWWWW","JJJJJJJJJ","WJJJJJJJJ"):
+                    attach("golden_"+board,"golden_grants",board+"/2/base/2/223")
             if kind in {"form", "owner"}:
                 if kind == "form":
                     for mode in ("base", "full"):
@@ -147,6 +214,7 @@ def reference(data, catalog):
                 if entry.get("grade") == "prism":
                     attach("bulk_examples", "mass_sequence")
                 attach("combat", "combat_samples", key)
+                attach("donation", "ranked_source", key)
             elif kind == "owner":
                 link("form", owner_form[key])
                 for item in entry["candidates"]:
@@ -180,6 +248,16 @@ def reference(data, catalog):
                     if matches:
                         link("form", code)
                 if kind == "imprint":
+                    if key in data["donor_sources"]:
+                        attach("ranked", "donor_sources", key)
+                    if key == "fortify":
+                        attach("contacts", "fortify_contact")
+                    if key == "amplify":
+                        attach("area", "area_pairs")
+                    if key in ("amplify","fortify"):
+                        for case in data["unbound_test"]:
+                            attach("assigned_"+case, "unbound_test", case, key)
+                            attach("control_"+case, "unbound_test", case, "base")
                     if key in data["imprint_paths"]:
                         attach("transfers", "imprint_paths", key)
                         for actor in data["imprint_observations"]:
@@ -200,11 +278,19 @@ def reference(data, catalog):
                         attach("condition", "conditional_samples", key)
                 if kind == "faction":
                     attach("thresholds", "factions", key)
+                    if key in data["faction_teams"]:
+                        attach("teams", "faction_teams", key)
             elif kind == "trait":
                 if key == "32":
                     attach("weight", "slot_limits")
                 if key in {"12", "13", "18"}:
                     attach("transfer", "absorb_receipts")
+                import triggers
+                if key in triggers.MODES:
+                    for mode in triggers.MODES[key]:
+                        wave = {"20":5,"21":10}.get(key,1)
+                        for level in (0,1):
+                            attach(f"{mode}_{level}", "trait_trigger", f"{key}/{wave}/{mode}/{level}")
                 attach("roll", "trait_rolls", key)
                 attach("distribution", "trait_controls", "variants", key)
                 attach("source", "trait_controls", "isolated", key)
@@ -223,6 +309,10 @@ def reference(data, catalog):
                 if key in {"07", "15", "19", "11"}:
                     attach("transfer", "absorb_receipts")
                     attach("donor_order", "wave_donors")
+                if key == "15":
+                    for mode in ("poor","free","idle","automatic","stone"):
+                        attach("timing_"+mode, "seal_order", "W/A/"+mode+"/none")
+                    attach("joker_first", "seal_order", "Joker/A/retry/none")
                 if key == "07":
                     attach("next_wave", "wave_cash")
                 for machine, rates in data["deal_odds"]["cores"].items():
@@ -230,6 +320,10 @@ def reference(data, catalog):
                         attach("deals_"+machine, "deal_odds", "cores", machine, key)
                 attach("machines", "core_filters", key)
                 attach("modifiers", "core_spins", key)
+                attach("single", "core_pairs", "singles", key)
+                for pair in data["core_pairs"]["pairs"]:
+                    if key in pair.split("+"):
+                        attach("pair_"+pair, "core_pairs", "pairs", pair)
                 for machine, group in data["echo_usage"].items():
                     if key in group:
                         attach("echo_"+machine, "echo_usage", machine, key)
@@ -254,10 +348,21 @@ def reference(data, catalog):
                 for test, result in data["session_rates"].items():
                     if key in result["ids"]:
                         attach("session_"+test, "session_rates", test)
-                        if test in data["set_odds"]:
-                            attach("set_"+test, "set_odds", test)
-                            for suffix in ("empty", "swap"):
-                                attach("path_"+suffix+"_"+test, "core_paths", test+"/"+suffix)
+                for test, result in data["set_odds"].items():
+                    if key in result["ids"]:
+                        attach("set_"+test, "set_odds", test)
+                        for suffix in ("empty", "swap"):
+                            attach("path_"+suffix+"_"+test, "core_paths", test+"/"+suffix)
+                import jackpot
+                if key in data["random_inputs"]["ids"]:
+                    attach("paired_inputs","random_inputs")
+                    attach("forecast","forecasts")
+                for label, combo in jackpot.examples().items():
+                    if key in combo.split("+"):
+                        attach("direct_"+label, "jackpot_cycle", combo)
+                if key in ("07","20","22","23","29","30"):
+                    for board in ("WJWWWWWWW","WWJJJWWWW","JJJJJJJJJ"):
+                        attach("windfall_"+board,"windfall",board+"/full/2")
                 if key in {"04", "07", "10", "12", "21", "25", "26", "37", "41"}:
                     attach("gates", "assist_gates")
                 if key in {"11", "16"}:
@@ -280,6 +385,10 @@ def reference(data, catalog):
                     attach("carry", "spore_carry")
             elif kind == "item":
                 attach("deals", "deal_odds", "items", key)
+                if key == "07":
+                    for sym in ("A","W"):
+                        for enemy in ("Goblin","Orc Axe Raider"):
+                            attach(sym+"_"+enemy, "cloak", "4/"+sym+"/"+enemy)
                 attach("levels", "item_levels", key)
                 attach("trades", "item_transactions", key)
                 for j in data["item_transactions"][key]["samples"]:
@@ -318,6 +427,21 @@ def reference(data, catalog):
                     attach("redeem_"+tag.split("/")[1], "stone_receipts", tag)
                 for group in ("stone_locks", "stone_draws", "stone_spins"):
                     attach(group, group, key)
+            elif kind == "enemy":
+                attach("contact", "enemy_contact", key)
+                if key in data["boss_combat"]:
+                    attach("combat", "boss_combat", key)
+                waves = sorted(int(n) for n, r in data["wave_samples"].items() if key in r["enemyList"])
+                for n in sorted(set(waves[:2]+waves[-1:])):
+                    attach("spawn_"+str(n), "wave_samples", str(n))
+                    link("wave", str(n))
+                for i, r in enumerate(data["endless_samples"]):
+                    if any(e["kind"] == key for e in r["enemies"]):
+                        attach("wave_"+str(r["wave"]), "endless_samples", i)
+            elif kind == "host":
+                for pair in data["tribe_effects"]:
+                    if key in pair.split("|"):
+                        attach(pair, "tribe_effects", pair)
             elif kind == "elite":
                 attach("effect", "elite_effects", "single", key)
                 if key == "shade":
@@ -326,6 +450,12 @@ def reference(data, catalog):
             elif kind == "wave":
                 title = "Wave "+key
                 attach("panel", "panel_counts", key)
+                if key+"/native/60" in data["field_timing"]:
+                    for variant in ("native","wide","defaults"):
+                        attach("entry_"+variant, "field_timing", key+"/"+variant+"/60")
+                if key+"/empty/native/60" in data["wipe"]:
+                    for variant in ("empty","weak","warrior"):
+                        attach("wipe_"+variant, "wipe", key+"/"+variant+"/native/60")
                 if entry["door"]:
                     depth = (int(key)-30)//10
                     attach("doors", "door_availability", str(depth))
@@ -370,7 +500,14 @@ def resolve(location, lookup):
 def check(c, refs, data, catalog):
     """Verify all relations and paths, including sampled rows."""
     namespaces = {"catalog": catalog, "lab": data}
+    for kind, dataset in CATEGORIES.items():
+        records = data[dataset] if kind in {"form","enemy","wave"} else catalog[dataset]
+        expected = {str(t["wave"]) for t in records} if kind == "wave" else set(records)
+        found = {v["id"] for v in refs.values() if v["kind"]==kind}
+        c.check("reference", kind+"/category", sorted(found ^ expected), [])
+    c.check("reference", "categories", sorted({v["kind"] for v in refs.values()}), sorted(CATEGORIES))
     for identifier, card in refs.items():
+        c.check("reference", identifier+"/key", identifier, card["kind"]+":"+card["id"])
         unknown = set(card["links"])-refs.keys()
         c.check("reference", identifier+"/links", sorted(unknown), [])
         for k, path in card["evidence"].items():
@@ -417,8 +554,8 @@ class Library:
                 if not re.fullmatch(r"[a-z0-9_]+", key) or analyze.digest(root/(key+".json")) != digest:
                     raise ValueError(f"Input changed {src}/{key}")
         with gzip.open(self.folder/"raw"/"results.jsonl.gz", "rb") as stream:
-            raw = stream.read(256_000_000)
-        if not 0 < len(raw) < 256_000_000 or sha256(raw).hexdigest() != self.meta["raw_sha256"]:
+            raw = stream.read(RAW_LIMIT)
+        if not 0 < len(raw) < RAW_LIMIT or sha256(raw).hexdigest() != self.meta["raw_sha256"]:
             raise ValueError("Measurement stream changed")
         if analyze.digest(self.catalog/"raw"/"tables.tsv") != self.meta["catalog_sha256"]:
             raise ValueError("Catalog stream changed")
@@ -455,6 +592,32 @@ class Library:
         fields = {k: resolve(path, self.load) for k, path in rec["evidence"].items()
                   if details or k == "definition"}
         return {**rec, "data": fields, "build": self.meta["steam_build"]}
+
+
+def coverage_request(lib, term="", details=False):
+    """Show the complete index, a category, or one typed ID and its evidence paths."""
+    import evidence
+    records = lib.load("lab", "coverage")
+    if not term:
+        return evidence.summary(records)
+    kind, _, key = term.partition("/")
+    if kind == "flagged":
+        records = {name: r for name, r in records.items() if r["flags"]}
+        if not key:
+            return evidence.summary(records)
+        kind, _, key = key.partition("/")
+    if kind not in CATEGORIES:
+        raise ValueError("Expected category or category/id")
+    if key:
+        code = kind+":"+key
+        rec = dict(records[code])
+        if details:
+            rec["paths"] = lib.index[code]["evidence"]
+            rec["links"] = lib.index[code]["links"]
+        return rec
+    return {r["id"]: (r if details else {k: r[k] for k in
+                ("name", "panel", "cases", "changed", "targeted", "flags")})
+            for r in records.values() if r["kind"] == kind}
 
 
 def deal_request(lib, args):
@@ -513,6 +676,138 @@ def trait_request(lib, args):
     return out
 
 
+def training_request(lib, term="", details=False):
+    """Project stats, and return the exact control if this assignment was tested."""
+    import equipment
+    if not term:
+        return dict(items=equipment.CLASSES, assignments=equipment.ASSIGNMENTS,
+                    example="A09/444444/2632", format="Owner or full form code, six levels, trait IDs, optional rev")
+    forms = lib.load("lab", "forms")
+    parts = term.split("/")
+    single = next((k for k,t in forms.items() if t.get("owner")==parts[0].upper()), None)
+    if single:
+        code = single
+        parts = parts[1:]
+    else:
+        code = "/".join(parts[:3])
+        parts = parts[3:]
+    if code not in forms or len(parts)>3:
+        raise ValueError("Expected an owner or full form code and up to three settings")
+    levels, traits, order = parts + ["333333","none","fwd"][len(parts):]
+    if order not in ("fwd","rev"):
+        raise ValueError("Use fwd or rev for the inventory order")
+    case = f"{code}/{levels}/{order}/{traits}"
+    f = forms[code]
+    pred = equipment.training(f, levels, traits, lib.load("catalog","items_stage1"))
+    if order=="rev":
+        pred["gear"].reverse()
+    sample = lib.load("lab","manuals").get(case)
+    result = dict(code=code, case=case, name=f["name_en"], matched_fixture=sample is not None,
+                  condition="Assigned levels, trait IDs and first variants. Ownership and recruitment are separate.",
+                  prediction=pred, measured=sample["actor"] if sample else None)
+    if details:
+        result.update(sample=sample, form=f, tower_and_bloom=lib.load("lab","gear_forms")[code])
+    return result
+
+
+def jackpot_request(lib, term="", details=False):
+    """Compare the direct target jackpot component with explicit alignment and rewards."""
+    import jackpot
+    rows = lib.load("lab","jackpot_model")
+    cycles = lib.load("lab","jackpot_cycle")
+    candidates = lib.load("lab","jackpot_frontier")
+    names = jackpot.examples()
+    info = dict(conditions=jackpot.CONDITIONS, prior=jackpot.PHASES,
+                metrics=dict(direct="P(direct target jackpot)",
+                             mean_prisms="Expected Prisms from those jackpots per prepared spin",
+                             mean_levels="Expected shared non-Prism donor ceiling per prepared spin",
+                             third="P(direct jackpot and at least three Prisms)",
+                             one="Mean retained increments for one receiver given jackpot",
+                             joint="Mean increments shared by both receivers given jackpot"))
+    if not term:
+        return dict(info, count=len(cycles), named=names, frontier=candidates,
+                    cycle="Equal weight for each offset 0–29. Includes duplicate effects from inactive cores.",
+                    syntax="Example name or eight comma-separated core IDs, then optional /phase/target/ban")
+    parts = term.split("/")
+    if len(parts)>4 or not parts[0]:
+        raise ValueError("Expected example or core IDs, then /phase/target/ban")
+    code = names.get(parts[0], parts[0].replace(",", "+"))
+    ids = sorted(code.split("+"))
+    key = "+".join(ids)
+    if key not in cycles:
+        raise ValueError("Choose one of the screened sets or named examples. Run jackpot for candidates.")
+    if len(parts)==1:
+        profile = {phase:rows[key+"/"+phase] for phase in jackpot.PHASES}
+        return dict(info, scenarios=profile, cycle=cycles[key],
+                    on_frontier=[p for p,values in candidates.items() if
+                                 (key if p=="cycle" else key+"/"+p) in values])
+    phase = parts[1]
+    if phase=="cycle" and len(parts)==2:
+        return dict(info, average=cycles[key], offsets=jackpot.WEIGHTS)
+    if phase not in jackpot.PHASES:
+        raise ValueError("Use fresh, note, gold, both or cycle")
+    target = parts[2].upper() if len(parts)>2 else "W"
+    ban = parts[3].upper() if len(parts)>3 else ("W" if target=="A" else "A")
+    precomputed = target=="W" and ban=="A"
+    rowkey = key+"/"+phase
+    result = rows[rowkey] if precomputed else jackpot.calculate(
+        lib.load("catalog","constants")["slot"]["symbolWeights"], ids, phase, target, ban)
+    out = dict(info, prediction=result, from_precomputed_grid=precomputed)
+    if details:
+        out["given_direct"] = jackpot.joker_weights(result["match"],result["joker"],result["fixed"])
+        if precomputed:
+            out["setup"] = lib.load("lab","jackpot_setup")[rowkey]
+            out["model_path"] = pointer("lab","jackpot_model",rowkey)
+            out["test_path"] = pointer("lab","jackpot_setup",rowkey)
+        out["core_names"] = {code:lib.load("catalog","cores")[code]["name_en"] for code in ids}
+    return out
+
+
+def golden_request(lib, term="", details=False):
+    """Model immediate settlement, conditional on a visible board and the final golden position."""
+    import settlement
+    if not term:
+        return dict(boards=settlement.CODES, example="WJWWWWWWW/5/2/0/0/1",
+                    fields="Grid J=Joker, gold 1..9 or 0, copies, rare and legendary counters, Grin 1/0")
+    parts = term.upper().split("/")
+    if len(parts)>6:
+        raise ValueError("Expected grid/cell/copies/rare/legendary/grin")
+    code = parts[0]
+    cell, copies, rare, legend, grin = list(map(int,parts[1:])) + [0,2,0,0,1][len(parts)-1:]
+    if grin not in (0,1):
+        raise ValueError("Grin status must be 0 or 1")
+    out = settlement.forecast(code, cell or None, copies, rare, legend, bool(grin))
+    out["condition"] = ("W41 full research, fresh payouts, base lines only. Final golden cell after any relocation. "
+                        "Independent grade rolls conditional on the evolving counters. Excludes board probability.")
+    out["rows"] = list(settlement.steps(code,cell or None,copies,bool(grin)))
+    if details:
+        rows = lib.load("lab", "golden_grants")
+        out["evidence"] = [k for k,v in rows.items() if k.startswith(f"{code}/{copies}/")
+                           and v["actual"] == (cell or None) and v["forecast"]["counters"] == out["counters"] and grin]
+        if out["evidence"]:
+            k = out["evidence"][0]
+            out["example"] = {"key":k, "derived":rows[k], "observed":lib.load("lab","golden_delivery")[k]}
+    return out
+
+
+def hammer_request(lib, term="", details=False):
+    import settlement
+    groups = lib.load("lab", "hammer_summary")
+    if not term:
+        return groups
+    if term in groups:
+        out = dict(groups[term], condition="Fixed 1/60 s test updates and supplied cores, one stop per reel.")
+        if details:
+            kind, timing = term.split("/")
+            out["records"] = {k:v for k,v in lib.load("lab","hammer_time").items()
+                              if k.startswith(kind+"/") and k.endswith("/"+timing)}
+        return out
+    if term not in set(settlement.hammer_cases()):
+        raise ValueError("Use a scenario such as assisted/aligned or assisted/137/18")
+    raw = lib.load("lab", "hammer_time")[term]
+    return dict(raw=raw, reserved=settlement.planned_fixed(raw))
+
+
 def lever_request(lib, term="", details=False):
     """W41 pending vs ordinary, or placement sensitivity for a specified 3 by 3 grid."""
     import comeback
@@ -534,6 +829,179 @@ def lever_request(lib, term="", details=False):
                 condition="Each distinct placement counted once, independent of its probability in play.",
                 bloodline=comeback.survival(code, target or "W"),
                 with_black_note=comeback.survival(code, target or "W", True))
+
+
+def position_request(lib, term="", details=False):
+    """Report membership for a roster center, or paired battles for a supplied layout."""
+    import formations
+    import zones
+    study = lib.load("lab","placement_rates")
+    if not term:
+        return dict(bounds=formations.BOUNDS, samples=lib.load("lab","zone_stats"),
+                    note="The two spot centers vary by field. Pass /cx/cy to override the example center.",
+                    fallback_layouts={k:[formations.place(k,i) for i in range(3)]
+                    for k in zones.LAYOUTS}, examples=["W/386/197","M/279/197","zones-1140/100"],
+                    starts=sorted(study))
+    tokens = term.split("/")
+    if tokens[0] in ("W","A","S","M","D","H"):
+        sym = tokens[0]
+        if len(tokens) not in (3,5):
+            raise ValueError("Supply the symbol and unit center in virtual coordinates, e.g. W/386/197")
+        x,y = map(int,tokens[1:3])
+        if [x,y] != formations.clamp([x,y]):
+            raise ValueError("Outside the measured roster clamp")
+        tests = lib.load("lab","zones")
+        out = {}
+        for item in ("11","40"):
+            name = item+"/1/"+sym
+            t = tests[name]
+            active = (t["cases"][0]["inZone"] if item=="40" else t["cases"][0]["results"][0][1]>0)
+            local = t["spot"].copy()
+            if len(tokens)==5:
+                local["x"],local["y"] = map(int,tokens[3:])
+            inside = any(dx==x-local["x"] and lo<=y-local["y"]<=hi for dx,lo,hi in t["bands"])
+            out[item] = dict(inside=inside, eligible=active, applies=inside and active, center=[local["x"],local["y"]],
+                             nearest=zones.reachable(local), reachable=zones.inside(local,*zones.reachable(local)),
+                             source=pointer("lab","zones",name))
+            if details:
+                out[item].update(spot=local, sample_controls=t["cases"])
+        return dict(symbol=sym, center=[x,y], feet=[x,y+32], fields=out,
+                    condition="Rank-two normal first branch, measured Stage 1 scale. Uses the example center from seed 937 unless supplied. Ignores subsequent movement.")
+    key = term+"/100" if len(tokens)==2 else term
+    if key not in study:
+        raise ValueError("Choose a layout such as zones-1140/100 or a point such as M/279/197")
+    result = dict(summary=study[key], cost=lib.load("lab","placement_costs")[study[key]["team"]])
+    if details:
+        result["battles"] = lib.load("lab","placements")["cases"][key]
+    return result
+
+
+def stream_request(lib, term="", details=False):
+    """Compare two short sequences or show the observed quantile bands."""
+    import streams
+    result = lib.load("lab","stream_tests")
+    fields = term.split("/")
+    if not term:
+        return {k:v for k,v in result.items() if details or k!="panels"}
+    if fields[0] not in streams.PAIRS or len(fields)>2:
+        raise ValueError("Choose shared, separate, shifted or canonical, optionally followed by /137, /563, /947 or /1459")
+    panel = result["panels"][fields[0]]
+    if len(fields)==1:
+        return panel
+    if fields[1] not in panel:
+        raise ValueError("Unknown stream label")
+    pair = [fields[1]+"/"+k for k in streams.PAIRS[fields[0]]]
+    out = dict(panel[fields[1]],design=result["design"][fields[0]],conditions=result["conditions"],
+               paths=[pointer("lab","random_path",key) for key in pair])
+    if details:
+        out["records"] = [lib.load("lab","random_path")[key] for key in pair]
+    return out
+
+
+def forecast_request(lib, term="", details=False):
+    """Query committed predictions, payments, and private draw fixtures."""
+    import forecast
+    data = lib.load("lab","forecasts")
+    if not term:
+        return data
+    key,*tail = term.split("/")
+    if key not in data["profiles"] or len(tail)>1:
+        raise ValueError("Choose immediate, timed, flexible or challenge, optionally followed by /sample")
+    answer = dict(data["profiles"][key],conditions=data["conditions"])
+    if tail:
+        label = int(tail[0])
+        if not 1<=label<=data["sample_size"]:
+            raise ValueError("Outside the synthetic sample")
+        row = lib.load("lab","forecast")[label-1]
+        answer.update(index=label,label=row["seed"],prediction=row["plans"][key],receipt=row["actual"][key],
+                      source=pointer("lab","forecast",label-1))
+        if details:
+            choices = forecast.weighted_choices(lib.load("catalog","constants")["slot"]["symbolWeights"])
+            plans,winners = forecast.decide(row["values"],label,choices)
+            answer.update(inputs=row["values"],recomputed=plans[key],alternatives=winners)
+    elif details:
+        answer["successful_indices"] = [i for i,row in enumerate(lib.load("lab","forecast"),1)
+                                        if row["actual"][key]["guarantees"]]
+    return answer
+
+
+def random_request(lib, term="", details=False):
+    """Explore paired inputs without assuming a shared seed across different panels."""
+    data = lib.load("lab","random_inputs")
+    if not term:
+        return dict(conditions=data["conditions"], ids=data["ids"], labels=data["labels"],
+                    examples=["ban/W","ban/W/A","delay","repeat/skipL","delay/1/22","ban/W/A/1024"],
+                    retrospective_only=data["hindsight"])
+    kind, *path = term.split("/")
+    panels = {"ban":("bans","draw_pairs",2), "delay":("delays","phase_draw",1), "repeat":("repeat","draw_repeat",1)}
+    if kind not in panels:
+        raise ValueError("Expected ban, delay or repeat")
+    field, raw, size = panels[kind]
+    rows = data[field]
+    if len(path)<size:
+        prefix = "/".join(path)
+        result = {k:v for k,v in rows.items() if k.startswith(prefix)}
+        if not result:
+            raise ValueError("No matching draw arms")
+        return result
+    key = "/".join(path[:size])
+    if key not in rows or len(path)>size+1:
+        raise ValueError("Unknown draw comparison")
+    result = dict(conditions=data["conditions"],summary=rows[key])
+    if len(path)>size or details:
+        source = lib.load("lab",raw)
+        if kind=="repeat":
+            sample = [source[f"{i}/{key}"] for i in range(1,25)]
+        elif kind=="ban":
+            sample = source[key]["rows"]
+            result["fields"] = ["pending","forced_positions","calls"]
+        else:
+            sample = source[key]
+            result["fields"] = ["visible","guarantees","prisms","bodies","calls_before_prepare","balance","pending"]
+        if len(path)>size:
+            n = int(path[-1])
+            if n<1 or n>len(sample):
+                raise ValueError(f"Label index 1 through {len(sample)} required")
+            result["index"] = n
+            result["sample"] = sample[n-1]
+            indices = dict(repeat=[str(n)+"/"+key],ban=[key,"rows",n-1],delay=[key,n-1])[kind]
+            result["source"] = pointer("lab",raw,*indices)
+        else:
+            result["samples"] = sample
+    return result
+
+
+def trio_request(lib, term="", details=False):
+    """Inspect the fixed LV100 team with an optional donor and equipment cost ceiling."""
+    import trios
+    rates = lib.load("lab","trio_rates")
+    costs = lib.load("lab","trio_costs")
+    if not term:
+        return dict(owners=["W09","A09","M09"], grade="prism", level=100,
+                    waves=sorted({r["wave"] for r in rates.values()}), fronts=trios.FRONT,
+                    shares=trios.SHARES, equipment=trios.GEAR,
+                    examples=["150/5/10", "share/100", "share500/100", "support-06/150"],
+                    limits="Prism signature copies and listed Essence. Recipients and leveling are supplied.")
+    parts = term.split("/")
+    name = parts.pop(0) if not parts[0].isdigit() else ""
+    if not parts or len(parts)>3 or not all(t.isdigit() for t in parts):
+        raise ValueError("Use [plan/]wave[/prism donor limit[/Essence limit]]")
+    wave, *limits = map(int, parts)
+    out = {}
+    for key, r in sorted(rates.items()):
+        if r["wave"] != wave or (name and name != r["team"] and not
+                (name=="share" and r["team"].startswith("share"))):
+            continue
+        if (limits and r["prism"] > limits[0]) or (len(limits)==2 and r["essence"] > limits[1]):
+            continue
+        t = out[key] = dict(wins=r["wins"], base_hp=r["final_hp"], prism=r["prism"],
+                             legendary=r["legendary"], rare=r["rare"], essence=r["essence"])
+        if details:
+            t.update(cost=costs[r["team"]], observations=lib.load("lab","trios")["cases"][key],
+                     contrasts={k:v for k,v in lib.load("lab","trio_pairs").items() if v["case"]==key})
+    if not out:
+        raise ValueError("No tested trio meets this combination")
+    return out
 
 
 def rarity_request(lib, term="", details=False):
@@ -583,6 +1051,32 @@ def group_request(lib, term="", details=False):
                 draws=len(selected), groups=selected)
 
 
+def allocation_request(lib, term="", details=False):
+    """Return one fixed-stream witness or a compact index of matching paths."""
+    entries = lib.load("lab", "prism_allocation")
+    key = term.casefold()
+    selected = {k: t for k, t in entries.items()
+                if not key or (k.casefold()+"/").startswith(key+"/") or k.split("/")[2] == key}
+    if key and not selected and key not in ("unit", "group"):
+        raise ValueError("Use unit, group or policy/seed/unit/actor or policy/seed/group/wave/draw")
+    header = ("Fixed donor order through the last shared deployment. Only recorded is an observed policy. "
+              "Hindsight uses later donations and maximizes retained levels at that final field. "
+              "Survival, acquisition and future gains can change if a choice changes.")
+    summary = {}
+    for k, t in selected.items():
+        summary[k] = dict(actors=t["actors"], start=t["start"], end=t["end"], transfers=t["bodies"],
+                          limit=t["limit"], final={m: a["final"] for m, a in t["outcomes"].items()})
+    out = dict(condition=header, count=len(summary))
+    if details:
+        if len(selected) != 1:
+            raise ValueError("Choose a single example for --details. Run allocation without --details for keys.")
+        name, example = next(iter(selected.items()))
+        out.update(key=name, evidence=pointer("lab", "prism_allocation", name), example=example)
+    else:
+        out["results"] = summary
+    return out
+
+
 def growth_request(lib, term="", details=False):
     """Track a recruited Prism by policy, seed and local body number."""
     options = lib.load("lab", "prism_growth")
@@ -625,6 +1119,11 @@ def journey_request(lib, term="", details=False):
                       seeds=sorted(v["seed"] for v in samples.values() if v["policy"]==policy))
         if "target_counts" in lib.meta["files"]:
             result["target_draws"] = load("target_counts").get(policy)
+        if "road_panels" in lib.meta["files"] and policy in load("road_panels"):
+            result["panels"] = load("road_panels")[policy]
+            if details:
+                result["training_pairs"] = {k: t for k,t in load("road_training").items()
+                                            if k.startswith(policy+"/")}
         if details:
             result["sequences"] = [samples[f"{policy}/{s}"] for s in result["seeds"]]
             result["vs_mixed"] = load("road_pairs").get(policy)
@@ -643,6 +1142,11 @@ def journey_request(lib, term="", details=False):
         i = n-s["first"]
         datum = raw["rows"][i]
         result["wave"] = road.wave_view(datum, raw["opts"])
+        if "calls" in datum:
+            import draws
+            result["random_calls"] = draws.ledger(datum)
+        if "seal_events" in lib.meta["files"]:
+            result["seal_events"] = [t for t in load("seal_events")[key] if t["wave"]==n]
         if windows:
             result["planned"] = windows[i]
         result["source"] = pointer("lab", "road", key, "rows", i)
@@ -686,7 +1190,7 @@ def carry_request(lib, term="", details=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=["search", "counts", "rarity", "growth", "groups", "journey", "carry", "lever", "traits", "panel", "redeem", "response", "rain", "door", "route", "research", "formation", "poison", "session", "funded", "scenario", "recovery", "offer", "shop", "bundle",
+    parser.add_argument("kind", choices=["search", "coverage", "counts", "allocation", "training", "jackpot", "golden", "hammer", "random", "streams", "forecast", "position", "trio", "rarity", "growth", "groups", "journey", "carry", "lever", "traits", "panel", "redeem", "response", "rain", "door", "route", "research", "formation", "poison", "session", "funded", "scenario", "recovery", "offer", "shop", "bundle",
                                          *CATEGORIES], nargs="?", default="counts")
     parser.add_argument("term", nargs="?", default="")
     parser.add_argument("--snapshot", type=Path, help="Path to a mechanics-* folder")
@@ -722,14 +1226,36 @@ def main():
         lib = Library(args.snapshot or newest())
         if args.kind == "search":
             result = [{k: card[k] for k in ("kind", "id", "name", "aliases")} for card in lib.search(args.term)]
+        elif args.kind == "coverage":
+            result = coverage_request(lib, args.term, args.details)
         elif args.kind == "counts":
             result = dict(Counter(r["kind"] for r in lib.index.values()))
         elif args.kind == "groups":
             result = group_request(lib, args.term, args.details)
+        elif args.kind == "allocation":
+            result = allocation_request(lib, args.term, args.details)
         elif args.kind == "growth":
             result = growth_request(lib, args.term, args.details)
+        elif args.kind == "streams":
+            result = stream_request(lib, args.term, args.details)
+        elif args.kind == "forecast":
+            result = forecast_request(lib, args.term, args.details)
+        elif args.kind == "position":
+            result = position_request(lib, args.term, args.details)
+        elif args.kind == "random":
+            result = random_request(lib, args.term, args.details)
+        elif args.kind == "trio":
+            result = trio_request(lib, args.term, args.details)
         elif args.kind == "rarity":
             result = rarity_request(lib, args.term, args.details)
+        elif args.kind == "training":
+            result = training_request(lib, args.term, args.details)
+        elif args.kind == "jackpot":
+            result = jackpot_request(lib, args.term, args.details)
+        elif args.kind == "golden":
+            result = golden_request(lib, args.term, args.details)
+        elif args.kind == "hammer":
+            result = hammer_request(lib, args.term, args.details)
         elif args.kind == "lever":
             result = lever_request(lib, args.term, args.details)
         elif args.kind == "journey":

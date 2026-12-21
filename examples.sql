@@ -367,3 +367,132 @@ SELECT * FROM journey_opportunity ORDER BY policy;
 SELECT run, wave, position, symbol, held_json, consumed, paid, jokers, targeted
 FROM journey_window WHERE ready AND doubled
 ORDER BY targeted DESC, run, wave LIMIT 20;
+
+-- Repeat the comparison with separate starting labels.
+SELECT * FROM field_layout;
+SELECT * FROM journey_by_panel ORDER BY panel, through_40 DESC, mean_survived DESC;
+SELECT j.run, j.baseline, first_difference, matched, best_field, baseline_field,
+       j.survived, baseline_survived
+FROM journey_training AS j WHERE j.first_prism IS NOT NULL OR j.baseline_prism IS NOT NULL
+ORDER BY matched DESC, j.run;
+
+-- Only the recorded rows describe observed choices. Keep the two scopes separate.
+SELECT * FROM allocation_summary ORDER BY kind, method;
+SELECT example, donors, budget, method, final_field, displaced, conversion_lv
+FROM allocation JOIN allocation_rule USING(example)
+WHERE kind='group' AND first_wave IS NOT NULL ORDER BY example, method;
+
+-- Versatile, gear-tier manuals, and current vs maximum health.
+SELECT code, traits, hp, maximum, deficit, attack, period, ticks
+FROM manual_case WHERE levels='444444' AND code='A/prism/3.1.1' AND reversed=0 ORDER BY traits;
+SELECT code, admitted, mounted, tower_hp, original_range, mounted_range
+FROM watchtower WHERE treatment='gear' AND eligible ORDER BY code;
+SELECT skill, layout, enemies, sum(bonus_hits) AS contacts, sum(credited) AS damage
+FROM bloom_delivery WHERE level>0 GROUP BY skill, layout, enemies ORDER BY skill, layout, enemies;
+SELECT sample, roster, hp, attack FROM golem WHERE sample LIKE 'contrast/%';
+SELECT sample, position, event, hp, shield, budget, held, golem_hp, second_actor, third_actor
+FROM shield_step WHERE sample IN ('base/1/24','poison/1/60','secondary/1/60')
+ORDER BY sample, position;
+
+-- An attempted heal or a launch can exceed the amount that reaches an ally.
+SELECT skill, treatment, launches, deliveries, heals, healed FROM support_cast ORDER BY skill, treatment;
+SELECT sample, tick, target, attempted, actual FROM support_event WHERE actual<attempted;
+SELECT sample, position, tick, slot, name, hp, attack
+FROM undead_reinforcement WHERE mask=7 ORDER BY sample, position;
+
+-- A matching picture can have another origin on the reel.
+SELECT timing, reel, sum(fixed), sum(visible), sum(aligned), sum(coincident)
+FROM hammer_stop WHERE treatment='assisted' GROUP BY timing, reel ORDER BY timing, reel;
+SELECT grid, requested, actual, copies, guaranteed, promoted, rolled, extra_probability
+FROM golden_draw WHERE grid='WJWWWWWWW' AND copies=2 AND seed=223 AND pity='base' ORDER BY requested;
+SELECT step, line, copy, forced, golden, grin, candidates, final_grade, prism_source, since_legendary
+FROM golden_unit WHERE sample='WJWWWWWWW/2/base/5/223' ORDER BY position;
+
+-- A direct target jackpot is one component of an attempt. All rows here
+-- assume Seal, X2 and exact prior counters. No assist has been used yet.
+SELECT phase,cores,round(direct*100,4) AS hit_pct,round(mean_prisms*100,3) AS prisms_per_100,
+       round(third*100,4) AS third_pct,round(two_receivers,2) AS levels_given_jackpot
+FROM direct_jackpot WHERE frontier ORDER BY phase,cores;
+
+-- Equal weights across 30 possible offsets. Retain the first ten by the
+-- shared ceiling per *prepared draw*, including zeros on misses.
+SELECT cores,direct,mean_prisms,mean_levels,third,frontier
+FROM jackpot_cycle ORDER BY mean_levels DESC,cores LIMIT 10;
+
+-- Consequences of changing one slot. Hold the other seven constant.
+SELECT a.phase,a.cores,b.cores,a.direct,b.direct,a.two_receivers,b.two_receivers
+FROM direct_jackpot a JOIN direct_jackpot b ON a.phase=b.phase
+WHERE a.cores='04+07+12+13+14+15+19+22' AND b.cores='04+07+12+14+15+19+22+23';
+
+-- Order of actual grants, including extras and counter resets.
+SELECT position,step,symbol,grade,forced,golden,grin,since_rare,since_legendary
+FROM jackpot_grant WHERE sample='WJWWWWWWW/full/2' ORDER BY position;
+
+-- The panel column determines what a case or a change means.
+SELECT * FROM coverage_summary ORDER BY kind;
+SELECT e.kind, e.id, e.name, c.panel, c.cases, c.changed, c.targeted, c.flags
+FROM coverage c JOIN entity e USING(kind, id)
+WHERE json_array_length(c.flags)>0 AND c.kind IN ('skill','item','trait','imprint')
+ORDER BY e.kind, e.id;
+SELECT imprint, scene, level, count(*) AS tests, sum(changed), sum(control), sum(loss)
+FROM unbound_screen GROUP BY imprint, scene, level ORDER BY imprint, scene, level;
+
+-- Trace the first absorption that changed the pending request.
+SELECT run, wave, phase, victim, symbol, pending_before, pending_after, origin, reserved
+FROM journey_seal WHERE triggered OR delivered ORDER BY run, seq LIMIT 50;
+SELECT policy, fixed, ready, delivered, attributed, attributed_bet, attributed_pairs, other_source
+FROM journey_opportunity ORDER BY attributed_pairs DESC, policy;
+
+-- Five copies of Majesty, identical teammates and equal absorption level.
+SELECT team,split,wave,prism,legendary,copies,trials,victories,leaks,round(mean_hp,2) AS hp
+FROM trio_test WHERE split IS NOT NULL AND prism=5 ORDER BY wave,victories DESC,team;
+
+-- A paired change can alter the enemy stream. Read both matching counts.
+SELECT p.sample,p.reference,p.stronger,p.weaker,p.tied,p.same_enemies,p.same_choices
+FROM trio_pair p JOIN trio_test t ON t.sample=p.sample
+WHERE t.wave=150 AND p.comparison='without Majesty' ORDER BY p.sample;
+SELECT gear,wave,control,majesty,revival,both_effects,net,trials,same_enemies
+FROM trio_interaction ORDER BY wave,gear;
+
+-- The same private input index is paired only within a panel.
+SELECT arm, target, banned, trials, hits, round(100*rate,3) AS observed_pct,
+       round(100*predicted,3) AS model_pct, identical, gained, lost
+FROM draw_input WHERE panel='ban' AND target='W' ORDER BY predicted, arm;
+SELECT wait_frames, hits, both, gained, lost, neither, identical, discordance_p
+FROM draw_input WHERE panel='delay' ORDER BY wait_frames;
+SELECT arm, same_generated, same_fixed, same_pending, same_prisms, lua_calls, love_calls
+FROM draw_control ORDER BY arm;
+SELECT wave, setup, actions, formation, combat, restock, door
+FROM journey_calls WHERE run='reference/137' ORDER BY wave;
+
+-- Whole-grid control. The all-Joker mask receives no forced ordinary unit.
+SELECT copies, grid='JJJJJJJJJ' AS all_joker, count(*) AS masks, sum(guaranteed) AS forced,
+       sum(other_prisms) AS additional, sum(supplements) AS extras
+FROM jackpot_mask WHERE treatment='full' GROUP BY copies, all_joker ORDER BY copies, all_joker;
+
+-- Each supplied donor keeps its original signature when feeding another unit.
+SELECT carried, count(*) AS forms, count(DISTINCT signature) AS sources,
+       sum(signature<>granted) AS different, min(gained) AS min_gain, max(gained) AS max_gain
+FROM donation GROUP BY carried;
+SELECT raw, level, damage FROM fortify_contact WHERE raw IN (1,9,25,100) ORDER BY raw,level;
+SELECT skill, sum(began) AS casts, sum(hit) AS hit_trials, sum(change_json<>'{}') AS changed
+FROM amplify_area GROUP BY skill;
+
+-- Compare entry clocks and wipeout on the measured Stage 1 field.
+SELECT hz, wave, mode, entry_tick, first_hit, first_hurt, enemy
+FROM entry_clock WHERE wave IN (1,5,10) AND mode IN ('native','original') ORDER BY wave,hz,mode;
+SELECT kind,hz,delay,last_death,first_leak,zero_tick,ended_tick
+FROM wipe_case WHERE wave=5 ORDER BY kind,hz,delay;
+SELECT kind,gap,first_tick,peak,direct,skills,other,damage
+FROM enemy_contact ORDER BY kind,gap;
+
+-- Conditional traits and ranged block charges.
+SELECT trait, wave, arrangement, variant, starting_atk, ending_atk, hits, dealt
+FROM trait_trigger WHERE variant IN (0,5) AND wave IN (1,5,10) ORDER BY trait,wave,arrangement,variant;
+SELECT level, symbol, enemy, sum(blocked) AS prevented, sum(lost) AS hp_lost
+FROM cloak_contact WHERE level=4 GROUP BY level,symbol,enemy ORDER BY symbol,enemy;
+
+-- A rejected spin, a free preparation and the next wave.
+SELECT sample,position,wave,kind,donor,before_symbol,after_symbol,accepted,cash,forced,symbol
+FROM seal_control WHERE sample IN ('Joker/A/retry/none','W/A/poor/none','W/A/free/none','W/A/idle/none')
+ORDER BY sample,position;

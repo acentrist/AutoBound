@@ -1,7 +1,7 @@
 -- AutoBound offline index. Text IDs retain leading zeros and a category.
 -- source_path is relative to the catalog or mechanics snapshot, then a JSON pointer.
 PRAGMA foreign_keys=ON;
-PRAGMA user_version=9;
+PRAGMA user_version=11;
 
 CREATE TABLE metadata (
     key TEXT PRIMARY KEY,
@@ -15,6 +15,205 @@ CREATE TABLE entity (
     PRIMARY KEY(kind, id)
 );
 CREATE INDEX entity_name ON entity(name COLLATE NOCASE);
+CREATE TABLE trio_test (
+    sample TEXT PRIMARY KEY, team TEXT, wave INTEGER, copies INTEGER, prism INTEGER,
+    legendary INTEGER, rare INTEGER, essence INTEGER, actors_json TEXT, imprints_json TEXT,
+    split TEXT, gear_json TEXT, trials INTEGER, victories INTEGER, leaks INTEGER, mean_hp REAL,
+    median_seconds REAL, source_path TEXT UNIQUE,
+    CHECK(prism+legendary+rare<=copies AND victories<=trials AND leaks<=trials)
+);
+CREATE TABLE trio_trial (
+    sample TEXT REFERENCES trio_test, seed INTEGER, result TEXT, deaths INTEGER, damage REAL,
+    kills INTEGER, ticks INTEGER, leaked INTEGER, base_hp REAL, source_path TEXT UNIQUE,
+    PRIMARY KEY(sample, seed)
+);
+CREATE TABLE trio_pair (
+    sample TEXT REFERENCES trio_test, reference TEXT REFERENCES trio_test, comparison TEXT,
+    stronger INTEGER, weaker INTEGER, tied INTEGER, same_enemies INTEGER, same_choices INTEGER,
+    source_path TEXT UNIQUE, PRIMARY KEY(sample,comparison)
+);
+CREATE TABLE trio_interaction (
+    gear TEXT, wave INTEGER, control INTEGER, majesty INTEGER, revival INTEGER, both_effects INTEGER,
+    net INTEGER, trials INTEGER, same_enemies INTEGER, source_path TEXT UNIQUE,
+    PRIMARY KEY(gear,wave), CHECK(net=both_effects-majesty-revival+control)
+);
+CREATE TABLE entry_clock (
+    sample TEXT PRIMARY KEY, wave INTEGER, template INTEGER, mode TEXT, hz INTEGER,
+    entry_tick INTEGER, first_hit INTEGER, first_hurt INTEGER, enemy TEXT,
+    actor_x INTEGER, actor_y INTEGER, source_path TEXT NOT NULL UNIQUE
+);
+CREATE TABLE wipe_case (
+    sample TEXT PRIMARY KEY, wave INTEGER, kind TEXT, hz INTEGER, delay REAL, sudden INTEGER,
+    entry_tick INTEGER, last_death INTEGER, first_leak INTEGER, zero_tick INTEGER,
+    ended_tick INTEGER, victory INTEGER, base_hp INTEGER, source_path TEXT NOT NULL UNIQUE
+);
+CREATE TABLE enemy_contact (
+    kind TEXT, gap INTEGER, first_tick INTEGER, peak INTEGER, spawns INTEGER,
+    direct INTEGER, skills INTEGER, other INTEGER, damage INTEGER, source_path TEXT NOT NULL UNIQUE,
+    PRIMARY KEY(kind,gap)
+);
+CREATE TABLE enemy_hit (
+    kind TEXT, gap INTEGER, hit INTEGER, tick INTEGER, actor TEXT, channel TEXT, missile INTEGER, damage INTEGER,
+    source_path TEXT NOT NULL UNIQUE, PRIMARY KEY(kind,gap,hit),
+    FOREIGN KEY(kind,gap) REFERENCES enemy_contact
+);
+CREATE TABLE draw_control (
+    arm TEXT PRIMARY KEY, trials INTEGER, same_generated INTEGER, same_fixed INTEGER,
+    same_pending INTEGER, same_visible INTEGER, same_received INTEGER, same_prisms INTEGER,
+    same_guarantees INTEGER, same_counts INTEGER, love_calls INTEGER, lua_calls INTEGER, hits INTEGER,
+    phases TEXT CHECK(json_valid(phases)), source_path TEXT UNIQUE
+);
+CREATE TABLE draw_input (
+    panel TEXT, arm TEXT, target TEXT, banned TEXT, wait_frames INTEGER,
+    trials INTEGER, hits INTEGER, rate REAL, low REAL, high REAL, predicted REAL,
+    identical INTEGER, gained INTEGER, lost INTEGER, both INTEGER, neither INTEGER,
+    mean_received REAL, mean_prisms REAL, discordance_p REAL CHECK(discordance_p BETWEEN 0 AND 1),
+    source_path TEXT UNIQUE, PRIMARY KEY(panel,arm),
+    CHECK(trials=gained+lost+both+neither AND hits=gained+both)
+);
+CREATE TABLE journey_calls (
+    run TEXT, wave INTEGER, opened INTEGER, finished INTEGER, setup INTEGER, actions INTEGER,
+    formation INTEGER, combat INTEGER, restock INTEGER, door INTEGER, source_path TEXT UNIQUE,
+    PRIMARY KEY(run,wave), FOREIGN KEY(run,wave) REFERENCES journey_wave,
+    CHECK(finished-opened=setup+actions+formation+combat+coalesce(restock,0)+coalesce(door,0))
+);
+CREATE TABLE journey_spin_calls (
+    run TEXT, wave INTEGER, position INTEGER, before_spin INTEGER, after_start INTEGER,
+    source_path TEXT UNIQUE, PRIMARY KEY(run,wave,position),
+    FOREIGN KEY(run,wave,position) REFERENCES journey_draw, CHECK(after_start>=before_spin)
+);
+CREATE TABLE trait_trigger (
+    sample TEXT PRIMARY KEY, trait TEXT, wave INTEGER, arrangement TEXT, variant INTEGER,
+    value TEXT, symbol TEXT, starting_atk REAL, ending_atk REAL, survivors INTEGER,
+    hits INTEGER, dealt INTEGER, source_path TEXT UNIQUE
+);
+CREATE TABLE trait_hit (
+    sample TEXT REFERENCES trait_trigger, hit INTEGER, tick INTEGER, enemy INTEGER,
+    attack REAL, damage INTEGER, source_path TEXT UNIQUE, PRIMARY KEY(sample,hit)
+);
+CREATE TABLE cloak_contact (
+    level INTEGER, symbol TEXT, enemy TEXT, distance INTEGER, position INTEGER, tick INTEGER,
+    blocked INTEGER, raw INTEGER, lost INTEGER, source_path TEXT UNIQUE,
+    PRIMARY KEY(level,symbol,enemy,position), CHECK(lost=raw*(1-blocked))
+);
+CREATE TABLE seal_control (
+    sample TEXT, position INTEGER, wave INTEGER, kind TEXT, donor TEXT, before_wave INTEGER, before_symbol TEXT,
+    after_wave INTEGER, after_symbol TEXT, accepted INTEGER, cash INTEGER, forced INTEGER, symbol TEXT,
+    source_path TEXT UNIQUE, PRIMARY KEY(sample, position),
+    CHECK(forced IS NULL OR forced IN (0,3))
+);
+CREATE TABLE zone_case (
+    item TEXT, level INTEGER, symbol TEXT, center_x INTEGER, center_y INTEGER, foot_y INTEGER,
+    inside INTEGER, middle_value REAL, damage_factor REAL, source_path TEXT UNIQUE,
+    PRIMARY KEY(item,level,symbol)
+);
+CREATE TABLE placement_trial (
+    sample TEXT, seed INTEGER, wave INTEGER, layout TEXT, gear TEXT, essence INTEGER,
+    outcome TEXT, hp INTEGER, spring_pulses INTEGER, in_spring INTEGER, heals INTEGER, hp_restored REAL,
+    circle_ticks INTEGER, advanced REAL, totem_calls INTEGER, requested REAL, source_path TEXT UNIQUE,
+    PRIMARY KEY(sample,seed)
+);
+CREATE TABLE zone_roll (
+    setup TEXT, seed INTEGER, item TEXT, x INTEGER, y INTEGER, nearest_x INTEGER, nearest_y INTEGER,
+    usable INTEGER, calls INTEGER, source_path TEXT UNIQUE, PRIMARY KEY(setup,seed,item)
+);
+CREATE TABLE zone_start (
+    sample TEXT, seed INTEGER, item TEXT, x INTEGER, y INTEGER, actor TEXT, actor_x REAL, actor_y REAL,
+    inside INTEGER, source_path TEXT UNIQUE, PRIMARY KEY(sample,seed,item),
+    FOREIGN KEY(sample,seed) REFERENCES placement_trial
+);
+CREATE TABLE opener_choice (
+    sample INTEGER, policy TEXT, label INTEGER, delay INTEGER, target TEXT, ban TEXT, prefix INTEGER,
+    generated TEXT, predicted TEXT, visible TEXT, paid INTEGER, total INTEGER, prisms INTEGER,
+    guaranteed INTEGER, exact INTEGER, source_path TEXT UNIQUE, PRIMARY KEY(sample,policy)
+);
+CREATE TABLE rarity_band (
+    rank INTEGER, tier TEXT, start_pct INTEGER, end_pct INTEGER, midpoint_id TEXT, source_path TEXT UNIQUE,
+    PRIMARY KEY(rank,tier)
+);
+CREATE TABLE option_draw (
+    path TEXT, label INTEGER, mode TEXT, draw INTEGER, wave INTEGER, selector TEXT, rank INTEGER,
+    at_draw INTEGER, tier_draw REAL, within_draw REAL, variant_draw REAL, remap REAL,
+    tier TEXT, trait TEXT, value TEXT, pool TEXT CHECK(json_valid(pool)), source_path TEXT UNIQUE,
+    PRIMARY KEY(path,draw)
+);
+CREATE TABLE option_pair (
+    mode TEXT, label INTEGER, same_traits INTEGER, same_rows INTEGER, first_option INTEGER,
+    first_wave INTEGER, same_inputs INTEGER, same_pool INTEGER, fields TEXT CHECK(json_valid(fields)),
+    source_path TEXT UNIQUE, PRIMARY KEY(mode,label)
+);
+CREATE TABLE progress_event (
+    sample TEXT, trait TEXT, mode TEXT, enabled INTEGER, step INTEGER,
+    credited INTEGER, handled INTEGER, first INTEGER, repeated INTEGER, saved INTEGER,
+    bonus INTEGER, remainder INTEGER, basic REAL, skill REAL, dot REAL, source_path TEXT UNIQUE,
+    PRIMARY KEY(sample,step)
+);
+CREATE TABLE mock_capacity (
+    sample TEXT PRIMARY KEY, layout TEXT, bonus INTEGER, actual INTEGER, owned INTEGER, cost INTEGER,
+    allowed INTEGER, room INTEGER, source_path TEXT UNIQUE
+);
+CREATE TABLE contact_test (
+    sample TEXT PRIMARY KEY, scenario TEXT, skill TEXT, item TEXT, trait TEXT, level INTEGER, variant INTEGER,
+    weak INTEGER, callbacks TEXT CHECK(json_valid(callbacks)), impacts INTEGER, kills INTEGER,
+    before_timer REAL, after_timer REAL, source_path TEXT UNIQUE
+);
+CREATE TABLE contact_call (
+    sample TEXT, seq INTEGER, tick INTEGER, handler TEXT, inputs TEXT CHECK(json_valid(inputs)),
+    outputs TEXT CHECK(json_valid(outputs)), source_path TEXT UNIQUE, PRIMARY KEY(sample,seq),
+    FOREIGN KEY(sample) REFERENCES contact_test
+);
+CREATE TABLE retarget (
+    sample TEXT PRIMARY KEY, item TEXT, level INTEGER, scenario TEXT, gap INTEGER, delay INTEGER,
+    distance REAL, searched INTEGER, redirected INTEGER, hit TEXT, damage REAL, source_path TEXT UNIQUE
+);
+CREATE TABLE focus_banner (
+    level INTEGER, step INTEGER, t REAL, scenario TEXT, ready REAL, expires REAL, chosen INTEGER,
+    source_path TEXT UNIQUE, PRIMARY KEY(level,step)
+);
+CREATE TABLE ailment_transfer (
+    sample TEXT PRIMARY KEY, level INTEGER, scenario TEXT, gap INTEGER, elapsed REAL,
+    receiver INTEGER, statuses INTEGER, hits INTEGER, damage INTEGER, source_path TEXT UNIQUE
+);
+CREATE TABLE ailment_hit (
+    sample TEXT, seq INTEGER, tick INTEGER, target TEXT, damage INTEGER, source_path TEXT UNIQUE,
+    PRIMARY KEY(sample,seq), FOREIGN KEY(sample) REFERENCES ailment_transfer
+);
+CREATE TABLE donation (
+    form TEXT REFERENCES form, carried TEXT, signature TEXT, granted TEXT, grant_level INTEGER,
+    inherited INTEGER, gained INTEGER, source_path TEXT NOT NULL UNIQUE,
+    PRIMARY KEY(form,carried), CHECK(gained=1+inherited)
+);
+CREATE TABLE fortify_contact (
+    level INTEGER, raw INTEGER, damage INTEGER, tick INTEGER, source_path TEXT NOT NULL UNIQUE,
+    PRIMARY KEY(level,raw), CHECK(level BETWEEN 0 AND 5 AND raw>=damage AND damage>=1)
+);
+CREATE TABLE amplify_area (
+    owner TEXT, skill TEXT, direction TEXT, gap INTEGER, began INTEGER, hit INTEGER,
+    change_json TEXT CHECK(json_valid(change_json)), source_path TEXT NOT NULL UNIQUE,
+    PRIMARY KEY(owner,direction,gap)
+);
+CREATE TABLE unbound_screen (
+    sample TEXT PRIMARY KEY, owner TEXT, scene TEXT, imprint TEXT, level INTEGER,
+    control INTEGER, loss INTEGER, changed INTEGER, difference_json TEXT CHECK(json_valid(difference_json)),
+    source_path TEXT NOT NULL UNIQUE, CHECK(level BETWEEN 1 AND 5),
+    CHECK(imprint IN ('amplify','fortify'))
+);
+CREATE TABLE coverage (
+    kind TEXT NOT NULL, id TEXT NOT NULL, panel TEXT NOT NULL,
+    cases INTEGER CHECK(cases >= 0), changed INTEGER CHECK(changed BETWEEN 0 AND cases),
+    measurements TEXT NOT NULL CHECK(json_valid(measurements)),
+    sources TEXT NOT NULL CHECK(json_valid(sources)),
+    targeted TEXT NOT NULL CHECK(json_valid(targeted)),
+    flags TEXT NOT NULL CHECK(json_valid(flags)),
+    PRIMARY KEY(kind,id),
+    FOREIGN KEY(kind,id) REFERENCES entity
+);
+CREATE VIEW coverage_summary AS
+    SELECT kind, count(*) AS definitions, sum(json_array_length(sources)>0) AS linked,
+           sum(coalesce(cases,0)>0) AS screened, sum(coalesce(changed,0)>0) AS signal,
+           sum(coalesce(changed=0 AND cases>0,0)) AS quiet, sum(json_array_length(targeted)>0) AS targeted,
+           sum(json_array_length(flags)>0) AS flagged
+    FROM coverage GROUP BY kind;
 CREATE TABLE alias (
     kind TEXT NOT NULL,
     id TEXT NOT NULL,
@@ -923,15 +1122,27 @@ CREATE TABLE prism_group (
 );
 
 -- A designated position exists even if the run could not pay for that spin.
+CREATE TABLE journey_seal (
+    run TEXT, seq INTEGER, wave INTEGER, phase TEXT, kind TEXT, action_index INTEGER,
+    owned_before INTEGER, owned_after INTEGER, used_before INTEGER, used_after INTEGER,
+    pending_before TEXT, pending_after TEXT, victim INTEGER, symbol TEXT,
+    triggered INTEGER, accepted INTEGER, delivered INTEGER, origin INTEGER,
+    origin_wave INTEGER, reserved INTEGER, spent INTEGER, source_path TEXT,
+    PRIMARY KEY(run,seq), FOREIGN KEY(run,wave) REFERENCES journey_wave,
+    CHECK(delivered=0 OR (kind='draw' AND accepted AND spent)),
+    CHECK(triggered=0 OR (kind='intake' AND symbol=pending_after))
+);
 CREATE TABLE journey_window (
     run TEXT, wave INTEGER, position INTEGER, symbol TEXT, status TEXT, held_json TEXT,
     desired INTEGER, reserved INTEGER, consumed INTEGER, carried INTEGER, seal INTEGER,
     bet_owned INTEGER, fixed INTEGER, doubled INTEGER, ready INTEGER, paid INTEGER, jokers INTEGER,
     joker_chance REAL, banned TEXT, assisted INTEGER, awarded INTEGER, guaranteed INTEGER,
-    targeted INTEGER, incidental INTEGER, source_path TEXT UNIQUE,
+    targeted INTEGER, incidental INTEGER, delivered INTEGER, origin INTEGER, origin_wave INTEGER,
+    attributed INTEGER, source_path TEXT UNIQUE,
     PRIMARY KEY(run,wave), FOREIGN KEY(run,wave) REFERENCES journey_wave,
     CHECK(status IN ('accepted','refused','not_reached')), CHECK(ready<=fixed AND ready<=carried AND ready<=seal),
-    CHECK(targeted<=guaranteed AND incidental>=0), CHECK(carried=0 OR consumed=reserved)
+    CHECK(targeted<=guaranteed AND incidental>=0), CHECK(carried=0 OR consumed=reserved),
+    CHECK(attributed=0 OR (ready AND delivered AND origin=reserved AND origin_wave=wave))
 );
 CREATE VIEW journey_opportunity AS
     SELECT r.policy, count(*) AS waves, sum(w.status='accepted') AS accepted,
@@ -942,6 +1153,150 @@ CREATE VIEW journey_opportunity AS
            sum(w.ready AND w.doubled AND w.jokers>=1) AS note,
            sum(w.ready AND w.doubled AND w.targeted>=2) AS pairs, sum(w.targeted>=2) AS all_pairs,
            sum(w.guaranteed) AS guaranteed, sum(w.targeted) AS targeted,
-           sum(w.incidental) AS incidental, sum(w.paid) AS gold
+           sum(w.incidental) AS incidental, sum(w.paid) AS gold,
+           sum(w.delivered) AS delivered, sum(w.attributed) AS attributed,
+           sum(w.attributed AND w.doubled) AS attributed_bet,
+           sum(w.attributed AND w.doubled AND w.targeted>=2) AS attributed_pairs,
+           sum(w.delivered AND NOT w.attributed) AS other_source
     FROM journey_window w JOIN journey_run r USING(run)
     GROUP BY r.policy;
+
+-- Exact controlled loadouts. IDs are strings, even for all-zero levels.
+CREATE TABLE manual_case (
+    sample TEXT PRIMARY KEY, code TEXT NOT NULL REFERENCES form, levels TEXT NOT NULL, reversed INTEGER,
+    traits TEXT, hp REAL, maximum REAL, attack REAL, period REAL, ticks INTEGER, deficit REAL,
+    gear TEXT NOT NULL, reads TEXT NOT NULL, source_path TEXT NOT NULL
+);
+CREATE INDEX manual_assignment ON manual_case(code, traits, levels);
+CREATE TABLE watchtower (
+    code TEXT REFERENCES form, treatment TEXT, level INTEGER, eligible INTEGER, admitted INTEGER,
+    seated INTEGER, mounted INTEGER, original_range REAL, mounted_range REAL, tower_hp REAL,
+    leftover REAL, targets TEXT, alone TEXT, range_after REAL, source_path TEXT NOT NULL,
+    PRIMARY KEY(code,treatment)
+);
+CREATE TABLE bloom_ratio (
+    code TEXT REFERENCES form, skill TEXT REFERENCES skill, level INTEGER, ratio REAL,
+    initial_range REAL, active_range REAL, exclusions TEXT, source_path TEXT NOT NULL,
+    PRIMARY KEY(code,level)
+);
+CREATE TABLE bloom_delivery (
+    skill TEXT REFERENCES skill, layout TEXT, enemies INTEGER, level INTEGER, ratio REAL,
+    triggers INTEGER, bonus_hits INTEGER, credited REAL, losses TEXT, source_path TEXT NOT NULL,
+    PRIMARY KEY(skill,layout,enemies,level)
+);
+CREATE TABLE golem (
+    sample TEXT PRIMARY KEY, preparation INTEGER, roster TEXT, hp INTEGER, attack INTEGER, source_path TEXT NOT NULL
+);
+CREATE TABLE shield_step (
+    sample TEXT, position INTEGER, treatment TEXT, level INTEGER, amount REAL, event TEXT,
+    result REAL, hp REAL, golem_hp REAL, held INTEGER, shield REAL, budget REAL, cooldown REAL,
+    second_actor REAL, third_actor REAL, source_path TEXT NOT NULL, PRIMARY KEY(sample,position)
+);
+CREATE TABLE support_cast (
+    sample TEXT PRIMARY KEY, skill TEXT REFERENCES skill, treatment TEXT, partners TEXT,
+    planned TEXT, launches INTEGER, deliveries INTEGER, heals INTEGER, healed REAL, source_path TEXT NOT NULL
+);
+CREATE TABLE support_event (
+    sample TEXT REFERENCES support_cast, position INTEGER, tick INTEGER, target INTEGER,
+    effect TEXT, attempted REAL, actual REAL, source_path TEXT NOT NULL, PRIMARY KEY(sample,position)
+);
+CREATE TABLE undead_reinforcement (
+    sample TEXT, skill TEXT REFERENCES skill, mask INTEGER, caster_hp REAL, caster_max REAL, caster_attack REAL,
+    position INTEGER, tick INTEGER, slot INTEGER, name TEXT, hp REAL, attack REAL, period REAL, reach REAL,
+    source_path TEXT NOT NULL, PRIMARY KEY(sample,position)
+);
+CREATE TABLE hammer_stop (
+    sample TEXT, treatment TEXT, seed INTEGER, timing TEXT, reel INTEGER, tick INTEGER,
+    initial TEXT, pending TEXT, final TEXT, phase TEXT, position REAL, shift INTEGER, stop_index INTEGER,
+    fixed INTEGER, visible INTEGER, aligned INTEGER, coincident INTEGER,
+    source_path TEXT NOT NULL, PRIMARY KEY(sample,reel)
+);
+CREATE TABLE golden_draw (
+    sample TEXT PRIMARY KEY, grid TEXT, copies INTEGER, pity TEXT, requested INTEGER, actual INTEGER,
+    seed INTEGER, bodies INTEGER, guaranteed INTEGER, promoted INTEGER, rolled INTEGER, predicted REAL,
+    extra_probability REAL, distribution TEXT, source_path TEXT NOT NULL
+);
+CREATE TABLE golden_unit (
+    sample TEXT REFERENCES golden_draw, position INTEGER, step INTEGER, line INTEGER, copy INTEGER, symbol TEXT,
+    forced INTEGER, golden INTEGER, grin INTEGER, candidates TEXT, kept TEXT, before_upgrade TEXT,
+    final_grade TEXT, prism_source TEXT, since_rare INTEGER, since_legendary INTEGER,
+    source_path TEXT NOT NULL, PRIMARY KEY(sample,position)
+);
+
+-- Geometry is in virtual game units. One row per declared input variant.
+CREATE TABLE field_layout (
+    variant TEXT PRIMARY KEY, x INTEGER, y INTEGER, width INTEGER, height INTEGER,
+    x_min INTEGER, x_max INTEGER, y_min INTEGER, y_max INTEGER, source_path TEXT UNIQUE,
+    CHECK(x <= x_min AND x_min <= x_max AND x_max <= x+width),
+    CHECK(y <= y_min AND y_min <= y_max AND y_max <= y+height)
+);
+CREATE TABLE journey_panel (
+    run TEXT PRIMARY KEY REFERENCES journey_run, panel TEXT NOT NULL, source_path TEXT UNIQUE
+);
+CREATE VIEW journey_by_panel AS
+    SELECT panel, policy, count(*) AS starts, round(avg(survived),2) AS mean_survived,
+           sum(survived>=40) AS through_40, sum(survived>=50) AS through_50,
+           sum(survived>=70) AS through_70, sum(survived>=90) AS through_90,
+           sum(first_prism IS NOT NULL) AS received, sum(first_maxed IS NOT NULL) AS deployed,
+           sum(new_prism) AS prism_total, sum(guaranteed) AS guaranteed, sum(jackpots) AS jackpots
+    FROM journey_run JOIN journey_panel USING(run)
+    WHERE fixture='from_start' GROUP BY panel, policy;
+CREATE TABLE journey_training (
+    run TEXT PRIMARY KEY REFERENCES journey_run, baseline TEXT REFERENCES journey_run,
+    first_difference INTEGER, first_prism INTEGER, baseline_prism INTEGER,
+    both INTEGER, matched INTEGER, best_field INTEGER, baseline_field INTEGER,
+    survived INTEGER, baseline_survived INTEGER, source_path TEXT UNIQUE,
+    CHECK(matched <= both AND (matched=0 OR first_prism=baseline_prism))
+);
+CREATE TABLE allocation (
+    example TEXT PRIMARY KEY, run TEXT REFERENCES journey_run, kind TEXT,
+    actors TEXT, size INTEGER, first_wave INTEGER, final_wave INTEGER,
+    donors INTEGER, budget INTEGER, material TEXT, plan TEXT, source_path TEXT UNIQUE,
+    CHECK(json_array_length(actors)=size AND size>=1 AND kind IN ('unit','group')),
+    CHECK(0<=budget AND budget<=donors AND budget<=25*size)
+);
+CREATE TABLE allocation_rule (
+    example TEXT REFERENCES allocation, method TEXT, credited INTEGER, converted INTEGER,
+    conversion_lv INTEGER, displaced INTEGER, best_field INTEGER, final_field INTEGER,
+    complete INTEGER, inventories TEXT, source_path TEXT UNIQUE,
+    PRIMARY KEY(example,method), CHECK(final_field=credited-displaced AND final_field<=best_field)
+);
+CREATE VIEW allocation_summary AS
+    SELECT kind, method, count(*) AS cases, sum(first_wave IS NOT NULL) AS played,
+           sum(donors) AS transfers, sum(budget) AS maximum, sum(final_field) AS retained,
+           sum(complete IS NOT NULL) AS completed, sum(conversion_lv) AS conversion_lv
+    FROM allocation JOIN allocation_rule USING(example)
+    GROUP BY kind,method;
+
+-- Fixed W41 conditions. Each row has a separate measured preparation.
+-- Outcome probabilities and donation ceilings come from the discrete model.
+CREATE TABLE direct_jackpot (
+    sample TEXT PRIMARY KEY, cores TEXT NOT NULL, phase TEXT NOT NULL, prior INTEGER,
+    gold INTEGER, fixed_jokers INTEGER, random_joker REAL, matching REAL,
+    direct REAL CHECK(direct BETWEEN 0 AND 1), mean_prisms REAL, mean_levels REAL, third REAL,
+    bodies_per_hit REAL, prisms_per_hit REAL, bonus_probability REAL, donors_per_hit REAL,
+    one_receiver REAL, two_receivers REAL, grades TEXT CHECK(json_valid(grades)), frontier INTEGER,
+    fixed_cells TEXT, measured_grid TEXT, gold_cell INTEGER, clover_cell INTEGER,
+    source_path TEXT UNIQUE, setup_path TEXT UNIQUE,
+    CHECK(one_receiver <= two_receivers + 1e-8 AND two_receivers <= donors_per_hit + 1e-8),
+    CHECK(third BETWEEN 0 AND direct)
+);
+CREATE TABLE jackpot_cycle (
+    cores TEXT PRIMARY KEY, direct REAL, mean_prisms REAL, mean_levels REAL, third REAL,
+    frontier INTEGER, source_path TEXT UNIQUE
+);
+CREATE TABLE jackpot_core (
+    cores TEXT REFERENCES jackpot_cycle, id TEXT, PRIMARY KEY(cores,id)
+);
+CREATE INDEX jackpot_core_by_id ON jackpot_core(id,cores);
+-- Rewards are observations on forced boards with independently supplied counters.
+CREATE TABLE jackpot_mask (
+    sample TEXT PRIMARY KEY, grid TEXT, treatment TEXT, copies INTEGER, seed INTEGER, golden INTEGER,
+    clover INTEGER, bodies INTEGER, supplements INTEGER, guaranteed INTEGER, other_prisms INTEGER,
+    source_path TEXT UNIQUE
+);
+CREATE TABLE jackpot_grant (
+    sample TEXT REFERENCES jackpot_mask, position INTEGER, step INTEGER, symbol TEXT, grade TEXT,
+    forced INTEGER, golden INTEGER, grin INTEGER, since_rare INTEGER, since_legendary INTEGER,
+    source_path TEXT NOT NULL, PRIMARY KEY(sample,position)
+);

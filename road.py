@@ -11,7 +11,9 @@ from statistics import mean, median
 import budget
 import comeback
 import offers
+import formations
 import rules
+import seal
 from journey import arr, validate_market_step, validate_steps
 from study import interval
 from transactions import interest
@@ -164,6 +166,7 @@ def sample(d):
     granted = d["opts"].get("control", False)
     return dict(
         policy=d["name"], seed=d["seed"], machine=d["machine"], map=d["map"], profile=d["mode"],
+        panel=next((k for k, labels in PANELS.items() if d["seed"] in labels), "control"),
         fixture="granted" if granted else "empty" if d["opts"].get("empty") else "from_start", first=rows[0]["wave"], last=last["wave"],
         terminal=last["terminal"], horizon=rows[0]["wave"]+d["opts"]["waves"]-1,
         waves=len(rows), wins=sum(v["outcome"] == "win" for v in rows),
@@ -187,7 +190,7 @@ def group(samples):
         terminal=sum(v["terminal"] for v in samples), survived_mean=mean(survival), survived_median=median(survival),
         survived_min=min(survival), survived_max=max(survival),
         still_active={str(w): odds(lambda r: r["first"]+r["survived"] > w)
-                      for w in (10, 20, 30, 40, 45, 50, first["horizon"])
+                      for w in (10, 20, 30, 40, 45, 50, 54, 60, 70, 80, first["horizon"])
                       if first["first"] <= w <= first["horizon"]},
         first_event={k: odds(lambda r: r["reached"][k] is not None) for k in MILESTONES},
         full_set=odds(lambda r: r["peak"]["targets"] == 8),
@@ -281,11 +284,13 @@ def target_counts(rows):
                 hit=sum(t["aimed"] > 0 for t in bet), pairs=sum(t["aimed"] >= 2 for t in bet),
                 all_pairs=sum(t["aimed"] >= 2 for t in seen), guaranteed=sum(t["guaranteed"] for t in seen),
                 targeted=sum(t["aimed"] for t in seen), incidental=sum(t["incidental"] for t in seen),
-                gold=sum(t["paid"] for t in seen), bet_gold=sum(t["paid"] for t in bet))
+                gold=sum(t["paid"] for t in seen), bet_gold=sum(t["paid"] for t in bet),
+                **(seal.counts(rows) if rows and "attributed" in rows[0] else {}))
 
 
 def validate_target(c, key, v, data):
     seq = data["target_windows"][key]
+    seal.validate_trace(c, key, data["road"][key], data["seal_events"][key], seq)
     if v["fixture"] != "from_start":
         c.check("run_window", key+"/excluded", seq, [])
         return
@@ -325,19 +330,36 @@ def normalize(data):
             raise ValueError(f"Failed series {key}")
         v = samples[key] = sample(d)
         name = v["policy"]
-        cfg = dict(opts=d["opts"], profile=d["mode"], machine=d["machine"], map=d["map"])
+        cfg = dict(opts=d["opts"], profile=d["mode"], machine=d["machine"], map=d["map"], geometry=d["geometry"])
         if config.setdefault(name, cfg) != cfg:
             raise ValueError(f"Inconsistent policy configuration for {name}")
         groups[name].append(v)
     windows = data["target_windows"] = {k: target_opportunities(v) for k,v in data["road"].items()}
+    trace = data["seal_events"] = {k: seal.trace(v) for k,v in data["road"].items()}
+    for key, series in windows.items():
+        seal.match(series, trace[key])
     data["target_counts"] = {k: target_counts([t for key, s in samples.items()
                                               if s["policy"] == k for t in windows[key]])
                              for k, rows in groups.items() if rows[0]["fixture"] == "from_start"}
     data["road_config"] = config
     data["road_samples"] = samples
     data["road_rates"] = {k: group(rows) for k, rows in groups.items()}
+    data["road_panels"] = {k: {p: group([r for r in rows if r["panel"] == p])
+                                  for p in PANELS if any(r["panel"] == p for r in rows)}
+                           for k, rows in groups.items() if rows[0]["fixture"] == "from_start"}
     data["road_pairs"] = {k: contrast(rows, groups["mixed"]) for k, rows in groups.items()
                           if rows[0]["fixture"] == "from_start" and k != "mixed"}
+
+def next_countdown(source, wait, position, total, counter):
+    """After hand counter, restore a paused clock or schedule the next ordinary draw."""
+    if source == "countdown":
+        return offers.wait(counter+1)
+    if source != "door" or not 1 <= position <= total or wait is None or wait < 0:
+        raise ValueError("Invalid door hand")
+    if position < total:
+        return 0
+    return wait or offers.wait(counter+1)
+
 
 def validate_hands(c, key, d, definitions, source, rows, balance, wait):
     """Replay each three-card deal, refresh and inventory change in order."""
@@ -381,7 +403,7 @@ def validate_hands(c, key, d, definitions, source, rows, balance, wait):
             owned.append(best)
         c.fields("run_hand", name, h, dict(grant=best if take else None, skip=None if take else True,
                  replaced=old if take else None, final=essence,
-                 next=offers.wait(counter+1) if source=="countdown" else wait))
+                 next=next_countdown(source, wait, i, len(rows), counter)))
         c.check("run_hand", name+"/after", arr(h["after"]), owned)
     return owned, counter, free
 
@@ -427,7 +449,7 @@ def validate_door(c, key, event, balance, d, cores):
     choices = {t["reward"] for t in event["cards"]}
     c.check("run_door", key+"/size", len(choices), 3)
     c.check("run_door", key+"/choice", reward, "core" if "core" in choices else "gold")
-    n = ref["picks"] if reward == "core" else 0
+    n = (ref["picks"] if reward == "core" else 0) + int(before["wait"] == 0)
     c.check("run_door", key+"/hands", len(event["hands"]), n)
     c.fields("run_door", key, after, dict(door=None, coins=before["coins"]+(ref["gold"] if reward=="gold" else 0),
              jungsu=before["jungsu"]+(ref["essence"] if reward=="essence" else 0),
@@ -438,7 +460,8 @@ def validate_door(c, key, event, balance, d, cores):
     for h in event["hands"]:
         c.check("run_door", key+"/cash", h["initial"], cash)
         cash = h["final"]
-    c.fields("run_door", key, end, dict(door=None, wait=before["wait"], coreSelectionsMade=counter,
+    resume = next_countdown("door", before["wait"], n, n, counter) if n else before["wait"]
+    c.fields("run_door", key, end, dict(door=None, wait=resume, coreSelectionsMade=counter,
              coreFreeRerollsRemaining=free, coins=after["coins"], jungsu=cash))
     return owned, counter, free
 
@@ -682,6 +705,8 @@ def validate_plan(c, key, row, opts, catalog, current):
         a, v = t["before"], t["victim"]
         if t["phase"] == "field":
             units[a["id"]], units[v["id"]] = a, v
+        if train == "frequency" and a["grade"] == "prism":
+            continue  # Reconstructed in order, across all receivers, in allocation.validate_frequency.
         prefer = list(COMMON.values()) if train and a["grade"] == "prism" else opts["imprints"]
         limit = catalog["constants"]["imprint"]["slots"][a["grade"]]
         action, pos = transfer_request(t["tag"], a["imprints"], limit, prefer)
@@ -709,12 +734,14 @@ def validate_plan(c, key, row, opts, catalog, current):
 
 
 def validate_run(c, name, d, catalog):
+    import draws
+    draws.validate_ledger(c, name, d)
     ctrl = d["opts"].get("control", False)
     empty = d["opts"].get("empty", False)
     first = 39 if ctrl else 1
     rows = d["rows"]
     initial = d["initial"]
-    c.fields("run_trace", name, d, dict(map=44, limit=8, difficulty=3, mode="full"))
+    c.fields("run_trace", name, d, dict(geometry=formations.FIELD, map=44, limit=8, difficulty=3, mode="full"))
     c.check("run_trace", name+"/key", name, f'{d["name"]}/{d["seed"]}')
     c.check("run_trace", name+"/boost", d["choices"], {catalog["cores"][i]["key"]: True for i in d["opts"]["boost"]})
     c.check("run_trace", name+"/end", len(rows) <= d["opts"]["waves"] and
@@ -751,6 +778,10 @@ def validate_run(c, name, d, catalog):
         w = first+i
         key = f"{name}/W{w}"
         c.check("run_trace", key+"/wave", r["wave"], w)
+        c.fields("run_map", key, r, dict(geometry=formations.FIELD, admitted=formations.RECT))
+        for actor_idx, actor in enumerate(r["fighters"]):
+            xy = [actor["x"], actor["y"]]
+            c.check("run_map", f"{key}/{actor_idx}", xy, formations.clamp(xy))
         c.check("run_trace", key+"/state", r["open"], expected)
         c.check("run_trace", key+"/active", r["open"]["terminal"], False)
         if i:
@@ -788,10 +819,16 @@ def validate_run(c, name, d, catalog):
 
 # The fixed panel was chosen before either published capture. The two
 # artificial controls never enter a from-start comparison.
-SEEDS = (137, 259, 431, 563, 719, 821, 947, 1103)
+HORIZON = 90
+PANELS = {"original": (137, 259, 431, 563, 719, 821, 947, 1103),
+          "fresh": (1193, 1327, 1459, 1597, 1699, 1811, 1933, 2081)}
+SEEDS = PANELS["original"] + PANELS["fresh"]
+TRAINING = {"growW": "mixed", "growA": "archer", "rotateW": "mixed", "rotateA": "archer",
+            "frequencyW": "mixed", "frequencyA": "archer",
+            "frequencyCandle": "tornCandle", "frequencySeed": "tornSeed"}
 POLICIES = ("reference", "torchReverse", "tornCandle", "hotSecond", "tornHot", "mixed",
             "deferLever", "value", "spread", "focus", "noHold", "noMerc", "noBet", "noStones", "noShop", "archer",
-            "duelist", "mage")
+            "duelist", "mage", *TRAINING, "freshClover", "goldOnly", "tornSeed", "tornGold", "tornWild", "tornClover")
 CONTROLS = ("control", "empty")
 
 
@@ -814,14 +851,20 @@ def validate(c, data, catalog, seeds=SEEDS):
         desired = opts["targets"]
         c.check("run_design", name+"/favorites", opts["boost"], desired[:2])
         c.check("run_design", name+"/unique", len(set(desired)), 8)
+        train = None
+        if name in TRAINING:
+            baseline = config[TRAINING[name]]["opts"]
+            train = "frequency" if name.startswith("frequency") else name[:-1]
+            c.check("run_design", name+"/parent", opts, dict(baseline, train=train))
         c.check("run_design", name+"/available", all(catalog["cores"][key].get("machine", cfg["machine"])
                 == cfg["machine"] for key in desired), True)
         if name in POLICIES:
             second = name in ("hotSecond", "tornHot")
-            c.fields("run_design", name, opts, dict(waves=54, draws=6, save=name!="noHold",
+            c.fields("run_design", name, opts, dict(waves=HORIZON, draws=6, save=name!="noHold",
                      contract=name!="noMerc", claim=name!="noStones", quests=True,
                      deferLever=True if name=="deferLever" else None,
-                     target={"mage":"M", "archer":"A", "duelist":"D"}.get(name, "W"),
+                     train=train,
+                     target=baseline["target"] if train else {"mage":"M", "archer":"A", "duelist":"D"}.get(name, "W"),
                      consumeAt=2 if second else 1, double=None if name=="noBet" else 2 if second else 1,
                      trim=8 if name=="spread" else 4, split=None if name in ("focus", "spread") else 31))
             c.check("run_design", name+"/shopping", bool(opts.get("items")), name!="noShop")
@@ -848,6 +891,17 @@ def validate(c, data, catalog, seeds=SEEDS):
             c.check("run_rates", name+"/pairs", p["longer"]+p["shorter"]+p["equal"], len(seeds))
             c.check("run_rates", name+"/matched", [x["seed"] for x in p["pairs"]], sorted(seeds))
             c.check("run_rates", name+"/mean", p["mean_delta"], g["survived_mean"]-rates["mixed"]["survived_mean"])
+    c.check("run_design", "panels", sorted(data["road_panels"]), sorted(POLICIES))
+    for name, parts in data["road_panels"].items():
+        c.check("run_design", name+"/coverage", sum(v["n"] for v in parts.values()), len(seeds))
+        for p, panel in PANELS.items():
+            expected = set(seeds).intersection(panel)
+            subset = [s for s in samples.values() if s["policy"] == name and s["panel"] == p]
+            c.check("run_design", name+"/"+p, sorted(x["seed"] for x in subset), sorted(expected))
+            if expected:
+                c.check("run_design", name+"/"+p+"/count", parts[p]["n"], len(expected))
+        c.check("run_design", name+"/waves", sum(g["totals"]["waves"] for g in parts.values()),
+                rates[name]["totals"]["waves"])
     for name, d in data["road"].items():
         validate_run(c, name, d, catalog)
         s = samples[name]

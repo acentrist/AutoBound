@@ -28,6 +28,203 @@ class OfflineIndex(unittest.TestCase):
     def one(self, stmt, *args):
         return self.db.execute(stmt, args).fetchone()[0]
 
+    def test_draw_pairs(self):
+        data = self.lib.load("lab","random_inputs")
+        self.assertEqual(self.one("SELECT count(*) FROM draw_input"), 40)
+        self.assertEqual(self.one("SELECT count(*) FROM draw_control"), 13)
+        self.assertEqual(self.one("SELECT sum(lua_calls) FROM draw_control"), 0)
+        self.assertEqual(self.one("SELECT sum(trials) FROM draw_input WHERE panel='ban'"), 6*6*4096)
+        self.assertEqual(self.one("SELECT sum(trials) FROM draw_input WHERE panel='delay'"), 4*4096)
+        self.assertEqual(self.one("SELECT count(*) FROM draw_input WHERE rate<>hits*1./trials "
+                                  "OR gained+lost+both+neither<>trials OR discordance_p NOT BETWEEN 0 AND 1"),0)
+        self.assertEqual(self.one("SELECT count(*) FROM journey_spin_calls"),self.one("SELECT count(*) FROM journey_draw"))
+        self.assertEqual(self.one("SELECT count(*) FROM journey_calls"),self.one("SELECT count(*) FROM journey_wave"))
+        self.assertEqual(self.one("SELECT sum(door<0 OR formation<0 OR combat<0) FROM journey_calls"),0)
+        arms = query.random_request(self.lib,"ban/W")
+        self.assertEqual(len(arms),6)
+        self.assertLess(arms["W/D"]["direct"],arms["W/A"]["direct"])
+        for tag in ("ban/W/A/1024","delay/1/1","repeat/skipL/13"):
+            out = query.random_request(self.lib,tag)
+            self.assertEqual(query.resolve(out["source"],self.lib.load),out["sample"])
+        for tag in ("ban/W/W","delay/2/0","repeat/skipL/25","ban/T","delay/16","delay/1/22/1"):
+            with self.assertRaises(ValueError):
+                query.random_request(self.lib,tag)
+        for time in data["delays"].values():
+            self.assertLessEqual(time["win"]["count"], data["hindsight"]["delay"])
+
+    def test_masks(self):
+        self.assertEqual(self.one("SELECT count(*) FROM direct_jackpot"),3696)
+        self.assertEqual(self.one("SELECT count(*) FROM jackpot_cycle"),924)
+        self.assertEqual(self.one("SELECT count(*) FROM jackpot_mask"),1150)
+        self.assertEqual(self.one("SELECT count(*) FROM jackpot_mask WHERE treatment='full'"),1024)
+        self.assertEqual(self.one("SELECT count(*) FROM jackpot_mask WHERE guaranteed<>"
+                                  "CASE WHEN grid='JJJJJJJJJ' THEN 0 ELSE copies END"),0)
+        self.assertEqual(self.one("SELECT count(*) FROM jackpot_mask WHERE guaranteed>0 AND golden IS NOT NULL "
+                                  "AND substr(grid,golden,1)='J'"),0)
+        self.assertEqual(self.one("SELECT sum(bodies) FROM jackpot_mask"),self.one("SELECT count(*) FROM jackpot_grant"))
+        self.assertEqual(self.one("SELECT sum(guaranteed+other_prisms) FROM jackpot_mask"),
+                         self.one("SELECT count(*) FROM jackpot_grant WHERE grade='prism'"))
+        self.assertEqual(self.one("SELECT sum(guaranteed) FROM jackpot_mask"),
+                         self.one("SELECT count(*) FROM jackpot_grant WHERE forced"))
+
+    def test_entry_and_contact(self):
+        self.assertEqual(self.one("SELECT count(*) FROM entry_clock"),288)
+        self.assertEqual(self.one("SELECT count(*) FROM wipe_case"),144)
+        self.assertEqual(self.one("SELECT count(*) FROM enemy_contact"),42)
+        self.assertEqual(self.one("SELECT sum(direct+skills+other) FROM enemy_contact"),
+                         self.one("SELECT count(*) FROM enemy_hit"))
+        self.assertEqual(self.one("SELECT sum(damage) FROM enemy_contact"),self.one("SELECT sum(damage) FROM enemy_hit"))
+        self.assertEqual(self.one("SELECT count(*) FROM entry_clock WHERE mode='native' AND hz=60 AND "
+                                  "entry_tick<>CASE WHEN wave%10=5 THEN 151 ELSE 64 END"),0)
+        self.assertEqual(self.one("SELECT count(*) FROM trait_trigger"),196)
+        self.assertEqual(self.one("SELECT sum(dealt) FROM trait_trigger"),self.one("SELECT sum(damage) FROM trait_hit"))
+        self.assertEqual(self.one("SELECT count(*) FROM cloak_contact"),360)
+        self.assertEqual(self.one("SELECT sum(blocked) FROM cloak_contact"),20)
+        self.assertEqual(self.one("SELECT count(*) FROM cloak_contact WHERE blocked AND "
+                                  "(enemy='Goblin' OR symbol NOT IN ('A','M') OR position>level)"),0)
+
+    def test_transfer_controls(self):
+        self.assertEqual(self.one("SELECT count(*) FROM donation"),465)
+        self.assertEqual(self.one("SELECT count(DISTINCT signature) FROM donation"),31)
+        self.assertEqual(self.one("SELECT count(*) FROM donation WHERE signature<>granted OR grant_level<>1"),0)
+        self.assertEqual(self.one("SELECT count(*) FROM fortify_contact"),606)
+        self.assertEqual(self.one("SELECT count(*) FROM amplify_area"),168)
+        self.assertEqual(self.one("SELECT count(*) FROM journey_seal WHERE triggered AND symbol='Joker'"),0)
+        self.assertEqual(self.one("SELECT count(DISTINCT sample) FROM seal_control"),189)
+        self.assertEqual(self.one("SELECT count(*) FROM seal_control WHERE forced=3 AND "
+                                  "(wave<>before_wave OR before_symbol<>symbol OR symbol='Joker')"),0)
+        self.assertEqual(self.one("SELECT symbol FROM seal_control WHERE sample='Joker/A/retry/none' AND position=3"),"A")
+
+    def test_trios(self):
+        import trios
+        self.assertEqual(self.one("SELECT count(*) FROM trio_test"), 148)
+        self.assertEqual(self.one("SELECT count(*) FROM trio_trial"), 148*len(trios.SEEDS))
+        self.assertEqual(self.one("SELECT count(*) FROM trio_interaction"), 16)
+        self.assertEqual(self.one("""SELECT count(*) FROM trio_pair p
+                       JOIN trio_test t ON t.sample=p.sample JOIN trio_test r ON r.sample=p.reference
+                       WHERE t.victories-r.victories<>p.stronger-p.weaker OR r.wave<>t.wave
+                       OR p.stronger+p.weaker+p.tied<>r.trials OR p.same_choices<>t.trials"""), 0)
+        arms = query.trio_request(self.lib, "share/100")
+        self.assertEqual(len(arms), 13)
+        costs = query.trio_request(self.lib, "150/5/10")
+        self.assertTrue(all(t["essence"] <= 10 and t["prism"] <= 5 for t in costs.values()))
+        group = "share221/100/100"
+        info = query.trio_request(self.lib, "share221/100", True)[group]
+        self.assertEqual(info["cost"]["donor_count"], 65)
+        self.assertEqual(info["contrasts"][group+"/five on W"]["control"], "share500/100/100")
+        with self.assertRaises(ValueError):
+            query.trio_request(self.lib, "share555/100/5")
+
+    def test_definition_coverage(self):
+        data = self.lib.load("lab", "coverage")
+        self.assertEqual(set(self.lib.index), set(data))
+        self.assertEqual(len(data), self.one("SELECT count(*) FROM coverage"))
+        gaps = query.coverage_request(self.lib, "flagged/imprint")
+        self.assertEqual(sorted(k for k, v in gaps.items() if "no direct signature" in v["flags"]),
+                         ["amplify", "fortify"])
+        code = "form/A/prism/3.1.1"
+        rec = query.coverage_request(self.lib, code, True)
+        self.assertEqual(rec["paths"]["coverage"], "lab/coverage.json#/form:A~1prism~13.1.1")
+        self.assertEqual(query.resolve(rec["paths"]["coverage"], self.lib.load), data["form:A/prism/3.1.1"])
+        totals = query.coverage_request(self.lib)
+        for kind, *fields in self.db.execute("SELECT * FROM coverage_summary"):
+            self.assertEqual(fields, list(totals[kind].values()))
+        self.assertEqual(totals["quest"]["targeted"], 68)
+        self.assertEqual(totals["skill"]["screened"], 125)
+        self.assertEqual(totals["core"]["signal"], 7)
+        self.assertEqual(self.one("SELECT count(*) FROM unbound_screen"), 240)
+        self.assertEqual(self.one("SELECT sum(changed) FROM unbound_screen WHERE imprint='fortify'"), 120)
+        self.assertEqual(self.one("SELECT sum(cases) FROM coverage WHERE kind='awakening'"), 699)
+
+    def test_assignment_models(self):
+        self.assertEqual(self.one("SELECT count(*) FROM manual_case"), 2146)
+        self.assertEqual(self.one("SELECT count(*) FROM manual_case WHERE hp+deficit<>maximum"), 0)
+        self.assertEqual(self.one("SELECT count(*) FROM watchtower"), 475)
+        self.assertEqual(self.one("SELECT sum(mounted) FROM watchtower WHERE treatment='default'"), 55)
+        self.assertEqual(self.one("SELECT count(*) FROM watchtower WHERE mounted AND NOT eligible"), 0)
+        self.assertEqual(self.one("SELECT count(DISTINCT skill) FROM bloom_ratio WHERE ratio>0"), 54)
+        self.assertEqual(self.one("SELECT count(*) FROM bloom_delivery"), 144)
+        self.assertEqual(self.one("SELECT count(*) FROM bloom_delivery WHERE level=0 AND credited>0"), 0)
+        self.assertEqual(self.one("SELECT count(*) FROM golem"), 176)
+        self.assertEqual(self.one("SELECT count(DISTINCT sample) FROM shield_step"), 172)
+        t = query.training_request(self.lib, "A09/444444/2632", True)
+        self.assertTrue(t["matched_fixture"])
+        self.assertEqual((t["measured"]["hp"],t["measured"]["maxhp"]), (464,604))
+        rev = query.training_request(self.lib, "A/prism/3.1.1/432143/2632/rev")
+        self.assertEqual(rev["prediction"]["gear"][0]["id"], "36")
+        self.assertAlmostEqual(rev["prediction"]["actor"]["dmg"],rev["measured"]["dmg"])
+        self.assertFalse(query.training_request(self.lib, "A09/121212/26")["matched_fixture"])
+        for bad in ("WOO","A09/000","A09/333333/00","A09/333333/26/side"):
+            with self.assertRaises(ValueError):
+                query.training_request(self.lib,bad)
+
+    def test_support_roles(self):
+        self.assertEqual(self.one("SELECT count(*) FROM support_cast"), 42)
+        self.assertEqual(self.one("SELECT sum(heals+deliveries) FROM support_cast"),
+                         self.one("SELECT count(*) FROM support_event"))
+        self.assertAlmostEqual(self.one("SELECT sum(healed) FROM support_cast"),
+                               self.one("SELECT sum(actual) FROM support_event WHERE effect='heal'"))
+        self.assertEqual(self.one("SELECT count(*) FROM support_event WHERE target=1"), 0)
+        self.assertEqual(self.one("SELECT count(*) FROM undead_reinforcement"), 150)
+        self.assertEqual(self.one("SELECT count(DISTINCT sample) FROM undead_reinforcement"), 42)
+        stamps = self.db.execute("SELECT tick FROM undead_reinforcement WHERE sample='legion_of_the_dead/7/0' "
+                                 "ORDER BY position").fetchall()
+        self.assertEqual([k for k, in stamps], [19,19,19,573,573,1127])
+
+    def test_settlement_controls(self):
+        self.assertEqual(self.one("SELECT count(*) FROM hammer_stop"), 2688)
+        self.assertEqual(self.one("SELECT sum(aligned) FROM hammer_stop WHERE timing='aligned'"), 64)
+        self.assertEqual(query.hammer_request(self.lib,"assisted/aligned")["all_aligned"], 16)
+        self.assertEqual(len(query.hammer_request(self.lib,"assisted/137/18")["reserved"]), 4)
+        self.assertEqual(self.one("SELECT count(*) FROM golden_draw"), 424)
+        self.assertEqual(self.one("SELECT sum(bodies) FROM golden_draw"), self.one("SELECT count(*) FROM golden_unit"))
+        self.assertEqual(self.one("SELECT sum(guaranteed+promoted+rolled) FROM golden_draw"),
+                         self.one("SELECT count(*) FROM golden_unit WHERE final_grade='prism'"))
+        self.assertEqual(self.one("SELECT count(*) FROM golden_unit WHERE grin AND (forced OR copy<>1)"), 0)
+        self.assertEqual(self.one("SELECT count(*) FROM golden_draw WHERE substr(grid,actual,1)='J'"), 0)
+        f = query.golden_request(self.lib,"WJWWWWWWW/5/2/0/0/1",True)
+        self.assertIn(f["example"]["key"],f["evidence"])
+        self.assertAlmostEqual(f["beyond_guaranteed"], .046011666766328)
+        self.assertAlmostEqual(self.one("SELECT extra_probability FROM golden_draw WHERE sample=?",
+                                        f["example"]["key"]), f["beyond_guaranteed"])
+
+    def test_expansion_links(self):
+        for table in ("manual_case","bloom_ratio","bloom_delivery","watchtower","golem","shield_step",
+                      "support_cast","support_event","undead_reinforcement","golden_draw","golden_unit",
+                      "hammer_stop","journey_panel","field_layout","journey_training","allocation","allocation_rule"):
+            for (ref,) in self.db.execute("SELECT source_path FROM "+table+" LIMIT 3"):
+                self.assertIsNotNone(query.resolve(ref,self.lib.load),ref)
+
+    def test_panels_and_allocation(self):
+        import road
+        self.assertEqual(self.one("SELECT count(*) FROM field_layout"),5)
+        self.assertEqual(self.one("SELECT width FROM field_layout WHERE variant='field'"),380)
+        self.assertEqual(self.one("SELECT count(*) FROM journey_training"),len(road.SEEDS)*len(road.TRAINING))
+        self.assertEqual(self.one("SELECT count(*) FROM journey_training WHERE matched AND "
+                                  "first_difference<first_prism"),0)
+        parts = self.lib.load("lab", "road_panels")
+        for p, name, count, after, received, deployed in self.db.execute(
+                "SELECT panel, policy, starts, through_40, received, deployed FROM journey_by_panel"):
+            panel = parts[name][p]
+            self.assertEqual(count,panel["n"])
+            self.assertEqual(after,panel["still_active"]["40"]["count"])
+            self.assertEqual(received,panel["first_event"]["new_prism"]["count"])
+            self.assertEqual(deployed,panel["first_event"]["developed"]["count"])
+        view = query.allocation_request(self.lib)
+        self.assertEqual(view["count"], self.one("SELECT count(*) FROM allocation"))
+        self.assertEqual(self.one("SELECT count(*) FROM allocation WHERE kind='group'"),
+                         self.one("SELECT count(*) FROM prism_group"))
+        self.assertEqual(self.one("SELECT count(*) FROM allocation WHERE kind='unit'"),
+                         self.one("SELECT count(*) FROM prism_growth"))
+        self.assertEqual(self.one("SELECT count(*) FROM allocation_rule"), 5*view["count"])
+        self.assertFalse(self.one("SELECT count(*) FROM allocation JOIN allocation_rule USING(example) "
+                                  "WHERE budget<best_field OR method='hindsight' AND budget<>final_field"))
+        if view["count"]:
+            key = next(iter(view["results"]))
+            t = query.allocation_request(self.lib,key,True)
+            self.assertEqual(query.resolve(t["evidence"],self.lib.load), t["example"])
+            self.assertEqual(t["example"]["limit"], view["results"][key]["final"]["hindsight"])
+
     def test_rarity_and_costs(self):
         import rarity
         total = len(list(rarity.panel())) * len(rarity.SEEDS)
@@ -80,7 +277,7 @@ class OfflineIndex(unittest.TestCase):
     def test_journey_inputs(self):
         import road
         n = len(road.POLICIES)*len(road.SEEDS)
-        self.assertEqual(self.one("PRAGMA user_version"), 9)
+        self.assertEqual(self.one("PRAGMA user_version"), 11)
         self.assertEqual(self.one("SELECT count(*) FROM journey_run"), n+2)
         self.assertEqual(self.one("SELECT sum(runs) FROM journey_summary"), n)
         self.assertEqual(self.one("SELECT count(*) FROM journey_target"), 8*(len(road.POLICIES)+2))
@@ -179,7 +376,7 @@ class OfflineIndex(unittest.TestCase):
         self.assertEqual(result["wave"]["gold"], 550)
         self.assertEqual(query.journey_request(self.lib, "control/611/40")["wave"]["door"], "core")
         with self.assertRaises(ValueError):
-            query.journey_request(self.lib, key+"/55")
+            query.journey_request(self.lib, key+"/91")
         self.assertEqual(query.carry_request(self.lib, "jokerOnly")["fixed"], [])
         self.assertEqual(query.carry_request(self.lib, "jokerFirst")["fixed"], ["W"]*3)
         self.assertEqual(self.one("SELECT sum(forced_prism) FROM donor_carry"), 8)
@@ -344,7 +541,7 @@ class OfflineIndex(unittest.TestCase):
     def test_offer_probabilities(self):
         self.assertEqual(self.one("SELECT cumulative FROM core_window WHERE selection=8"), 110)
         self.assertEqual(self.one("SELECT count(*) FROM core_offer"), 640)
-        self.assertEqual(self.one("SELECT count(*) FROM bundle_odds"), 180)
+        self.assertEqual(self.one("SELECT count(*) FROM bundle_odds"), 360)
         self.assertEqual(self.one("SELECT count(*) FROM shop_pool"), 192)
         self.assertEqual(self.one("SELECT count(*) FROM shop_offer"), 210)
         self.assertEqual(self.one("SELECT count(*) FROM reroll"), 336)
@@ -359,7 +556,7 @@ class OfflineIndex(unittest.TestCase):
             self.assertAlmostEqual(rate,self.lib.load("lab","set_odds")[name]["best"])
 
     def test_core_replacements_and_items(self):
-        self.assertEqual(self.one("SELECT count(*) FROM core_path"), 120)
+        self.assertEqual(self.one("SELECT count(*) FROM core_path"), 240)
         self.assertEqual(self.one("SELECT sum(two_redraws) FROM core_path WHERE started_with='empty' "
                                   "AND last_choice<8"), 0.)
         self.assertEqual(self.one("SELECT min(two_redraws) FROM core_path WHERE started_with=scenario"), 1.)
@@ -434,7 +631,7 @@ class OfflineIndex(unittest.TestCase):
 
     def test_funded_attempts(self):
         source = self.lib.load("lab", "funded_rates")
-        self.assertEqual(len(source), 51)
+        self.assertEqual(len(source), 60)
         self.assertEqual(self.one("SELECT count(*) FROM funded_core"), 8*len(source))
         self.assertEqual(self.one("SELECT count(DISTINCT target) FROM funded_session"), 6)
         self.assertEqual(self.one("SELECT sum(trials) FROM funded_price"),
@@ -478,6 +675,8 @@ class OfflineIndex(unittest.TestCase):
         self.assertEqual(same["formations"]["totals"]["outcome_changed"], 0)
         self.assertEqual(same["rarity"]["totals"]["identical"], self.one("SELECT count(*) FROM grade_battle"))
         self.assertEqual(same["rarity"]["totals"]["outcome_changed"], 0)
+        self.assertEqual(same["trios"]["totals"]["identical"], self.one("SELECT count(*) FROM trio_trial"))
+        self.assertEqual(same["journeys"]["first_changes"]["groups"], {})
         self.assertEqual(same["journeys"]["totals"]["duration_changed"], 0)
         self.assertEqual(same["journeys"]["totals"]["identical_summary"],
                          self.one("SELECT sum(runs) FROM journey_summary"))

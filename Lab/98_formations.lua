@@ -1,7 +1,7 @@
 -- Detached Stage 1 formations with fixed placement and a real wave.
 local formationTrial
 do
-local function squad(config,w,level,cache,seed,provider)
+local function squad(config,w,level,cache,seed,provider,arrange)
  local owners,sets=config.owners,config.sets
  local defs=module("data.awakening").units
  local spec={}
@@ -26,7 +26,11 @@ local function squad(config,w,level,cache,seed,provider)
        v.absorbLV=3*(level-2)
        resolveVictim(b,a,v)
        a.imprints={}
-       for _,id in ipairs(sets[i])do a.imprints[#a.imprints+1]=copy(assert(cache[id]))end
+       for _,id in ipairs(sets[i])do
+          local donor=id
+          if config.shares and id=="majesty"then donor=id..config.shares[i] end
+          a.imprints[#a.imprints+1]=copy(assert(cache[donor]))
+       end
     end
     assert(a.absorbLV==level and A.identity(a)==owner,"Bad leveling")
     while A.eligible(a)do
@@ -41,10 +45,11 @@ local function squad(config,w,level,cache,seed,provider)
    item.level=item.maxLevel
    ui._itemPurchased[j]=item
  end
+ local rect=StageField.configure(b,ui)
  for j,u in ipairs(b.rosterUnits)do
-   u.x=config.layout=="protect" and (j==1 and 355 or 190-48*math.floor((j-2)/3)) or 280-60*math.floor((j-1)/3)
-   u.y=170+55*((j-1)%3)
+   u.x,u.y=StageField.place(config.layout,j)
  end
+ if arrange then arrange(b)end
  b.wave.id=w-1;b.endless.wave=w;b.endless.seed=seed or 42;b.sandboxMode=false
  local r={wave=w,seedE=b.endless.seed,level=level,allies={},events={},deaths=0,taken=0,kills=0,damage=0,elapsed=0,
           leaked=false,entered=0,total=0,peak=0,initial=b.baseHP,itemReads={}}
@@ -62,7 +67,8 @@ local function squad(config,w,level,cache,seed,provider)
      if type(item)=="table"and item.id then addCount(r.itemReads,item.id)end
    end)
  end
- observed(attachItems,function()assert(b:beginBattle(area(),{}),"blocked")end)
+ observed(attachItems,function()assert(b:beginBattle(rect,{}),"blocked")end)
+ r.geometry=StageField.snapshot(b)
  r.source=E.tableWave(b,w);r.poison=E.poisonScale(b);r.hosts=copy(E.waveTribes(b,w))
  for _,u in ipairs(b.allies)do
    if u.rosterIndex and not actors[u.rosterIndex] then
@@ -70,11 +76,13 @@ local function squad(config,w,level,cache,seed,provider)
      local a=take(u,"sym grade rank x y absorbLV dmg hp maxhp")
      a.stage=A.stage(u);a.id=A.identity(u);a.chosen=copy((u.awakening or {}).selected or {})
      a.imprints={}
-     if provider then a.levels={};a.traits=#(u.randomOptions or {})end
+     if provider or config.shares then a.levels={};a.traits=#(u.randomOptions or {})end
      for j,imp in ipairs(u.imprints or {})do
-        assert(imp.level==(config.levels and config.levels[j] or 5))
+        local level=config.levels and config.levels[j]or 5
+        if config.shares and imp.id=="majesty"then level=config.shares[u.rosterIndex]end
+        assert(imp.level==level)
         a.imprints[j]=imp.id
-        if provider then a.levels[j]=imp.level end
+        if a.levels then a.levels[j]=imp.level end
      end
      r.allies[u.rosterIndex]=a
    end

@@ -175,14 +175,15 @@ def validate(c, data, catalog):
                 c.check("grade_fight", where+"/"+field, actual, expected)
             c.fields("grade_fight", where, row, dict(
                 initial=5, wave=w, level=lv, seedE=seed, nextWave=w, bodies=1, slotCost=1,
-                capacity=8, inventory=8, itemReads={}, entered=340 if w%10==5 else 1,
+                capacity=8, inventory=8, itemReads={}, entered=formations.first_enemy(w),
                 poison=data["waves"][w-1]["poison"]))
+            check("geometry", row["geometry"], formations.FIELD)
             check("count", len(row["allies"]), 1)
             a = row["allies"][0]
             actor = v["owner"]
             stage = 1 if lv == 31 else 3
             c.fields("grade_actor", where, a, dict(id=actor, grade=v["grade"], sym=v["branch"][0], rank=3,
-                     x=280, y=170, traits=0, stage=stage, absorbLV=lv, imprints=v["imprints"],
+                     x=351, y=176, traits=0, stage=stage, absorbLV=lv, imprints=v["imprints"],
                      levels=v["levels"], maxhp=v["stats"]["hp"], hp=v["stats"]["hp"], dmg=v["stats"]["atk"]))
             pool = catalog["awakening_owners"][actor]["candidates"]
             check("choices", len(a["chosen"])==len(set(a["chosen"]))==stage and set(a["chosen"])<=set(pool), True)

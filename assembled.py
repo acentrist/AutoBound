@@ -63,11 +63,16 @@ def completion(cores, echo, goal, *, boosted=(), guarantees=0, retries=2, mercen
     return list(solve(frozenset()))
 
 
+def group(data, key):
+    """Use the extended funded designs when no separate credit trial exists."""
+    return data["session_rates"][key] if key in data["session_rates"] else data["funded_rates"][key]
+
+
 def study(data, catalog, groups):
     """Screen the named sets and retain the first-best ties for all in-set boost pairs."""
     out = {}
     for key in groups:
-        r = data["session_rates"][key]
+        r = group(data, key)
         machine, ids = r["machine"], sorted(r["ids"])
         echo = data["echo_targets"][machine]
         def run(pair, count):
@@ -82,7 +87,7 @@ def study(data, catalog, groups):
 def validate(c, data):
     for key,r in data["set_odds"].items():
         c.check("sets",key+"/pairs",len(r["pairs"]),28)
-        c.check("sets",key+"/ids",r["ids"],sorted(data["session_rates"][key]["ids"]))
+        c.check("sets",key+"/ids",r["ids"],sorted(group(data, key)["ids"]))
         for k,probs in {"base":r["baseline"],"first":r["guarantees"],**r["pairs"]}.items():
             c.check("sets",key+"/"+k,len(probs)==3 and 0<=probs[0]<=probs[1]<=probs[2]<=1,True)
         c.check("sets",key+"/best",r["best"],max(p[-1] for p in r["pairs"].values()))

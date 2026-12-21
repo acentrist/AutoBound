@@ -250,7 +250,7 @@ def validate_trials(c, data, catalog, tag):
                 == cfg["machine"] for i in ids), True)
         c.check("session", key+"/all", row["active"]["trials"]+row["other"]["trials"], n)
         c.check("session", key+"/bet", row["costs"], {str(200*int("07" in ids)): n})
-        wild = int("19" in ids and not cfg["second"])+int("14" in ids and cfg["offset"] == 4)
+        wild = int("19" in ids and not cfg["second"])+int("14" in ids and (cfg["offset"]+2)%6 == 0)
         c.check("session", key+"/jokers", row["jokers"], {str(wild): n})
         c.check("session", key+"/reset", row["restored"], {f"{weights[target]:.8f}": n})
         c.check("session", key+"/applied", row["applied"], row["active"]["trials"])

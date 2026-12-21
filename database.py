@@ -847,6 +847,12 @@ def journeys(db, lab):
                    t["ready"], t["slots"], t["prism"], t["developed"], t["level"], t["reserved"], t["redeemed"],
                    t["door"], t["hands"], t["swaps"], t["rerolls"], encode(t["held"]),
                    encode(arr(row["equipment"])), where())
+            if "calls" in row:
+                import draws
+                counted = draws.ledger(row)
+                insert(db,"journey_calls",key,w,counted["first"],counted["last"],
+                       *(counted["sections"].get(k) for k in ("setup","actions","formation","combat","restock","door")),
+                       where("calls"))
 
             def incoming(kind, member, *path):
                 insert(db, "journey_source", key, w, member["id"], kind, member["symbol"], member["grade"],
@@ -868,6 +874,9 @@ def journeys(db, lab):
                        spin["grid"], sequence[-1]["code"] if sequence else None,
                        sum(t["award"] for t in sequence), len(received), sum(u["grade"]=="prism" for u in received),
                        sum(bool(u.get("forcedStep")) for t in sequence for u in t["members"]), where("spins", i))
+                if "drawStart" in spin:
+                    insert(db,"journey_spin_calls",key,w,i+1,spin["drawStart"],spin["drawEnd"],
+                           where("spins",i,"drawStart"))
                 if spin["ok"]:
                     v = road.draw_view(spin)
                     insert(db, "journey_board", key, w, i+1, v["generated"], encode(arr(spin["forced"])),
@@ -904,6 +913,28 @@ def journeys(db, lab):
                        step["gain"], where("steps", i))
 
 
+def panel_rows(db, lab):
+    for variant, value in lab("field_map")["variants"].items():
+        r = value["rect"]
+        insert(db, "field_layout", variant, r["x"], r["y"], r["w"], r["h"], *value["bounds"],
+               query.pointer("lab", "field_map", "variants", variant))
+    for key, sample in lab("road_samples").items():
+        insert(db, "journey_panel", key, sample["panel"], query.pointer("lab", "road_samples", key, "panel"))
+    for key, t in lab("road_training").items():
+        insert(db, "journey_training", key, t["baseline"], t["first_difference"], t["first"], t["first_base"],
+               t["both"], t["matched"], t["peak"], t["peak_base"], t["survived"], t["survived_base"],
+               query.pointer("lab", "road_training", key))
+    for key, v in lab("prism_allocation").items():
+        policy, seed, kind, _ = key.split("/", 3)
+        insert(db, "allocation", key, policy+"/"+seed, kind, encode(v["actors"]), len(v["actors"]),
+               v["start"], v["end"], v["bodies"], v["limit"], encode(v["by_signature"]), encode(v["plan"]),
+               query.pointer("lab", "prism_allocation", key))
+        for method, t in v["outcomes"].items():
+            insert(db, "allocation_rule", key, method, t["credit"], t["converted"], t["bonus"],
+                   t["displaced"], t["peak"], t["final"], t["completed"], encode(t["inventories"]),
+                   query.pointer("lab", "prism_allocation", key, "outcomes", method))
+
+
 def target_rows(db, lab):
     for key, xs in lab("target_windows").items():
         for i, t in enumerate(xs):
@@ -911,7 +942,43 @@ def target_rows(db, lab):
                    encode(t["held"]), t["target_cores"], t["reserve"], t["consumed"], t["carried"],
                    t["seal"], t["bet_owned"], t["fixed"], t["doubled"], t["ready"], t["paid"],
                    t["jokers"], t["joker_chance"], t["named_ban"], t["assisted"], t["awarded"],
-                   t["guaranteed"], t["aimed"], t["incidental"], query.pointer("lab", "target_windows", key, i))
+                   t["guaranteed"], t["aimed"], t["incidental"], t.get("delivered"), t.get("origin"),
+                   t.get("origin_wave"), t.get("attributed"), query.pointer("lab", "target_windows", key, i))
+
+
+def trios(db, lab):
+    import formations
+    panel, costs, rates = (lab(k) for k in ("trios","trio_costs","trio_rates"))
+    for k,r in rates.items():
+        name = r["team"]
+        plan = panel["teams"][name]
+        insert(db,"trio_test",k,name,r["wave"],r["copies"],r["prism"],r["legendary"],r["rare"],r["essence"],
+               encode(plan["owners"]),encode(plan["sets"]),name[5:] if "shares" in plan else None,
+               encode(plan["gear"]),r["wins"]["trials"],r["wins"]["count"],r["leaked"],r["final_hp"],
+               r["duration"],query.pointer("lab","trio_rates",k))
+        for j,x in enumerate(panel["cases"][k]):
+            insert(db,"trio_trial",k,x["seed"],formations.result(x),x["deaths"],x["damage"],x["kills"],
+                   x["ticks"],x["leaked"],x["final"],query.pointer("lab","trios","cases",k,j))
+        if r["copies"] != costs[name]["donor_count"]:
+            raise ValueError("Trio supply mismatch")
+    for k,p in lab("trio_pairs").items():
+        insert(db,"trio_pair",p["case"],p["control"],p["action"],p["positive"],p["negative"],p["tied"],
+               p["equal_spawns"],p["equal_choices"],query.pointer("lab","trio_pairs",k))
+    for k,p in lab("trio_interactions").items():
+        gear,w = k.split("/")
+        insert(db,"trio_interaction",gear,int(w),*(rates[x]["wins"]["count"] for x in p["cases"]),
+               p["delta"],p["n"],p["equal"],query.pointer("lab","trio_interactions",k))
+
+
+def seal_rows(db, lab):
+    for key, xs in lab("seal_events").items():
+        for j, e in enumerate(xs):
+            a, b = e["before"] or {}, e["after"] or {}
+            insert(db, "journey_seal", key, j+1, e["wave"], e["phase"], e["kind"], e["index"],
+                   e["before"] is not None, e["after"] is not None, a.get("used"), b.get("used"),
+                   a.get("symbol"), b.get("symbol"), e["victim"], e["symbol"], e["trigger"],
+                   e["accepted"], e["delivered"], e["origin"], e["origin_wave"], e["reserved"],
+                   e["spent"], query.pointer("lab", "seal_events", key, j))
 
 
 def prism_growth(db, lab):
@@ -939,6 +1006,109 @@ def prism_growth(db, lab):
                    g["first_possible"], g["first_complete"], query.pointer("lab", "prism_groups", key, label))
 
 
+def equipment_cases(db, lab, cat):
+    for k,v in lab("manuals").items():
+        code, levels, order, traits = k.rsplit("/", 3)
+        a = v["actor"]
+        insert(db, "manual_case", k, code, levels, order=="rev", traits, a["hp"], a["maxhp"], a["dmg"],
+               a["atkPeriod"], a["atkTicks"], a["maxhp"]-a["hp"], encode(list(v["gear"])),
+               encode(v["reads"]), query.pointer("lab","manuals",k))
+    for code, row in lab("gear_forms").items():
+        for key, v in row["tower"].items():
+            a = v["start"]
+            insert(db, "watchtower", code, key, v["level"], v["eligible"], v["can"], v.get("seated", False),
+                   a["mounted"], v["preparedRange"], a["distance"], a.get("tower",{}).get("hp"),
+                   v.get("large"), encode(v["first"]), encode(v["alone"]), v["finish"]["distance"],
+                   query.pointer("lab","gear_forms",code,"tower",key))
+        for j, v in enumerate(row["bloom"]):
+            insert(db, "bloom_ratio", code, v.get("skill"), v["level"], v["ratio"], v["initialRange"],
+                   v["activeRange"], encode(v["flags"]), query.pointer("lab","gear_forms",code,"bloom",j))
+    for k,v in lab("bloom_hits").items():
+        insert(db, "bloom_delivery", v["skill"], v["layout"], v["n"], v["lv"], v["ratio"],
+               len(v["extra"]), len(v["meter"]), sum(h["to"]-h["from"] for h in v["meter"]),
+               encode(list(v["hp"])), query.pointer("lab","bloom_hits",k))
+    for k,v in lab("golem_stats").items():
+        insert(db, "golem", k, v["prep"], encode(list(v["roster"])), v["hp"], v["dmg"],
+               query.pointer("lab","golem_stats",k))
+    for k,v in lab("shield_chain").items():
+        for pos,t in enumerate(v["trace"]):
+            a = t["a"]
+            insert(db, "shield_step", k, pos+1, v["kind"], v["level"], v["amount"], t["key"],
+                   t["h"] if type(t["h"]) in (float, int) else None, a["hp"], t.get("go",{}).get("hp"),
+                   t["lock"], a.get("chalice",{}).get("hp",0), a.get("_chaliceBudget"), t["cool"],
+                   t["x"].get("broken",{}).get("hp",0), t["y"].get("broken",{}).get("hp",0),
+                   query.pointer("lab","shield_chain",k,"trace",pos))
+    for k,r in lab("support").items():
+        insert(db, "support_cast", k, r["skill"], r["mode"], encode(r["allies"]), encode(list(r["chosen"])),
+               len(r["launch"]), len(r["delivery"]), len(r["heals"]), r["healed"],
+               query.pointer("lab","support",k))
+        for pos,x in enumerate(r["delivery"]):
+            insert(db, "support_event", k,pos+1,x["tick"],x["who"],"cooldown",x["requested"],x["after"]-x["before"],
+                   query.pointer("lab","support",k,"delivery",pos))
+        for pos,x in enumerate(r["heals"]):
+            insert(db, "support_event", k,pos+1,x["tick"],x["target"],"heal",x["wanted"],x["actual"],
+                   query.pointer("lab","support",k,"heals",pos))
+    rosters = cat("module_tables")["src.game.unit_abilities"]["call_of_the_dead"]["ROSTERS"]
+    for k,r in lab("legion").items():
+        slots = {t["sym"]:(i,t["key"]) for i,t in enumerate(rosters["lich" if r["rank"]==2 else "lich_lord"],1)}
+        for i,u in enumerate(r["team"]):
+            caster = u["source"]
+            insert(db, "undead_reinforcement", k, r["skill"], r["mask"], caster["hp"], caster["maxhp"],
+                   caster["dmg"], i+1, u["at"], *slots[u["sym"]], u["maxhp"], u["dmg"], u["atkPeriod"],
+                   u["distance"], query.pointer("lab","legion",k,"team",i))
+
+
+def settlement_cases(db, lab):
+    import settlement
+    for k, r in lab("hammer_time").items():
+        marks = settlement.planned_fixed(r)
+        for i, m in enumerate(r["stops"]):
+            col = [q for q in marks if q["column"]==i+1]
+            insert(db, "hammer_stop", k,r["kind"],r["seed"],k.split("/")[-1],i+1,m["at"],r["start"],
+                   r["pending"],r["grid"],m["phase"],m["position"],m["shift"],m["stop"],len(col),
+                   sum(p["final"] is not None for p in col),sum(p["aligned"] for p in col),
+                   sum(p["same"] for p in col),query.pointer("lab","hammer_time",k,"stops",i))
+    cases = lab("golden_grants")
+    for k, r in lab("golden_delivery").items():
+        case = cases[k]
+        f,origins = case["forecast"],case["origins"]
+        insert(db, "golden_draw", k,r["code"],r["count"],r["flavor"],r["cell"],case["actual"],r["seed"],
+               len(case["records"]),f["guaranteed"],origins.get("lever",0),origins.get("roll",0),
+               f["mean"],f["beyond_guaranteed"],encode(f["distribution"]),query.pointer("lab","golden_delivery",k))
+        for i,m in enumerate(case["records"]):
+            insert(db, "golden_unit", k,i+1,m["step"],m["line"],m["copy"],m["symbol"],m["forced"],
+                   m["golden"],m["grin"],encode(m.get("draws",[])),m.get("kept"),m.get("rolled"),
+                   m["grade"],m.get("origin"),m["counters"]["unitsSinceRare"],m["counters"]["unitsSinceLegendary"],
+                   query.pointer("lab","golden_grants",k,"records",i))
+
+
+def jackpot_cases(db, lab):
+    import jackpot
+    winners = lab("jackpot_frontier")
+    for key, r in lab("jackpot_cycle").items():
+        insert(db,"jackpot_cycle",key,*(r[k] for k in jackpot.RATES),key in winners["cycle"],
+               query.pointer("lab","jackpot_cycle",key))
+        for code in r["ids"]:
+            insert(db,"jackpot_core",key,code)
+    prep = lab("jackpot_setup")
+    for key,r in lab("jackpot_model").items():
+        p = r["paid"]
+        setup = prep[key]
+        insert(db,"direct_jackpot",key,key.split("/")[0],r["phase"],setup["prior"],r["gold"],
+               r["fixed"],r["joker"],r["match"],*(r[k] for k in jackpot.RATES),p["bodies"],p["prism"],
+               p["any_extra_prism"],p["donors"],p["one"],p["joint"],encode({g:p[g] for g in jackpot.GRADES}),
+               key in winners[r["phase"]], setup["fixed"],setup["grid"],setup.get("actual"), setup.get("clover"),
+               query.pointer("lab","jackpot_model",key),query.pointer("lab","jackpot_setup",key))
+    for key,r in lab("windfall").items():
+        forced = sum("force" in t for t in r["records"])
+        insert(db,"jackpot_mask",key,r["code"],r["kind"],r["n"],r["seed"],r.get("actual"),r.get("clover"),
+               r["bodies"],sum(t["count"] for t in r["extras"]),forced,
+               sum(t["grade"]=="prism" for t in r["records"])-forced,query.pointer("lab","windfall",key))
+        for i,t in enumerate(r["records"]):
+            insert(db,"jackpot_grant",key,i+1,t["step"],t["sym"],t["grade"],"force" in t,
+                   "upgrade" in t,"grin" in t,t["rare"],t["legend"],query.pointer("lab","windfall",key,"records",i))
+
+
 def build(db, lib):
     db.executescript((HERE/"schema.sql").read_text(encoding="utf-8"))
     with db:
@@ -948,6 +1118,194 @@ def build(db, lib):
         def cat(name):
             return lib.load("catalog", name)
         roster(db, lab, cat)
+        if "coverage" in lib.meta["files"]:
+            for r in lab("coverage").values():
+                insert(db, "coverage", r["kind"], r["id"], r["panel"], r["cases"], r["changed"],
+                       *(encode(r[x]) for x in ("measurements", "sources", "targeted", "flags")))
+        if "trio_rates" in lib.meta["files"]:
+            trios(db, lab)
+        if "field_timing" in lib.meta["files"]:
+            for key,r in lab("field_timing").items():
+                insert(db, "entry_clock", key,r["wave"],r["source"],r["mode"],r["hz"],r["entry"],r.get("damage"),
+                       r.get("taken"),r["enemy"]["kind"],r["actor"]["x"],r["actor"]["y"],
+                       query.pointer("lab","field_timing",key))
+            for key,r in lab("wipe").items():
+                insert(db,"wipe_case",key,r["wave"],r["kind"],r["hz"],r["delay"],r["sudden"],r.get("entry"),
+                       r.get("death"),r.get("leak"),r.get("hit"),r["last"],r["out"]["victory"],r["final"],
+                       query.pointer("lab","wipe",key))
+            for kind, samples in lab("enemy_contact").items():
+                for gap, r in samples.items():
+                    ptr = ("lab","enemy_contact",kind,gap)
+                    insert(db,"enemy_contact",kind,int(gap),r["first"],r["peak"],len(r["group"]),
+                           *(r["totals"].get(k,0) for k in ("basic","skill","other")),r["loss"],query.pointer(*ptr))
+                    for i,t in enumerate(r["hits"]):
+                        insert(db,"enemy_hit",kind,int(gap),i+1,t["tick"],t["source"],t["kind"],t["projectile"],
+                               t["n"],query.pointer(*ptr,"hits",i))
+        if "random_inputs" in lib.meta["files"]:
+            controls = lab("random_inputs")
+            for arm,r in controls["repeat"].items():
+                insert(db, "draw_control", arm, r["n"], *(r["identical"][f] for f in (
+                       "generator","fix","pending","grid","total","prisms","guarantees","calls")),
+                       r["love"], r["lua"], r["hits"], encode(r["phases"]),
+                       query.pointer("lab","random_inputs","repeat",arm))
+            for panel,name in (("delay","delays"),("ban","bans")):
+                for arm,r in controls[name].items():
+                    wait = panel=="delay"
+                    insert(db,"draw_input",panel,arm,r.get("target","W"),r.get("ban","A"),int(arm) if wait else None,
+                           *(r["win"][f] for f in ("trials","count","rate","low","high")),
+                           controls["bans"]["W/A"]["direct"] if wait else r["direct"],
+                           r["identical"],r["gained"],r["lost"],r["both"],r["neither"],
+                           r.get("bodies"),r.get("mean_prisms"),r["discordance_p"],query.pointer("lab","random_inputs",name,arm))
+        if "trait_trigger" in lib.meta["files"]:
+            for key,r in lab("trait_trigger").items():
+                ptr = ("lab","trait_trigger",key)
+                insert(db, "trait_trigger", key,r["id"],r["w"],r["mode"],r["lv"],r.get("option"),
+                       r["starting"]["sym"],r["starting"]["dmg"],r["finish"]["dmg"],r["group"][-1]["living"],
+                       len(r["hits"]),r["finish"]["_battleDamageDealt"],query.pointer(*ptr))
+                for i,t in enumerate(r["hits"]):
+                    insert(db, "trait_hit", key,i+1,t["tick"],t["index"],t["dmg"],t["n"],query.pointer(*ptr,"hits",i))
+            for key,r in lab("cloak").items():
+                hits = {v["tick"]:v["loss"] for v in r["hits"]}
+                for i,t in enumerate(r["events"]):
+                    insert(db, "cloak_contact", r["lv"],r["s"],r["kind"],r["base"],i+1,t["when"],t["out"][0],
+                           t["args"][2],hits.get(t["when"],0),query.pointer("lab","cloak",key,"events",i))
+        if "seal_order" in lib.meta["files"]:
+            for key,r in lab("seal_order").items():
+                for i,t in enumerate(r["events"]):
+                    a,b,mods = t["prior"],t["after"],t.get("mods",{})
+                    insert(db,"seal_control", key,i+1,t["wave"],t["kind"],t.get("sym"),
+                           a.get("used"),a.get("symbol"),b.get("used"),b.get("symbol"),
+                           t.get("ok"),t.get("cash"),mods.get("fixed"),
+                           mods["forced"][0] if mods.get("forced") else None,
+                           query.pointer("lab","seal_order",key,"events",i))
+        if "placement_rates" in lib.meta["files"]:
+            for key,t in lab("zones").items():
+                item,spot = t["id"],t["spot"]
+                factor = None
+                if item=="24":
+                    x,y,foot = spot["x"],None,spot["footY"]
+                    active,value = None,t["touches"][0]["p2"]
+                else:
+                    x,y = t["center"]
+                    foot,q = spot["y"],t["cases"][0]
+                    if item=="11":
+                        active,value = q["inside"],q["results"][-1][1]
+                    else:
+                        active,value,factor = q["inZone"],q["timer"]-.2,q["damage"]/100
+                insert(db,"zone_case",item,t["level"],t["symbol"],x,y,foot,active,value,factor,
+                       query.pointer("lab","zones",key))
+            import formations
+            for key,rows in lab("placements")["cases"].items():
+                rec = lab("placement_rates")[key]
+                for i,t in enumerate(rows):
+                    insert(db,"placement_trial",key,t["seed"],t["wave"],rec["layout"],rec["gear"],rec["essence"],
+                           formations.result(t),t["final"],*(t["zones"][k] for k in ("spring","inside","heals",
+                           "restored","circle","advanced","requests","amount")),
+                           query.pointer("lab","placements","cases",key,i))
+                    for item,m in t["spots"].items():
+                        p,unit = m["actual"],m["actor"]
+                        insert(db,"zone_start",key,t["seed"],item,p["x"],p["y"],unit["sym"],unit["x"],unit["y"],
+                               m["inside"],query.pointer("lab","placements","cases",key,i,"spots",item))
+            import zones
+            for order,rows in lab("zone_rolls").items():
+                for i,t in enumerate(rows):
+                    for item in ("11","40"):
+                        if item in order:
+                            p = t[item]
+                            insert(db,"zone_roll",order,t["seed"],item,p["x"],p["y"],*p["clamp"],
+                                   zones.inside(p,*p["clamp"]),t["randomCalls"],
+                                   query.pointer("lab","zone_rolls",order,i,item))
+        if "forecast" in lib.meta["files"]:
+            for i,row in enumerate(lab("forecast")):
+                for label,d in row["plans"].items():
+                    v = row["actual"][label]
+                    insert(db,"opener_choice",i+1,label,row["seed"],d["dt"],d["target"],d.get("ban"),
+                           d["offset"],d["generated"],d["pending"],v["grid"],500-v["after"],v["total"],
+                           v["prisms"],v["guarantees"],d["pending"]==v["grid"] and d["fix"]==v["fix"],
+                           query.pointer("lab","forecast",i,"actual",label))
+        if "stream_tests" in lib.meta["files"]:
+            stream = lab("stream_tests")
+            for rank,bands in stream["bands"].items():
+                for i,b in enumerate(bands):
+                    insert(db,"rarity_band",int(rank),b["tier"],b["start"],b["end"],b["midpoint_id"],
+                           query.pointer("lab","stream_tests","bands",rank,i))
+            for key,path in lab("random_path").items():
+                if key.startswith("tier/"):
+                    continue
+                for i,r in enumerate(path["options"]):
+                    insert(db,"option_draw",key,path["label"],key.split("/")[1],i+1,r["wave"],r["kind"],
+                           r["step"],r["at"],*(v[0] for v in r["values"]),r.get("remapped"),r["tier"],
+                           r["id"],r.get("value"),encode(r["pool"]),query.pointer("lab","random_path",key,"options",i))
+            for mode,labels in stream["panels"].items():
+                for label,test in labels.items():
+                    first = test["first_option"] or {}
+                    affected = test["first_row"] or {}
+                    insert(db,"option_pair",mode,int(label),test["same_traits"],test["same_rows"],first.get("index"),
+                           affected.get("wave"),first.get("same_inputs"),first.get("same_pool"),encode(affected.get("fields",[])),
+                           query.pointer("lab","stream_tests","panels",mode,label))
+        if "counter_trigger" in lib.meta["files"]:
+            import triggers
+            import relay
+            for key,t in lab("counter_trigger").items():
+                for j,e in enumerate(t["events"]):
+                    bonus,remainder = e["get"][1:] if key.startswith("23/") else e["get"][:2]
+                    insert(db,"progress_event",key,key[:2],t["mode"],t["trait"],e["i"],e.get("credited"),
+                           e.get("handled",e.get("counted")),e.get("first"),e.get("second"),e.get("meta"),bonus,
+                           remainder,e.get("basic"),e.get("skill"),e.get("dot"),
+                           query.pointer("lab","counter_trigger",key,"events",j))
+            for key,t in lab("slot_cost").items():
+                insert(db,"mock_capacity",key,t["layout"],t["bonus"],t["actual"],t["owned"],t["cost"],
+                       t["acquire"],t["room"],query.pointer("lab","slot_cost",key))
+            for key,t in lab("contact_triggers").items():
+                mode = key.split("/")[0]
+                e = t["ev"][0] if t["ev"] else {}
+                kills = t["stats"][-1]["info"][0]["meter"].get("_battleKills",0)
+                insert(db,"contact_test",key,mode,t.get("skill"),triggers.ITEMS.get(mode) if t["level"] else None,
+                       t.get("trait"),t["level"],t["variant"],t["weak"],encode(t["counts"]),len(t["hits"]),kills,
+                       e.get("prior"),e.get("after"),query.pointer("lab","contact_triggers",key))
+                for j,x in enumerate(t["calls"]):
+                    insert(db,"contact_call",key,j+1,x["tick"],x["key"],encode(x["args"]),encode(x["out"]),
+                           query.pointer("lab","contact_triggers",key,"calls",j))
+            for key,t in lab("follow").items():
+                lens = t["states"][-1]["lens"]
+                hit = t["hits"][0] if t["hits"] else {}
+                insert(db,"retarget",key,"05",t["lv"],t["mode"],t["d"],t["late"],relay.intercept(t)[2],
+                       lens.get("searched",False),lens.get("redirected",False),hit.get("who"),hit.get("amount"),
+                       query.pointer("lab","follow",key))
+            for i,t in enumerate(lab("banner")):
+                for j,q in enumerate(t["seq"]):
+                    insert(db,"focus_banner",i,j+1,q["t"],q["tag"],q.get("readyAt"),q.get("untilTime"),q["choice"],
+                           query.pointer("lab","banner",i,"seq",j))
+            for key,t in lab("dot_relay").items():
+                who = next((i+1 for i,v in enumerate(t["delivery"]) if v),None)
+                insert(db,"ailment_transfer",key,t["lv"],t["kind"],t["gap"],t["timer"],who,
+                       sum(map(len,t["delivery"])),len(t["hits"]),sum(v[1] for _,v in t["hits"]),
+                       query.pointer("lab","dot_relay",key))
+                for j,(tick,v) in enumerate(t["hits"]):
+                    insert(db,"ailment_hit",key,j+1,tick,v[0],v[1],query.pointer("lab","dot_relay",key,"hits",j))
+        if "ranked_source" in lib.meta["files"]:
+            for form, states in lab("ranked_source").items():
+                for label, r in states.items():
+                    insert(db, "donation", form, label, r["before"]["id"], r["grant"]["id"], r["grant"]["level"],
+                           r["inherited"], r["gain"], query.pointer("lab", "ranked_source", form, label))
+            for lv, rows in enumerate(lab("fortify_contact")):
+                for j,r in enumerate(rows):
+                    insert(db, "fortify_contact", lv, r["raw"], r["loss"], r["tick"],
+                           query.pointer("lab","fortify_contact",lv,j))
+            for k,r in lab("area_pairs").items():
+                insert(db, "amplify_area", r["owner"], r["skill"], r["layout"], r["offset"],
+                       r["began"], r["hit"], encode(r["delta"]), query.pointer("lab","area_pairs",k))
+        if "unbound_pairs" in lib.meta["files"]:
+            for k,r in lab("unbound_pairs").items():
+                insert(db, "unbound_screen", k, r["owner"], r["scene"], r["imprint"], r["level"],
+                       r["control"], r["loss"], bool(r["delta"]), encode(r["delta"]),
+                       query.pointer("lab", "unbound_pairs", k))
+        if "manuals" in lib.meta["files"]:
+            equipment_cases(db, lab, cat)
+        if "golden_grants" in lib.meta["files"]:
+            settlement_cases(db, lab)
+        if "jackpot_model" in lib.meta["files"]:
+            jackpot_cases(db, lab)
         if "skill_observations" in lib.meta["files"]:
             skill_cases(db, lab)
         if "trait_pools" in lib.meta["files"]:
@@ -973,8 +1331,12 @@ def build(db, lib):
             journeys(db, lab)
         if "prism_growth" in lib.meta["files"]:
             prism_growth(db, lab)
+        if "prism_allocation" in lib.meta["files"]:
+            panel_rows(db, lab)
         if "target_windows" in lib.meta["files"]:
             target_rows(db, lab)
+        if "seal_events" in lib.meta["files"]:
+            seal_rows(db, lab)
         if "stone_receipts" in lib.meta["files"]:
             stone_rows(db, lab)
         if "research_profiles" in lib.meta["files"]:

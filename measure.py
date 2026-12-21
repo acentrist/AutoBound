@@ -44,11 +44,29 @@ import journey
 import road
 import growth
 import comeback
+import equipment
+import support
+import settlement
+import jackpot
+import allocation
+import evidence
+import donors
+import trios
+import streams
+import forecast
+import spin_path
+import zones
+import relay
+import triggers
+import draws
+import timing
+import awards
+import seal
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = set("""
     run_initial entry_guard overflow hire carry chain reveal market_cycle bounty bounty_hits carry_value road
-    lever_test draw_income echo_late grade_trials
+    lever_test draw_income echo_late grade_trials field_map
     trait_weights trait_controls trait_deals trait_trials
     stand_catalog stand_receipts stone_receipts quest_hands quest_pairs card_cycle quest_history
     research_profiles unlock_effects prism_routes door_rewards door_fate door_seeds wave_scores
@@ -73,6 +91,17 @@ REQUIRED = set("""
     blast_actions setup_trials correction_patterns correction_weights luck_state
     quest_events quest_roster quest_battles quest_boards quest_windows quest_balance stone_locks stone_spins
     combat_controls equipment_repeats item_combat trait_combat
+    manuals gear_forms golem_stats shield_chain bloom_hits support legion hammer_time golden_delivery
+    unbound_test trios
+    random_path
+    forecast draw_order
+    zones zone_rolls placements
+    contact_triggers counter_trigger slot_cost follow dot_relay banner
+    trait_trigger cloak
+    draw_pairs draw_repeat phase_draw
+    field_timing wipe enemy_contact
+    jackpot_setup windfall seal_order
+    ranked_source fortify_contact amplify_area
     torch_geometry forced_layouts hot_rows mirror_fill nudge_preview
     upgrade_tree quest_room mass_order mass_sequence breach_upgrades
     breach_counts breach_flags empty_roster consecutive_breaches
@@ -82,9 +111,17 @@ REQUIRED = set("""
     respin_actions loss_order hammer_stops nudge_effects
     grade_pity note_alignment selection_rules spin_trials spore_trials torch_trials
 """.split())
-OBSERVATIONS = {"echo_late", "grade_trials", "grade_rates", "grade_pairs",
-                "lever_test", "lever_rates", "draw_income", "hire", "carry", "chain", "reveal", "road", "road_samples", "road_rates", "road_pairs", "prism_growth", "prism_groups",
-                "target_windows", "target_counts",
+OBSERVATIONS = {"random_path", "stream_tests",
+                "placements", "placement_rates",
+                "contact_triggers", "follow",
+                "trait_trigger", "cloak",
+                "field_timing", "wipe", "enemy_contact",
+                "windfall", "jackpot_setup",
+                "amplify_area", "area_pairs",
+                "trios", "trio_rates", "trio_pairs", "trio_interactions", "unbound_test", "unbound_pairs", "coverage", "prism_allocation", "equipment_draws", "bloom_hits", "hammer_time", "hammer_summary",
+                "golden_delivery", "golden_grants", "echo_late", "grade_trials", "grade_rates", "grade_pairs",
+                "lever_test", "lever_rates", "draw_income", "hire", "carry", "chain", "reveal", "road", "road_samples", "road_rates", "road_pairs", "road_panels", "road_training", "prism_growth", "prism_groups",
+                "target_windows", "target_counts", "seal_events",
                 "trait_deals", "trait_trials", "card_cycle", "stone_receipts", "formations", "formation_rates", "formation_pairs", "poison_pulses", "poison_rules",
                 "awakening_responses", "awakening_deltas", "arrow_rain", "awakening_delivery", "arrow_conditions",
                 "core_counts", "core_windows", "awakening_effects", "awakening_ranges", "payout_delivery", "payout_followups", "delivery_totals",
@@ -124,12 +161,14 @@ def reject(value):
 
 
 def parse(raw: bytes) -> tuple[dict, dict]:
-    require(0 < len(raw) < 256_000_000, "Invalid input size")
+    require(0 < len(raw) < query.RAW_LIMIT, "Invalid input size")
     records = {}
-    for line in raw.decode("utf-8").split("\n"):
+    # Decode each suite separately. A long multi-language run should not
+    # allocate a second decoded copy of the entire instrument stream.
+    for line in raw.split(b"\n"):
         if not line:
             continue
-        row = json.loads(line, object_pairs_hook=unique, parse_constant=reject, parse_float=finite)
+        row = json.loads(line.decode("utf-8"), object_pairs_hook=unique, parse_constant=reject, parse_float=finite)
         require(isinstance(row, dict) and set(row) == {"name", "data"} and isinstance(row["name"], str),
                 "Invalid record format")
         name = row["name"]
@@ -150,8 +189,9 @@ def parse(raw: bytes) -> tuple[dict, dict]:
 
 def write(path, value):
     # Stable UTF-8 and LF even when invoked on Windows.
-    if path.name == "road.json":
-        # One compact line per sequence keeps a complete panel tractable.
+    if path.stem in {"road", "seal_events", "prism_growth", "prism_allocation", "windfall",
+                     "target_windows", "jackpot_setup", "grade_trials", "jackpot_model", "draw_pairs", "phase_draw"}:
+        # Keep a reviewable line per ID even in large panels.
         def dump(v):
             return json.dumps(v, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
         text = "{\n" + ",\n".join("  "+dump(k)+":"+dump(value[k]) for k in sorted(value)) + "\n}"
@@ -289,12 +329,12 @@ def audit(data, catalog):
     test("slots", "paylines", [[(y-1)*3+x-1 for y, x in line] for line in patterns["lines"]],
          [list(seq) for seq in rules.LINES])
     for grid, v in data["slot_cases"].items():
-        lines, jackpot = rules.evaluate(grid)
+        lines, grid_jackpot = rules.evaluate(grid)
         for part in (v, v["longForm"]):
             test("slots", grid, lists(part["lines"]), list(lines))
             test("slots", grid+"/first", part.get("first"), next(iter(lines.values()), None))
-            test("slots", grid+"/grid", part["gridJackpot"], jackpot)
-        test("slots", grid+"/result", v["resultJackpot"], jackpot)
+            test("slots", grid+"/grid", part["gridJackpot"], grid_jackpot)
+        test("slots", grid+"/result", v["resultJackpot"], grid_jackpot)
     for grid, v in data["assists"].items():
         for i, case in enumerate(v["nudge"]):
             test("nudge", f"{grid}/{i}", "".join(sum(case["grid"], [])),
@@ -370,7 +410,10 @@ def audit(data, catalog):
     core_path.validate(c, data)
     transactions.validate(c, data, catalog)
     poison.validate(c, data, catalog)
+    formations.validate_map(c, data["field_map"])
     formations.validate(c, data, catalog)
+    trios.validate(c, data, catalog)
+    zones.validate(c, data, catalog)
     rarity.validate(c, data, catalog)
     progression.validate(c, data, catalog)
     auras.validate(c, data, catalog)
@@ -384,9 +427,26 @@ def audit(data, catalog):
     comeback.validate_echo(c, data["echo_late"])
     road.validate(c, data, catalog)
     growth.validate(c, data)
+    allocation.validate(c, data)
     screens.validate_awakenings(c, data, catalog)
     screens.validate_loadouts(c, data, catalog)
     screens.validate_skills(c, data, catalog)
+    equipment.validate(c, data, catalog)
+    support.validate(c, data, catalog)
+    settlement.validate(c, data)
+    jackpot.validate_model(c, data, catalog)
+    awards.validate(c, data, catalog)
+    seal.validate_order(c, data["seal_order"])
+    donors.validate(c, data, catalog)
+    timing.validate(c, data)
+    draws.validate(c, data, catalog)
+    forecast.validate(c, data, catalog)
+    spin_path.validate_order(c, data['draw_order'])
+    c.check('draw_order', 'summary', data['draw_order_summary'], spin_path.order_view(data['draw_order']))
+    streams.validate(c, data, catalog)
+    triggers.validate(c, data, catalog)
+    relay.validate(c, data, catalog)
+    evidence.validate(c, data)
     query.check(c, data["reference"], data, catalog)
     return c.report()
 
@@ -444,7 +504,8 @@ def normalize(records, catalog):
     data["session_rates"] = sessions.summarize(data["session_trials"])
     data["funded_rates"] = sessions.summarize(data["funded_trials"])
     data["set_odds"] = assembled.study(data, catalog, [
-        "reference", "torchCandle", "torchReverse", "tornCandle", "hotSecond", "tornHot"])
+        "reference", "torchCandle", "torchReverse", "tornCandle", "hotSecond", "tornHot",
+        "freshClover", "goldOnly", "tornSeed", "tornGold", "tornWild", "tornClover"])
     data["core_paths"] = core_path.study(data, catalog)
     data["delivery_totals"] = delivery.summary(data)
     data["recovery_profiles"] = study.recovery_profiles(data, catalog)
@@ -464,6 +525,8 @@ def normalize(records, catalog):
     transactions.normalize(data, catalog)
     poison.normalize(data)
     formations.normalize(data)
+    trios.normalize(data)
+    zones.normalize(data)
     rarity.normalize(data)
     progression.normalize(data)
     data["stone_summary"] = stones.summary(data, catalog)
@@ -471,8 +534,18 @@ def normalize(records, catalog):
     traits.normalize(data, catalog)
     road.normalize(data)
     growth.normalize(data, catalog)
+    allocation.normalize(data)
+    equipment.normalize(data)
+    settlement.normalize(data)
+    jackpot.normalize(data, catalog)
     data["lever_rates"] = comeback.summary(data["lever_test"])
+    donors.normalize(data, catalog)
+    draws.normalize(data, catalog)
+    forecast.normalize(data)
+    data['draw_order_summary'] = spin_path.order_view(data['draw_order'])
+    streams.normalize(data)
     data["reference"] = query.reference(data, catalog)
+    data["coverage"] = evidence.create(data)
     data["audit"] = audit(data, catalog)
     return data
 
@@ -535,10 +608,10 @@ def differences(previous, data):
 
 
 def load_raw(path):
-    require(0 < path.stat().st_size < 256_000_000, "Invalid stream size")
+    require(0 < path.stat().st_size < query.RAW_LIMIT, "Invalid stream size")
     if path.suffix == ".gz":
         with gzip.open(path, "rb") as f:
-            return f.read(256_000_000)
+            return f.read(query.RAW_LIMIT)
     return path.read_bytes()
 
 
@@ -568,7 +641,8 @@ def publish(raw_path, catalog_dir, out, previous=None):
                     "interactions.py", "query.py", "screens.py", "wheel.py", "wave_events.py", "sessions.py",
                     "auras.py", "lookup.py", "awakening.py", "delivery.py", "budget.py", "offers.py", "assembled.py", "transactions.py",
                     "formations.py", "poison.py", "core_path.py", "progression.py", "responses.py", "stones.py", "traits.py",
-                    "journey.py", "road.py", "comeback.py", "rarity.py", "growth.py"]},
+                    "journey.py", "road.py", "comeback.py", "rarity.py", "growth.py",
+                    "equipment.py", "support.py", "settlement.py", "allocation.py", "jackpot.py", "evidence.py", "seal.py", "donors.py", "trios.py", "streams.py", "forecast.py", "spin_path.py", "zones.py", "relay.py", "triggers.py", "draws.py", "timing.py", "awards.py"]},
                 catalog_outputs={k: analyze.digest(catalog_dir/(k+".json")) for k in catalog},
                 observations=sorted(OBSERVATIONS))
     if previous is None:

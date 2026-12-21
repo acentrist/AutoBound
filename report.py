@@ -156,6 +156,11 @@ def funded(lab):
         *((f"reference{k}", f"hot{k}") for k in "ASMHD"),
         *((f"reverse{k}", f"hot{k}") for k in "ASMHD")
     ]
+    if "tornSeed" in d:
+        contrasts += [("reference","freshClover"), ("reference","goldOnly"), ("reference","tornSeedOff"),
+                      ("tornSeedOff","tornSeed"), ("tornWildOff","tornWild"), ("tornSeed","tornWild"),
+                      ("tornCandle","tornWild"), ("tornGoldNote","tornGold"), ("tornSeed","tornGold"),
+                      ("tornClover","tornWild"), ("tornClover","tornGold")]
     changes = []
     for a, b in contrasts:
         c = compare.contrast(d[a]["step"], d[b]["step"], len(contrasts))
@@ -180,7 +185,8 @@ def funded(lab):
         "is supplied to the absorption callback immediately before the attempt. The eight cores, prior "
         "visibility of the target for Old Crown and W40 victory are supplied. This test does not earn them.",
         "**Reading the table.** Offset 4 places the target draw at Torn Note's sixth preparation. It carries "
-        "an unmeasured setup cost. X2 is an additional payment. Blast, Cube and Follow are counts of "
+        "an unmeasured setup cost. Offset 3 primes Golden Lever, and offset 28 primes both counters. "
+        "Each offset precedes the one setup spin. X2 is an additional payment. Blast, Cube and Follow are counts of "
         "actions taken. The policy uses at most one Cube rotation, a single Nudge and a legal same-reel "
         "Rebound follow-up where equipped. The last three columns give guaranteed target units per 100 "
         "attempts, mean remaining W41 gold and guaranteed units per 1,000 W41 gold spent. They exclude "
@@ -791,6 +797,36 @@ def toxins(lab):
     ]
 
 
+def scarce_inputs(lab):
+    import trios
+    rates = lab("trio_rates")
+    def record(label,wave):
+        r = rates[f"{label}/{wave}/100"]["wins"]
+        return f'{r["count"]}/{r["trials"]}'
+    yield "### Five Majesty transfers across three recipients"
+    yield ("W09, A09 and M09 receive Poison, Lifesteal, Block and Relentless at level 5. Each digit is "
+           "the level of Majesty assigned in that order. A zero leaves the slot empty. All actors are "
+           "rank 3 at LV100 with no items. The rows totaling five use the same number of scarce donors. "
+           "For each wave a new fight starts. A win on one row does not fund the next one.")
+    yield table(["Split", "Prism donors", "W65", "W80", "W100", "W150"],
+                [(f"`{code}`",sum(map(int,code)),*(record("share"+code,w) for w in (65,80,100,150)))
+                 for code in trios.SHARES])
+    yield "### Trading signature rarity against equipment costs"
+    yield ("The separate gear screen gives each actor five fully leveled imprints. All six plans cost "
+           "75 direct donors. For plain, major, revive and anchor, only the Warrior varies. "
+           "Majesty replaces Brace and Revival replaces Lifesteal. The other slots stay fixed. "
+           "Support also changes the Archer and Mage. Numbers below are W150 wins per six starts. "
+           "The equipment columns list item IDs. Defense and offense each cost 60 Essence.")
+    rows = []
+    for name in trios.FRONT:
+        r = rates[name+"-none/150/100"]
+        rows.append((name,r["prism"],r["legendary"],r["rare"],*(record(name+"-"+g,150) for g in trios.GEAR)))
+    yield table(["Plan","Prism","Leg.","Rare","Bare","02","06","14","44","02 + 06","Defense","Offense"], rows)
+    yield ("See `trio_test` for exact inputs and `trio_pair` for opposite results under the same seed "
+           "label. `trio_interaction` stores the four-way difference in wins. Check equal enemy streams "
+           "before attributing an individual outcome. Small panels describe these cases only.")
+
+
 def battlefield(lab):
     rates = lab("formation_rates")
     costs, pairs = lab("formation_costs"), lab("formation_pairs")
@@ -932,7 +968,7 @@ def grade_panel(lab):
     return [
         "## Legendary, Prism and the fifth imprint",
         f"{counts['trials']:,} isolated fights across both rank-three endpoints of each ordinary symbol. "
-        "The test grants the destination class, fixes placement at (280, 170), supplies no gear or random traits, "
+        "The test grants the destination class, fixes placement at (351, 176), supplies no gear or random traits, "
         "then resolves each absorption through the native drop handler. The first offered awakening is taken at "
         "each eligible stage. Compare the same class and wave when attributing changes to an imprint.",
         "Poison, Lifesteal, Block and Relentless are level 5. The legend and prism rows leave the loadout "
@@ -955,6 +991,219 @@ def grade_panel(lab):
     ]
 
 
+def cohort_results(lab):
+    entries = lab("road_panels")
+    sample = lab("road_samples")
+    pairs = lab("road_training")
+    panel = []
+    for name, groups in sorted(entries.items()):
+        cells = []
+        for code in ("original", "fresh"):
+            if code not in groups:
+                cells.extend(["—"]*4)
+                continue
+            t = groups[code]
+            cells.extend([t["n"], t["still_active"]["40"]["count"],
+                          t["first_event"]["new_prism"]["count"], t["first_event"]["developed"]["count"]])
+        panel.append((name,*cells))
+    delta = []
+    for name in sorted({k.split("/")[0] for k in pairs}):
+        trials = [r for k, r in pairs.items() if k.startswith(name+"/")]
+        aligned = [r for r in trials if r["matched"]]
+        delta.append((name, trials[0]["baseline"].split("/")[0], len(trials), sum(r["both"] for r in trials),
+                      len(aligned), sum(r["peak"]>r["peak_base"] for r in aligned),
+                      sum(r["peak"]<r["peak_base"] for r in aligned),
+                      sum(r["survived"]>r["survived_base"] for r in aligned),
+                      sum(r["survived"]<r["survived_base"] for r in aligned)))
+    labels = {group: sorted({s["seed"] for s in sample.values() if s["panel"] == group})
+              for group in ("original", "fresh")}
+    return [
+        "### Results on the two sets of starting conditions",
+        "Original labels were used during development. The second set was selected before reviewing results "
+        "for those labels in this experiment. Each capture repeats both panels. Counts refer to sequences "
+        "starting from W1. Each block shows starts, survival through W40, any Prism receipt and a full deployment.",
+        f"Original labels {', '.join(map(str,labels['original']))}. Fresh labels {', '.join(map(str,labels['fresh']))}.",
+        table(["Policy", "Original", "W40", "Prism", "5 × Lv5", "Fresh", "W40", "Prism", "5 × Lv5"], panel),
+        "### Training choices after a Prism arrives",
+        "Grow favors Brace, Volley, Pierce, Relentless and Transfer in order. Rotate also chooses the next "
+        "symbol by a remaining slot, visible donors and the previous grid. Frequency uses offers already "
+        "seen by the team's Prisms, giving an increment priority over conversion and minimizing displaced "
+        "levels. Training variants keep feeding a Prism past Lv31. W and A use the indicated initial target.",
+        table(["Variant", "Base", "N", "Both got one", "Matched", "Higher", "Lower", "Longer", "Shorter"], delta),
+        "A match requires identical recorded waves before the first receipt, allowing an explicit target label, "
+        "and the same actor and intake sequence through that receipt. For slot receipts it also checks the "
+        "incoming draw and earlier draw records. This cannot certify equal hidden state. The last four columns "
+        "use only matches and compare the peak retained levels of one deployed Prism and waves survived. "
+        "Ties contribute to neither direction. See journey_training and road_training.json.",
+    ]
+
+
+def assignments(lab):
+    import allocation
+    cases = lab("prism_allocation")
+    stats = []
+    for kind in ("unit", "group"):
+        selected = [e for k,e in cases.items() if k.split("/")[2] == kind]
+        for method in allocation.METHODS:
+            terms = [r["outcomes"][method] for r in selected]
+            stats.append((kind, method, len(terms), sum(e["start"] is not None for e in selected),
+                          sum(e["bodies"] for e in selected), sum(t["converted"] for t in terms),
+                          sum(t["bonus"] for t in terms), sum(t["displaced"] for t in terms),
+                          sum(t["final"] for t in terms), sum(t["completed"] is not None for t in terms)))
+    labels = sorted(cases, key=lambda k: (-(cases[k]["limit"]-cases[k]["outcomes"]["recorded"]["final"]),k))
+    examples = []
+    for k in labels[:8]:
+        r = cases[k]
+        examples.append((k, len(r["actors"]), r["bodies"], r["end"] or "—",
+                         *(r["outcomes"][m]["final"] for m in allocation.METHODS)))
+    return [
+        "### What can change with the same sequence of donations?",
+        "Freeze the actual donor order through the last deployment. A group pools transfers to any of its "
+        "members until their last common battle. Only recorded follows the observed choices. Each replay "
+        "leaves the rest of the timeline fixed, including later donors. These are conditional comparisons.",
+        table(["Scope", "Method", "N", "Deployed", "Transfers", "Converted", "LV bonus", "Displaced",
+               "Retained", "Completed"], stats),
+        "Keep never replaces. Normal prioritizes the five signatures used by Grow. Frequency counts each "
+        "observed offer through the current one. Hindsight assigns the best available five slots per recipient "
+        "using later knowledge. Conversion gives absorb levels. Displaced counts prior imprint levels lost. "
+        "Completed means all recipients have five level-5 imprints together on at least one recorded field. "
+        "The same bodies can occur in both scopes. Do not add their totals.",
+        table(["Example", "Bodies", "Donors", "Through", "Recorded", "Keep", "Normal", "Frequency", "Hindsight"],
+              examples) if examples else "No recruited Prism in this sample.",
+        "The examples show the largest differences in retained levels on the final common field. Inspect the "
+        "exact assignment with `query.py allocation EXAMPLE --details`. A better slot total can sacrifice "
+        "conversion LV, an important effect or survival. Replaying donations alone cannot predict that cost.",
+    ]
+
+
+def material_effects(lab):
+    maps = lab("field_map")
+    layout = maps["variants"]["field"]
+    r, b = layout["rect"], layout["bounds"]
+    forms = lab("gear_forms")
+    towers = sum(bool(v["tower"]["default"]["start"]["mounted"]) for v in forms.values())
+    skills = {v["bloom"][1]["skill"] for v in forms.values() if v["bloom"][1]["ratio"]}
+    effects = lab("bloom_hits")
+    measures = []
+    for skill in sorted({t["skill"] for t in effects.values()}):
+        rows = [v for v in effects.values() if v["skill"] == skill and v["lv"]]
+        hits = [r for r in rows if r["meter"]]
+        measures.append((skill, len(rows), len(hits), sum(x["layout"]=="close" for x in hits),
+                         sum(x["layout"]=="far" for x in hits), sum(len(x["meter"]) for x in rows),
+                         sum(h["to"]-h["from"] for x in hits for h in x["meter"])))
+    support = lab("support")
+    cast = []
+    for skill in sorted({t["skill"] for t in support.values()}):
+        xs = [t for t in support.values() if t["skill"]==skill]
+        cast.append((skill, len(xs), sum(len(r["launch"]) for r in xs), sum(len(r["delivery"]) for r in xs),
+                     sum(len(r["heals"]) for r in xs), round(sum(r["healed"] for r in xs), 2)))
+    manuals = lab("manuals")
+    trained = manuals["A/prism/3.1.1/444444/fwd/2632"]["actor"]
+    return [
+        "## Field, equipment and support",
+        "### Placement and first contact",
+        f"The game computed a {r['w']} × {r['h']} rectangle starting at ({r['x']}, {r['y']}). "
+        f"Roster centers are clamped to x {b[0]}–{b[1]}, y {b[2]}–{b[3]}. The connected sequences, "
+        "formation and grade battles use this field. See field_layout for the scale controls. Many single-effect "
+        "tests use 1,000 × 400 as a controlled space. Compare entry ticks only within the indicated setup.",
+        "### Training and placement effects",
+        f"Across {len(manuals):,} manual assignments, Versatile enabled the six class categories together. "
+        f"On Seraph with Versatile and Heavyweight, all six at the gear tier gave {trained['hp']}/{trained['maxhp']} "
+        f"HP, {trained['dmg']:.4f} attack and a {trained['atkPeriod']:.6f} s period. These assignments are "
+        "controlled inputs. See `query.py training A09/444444/2632 --details` for the trace.",
+        f"Wooden Watchtower admitted {towers} of {len(forms)} forms when placed on the structure. "
+        f"Branching Bloom returned a positive ratio for {len(skills)} primary skills. The following "
+        "experiments use 160 updates with two or seven available enemies in each layout. "
+        "Rows count item credit events separately from the skill's own damage.",
+        table(["Skill", "Equipped", "With credit", "Close", "Far", "Events", "Item credit"], measures),
+        f"Guardian Golem used the three highest values separately for HP and attack across {len(lab('golem_stats'))} "
+        "rosters and phases. Healing and shield tests follow missing HP, actual healing, overflow and the "
+        f"recipient of a broken shield in {len(lab('shield_chain'))} cases. See golem and shield_step.",
+        "### Support timing",
+        table(["Skill", "Cases", "Launches", "Deliveries", "Heal events", "HP restored"], cast),
+        "A courier can start without reducing its target's cooldown in the window. The delivered examples use "
+        "held recipient clocks. Healing pulses choose new targets. The other support experiment crosses lost "
+        f"summon slots and caster stats in {len(lab('legion'))} cases. Up to two missing allies returned per "
+        "release. See support_cast, support_event and undead_reinforcement for exact tick and target IDs.",
+    ]
+
+
+def direct_payouts(lab):
+    import jackpot
+    by_case = lab("jackpot_model")
+    average = lab("jackpot_cycle")
+    leaders = lab("jackpot_frontier")
+    plans = jackpot.examples()
+    shortlist = []
+    sensitivity = []
+    for name,key in plans.items():
+        r = average[key]
+        sensitivity.append((name, " ".join(r["ids"]),
+                            *(pct(by_case[key+"/"+p]["direct"], 3) for p in jackpot.PHASES),
+                            f'{r["mean_prisms"]*100:.3f}', f'{r["mean_levels"]*100:.3f}',
+                            "yes" if key in leaders["cycle"] else ""))
+        for phase in ("fresh","both"):
+            v = by_case[key+"/"+phase]
+            p = v["paid"]
+            shortlist.append((name,phase,pct(v["direct"],3),f'{p["bodies"]:.2f}',f'{p["prism"]:.3f}',
+                              pct(p["any_extra_prism"],3),f'{p["one"]:.2f}',f'{p["joint"]:.2f}'))
+    return [
+        "## Which cores help before the first assist?",
+        f"The comparison holds X2 and Bloodline Seal and varies six of twelve other cores. "
+        f"{len(average):,} lists × four counter positions produced {len(by_case):,} preparation controls. "
+        "The game provided the draw weights, forced cells and visible outcome of each preparation. "
+        "The probability model enumerates the possible Joker layouts and carries the rarity counters "
+        "through the grants. It keeps every Prism, including incidental ones.",
+        jackpot.CONDITIONS,
+        "Warrior is the target and Archer the ban. Fresh, Note, Gold and Both represent 0, 5, 4 and 29 "
+        "earlier preparations. The last three columns weight offsets 0–29 equally, a sensitivity check "
+        "without any claim that real runs visit these offsets equally. A frontier entry survives comparison "
+        "on direct hit rate, Prisms, joint levels and the rate of obtaining at least three Prisms. "
+        "Nudge and Torch can change this ordering in the paid comparison.",
+        table(["List","Core IDs","Fresh","Note","Gold","Both","Prisms / 100","Levels / 100","Frontier"], sensitivity),
+        "### Donors from a single direct jackpot",
+        "The direct percentage uses all prepared spins. All remaining columns condition on the target jackpot. "
+        "The last two show how many additional imprint levels could be retained by one or both recipients, "
+        "using only those same non-Prism donors. At most five copies per receiver count for a signature. "
+        "With one target and Joker the non-Prism pool contains at most five signatures. A second copy of a "
+        "Prism does not duplicate the donor pool. These are ceilings before any need to keep teammates.",
+        table(["List","Prior","Direct","Bodies","Prisms","At least 3","One / 25","Shared / 50"], shortlist),
+        "See direct_jackpot, jackpot_cycle and jackpot_grant. "
+        "Use `query.py jackpot tornGold/both --details` for one list and `query.py jackpot` for the full frontier.",
+    ]
+
+
+def settled_effects(lab):
+    import settlement
+    code = "WJWWWWWWW"
+    values = []
+    for cell in (None,1,5):
+        r = settlement.forecast(code, cell)
+        values.append((cell or "None", r["guaranteed"], f'{r["mean"]:.5f}', pct(r["beyond_guaranteed"], 4)))
+    hammer = lab("hammer_summary")
+    reserved = []
+    for label in ("early", "aligned", "late"):
+        row = hammer["assisted/"+label]
+        reserved.append((label, "/".join(map(str, settlement.SPLIT[label])),
+                         *(row[k] for k in ("trials","fixed","visible","aligned","coincident","equal"))))
+    return [
+        "## Golden Lever and Hammer of Fate",
+        f"The {len(lab('golden_grants'))} settlement cases distinguish the guaranteed line, incidental "
+        "rolls, Joker's Grin and upgrades from the actual golden cell after any relocation. "
+        f"The comparison below conditions on `{code}`, two copies, full research, fresh counters and Grin.",
+        table(["Gold cell", "Guaranteed", "Expected Prisms", "P(more than two)"], values),
+        "These predictions start after the board is known. A Joker can move the golden cell. "
+        "An all-Joker board has no ordinary grade to upgrade. "
+        "See `query.py golden WJWWWWWWW/5/2/0/0/1 --details`, golden_draw and golden_unit.",
+        "### Manual stops at fixed 1/60 s updates",
+        table(["Timing", "Ticks", "Draws", "Reserved", "Visible", "Same position", "Same symbol",
+               "Same grid"], reserved),
+        "A reserved strip index can move to another cell. A coincidental symbol at the intended cell need "
+        "not come from the reserved index. Even preserving all reserved indices can change the other cells. "
+        "These tick numbers refer only to the supplied test clock and starting phase.",
+    ]
+
+
 def connected(lab):
     samples = lab("road_samples")
     configs = lab("road_config")
@@ -963,6 +1212,11 @@ def connected(lab):
     normal = {name: g for name, g in rates.items() if g["fixture"]=="from_start"}
     trials = [s for s in samples.values() if s["fixture"]=="from_start"]
     seeds = sorted({s["seed"] for s in trials})
+    horizons = {g["horizon"] for g in normal.values()}
+    if len(horizons) != 1:
+        raise ValueError("Incompatible horizons")
+    horizon = next(iter(horizons))
+    times = [w for w in (10,30,40,50,70) if w < horizon]+[horizon]
     survival, acquisition, target, matched = [], [], [], []
     for name, g in sorted(normal.items()):
         t, n = g["totals"], g["n"]
@@ -970,7 +1224,7 @@ def connected(lab):
         e = g["first_event"]
         opt = configs[name]["opts"]
         survival.append((name, n, f'{g["survived_mean"]:.2f}', f'{g["survived_median"]:.1f}',
-                         *(survive[w]["count"] for w in ("10", "30", "40", "54")),
+                         *(survive[str(w)]["count"] for w in times),
                          g["full_set"]["count"], e["new_prism"]["count"], e["developed"]["count"]))
         acquisition.append((name, t["spins"], t["paid_gold"], t["doubled"], t["redeemed"], t["target_fixed"],
                             t["jackpots"], t["guaranteed"], t["guaranteed_pairs"], t["new_prism"],
@@ -992,10 +1246,10 @@ def connected(lab):
         "quests, shop inventory, combat, outcomes and door decisions carry forward. No starting Prism, "
         "preassembled set or preselected donor is provided on these paths.",
         "### Survival through the observation window",
-        table(["Policy", "N", "Mean waves", "Median", "W10", "W30", "W40", "W54",
+        table(["Policy", "N", "Mean waves", "Median", *(f"W{w}" for w in times),
                "All 8", "Any Prism", "5 × Lv5"], survival),
         "W columns count sequences still alive after that wave. A nonterminal loss contributes to survival. "
-        "A defeat that ends the run does not. A survivor after W54 is right-censored there. "
+        f"A terminal defeat is excluded from waves survived. A survivor after W{horizon} is right-censored there. "
         "All 8 counts a simultaneous target set at a recorded wave boundary. The final two columns count "
         "sequences receiving any Prism or deploying a Prism with all five imprints at level 5.",
         "### Acquisition and expenditure",
@@ -1029,7 +1283,7 @@ def connected(lab):
         "These are descriptive small-panel comparisons. Differences in draw counts, choices, AI movement "
         "and Lua iteration order can change later observations. Even the same seed can give another result "
         "on the next launch. Use both captures, inspect the controls and check the underlying policy "
-        "before drawing a conclusion. No extrapolation beyond W54 is supported.",
+        f"before drawing a conclusion. No extrapolation beyond W{horizon} is supported.",
         "The deliberately granted control starts at W39 with three Lv100 Prisms, seven extra cores and a "
         "supplied eighth selection. It exercises replacement and the W40 door. Each receiver takes 25 "
         "signature donors and a final level-216 donor. The empty control tests defeat. Inspect the complete "
@@ -1062,6 +1316,22 @@ def target_windows(lab):
         "describe this one route through the recorded waves. They do not estimate independent probabilities. "
         "See journey_window for every position and journey_opportunity for the totals.",
     ]
+
+
+def attribution(lab):
+    rows = []
+    summary = lab("target_counts")
+    for name, t in sorted(summary.items()):
+        rows.append((name, t["fixed"], t["delivered"], t["attributed"], t["other_source"],
+                     t["attributed_bet"], t["attributed_pairs"]))
+    yield "### Which transfer produced the fixed cells?"
+    yield table(["Policy", "Fixed 3", "Seal spent", "Reserved donor", "Other", "Reserved X2", "Two or more"],
+                rows)
+    yield ("Seal spent follows a pending request to a successful spin with three matching placements. "
+           "Reserved donor requires the exact actor carried over from the preceding wave, an observed "
+           "transition on that transfer and an unbroken pending request. Other includes all remaining "
+           "deliveries, including any whose origin cannot be traced. Two or more counts paid X2 positions "
+           "from that donor which delivered at least two guaranteed target Prisms. See `journey_seal`.")
 
 
 def prism_groups(lab):
@@ -1233,6 +1503,100 @@ def skill_coverage(lab, catalog):
     ]
 
 
+def paired_inputs(lab):
+    x = lab("random_inputs")
+    bans, delays = x["bans"], x["delays"]
+    control = x["repeat"]
+    d = [(k,r["win"]["trials"],r["win"]["count"],pct(r["win"]["rate"],3),span(r["win"]),
+          r["gained"],r["lost"],r["identical"],f'{r["discordance_p"]:.3g}',
+          f'{r["mean_prisms"]:.4f}') for k,r in sorted(delays.items(),key=lambda t:int(t[0]))]
+    p = [(k,r["win"]["trials"],pct(r["direct"],3),r["win"]["count"],pct(r["win"]["rate"],3),
+          r["gained"],r["lost"],r["identical"]) for k,r in sorted(bans.items()) if k.startswith("W/")]
+    repetitions = [(k,r["n"],*(r["identical"][name] for name in ("generator","fix","pending","prisms")),
+                    r["lua"],r["love"]) for k,r in sorted(control.items())]
+    return [
+        "## Which changes move a draw?",
+        x["conditions"],
+        "Cores " + ", ".join(x["ids"]) + ". The setup supplies three target and two Joker positions. "
+        "Four others must each match the target or Joker. A direct hit pays two guaranteed Prisms at X2. "
+        "The table compares each ban to the same target without a ban. Positions are fixed across these "
+        "36 treatments for each of 4,096 label indices. A dash means no ban.",
+        table(["Target/ban","Starts","Model","Hits","Measured","Gained","Lost","Same grid"],p),
+        "### Waiting before the donor transfer",
+        "These 4,096 paired starts use a separate label series and the full reveal and grant path. "
+        "Each additional frame runs one battlefield update and one interface update at 60 Hz. The comparison "
+        "is against zero added frames. The interval is a 95% Wilson interval for the hit rate. The two-sided "
+        "binomial p value conditions on discordant pairs, assumes independent labels and has no multiplicity "
+        "adjustment. Results are descriptive. The final column includes incidental Prisms.",
+        table(["Frames","Starts","Hits","Measured","Interval","Gained","Lost","Same grid","Paired p","Prisms / start"],d),
+        f"The union has {x['hindsight']['delay']} successes across all delays. A choice made before the "
+        "result cannot use this count as its hit rate. Labels follow a fixed arithmetic sequence. A change "
+        "in one board provides no evidence of a repeatable increase in chance.",
+        "### Isolated generator controls",
+        "The table counts matches to start for the same input. The final two columns count calls during the "
+        "test window. skipM and skipL each advance just one private stream by one value. Reverse changes "
+        "the order of committing the four inputs. Single leaves X2 off. Map changes only the Endless map "
+        "label. The forced column compares positions. In the alternate arm the target also changes.",
+        table(["Arm","Starts","Generated","Forced","Pending","Prism count","Lua calls","LÖVE calls"],repetitions),
+        "Inspect draw_control and draw_input. Use `query.py random ban/W/A/1024` for an indexed observation. "
+        "For full paths journey_calls measures public calls between snapshots. journey_spin_calls covers "
+        "the start request alone. Equal counts do not identify every internal random input.",
+    ]
+
+
+def timed_contacts(lab):
+    entries, wipes = lab("field_timing"), lab("wipe")
+    enemies = lab("enemy_contact")
+    events = [(kind,*(v[str(d)]["loss"] for d in (32,100,250)),
+               v["32"]["peak"],v["32"]["first"]) for kind,v in sorted(enemies.items())]
+    starts = [(hz,*(entries[f"{w}/native/{hz}"]["entry"] for w in (1,5,10)),
+               wipes[f"5/empty/native/{hz}"]["hit"]) for hz in (30,60,120)]
+    arms = lab("ranked_source")
+    area = lab("area_pairs")
+    return [
+        "## Stage 1 timing and isolated attacks",
+        f"{len(entries)} timing controls and {len(wipes)} wipeout controls. Ticks include the first update. "
+        "Ordinary and boss entry use one second at 0.95 game seconds per second. Judgement includes its "
+        "separate opening delay. When all fighters are gone in sudden death, a breach may end the wait early.",
+        table(["Hz","W1 entry","W5 entry","W10 entry","W5 empty base zero"],starts),
+        "A stationary Warrior with 50,000 HP takes damage for 1,200 ticks at 60 Hz. Columns show total HP "
+        "lost at three starting gaps, then the peak enemy count and first contact tick at gap 32. These are "
+        "isolated enemy definitions without the later Endless scaling or a cooperating squad.",
+        table(["Enemy","Gap 32","Gap 100","Gap 250","Peak","First hit"],events),
+        "### Signature versus carried imprints",
+        f"{len(arms)} donor forms were each tested clean and carrying one artificially assigned level-five "
+        "Fortify or Amplify. In all three arms the receiver gains one level of the form signature. The "
+        "carried levels add five to the absorb-level receipt. Neither carried effect becomes the new imprint. "
+        f"The observed forms supply {len(lab('donor_sources'))} distinct signatures.",
+        f"Fortify was tested on {len(lab('fortify_contact'))} contact series. Amplify changed the recorded "
+        f"fields in {sum(bool(x['delta']) for x in area.values())} of {len(area)} area comparisons. "
+        "A quiet comparison is inconclusive for other skills and positions. Both effects lack an observed "
+        "direct donor route. Inspect donation, fortify_contact and amplify_area for the test boundaries.",
+    ]
+
+
+def evidence_index(lab):
+    import evidence
+    records = lab("coverage")
+    totals = evidence.summary(records)
+    keys = ("definitions", "linked", "screened", "signal", "quiet", "targeted")
+    yield "## Evidence by definition"
+    yield table(["Kind", "Definitions", "Linked", "Cases", "Signal", "Quiet", "Targeted"],
+                [(k, *(r[x] for x in keys)) for k, r in totals.items()])
+    yield ("Each count refers to IDs. Linked means that the card points to a Lab file beyond its "
+           "definition. Cases means that the ID entered a counted screen. Signal and Quiet apply "
+           "only to panels with a change metric. Targeted means at least one linked fixture tests "
+           "a specific condition or transaction. These categories overlap.")
+    yield ("For skills the screen watches state entry, cooldown movement, skill damage and healing. "
+           "Gear and imprints count numeric changes against a matched control. Awakenings count "
+           "owner pairs with changed readings. Cores count changes to six modifier readings "
+           "when held alone. Stones count accepted uses. A quiet panel can miss a trigger. "
+           "A difference can also reflect random outcomes or contact timing.")
+    yield ("Run `python query.py coverage flagged/item` to find gaps, "
+           "`python query.py coverage imprint/fortify --details` for one definition and "
+           "`python query.py coverage form/A/prism/3.1.1` for a promotion branch.")
+
+
 def render(lib):
     lib.verify()
     def lab(name):
@@ -1250,10 +1614,18 @@ def render(lib):
         "These counts measure consistency with the tested cases. They do not prove full coverage of the game.",
         f"Catalog `{meta['catalog']}` · Lab `{lib.folder.name}`. "
         "Each file can be recovered from the matching raw streams and pinned source versions.",
+        *(evidence_index(lab) if "coverage" in meta["files"] else []),
         *(connected(lab) if "road_rates" in meta["files"] else []),
+        *(cohort_results(lab) if "road_panels" in meta["files"] else []),
         *(target_windows(lab) if "target_counts" in meta["files"] else []),
+        *(attribution(lab) if "seal_events" in meta["files"] else []),
         *(recruited_prisms(lab) if "prism_growth" in meta["files"] else []),
         *(prism_groups(lab) if "prism_groups" in meta["files"] else []),
+        *(assignments(lab) if "prism_allocation" in meta["files"] else []),
+        *(settled_effects(lab) if "golden_grants" in meta["files"] else []),
+        *(paired_inputs(lab) if "random_inputs" in meta["files"] else []),
+        *(direct_payouts(lab) if "jackpot_model" in meta["files"] else []),
+        *(material_effects(lab) if "field_map" in meta["files"] else []),
         *(handoff(lab) if "lever_rates" in meta["files"] else []),
         *(progression(lab) if "research_profiles" in meta["files"] else []),
         *(trait_odds(lab) if "trait_chances" in meta["files"] else []),
@@ -1266,6 +1638,7 @@ def render(lib):
         *(budgets(lab) if "wave_income" in meta["files"] else []),
         *(payouts(lab) if "delivery_totals" in meta["files"] else []),
         *characters(lab, catalog),
+        *(timed_contacts(lab) if "field_timing" in meta["files"] else []),
         *(skill_coverage(lab, catalog) if "skill_observations" in meta["files"] else []),
         *(equipment_controls(lab) if "equipment_repeats" in meta["files"] else []),
         *(choices(lab) if "awakening_odds" in meta["files"] else []),
@@ -1273,6 +1646,7 @@ def render(lib):
         *(returns(lab) if "aura_rules" in meta["files"] else []),
         *(toxins(lab) if "poison_rules" in meta["files"] else []),
         *(grade_panel(lab) if "grade_rates" in meta["files"] else []),
+        *(scarce_inputs(lab) if "trio_rates" in meta["files"] else []),
         *(battlefield(lab) if "formation_rates" in meta["files"] else []),
         *encounters(lab), *openers(lab, catalog),
         "## Lookup index",

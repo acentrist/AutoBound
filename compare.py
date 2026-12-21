@@ -14,6 +14,7 @@ import analyze
 import formations
 import query
 import study
+import streams
 
 
 def distinct(a, b):
@@ -125,11 +126,71 @@ def compare_fields(first, second, plans=False):
                 changed_seeds=changed, totals=dict(totals), results=groups)
 
 
+def first_detail(x, y, trail=()):
+    """Return one differing leaf in stable display order, with zero-based indices."""
+    if x == y:
+        return None
+    if isinstance(x, dict) and isinstance(y, dict):
+        for key in sorted(x.keys() | y.keys()):
+            if key not in x or key not in y:
+                return dict(path=[*trail, key], present=[key in x, key in y])
+            if x[key] != y[key]:
+                return first_detail(x[key], y[key], (*trail, key))
+    if isinstance(x, list) and isinstance(y, list):
+        for i,(a,b) in enumerate(zip(x,y)):
+            if a != b:
+                return first_detail(a,b,(*trail,i))
+        return dict(path=list(trail), lengths=[len(x),len(y)])
+    return dict(path=list(trail), values=[short(x), short(y)])
+
+
+def checkpoints(row):
+    """Order the recorded snapshots for diagnosis. Events may overlap in one phase."""
+    for k in ("open", "sealOpen", "board", "stones", "contract", "shop"):
+        yield (k,), row.get(k)
+    yield ("calls", "shop"), row.get("calls",{}).get("shop")
+    for i, draw in enumerate(row.get("spins", [])):
+        tag = ("spins",i)
+        for k in ("before", "grid", "crown", "ban", "double", "drawStart", "drawEnd", "ok", "generated",
+                  "forced", "prepared", "mods", "stages", "joined", "after"):
+            yield (*tag, k), draw.get(k)
+        yield tag, draw
+    for k in ("steps", "hands", "field", "held", "stock", "equipment", "pre", "hosts", "fighters",
+              "event", "close", "refresh", "door", "after", "calls"):
+        yield (k,), row.get(k)
+    yield (), row
+
+
+def divergence(left, right):
+    """First non-identical wave, followed by one representative observed change."""
+    for a,b in zip_longest(left["rows"], right["rows"]):
+        if a is None or b is None:
+            return dict(wave=(a or b)["wave"], group="length", runs=[len(left["rows"]),len(right["rows"])])
+        if a == b:
+            continue
+        for (ka,x), (kb,y) in zip(checkpoints(a),checkpoints(b)):
+            if ka != kb:
+                detail = dict(path=["spins"], lengths=[len(t["spins"]) for t in (a,b)])
+            elif x != y:
+                detail = first_detail(x,y,ka)
+            else:
+                continue
+            path = detail["path"]
+            group = "trait" if any(k in ("traits","trait") for k in path) else (path[0] if path else "wave")
+            if group=="spins" and len(path)>2:
+                group = "spin_"+path[2]
+            return dict(wave=a["wave"], group=group, fields=distinct(a,b),
+                        same_counts=a.get("calls")==b.get("calls"), **detail)
+    return None
+
+
 def compare_journeys(old, new):
     """Same nominal seeds identify repeated inputs, with no independence assumption."""
     a, b = [lib.load("lab", "road_samples") for lib in (old, new)]
     ca, cb = [lib.load("lab", "road_config") for lib in (old, new)]
     totals, scenarios = Counter(), {}
+    left, right = [lib.load('lab','road') for lib in (old, new)]
+    groups, waves = Counter(), Counter()
     for key in sorted(set(a) & set(b)):
         x, y = a[key], b[key]
         name = x["policy"]
@@ -144,13 +205,22 @@ def compare_journeys(old, new):
                       through_40_second=int(y["first"]==1 and y["survived"]>=40),
                       prism_first=int(bool(x["new_prism"])), prism_second=int(bool(y["new_prism"])),
                       prism_changed=int(x["new_prism"]!=y["new_prism"]))
+        change = divergence(left[key], right[key])
+        counts["same_waves"] = int(change is None)
         if x["fixture"]=="from_start":
             totals.update(counts)
+            if change:
+                groups[change["group"]] += 1
+                waves[str(change["wave"])] += 1
         g = scenarios.setdefault(name, dict(fixture=x["fixture"], totals=Counter(), seeds={}))
         g["totals"].update(counts)
         g["seeds"][str(x["seed"])] = {k:[x[k], y[k]] for k in (
             "survived", "terminal", "new_prism", "guaranteed", "paid_gold", "doors")}
-    return dict(method="Nominal seeds, identical declared settings. Durations count waves survived up to the horizon. "
+        g["seeds"][str(x["seed"])]["divergence"] = change
+    return dict(first_changes=dict(groups=dict(groups), waves=dict(waves),
+                                  method="Earliest differing wave, one differing field in display order. "
+                                         "Paths index arrays from zero. This comparison cannot establish causality."),
+                method="Nominal seeds, identical declared settings. Durations count waves survived up to the horizon. "
                        "Totals exclude the two artificial controls. Matched labels can still yield different draws.",
                 totals=dict(totals), added=sorted(b.keys()-a.keys()), removed=sorted(a.keys()-b.keys()),
                 policies=scenarios)
@@ -213,10 +283,16 @@ def compare(old, new):
                 inputs_same=old.meta["raw_sha256"] == new.meta["raw_sha256"],
                 definitions=definitions, rule_outputs=rules,
                 runtime_lookup_variations=variances, sampled_outputs=samples, byte_only=byte_only,
+                streams=streams.compare(old.load("lab","random_path"),new.load("lab","random_path"))
+                if eligible and all("random_path" in lib.meta["files"] for lib in (old,new)) else None,
+                placements=compare_fields(old.load("lab","placements"),new.load("lab","placements"))
+                if eligible and all("placements" in lib.meta["files"] for lib in (old,new)) else None,
                 journeys=compare_journeys(old, new)
                 if eligible and all("road_samples" in lib.meta["files"] for lib in (old, new)) else None,
                 rarity=compare_fields(old.load("lab", "grade_trials"), new.load("lab", "grade_trials"), plans=True)
                 if eligible and all("grade_trials" in lib.meta["files"] for lib in (old, new)) else None,
+                trios=compare_fields(old.load("lab","trios"), new.load("lab","trios"))
+                if eligible and all("trios" in lib.meta["files"] for lib in (old,new)) else None,
                 formations=compare_fields(old.load("lab","formations"), new.load("lab","formations"))
                 if eligible and all("formations" in lib.meta["files"] for lib in (old, new)) else None,
                 funded=contrast_openers(old, new, eligible, "funded_trials")
@@ -249,6 +325,8 @@ def publish(old, new, destination):
         print("Journey outcomes", result["journeys"]["totals"])
     if result["rarity"]:
         print("Rarity outcomes", result["rarity"]["totals"])
+    if result["trios"]:
+        print("Trio outcomes", result["trios"]["totals"])
     if result["formations"]:
         print("Field outcomes", result["formations"]["totals"])
     return result
