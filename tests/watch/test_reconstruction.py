@@ -31,6 +31,7 @@ class Reconstruction(unittest.TestCase):
         testable = testable.removesuffix("return true\n") + "TestWatch=Watch;TestExpedition=Expedition"
         counts = Counter()
         differences = Counter()
+        swaps = []
         requests = {}
         with Lua(DLL) as v, gzip.open(SAMPLE, "rt", encoding="utf8") as stream:
             v.execute("package.loaded.lovely={mod_dir=" + lua_value(root.as_posix()) + "}")
@@ -59,6 +60,8 @@ class Reconstruction(unittest.TestCase):
                     out = v.read_json("compareIntake", payload)
                     counts[out["kind"]] += 1
                     counts["intake"] += 1
+                    if out["changed"]:
+                        swaps.append((data["wave"], out["old"], out["removed"]))
                 else:
                     out = v.read_json("compareAdmission", payload)
                     counts["battle"] += 1
@@ -72,6 +75,7 @@ class Reconstruction(unittest.TestCase):
         self.assertEqual(counts["intake"], 2433)
         self.assertEqual(counts["retired"], 0)
         self.assertEqual(counts["replace"], 14)
+        self.assertEqual(swaps, [(29, "brace", "self_destruct"), (32, "chain", "pierce")])
         self.assertEqual(counts["positions"], 1405)
         self.assertEqual((counts["insert"], counts["upgrade"], counts["convert"]), (44, 117, 2258))
         self.assertEqual(differences, {"plan": 36, "roles": 32}, (counts, differences))

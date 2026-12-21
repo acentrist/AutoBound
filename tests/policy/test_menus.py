@@ -105,6 +105,47 @@ class Decisions(unittest.TestCase):
         self.vm.call("compare", dict(view=view, expected=wanted))
         return wanted
 
+    def test_full_imprint_hands(self):
+        self.vm.execute("""
+        local B,T=Expedition.book,Expedition.transfer
+        local d={id=2,level=1,symbol="A",grade="advanced",rank=1,traits={},imprints={}}
+        local a={id=1,level=110,symbol="A",grade="advanced",rank=3,owner="A03",traits={}}
+        local before,after=V.context(29,{}),V.context(151,{})
+        local function choose(x,y,c,order)
+           a.imprints={x,y}
+           local action,i=F.imprint(a,d,order or {"blind"},c)
+           assert(action=="replace"and a.imprints[1]==x and a.imprints[2]==y)
+           return a.imprints[i].id
+        end
+        local tests=0
+        for k in pairs(B.imprints)do
+           for j in pairs(B.imprints)do
+              if k<j and k~="blind"and j~="blind"then
+                 for l=1,5 do
+                    local x,y={id=k,level=l},{id=j,level=6-l}
+                    assert(choose(x,y,before)==choose(y,x,before))
+                    assert(choose(x,y,after)==choose(y,x,after))
+                    assert(choose(x,y,before,{"blind",k})==j)
+                    tests=tests+1
+                 end
+              end
+           end
+        end
+        assert(tests==496*5)
+        local guard={id="brace",level=5}
+        assert(choose(guard,{id="self_destruct",level=1},before)=="self_destruct")
+        assert(choose(guard,{id="ruin",level=5},after)=="ruin")
+        assert(choose(guard,{id="poison",level=5},after)=="poison")
+        assert(F.imprint(a,d,{},before)=="convert")
+        a.imprints={{id="blind",level=5},guard}
+        assert(F.imprint(a,d,{"blind"},before)==nil)
+        a.imprints={guard}
+        assert(F.imprint(a,d,{},before)==nil)
+        assert(not pcall(choose,guard,guard,before))
+        assert(not pcall(choose,guard,{id="unseen",level=1},before))
+        assert(not pcall(choose,guard,{id="pierce",level=6},before))
+        """)
+
     def test_ban_stamp_masks_and_profile(self):
         self.vm.execute("""
         local C=Expedition.choices

@@ -14,7 +14,7 @@ from autobound.workspace import LUA, OUTPUT
 TABLE = LUA / "policy/Menus/00_catalog.lua"
 EXPORT = DEFAULT / "menus.csv"
 MENU_FILES = ("Menus/00_catalog.lua", "Menus/10_offers.lua", "Menus/12_omen.lua",
-              "Menus/20_nudge.lua", "Menus/30_hammer.lua")
+              "Menus/14_imprints.lua", "Menus/20_nudge.lua", "Menus/30_hammer.lua")
 TARGETS = "26 15 07 04 12 22 19 27".split()
 RESERVES = "39 23 20 30 31 18 13 11 16 08 36".split()
 ITEMS = "51 02 03 06 07 01 11 16 25 31 32 33 34 35 36 38".split()

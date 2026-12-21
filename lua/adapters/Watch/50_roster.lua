@@ -1,6 +1,6 @@
 -- Decisions operate on copied units. Only the queued drag or click reaches the game.
 do
-local C,T,V,P=Expedition.choices,Expedition.transfer,Expedition.vanguard,Expedition.policy
+local F,T,V,P=Expedition.pilot,Expedition.transfer,Expedition.vanguard,Expedition.policy
 local function selectUnit(m)
    local cards={}
    for i,o in ipairs(m.options)do
@@ -123,17 +123,18 @@ local function contains(u)
    for _,x in ipairs(W.b.rosterUnits)do if rawequal(x,u)then return true end end
    return false
 end
-local function intake(t,a,raw)
+local function intake(t,a,raw,context)
    if mode(true)then return true end
    local host,donor=assert(raw[a.receiver]),assert(raw[a.victim])
    local before,victim=W.member(host),W.member(donor)
    assert(host~=donor and not before.follower and not victim.follower,"Invalid intake")
-   local action,index=C.imprint(before,victim.signature,a.imprints,T.capacity(before))
+   local action,index=F.imprint(before,victim,a.imprints,context)
    local expected=T.apply(before,victim,action,index)
    local count=#W.b.rosterUnits
    W.present("absorb drag")
    local intent={receiver=before.id,victim=victim.id,signature=victim.signature,reason=a.reason,
-                 action=action,index=index,expected=expected.level,count=count,marks=expected.imprints}
+                 action=action,index=index,removed=index and before.imprints[index].id,
+                 expected=expected.level,count=count,marks=expected.imprints}
    W.issue("absorb_drag",{from=unitPoint(donor),to=unitPoint(host)},intent,function()
       local m=W.b.imprintModal
       if not m then return end
@@ -189,7 +190,7 @@ function W.train(t,deploy)
       if not a then t.redeemed=true end
    end
    if not a and (deploy or v.used>v.limit)then a=V.absorb(v,team,nil,deploy)end
-   if a then return intake(t,a,raw)end
+   if a then return intake(t,a,raw,team.context)end
    assert(v.used<=v.limit,"No legal intake at slot capacity")
    return false
 end

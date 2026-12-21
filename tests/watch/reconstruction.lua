@@ -63,7 +63,12 @@ function compareIntake(test)
    local q,yield=T.apply(a,d,action,index)
    same(q,receipt.member,"transfer")
    assert(yield.preview==receipt.expected and yield.signature==receipt.tag,"Wrong preview")
-   return W.json({kind=yield.kind,levels=yield.net,body=yield.body,lunch=yield.lunch})
+   local kind,slot=E.pilot.imprint(a,d,r.order,V.context(r.input.wave,r.input.gear,r.input.pressure))
+   assert(kind==action)
+   local nextUnit,proposed=T.apply(a,d,kind,slot)
+   assert(proposed.net==yield.net and nextUnit.level==q.level)
+   return W.json({kind=yield.kind,levels=yield.net,body=yield.body,lunch=yield.lunch,
+                  changed=slot~=index,removed=slot and a.imprints[slot].id,old=index and a.imprints[index].id})
 end
 local function placement(view,team)
    local roles,counts={},{}
