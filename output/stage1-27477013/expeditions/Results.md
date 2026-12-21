@@ -25,6 +25,35 @@ Archive **expedition-27477013-8c2c2d07efa2/1** used **bridge** with draw label *
 | First gatekeeper above half | — |
 | First battle lost | 18 |
 
+## Where the materials came from
+
+Each row covers consecutive waves with the same goal. Counts include all slot, stone and hire receipts, even when the intended symbol differed. The cost counts accepted base wagers and X2 surcharges. It excludes shop purchases and does not subtract income.
+
+| Waves | Goal | Target | Gold | Bodies | Prism W | Legendary W | Prism A | Advanced A | Prism D | Rare D |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1–33 | other | W | 17050 | 107 | 0 | 1 | 0 | 2 | 0 | 0 |
+| 34–34 | other | A | 450 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 35–54 | other | W | 12500 | 234 | 1 | 2 | 0 | 4 | 0 | 0 |
+| 55–57 | other | A | 1750 | 60 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 58–58 | other | W | 450 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 59–62 | other | A | 2200 | 47 | 0 | 0 | 0 | 9 | 0 | 0 |
+| 63–64 | other | W | 1300 | 47 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 65–65 | other | D | 450 | 12 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 66–66 | other | A | 450 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 67–68 | other | D | 1050 | 9 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 69–76 | other | A | 4850 | 116 | 0 | 0 | 0 | 10 | 0 | 0 |
+| 77–78 | other | W | 1100 | 33 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 79–79 | other | A | 450 | 22 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 80–80 | other | D | 650 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 81–81 | other | A | 1450 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 82–82 | other | W | 1500 | 24 | 0 | 0 | 0 | 4 | 0 | 0 |
+| 83–83 | other | A | 1200 | 26 | 0 | 0 | 0 | 2 | 0 | 0 |
+| 84–86 | other | D | 2150 | 34 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 87–88 | other | A | 1100 | 30 | 0 | 0 | 1 | 3 | 0 | 0 |
+| 89–100 | other | W | 7200 | 193 | 0 | 3 | 0 | 2 | 0 | 0 |
+
+See [all intervals](orders.csv) and [the donors that advanced key imprints](donor_path.csv). An imprint level counts only when it increased on the recipient. A later replacement can remove it. A Prism W supplies Majesty. Legendary W supplies Earthquake.
+
 ## The transition
 
 This path reached no new follower.

@@ -11,6 +11,8 @@ from expedition import HERE, require
 import expedition_store as store
 import handoff
 import evaluation
+import procurement
+from policy_replay import observations
 
 ROOT = HERE / "output" / "stage1-27477013" / "expeditions"
 GOALS = (10, 25, 50, 100, 150, 300, 500, 750, 1000)
@@ -152,6 +154,27 @@ def render(data, best):
                       "three in-memory reel strips and requests a stop on each reel. Some strip cells can "
                       "change during rotation. The reveal and actual payout remain authoritative.", ""])
     lines.extend(table(["Event","First wave"],chronology(best)))
+    if data.get("orders"):
+        lines.extend(["", "## Where the materials came from", "",
+                      "Each row covers consecutive waves with the same goal. Counts include all slot, stone "
+                      "and hire receipts, even when the intended symbol differed. The cost counts accepted "
+                      "base wagers and X2 surcharges. It excludes shop purchases and does not subtract income.", ""])
+        cols = ("target","spin_cost","total","prism_W","legendary_W","prism_A","advanced_A","prism_D","rare_D")
+        lines += table(["Waves","Goal","Target","Gold","Bodies","Prism W","Legendary W","Prism A","Advanced A",
+                        "Prism D","Rare D"], [[f"{s['start']}–{s['end']}",s["task"],*[s[k] for k in cols]]
+                                               for s in data["orders"][:20]])
+        lines += ["", "See [all intervals](orders.csv) and [the donors that advanced key imprints](donor_path.csv). "
+                  "An imprint level counts only when it increased on the recipient. A later replacement can "
+                  "remove it. A Prism W supplies Majesty. Legendary W supplies Earthquake."]
+        q = max((s for s in data["orders"] if s["task"] == "earthquake"),key=lambda s:s["waves"],default=None)
+        if q:
+            sentence = (f"The longest Earthquake order ran for {q['waves']} waves, supplying "
+                        f"{q['legendary_W']} Legendary W and {q['prism_W']} Prism W.")
+            if q["golden_offer"] and not q["golden_active"]:
+                sentence += (f" Golden Lever appeared in an offer at W{q['golden_offer']}. No paid or free "
+                             "ordinary spin in this interval had an active golden modifier. Its effect on "
+                             "the run is unknown.")
+            lines += ["",sentence]
     lines.extend(["", "## The transition", ""])
     a = best["after_recruit"]
     if a:
@@ -292,8 +315,11 @@ def build(root, *, verify=True):
     require(store.index(root) == len(paths), "Index count changed")
     groups = aggregate(paths)
     selected = keypath(paths)
+    archive, n = selected.id.split("/")
+    entries = (ev["value"] for ev in observations(root/archive) if ev["kind"] == "wave" and ev["run"] == int(n))
+    orders,donors = procurement.material_stream(entries,selected.run.get("materials",{}))
     data = dict(schema=2, build=builds.pop(), starts=len(paths), waves=sum(len(p.rows) for p in paths),
-                long_starts=sum(p.cfg["waves"]==1000 for p in paths), selected=selected.id,
+                long_starts=sum(p.cfg["waves"]==1000 for p in paths), selected=selected.id, orders=orders,
                 clears=sum(g["clears"] for g in groups), perfect=sum(g["perfect"] for g in groups),
                 unresolved=sum(g["unresolved"] for g in groups), cohorts=groups, evaluation=evaluation.evaluate(root,paths),
                 comparisons=compare(paths), attempts=[p.summary() for p in paths])
@@ -301,6 +327,10 @@ def build(root, *, verify=True):
     write_csv(root / "milestones.csv", [dict(archive=x["archive"],policy=x["policy"],horizon=x["horizon"],**m)
                                         for x in groups for m in x["milestones"]])
     write_csv(root / "longest.csv", selected.rows)
+    if orders:
+        write_csv(root / "orders.csv", orders)
+    if donors:
+        write_csv(root / "donor_path.csv", donors)
     gates = [dict(attempt=p.id,**g) for p in paths for g in p.gate_log]
     if gates:
         write_csv(root / "gates.csv", gates)
