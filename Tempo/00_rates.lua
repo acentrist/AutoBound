@@ -8,6 +8,7 @@ function Tempo.timed(s,mode,rate,trial)
    local last=now()
    local function install(set)
       local up=module("ui.upgrade")
+      if Tempo.observeSpeed then Tempo.observeSpeed(set,b,t)end
       local function speed()
          t.reads=t.reads+1
          return mode=="get" and rate or 1

@@ -1,0 +1,90 @@
+-- The fast-forward UI and the upgrade getter are different paths. Exercise
+-- the battle-speed level on the private field without calling the preference
+-- setter, cycle, the mouse handler or any save code.
+do
+local function keys(api)
+   local allowed={}
+   local ju=require("jit.util")
+   for _,fn in ipairs({api.level,api.cycle,api.restore})do
+      for i=1,ju.funcinfo(fn).gcconsts or 0 do
+         local key=ju.funck(fn,-i)
+         if type(key)=="string"and key:match("^[_%a][_%w]*$")then
+            local name=key:lower()
+            if name:find("speed",1,true)or name:find("fastforward",1,true)then allowed[key]=true end
+         end
+      end
+   end
+   return sortedKeys(allowed)
+end
+local function selectLevel(b,api,rate,fields)
+   local before=api.level(b)
+   if before==rate then return "existing"end
+   for _,key in ipairs(fields)do
+      if b[key]==nil or type(b[key])=="number"then
+         local old=rawget(b,key)
+         rawset(b,key,rate)
+         local ok,read=pcall(api.level,b)
+         if ok and read==rate then return key end
+         rawset(b,key,old)
+      end
+   end
+   return "unavailable"
+end
+function Tempo.observeSpeed(set,b,t)
+   local api=assert(Z.battle_speed)
+   local v={levelReads=0,steps=0,multiplier=0,outer=0,inner=0,sub=0}
+   local update,level,steps,mul=b.update,api.level,api.steps,api.multiplier
+   t.speed=v
+   v.fields=keys(api)
+   local function numbers(...)
+      local out={}
+      for j=1,select("#",...)do
+         local x=select(j,...)
+         out[j]=type(x)=="number"and x or type(x)
+      end
+      return out
+   end
+   local function collectSteps(...)
+      v.firstSteps=numbers(...)
+      return ...
+   end
+   local function collectMultiplier(...)
+      v.firstMultiplier=numbers(...)
+      return ...
+   end
+   set(api,"steps",function(obj,...)
+      if obj==b then
+         v.steps=v.steps+1
+         if not v.firstSteps then return collectSteps(steps(obj,...))end
+      end
+      return steps(obj,...)
+   end)
+   set(api,"multiplier",function(obj,...)
+      if obj==b then
+         v.multiplier=v.multiplier+1
+         if not v.firstMultiplier then return collectMultiplier(mul(obj,...))end
+      end
+      return mul(obj,...)
+   end)
+   set(api,"level",function(obj,...)
+      if obj==b then v.levelReads=v.levelReads+1 end
+      return level(obj,...)
+   end)
+   set(b,"update",function(obj,dt,...)
+      if obj==b and b.mode=="battle"then
+         if not v.selection then
+            v.previous=level(b)
+            v.selection=t.mode=="native"and selectLevel(b,api,t.rate,v.fields)or "unchanged"
+            v.selected=level(b)
+         end
+         if b._speedSubStep then
+            v.inner=v.inner+1
+            v.sub=v.sub+dt
+         else
+            v.outer=v.outer+1
+         end
+      end
+      return update(obj,dt,...)
+   end)
+end
+end

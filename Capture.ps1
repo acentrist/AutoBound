@@ -8,8 +8,8 @@ param(
     [string]$Previous,
     [switch]$WithMechanics,
     [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo')][string]$Study,
-    [ValidatePattern('^(?:(?:get|step|profile):[0-9]+(?:\.[0-9]+)?)(?:,(?:get|step|profile):[0-9]+(?:\.[0-9]+)?)*$')]
-    [string]$TempoSpec = 'get:1,get:1,get:2,get:3,get:8,step:3,step:8,step:12,profile:1',
+    [ValidatePattern('^(?:(?:get|step|native|profile):[0-9]+(?:\.[0-9]+)?)(?:,(?:get|step|native|profile):[0-9]+(?:\.[0-9]+)?)*$')]
+    [string]$TempoSpec = 'get:1,get:1,native:2,native:3,get:3,get:8,step:3,step:8,step:12,profile:1',
     [ValidateRange(1,1000)][int]$TempoWave = 581,
     [ValidatePattern('^[a-z][a-z0-9]*:[0-9]{1,9}:[0-9]{1,4}(,[a-z][a-z0-9]*:[0-9]{1,9}:[0-9]{1,4})*$')]
     [string]$RunSpec = 'focus:137:90',

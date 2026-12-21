@@ -28,6 +28,7 @@ class ClockChecks(unittest.TestCase):
             **{k: data[k] for k in ("map", "gear", "supply", "held")},
         )
         cls.base = {
+            "speed": {"selected": 1, "selection": "unchanged", "steps": 1, "inner": 0, "multiplier": 1},
             "start": start,
             "mode": "get",
             "rate": 1,
@@ -55,6 +56,7 @@ class ClockChecks(unittest.TestCase):
             "get:1,get:1,step:nan",
             "get:1,get:1,step:1e2",
             "get:1,get:1,step:00",
+            "get:1,get:1,native:8",
         ):
             with self.assertRaises(ValueError):
                 tempo.schedule(dict(files, spec=spec))
@@ -94,6 +96,43 @@ class ClockChecks(unittest.TestCase):
 
 @unittest.skipUnless(LIBRARY.is_file(), "Set AUTOBOUND_LUA to the matching lua51.dll")
 class ClockRuntime(unittest.TestCase):
+    def test_native_selector_counts_nested_updates_without_cycling(self):
+        with lua.Lua(LIBRARY) as vm:
+            vm.execute("""
+            local Tempo={}
+            local api={}
+            local Z={battle_speed=api}
+            local function sortedKeys(t)
+               local keys={}
+               for k in pairs(t)do keys[#keys+1]=k end
+               table.sort(keys)
+               return keys
+            end
+            function api.cycle() error("Preference write")end
+            function api.restore() error("Reader")end
+            function api.level(b)return b._battleSpeed or 1 end
+            function api.multiplier(b)return api.level(b)end
+            function api.steps(b,dt)return api.level(b),dt end
+            """ + (HERE / "Tempo/05_native.lua").read_text(encoding="utf-8") + """
+            local trial={mode="native",rate=3}
+            local b={mode="battle"}
+            function b:update(dt)
+               if self._speedSubStep then
+                  assert(api.multiplier(self)==3)
+                  return
+               end
+               local n,sub=api.steps(self,dt)
+               self._speedSubStep=true
+               for i=1,n do self:update(sub)end
+               self._speedSubStep=nil
+            end
+            Tempo.observeSpeed(function(obj,k,v)obj[k]=v end,b,trial)
+            b:update(1/60)
+            local s=trial.speed
+            assert(s.previous==1 and s.selected==3 and s.outer==1 and s.inner==3)
+            assert(s.steps==1 and s.multiplier==3 and s.firstSteps[2]==1/60)
+            """)
+
     def test_only_rescale_battle_and_restore_both_getters(self):
         src = (HERE / "Lab/61_damage_order.lua").read_text(encoding="utf-8")
         guard = src[src.index("local function substituted") : src.index("local function argLabel")]

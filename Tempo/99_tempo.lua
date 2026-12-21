@@ -30,7 +30,8 @@ suites={tempo=function()
    for spec in Tempo.spec:gmatch("[^,]+")do
       local mode,rate=spec:match("^(%a+):([%d%.]+)$")
       rate=assert(tonumber(rate))
-      assert(rate>=1 and rate<=100 and (mode=="get"or mode=="step"or mode=="profile"and rate==1))
+      assert(rate>=1 and rate<=100 and (mode=="get"or mode=="step"or mode=="profile"and rate==1
+             or mode=="native"and (rate==1 or rate==2 or rate==3)))
       status(("tempo W%d %s"):format(Tempo.wave,spec))
       local r=trial(mode,rate)
       result.runs[#result.runs+1]=r

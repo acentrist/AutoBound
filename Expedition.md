@@ -4,6 +4,8 @@ Read the [run report](output/stage1-27477013/expeditions/Results.md) for outcome
 
 ## What the simulation does
 
+See the [speed tests](Speed.md) for the difference between the in-game multiplier, time per update and wall time. Only the normal expedition clock is eligible for a clear.
+
 The installed game supplies the rewards, changes to units, offers, combat and settlement. A temporary Lovely 0.10.0 collector enters through the LÖVE boot script. It constructs a detached Stage 1 run at the title screen. The experiment uses full research, difficulty 3, map seed 44, 550 Gold, 2 Essence, 7 base HP, eight paid slots, Merc Contract and two free core redraws. The first wave starts without units or gear. This setup does not measure the player's current unlocks.
 
 The study temporarily directs the two public random functions to a LÖVE generator for one run. A draw label identifies its initial seed. Local caches, captured functions and iteration order can still change the result. Repeating a label does not guarantee a match. The policy can inspect the current reel strips and game objects. It cannot sample, rewind or choose a future draw. Consecutive waves cannot run in parallel because the next wave consumes the previous one.

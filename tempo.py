@@ -32,10 +32,11 @@ def schedule(files):
     require(1 <= files["battle_limit"] <= 1_000_000, "Invalid tick limit")
     result = []
     for spec in files["spec"].split(","):
-        match = re.fullmatch(r"(get|step|profile):([1-9][0-9]{0,2}(?:\.[0-9]{1,6})?)", spec)
+        match = re.fullmatch(r"(get|step|native|profile):([1-9][0-9]{0,2}(?:\.[0-9]{1,6})?)", spec)
         require(match is not None, "Unknown intervention " + spec)
         mode, rate = match[1], float(match[2])
         require(1 <= rate <= 100 and (mode != "profile" or rate == 1), "Invalid speed " + spec)
+        require(mode != "native" or rate in (1, 2, 3), "Button level must be 1, 2 or 3")
         result.append((mode, rate))
     require(result[:2] == [("get", 1), ("get", 1)], "Start with two get:1 controls")
     return result
@@ -142,6 +143,12 @@ def describe(i, r, baseline):
         "misses": q["miss"],
         "draws": q["randomCalls"],
         "reads": r["reads"] + r["privateReads"],
+        "selected_level": r["speed"]["selected"],
+        "level_matched": r["speed"]["selected"] == (r["rate"] if r["mode"] == "native" else 1),
+        "speed_field": r["speed"]["selection"],
+        "steps_calls": r["speed"]["steps"],
+        "inner_updates": r["speed"]["inner"],
+        "multiplier_calls": r["speed"]["multiplier"],
         "ticks": q["t"],
         "battle_s": elapsed,
         "wall_s": wall,
