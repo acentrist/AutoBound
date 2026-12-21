@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import tomllib
 
 from expedition import HERE, catalog_for, digest, require
 from expedition_store import load
@@ -40,6 +41,20 @@ def validate(files, plan):
         for name,value in plan["files"].items():
             require(files.get(name) == value, "Frozen experiment differs at " + name)
     return len(files["spec"].split(","))
+
+
+def boot_guard(files, manifest):
+    """Check the isolated launch payload without changing the scheduled Lua program."""
+    template = (HERE / "Catalog/lovely.toml").read_bytes()
+    entry = b'pcall(require, "stage1_catalog")'
+    guard = HERE / "Practice/00_before.lua"
+    if files["study"] != "practice":
+        require(files.get("boot_guard") == digest(guard), "Missing save guard")
+        template = template.replace(entry, b"do\n"+guard.read_bytes()+b"\nend\n"+entry)
+    require(manifest.read_bytes() == template, "Unexpected boot payload")
+    obj = tomllib.loads(template.decode("utf8"))
+    payload, = (p["pattern"]["payload"] for p in obj["patches"] if "pattern" in p)
+    return payload.encode("utf8")
 
 
 def check(stage, library):
@@ -82,10 +97,12 @@ def check(stage, library):
     source = stage / "mods/Catalog/observe.lua"
     require(digest(source) == files["combined.lua"], "Collector changed")
     require(digest(stage/"mods/Catalog/lovely.toml") == files["lovely.toml"], "Manifest changed")
+    boot = boot_guard(files,stage/"mods/Catalog/lovely.toml")
     require(digest(library) == files["lua51.dll"], "Runtime changed")
     code = source.read_bytes()
     # The validator compiles only. No game modules or entry points are executed.
     with Lua(library) as runtime:
+        runtime.status(runtime.dll.luaL_loadbuffer(runtime.state,boot,len(boot),b"@boot.lua"))
         runtime.status(runtime.dll.luaL_loadbuffer(runtime.state,code,len(code),b"@observe.lua"))
     print(f"Verified build {files['build']} and {files['study']} syntax for {count} trials.")
 

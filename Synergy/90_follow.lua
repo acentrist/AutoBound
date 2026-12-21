@@ -4,6 +4,7 @@ do
 local arms={
    {id="reference",owners={"A03","A03"}},
    {id="grudge",owners={"A07","W07"},group="abyss"},
+   {id="finish1",owners={"D02","D02"},group="outlaw"},
    {id="finish",owners={"D02","H02"},group="outlaw"},
    {id="finish6",owners={"D02","H02","S02","W02","S06","A05"},group="outlaw"},
    {id="speed_one",owners={"A02","A02"},group="tribe"},
@@ -26,6 +27,13 @@ local function test(c,arm)
       if b.mode~="battle"then break end
    end
    assert(#b.rosterUnits==#spec+1 and b.rosterUnits[#spec+1].isShadowMinion,"Missing recruit")
+   -- A public label alone cannot align the recruit's optional random trait.
+   -- Retain the observed gift and unmodified base stats. Strip the extra
+   -- trait before deployment in *every* arm of this contact experiment.
+   local former=late.stats(b).followers[1]
+   local recruit=b.rosterUnits[#spec+1]
+   recruit.randomOption=nil
+   recruit.randomOptions={}
    if arm.support~=nil then
       local u=b.rosterUnits[3]
       u.absorbLV=30
@@ -54,6 +62,8 @@ local function test(c,arm)
    end
    assert(ally and boss.isBoss and #sources==#spec)
    r.follower=take(ally,"kind dmg atkPeriod _factionAspdBonus")
+   r.recruit=late.stats(b).followers[1]
+   r.before=former
    local paid=sources[2]
    r.paid=take(paid,"dmg atkPeriod _factionAspdBonus")
    local z=Z.faction
@@ -81,6 +91,11 @@ local function test(c,arm)
          d.bullet=not not boss.deadlyBulletVulnerability
          if type(boss.deadlyBulletVulnerability)=="number"then d.bullet=boss.deadlyBulletVulnerability>0 end
          d.seal=(boss._condemningSealT or 0)>0
+         if u==ally then
+            d.finish=z.modifyOutlawDamage(b,boss,100,u)
+            d.effects=FX.relevant(boss)
+            d.follower=FX.relevant(ally)
+         end
          if u==ally then r.hits[#r.hits+1]=d
          elseif u==paid then r.other[#r.other+1]=d end
       end)

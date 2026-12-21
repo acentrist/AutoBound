@@ -12,6 +12,7 @@ from expedition import HERE, Review, catalog_for, digest, fixed_clock, inspect, 
 # Never include a loader, save, executable, Steam log or crash report.
 INPUTS = ("files.json", "mods/results.jsonl", "mods/Catalog/observe.lua",
           "mods/tables.tsv", "mods/waves.jsonl")
+BOOT = "mods/Catalog/lovely.toml"
 TABLES = ("waves.csv", "report.json")
 CHECKS = ("expedition.py", "expedition_ledger.py", "expedition_store.py", "analyze.py", "measure.py", "road.py",
           "rules.py", "journey.py", "budget.py", "draws.py", "formations.py", "offers.py",
@@ -113,9 +114,15 @@ def packed(relative):
 
 
 def verify_inputs(path, manifest):
-    require(manifest["schema"] == 1 and set(manifest["inputs"]) == set(INPUTS), "Archive schema changed")
-    for name in INPUTS:
+    inputs = INPUTS if manifest["schema"] == 1 else INPUTS + (BOOT,)
+    require(manifest["schema"] in (1,2) and set(manifest["inputs"]) == set(inputs), "Archive schema changed")
+    for name in inputs:
         require(digest(path / packed(name)) == manifest["inputs"][name]["gzip"], "Compressed input changed " + name)
+    with gzip.open(path / packed("files.json"), "rt", encoding="utf8") as f:
+        files = parse_line(f.read())
+    require(("boot_guard" in files) == (manifest["schema"] == 2), "Incomplete launch guard archive")
+    if manifest["schema"] == 2:
+        require(manifest["inputs"][BOOT]["sha256"] == files["lovely.toml"], "Changed boot manifest")
     require(set(manifest["tables"]) == set(TABLES), "Missing summary")
     for name in TABLES:
         require(digest(path / name) == manifest["tables"][name], "Output changed " + name)
@@ -124,7 +131,7 @@ def verify_inputs(path, manifest):
 def unpack(path, temp):
     manifest = load(path / "manifest.json")
     verify_inputs(path, manifest)
-    for relative in INPUTS:
+    for relative in manifest["inputs"]:
         dest = temp / "capture" / relative
         dest.parent.mkdir(parents=True, exist_ok=True)
         with gzip.open(path / packed(relative), "rb") as src, dest.open("wb") as out:
@@ -157,13 +164,15 @@ def save(src, root):
     with tempfile.TemporaryDirectory(dir=target.parent, prefix=".building-") as staging:
         dest = Path(staging) / target.name
         inputs = {}
-        for rel in INPUTS:
+        files = load(src / "capture/files.json")
+        schema = 2 if "boot_guard" in files else 1
+        for rel in INPUTS + ((BOOT,) if schema == 2 else ()):
             original, gz = src / "capture" / rel, dest / packed(rel)
             compressed(original, gz)
             inputs[rel] = dict(gzip=digest(gz), sha256=digest(original))
         for name in TABLES:
             shutil.copyfile(src / name, dest / name)
-        write(dest / "manifest.json", dict(schema=1, inputs=inputs, tables={n: digest(dest/n) for n in TABLES},
+        write(dest / "manifest.json", dict(schema=schema, inputs=inputs, tables={n: digest(dest/n) for n in TABLES},
                 analyzer=fingerprint(CHECKS), stream=report["stream"], build=report["build"]))
         require(replay(dest) == report, "New archive replay failed")
         dest.rename(target)

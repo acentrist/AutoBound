@@ -109,6 +109,22 @@ foreach ($name in 'lovely.toml','observe.lua') {
     Copy-Item -LiteralPath $src -Destination $catalog
     $files[$name]=(Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash.ToLowerInvariant()
 }
+if ($standalone -and $Study -ne 'practice') {
+    # Mute the normal title's save-on-exit as well as the detached recorder.
+    # Put this in the staged boot payload so the scheduled collector stays byte-identical.
+    $manifest=Join-Path $catalog 'lovely.toml'
+    $manifestText=[IO.File]::ReadAllText($manifest)
+    $guardPath=Join-Path $PSScriptRoot 'Practice/00_before.lua'
+    $guard=[IO.File]::ReadAllText($guardPath)
+    $entry='pcall(require, "stage1_catalog")'
+    if ($manifestText.Split($entry,[StringSplitOptions]::None).Count -ne 2 -or $guard.Contains("'''")) {
+        throw 'Unexpected boot guard template'
+    }
+    $payload="do`n"+$guard+"`nend`n"+$entry
+    [IO.File]::WriteAllText($manifest,$manifestText.Replace($entry,$payload),[Text.UTF8Encoding]::new($false))
+    $files['boot_guard']=(Get-FileHash -LiteralPath $guardPath).Hash.ToLowerInvariant()
+    $files['lovely.toml']=(Get-FileHash -LiteralPath $manifest).Hash.ToLowerInvariant()
+}
 if ($collectLab) {
     $lab=Join-Path $PSScriptRoot 'Lab'
     $parts=@(Get-ChildItem -LiteralPath $lab -File -Filter '*.lua' | Sort-Object Name)

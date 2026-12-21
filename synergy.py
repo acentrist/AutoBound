@@ -12,6 +12,7 @@ from expedition_store import write
 ARMS = {
     "reference": ("A03 A03", None, False),
     "grudge": ("A07 W07", "abyss", False),
+    "finish1": ("D02 D02", "outlaw", False),
     "finish": ("D02 H02", "outlaw", False),
     "finish6": ("D02 H02 S02 W02 S06 A05", "outlaw", False),
     "speed_one": ("A02 A02", "tribe", False),
@@ -73,13 +74,33 @@ def validate(raw):
                 "Unexpected faction count " + key,
             )
         require(r["target"] == ref["target"], "Changed gatekeeper " + key)
+        before, after = r["before"], r["recruit"]
+        require(
+            not after.get("trait")
+            and before["index"] == after["index"] == len(owners.split()) + 2
+            and all(
+                before[x] == after[x] == ref["recruit"][x]
+                for x in ("base", "kind", "shadowTier", "gift")
+            )
+            and after["stats"] == ref["recruit"]["stats"],
+            "Changed recruitment fixture " + key,
+        )
         for field in ("kind", "dmg", "atkPeriod"):
             require(
                 r["follower"][field] == ref["follower"][field],
                 "Unmatched follower " + key + " " + field,
             )
         require(
-            all(h["overtime"] == 1 and h["n"] > 0 for h in r["hits"]),
+            all(
+                h["overtime"] == 1
+                and h["n"] > 0
+                and h.get("basicAttack")
+                and 1 <= h["tick"] <= r["ticks"]
+                and h["bullet"]
+                == (h["effects"].get("deadlyBulletVulnerability", {}).get("dur", 0) > 0)
+                and h["seal"] == (h["effects"].get("_condemningSealT", 0) > 0)
+                for h in r["hits"]
+            ),
             "Confounded hit " + key,
         )
         expected = [41, 40, 39, 100] + ([100] if key == "grudge" else [])
@@ -125,6 +146,7 @@ def rows(raw):
                     "active": active,
                     "attack": r["follower"]["dmg"],
                     "damage": d["n"],
+                    "faction_per_100": d["finish"],
                     "ratio": d["n"] / reference,
                 }
             )
@@ -142,6 +164,8 @@ def rows(raw):
                 "ratio": sum(values) / (reference * len(values)),
                 "total_swings": len(r["hits"]),
                 "total_damage": sum(h["n"] for h in r["hits"]),
+                "window_ratio": sum(h["n"] for h in r["hits"])
+                / sum(h["n"] for h in raw["reference"]["hits"]),
                 "owner_speed": r["paid"].get("_factionAspdBonus", 0),
                 "follower_speed": r["follower"].get("_factionAspdBonus", 0),
             }
