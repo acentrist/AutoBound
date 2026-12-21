@@ -1,0 +1,2236 @@
+{
+  "schema": 1,
+  "build": "27477013",
+  "labels": [
+    5701,
+    5711,
+    5737,
+    5749,
+    5779,
+    5801,
+    5821,
+    5851,
+    5861,
+    5881,
+    5897,
+    5927
+  ],
+  "cases": {
+    "20": {
+      "label": 137,
+      "seed": 44,
+      "steps": [
+        {
+          "wave": 1,
+          "a": 1,
+          "d": 3,
+          "level": 2,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 2,
+          "a": 1,
+          "d": 6,
+          "level": 5,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 2,
+          "a": 1,
+          "d": 4,
+          "level": 6,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 3,
+          "a": 1,
+          "d": 5,
+          "level": 7,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 3,
+          "a": 1,
+          "d": 7,
+          "level": 8,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 4,
+          "a": 1,
+          "d": 8,
+          "level": 9,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 4,
+          "a": 1,
+          "d": 2,
+          "level": 11,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 4,
+          "a": 1,
+          "d": 11,
+          "level": 13,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 6,
+          "a": 1,
+          "d": 18,
+          "level": 15,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 6,
+          "a": 1,
+          "d": 14,
+          "level": 17,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 6,
+          "a": 1,
+          "d": 15,
+          "level": 19,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 6,
+          "a": 1,
+          "d": 16,
+          "level": 21,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 6,
+          "a": 1,
+          "d": 17,
+          "level": 23,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 8,
+          "a": 1,
+          "d": 19,
+          "level": 25,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 8,
+          "a": 1,
+          "d": 21,
+          "level": 27,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 9,
+          "a": 1,
+          "d": 22,
+          "level": 29,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 9,
+          "a": 1,
+          "d": 23,
+          "level": 31,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 9,
+          "a": 1,
+          "d": 12,
+          "level": 33,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 9,
+          "a": 1,
+          "d": 13,
+          "level": 35,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 10,
+          "a": 1,
+          "d": 25,
+          "level": 36,
+          "op": "replace",
+          "slot": 1
+        },
+        {
+          "wave": 10,
+          "a": 1,
+          "d": 26,
+          "level": 38,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 10,
+          "a": 1,
+          "d": 27,
+          "level": 40,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 11,
+          "a": 1,
+          "d": 28,
+          "level": 41,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 11,
+          "a": 1,
+          "d": 30,
+          "level": 43,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 11,
+          "a": 1,
+          "d": 31,
+          "level": 45,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 12,
+          "a": 1,
+          "d": 29,
+          "level": 49,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 12,
+          "a": 1,
+          "d": 32,
+          "level": 51,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 12,
+          "a": 1,
+          "d": 34,
+          "level": 53,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 14,
+          "a": 1,
+          "d": 35,
+          "level": 55,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 14,
+          "a": 1,
+          "d": 36,
+          "level": 57,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 14,
+          "a": 1,
+          "d": 9,
+          "level": 60,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 15,
+          "a": 1,
+          "d": 38,
+          "level": 62,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 15,
+          "a": 1,
+          "d": 39,
+          "level": 64,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 16,
+          "a": 1,
+          "d": 40,
+          "level": 66,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 16,
+          "a": 1,
+          "d": 41,
+          "level": 68,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 16,
+          "a": 1,
+          "d": 42,
+          "level": 70,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 16,
+          "a": 1,
+          "d": 43,
+          "level": 72,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 16,
+          "a": 1,
+          "d": 44,
+          "level": 74,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 18,
+          "a": 1,
+          "d": 45,
+          "level": 76,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 20,
+          "a": 1,
+          "d": 47,
+          "level": 77,
+          "op": "replace",
+          "slot": 1
+        },
+        {
+          "wave": 20,
+          "a": 1,
+          "d": 48,
+          "level": 79,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 20,
+          "a": 1,
+          "d": 50,
+          "level": 80,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 20,
+          "a": 1,
+          "d": 49,
+          "level": 82,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 20,
+          "a": 1,
+          "d": 24,
+          "level": 86,
+          "op": "convert",
+          "slot": null
+        }
+      ],
+      "units": [
+        {
+          "id": 1,
+          "wave": 1,
+          "symbol": "D",
+          "grade": "normal",
+          "trait": {
+            "id": "07",
+            "value": "1회"
+          }
+        },
+        {
+          "id": 2,
+          "wave": 1,
+          "symbol": "M",
+          "grade": "normal",
+          "trait": {
+            "id": "20",
+            "value": "+35%"
+          }
+        },
+        {
+          "id": 3,
+          "wave": 1,
+          "symbol": "S",
+          "grade": "normal",
+          "trait": {
+            "id": "06",
+            "value": "+25%"
+          }
+        },
+        {
+          "id": 4,
+          "wave": 1,
+          "symbol": "S",
+          "grade": "normal",
+          "trait": {
+            "id": "01",
+            "value": "+10%"
+          }
+        },
+        {
+          "id": 5,
+          "wave": 1,
+          "symbol": "S",
+          "grade": "normal",
+          "trait": {
+            "id": "27",
+            "value": "+20%"
+          }
+        },
+        {
+          "id": 6,
+          "wave": 2,
+          "symbol": "H",
+          "grade": "normal",
+          "trait": {
+            "id": "12",
+            "value": "+1"
+          }
+        },
+        {
+          "id": 7,
+          "wave": 2,
+          "symbol": "S",
+          "grade": "normal",
+          "trait": {
+            "id": "24"
+          }
+        },
+        {
+          "id": 8,
+          "wave": 3,
+          "symbol": "S",
+          "grade": "normal",
+          "trait": {
+            "id": "03",
+            "value": "+4%"
+          }
+        },
+        {
+          "id": 9,
+          "wave": 3,
+          "symbol": "H",
+          "grade": "advanced",
+          "trait": {
+            "id": "02",
+            "value": "+8%"
+          }
+        },
+        {
+          "id": 10,
+          "wave": 4,
+          "symbol": "S",
+          "grade": "rare",
+          "trait": {
+            "id": "12",
+            "value": "+3"
+          }
+        },
+        {
+          "id": 11,
+          "wave": 4,
+          "symbol": "M",
+          "grade": "normal",
+          "trait": {
+            "id": "23",
+            "value": "+1%"
+          }
+        },
+        {
+          "id": 12,
+          "wave": 4,
+          "symbol": "M",
+          "grade": "normal",
+          "trait": {
+            "id": "24"
+          }
+        },
+        {
+          "id": 13,
+          "wave": 4,
+          "symbol": "M",
+          "grade": "normal",
+          "trait": {
+            "id": "02",
+            "value": "+8%"
+          }
+        },
+        {
+          "id": 14,
+          "wave": 5,
+          "symbol": "S",
+          "grade": "normal",
+          "trait": {
+            "id": "09",
+            "value": "+30%"
+          }
+        },
+        {
+          "id": 15,
+          "wave": 6,
+          "symbol": "S",
+          "grade": "normal",
+          "trait": {
+            "id": "07",
+            "value": "1회"
+          }
+        },
+        {
+          "id": 16,
+          "wave": 6,
+          "symbol": "S",
+          "grade": "normal",
+          "trait": {
+            "id": "13",
+            "value": "+2"
+          }
+        },
+        {
+          "id": 17,
+          "wave": 6,
+          "symbol": "S",
+          "grade": "normal",
+          "trait": {
+            "id": "03",
+            "value": "+6%"
+          }
+        },
+        {
+          "id": 18,
+          "wave": 6,
+          "symbol": "H",
+          "grade": "normal",
+          "trait": {
+            "id": "01",
+            "value": "+6%"
+          }
+        },
+        {
+          "id": 19,
+          "wave": 6,
+          "symbol": "S",
+          "grade": "normal",
+          "trait": {
+            "id": "31",
+            "value": "+8"
+          }
+        },
+        {
+          "id": 20,
+          "wave": 8,
+          "symbol": "S",
+          "grade": "rare",
+          "trait": {
+            "id": "05",
+            "value": "+12%"
+          }
+        },
+        {
+          "id": 21,
+          "wave": 8,
+          "symbol": "S",
+          "grade": "normal",
+          "trait": {
+            "id": "09",
+            "value": "+40%"
+          }
+        },
+        {
+          "id": 22,
+          "wave": 9,
+          "symbol": "H",
+          "grade": "normal",
+          "trait": {
+            "id": "20",
+            "value": "+35%"
+          }
+        },
+        {
+          "id": 23,
+          "wave": 9,
+          "symbol": "H",
+          "grade": "normal",
+          "trait": {
+            "id": "24"
+          }
+        },
+        {
+          "id": 24,
+          "wave": 9,
+          "symbol": "M",
+          "grade": "advanced",
+          "trait": {
+            "id": "12",
+            "value": "+1"
+          }
+        },
+        {
+          "id": 25,
+          "wave": 9,
+          "symbol": "W",
+          "grade": "advanced",
+          "trait": {
+            "id": "13",
+            "value": "+1"
+          }
+        },
+        {
+          "id": 26,
+          "wave": 10,
+          "symbol": "S",
+          "grade": "normal",
+          "trait": {
+            "id": "31",
+            "value": "+5"
+          }
+        },
+        {
+          "id": 27,
+          "wave": 10,
+          "symbol": "S",
+          "grade": "normal",
+          "trait": {
+            "id": "10",
+            "value": "+3%"
+          }
+        },
+        {
+          "id": 28,
+          "wave": 10,
+          "symbol": "W",
+          "grade": "advanced",
+          "trait": {
+            "id": "24"
+          }
+        },
+        {
+          "id": 29,
+          "wave": 11,
+          "symbol": "W",
+          "grade": "rare",
+          "trait": {
+            "id": "03",
+            "value": "+4%"
+          }
+        },
+        {
+          "id": 30,
+          "wave": 11,
+          "symbol": "A",
+          "grade": "normal",
+          "trait": {
+            "id": "07",
+            "value": "1회"
+          }
+        },
+        {
+          "id": 31,
+          "wave": 11,
+          "symbol": "A",
+          "grade": "normal",
+          "trait": {
+            "id": "11",
+            "value": "+4%"
+          }
+        },
+        {
+          "id": 32,
+          "wave": 12,
+          "symbol": "H",
+          "grade": "normal",
+          "trait": {
+            "id": "01",
+            "value": "+6%"
+          }
+        },
+        {
+          "id": 33,
+          "wave": 12,
+          "symbol": "H",
+          "grade": "rare",
+          "trait": {
+            "id": "12",
+            "value": "+1"
+          }
+        },
+        {
+          "id": 34,
+          "wave": 12,
+          "symbol": "H",
+          "grade": "normal",
+          "trait": {
+            "id": "01",
+            "value": "+6%"
+          }
+        },
+        {
+          "id": 35,
+          "wave": 14,
+          "symbol": "M",
+          "grade": "normal",
+          "trait": {
+            "id": "24"
+          }
+        },
+        {
+          "id": 36,
+          "wave": 14,
+          "symbol": "M",
+          "grade": "normal",
+          "trait": {
+            "id": "21",
+            "value": "+50%"
+          }
+        },
+        {
+          "id": 37,
+          "wave": 14,
+          "symbol": "M",
+          "grade": "rare",
+          "trait": {
+            "id": "06",
+            "value": "+30%"
+          }
+        },
+        {
+          "id": 38,
+          "wave": 15,
+          "symbol": "M",
+          "grade": "normal",
+          "trait": {
+            "id": "31",
+            "value": "+6"
+          }
+        },
+        {
+          "id": 39,
+          "wave": 15,
+          "symbol": "M",
+          "grade": "normal",
+          "trait": {
+            "id": "20",
+            "value": "+45%"
+          }
+        },
+        {
+          "id": 40,
+          "wave": 16,
+          "symbol": "H",
+          "grade": "normal",
+          "trait": {
+            "id": "03",
+            "value": "+5%"
+          }
+        },
+        {
+          "id": 41,
+          "wave": 16,
+          "symbol": "H",
+          "grade": "normal",
+          "trait": {
+            "id": "02",
+            "value": "+11%"
+          }
+        },
+        {
+          "id": 42,
+          "wave": 16,
+          "symbol": "H",
+          "grade": "normal",
+          "trait": {
+            "id": "11",
+            "value": "+4%"
+          }
+        },
+        {
+          "id": 43,
+          "wave": 16,
+          "symbol": "H",
+          "grade": "normal",
+          "trait": {
+            "id": "05",
+            "value": "+15%"
+          }
+        },
+        {
+          "id": 44,
+          "wave": 16,
+          "symbol": "A",
+          "grade": "normal",
+          "trait": {
+            "id": "13",
+            "value": "+4"
+          }
+        },
+        {
+          "id": 45,
+          "wave": 18,
+          "symbol": "H",
+          "grade": "normal",
+          "trait": {
+            "id": "20",
+            "value": "+40%"
+          }
+        },
+        {
+          "id": 46,
+          "wave": 20,
+          "symbol": "W",
+          "grade": "normal",
+          "trait": {
+            "id": "23",
+            "value": "+1%"
+          }
+        },
+        {
+          "id": 47,
+          "wave": 20,
+          "symbol": "W",
+          "grade": "normal",
+          "trait": {
+            "id": "25"
+          }
+        },
+        {
+          "id": 48,
+          "wave": 20,
+          "symbol": "A",
+          "grade": "normal",
+          "trait": {
+            "id": "08",
+            "value": "+18%"
+          }
+        },
+        {
+          "id": 49,
+          "wave": 20,
+          "symbol": "A",
+          "grade": "normal",
+          "trait": {
+            "id": "07",
+            "value": "1회"
+          }
+        },
+        {
+          "id": 50,
+          "wave": 20,
+          "symbol": "W",
+          "grade": "normal",
+          "trait": {
+            "id": "27",
+            "value": "+35%"
+          }
+        }
+      ],
+      "waves": [
+        {
+          "id": 1,
+          "paid": 4
+        },
+        {
+          "id": 2,
+          "paid": 4
+        },
+        {
+          "id": 3,
+          "paid": 4
+        },
+        {
+          "id": 4,
+          "paid": 5
+        },
+        {
+          "id": 5,
+          "paid": 6
+        },
+        {
+          "id": 6,
+          "paid": 6
+        },
+        {
+          "id": 7,
+          "paid": 6
+        },
+        {
+          "id": 8,
+          "paid": 6
+        },
+        {
+          "id": 9,
+          "paid": 6
+        },
+        {
+          "id": 10,
+          "paid": 6
+        },
+        {
+          "id": 11,
+          "paid": 6
+        },
+        {
+          "id": 12,
+          "paid": 6
+        },
+        {
+          "id": 13,
+          "paid": 6
+        },
+        {
+          "id": 14,
+          "paid": 6
+        },
+        {
+          "id": 15,
+          "paid": 6
+        },
+        {
+          "id": 16,
+          "paid": 6
+        },
+        {
+          "id": 17,
+          "paid": 6
+        },
+        {
+          "id": 18,
+          "paid": 6
+        },
+        {
+          "id": 19,
+          "paid": 6
+        },
+        {
+          "id": 20,
+          "paid": 6
+        }
+      ],
+      "promotions": [
+        {
+          "id": 1,
+          "rank": 2,
+          "pos": 1,
+          "trait": {
+            "id": "05",
+            "value": "+12%"
+          }
+        },
+        {
+          "id": 1,
+          "rank": 3,
+          "pos": 2,
+          "trait": {
+            "id": "09",
+            "value": "+45%"
+          }
+        }
+      ],
+      "awakenings": [
+        {
+          "id": 1,
+          "slot": 1,
+          "choice": "D05"
+        },
+        {
+          "id": 1,
+          "slot": 2,
+          "choice": "D10"
+        }
+      ],
+      "controls": [
+        {
+          "wave": 19,
+          "equipment": [
+            {
+              "id": "03",
+              "level": 2
+            },
+            {
+              "id": "02",
+              "level": 3
+            },
+            {
+              "id": "38",
+              "level": 1
+            },
+            {
+              "id": "51",
+              "level": 1
+            },
+            {
+              "id": "07",
+              "level": 2
+            }
+          ],
+          "held": [
+            "15",
+            "07",
+            "22",
+            "04"
+          ],
+          "actors": [
+            {
+              "awakened": 2,
+              "chosen": [
+                "D05",
+                "D10"
+              ],
+              "grade": "normal",
+              "id": 1,
+              "imprints": [
+                {
+                  "id": "bash",
+                  "level": 2
+                }
+              ],
+              "level": 76,
+              "owner": "D01",
+              "rank": 3,
+              "symbol": "D",
+              "traits": [
+                {
+                  "id": "07",
+                  "value": "1회"
+                },
+                {
+                  "id": "05",
+                  "value": "+12%"
+                },
+                {
+                  "id": "09",
+                  "value": "+45%"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "rare",
+              "id": 10,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "S",
+              "traits": [
+                {
+                  "id": "12",
+                  "value": "+3"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "rare",
+              "id": 20,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "S",
+              "traits": [
+                {
+                  "id": "05",
+                  "value": "+12%"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "advanced",
+              "id": 24,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "M",
+              "traits": [
+                {
+                  "id": "12",
+                  "value": "+1"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "rare",
+              "id": 33,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "H",
+              "traits": [
+                {
+                  "id": "12",
+                  "value": "+1"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "rare",
+              "id": 37,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "M",
+              "traits": [
+                {
+                  "id": "06",
+                  "value": "+30%"
+                }
+              ]
+            }
+          ],
+          "roles": [
+            {
+              "id": 1,
+              "role": "carry",
+              "x": 373,
+              "y": 209
+            },
+            {
+              "id": 10,
+              "role": "spare",
+              "x": 390,
+              "y": 209
+            },
+            {
+              "id": 20,
+              "role": "spare",
+              "x": 390,
+              "y": 242
+            },
+            {
+              "id": 24,
+              "role": "spare",
+              "x": 306,
+              "y": 176
+            },
+            {
+              "id": 33,
+              "role": "spare",
+              "x": 390,
+              "y": 209
+            },
+            {
+              "id": 37,
+              "role": "spare",
+              "x": 306,
+              "y": 242
+            }
+          ],
+          "hp": 7,
+          "shield": false,
+          "stats": [
+            {
+              "id": 1,
+              "sym": "D",
+              "grade": "normal",
+              "rank": 3,
+              "maxhp": 467,
+              "dmg": 66.87999999999997,
+              "atkPeriod": 0.5668934240362814,
+              "absorbLV": 76,
+              "x": 373,
+              "y": 209
+            },
+            {
+              "id": 10,
+              "sym": "S",
+              "grade": "rare",
+              "rank": 1,
+              "maxhp": 130,
+              "dmg": 30,
+              "atkPeriod": 0.7692307692307692,
+              "absorbLV": 1,
+              "x": 390,
+              "y": 209
+            },
+            {
+              "id": 20,
+              "sym": "S",
+              "grade": "rare",
+              "rank": 1,
+              "maxhp": 130,
+              "dmg": 30,
+              "atkPeriod": 0.7692307692307692,
+              "absorbLV": 1,
+              "x": 390,
+              "y": 242
+            },
+            {
+              "id": 24,
+              "sym": "M",
+              "grade": "advanced",
+              "rank": 1,
+              "maxhp": 80,
+              "dmg": 25,
+              "atkPeriod": 0.8333333333333334,
+              "absorbLV": 1,
+              "x": 306,
+              "y": 176
+            },
+            {
+              "id": 33,
+              "sym": "H",
+              "grade": "rare",
+              "rank": 1,
+              "maxhp": 170,
+              "dmg": 32,
+              "atkPeriod": 0.8333333333333334,
+              "absorbLV": 1,
+              "x": 390,
+              "y": 209
+            },
+            {
+              "id": 37,
+              "sym": "M",
+              "grade": "rare",
+              "rank": 1,
+              "maxhp": 105,
+              "dmg": 36,
+              "atkPeriod": 0.8333333333333334,
+              "absorbLV": 1,
+              "x": 306,
+              "y": 242
+            }
+          ],
+          "first": {
+            "kind": "Warg Orc",
+            "hp": 360,
+            "dmg": 30
+          }
+        },
+        {
+          "wave": 20,
+          "equipment": [
+            {
+              "id": "03",
+              "level": 2
+            },
+            {
+              "id": "02",
+              "level": 3
+            },
+            {
+              "id": "38",
+              "level": 1
+            },
+            {
+              "id": "51",
+              "level": 1
+            },
+            {
+              "id": "07",
+              "level": 2
+            }
+          ],
+          "held": [
+            "15",
+            "07",
+            "22",
+            "04"
+          ],
+          "actors": [
+            {
+              "awakened": 2,
+              "chosen": [
+                "D05",
+                "D10"
+              ],
+              "grade": "normal",
+              "id": 1,
+              "imprints": [
+                {
+                  "id": "brace",
+                  "level": 2
+                }
+              ],
+              "level": 86,
+              "owner": "D01",
+              "rank": 3,
+              "symbol": "D",
+              "traits": [
+                {
+                  "id": "07",
+                  "value": "1회"
+                },
+                {
+                  "id": "05",
+                  "value": "+12%"
+                },
+                {
+                  "id": "09",
+                  "value": "+45%"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "rare",
+              "id": 10,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "S",
+              "traits": [
+                {
+                  "id": "12",
+                  "value": "+3"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "rare",
+              "id": 20,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "S",
+              "traits": [
+                {
+                  "id": "05",
+                  "value": "+12%"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "rare",
+              "id": 33,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "H",
+              "traits": [
+                {
+                  "id": "12",
+                  "value": "+1"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "rare",
+              "id": 37,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "M",
+              "traits": [
+                {
+                  "id": "06",
+                  "value": "+30%"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "normal",
+              "id": 46,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "W",
+              "traits": [
+                {
+                  "id": "23",
+                  "value": "+1%"
+                }
+              ]
+            }
+          ],
+          "roles": [
+            {
+              "id": 1,
+              "role": "carry",
+              "x": 373,
+              "y": 209
+            },
+            {
+              "id": 10,
+              "role": "spare",
+              "x": 390,
+              "y": 209
+            },
+            {
+              "id": 20,
+              "role": "spare",
+              "x": 390,
+              "y": 242
+            },
+            {
+              "id": 33,
+              "role": "spare",
+              "x": 390,
+              "y": 176
+            },
+            {
+              "id": 37,
+              "role": "spare",
+              "x": 306,
+              "y": 209
+            },
+            {
+              "id": 46,
+              "role": "seal",
+              "x": 390,
+              "y": 242
+            }
+          ],
+          "hp": 3,
+          "shield": false,
+          "stats": [
+            {
+              "id": 1,
+              "sym": "D",
+              "grade": "normal",
+              "rank": 3,
+              "maxhp": 487,
+              "dmg": 69.07999999999996,
+              "atkPeriod": 0.5558643690939412,
+              "absorbLV": 86,
+              "x": 373,
+              "y": 209
+            },
+            {
+              "id": 10,
+              "sym": "S",
+              "grade": "rare",
+              "rank": 1,
+              "maxhp": 130,
+              "dmg": 30,
+              "atkPeriod": 0.7692307692307692,
+              "absorbLV": 1,
+              "x": 390,
+              "y": 209
+            },
+            {
+              "id": 20,
+              "sym": "S",
+              "grade": "rare",
+              "rank": 1,
+              "maxhp": 130,
+              "dmg": 30,
+              "atkPeriod": 0.7692307692307692,
+              "absorbLV": 1,
+              "x": 390,
+              "y": 242
+            },
+            {
+              "id": 33,
+              "sym": "H",
+              "grade": "rare",
+              "rank": 1,
+              "maxhp": 170,
+              "dmg": 32,
+              "atkPeriod": 0.8333333333333334,
+              "absorbLV": 1,
+              "x": 390,
+              "y": 176
+            },
+            {
+              "id": 37,
+              "sym": "M",
+              "grade": "rare",
+              "rank": 1,
+              "maxhp": 105,
+              "dmg": 36,
+              "atkPeriod": 0.8333333333333334,
+              "absorbLV": 1,
+              "x": 306,
+              "y": 209
+            },
+            {
+              "id": 46,
+              "sym": "W",
+              "grade": "normal",
+              "rank": 1,
+              "maxhp": 70,
+              "dmg": 9,
+              "atkPeriod": 0.6666666666666666,
+              "absorbLV": 1,
+              "x": 390,
+              "y": 242
+            }
+          ],
+          "first": {
+            "kind": "Howl Orc",
+            "hp": 5900,
+            "dmg": 28
+          }
+        }
+      ],
+      "digests": [
+        "b8e7d5da9ccd13faaf6376b6ac533ba8e55bea54fec81cbc1b77e80fd2d33d98",
+        "7e55b879fd512469a38254ee5352953c52a7272e030f66db43d05087b7710864",
+        "0928f2ab97a799beb769e5768f33a4f759f067eac81df3e61f70ed1cc4a91089",
+        "4c74571296c9d6d66f909305bb01e962f1be3ddb48f292cf3ff6dfc34e2c635f",
+        "1931797bab4aafc5d1b907b4962f0f319d8cbf6c79e39f7a8542b65f0640c500",
+        "e02c9215589feb99cca0ad46ab195e6737a5001f6feae41e8d2d0aa343ef8af2",
+        "1038a90edaace1e4ac5eae94fd0b5138ab6c72d3c4358914d93100856a5e1cba",
+        "54898accec8d15e6fb1fd9a4f6cf6048b11a01b44f4b2b4ff7aba3fa75c76d3c",
+        "0bb7fcd8f224b5e54b4d64e64cd33ebc95c5be5b8bb36c75bf2936cdd98af369",
+        "ae8d63f0eabe2e41d7f60915372edd8ac4297ee77d42400bd25f301bc74ba2d5",
+        "476c2cd7cdf99add6e298ef2ee40dc5d59e8efda21db813c296f1f7da672d7df",
+        "55352fc34ada98bb234cec1ac2776c86feeac37bb0ce5e515b353be7e2468ffc",
+        "8d84790c973a96145a12dcd6c493252fa1c6e27890d0984866976c031e6fc21b",
+        "3d6a20faf4820daa351393ca1fed723f499a060f77109334c8515e38730b0b44",
+        "1d3030e11655d7da7232238121638da5ce508cc5bdb4580bf4584c49c6e794ed",
+        "b65b1f7c350210ff10b696c1e8014ca9193384393d3bc745daf663e439ea9828",
+        "7073091a544fe021aa4537a4239d008b1dc74a01983bdf326a16e624634bac7e",
+        "0e826c74295377a8ac6b8a62ad1841c4ce209d101f2d60892832edb2e58e7370",
+        "02998294cc52a083cd40a52f0ca64f1ccf96033831a405da016591e3186c8143",
+        "7a0d6e6050ba23ae3b04b6e66f36cc641241000dd3541d21f8dcd5c79361ea93"
+      ]
+    },
+    "10": {
+      "label": 563,
+      "seed": 44,
+      "steps": [
+        {
+          "wave": 3,
+          "a": 1,
+          "d": 5,
+          "level": 2,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 4,
+          "a": 6,
+          "d": 1,
+          "level": 3,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 5,
+          "a": 6,
+          "d": 2,
+          "level": 4,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 6,
+          "a": 6,
+          "d": 8,
+          "level": 6,
+          "op": "convert",
+          "slot": null
+        },
+        {
+          "wave": 7,
+          "a": 6,
+          "d": 9,
+          "level": 7,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 7,
+          "a": 6,
+          "d": 3,
+          "level": 8,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 7,
+          "a": 6,
+          "d": 4,
+          "level": 9,
+          "op": null,
+          "slot": null
+        },
+        {
+          "wave": 8,
+          "a": 6,
+          "d": 10,
+          "level": 10,
+          "op": "replace",
+          "slot": 2
+        },
+        {
+          "wave": 10,
+          "a": 6,
+          "d": 12,
+          "level": 12,
+          "op": "convert",
+          "slot": null
+        }
+      ],
+      "units": [
+        {
+          "id": 1,
+          "wave": 1,
+          "symbol": "W",
+          "grade": "normal",
+          "trait": {
+            "id": "04",
+            "value": "+105%"
+          }
+        },
+        {
+          "id": 2,
+          "wave": 1,
+          "symbol": "A",
+          "grade": "normal",
+          "trait": {
+            "id": "25"
+          }
+        },
+        {
+          "id": 3,
+          "wave": 2,
+          "symbol": "A",
+          "grade": "normal",
+          "trait": {
+            "id": "13",
+            "value": "+2"
+          }
+        },
+        {
+          "id": 4,
+          "wave": 2,
+          "symbol": "A",
+          "grade": "normal",
+          "trait": {
+            "id": "01",
+            "value": "+6%"
+          }
+        },
+        {
+          "id": 5,
+          "wave": 3,
+          "symbol": "W",
+          "grade": "normal",
+          "trait": {
+            "id": "09",
+            "value": "+40%"
+          }
+        },
+        {
+          "id": 6,
+          "wave": 4,
+          "symbol": "W",
+          "grade": "advanced",
+          "trait": {
+            "id": "31",
+            "value": "+5"
+          }
+        },
+        {
+          "id": 7,
+          "wave": 5,
+          "symbol": "A",
+          "grade": "normal",
+          "trait": {
+            "id": "24"
+          }
+        },
+        {
+          "id": 8,
+          "wave": 6,
+          "symbol": "S",
+          "grade": "normal",
+          "trait": {
+            "id": "20",
+            "value": "+30%"
+          }
+        },
+        {
+          "id": 9,
+          "wave": 7,
+          "symbol": "W",
+          "grade": "normal",
+          "trait": {
+            "id": "01",
+            "value": "+9%"
+          }
+        },
+        {
+          "id": 10,
+          "wave": 7,
+          "symbol": "W",
+          "grade": "advanced",
+          "trait": {
+            "id": "04",
+            "value": "+105%"
+          }
+        },
+        {
+          "id": 11,
+          "wave": 7,
+          "symbol": "H",
+          "grade": "advanced",
+          "trait": {
+            "id": "07",
+            "value": "1회"
+          }
+        },
+        {
+          "id": 12,
+          "wave": 8,
+          "symbol": "S",
+          "grade": "normal",
+          "trait": {
+            "id": "27",
+            "value": "+15%"
+          }
+        },
+        {
+          "id": 13,
+          "wave": 10,
+          "symbol": "A",
+          "grade": "normal",
+          "trait": {
+            "id": "16",
+            "value": "6%"
+          }
+        },
+        {
+          "id": 14,
+          "wave": 10,
+          "symbol": "A",
+          "grade": "normal",
+          "trait": {
+            "id": "31",
+            "value": "+7"
+          }
+        }
+      ],
+      "waves": [
+        {
+          "id": 1,
+          "paid": 2
+        },
+        {
+          "id": 2,
+          "paid": 4
+        },
+        {
+          "id": 3,
+          "paid": 4
+        },
+        {
+          "id": 4,
+          "paid": 4
+        },
+        {
+          "id": 5,
+          "paid": 4
+        },
+        {
+          "id": 6,
+          "paid": 4
+        },
+        {
+          "id": 7,
+          "paid": 4
+        },
+        {
+          "id": 8,
+          "paid": 4
+        },
+        {
+          "id": 9,
+          "paid": 4
+        },
+        {
+          "id": 10,
+          "paid": 5
+        }
+      ],
+      "promotions": [
+        {
+          "id": 6,
+          "rank": 2,
+          "pos": 1,
+          "trait": {
+            "id": "16",
+            "value": "6%"
+          }
+        }
+      ],
+      "awakenings": [],
+      "controls": [
+        {
+          "wave": 9,
+          "equipment": [
+            {
+              "id": "03",
+              "level": 2
+            },
+            {
+              "id": "32",
+              "level": 1
+            },
+            {
+              "id": "38",
+              "level": 1
+            },
+            {
+              "id": "07",
+              "level": 1
+            }
+          ],
+          "held": [
+            "45",
+            "27",
+            "15"
+          ],
+          "actors": [
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "advanced",
+              "id": 6,
+              "imprints": [
+                {
+                  "id": "brace",
+                  "level": 2
+                },
+                {
+                  "id": "bash",
+                  "level": 1
+                }
+              ],
+              "level": 10,
+              "rank": 2,
+              "symbol": "W",
+              "traits": [
+                {
+                  "id": "31",
+                  "value": "+5"
+                },
+                {
+                  "id": "16",
+                  "value": "6%"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "normal",
+              "id": 7,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "A",
+              "traits": [
+                {
+                  "id": "24"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "advanced",
+              "id": 11,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "H",
+              "traits": [
+                {
+                  "id": "07",
+                  "value": "1회"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "normal",
+              "id": 12,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "S",
+              "traits": [
+                {
+                  "id": "27",
+                  "value": "+15%"
+                }
+              ]
+            }
+          ],
+          "roles": [
+            {
+              "id": 6,
+              "role": "carry",
+              "x": 373,
+              "y": 209
+            },
+            {
+              "id": 7,
+              "role": "spare",
+              "x": 306,
+              "y": 209
+            },
+            {
+              "id": 11,
+              "role": "spare",
+              "x": 390,
+              "y": 242
+            },
+            {
+              "id": 12,
+              "role": "spare",
+              "x": 390,
+              "y": 176
+            }
+          ],
+          "hp": 7,
+          "shield": false,
+          "stats": [
+            {
+              "id": 6,
+              "sym": "W",
+              "grade": "advanced",
+              "rank": 2,
+              "maxhp": 180,
+              "dmg": 28.340000000000003,
+              "atkPeriod": 0.5980861244019139,
+              "absorbLV": 10,
+              "x": 373,
+              "y": 209
+            },
+            {
+              "id": 7,
+              "sym": "A",
+              "grade": "normal",
+              "rank": 1,
+              "maxhp": 40,
+              "dmg": 8,
+              "atkPeriod": 0.7326007326007326,
+              "absorbLV": 1,
+              "x": 306,
+              "y": 209
+            },
+            {
+              "id": 11,
+              "sym": "H",
+              "grade": "advanced",
+              "rank": 1,
+              "maxhp": 125,
+              "dmg": 25,
+              "atkPeriod": 0.819672131147541,
+              "absorbLV": 1,
+              "x": 390,
+              "y": 242
+            },
+            {
+              "id": 12,
+              "sym": "S",
+              "grade": "normal",
+              "rank": 1,
+              "maxhp": 65,
+              "dmg": 12,
+              "atkPeriod": 0.8,
+              "absorbLV": 1,
+              "x": 390,
+              "y": 176
+            }
+          ],
+          "first": {
+            "kind": "Orc",
+            "hp": 220,
+            "dmg": 13
+          }
+        },
+        {
+          "wave": 10,
+          "equipment": [
+            {
+              "id": "03",
+              "level": 2
+            },
+            {
+              "id": "32",
+              "level": 1
+            },
+            {
+              "id": "38",
+              "level": 1
+            },
+            {
+              "id": "07",
+              "level": 1
+            }
+          ],
+          "held": [
+            "45",
+            "27",
+            "15"
+          ],
+          "actors": [
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "advanced",
+              "id": 6,
+              "imprints": [
+                {
+                  "id": "brace",
+                  "level": 2
+                },
+                {
+                  "id": "bash",
+                  "level": 1
+                }
+              ],
+              "level": 12,
+              "rank": 2,
+              "symbol": "W",
+              "traits": [
+                {
+                  "id": "31",
+                  "value": "+5"
+                },
+                {
+                  "id": "16",
+                  "value": "6%"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "normal",
+              "id": 7,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "A",
+              "traits": [
+                {
+                  "id": "24"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "advanced",
+              "id": 11,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "H",
+              "traits": [
+                {
+                  "id": "07",
+                  "value": "1회"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "normal",
+              "id": 13,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "A",
+              "traits": [
+                {
+                  "id": "16",
+                  "value": "6%"
+                }
+              ]
+            },
+            {
+              "awakened": 0,
+              "chosen": {},
+              "grade": "normal",
+              "id": 14,
+              "imprints": {},
+              "level": 1,
+              "rank": 1,
+              "symbol": "A",
+              "traits": [
+                {
+                  "id": "31",
+                  "value": "+7"
+                }
+              ]
+            }
+          ],
+          "roles": [
+            {
+              "id": 6,
+              "role": "carry",
+              "x": 373,
+              "y": 209
+            },
+            {
+              "id": 7,
+              "role": "spare",
+              "x": 306,
+              "y": 209
+            },
+            {
+              "id": 11,
+              "role": "spare",
+              "x": 390,
+              "y": 242
+            },
+            {
+              "id": 13,
+              "role": "spare",
+              "x": 306,
+              "y": 176
+            },
+            {
+              "id": 14,
+              "role": "spare",
+              "x": 306,
+              "y": 209
+            }
+          ],
+          "hp": 3,
+          "shield": false,
+          "stats": [
+            {
+              "id": 6,
+              "sym": "W",
+              "grade": "advanced",
+              "rank": 2,
+              "maxhp": 185,
+              "dmg": 28.860000000000007,
+              "atkPeriod": 0.5924170616113744,
+              "absorbLV": 12,
+              "x": 373,
+              "y": 209
+            },
+            {
+              "id": 7,
+              "sym": "A",
+              "grade": "normal",
+              "rank": 1,
+              "maxhp": 40,
+              "dmg": 8,
+              "atkPeriod": 0.7326007326007326,
+              "absorbLV": 1,
+              "x": 306,
+              "y": 209
+            },
+            {
+              "id": 11,
+              "sym": "H",
+              "grade": "advanced",
+              "rank": 1,
+              "maxhp": 125,
+              "dmg": 25,
+              "atkPeriod": 0.819672131147541,
+              "absorbLV": 1,
+              "x": 390,
+              "y": 242
+            },
+            {
+              "id": 13,
+              "sym": "A",
+              "grade": "normal",
+              "rank": 1,
+              "maxhp": 40,
+              "dmg": 8,
+              "atkPeriod": 0.7326007326007326,
+              "absorbLV": 1,
+              "x": 306,
+              "y": 176
+            },
+            {
+              "id": 14,
+              "sym": "A",
+              "grade": "normal",
+              "rank": 1,
+              "maxhp": 40,
+              "dmg": 8,
+              "atkPeriod": 0.7326007326007326,
+              "absorbLV": 1,
+              "x": 306,
+              "y": 209
+            }
+          ],
+          "first": {
+            "kind": "Grimwolf Orc",
+            "hp": 1900,
+            "dmg": 20
+          }
+        }
+      ],
+      "digests": [
+        "658a18f57b7c184b84b41d3b6d3f9f76f74a3f5c4cc031a467db81b12f5f01b5",
+        "d5590f935c7a51686dcdfa953c4e4d6dd2acbb2f69bb546bf416f26fef0fabf2",
+        "bb5175ebc17346b3ed42b82b9ce17dbc9fc19bf77cda195284d39a1808ff9ba7",
+        "c201004fa600296bc9c5381b5bda92d67d315fec9f171ae3e478acb5f1edee0b",
+        "e04140170114a8d9deb533947adf7cb2ed4c147dfbea1784b4b5a6ce4cff6eae",
+        "81bb67627f96a19e3fac03ecc6459f55232722c1d4e2848e36e7612a5d88d352",
+        "508a60261f5c0a707e90ba1269a3e974c69a0b379f19903090258be29cba9a7e",
+        "1978419111bf84b05dfc2ebb6a10e7e6f7ee15dadc2eb1305f5c0d537627650b",
+        "7f70e054d790d7888cc1a11c376d3d37233aa2a6929fa11c44826189ab1eb7d0",
+        "aae9125dc63d53f3c5200cdf74271ccdca454c6b40e0cbeb4e449695ca92c438"
+      ]
+    }
+  }
+}

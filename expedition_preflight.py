@@ -37,6 +37,9 @@ def check(stage, library):
         from sprint import settings
         settings(files)
         count = 1
+    elif files["study"] == "openingcase":
+        from openingcase import config
+        count = config(files)
     else:
         count = validate(files,load(HERE / "evaluation.json"))
     catalog_for(files)
