@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "build": "27477013",
   "starts": 28,
   "waves": 807,
@@ -906,6 +906,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -1110,6 +1111,43 @@
         }
       ],
       "previews": [],
+      "gate_log": [
+        {
+          "wave": 100,
+          "win": true,
+          "hp": 5,
+          "enemy": "Orc Arch Shaman",
+          "tribes": "deep",
+          "max_hp": 448830,
+          "enemy_attack": 159,
+          "entry": 0,
+          "ids": "",
+          "joined": "",
+          "stale": null,
+          "fresh": null,
+          "follower_attack": 0,
+          "follower_damage": 0,
+          "logged": 61883,
+          "other": 0,
+          "fraction": 0.0,
+          "logged_to_hp": 0.13787625604349085,
+          "followers_to_hp": 0.0,
+          "first_seen": 64,
+          "first_lock": 349,
+          "after_lock_gap": 9,
+          "checks": 34,
+          "misses": 26,
+          "casts": 5,
+          "paid_hits": 2,
+          "paid_first": 288,
+          "follower_hits": 0,
+          "follower_first": null,
+          "ticks": 2432,
+          "duration": 38.506666666666234,
+          "wall": 1.5871156999999982,
+          "end_multiplier": 1.0
+        }
+      ],
       "blocks": [
         {
           "start": 1,
@@ -1319,6 +1357,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -1443,6 +1482,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -1568,6 +1608,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -1690,6 +1731,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -1810,6 +1852,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -1939,6 +1982,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -2205,6 +2249,78 @@
         }
       ],
       "previews": [],
+      "gate_log": [
+        {
+          "wave": 100,
+          "win": true,
+          "hp": 7,
+          "enemy": "Orc Arch Shaman",
+          "tribes": "deep",
+          "max_hp": 448830,
+          "enemy_attack": 159,
+          "entry": 0,
+          "ids": "",
+          "joined": "",
+          "stale": null,
+          "fresh": null,
+          "follower_attack": 0,
+          "follower_damage": 0,
+          "logged": 102224,
+          "other": 0,
+          "fraction": 0.0,
+          "logged_to_hp": 0.22775661163469466,
+          "followers_to_hp": 0.0,
+          "first_seen": 64,
+          "first_lock": 425,
+          "after_lock_gap": 0,
+          "checks": 30,
+          "misses": 23,
+          "casts": 5,
+          "paid_hits": 5,
+          "paid_first": 332,
+          "follower_hits": 0,
+          "follower_first": null,
+          "ticks": 1866,
+          "duration": 29.544999999999675,
+          "wall": 1.2442642999999975,
+          "end_multiplier": 1.0
+        },
+        {
+          "wave": 150,
+          "win": true,
+          "hp": 7,
+          "enemy": "Orc Arch Shaman",
+          "tribes": "royal frost",
+          "max_hp": 2744306,
+          "enemy_attack": 342,
+          "entry": 0,
+          "ids": "",
+          "joined": "",
+          "stale": null,
+          "fresh": null,
+          "follower_attack": 0,
+          "follower_damage": 0,
+          "logged": 2733759,
+          "other": 0,
+          "fraction": 0.0,
+          "logged_to_hp": 0.9961567696896775,
+          "followers_to_hp": 0.0,
+          "first_seen": 64,
+          "first_lock": 360,
+          "after_lock_gap": 0,
+          "checks": 83,
+          "misses": 79,
+          "casts": 18,
+          "paid_hits": 3,
+          "paid_first": 313,
+          "follower_hits": 0,
+          "follower_first": null,
+          "ticks": 6901,
+          "duration": 109.26583333333205,
+          "wall": 4.803770200000002,
+          "end_multiplier": 17.64877394600673
+        }
+      ],
       "blocks": [
         {
           "start": 1,
@@ -2458,6 +2574,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -2580,6 +2697,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -2702,6 +2820,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -2832,6 +2951,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -2957,6 +3077,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -3083,6 +3204,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -3204,6 +3326,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -3331,6 +3454,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -3454,6 +3578,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -3578,6 +3703,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -3700,6 +3826,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -3816,6 +3943,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -3936,6 +4064,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -4071,6 +4200,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -4239,6 +4369,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -4360,6 +4491,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -4486,6 +4618,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -4616,6 +4749,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,
@@ -4738,6 +4872,7 @@
       "after_recruit": null,
       "gates": [],
       "previews": [],
+      "gate_log": [],
       "blocks": [
         {
           "start": 1,

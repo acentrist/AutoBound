@@ -110,6 +110,43 @@ def action_failure(row):
     return None
 
 
+def gate_record(r, births):
+    """A one-enemy gate lets us compare the damage hook with an independent denominator."""
+    battle = r["combat"]
+    foes = arr(battle["foes"])
+    if len(foes) != 1 or not foes[0].get("boss"):
+        return None
+    foe = foes[0]
+    hp = foe["hp"]
+    require(hp > 0, "Missing boss health")
+    followers = [u for u in r["field"] if u.get("follower")]
+    dates = [births[x["id"]] for x in followers]
+    require(all(w < r["wave"] for w in dates), "Gate recruits must predate entry")
+    fighters = r["fighters"]
+    units = list(fighters.values()) if isinstance(fighters, dict) else fighters
+    active = {u["id"]:u for u in units}
+    damage = {k:v["clipped"] for k,v in battle["damage"].items()}
+    total = sum(damage.values())
+    d = damage.get("follower", 0)
+    paid = battle["taken"].get("paid", {})
+    hits = battle["taken"].get("follower", {})
+    lock = foe.get("lock")
+    return dict(wave=r["wave"], win=r["event"]["victory"], hp=r["final"]["hp"],
+                enemy=foe["kind"], tribes=" ".join(r["hosts"]), max_hp=hp, enemy_attack=foe["dmg"],
+                entry=len(followers), ids=" ".join(str(x["id"]) for x in followers),
+                joined=" ".join(map(str, dates)), stale=r["wave"]-min(dates) if dates else None,
+                fresh=r["wave"]-max(dates) if dates else None,
+                follower_attack=sum(active[u["id"]]["dmg"] for u in followers),
+                follower_damage=d, logged=total, other=total-damage.get("paid",0)-d,
+                fraction=d/total if total else None, logged_to_hp=total/hp, followers_to_hp=d/hp,
+                first_seen=foe["first"], first_lock=lock, after_lock_gap=foe["exposed"] if lock else None,
+                checks=battle["checks"], misses=battle["miss"], casts=battle["casts"],
+                paid_hits=paid.get("count",0), paid_first=paid.get("first"),
+                follower_hits=hits.get("count",0), follower_first=hits.get("first"),
+                ticks=r["ticks"], duration=r["event"]["duration"], wall=r["timing"]["combat"],
+                end_multiplier=rules.overtime(r["wave"],r["event"]["duration"])["mul"])
+
+
 def metrics(row):
     units, log = row["field"], row.get("combat", {})
     hero, a = fighter(units, "W09"), fighter(units, "A09")
@@ -206,6 +243,7 @@ class PathAudit:
                                    label=self.cfg["label"], waves=self.cfg["waves"]))
         self.rows, self.trace = [], [self.root]
         self.grades, self.previews = grades, []
+        self.births, self.gate_log = {}, []
         self.fork = None
         self.breakpoint = None
         self.owner = None
@@ -227,6 +265,15 @@ class PathAudit:
         if self.arm:
             self.trace.append(fingerprint(r))
         row = metrics(r)
+        if row["observed"]:
+            if row["encounter"] == "gatekeeper":
+                gate = gate_record(r, self.births)
+                if gate:
+                    self.gate_log.append(gate)
+            for x in r["combat"]["followers"]:
+                if not x["initial"]:
+                    require(x["id"] not in self.births, "Reused follower identity")
+                    self.births[x["id"]] = w
         if row["eligible"]:
             raw = r.get("transition", {}).get("roster", r["field"])
             preview = transfer_preview(raw, self.grades)
@@ -250,7 +297,7 @@ class PathAudit:
                     all_won=self.run["all_waves_won"], elapsed=self.run["elapsed"],
                     write=self.run.get("writeTime"), first=first, totals=block(self.rows),
                     after_recruit=block(self.rows[first["recruit"]-1:]) if first.get("recruit") else None,
-                    gates=gates, previews=self.previews,
+                    gates=gates, previews=self.previews, gate_log=self.gate_log,
                     blocks=[block(self.rows[i:i+50]) for i in range(0,len(self.rows),50)],
                     bottlenecks={k:next(r["wave"] for r in self.rows if r["blockage"]==k)
                                  for k in sorted({r["blockage"] for r in self.rows if r["blockage"]})})

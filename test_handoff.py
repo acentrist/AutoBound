@@ -29,6 +29,26 @@ def paired_row(arm):
 
 
 class Transition(unittest.TestCase):
+    def test_gate_uses_two_denominators_and_dates(self):
+        foe = dict(boss=True, kind="shaman", hp=100, dmg=5, first=4, exposed=0)
+        row = dict(wave=200, event=dict(victory=True,duration=75),ticks=5000,timing=dict(combat=1),
+                   hosts=["a","b"],field=[dict(id=4,follower=True),dict(id=5,follower=True)],
+                   fighters=[dict(id=4,dmg=30),dict(id=5,dmg=45)],final=dict(hp=7),
+                   combat=dict(foes=[foe],damage={"follower":{"clipped":40},"paid":{"clipped":20},
+                               "unknown":{"clipped":5}},checks=4,miss=3,casts=1,taken={}))
+        rec = handoff.gate_record(row,{4:176,5:199})
+        self.assertEqual((rec["stale"],rec["fresh"],rec["joined"],rec["follower_attack"]),(24,1,"176 199",75))
+        self.assertAlmostEqual(rec["fraction"],40/65)
+        self.assertEqual(rec["logged_to_hp"],.65)
+        self.assertEqual(rec["followers_to_hp"],.4)
+        self.assertIsNone(rec["after_lock_gap"])
+        foe["lock"] = 105
+        self.assertEqual(handoff.gate_record(row,{4:150,5:198})["after_lock_gap"],0)
+        with self.assertRaisesRegex(ValueError,"predate"):
+            handoff.gate_record(row,{4:200,5:199})
+        row["combat"]["foes"].append(foe)
+        self.assertIsNone(handoff.gate_record(row,{}))
+
     def test_rare_card_search(self):
         self.assertEqual(hammer_odds.opportunities(3, 2), (4, 3))
         self.assertEqual(hammer_odds.opportunities(2, 2), (3, 0))

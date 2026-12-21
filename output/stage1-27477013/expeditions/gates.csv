@@ -1,0 +1,4 @@
+attempt,wave,win,hp,enemy,tribes,max_hp,enemy_attack,entry,ids,joined,stale,fresh,follower_attack,follower_damage,logged,other,fraction,logged_to_hp,followers_to_hp,first_seen,first_lock,after_lock_gap,checks,misses,casts,paid_hits,paid_first,follower_hits,follower_first,ticks,duration,wall,end_multiplier
+expedition-27477013-5df1ebb50d72/2,100,True,5,Orc Arch Shaman,deep,448830,159,0,,,,,0,0,61883,0,0.0,0.13787625604349085,0.0,64,349,9,34,26,5,2,288,0,,2432,38.506666666666234,1.5871156999999982,1.0
+expedition-27477013-8c2c2d07efa2/1,100,True,7,Orc Arch Shaman,deep,448830,159,0,,,,,0,0,102224,0,0.0,0.22775661163469466,0.0,64,425,0,30,23,5,5,332,0,,1866,29.544999999999675,1.2442642999999975,1.0
+expedition-27477013-8c2c2d07efa2/1,150,True,7,Orc Arch Shaman,royal frost,2744306,342,0,,,,,0,0,2733759,0,0.0,0.9961567696896775,0.0,64,360,0,83,79,18,3,313,0,,6901,109.26583333333205,4.803770200000002,17.64877394600673

@@ -29,10 +29,12 @@ Archive **expedition-27477013-8c2c2d07efa2/1** used **bridge** with draw label *
 
 This path reached no new follower.
 
-| Gate | HP | Phantom LV | Seraph LV | Elves | Followers | Share | Paid hits | Battle seconds | Wall seconds |
-|---|---|---|---|---|---|---|---|---|---|
-| 100 | 7 | 1714 | 36 | 3 | 0 | 0.0% | 5 | 29.54 | 1.24 |
-| 150 | 7 | 2852 | 208 | 3 | 0 | 0.0% | 3 | 109.27 | 4.8 |
+| Gate | HP | Phantom LV | Seraph LV | Elves | Followers | Share | Logged / HP | Followers / HP | Paid hits | Battle seconds | Wall seconds |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 100 | 7 | 1714 | 36 | 3 | 0 | 0.0% | 22.8% | 0.0% | 5 | 29.54 | 1.24 |
+| 150 | 7 | 2852 | 208 | 3 | 0 | 0.0% | 99.6% | 0.0% | 3 | 109.27 | 4.8 |
+
+Share divides recorded follower damage by all recorded damage. The next two columns divide recorded totals and follower damage by the lone boss’s maximum HP at first sight. These denominators can differ. Leave the difference unattributed. Paid hits count hurt callbacks on paid fighters, including zero damage. They do not measure base damage.
 
 ## Elapsed time
 

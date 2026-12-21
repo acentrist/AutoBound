@@ -160,19 +160,41 @@ def render(data, best):
                       "entry and exit both had four followers and the IDs changed. "
                       f"Followers accounted for {pct(a['fraction'])} of effective damage in this interval. "
                       f"They exceeded half in {a['majority']} of {a['count']} fights.", "",
-                      "Effective damage caps each recorded hit at the target’s remaining HP. The denominator "
-                      "includes damage of uncertain origin. A high gatekeeper share can coexist with a lower "
+                      "The damage hook caps each recorded hit at the target’s remaining HP. The denominator "
+                      "includes every recorded source, including unknown ones. It can miss HP removal outside "
+                      "that hook. A high gatekeeper share can coexist with a lower "
                       "share in ordinary fights. Damage credit, kills and recruitment are counted separately.", ""])
     else:
         lines.extend(["This path reached no new follower.", ""])
     gates = best["gates"]
     if gates:
-        lines.extend(table(["Gate","HP","Phantom LV","Seraph LV","Elves","Followers","Share","Paid hits",
+        boss = {g["wave"]:g for g in best["gate_log"]}
+        lines.extend(table(["Gate","HP","Phantom LV","Seraph LV","Elves","Followers","Share","Logged / HP",
+                            "Followers / HP","Paid hits",
                             "Battle seconds","Wall seconds"],
                            [[r["wave"],r["hp"],r["hero_level"],r["seraph_level"],r["support"],r["followers"],
-                             pct(r["fraction"]) if r["observed"] else None,r["paid_hits"] if r["observed"] else None,
+                             pct(r["fraction"]) if r["observed"] else None,
+                             *([pct(boss[r["wave"]][k]) for k in ("logged_to_hp","followers_to_hp")]
+                               if r["wave"] in boss else [None,None]),
+                             r["paid_hits"] if r["observed"] else None,
                              round(r["duration"],2),round(r["combat"],2)] for r in gates]))
         lines.append("")
+        if boss:
+            lines.extend(["Share divides recorded follower damage by all recorded damage. The next two columns "
+                          "divide recorded totals and follower damage by the lone boss’s maximum HP at first sight. "
+                          "These denominators can differ. Leave the difference unattributed. Paid hits count hurt "
+                          "callbacks on paid fighters, including zero damage. They do not measure base damage.", ""])
+            confirmed = [g for g in boss.values() if g["win"] and min(g["fraction"] or 0,g["followers_to_hp"]) > .5]
+            if confirmed:
+                lines.extend([f"Both follower ratios first exceeded 50% at W{confirmed[0]['wave']}. "
+                              f"They did so in {len(confirmed)} of {len(boss)} observed single-boss fights.", ""])
+            last = list(boss.values())[-1]
+            if last["entry"]:
+                lines.extend([f"The {last['entry']} followers entering W{last['wave']} joined on waves "
+                              + ", ".join(last["joined"].split()) + ". "
+                              "The [gatekeeper records](gates.csv) include their IDs, recruitment ages, "
+                              "attack at entry, the first disable and subsequent gaps. Control gap counts "
+                              "begin only after a first Blind, stun or time stop. They exclude the opening.", ""])
     lines.extend(["## Elapsed time", "",
                   f"Total time inside this attempt was **{elapsed(best['elapsed'])}**. The game reported "
                   f"{elapsed(t['duration'])} of combat. The ratio including preparation and output was "
@@ -243,7 +265,7 @@ def build(root, *, verify=True):
     require(store.index(root) == len(paths), "Index count changed")
     groups = aggregate(paths)
     selected = keypath(paths)
-    data = dict(schema=1, build=builds.pop(), starts=len(paths), waves=sum(len(p.rows) for p in paths),
+    data = dict(schema=2, build=builds.pop(), starts=len(paths), waves=sum(len(p.rows) for p in paths),
                 long_starts=sum(p.cfg["waves"]==1000 for p in paths), selected=selected.id,
                 clears=sum(g["clears"] for g in groups), perfect=sum(g["perfect"] for g in groups),
                 unresolved=sum(g["unresolved"] for g in groups), cohorts=groups,
@@ -252,6 +274,9 @@ def build(root, *, verify=True):
     write_csv(root / "milestones.csv", [dict(archive=x["archive"],policy=x["policy"],horizon=x["horizon"],**m)
                                         for x in groups for m in x["milestones"]])
     write_csv(root / "longest.csv", selected.rows)
+    gates = [dict(attempt=p.id,**g) for p in paths for g in p.gate_log]
+    if gates:
+        write_csv(root / "gates.csv", gates)
     (root / "Results.md").write_text(render(data, selected.summary()), encoding="utf-8", newline="\n")
     return data
 
