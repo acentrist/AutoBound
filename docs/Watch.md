@@ -22,6 +22,12 @@ The [driver](../lua/adapters/Watch) observes the normal render loop and sends mo
 
 The strategy uses internal observations, including the circular reel strips, with the [current decision rules](Menus.md). It does not depend on OCR. It excludes the callback-based practice and simulation modules. The dedicated process reads the existing profile at startup, isolates subsequent filesystem activity and suppresses persistent saves, checkpoints, achievements and score reporting. This is an unranked test session. There is no continuation save.
 
+## Formation and input
+
+In the original simulation Seraph and a support archer can stand five virtual pixels apart. A follower can be ten pixels from Phantom. The input driver keeps the original assignments and [separates the targets](../lua/policy/Formation/10_spacing.lua) before a drag. Starting with the front line, it compares positions on a two-pixel grid within 15 pixels of the original target. It first seeks 18 pixels of clearance to previously assigned positions, then minimizes squared displacement plus squared shortfalls to the remaining targets. With no clear position it uses the largest available gap. Identical coordinates use role and roster ID to break ties.
+
+The offline check included W1–1000 from Hammer 947 and Endurance 6101, W1–151 from ten VanguardPivot starts and W1–151 from the callback practice journal. Of those 3,661 formations, 3,332 had a pair closer than 18 pixels, including 21 with identical positions. All 39,198 proposed positions stayed within 12.17 pixels of their references, each pair was at least 18 pixels apart and reversing the input kept the target for each ID. The [fixture](../tests/watch/test_spacing.py) includes an exact overlap and the full late formation. The threshold is a choice for mouse input. Neither the width of a sprite nor a battle outcome follows from this spacing check.
+
 ## Local diagnostics
 
 The run folder is printed at launch and defaults to `runs/watch-*`. `mods/progress.txt` contains progress, `mods/watch.jsonl` records requests and receipts, `mods/result.json` records the stop and `session.json` is the separate Python audit. Create `mods/stop.txt` in that run's folder for a second stop method. A five-minute display stall triggers a stop request. The launcher leaves unrelated processes alone.

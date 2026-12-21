@@ -88,6 +88,17 @@ function compareAdmission(test)
    same(placement(view,TestPivot(old)),r.roles,"historical formation")
    local roles=placement(view,team)
    if W.json(roles)~=W.json(r.roles)then assert(team.task=="recruits","Unexpected formation change")end
+   local targets,nominal=W.formation(view,team)
+   same(nominal,roles,"formation before spacing")
+   for i,p in ipairs(targets)do
+      local a=roles[i]
+      assert(p.role==a.role and p.id==a.id)
+      assert((p.x-a.x)^2+(p.y-a.y)^2<=225)
+      for j=1,i-1 do
+         local q=targets[j]
+         assert((p.x-q.x)^2+(p.y-q.y)^2>=324,"Overlapping input targets")
+      end
+   end
    local b=W.b
    b.rosterUnits={};b.allies={}
    for i,id in ipairs(receipt.entryIds)do

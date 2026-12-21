@@ -206,6 +206,12 @@ def confirm(name, info, receipt):
         require(receipt["id"] == info["receiver"] != info["victim"] and receipt["level"] == info["expected"]
                 and receipt["marks"] == info["marks"] and receipt["count"] == info["count"]-1, "Intake mismatch")
     elif name == "place":
+        if "nominal" in info:
+            orig = info["nominal"]
+            require(info["id"] == orig["id"] and info["role"] == orig["role"]
+                    and 234 <= info["x"] <= 394 and 174 <= info["y"] <= 244
+                    and (info["x"]-orig["x"])**2 + (info["y"]-orig["y"])**2 <= 225,
+                    "Placement outside formation")
         require(receipt["id"] == info["id"] and (receipt["x"]-info["x"])**2+(receipt["y"]-info["y"])**2 <= 225,
                 "Placement mismatch")
     elif name in ("arm", "core_symbol"):

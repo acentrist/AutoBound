@@ -194,20 +194,29 @@ function W.train(t,deploy)
    assert(v.used<=v.limit,"No legal intake at slot capacity")
    return false
 end
-function W.place(t)
-   if mode(false)then return true end
-   local v,team,raw=W.view()
-   local counts={}
-   for _,row in ipairs(v.units)do
+function W.formation(v,team)
+   local counts,roles={},{}
+   for i,row in ipairs(v.units)do
       local role=team.keep[row.id]or (row.follower and "follower"or "spare")
       local group=(role=="follower"or role=="support")and role or "other"
       counts[group]=(counts[group]or 0)+1
       local x,y=V.position(team,row,counts[group])
+      roles[i]={id=row.id,role=role,x=math.max(234,math.min(x,394)),y=math.max(174,math.min(y,244))}
+   end
+   return F.spread(roles),roles
+end
+function W.place(t)
+   if mode(false)then return true end
+   local v,team,raw=W.view()
+   local planned,nominal=W.formation(v,team)
+   for i,row in ipairs(planned)do
+      local x,y=row.x,row.y
       local u=assert(raw[row.id])
-      if not t.placed[row.id]and ((u.x-x)^2+(u.y-y)^2)>36 then
+      if not t.placed[row.id]and ((u.x-x)^2+(u.y-y)^2)>9 then
          W.present("placement")
          local ox,oy=u.x,u.y
-         W.issue("place",{from=unitPoint(u),to=W.screen(x,y-10)},{id=row.id,role=role,x=x,y=y},function()
+         local info={id=row.id,role=row.role,x=x,y=y,nominal=nominal[i]}
+         W.issue("place",{from=unitPoint(u),to=W.screen(x,y-10)},info,function()
             if u.x==ox and u.y==oy then return end
             assert(contains(u)and not W.b.imprintModal and (u.x-x)^2+(u.y-y)^2<=225,"Placement missed")
             t.placed[row.id]=true

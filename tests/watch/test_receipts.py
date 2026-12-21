@@ -5,6 +5,17 @@ from autobound.watch.input_checks import ManualCores, Replacement, confirm, sett
 
 
 class Receipts(unittest.TestCase):
+    def test_formation_envelope(self):
+        desired = dict(id=32, role="seraph", x=362, y=209)
+        goal = dict(desired, x=360, y=199, nominal=desired)
+        got = dict(id=32, x=360, y=200)
+        confirm("place", goal, got)
+        for invalid in (dict(goal, y=225), dict(goal, role="carry"), dict(goal, x=403)):
+            with self.assertRaisesRegex(ValueError, "outside formation"):
+                confirm("place", invalid, got)
+        with self.assertRaisesRegex(ValueError, "Placement mismatch"):
+            confirm("place", goal, dict(got, y=215))
+
     def test_omen_and_hire_trait(self):
         view = dict(cards=[dict(sym="W", grade="normal", trait="14")], pos=1)
         got = dict(symbol="W", grade="normal", trait="14")
