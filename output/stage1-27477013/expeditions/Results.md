@@ -2,7 +2,7 @@
 
 **1 continuous W1000 clear. 1 won every wave without losing base HP.**
 
-The archives contain 34 starts and 2,030 completed battles on Steam build 27477013. 24 starts had a W1000 horizon. 0 attempts ended unresolved. Short reference checks, exploratory changes and repeated draw labels are included. These counts describe the archive and do not estimate a new player's odds.
+The archives contain 54 starts and 3,967 completed battles on Steam build 27477013. 24 starts had a W1000 horizon. 0 attempts ended unresolved. Short reference checks, exploratory changes and repeated draw labels are included. These counts describe the archive and do not estimate a new player's odds.
 
 Each attempt starts at W1 with an empty Stage 1 roster, map seed 44, full synthetic research, 550 Gold, 2 Essence, 7 base HP, Merc Contract and two free core redraws. A private fixed-step driver calls the installed game’s handlers. Saves, achievements and score reporting stay outside the experiment. The simulator does not establish a Steam score.
 
@@ -180,6 +180,37 @@ The W25 column counts 25 consecutive wins with no base loss. Eligibility require
 | d87da84679c6 | focus | 90 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | 0 | 0 |
 | ef6462a29368 | focus | 25 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 25 | 0 | 0 |
 | ef6462a29368 | verify | 25 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 | 0 |
+| f825321976b8 | hammer | 151 | 10 | 5 | 5 | 5 | 2 | 2 | 2 | 0 | 151 | 0 | 0 |
+| f825321976b8 | seek | 151 | 10 | 6 | 8 | 7 | 4 | 4 | 4 | 0 | 151 | 0 | 0 |
+
+## Frozen opening evaluation
+
+Each label appears once under each policy. The starting order alternates by label. The two policies change core selection and shop spending together. A shared label does not guarantee identical offers or combat. Count all started runs, including unresolved ones. The W columns require an uninterrupted chain of wins with zero base loss through that wave.
+
+Archive expedition-27477013-f825321976b8. See the [protocol](../../../Evaluation.md).
+
+| Policy | Started | Not started | Defeats | Unresolved | Survived | W10 | W25 | W50 | W100 | W150 | W151 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| hammer | 10 | 0 | 5 | 0 | 5 | 10 | 5 | 5 | 5 | 5 | 5 |
+| seek | 10 | 0 | 4 | 0 | 6 | 9 | 6 | 6 | 6 | 5 | 5 |
+
+| Policy | Hammer by W20 | Phantom | Seraph | Prism D | Eligible | Recruit | Replacement | Perfect if eligible |
+|---|---|---|---|---|---|---|---|---|
+| hammer | 4 | 5 | 5 | 2 | 2 | 2 | 2 | 2/2 |
+| seek | 8 | 7 | 7 | 4 | 4 | 4 | 4 | 4/4 |
+
+The conditional column counts perfect W151 runs among starts that reached the transfer condition. The sample is small. Early Hammer access also depends on surviving to a hand, so comparisons by acquisition time alone cannot establish its effect.
+
+## Was the transition under way by W151?
+
+Read across from clean W151 starts to those with at least one recruit. The two formation columns are separate counts within those recruiting starts at W151. Count Advanced or Rare archers who hold Blind and Earthquake. The last two columns cover only the clean starts with **no recruit**. They total waves targeting Earthquake and Legendary W intakes to any holder who already had Earthquake 5.
+
+| Policy | Started | Clean | Clean + recruit | Four followers | 4+ archers with both | Waiting waves | Capped intakes |
+|---|---|---|---|---|---|---|---|
+| hammer | 10 | 5 | 2 | 2 | 2 | 305 | 6 |
+| seek | 10 | 5 | 4 | 4 | 4 | 115 | 0 |
+
+A capped transfer still adds levels. Waiting for a mark is different from spending a scarce donor on an already capped fighter. See [the allocation audit](recruitment.csv) for the first D order, Overlord, actual recruitment, recipients and remaining followers in each attempt. W151 cannot determine long-term survival.
 
 ## Retain or absorb
 

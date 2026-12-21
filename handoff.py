@@ -10,6 +10,7 @@ from pathlib import Path
 from expedition import arr, catalog_for, crest, encounter, parse_line, require, slot_count
 from expedition_ledger import slots
 from expedition_store import load, packed, verify_inputs
+from recruitment import markers
 import rules
 
 
@@ -207,7 +208,7 @@ def metrics(row):
                 shield=row["shieldAfter"] and not row["shield"],
                 hero=hero.get("id"), hero_level=hero.get("level"), seraph=a.get("id"),
                 seraph_level=a.get("level"), overlord=crest(a, "overlord"), deaths=row["event"]["allyDeaths"],
-                **survival(row),
+                **survival(row), **markers(row),
                 hero_kills=log.get("kills", {}).get(str(hero.get("id")), 0),
                 seraph_kills=log.get("kills", {}).get(str(a.get("id")), 0),
                 support=sum(u.get("owner") == "A03" for u in units),

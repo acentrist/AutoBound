@@ -12,6 +12,14 @@ How often does the policy get through the second gatekeeper and the following wa
 
 Count an entry when its run starts. Include defeats, unresolved starts and unfunded opportunities. A run can use the early shield or recover HP and finish a milestone without earning the perfect result. Track every observed base drop and every loss separately. Report the numerator, number started and number not started. For secondary diagnostics, record W10, 25, 50, 100 and 150, time to Hammer, Phantom, Seraph, Prism D, the first transfer opportunity, a recruit and replacement at capacity. Count clean survival through W151 per start and per eligible start. W151 cannot estimate W1000 reliability.
 
+### Opening result
+
+The [twenty starts](output/stage1-27477013/expeditions/evaluation.csv) completed 1,937 battles. None stopped with an ambiguous action. Hammer finished five of ten starts through W151 and Seek finished six of ten. One of those six had already lost HP at W16. **Both had five uninterrupted runs at full HP.** Seek acquired Hammer by W20 eight times, compared with four under Hammer. The timing is conditional on reaching that choice.
+
+The [recruitment audit](output/stage1-27477013/expeditions/recruitment.csv) separates drawing Prism D, obtaining Overlord, securing a last hit and deploying a control line. Among all starts, Hammer had two and Seek had four clean runs with recruits, four surviving followers and at least four Advanced or Rare archers carrying both Blind and Earthquake at W151. The four other clean runs spent a combined 420 preparation waves targeting Earthquake without recruiting. In Hammer 3709, eleven Legendary W intakes went to Seraph, including six after she had Earthquake 5. No archer received one. A capped donor still yielded levels.
+
+These observations motivate two separate tests. Vanguard changes the development of the early front line. Pivot changes when to pursue the first D and where to direct Earthquake. The same labels can give different shops, draws, traits and combat. Comparisons on these labels are useful for diagnosis and cannot validate a new policy on unseen draws.
+
 ## One transfer question
 
 The separate control starts from W1 using the development label 947. Run keep twice, then absorb once. If the label misses the decision, repeat the same three arms for the first eligible label in the opening schedule, in schedule order with its original search policy. A failure to reach the decision remains a result.

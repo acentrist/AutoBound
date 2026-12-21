@@ -12,6 +12,7 @@ from expedition import HERE, require
 import expedition_store as store
 import handoff
 import evaluation
+import recruitment
 import procurement
 import gate_plot
 import gate_forecast
@@ -294,6 +295,7 @@ def render(data, best):
                          x["last"],x["clears"],x["perfect"]] for x in data["cohorts"]]))
     lines.append("")
     lines.extend(evaluation.present(data["evaluation"], table))
+    lines.extend(recruitment.panel(data["evaluation"], table))
     lines.extend(["## Retain or absorb", ""])
     if best["previews"]:
         lines.extend(["The first eligible setup and later gatekeepers show the immediate trade. "
@@ -379,6 +381,13 @@ def build(root, *, verify=True):
                 clears=sum(g["clears"] for g in groups), perfect=sum(g["perfect"] for g in groups),
                 unresolved=sum(g["unresolved"] for g in groups), cohorts=groups, evaluation=evaluation.evaluate(root,paths),
                 comparisons=compare(paths), attempts=[p.summary() for p in paths])
+    receipts = {p.id: recruitment.row(p) for p in paths}
+    write_csv(root / "recruitment.csv", list(receipts.values()))
+    for panel in data["evaluation"]:
+        for group in panel["groups"]:
+            for attempt in group["attempts"]:
+                for key in ("first_recruit", "end_followers", "end_dual_archers", "wait_for_earthquake", "stun_capped"):
+                    attempt[key] = receipts[attempt["attempt"]][key]
     data["plot"] = bool(len(selected.gate_log) >= 4 and selected.gate_log[-1]["fraction"] is not None)
     outlook=gate_forecast.for_panel(paths)
     if outlook:
