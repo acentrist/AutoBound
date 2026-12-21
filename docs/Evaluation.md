@@ -12,6 +12,12 @@ How often does the policy get through the second gatekeeper and the following wa
 
 Count an entry when its run starts. Include defeats, unresolved starts and unfunded opportunities. A run can use the early shield or recover HP and finish a milestone without earning the perfect result. Track every observed base drop and every loss separately. Report the numerator, number started and number not started. For secondary diagnostics, record W10, 25, 50, 100 and 150, time to Hammer, Phantom, Seraph, Prism D, the first transfer opportunity, a recruit and replacement at capacity. Count clean survival through W151 per start and per eligible start. W151 cannot estimate W1000 reliability.
 
+### Endurance gatekeeper timing
+
+The [W700 specification](../config/gate700.json) fixes the original [four-gate calculation](../autobound/reports/gate_forecast.py) on Endurance 6101 before its W750 encounter. Use only W550, W600, W650 and W700. Compare W750 and every subsequent won gate through W1700 with the same frozen estimate. Preserve missing observations and stop reasons. Do not fit later measurements back into the estimate.
+
+The replenished attack model projects W1000 at 361.6 battle seconds and W1200 at 423.0 seconds. The first forecast above the overtime ceiling is W1200. The first over the one-million-update budget is W1600, assuming a steady 0.95/60 seconds per update. Hit stops, recruit age, type, contact and host selection can change the measured duration. These estimates apply to a single enemy. They predict neither the cost of intermediate battles nor survival.
+
 ### Opening result
 
 The [twenty starts](../output/stage1-27477013/expeditions/evaluation.csv) completed 1,937 battles. None stopped with an ambiguous action. Hammer finished five of ten starts through W151 and Seek finished six of ten. One of those six had already lost HP at W16. **Both had five uninterrupted runs at full HP.** Seek acquired Hammer by W20 eight times, compared with four under Hammer. The timing is conditional on reaching that choice.
