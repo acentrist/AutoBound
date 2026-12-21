@@ -87,6 +87,21 @@ The controlled comparison can remove Phantom at the first legal decision where t
 
 Count control before and after first contact separately. The post-contact gap counter measures ticks after the first Blind, stun or time stop when none was active. Blind can still allow a hit. A check that missed is different from a complete shutdown. At a single gatekeeper compare the logged follower share with logged follower damage divided by boss maximum HP. A callback stream can miss HP removal. Avoid assigning that residual to any actor. The [gate data](../output/stage1-27477013/expeditions/gates.csv) preserve both measures.
 
+### The handover on Endurance 6101
+
+This was one continuous start from W1 on Nudge. All 1,000 waves in the first interval ended in victory at 7 base HP. No shield was spent. These dates describe that draw. Use the actual roster, missing marks and equipment to decide when to move on.
+
+| First observed | Field condition |
+|---|---|
+| W8–19 | Hammer equipped at W8. Phantom entered at W11. Seraph joined at W15, when Phantom had reached LV95. Phantom reached LV235 by W19. |
+| W42–53 | Phantom reached LV680 at W42. Overlord and the first two followers arrived at W53. |
+| W98–147 | The first archer with Blind and Earthquake entered at W98. Overlord 3 and four followers followed at W111. The second and third dual archers appeared at W122 and W147. |
+| W161–191 | Five dual archers at W161. Overlord 5 at W169. Six dual archers and Burning Heart at W191. |
+| W195–300 | W195 was the last change to any imprint in the first thousand waves. W300 was the first gatekeeper on which followers supplied a majority of recorded damage. |
+| W1000 | Seraph LV58,365, Phantom LV1,743 and six High Elves at LV16–27. All six had Blind 5 and Earthquake 1. Four followers recruited at W987, W988, W993 and W996 supplied 99.99932% of recorded gatekeeper damage. |
+
+At W1000 Seraph had Transfer 4 and Majesty, Relentless, Execute and Overlord at 5. Phantom kept Transfer 5, Majesty 1, Earthquake 1, Lifesteal 5 and Volley 5. No absorption of Phantom was needed. The two successful starts share some follower timings, but their draws, machine choices and training paths differ. Compare [elapsed times](Speed.md) separately from the damage shares.
+
 ## Verify the package without launching Slotbound
 
 Use Python 3.11 or newer from the repository root. All Python commands use the standard library. The optional LuaJIT checks load the matching installed `lua51.dll` into a new state. Only the checked-in policy and verifier execute there. Observations enter as typed values. No code from a recorded run is executed.

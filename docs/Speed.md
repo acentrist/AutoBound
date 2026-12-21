@@ -12,6 +12,21 @@ The combined Vanguard and Pivot collector supplies one 1/60 second update at a t
 
 The verified Hammer 947 clear spent 15,524.57 of 15,604 seconds in combat. The 4,232 paid and free spin actions took 60.85 seconds. At a fixed 1/60 input step the whole attempt averaged 12.04×. Reaching 100× with those outcomes would take roughly 6,595 battle updates per second, up from 764.
 
+Endurance 6101 reached the same W1000 boundary in 13,784.32 seconds, or 3 h 49 min 44 s. Combat used 13,682.12 seconds (99.26%). Spins took 69.95 seconds. Removing every noncombat delay would save at most 102.20 seconds in this simulator. A visible session includes the game's actual animations and input delays.
+
+| W1–1000 only | Hammer 947 | Endurance 6101 |
+|---|---:|---:|
+| Wall time | 4 h 20 min 04 s | 3 h 49 min 44 s |
+| Battle clock, seconds | 187,870.54 | 180,705.93 |
+| Updates | 11,865,508 | 11,413,096 |
+| Updates per combat wall second | 764 | 834 |
+| Overall speed | 12.04× | 13.11× |
+| Battles with reported ally deaths | 46 | 90 |
+| Total reported ally deaths | 56 | 99 |
+| Base HP lost | 0 | 0 |
+
+The second run was 30 min 20 s shorter on the host. Its battle clock was only 3.8% shorter. Faster updates also mattered. The higher number of ally deaths deserves attention even though both bases stayed intact. This comparison changes machine, policy, draws, gear and computer load together. It cannot measure the isolated benefit of buying Burning Heart.
+
 Run `python -B -m autobound expedition-store --progress $dest` against a capture in progress. The `throughput` section covers only the fully written wave records. It excludes launching the game and reading the files back. For verified results see the [campaign report](../output/stage1-27477013/expeditions/Results.md#elapsed-time).
 
 | Metric | Meaning |
