@@ -9,12 +9,20 @@ from expedition_store import load
 from policy_replay import Lua
 
 SUPPORTED = frozenset(("verify","focus","bridge","harvest","guard","relay","bastion","knight",
-                       "hammer","seek","keep","absorb","seekkeep","seekabsorb","vanguard"))
+                       "hammer","seek","keep","absorb","seekkeep","seekabsorb","vanguard","pivot"))
 
 
 def validate(files, plan):
     require(files["study"] == "expedition" and "clock" not in files, "Not a fixed-clock expedition")
     arms = {x.split(":")[0] for x in files["spec"].split(",")}
+    overlays = {k for k in files if k.startswith("Pivot/")}
+    if "pivot" in arms:
+        require(len(arms) == 1 and overlays == {"Pivot/10_route.lua","Pivot/20_adapter.lua"},
+                "Isolate the Pivot overlay")
+        for k in overlays:
+            require(files[k] == digest(HERE / k), "Pivot source changed at " + k)
+    else:
+        require(not overlays, "Unexpected Pivot overlay")
     if "vanguard" in arms:
         require(len(arms) == 1 and "roster.lua" in files, "Isolate Vanguard from earlier studies")
         plan=load(HERE / "vanguard.json")

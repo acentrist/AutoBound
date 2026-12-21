@@ -16,7 +16,7 @@ LIBRARY = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Slotbound\lua51.d
 POLICY = ("Expedition/20_policy.lua", "Expedition/22_choices.lua", "Expedition/24_hammer.lua")
 AUDITOR = "Replay/verify.lua"
 VANGUARD = ("Roster/10_transfer.lua", "Roster/20_field.lua", "Roster/30_plan.lua", "Roster/35_choices.lua")
-POLICIES = {"hammer", "seek", "keep", "absorb", "seekkeep", "seekabsorb", "vanguard"}
+POLICIES = {"hammer", "seek", "keep", "absorb", "seekkeep", "seekabsorb", "vanguard", "pivot"}
 
 
 class Lua:
@@ -121,6 +121,10 @@ class Lua:
         from roster_index import load_book
         attach(self, load_book(), VANGUARD)
 
+    def pivot(self):
+        path = "Pivot/10_route.lua"
+        self.execute((HERE / path).read_text(encoding="utf-8"), b"@" + path.encode("ascii"))
+
 
 def core_path(row, held):
     """Core offers may resolve on a stone and between any two spins."""
@@ -207,6 +211,11 @@ def verify(path, library=LIBRARY, run=None):
         else:
             defs = store.load(path / "capture/files.json")
         catalog = ex.catalog_for(defs)
+        pivot = "Pivot/10_route.lua" in defs
+        if pivot:
+            ex.require(defs["Pivot/10_route.lua"] == ex.digest(HERE / "Pivot/10_route.lua"),
+                       "Pivot source differs from this capture")
+            lua.pivot()
         lua.call("setSignatures", dict(keys=catalog["signature_queries"], limits=catalog["constants"]["imprint"]["slots"],
                                        prices={k: v["prices"] for k, v in catalog["items_stage1"].items()}))
         for record in observations(path):
@@ -215,6 +224,7 @@ def verify(path, library=LIBRARY, run=None):
             r = record["value"]
             if record["kind"] == "begin":
                 policy = r["config"]["policy"]
+                ex.require((policy == "pivot") == pivot, "Mismatched Pivot overlay")
                 eligible = policy in POLICIES
                 if eligible:
                     vanguard = policy == "vanguard"

@@ -1,0 +1,111 @@
+"""Regression tests for the W165 material deadlock and the isolated overlay."""
+
+import os
+import unittest
+from pathlib import Path
+
+import expedition_preflight
+from expedition import HERE, digest
+from expedition_store import load
+import policy_replay
+
+DLL = Path(os.getenv("AUTOBOUND_LUA", policy_replay.LIBRARY))
+
+
+class Deployment(unittest.TestCase):
+    def test_isolated_overlay(self):
+        study = load(HERE / "evaluation.json")
+        files = {"study": "expedition", "spec": "pivot:1193:165"}
+        for k in ("Pivot/10_route.lua", "Pivot/20_adapter.lua"):
+            files[k] = digest(HERE / k)
+        self.assertEqual(expedition_preflight.validate(files, study), 1)
+        for override in (
+            {"spec": "pivot:1193:165,hammer:947:10"},
+            {"spec": "hammer:947:165"},
+            {"Pivot/10_route.lua": "invalid"},
+            {"clock": "get:8"},
+        ):
+            with self.assertRaises(ValueError):
+                expedition_preflight.validate({**files, **override}, study)
+
+
+@unittest.skipUnless(DLL.is_file(), "Use Slotbound's lua51.dll")
+class Routing(unittest.TestCase):
+    def setUp(self):
+        self.vm = self.enterContext(policy_replay.Lua(DLL))
+        self.vm.prepare()
+        self.vm.execute("""
+        P=Expedition.policy
+        function make(id,s,g,n,sig)
+           return {id=id,symbol=s,grade=g,level=n,signature=sig,rank=n==1 and 1 or 3,traits={},imprints={}}
+        end
+        h=make(1,"W","prism",682,"majesty");h.owner="W09"
+        h.imprints={{id="brace",level=5},{id="bash",level=5},{id="volley",level=5},
+                    {id="poison",level=3},{id="transfer",level=4}}
+        b=make(2,"A","prism",151,"timeless");b.owner="A09"
+        b.imprints={{id="transfer",level=4},{id="volley",level=5},{id="timeless",level=1},
+                    {id="majesty",level=5},{id="relentless",level=2}}
+        v={limit=8,used=9,units={h,b},harvest=true,guard=true,bastion=true,knight=true,gold=500,price=100}
+        for i=3,7 do
+           local a=make(i,"A","advanced",17,"blind")
+           a.imprints={{id="blind",level=3},{id="bash",level=2}}
+           v.units[i]=a
+        end
+        w=make(8,"W","normal",1,"brace")
+        d=make(9,"W","legendary",1,"earthquake")
+        v.units[8],v.units[9]=w,d
+        """)
+
+    def test_original_condition_and_repair(self):
+        self.vm.execute("""
+        local t=P.roster(v)
+        assert(t.task=="earthquake" and t.saved.W==w)
+        assert(P.absorb(v,t,d.id,false).receiver==b.id)
+        """)
+        self.vm.pivot()
+        self.vm.execute("""
+        local t=P.roster(v)
+        assert(t.task=="first_recruit" and not t.saved.W and t.free==1)
+        local act=P.absorb(v,t,d.id,false)
+        assert(act.victim==9 and act.receiver==3)
+        local op,pos=Expedition.choices.imprint(v.units[3],d.signature,act.imprints,2)
+        assert(op=="replace" and pos==2)
+        v.units[3].imprints[2]={id="earthquake",level=1}
+        assert(P.absorb(v,P.roster(v),d.id,false).receiver==4)
+        assert(P.count(h,"earthquake")==0 and P.count(b,"earthquake")==0)
+        b.imprints[3]={id="overlord",level=1}
+        assert(P.roster(v).task=="earthquake")
+        for i=4,7 do v.units[i].imprints[2]={id="earthquake",level=1} end
+        assert(P.absorb(v,P.roster(v),d.id,false).receiver==1)
+        """)
+
+    def test_reserve_budget_and_majestic_backup(self):
+        self.vm.pivot()
+        self.vm.execute("""
+        local x=make(10,"D","normal",1,"relentless")
+        v.units[10]=x;v.used=10
+        local t=P.roster(v)
+        assert(t.free==0 and t.saved.D==x and t.keep[10]=="seal")
+        assert(P.spin(v,t).donor==x.id and P.spin(v,t).target=="D")
+        x.traits={{id="32"}}
+        assert(not P.roster(v).saved.D)
+        x.traits={{id="14"},{id="32"}}
+        t=P.roster(v)
+        assert(t.free==1 and t.saved.D==x)
+        local prism=make(11,"W","prism",1,"majesty")
+        v.units[11]=prism
+        local a=P.absorb(v,P.roster(v),11,false)
+        assert(a.receiver==1)
+        b.imprints[4].level=4
+        assert(P.absorb(v,P.roster(v),11,false).receiver==2)
+        """)
+
+    def test_never_consume_followers_or_change_opening(self):
+        self.vm.pivot()
+        self.vm.execute("""
+        v.units[10]={id=10,follower=true}
+        h.level=30
+        local t=P.roster(v)
+        assert(t.task=="foundation" and P.absorb(v,t,10,false)==nil)
+        assert(P.absorb(v,t,9,false).receiver==1)
+        """)

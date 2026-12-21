@@ -35,6 +35,10 @@ if ($Study -in 'openingcase','relaycase','effects','counterplay' -and $PSBoundPa
 if ($Study -eq 'atlas' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'The roster study has no campaign schedule.'}
 $instrumented = $Study -in 'expedition','sprint','openingcase','relaycase','counterplay'
 $vanguard = $RunSpec -cmatch '(^|,)vanguard:'
+$pivot = $RunSpec -cmatch '(^|,)pivot:'
+if ($pivot -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^pivot:\d+:\d+(,pivot:\d+:\d+)*$')) {
+    throw 'Use a separate fixed-clock expedition for Pivot.'
+}
 if ($vanguard -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^vanguard:\d+:\d+(,vanguard:\d+:\d+)*$')) {
     throw 'Use a separate fixed-clock expedition for Vanguard.'
 }
@@ -138,6 +142,13 @@ if ($collectLab) {
             foreach ($src in $expedition) {
                 $files["Expedition/"+$src.Name]=(Get-FileHash -LiteralPath $src.FullName).Hash.ToLowerInvariant()
                 [IO.File]::ReadAllText($src.FullName)
+            }
+            if ($pivot) {
+                foreach ($relative in 'Pivot/10_route.lua','Pivot/20_adapter.lua') {
+                    $path=Join-Path $PSScriptRoot $relative
+                    $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+                    [IO.File]::ReadAllText($path)
+                }
             }
             if ($vanguard) {
                 $roster=Join-Path $stage 'roster.lua'

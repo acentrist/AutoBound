@@ -110,3 +110,11 @@ Archives are keyed by the complete event stream. Each contains the original data
 2. Inspect additions, missing IDs, grade signatures, item costs, slot counts, upgrade effects and event order. Check the changed Lua bindings before use. A newly exported definition does not establish behavior.
 3. Recheck the short reference, an ordinary loss, a sudden-death boundary, promotions, a manual Hammer stop, a follower replacement and a gatekeeper on the new build. Record the first difference and keep old evidence separate.
 4. Freeze a new policy and a separate draw schedule before rerunning the long route. The current thresholds and timing measurements belong to this tested build.
+
+## Avoid a stalled Earthquake order
+
+On the fifth original Hammer attempt, the first Earthquake reached the S09 carry at W13. Absorbing that body did not copy its Earthquake. By W42 Phantom had passed LV680 without one. The original policy required an Earthquake on Phantom to begin archer donations and had already switched ordinary training to Seraph. Legendary W #456, #666, #699, #1250 and #1287 filled Seraph's Earthquake instead. Three more (#1504, #1675 and #2225) converted after the cap. None reached the five archers. The W order waited for four equipped archers before requesting D. The first HP drop came at W157, followed by defeat at W165 without Overlord.
+
+The separate Pivot policy retains Hammer's opening and full clock. Once the first five archers have eight combined levels of Blind and Seraph is present, request D for the first Overlord before waiting for four area stuns. Give Legendary W to deployed archers that lack Earthquake, even when Phantom has none. After Seraph reaches Majesty 5 allow Phantom one backup copy. The policy assumes no duplicate aura bonus. A changed transfer can alter every later draw.
+
+Use `-Study expedition -RunSpec 'pivot:1193:165,pivot:947:165'` with a fresh directory for the two development labels. The labels do not force the old supplies. The [Lua overlay](Pivot/10_route.lua) loads only in an isolated Pivot study. [Offline tests](test_pivot.py) reproduce the routing condition and check cross-policy separation, available slots and action identity.
