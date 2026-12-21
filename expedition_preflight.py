@@ -9,11 +9,16 @@ from expedition_store import load
 from policy_replay import Lua
 
 SUPPORTED = frozenset(("verify","focus","bridge","harvest","guard","relay","bastion","knight",
-                       "hammer","seek","keep","absorb","seekkeep","seekabsorb"))
+                       "hammer","seek","keep","absorb","seekkeep","seekabsorb","vanguard"))
 
 
 def validate(files, plan):
     require(files["study"] == "expedition" and "clock" not in files, "Not a fixed-clock expedition")
+    arms = {x.split(":")[0] for x in files["spec"].split(",")}
+    if "vanguard" in arms:
+        require(len(arms) == 1 and "roster.lua" in files, "Isolate Vanguard from earlier studies")
+    else:
+        require("roster.lua" not in files, "Unexpected roster adapter")
     for start in files["spec"].split(","):
         policy,label,wave = start.split(":")
         require(policy in SUPPORTED, "Unknown policy " + policy)
@@ -43,6 +48,10 @@ def check(stage, library):
     else:
         count = validate(files,load(HERE / "evaluation.json"))
     catalog_for(files)
+    if "roster.lua" in files:
+        from roster_index import load_book
+        require(digest(stage / "roster.lua") == files["roster.lua"] and
+                str(load_book()["build"]) == files["build"], "Wrong roster for this game")
     source = stage / "mods/Catalog/observe.lua"
     require(digest(source) == files["combined.lua"], "Collector changed")
     require(digest(stage/"mods/Catalog/lovely.toml") == files["lovely.toml"], "Manifest changed")

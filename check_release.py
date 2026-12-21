@@ -23,7 +23,7 @@ HISTORICAL = {"test_database.OfflineIndex", "test_mechanics.Evidence"}
 REQUIRED = ("campaigns.json", "Results.md", "attempts.csv", "milestones.csv", "longest.csv", "formation.json",
             "opening_starts.csv", "opening_waves.csv")
 CONDITIONAL = ("gates.csv", "evaluation.csv", "orders.csv", "donor_path.csv", "gatekeepers.svg")
-POLICIES = {"hammer", "keep", "absorb", "seek", "seekkeep", "seekabsorb"}
+POLICIES = policy_replay.POLICIES
 
 
 def individual(suite):

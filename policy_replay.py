@@ -15,6 +15,8 @@ HERE = ex.HERE
 LIBRARY = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Slotbound\lua51.dll")
 POLICY = ("Expedition/20_policy.lua", "Expedition/22_choices.lua", "Expedition/24_hammer.lua")
 AUDITOR = "Replay/verify.lua"
+VANGUARD = ("Roster/10_transfer.lua", "Roster/20_field.lua", "Roster/30_plan.lua", "Roster/35_choices.lua")
+POLICIES = {"hammer", "seek", "keep", "absorb", "seekkeep", "seekabsorb", "vanguard"}
 
 
 class Lua:
@@ -97,13 +99,30 @@ class Lua:
         self.value(data)
         self.status(self.dll.lua_pcall(self.state, 1, 0, 0))
 
+    def read_json(self, name, data):
+        """Collect a single JSON result without giving the policy filesystem access to the input."""
+        self.dll.lua_getfield(self.state, -10002, name.encode("ascii"))
+        self.value(data)
+        self.status(self.dll.lua_pcall(self.state, 1, 1, 0))
+        try:
+            raw = self.dll.lua_tolstring(self.state, -1, None)
+            ex.require(raw is not None, "Missing Lua result")
+            return json.loads(raw)
+        finally:
+            self.dll.lua_settop(self.state, 0)
+
     def prepare(self):
         self.execute("Expedition = {}\nmath.random = function() error('RNG in policy') end")
         for name in (*POLICY, AUDITOR):
             self.execute((HERE / name).read_text(encoding="utf-8"), b"@" + name.encode("ascii"))
 
+    def vanguard(self):
+        from roster_replay import attach
+        from roster_index import load_book
+        attach(self, load_book(), VANGUARD)
 
-def compact(row, previous_cores):
+
+def compact(row, previous_cores, vanguard=False):
     """Separate inputs seen at call time from later observations used as assertions."""
     def unit(u):
         if u.get("follower"):
@@ -127,10 +146,36 @@ def compact(row, previous_cores):
     held = hire.get("post", {}).get("cores", previous_cores)
     gold = hire.get("post", {}).get("cash", row["open"]["coins"])
     omens = [dict(cards=x["omenCards"], choice=x["omen"]) for x in row["stones"] if x.get("omenCards")]
-    return dict(held=held, gold=gold, units=[unit(u) for u in roster], steps=steps, draws=draws, omens=omens,
+    data = dict(held=held, gold=gold, units=[unit(u) for u in roster], steps=steps, draws=draws, omens=omens,
                 contract=hire, shop=row.get("shop"), hands=row["hands"], door=row.get("door"),
                 order=row["open"]["coreSelectionsMade"] + 1, transition=row.get("transition"),
                 decision=row["decision"], roles=row["roles"], reserves=row["reserves"])
+    if vanguard:
+        # Resolve choices in admission order. An early class prompt can occur
+        # before the second stone or the mercenary hand exists.
+        data.update(units=[unit(u) for u in row["openRoster"]],
+                    stones=[[unit(u) for u in stone["joined"]] for stone in row["stones"] if stone["used"]],
+                    member=unit(hire["member"]) if "member" in hire else None,
+                    wave=row["wave"], gear=row["equipment"], pressure=row["pressure"],
+                    settlement=dict(event=row["event"], fighters=row["fighters"], hpChanges=row["hpChanges"]))
+        for receipt, step in zip(row["steps"], steps):
+            step["before"] = unit(receipt["before"])
+            step["forecast"] = receipt.get("forecast")
+        for raw, draw in zip(row["spins"], draws):
+            draw.update(pending=raw.get("sealBefore", {}).get("symbol"),
+                        bloodline=raw["bloodline"], armed=raw.get("armedHammer", False))
+        if draws:
+            # Core offers are resolved between spins and can arrive on a stone.
+            previous = held
+            for draw in draws:
+                order = draw["before"]["coreSelectionsMade"]
+                for hand in row["hands"]:
+                    if hand["order"] == order:
+                        previous = hand["after"]
+                draw["held"] = previous
+            data["held"] = draws[0]["held"]
+            data["order"] = draws[0]["before"]["coreSelectionsMade"] + 1
+    return data
 
 
 def observations(path):
@@ -149,6 +194,7 @@ def verify(path, library=LIBRARY, run=None):
     counts = Counter()
     with Lua(library) as lua:
         lua.prepare()
+        loaded = False
         eligible = False
         defs = {}
         if (path / "manifest.json").is_file():
@@ -165,15 +211,19 @@ def verify(path, library=LIBRARY, run=None):
             r = record["value"]
             if record["kind"] == "begin":
                 policy = r["config"]["policy"]
-                eligible = policy in ("hammer", "seek", "keep", "absorb", "seekkeep", "seekabsorb")
+                eligible = policy in POLICIES
                 if eligible:
+                    vanguard = policy == "vanguard"
+                    if vanguard and not loaded:
+                        lua.vanguard()
+                        loaded = True
                     held = r["cores"]
-                    lua.call("setOptions", dict(r["options"], arm=(policy.removeprefix("seek")
+                    lua.call("setOptions", dict(r["options"], vanguard=vanguard, arm=(policy.removeprefix("seek")
                                                   if policy.endswith(("keep", "absorb")) else None)))
                     counts["starts"] += 1
             if not eligible or record["kind"] != "wave":
                 continue
-            packet = compact(r, held)
+            packet = compact(r, held, vanguard)
             try:
                 lua.call("verifyWave", packet)
             except ValueError as exc:

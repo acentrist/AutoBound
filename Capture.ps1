@@ -33,6 +33,10 @@ if (($Study -eq 'sprint') -ne $PSBoundParameters.ContainsKey('BattleClock')) {
 }
 if ($Study -eq 'openingcase' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Opening cases use fixed supplies.'}
 $instrumented = $Study -in 'expedition','sprint','openingcase'
+$vanguard = $RunSpec -cmatch '(^|,)vanguard:'
+if ($vanguard -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^vanguard:\d+:\d+(,vanguard:\d+:\d+)*$')) {
+    throw 'Use a separate fixed-clock expedition for Vanguard.'
+}
 $standalone = $instrumented -or $Study -eq 'tempo'
 $collectLab = $WithMechanics -or $Study
 $GameDir=(Resolve-Path -LiteralPath $GameDir).Path
@@ -133,6 +137,19 @@ if ($collectLab) {
             foreach ($src in $expedition) {
                 $files["Expedition/"+$src.Name]=(Get-FileHash -LiteralPath $src.FullName).Hash.ToLowerInvariant()
                 [IO.File]::ReadAllText($src.FullName)
+            }
+            if ($vanguard) {
+                $roster=Join-Path $stage 'roster.lua'
+                $null=& $python -B -X utf8 (Join-Path $PSScriptRoot 'roster_index.py') --lua $roster
+                if ($LASTEXITCODE) {throw 'Invalid roster book.'}
+                $files['roster.lua']=(Get-FileHash -LiteralPath $roster -Algorithm SHA256).Hash.ToLowerInvariant()
+                [IO.File]::ReadAllText($roster)
+                foreach ($relative in 'Roster/10_transfer.lua','Roster/20_field.lua','Roster/30_plan.lua',
+                                        'Roster/35_choices.lua','Roster/40_adapter.lua') {
+                    $path=Join-Path $PSScriptRoot $relative
+                    $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+                    [IO.File]::ReadAllText($path)
+                }
             }
             if ($Study -eq 'openingcase') {
                 $supply=Join-Path $stage 'supply.lua'
