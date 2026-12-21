@@ -67,6 +67,24 @@ function T.copy(u)
    return x
 end
 
+-- Enumerate only the choices that actually open a prompt. For each one
+-- construct an order understood by Journey.consume and the replay adapter.
+-- The empty order always selects conversion on a full, distinct hand.
+function T.requests(a,d)
+   assert(a.id~=d.id and not a.follower and not d.follower,"Illegal participants")
+   local tag=T.signature(d)
+   if #a.imprints<T.capacity(a) or T.mark(a,tag)>0 then return {{order={}}}end
+   local actions={{request="convert",order={}}}
+   for i,old in ipairs(a.imprints)do
+      local order={tag}
+      for j,m in ipairs(a.imprints)do
+         if i~=j then order[#order+1]=m.id end
+      end
+      actions[#actions+1]={request="replace",slot=i,removed=old.id,order=order}
+   end
+   return actions
+end
+
 -- The user request can be nil, replace(slot) or convert. The automatic
 -- conversion on a sixth copy occurs even when there was no prompt.
 function T.apply(a,d,request,slot)

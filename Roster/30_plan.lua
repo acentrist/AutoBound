@@ -1,22 +1,8 @@
 -- Compare holding with every affordable one-way transfer on the current
 -- roster. A second step is searched only across an actual promotion gate.
 do
-local V,T,P,C,B=Expedition.vanguard,Expedition.transfer,Expedition.policy,Expedition.choices,Expedition.book
+local V,T,P,B=Expedition.vanguard,Expedition.transfer,Expedition.policy,Expedition.book
 local min,max=math.min,math.max
-local front={"majesty","earthquake","revival","lifesteal","block","brace","bash","shadow_clone","relentless",
-             "blind","volley","transfer","execute","poison","timeless","chill","pierce","overdrive"}
-local back={"majesty","earthquake","blind","transfer","bash","relentless","volley","skyward_strike",
-            "execute","timeless","chain","poison","lifesteal","pierce"}
-local seraph={"overlord","majesty","execute","relentless","transfer","earthquake","timeless","blind"}
-local phantom={"majesty","lifesteal","earthquake","relentless","volley","poison","transfer","bash","brace"}
-local function order(p)
-   local u=p.u
-   if u.grade=="prism"then
-      if u.symbol=="A"then return seraph end
-      if u.symbol=="W"then return phantom end
-   end
-   return p.ranged and back or front
-end
 
 local function rank(u,c)
    local actor=V.actor(u,c)
@@ -125,7 +111,11 @@ function V.roster(v)
    end
    table.sort(t.paid,function(a,b)return a.id<b.id end)
    if anchor then
-      local late=P.roster(v)
+      local ordered=T.copy(v)
+      ordered.units={}
+      for _,u in ipairs(t.paid)do ordered.units[#ordered.units+1]=u end
+      for _,u in ipairs(t.followers)do ordered.units[#ordered.units+1]=u end
+      local late=P.roster(ordered)
       late.late=true;late.context=c
       -- Once Phantom reaches the nominal threshold, the late policy can
       -- otherwise consume the whole team before a single controller arrives.
@@ -191,14 +181,10 @@ end
 -- Return the best continuation under the observed class branch. New class
 -- traits are unknown and are evaluated only when the hand is actually offered.
 local function paths(u,d,c,roster,visit)
-   local priorities=order(V.actor(u,c))
-   local op,slot=C.imprint(u,T.signature(d),priorities,T.capacity(u))
-   local function branch(request,index,weights)
-      local x,g=T.apply(u,d,request,index)
-      visit(V.project(x,c,roster,d),g,weights)
+   for _,op in ipairs(T.requests(u,d))do
+      local x,g=T.apply(u,d,op.request,op.slot)
+      visit(V.project(x,c,roster,d),g,op.order)
    end
-   branch(op,slot,priorities)
-   if op=="replace"and d.grade~="prism"then branch("convert",nil,{})end
 end
 
 local function metric(c,list,a,d,x)
@@ -209,7 +195,11 @@ local function metric(c,list,a,d,x)
    local bonus=.12*min(150,potential)+.018*min(p.personal,220)*min(4,gain)
    if x.rank>a.rank then bonus=bonus+(c.pressure and 15 or 8)end
    if x.grade=="prism"and x.symbol=="W"then bonus=bonus+42 end
-   if x.grade=="prism"and x.symbol=="A"and d.signature=="overlord"then bonus=bonus+120 end
+   if x.grade=="prism"and x.symbol=="A"then
+      if T.mark(x,"overlord")>T.mark(a,"overlord")then bonus=bonus+120 end
+      if T.mark(x,"overlord")<T.mark(a,"overlord")then bonus=bonus-2*power end
+   end
+   if T.mark(x,"majesty")<T.mark(a,"majesty")then bonus=bonus-2*power end
    -- Do not give up a ready protector just to acquire cheap levels.
    local penalty=d.rank>=2 and 12+.12*V.actor(d,c).personal or 0
    if d.grade=="rare"or d.grade=="legendary"then penalty=penalty+min(24,.20*V.lookahead(d,c))end
@@ -257,7 +247,8 @@ function V.absorb(v,t,donor,deploy)
                   if required or power>t.base*1.01 or x.rank>a.rank and power>=t.base*.965 then
                      record(a,d,x,priority,score,power,1)
                   end
-                  if not donor and not must and deploy and #t.paid>=4 and a.rank<3 and x.rank==a.rank then
+                  if not donor and not must and deploy and #t.paid>=4 and a.rank<3 and x.rank==a.rank
+                     and score>0 then
                      local goal=B.forms[T.form(a).children[1]].minimum
                      for _,d2 in ipairs(t.paid)do
                         if d2~=a and d2~=d and eligible(t,d2,false)then

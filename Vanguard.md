@@ -7,7 +7,7 @@
 Use the path to a captured run directory or a compressed expedition in [the start index](output/stage1-27477013/expeditions/attempts.csv). Run IDs are 1-based within each archive. The library must match the installed build. These commands run entirely offline.
 
 ```powershell
-python -B vanguard.py $archive --run 2 --wave 10 --output field.json
+python -B vanguard.py $archive --run 2 --wave 10 --output field.json --transfers choices.csv
 python -B projection.py $archive --run 2 --waves 10 --output supply.json
 python -B roster_replay.py $archive
 python -B policy_replay.py $archive
@@ -22,6 +22,8 @@ python -B policy_replay.py $archive
 The [form table](output/stage1-27477013/roster/forms.csv) contains 31 base families, 62 selected intermediate forms and 62 final forms. Each of the 155 forms keeps its family's donor signature. [The donor table](output/stage1-27477013/roster/donors.csv) factors 24,025 ordered pairs into 4,805 rows, with the five possible source forms named on each row. Levels, held marks, slots, traits and other units are resolved at decision time. Two bodies of the same form can interact. A single body cannot absorb itself.
 
 With eight bodies there are at most 56 directed transfers at one decision. The game can temporarily exceed eight bodies during preparation, and traits can affect the slot cost. The policy compares holding, one intake, and first steps of two-intake promotions. It searches the second donor only if both can plausibly cross a real threshold. Overflow must be reduced before the next spin or entry. Each actual transfer consumes one body. These rules bound the work without enumerating possible future drops.
+
+The optional CSV lists every mechanically available prompt for two distinct paid actors, even if the policy wants to preserve the donor. An empty slot, an upgrade, or the sixth copy each has one automatic response. A new mark on a full recipient can be converted or placed into any occupied slot. A five-slot recipient therefore has at most six responses. The opening planner scores each of these before comparing the next action with holding. The late controller retains its targeted recipes. The CSV includes a selection flag, the removed mark, each component of the level gain and the reachable class codes. A held field has no selected row. A projected promotion can still depend on the offered branches.
 
 ## What the policy measures
 
@@ -40,8 +42,9 @@ These calculations use the first two early defeats and the third start of the or
 | Can the W9 Elf Soldier get to LV14? | At LV10, convert Normal S #12 for +2, then Normal A #7 for +2. Iron Cavalry #11 remains. |
 | Can the recorded W10 deployment improve with one action? | Convert Normal A #13 into Elf Soldier #6 at LV12. This reaches Elf Knight at LV14 while leaving A #7 for Seal. The supplied promotion experiment uses A #7 instead, so it tests the promotion mechanism with a different retained archer. |
 | What if decisions start at W1 of the W10 supply? | With the same 14 grants and 11 intakes, the projection chooses High Elf Cavalry #11 at W7 and reaches LV17 by W10. |
-| Must the original Duelist retire by W20? | The same 50 grants can produce General #1 at LV31 and Templar #29 at LV36 by W20, including the Templar promotion at W12. This is a different allocation from the supplied partner and retirement cases. |
-| What if Prism W arrives during the opening? | On the third supply trace, Templar #8 reaches rank three at W7 and Phantom #71 at W20. Both are present on the projected W21 field. |
+| Must the original Duelist retire by W20? | The same 50 grants can produce General #1 at LV27 and Templar #29 at LV33 by W20, including the Templar promotion at W14. The field also retains Outlaw Cavalry #18. This is a different allocation from the supplied partner and retirement cases. |
+| What if Prism W arrives during the opening? | On the third supply trace, Templar #8 reaches rank three at W7. Phantom #71 consumes #8 during a W19 capacity decision and reaches LV50 that wave. Outlaw Cavalry #4 remains available as a partner. |
+| How many choices does the W114 field offer? | Eight paid fighters, 56 directed pairs, 146 possible prompt results. Keeping the field is a separate decision. The Seraph intake of Phantom has one automatic outcome because Majesty is already LV5. |
 
 ## Refresh after a game update
 

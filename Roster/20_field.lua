@@ -15,7 +15,7 @@ local function effect(u,id)
    local n=T.mark(u,id)
    if n>0 then return B.imprints[id][n]end
 end
-local function singleSkill(p,f,skill)
+local function singleSkill(p,skill)
    local cat=skill.category
    local cd=skill.cooldown or 0
    local dur=skill.duration or 0
@@ -40,7 +40,58 @@ local function singleSkill(p,f,skill)
    elseif has(cat,"attack")then
       p.damage=p.damage+.18*p.attack
    end
-   if f.primary=="guardian_oath"then p.sustain=p.sustain+.25 end
+end
+
+-- Estimate partial uptime over the early fight. These weights are for
+-- ordering legal offers. Quantities come from the installed level tables.
+local function conditional(p,u,c,damage,hp)
+   local near=p.ranged and .25 or .65
+   local more=p.targets-1
+   local k=effect(u,"fortify")
+   if k then p.wall=p.wall/(1-k.damageReduction)end
+   k=effect(u,"chain")
+   if k and more>0 then p.damage=p.damage+damage*k.chance*k.bounceDamageFrac*min(k.bounces,more)end
+   k=effect(u,"pierce")
+   if k then p.damage=p.damage+damage*k.pierceDamageFrac*min(more,k.maxPierceTargets)*.52 end
+   k=effect(u,"chill")
+   if k then p.control=p.control+(c.boss and k.bossSlowFrac or k.slowFrac)*min(1,p.rate*k.dur)end
+   k=effect(u,"colossus_descent")
+   if k then
+      p.wall=p.wall+hp*k.hpFrac*.36
+      p.damage=p.damage+damage*k.atkFrac*.55
+      p.control=p.control+k.stun/k.skillEvery
+   end
+   k=effect(u,"enlarge")
+   if k then
+      local giant=near*min(1,k.chance*k.duration)
+      p.damage=p.damage*(1+k.atkBoost*giant);p.wall=p.wall*(1+k.hpBoost*giant)
+   end
+   k=effect(u,"meteor")
+   if k then
+      local r=p.rate*k.chance
+      p.damage=p.damage+p.attack*r*k.damageMult*(1+more*.5)/(1+r*k.icd)
+   end
+   k=effect(u,"overdrive")
+   if k and more>0 then p.damage=p.damage+p.attack*k.killDamageBoost*.12 end
+   k=effect(u,"ruin")
+   if k then p.damage=p.damage+p.attack*k.dotRatio*(c.boss and .6 or p.targets)end
+   k=effect(u,"self_destruct")
+   if k then
+      p.damage=p.damage+hp*k.hpDamageFrac*near/12
+      p.control=p.control+k.stunDur*near/12
+   end
+   k=effect(u,"shrink")
+   if k then p.control=p.control+k.atkReduction*min(1,k.chance*p.rate*k.duration)end
+   k=effect(u,"soul_split")
+   if k then p.damage=p.damage+damage*k.duration/k.icd*.25 end
+   k=effect(u,"undying_soul")
+   if k then p.wall=p.wall+hp*k.atkFrac end
+   k=effect(u,"overlord")
+   if k and more>0 then p.sustain=p.sustain+.05*k.maxFollowers*k.pwrMul end
+   k=effect(u,"execute")
+   if k and not c.boss then p.damage=p.damage/(1-.7*k.threshold)end
+   k=effect(u,"amplify")
+   if k and more>0 then p.damage=p.damage+max(0,p.damage-damage)*(k.skillRangeMult-1)*.25 end
 end
 local function evaluate(u,c)
    local f=T.form(u)
@@ -52,6 +103,8 @@ local function evaluate(u,c)
    local rate=s.rate*(1+pct("03"))
    local hp=s.hp*(1+pct("02"))
    if heavy then hp=hp*1.50;attack=attack*1.35 end
+   local frenzy=({[18]=10,[22]=12,[26]=14,[29]=16,[32]=18})[T.trait(u,"08")]
+   if frenzy then hp=hp/(1+frenzy*.01)end
    if T.trait(u,"15")>0 then hp=hp*1.10;attack=attack*1.10 end
    if T.trait(u,"28")>0 then rate=rate*1.4;attack=attack*.7 end
    if T.trait(u,"29")>0 then
@@ -71,13 +124,15 @@ local function evaluate(u,c)
    local p={id=u.id,u=u,form=f,reach=s.reach,ranged=s.reach>=100,attack=attack,hp=hp,
       rate=rate,wall=hp,damage=damage,control=0,sustain=0,targets=c.boss and 1 or 3,cooldown=1-pct("22"),
       aura=T.mark(u,"majesty"),cost=T.cost(u)}
-   for _,key in ipairs(f.skills)do singleSkill(p,f,B.skills[key])end
+   for _,key in ipairs(f.skills)do singleSkill(p,B.skills[key])end
+   if f.primary=="guardian_oath"then p.sustain=p.sustain+.25 end
+   conditional(p,u,c,damage,hp)
    local k=effect(u,"block")
    if k then p.wall=p.wall/(1-.75*k.blockProb)end
    k=effect(u,"lifesteal")
    if k then p.wall=p.wall+min(hp*.6,damage*k.stealFrac*10)end
    k=effect(u,"revival")
-   if k then p.wall=p.wall+hp*k.hpFrac end
+   if k and T.mark(u,"undying_soul")==0 then p.wall=p.wall+hp*k.hpFrac end
    k=effect(u,"brace")
    if k then p.damage=p.damage+damage*(k.nextHitDamageMult-1)*.72 end
    k=effect(u,"volley")
@@ -96,7 +151,11 @@ local function evaluate(u,c)
          if k.damageMult then p.damage=p.damage+attack*r*k.damageMult/(1+r*(k.icd or 0))end
       end
    end
-   if T.mark(u,"poison")>0 then p.damage=p.damage*(c.boss and 1.12 or 1.05)end
+   k=effect(u,"poison")
+   if k then
+      local scale=1.036^(-max(c.wave-150,0))
+      p.damage=p.damage*(1+(c.boss and 6 or 2.5)*k.maxHPFrac*scale)
+   end
    if gear(c,"07")>0 and p.ranged then p.wall=p.wall*1.05 end
    p.personal=math.sqrt(p.damage*p.wall)*(1+min(.4,p.control)*.4+p.sustain*.5)
    return p

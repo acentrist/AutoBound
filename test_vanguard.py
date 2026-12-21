@@ -1,6 +1,8 @@
 """The opening policy is checked offline using Slotbound's matching LuaJIT."""
 import copy
+import csv
 import os
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -74,6 +76,38 @@ class Planner(unittest.TestCase):
         self.assertEqual(action["projectedForm"], "W/advanced/3.1.1")
         view["units"].reverse()
         self.assertEqual(plan.explain(self.vm, view), first)
+
+    def test_every_directional_prompt_is_exported(self):
+        view=self.observed(10)
+        view["transfers"]=True
+        rows=plan.explain(self.vm,view)["transfers"]
+        self.assertEqual(len(rows),28)
+        self.assertEqual([(x["donor"],x["recipient"],x["after"]) for x in rows if x["selected"]],[(13,6,14)])
+        options=[x for x in rows if x["recipient"]==6 and x["donor"]==13]
+        self.assertEqual([(x["request"],x["slot"]) for x in options],[("convert",""),("replace",1),("replace",2)])
+        self.assertTrue(all(x["donor"]!=x["recipient"] for x in rows))
+        self.assertEqual(len({(x["donor"],x["recipient"]) for x in rows}),20)
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"intakes.csv"
+            plan.write_transfers(path,rows)
+            with path.open(encoding="utf-8") as inp:
+                saved=list(csv.DictReader(inp))
+            self.assertEqual(len(saved),len(rows))
+            self.assertEqual(set(saved[0]),set(plan.TRANSFER_COLUMNS))
+            plan.write_transfers(path,[])
+            self.assertEqual(len(path.read_text().splitlines()),1)
+
+    def test_late_prompts_do_not_consume_followers(self):
+        c=roster_index.load(HERE / "Succession/supply.json")["before"]
+        view=plan.observation(c["actors"]+[dict(id=1718,follower=True)],114,c["gear"],c["held"],False,{})
+        view["transfers"]=True
+        info=plan.explain(self.vm,view)
+        rows=info["transfers"]
+        self.assertEqual(info,plan.explain(self.vm,dict(view,units=view["units"][::-1])))
+        self.assertEqual((len(rows),len({(x["donor"],x["recipient"]) for x in rows})),(146,56))
+        self.assertTrue(all(1718 not in [x["donor"],x["recipient"]] for x in rows))
+        x,=[u for u in rows if u["donor"]==71 and u["recipient"]==201]
+        self.assertEqual((x["request"],x["gain"],x["after"],x["selected"]),("auto",271,4182,False))
 
     def test_no_futile_sacrifice_before_howl_orc(self):
         for w in (19, 20):

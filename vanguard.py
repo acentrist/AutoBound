@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from pathlib import Path
 
@@ -22,7 +23,9 @@ def prepare(vm, tool="inspect"):
 
 
 def pressure(row):
-    paid = [a for a in row["fighters"] if not a.get("follower")]
+    fighters=row["fighters"]
+    active=fighters.values() if isinstance(fighters,dict) else fighters
+    paid = [a for a in active if not a.get("follower")]
     lost = sum(not a["result"]["alive"] for a in paid)
     return bool(not row["event"]["victory"] or paid and lost * 2 >= len(paid)
                 or any(c["before"] > c["after"] for c in row["hpChanges"]))
@@ -62,7 +65,23 @@ def explain(vm, view):
     value["units"] = list(value["units"])
     for unit in value["units"]:
         unit["imprints"] = list(unit["imprints"])
+    if view.get("transfers"):
+        value["transfers"]=list(value["transfers"])
+        require(sum(x["selected"] for x in value["transfers"])==int(value["action"]["kind"]=="intake"),
+                "The policy decision is absent from the prompt set")
     return value
+
+
+TRANSFER_COLUMNS = ("recipient","form","before","donor","source","role","donor_level","signature",
+                    "request","action","slot","removed","body","marks","lunch","preview","conversion",
+                    "gain","after","freed","gold","essence","reachable","selected")
+
+
+def write_transfers(file,rows):
+    with file.open("w",encoding="utf-8",newline="") as out:
+        writer = csv.DictWriter(out,fieldnames=TRANSFER_COLUMNS,lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def main():
@@ -72,11 +91,16 @@ def main():
     cli.add_argument("--wave", type=int, required=True)
     cli.add_argument("--library", type=Path, default=LIBRARY)
     cli.add_argument("--output", type=Path)
+    cli.add_argument("--transfers",type=Path,help="Export every directional intake and prompt to a CSV")
     args = cli.parse_args()
     view = saved_field(args.source, args.run, args.wave)
+    view["transfers"] = args.transfers is not None
     with Lua(args.library) as vm:
         prepare(vm)
         report = explain(vm, view)
+    if args.transfers:
+        require(not args.output or args.transfers.resolve()!=args.output.resolve(),"Use distinct output paths")
+        write_transfers(args.transfers,report.pop("transfers"))
     text = json.dumps(report, indent=2, ensure_ascii=False)
     if args.output:
         args.output.write_text(text+"\n", encoding="utf-8")

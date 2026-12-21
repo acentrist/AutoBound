@@ -14,7 +14,7 @@ function V.pressure(r)
    if not r.event.victory then return true end
    for _,change in ipairs(r.hpChanges)do if change.before>change.after then return true end end
    local n,lost=0,0
-   for _,x in ipairs(r.fighters)do
+   for _,x in pairs(r.fighters)do
       if not x.follower then
          n=n+1
          if not x.result.alive then lost=lost+1 end
