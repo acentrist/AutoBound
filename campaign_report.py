@@ -362,6 +362,7 @@ def build(root, *, verify=True):
     status = status_index.StatusAudit()
     orders,donors = procurement.material_stream(formation.observe(status.observe(entries)),selected.run.get("materials",{}))
     write_csv(root/"status_catalog.csv",status_index.catalog(status.book))
+    write_csv(root/"status_support.csv",status_index.support(status.book))
     if status.pulses:
         write_csv(root/"poison_pulses.csv",status.pulses)
     alternatives = status.opportunities()

@@ -8,7 +8,7 @@ end
 local labels={"bleed","burn","chill","blind","stun","earthquake","fear","shrink","bound",
    "bind","frost","freeze","frozen","glacial","silenc","seal","judgment","charm","wound",
    "deadly","bullet","marksman","damageTaken","vulner","amplif","shatter","penalty","slow",
-   "bramble","prison","poison","root","weak","debuff","expose","mark","airborne","skyward"}
+   "bramble","prison","poison","root","weak","debuff","expose","mark","airborne","skyward","unity","necklace","hunt"}
 function FX.relevant(e)
    local changes={}
    for k,v in pairs(e)do

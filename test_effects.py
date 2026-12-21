@@ -12,13 +12,13 @@ class EvidencePlan(unittest.TestCase):
         cls.book = load_book()
 
     def test_scope(self):
-        self.assertEqual([len(x) for x in effects.DESIGN.values()], [60, 4, 4])
+        self.assertEqual([len(x) for x in effects.DESIGN.values()], [60, 12, 4])
         settings = {
             k: effects.digest(effects.HERE / k)
             for k in ("Strategy/00_setup.lua", *effects.SOURCES)
         }
         settings["study"] = "effects"
-        self.assertEqual(effects.config(settings), 68)
+        self.assertEqual(effects.config(settings), 76)
         with self.assertRaises(ValueError):
             effects.config(dict(settings, clock="native:3"))
 
@@ -36,6 +36,17 @@ class EvidencePlan(unittest.TestCase):
         changed["imprints"]["unknown"] = []
         with self.assertRaises(ValueError):
             status_index.catalog(changed)
+
+    def test_awakening_ids_are_not_class_or_equipment_ids(self):
+        rows = status_index.support(self.book)
+        self.assertEqual(len(rows), 219)
+        at = {(r["kind"], r["id"]): r for r in rows}
+        self.assertEqual(len(at), len(rows))
+        self.assertEqual(at["awakening", "D15"]["source_codes"], "D05 D06")
+        self.assertIn("12%", at["awakening", "D15"]["last"])
+        self.assertEqual(at["awakening", "A04"]["name"], "Focus Fire")
+        self.assertEqual(at["item", "44"]["name"], "Necklace of Unity")
+        self.assertEqual(at["item", "10"]["effect"], "root")
 
     def test_surplus_conversions(self):
         phantom = {

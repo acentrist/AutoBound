@@ -56,6 +56,37 @@ SKILLS = {
     "projectile interception": "hollow_arrow devouring_arrow spear_cyclone",
 }
 
+SUPPORT = {
+    "awakening": {
+        "enemy attack range": "A07",
+        "against suppressed targets": "A16",
+        "displacement": "A18 H13 S19 D23",
+        "silence or freeze, allied damage": "D15",
+        "silence, enemy basic attack": "D16",
+        "frozen target": "D18 D19",
+        "shrink": "D20 D21",
+        "next enemy hit": "J02 M12",
+        "reflection": "J06 W09",
+        "redirection, excludes boss": "J08",
+        "charm immunity": "J11",
+        "defense bypass": "S11 W17",
+        "bleed": "S14",
+        "burn": "W16 W21",
+        "target HP threshold": "S07 W12",
+        "displacement immunity": "S21",
+    },
+    "item": {
+        "periodic damage transfer": "08",
+        "root": "10",
+        "overflow damage": "17",
+        "highest ally ATK": "24 53",
+        "kill refresh": "28",
+        "damage taken per attacking class": "44",
+        "enemy arrival": "49",
+        "target redirection": "51",
+    },
+}
+
 
 def classify(groups):
     tags = {}
@@ -113,6 +144,50 @@ def catalog(book):
                     "skill_or_l5_values": json.dumps(
                         values, sort_keys=True, separators=(",", ":")
                     ),
+                }
+            )
+    return rows
+
+
+def support(book):
+    """Keep IDs in separate namespaces and list the actual eligible owners of each awakening."""
+    src = load(roster_index.DEFAULT / roster_index.SOURCE)
+    tables = roster_index.catalog(src)
+    require(str(book["build"]) == src["build"], "Wrong support build")
+    owners = defaultdict(list)
+    for owner, x in tables["awakening_owners"].items():
+        for candidate in x["candidates"]:
+            owners[candidate].append(owner)
+    entries = load(roster_index.HERE / "output" / src["catalog"] / "awakenings.json")
+    require(owners.keys() == entries.keys(), "Awakening pool mismatch")
+    rows = []
+    for kind, index in (("awakening", entries), ("item", tables["items_stage1"])):
+        selected = classify(SUPPORT[kind])
+        require(selected.keys() <= index.keys(), "Review changed " + kind)
+        for k, x in sorted(index.items()):
+            if kind == "awakening":
+                variants = {str(i): x["texts_en"][f"{i}.text"] for i in range(1, 6)}
+                sources = sorted(owners[k])
+                limit = x["texts_en"].get("5.limit", "")
+            else:
+                variants = x.get("effects_en") or {"1": x["description_en"]}
+                sources = []
+                limit = ""
+            end = max(variants, key=int)
+            rows.append(
+                {
+                    "kind": kind,
+                    "id": k,
+                    "name": x["name_en"],
+                    "effect": selected.get(k, "outside screen"),
+                    "source_codes": " ".join(sources),
+                    "source_forms": " | ".join(
+                        tables["awakening_owners"][o]["english"] for o in sources
+                    ),
+                    "first": " ".join(variants["1"].split()),
+                    "last_level": int(end),
+                    "last": " ".join(variants[end].split()),
+                    "limit": limit,
                 }
             )
     return rows

@@ -37,7 +37,9 @@ CONTACTS = {
     for key in ACTORS + IMPRINTS
     for arm in (("", "/hp", "/atk") if key in VARIED else ("",))
 }
-FOLLOWERS = {f"{owner}/{arm}" for owner in ("A03", "A04") for arm in ("in", "out")}
+FOLLOWERS = {
+    f"{owner}/{arm}" for owner in ("A03", "A04", "D05", "D06") for arm in ("in", "out")
+} | {"gear/none", "gear/44", "gear/48", "gear/53"}
 RELAY = {"101", "151", "301", "1001"}
 DESIGN = {"contacts": CONTACTS, "followers": FOLLOWERS, "relay": RELAY}
 
@@ -79,15 +81,36 @@ def validate(raw):
             r["atk"] == (2000 if suffix == ["atk"] else 1000), "Wrong attack " + key
         )
     for key, r in raw["followers"].items():
-        require(key == r["owner"] + "/" + r["mode"], "Follower arm changed")
+        if key.startswith("gear/"):
+            gear = key.split("/")[1]
+            require(
+                r["owner"] == "A03" and r["mode"] == "in" and r["item"] == gear,
+                "Wrong item test",
+            )
+            expected = (
+                []
+                if gear == "none"
+                else [{"id": gear, "level": {"44": 1, "48": 2, "53": 2}[gear]}]
+            )
+            require((r["gear"] or []) == expected, "Unconfirmed item " + key)
+            ref = raw["followers"]["gear/none"]
+        else:
+            require(
+                key == r["owner"] + "/" + r["mode"] and not r["gear"],
+                "Follower arm changed",
+            )
+            ref = raw["followers"][r["owner"] + "/out"]
         require(
             r["target"]["isBoss"] and r["wave"] == 1000 and r["hits"],
             "Missed follower swings",
         )
         require(all(h["mult"] == 1 for h in r["hits"]), "Unexpected overtime")
-        ref = raw["followers"][r["owner"] + "/out"]
-        for field in ("kind", "attack", "period", "target"):
-            require(r[field] == ref[field], "Unmatched follower " + field)
+        for field in ("kind", "attack", "period", "target", "seal", "bonus"):
+            require(r.get(field) == ref.get(field), "Unmatched follower " + field)
+        require(
+            bool(r.get("seal")) == (r["owner"] in ("D05", "D06")),
+            "Unexpected Seal Assault",
+        )
     for key, r in raw["relay"].items():
         require(
             r["fraction"] == 0.02 and r["ratio"] == 1, "Wrong transfer level " + key
