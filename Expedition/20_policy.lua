@@ -85,7 +85,12 @@ function P.roster(v)
    local seraph=highest(team.paid,function(u)
       if u.grade=="prism"and u.symbol=="A"then return u.level end
    end)
-   if seraph and (not hero or hero.grade~="prism"and seraph.level>=hero.level)then hero=seraph end
+   if v.successor then
+      seraph=assert(highest(team.paid,function(u)
+         if u.id==v.successor and u.grade=="prism"and u.symbol=="A"then return 1 end
+      end),"Missing successor")
+      hero=seraph
+   elseif seraph and (not hero or hero.grade~="prism"and seraph.level>=hero.level)then hero=seraph end
    team.hero=lock(hero or team.paid[1],"carry")
    team.seraph=hero==seraph and seraph or lock(seraph,"seraph")
    team.ready=hero and (hero.grade=="prism"and hero.level>=95 or hero.level>=280)or false
@@ -152,6 +157,17 @@ function P.roster(v)
       end
    end
    return team
+end
+-- Only used by the explicit comparison arms. Both reach the same decision
+-- after trimming, before placement. Requiring a previous kill or recruit here
+-- would systematically exclude the cases with severe competition.
+function P.handoff(t)
+   local a,h=t.seraph,t.hero
+   if not a or not h or a==h or h.owner~="W09"or a.owner~="A09"then return end
+   if count(a,"overlord")<1 or a.level<95 then return end
+   local m=count(a,"majesty")
+   if m==0 or m+1<count(h,"majesty")then return end
+   return {receiver=a.id,victim=h.id,reason="handoff",imprints=recruit}
 end
 function P.match(t,sym)
    local d=t.saved[sym]or highest(t.paid,function(u)

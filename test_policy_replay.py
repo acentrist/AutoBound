@@ -113,6 +113,31 @@ class PolicyTests(unittest.TestCase):
             assert(c.imprint(u,"brace",{"overlord","execute"},2)=="convert")
         """)
 
+    def test_majesty_loss_and_new_prism_after_retirement(self):
+        self.vm.execute("""
+            local P=Expedition.policy
+            local function body(id,key,level,owner)
+               return {id=id,symbol=key,level=level,grade="prism",rank=3,owner=owner,traits={},imprints={}}
+            end
+            local a=body(20,"A",140,"A09")
+            local h=body(10,"W",430,"W09")
+            local v={limit=8,used=2,units={a,h},harvest=true,bastion=true}
+            h.imprints={{id="majesty",level=5}}
+            a.imprints={{id="majesty",level=3},{id="overlord",level=1}}
+            assert(not P.handoff(P.roster(v)))
+            a.imprints[1].level=4
+            local act=P.handoff(P.roster(v))
+            assert(act.receiver==20 and act.victim==10 and act.reason=="handoff")
+            v.successor=20
+            v.units={a,body(30,"W",1,nil)}
+            local t=P.roster(v)
+            assert(t.hero==a and t.seraph==a and not P.handoff(t))
+            local extra=P.absorb(v,t,nil,true)
+            assert(extra.victim==30 and extra.receiver==20)
+            v.units={v.units[2]}
+            assert(not pcall(P.roster,v))
+        """)
+
 
 if __name__ == "__main__":
     unittest.main()

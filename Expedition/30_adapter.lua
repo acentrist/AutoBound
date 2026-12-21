@@ -3,7 +3,7 @@ do
 local P=Expedition.policy
 local function view(s,limit)
    local v={limit=limit,used=s.b:getOwnedUnitCount(),units=Journey.roster(s),
-            gold=s.env.coins,price=s.price(),grid=gridString(s.slot.grid),
+            gold=s.env.coins,price=s.price(),grid=gridString(s.slot.grid),successor=s.successor,
             harvest=s.harvest,guard=s.guard,bastion=s.bastion,knight=s.knight,spore=K.isOwned(K.getById("45")),
             seal=K.isOwned(K.getById("15")),double=K.isOwned(K.getById("07"))}
    local raw={}
@@ -61,6 +61,23 @@ local function prepare(self,s,r,opts,n,limit)
 end
 local function deploy(self,s,r,opts,limit)
    local v,t,raw=shrink(s,r,limit,true)
+   if self.arm and not self.compared then
+      local a=P.handoff(t)
+      if a then
+         self.compared=true
+         r.transition={arm=self.arm,before=Journey.snapshot(s),roster=Journey.roster(s),
+                       equipment=Journey.inventory(s.ui),held=Journey.owned(),grid=v.grid,seal=Journey.seal(),
+                       step=#r.steps,calls=drawCountNow(),receiver=a.receiver,victim=a.victim}
+         if self.arm=="absorb"then
+            local m=math.max(P.count(t.hero,"majesty"),P.count(t.seraph,"majesty"))
+            intake(s,r,a,raw)
+            s.successor=a.receiver
+            v,t,raw=view(s,limit)
+            assert(t.hero==t.seraph and t.hero.id==s.successor and P.count(t.hero,"majesty")>=m,
+                   "Succession failed")
+         end
+      end
+   end
    local followers,archers,others=0,0,0
    r.roles={};r.reserves={}
    for sym,d in pairs(t.saved)do r.reserves[sym]=d.id end
@@ -77,7 +94,9 @@ local function deploy(self,s,r,opts,limit)
    end
 end
 function Expedition.configure(driver,opts,cfg)
-   local hammer=cfg.policy=="hammer"
+   driver.arm=({keep="keep",absorb="absorb",seekkeep="keep",seekabsorb="absorb"})[cfg.policy]
+   local seek=cfg.policy:sub(1,4)=="seek"
+   local hammer=cfg.policy=="hammer"or cfg.policy=="seek"or driver.arm~=nil
    local knight=cfg.policy=="knight"or hammer
    local bastion=cfg.policy=="bastion"or knight
    local guard=cfg.policy=="guard"or cfg.policy=="relay"or bastion
@@ -111,6 +130,14 @@ function Expedition.configure(driver,opts,cfg)
       local onOpen=driver.onOpen
       driver.onOpen=function(self,s,r)
          onOpen(self,s,r)
+         s.decisions=Expedition.choices
+         s.promoteChoice=function(m)
+            local options={}
+            for i,o in ipairs(m.options)do
+               options[i]={trait=(o.randomOption or {}).id,locked=not not o.locked}
+            end
+            return s.decisions.promotion(m.targetRank,options)
+         end
          s.stopHammer=Expedition.hammer.play
          s.armHammer=function(s,q,w,plan)
             local def=K.getById("26")
@@ -121,6 +148,7 @@ function Expedition.configure(driver,opts,cfg)
          end
       end
       opts.boost={"26","15"}
+      if seek then opts.seek=true end
       opts.targets={"26","07","15","45","04","12","22","27"}
       opts.other={"41","23","20","30","31","18","13","11","16","08"}
       opts.redraw=12

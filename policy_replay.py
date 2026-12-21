@@ -108,7 +108,7 @@ def compact(row, previous_cores):
     def unit(u):
         if u.get("follower"):
             return dict(id=u["id"], follower=True)
-        return {k: u[k] for k in ("symbol", "grade", "id", "level", "rank", "traits", "imprints")}
+        return {k: u.get(k) for k in ("symbol", "grade", "id", "level", "rank", "owner", "traits", "imprints")}
 
     roster = list(row["openRoster"])
     for stone in row["stones"]:
@@ -126,9 +126,10 @@ def compact(row, previous_cores):
     hire = row.get("contract", {})
     held = hire.get("post", {}).get("cores", previous_cores)
     gold = hire.get("post", {}).get("cash", row["open"]["coins"])
-    return dict(held=held, gold=gold, units=[unit(u) for u in roster], steps=steps, draws=draws,
+    omens = [dict(cards=x["omenCards"], choice=x["omen"]) for x in row["stones"] if x.get("omenCards")]
+    return dict(held=held, gold=gold, units=[unit(u) for u in roster], steps=steps, draws=draws, omens=omens,
                 contract=hire, shop=row.get("shop"), hands=row["hands"], door=row.get("door"),
-                order=row["open"]["coreSelectionsMade"] + 1,
+                order=row["open"]["coreSelectionsMade"] + 1, transition=row.get("transition"),
                 decision=row["decision"], roles=row["roles"], reserves=row["reserves"])
 
 
@@ -163,10 +164,12 @@ def verify(path, library=LIBRARY, run=None):
                 continue
             r = record["value"]
             if record["kind"] == "begin":
-                eligible = r["config"]["policy"] == "hammer"
+                policy = r["config"]["policy"]
+                eligible = policy in ("hammer", "seek", "keep", "absorb", "seekkeep", "seekabsorb")
                 if eligible:
                     held = r["cores"]
-                    lua.call("setOptions", r["options"])
+                    lua.call("setOptions", dict(r["options"], arm=(policy.removeprefix("seek")
+                                                  if policy.endswith(("keep", "absorb")) else None)))
                     counts["starts"] += 1
             if not eligible or record["kind"] != "wave":
                 continue
@@ -175,7 +178,7 @@ def verify(path, library=LIBRARY, run=None):
                 lua.call("verifyWave", packet)
             except ValueError as exc:
                 raise ValueError(f"Run {record['run']} W{r['wave']}: {exc}") from exc
-            counts.update(waves=1, intakes=sum(x["kind"] == "intake" for x in r["steps"]),
+            counts.update(waves=1, intakes=sum(x["kind"] == "intake" for x in r["steps"]), omens=len(packet["omens"]),
                           promotions=sum(x["kind"] == "promotion" for x in r["steps"]),
                           hands=len(r["hands"]) + len(r.get("door", {}).get("hands", [])),
                           doors=int("door" in r), shop_actions=len(r.get("shop", {}).get("actions", [])),

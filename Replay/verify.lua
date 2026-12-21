@@ -1,11 +1,11 @@
 -- Loaded only in a separate LuaJIT VM. The strategy never receives receipts
 -- before the corresponding call has returned its decision.
 local P,H,C=Expedition.policy,Expedition.hammer,Expedition.choices
-local keys,limits,prices,cfg
+local keys,limits,prices,cfg,successor,compared
 function setSignatures(catalog)
    keys=catalog.keys;limits=catalog.limits;prices=catalog.prices
 end
-function setOptions(options)cfg=options end
+function setOptions(options)cfg=options;successor=nil;compared=false end
 local function equal(a,b,key)
    if type(a)=="table"and type(b)=="table"then
       for k,v in pairs(a)do equal(v,b[k],key.."."..k)end
@@ -35,7 +35,7 @@ local function view(units)
          used=used+slots
       end
    end
-   local v={units=units,limit=8,used=used,harvest=true,guard=true,bastion=true,knight=true}
+   local v={units=units,limit=8,used=used,harvest=true,guard=true,bastion=true,knight=true,successor=successor}
    return v,P.roster(v)
 end
 local function hand(v)
@@ -78,6 +78,7 @@ local function shopping(log)
    end
 end
 function verifyWave(log)
+   for _,stone in ipairs(log.omens)do equal(C.omen(stone.cards),stone.choice,"stone choice")end
    if log.contract.member then
       equal(C.hire(log.contract.after.candidates,cfg.target),log.contract.choice,"contract")
    end
@@ -150,6 +151,18 @@ function verifyWave(log)
       choices()
    end
    shrink("field",true)
+   if cfg.arm and not compared then
+      local _,t=view(units)
+      local a=P.handoff(t)
+      if a then
+         local d=assert(log.transition,"Missed comparison")
+         equal(d.arm,cfg.arm,"arm")
+         equal(a.receiver,d.receiver,"successor");equal(a.victim,d.victim,"retiring hero")
+         equal(step-1,d.step,"decision point")
+         compared=true
+         if d.arm=="absorb"then accept(a,"field");successor=a.receiver end
+      else equal(log.transition,nil,"premature transition")end
+   else equal(log.transition,nil,"repeated transition")end
    equal(step,#log.steps+1,"remaining steps")
    local v,t=view(units)
    local saved,counts,roles={},{},{}

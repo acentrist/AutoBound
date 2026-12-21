@@ -1,8 +1,24 @@
 diff --git a/Lab/98_journey.lua b/Lab/98_journey.lua
-index be049f6..32c349a 100644
 --- a/Lab/98_journey.lua
 +++ b/Lab/98_journey.lua
-@@ -475,4 +475,9 @@ local function identity(s,u)
+@@ -305,5 +305,15 @@
+       local price=h.rerollCost
+       r.tries[j]={cards=cards,price=price}
+-      if j<12 and worth<90 and (price==0 or price<=math.min((opts.redraw or 0)-r.cost,t.jungsu))then
++      local reroll=j<12 and worth<90 and (price==0 or price<=math.min((opts.redraw or 0)-r.cost,t.jungsu))
++      if s.decisions then
++         local act=s.decisions.core(opts,{cards=cards,held=r.before,order=r.order,attempt=j,
++                         price=price,spent=r.cost,essence=t.jungsu})
++         reroll=act.kind=="reroll"
++         if not reroll then
++            local skip=#r.before==8 and worth<=priority(old)or worth==0
++            assert(skip and act.kind=="skip"or not skip and act.pos==top and act.id==best,"Core choice drift")
++         end
++      end
++      if reroll then
+          action("reroll")
+          r.cost=r.cost+price;r.free=r.free+(price==0 and 1 or 0)
+@@ -475,4 +485,9 @@
  end
  local function describe(s,u)
 + if u.isShadowMinion then
@@ -12,20 +28,20 @@ index be049f6..32c349a 100644
 + end
   local row={id=identity(s,u),symbol=u.sym,grade=u.grade,rank=u.rank,level=u.absorbLV,traits={},imprints={},
      owner=A.identity(u),awakened=A.stage(u),chosen=copy((u.awakening or {}).selected or {})}
-@@ -489,4 +494,5 @@ function Journey.roster(s)
+@@ -489,4 +504,5 @@
  end
  local function chooseClass(s,m,opts)
 + if s.promoteChoice then return s.promoteChoice(m)end
   if m.targetRank==2 then
      local first=opts.branch or 1
-@@ -528,5 +534,5 @@ local function choices(s,opts,steps)
+@@ -528,5 +544,5 @@
         for _,u in ipairs(b.rosterUnits)do
            if u.needsClassSelect then wait=true;break end
 -          if A.available(b,u)and not unit then unit=u end
 +          if not u.isShadowMinion and A.available(b,u)and not unit then unit=u end
         end
         if wait then s.tick(1/60)
-@@ -535,5 +541,6 @@ local function choices(s,opts,steps)
+@@ -535,5 +551,6 @@
            local row={kind="awakening",before=describe(s,unit),choices=copy(hand),pos=1,
               blocked=s.env.BattleStartGuard.awakeningWaits(b)}
 -          assert(A.choose(unit,hand[1]),"Failed awakening")
@@ -33,32 +49,110 @@ index be049f6..32c349a 100644
 +          assert(A.choose(unit,hand[row.pos]),"Failed awakening")
            row.after=describe(s,unit)
            steps[#steps+1]=row
+@@ -589,4 +606,10 @@
+  else a.x=130;a.y=220 end
+  local op,slot=request(a,v,opts.imprints)
++ if s.decisions then
++    local key=UIImp.getImprintFromUnit(v).id
++    local action,pos=s.decisions.imprint(a,key,opts.imprints,C.imprint.slots[a.grade])
++    assert(action==op and pos==slot,"Imprint request drift")
++    op,slot=action,pos
++ end
+  row.sealBefore=Journey.seal()
+  local t=resolveVictim(b,a,v,op,slot)
+@@ -654,4 +677,5 @@
+        for j,o in ipairs(m.options)do if o.sym==variant then pos=j;break end end
+     end
++    if s.decisions and type(variant)=="string"then pos=s.decisions.hire(m.options,variant)end
+     rec.choice=pos
+     local card=m.options[pos]
 diff --git a/Lab/98_series.lua b/Lab/98_series.lua
-index 68e2a46..2725bb7 100644
 --- a/Lab/98_series.lua
 +++ b/Lab/98_series.lua
-@@ -223,6 +223,6 @@ function Journey.arm(s,row,w,opts)
+@@ -170,5 +170,7 @@
+       local buy,card
+       local worth=0
++      local offers={}
+       for i,v in ipairs(p._itemOffers)do
++         offers[i]={id=v.id,available=false}
+          if not p._itemShopPurchased[i]then
+             local level=0
+@@ -176,4 +178,5 @@
+             if (level>0 or #p._itemPurchased<t.getItemInventoryCapacity())and level<v.maxLevel then
+                local cost=t.__slotShopDiscountFor(v.prices[level+1])
++               offers[i].cost=cost;offers[i].available=true
+                for n,k in ipairs(items)do
+                   if k==v.id and 100-n>worth and t.jungsu>=(opts.keep or 0)+cost then
+@@ -184,7 +187,13 @@
+          end
+       end
++      local reroll=j<=2 and (p._freeRerollPending or (p._itemRerollCost<=2 and t.jungsu>=5))
++      if s.decisions then
++         local act=s.decisions.shop(opts,{cards=offers,step=j,essence=t.jungsu,free=p._freeRerollPending,
++            price=p._itemRerollCost,hammer=K.isOwned(K.getById("26")),order=t.coreSelectionsMade+1})
++         buy=act.pos;card=act.id;reroll=act.kind=="reroll"
++      end
+       if buy then
+          p.hitTestItemShopSlots=function()return {kind="sell",index=buy}end
+-      elseif j<=2 and (p._freeRerollPending or (p._itemRerollCost<=2 and t.jungsu>=5))then
++      elseif reroll then
+          p.hitTestItemShopSlots=function()return {kind="reroll",index=1},"reroll"end
+       else break end
+@@ -220,9 +229,14 @@
+  local ctx=spinFixture(slot,ui,w,n)
+  ctx.isPaidSpin=env.freeSpinCredits==0
+- if allowed(s,"12")and row.grid:find(target)then
++ local proposal
++ if s.decisions then
++    proposal=s.decisions.arm({n=n,price=row.price,left=env.spinsLeft,credit=env.freeSpinCredits>0,
++              gold=env.coins,grid=row.grid},{target=target,bet=opts.double,ban=opts.banOrder})
++ end
++ if allowed(s,"12")and row.grid:find(target)and (not proposal or proposal.crown)then
     row.crown=K.selectOldCrownSymbol(target,ctx)
   end
 - if allowed(s,"04")then
 -    for _,key in ipairs(ordinary)do
 + if allowed(s,"04")and (not opts.banAt or n>=opts.banAt)then
-+    for _,key in ipairs(opts.banOrder or ordinary)do
++    for _,key in ipairs(proposal and proposal.ban or opts.banOrder or ordinary)do
         if key~=target and row.grid:find(key)and K.selectBanStampSymbol(key,ctx)then
            row.ban=key;break
-@@ -473,4 +473,5 @@ function Journey.spin(s,opts,rec)
+@@ -230,5 +244,6 @@
+     end
+  end
+- if opts.double and n==opts.double and allowed(s,"07")and env.coins>=row.price+200 then
++ if opts.double and n==opts.double and allowed(s,"07")and env.coins>=row.price+200
++      and (not proposal or proposal.double)then
+      row.double=K.setX2Armed(true,ctx)
+  end
+@@ -353,4 +368,9 @@
+                 if rank[card.mercCandidate.grade]>rank[m.options[pos].mercCandidate.grade]then pos=j end
+              end
++             if s.decisions then
++                a.omenCards={}
++                for j,card in ipairs(m.options)do a.omenCards[j]=take(card.mercCandidate,"sym grade")end
++                pos=s.decisions.omen(a.omenCards)
++             end
+              a.omen=pos
+              assert(m.onMercContractSelect(m.options[pos].mercCandidate))
+@@ -387,4 +407,5 @@
+     end
+  end
++ if s.decisions then event.pos=s.decisions.door(event.cards)end
+  local selected=assert(E.chooseDoor(b,event.pos))
+  event.grant=selected.reward
+@@ -473,4 +494,5 @@
   rec.spins[#rec.spins+1]=q
   Journey.arm(s,q,w,opts)
 + if s.armHammer then s.armHammer(s,q,w,opts)end
   q.mirror=K.isOwned(K.getById("08"))
   q.bloodline=K.isOwned(K.getById("15"))
-@@ -506,4 +507,5 @@ function Journey.spin(s,opts,rec)
+@@ -506,4 +528,5 @@
   q.mods=modifierSummary(slot._coreSpinMods)
   q.spore=slot._coreSpinMods.sporeSymbol
 + if q.armedHammer then s.stopHammer(slot,q,opts.target)end
   local function settle(key)
     for i=1,35 do slot:update(.1)end
-@@ -559,8 +561,9 @@ function Journey.battle(s,opts,rec)
+@@ -559,8 +582,9 @@
   rec.fighters={}
   for _,u in ipairs(b.allies)do
 -    if u.rosterIndex and not actors[u.rosterIndex]then
@@ -69,21 +163,21 @@ index 68e2a46..2725bb7 100644
 +       if u.isShadowMinion then d.follower=true end
         rec.fighters[u.rosterIndex]=d
      else
-@@ -585,5 +588,5 @@ function Journey.battle(s,opts,rec)
+@@ -585,5 +609,5 @@
     finish(evt)
   end
 - for tick=1,10800 do
 + for tick=1,opts.battleLimit or 10800 do
      s.tick(1/60)
      if b.gameOver or b.mode~="battle"then rec.ticks=tick;break end
-@@ -600,5 +603,5 @@ function Journey.battle(s,opts,rec)
+@@ -600,5 +624,5 @@
   assert(rec.ticks,"Battle timeout")
  end
 -function Journey.series(data,build,opts)
 +function Journey.series(data,build,opts,driver)
   local s=build(opts)
   local b,env=s.b,s.env
-@@ -611,8 +614,10 @@ function Journey.series(data,build,opts)
+@@ -611,8 +635,10 @@
   data.cores=Journey.owned()
   data.choices=copy(K.favoriteSet())
 + if driver then driver:begin(s,data)end
@@ -94,13 +188,13 @@ index 68e2a46..2725bb7 100644
 +    if driver then driver:open(s,r)end
      r.calls={open=drawCountNow()}
      s.phase="open"
-@@ -628,4 +633,5 @@ function Journey.series(data,build,opts)
+@@ -628,4 +654,5 @@
      -- which a pending Comeback Lever would overlap Bloodline Seal.
      local plan=opts
 +    if driver then plan=driver:plan(s,r,opts)end
      if opts.train=="rotate"then
         plan=copy(opts);plan.target=s.target or opts.target;r.target=plan.target
-@@ -636,25 +642,35 @@ function Journey.series(data,build,opts)
+@@ -636,25 +663,35 @@
      for n=1,plan.draws do
         s.phase="draw"..n
 -       if n==plan.consumeAt then Journey.redeem(s,plan,r)end
@@ -146,7 +240,7 @@ index 68e2a46..2725bb7 100644
 +    end
      r.refresh=Journey.transition(s.up,s.ui,true,w,nil,I.offer)
      r.calls.refresh=drawCountNow()
-@@ -665,4 +681,5 @@ function Journey.series(data,build,opts)
+@@ -665,4 +702,5 @@
      r.sealNext=Journey.seal()
      r.calls.close=drawCountNow()
 +    if driver then driver:finish(s,r,data)end
