@@ -19,6 +19,18 @@ Run `python -B expedition_store.py --progress $dest` against a capture in progre
 
 The update budget for a 100× overall target is `total updates / (battle seconds / 100 − noncombat wall seconds)`. A budget is an estimate of the required performance, not a speed control. The game's duration, number of actors and clock adjustment can change from one wave to the next.
 
+## Try an experimental start from W1
+
+Use `-Study sprint` with one `hammer` or `seek` start, a public label, a horizon through W1000 and an explicit clock. This uses the normal purchases, transfers, spin times, status checks and combat receipts. Only the battle clock changes. The example below requests the normal 3× level on a detached battlefield.
+
+```powershell
+$dest = Join-Path $env:TEMP ("autobound-sprint-" + [guid]::NewGuid().ToString("N"))
+.\Capture.ps1 -Study sprint -RunSpec 'hammer:947:25' -BattleClock 'native:3' -OutDir $dest
+Get-Content -Raw (Join-Path $dest sprint.json)
+```
+
+Read `native_levels_match` and the recorded per-wave clock in `sprint.csv` before interpreting the ratio. Use `get:8` for the upgrade getter experiment or `step:8` to send 8/60 second for each battle update. These interventions need separate measurements. Even a sprint that reaches W1000 is excluded from campaign totals. The ordinary expedition reader checks the winning clock at 0.95/60 second per update on this build. A loss can trigger accelerated cleanup.
+
 ## Compare clock paths in isolation
 
 This experiment uses the [supplied W581 roster](Strategy.md#build-the-five-prism-roster) on map 42, without followers at admission. The 101 bodies, gear and wave jump are intentional. Nothing in this experiment counts toward a continuous clear. Close the game before launching. Use the same requirements as [private expeditions](Expedition.md#make-another-private-capture).

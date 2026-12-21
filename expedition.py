@@ -464,11 +464,21 @@ class Review:
                     comparison=(self.divergence or "matched") if self.ref else None, audit=review)
 
 
+def fixed_clock(row):
+    """On this build wins advance by .95/60 per update. Wipe cleanup can accelerate losses."""
+    require("probe" not in row["timing"], "Exploratory clock in a campaign")
+    if row["event"]["victory"]:
+        expected = row["ticks"] * .95 / 60
+        require(math.isclose(row["event"]["duration"], expected, rel_tol=1e-9, abs_tol=1e-7),
+                f"Battle clock drift on W{row['wave']}")
+
+
 def inspect(folder, *, allow_unresolved=False, quiet=False):
     stage = Path(folder) / "capture"
     mods = stage / "mods"
     files = parse_line((stage / "files.json").read_text(encoding="utf-8"))
-    require(files["study"] == "expedition", "Wrong source")
+    require(files["study"] == "expedition" and "clock" not in files and "Sprint/clock.lua" not in files,
+            "Wrong source")
     require(files["combined.lua"] == digest(mods / "Catalog" / "observe.lua"), "Driver changed")
     meta, results, done = read_lines(mods / "results.jsonl")
     require([meta["name"], results["name"], done["name"]] == ["meta", "expedition", "done"], "Wrong suite")
@@ -495,6 +505,7 @@ def inspect(folder, *, allow_unresolved=False, quiet=False):
             require(value["options"]["battleLimit"] == files["battle_limit"], "Changed battle limit")
             active = Review(index, value, catalog, reference)
         elif kind == "wave":
+            fixed_clock(value)
             active.wave(value)
         elif kind == "first_hit":
             require(active.signal is None and not active.first_hit and value["wave"] == len(active.rows)+1

@@ -20,6 +20,10 @@ INPUTS = (
 )
 
 
+def inputs_for(name):
+    return INPUTS + (("mods/waves.jsonl",) if name == "sprint" else ())
+
+
 def load_capture(folder, name):
     stage = Path(folder) / "capture"
     mods = stage / "mods"
@@ -48,11 +52,12 @@ def load_capture(folder, name):
 def replay(folder, analyze, outputs):
     """Recompute every derived artifact from pinned JSON, catalog and driver bytes."""
     manifest = load(folder / "manifest.json")
-    require(manifest["schema"] == 1 and set(manifest["inputs"]) == set(INPUTS), "Changed raw input list")
+    inputs = inputs_for(manifest["study"])
+    require(manifest["schema"] == 1 and set(manifest["inputs"]) == set(inputs), "Changed raw input list")
     require(set(manifest["outputs"]) == set(outputs), "Changed artifact list")
     with tempfile.TemporaryDirectory() as tmp:
         target = Path(tmp)
-        for rel in INPUTS:
+        for rel in inputs:
             raw, gz = target / "capture" / rel, folder / packed(rel)
             wanted = manifest["inputs"][rel]
             require(digest(gz) == wanted["gzip"], "Changed archive " + rel)
@@ -85,7 +90,7 @@ def archive(folder, analyze, outputs, root=ROOT):
         with tempfile.TemporaryDirectory(dir=root, prefix=".building-") as tmp:
             stage = Path(tmp) / target.name
             inputs = {}
-            for rel in INPUTS:
+            for rel in inputs_for(info["study"]):
                 raw, gz = folder / "capture" / rel, stage / packed(rel)
                 compressed(raw, gz)
                 inputs[rel] = {"sha256": digest(raw), "gzip": digest(gz)}

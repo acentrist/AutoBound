@@ -26,18 +26,20 @@ SUPPLY = {
 }
 
 
+def parse_speed(spec):
+    match = re.fullmatch(r"(get|step|native|profile):([1-9][0-9]{0,2}(?:\.[0-9]{1,6})?)", spec)
+    require(match is not None, "Unknown intervention " + spec)
+    mode, rate = match[1], float(match[2])
+    require(1 <= rate <= 100 and (mode != "profile" or rate == 1), "Invalid speed " + spec)
+    require(mode != "native" or rate in (1, 2, 3), "Button level must be 1, 2 or 3")
+    return mode, rate
+
+
 def schedule(files):
     require(files["study"] == "tempo", "Clock overrides require the isolated tempo suite")
     require(type(files["wave"]) is int and 1 <= files["wave"] <= 1000, "Invalid fixture wave")
     require(1 <= files["battle_limit"] <= 1_000_000, "Invalid tick limit")
-    result = []
-    for spec in files["spec"].split(","):
-        match = re.fullmatch(r"(get|step|native|profile):([1-9][0-9]{0,2}(?:\.[0-9]{1,6})?)", spec)
-        require(match is not None, "Unknown intervention " + spec)
-        mode, rate = match[1], float(match[2])
-        require(1 <= rate <= 100 and (mode != "profile" or rate == 1), "Invalid speed " + spec)
-        require(mode != "native" or rate in (1, 2, 3), "Button level must be 1, 2 or 3")
-        result.append((mode, rate))
+    result = [parse_speed(spec) for spec in files["spec"].split(",")]
     require(result[:2] == [("get", 1), ("get", 1)], "Start with two get:1 controls")
     return result
 

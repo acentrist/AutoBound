@@ -7,7 +7,8 @@ param(
     [string]$OutDir = (Join-Path $PSScriptRoot 'output'),
     [string]$Previous,
     [switch]$WithMechanics,
-    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo')][string]$Study,
+    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo','sprint')][string]$Study,
+    [ValidatePattern('^(?:get|step|native):[0-9]+(?:\.[0-9]+)?$')][string]$BattleClock,
     [ValidatePattern('^(?:(?:get|step|native|profile):[0-9]+(?:\.[0-9]+)?)(?:,(?:get|step|native|profile):[0-9]+(?:\.[0-9]+)?)*$')]
     [string]$TempoSpec = 'get:1,get:1,native:2,native:3,get:3,get:8,step:3,step:8,step:12,profile:1',
     [ValidateRange(1,1000)][int]$TempoWave = 581,
@@ -27,6 +28,11 @@ if ($Study -ne 'tempo' -and ($PSBoundParameters.ContainsKey('TempoSpec') -or $PS
     throw 'Timing experiments require -Study tempo. Expedition clocks are fixed.'
 }
 if ($Study -eq 'tempo' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Tempo uses a supplied fixture, not a run schedule.'}
+if (($Study -eq 'sprint') -ne $PSBoundParameters.ContainsKey('BattleClock')) {
+    throw 'Use -BattleClock only with -Study sprint. A sprint requires an explicit clock.'
+}
+$instrumented = $Study -in 'expedition','sprint'
+$standalone = $instrumented -or $Study -eq 'tempo'
 $collectLab = $WithMechanics -or $Study
 $GameDir=(Resolve-Path -LiteralPath $GameDir).Path
 $gameExe=Join-Path $GameDir 'Slotbound.exe'
@@ -57,7 +63,7 @@ foreach ($name in 'Slotbound.exe','Slotbound.dat','love.dll','lua51.dll') {
     $files[$name]=(Get-FileHash -LiteralPath (Join-Path $GameDir $name) -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 $stage=Join-Path ([IO.Path]::GetTempPath()) ('Slotbound-Catalog-'+[guid]::NewGuid().ToString('N'))
-if ($Study -in 'expedition','tempo') {
+if ($standalone) {
     if (!$PSBoundParameters.ContainsKey('OutDir') -or (Test-Path -LiteralPath $OutDir)) {
         throw 'Use a fresh -OutDir for this capture.'
     }
@@ -72,6 +78,7 @@ if ($Study -in 'expedition','tempo') {
         $files['spec']=$TempoSpec
         $files['wave']=$TempoWave
     } else { $files['spec']=$RunSpec }
+    if ($Study -eq 'sprint') { $files['clock']=$BattleClock }
     $files['battle_limit']=$BattleLimit
 }
 $mods=Join-Path $stage 'mods'
@@ -89,7 +96,7 @@ if ($collectLab) {
     if ($parts[0].Name -ne '00_setup.lua' -or $parts[-1].Name -ne '99_run.lua') {throw 'Incomplete Lab sources'}
     # Keep the Lab byte-identical for earlier replays. Apply expedition hooks
     # only in this new capture, including when OutDir is inside a Git checkout.
-    if ($Study -eq 'expedition') {
+    if ($instrumented) {
         $overlay=Join-Path $stage 'driver'
         $overlayLab=Join-Path $overlay 'Lab'
         [void][IO.Directory]::CreateDirectory($overlayLab)
@@ -118,13 +125,21 @@ if ($collectLab) {
     $marker='pcall(collect)'
     if (($observer.Split($marker,[StringSplitOptions]::None)).Count -ne 2) {throw 'Catalog entry point changed'}
     $sections=foreach ($part in $parts) {
-        if ($Study -eq 'expedition' -and $part.Name -eq '99_run.lua') {
+        if ($instrumented -and $part.Name -eq '99_run.lua') {
             "local Expedition={spec='$RunSpec',battleLimit=$BattleLimit}"
             $expedition=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Expedition') -File -Filter '*.lua' | Sort-Object Name)
             if (!$expedition -or $expedition[-1].Name -ne '99_expedition.lua') {throw 'Incomplete expedition'}
             foreach ($src in $expedition) {
                 $files["Expedition/"+$src.Name]=(Get-FileHash -LiteralPath $src.FullName).Hash.ToLowerInvariant()
                 [IO.File]::ReadAllText($src.FullName)
+            }
+            if ($Study -eq 'sprint') {
+                "local Tempo={clock='$BattleClock'}"
+                foreach ($relative in 'Tempo/00_rates.lua','Tempo/05_native.lua','Sprint/clock.lua') {
+                    $path=Join-Path $PSScriptRoot $relative
+                    $files[$relative]=(Get-FileHash -LiteralPath $path).Hash.ToLowerInvariant()
+                    [IO.File]::ReadAllText($path)
+                }
             }
         } elseif ($Study -eq 'materials' -and $part.Name -eq '99_run.lua') {
             'suites={golden_delivery=assert(suites.golden_delivery),hammer_time=assert(suites.hammer_time)}'
@@ -160,7 +175,7 @@ if ($collectLab) {
 }
 $meta=Join-Path $stage 'files.json'
 $files | ConvertTo-Json | Set-Content -LiteralPath $meta -Encoding utf8
-if ($Study -in 'expedition','tempo') {
+if ($standalone) {
     & $python -B -X utf8 (Join-Path $PSScriptRoot 'expedition_preflight.py') $stage (Join-Path $GameDir 'lua51.dll')
     if ($LASTEXITCODE) {throw 'Capture preflight failed. The game folder has not been changed.'}
 }
@@ -217,7 +232,7 @@ function Save-CatalogReview([string]$Reason) {
     & $python -B -X utf8 (Join-Path $PSScriptRoot 'review.py') --mods $mods --build $build --out $OutDir --reason $Reason
     if ($LASTEXITCODE) {Write-Warning "Could not copy diagnostics. Inspect $stage"}
 }
-if ($Study -in 'expedition','tempo') {
+if ($standalone) {
     if ($failure) {throw $failure}
     & $python -B -X utf8 (Join-Path $PSScriptRoot "$Study.py") $OutDir
     if ($LASTEXITCODE) {throw "Capture check failed. Logs retained in $OutDir"}

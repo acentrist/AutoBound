@@ -6,9 +6,10 @@ function Tempo.timed(s,mode,rate,trial)
    local t={mode=mode,rate=rate,reads=0,privateReads=0,ticks=0,points={}}
    local tick,now,b=s.tick,Tempo.now,s.b
    local last=now()
+   local restore
    local function install(set)
       local up=module("ui.upgrade")
-      if Tempo.observeSpeed then Tempo.observeSpeed(set,b,t)end
+      if Tempo.observeSpeed then restore=Tempo.observeSpeed(set,b,t)end
       local function speed()
          t.reads=t.reads+1
          return mode=="get" and rate or 1
@@ -47,6 +48,9 @@ function Tempo.timed(s,mode,rate,trial)
       assert(t.battle.t==t.ticks,"Unexpected clock path")
       return t
    end
-   return substituted(install,run)
+   local ok,result=pcall(substituted,install,run)
+   if restore then restore()end
+   if not ok then error(result)end
+   return result
 end
 end

@@ -8,8 +8,9 @@ import unittest
 from pathlib import Path
 
 import policy_replay as lua
+import sprint
 import tempo
-from expedition import HERE
+from expedition import HERE, fixed_clock
 
 LIBRARY = Path(os.getenv("AUTOBOUND_LUA", lua.LIBRARY))
 
@@ -81,6 +82,26 @@ class ClockChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "fixture"):
             tempo.validate(r, ("get", 1), 581, 32000)
 
+    def test_sprint_excluded_and_wins_have_a_clock_invariant(self):
+        files = {"study": "sprint", "spec": "hammer:947:1000", "clock": "get:8", "Sprint/clock.lua": "present"}
+        self.assertEqual(sprint.settings(files)[1], ("get", 8))
+        for change in (
+            {"spec": "hammer:947:1001"},
+            {"spec": "seek:1:2,seek:3:3"},
+            {"study": "expedition"},
+            {"clock": "profile:1"},
+        ):
+            with self.assertRaises(ValueError):
+                sprint.settings({**files, **change})
+        r = {"timing": {}, "event": {"duration": 9.5, "victory": True}, "ticks": 600, "wave": 1}
+        fixed_clock(r)
+        with self.assertRaisesRegex(ValueError, "clock drift"):
+            fixed_clock({**r, "ticks": 200})
+        r["event"]["victory"] = False
+        fixed_clock({**r, "ticks": 200})
+        with self.assertRaisesRegex(ValueError, "Exploratory clock"):
+            fixed_clock({**r, "timing": {"probe": {}}})
+
     def test_foes_and_lost_battles_are_distinct(self):
         r = copy.deepcopy(self.base)
         r["battle"]["foes"][0]["maxhp"] *= 2
@@ -98,7 +119,8 @@ class ClockChecks(unittest.TestCase):
 class ClockRuntime(unittest.TestCase):
     def test_native_selector_counts_nested_updates_without_cycling(self):
         with lua.Lua(LIBRARY) as vm:
-            vm.execute("""
+            vm.execute(
+                """
             local Tempo={}
             local api={}
             local Z={battle_speed=api}
@@ -113,7 +135,9 @@ class ClockRuntime(unittest.TestCase):
             function api.level(b)return b._battleSpeed or 1 end
             function api.multiplier(b)return api.level(b)end
             function api.steps(b,dt)return api.level(b),dt end
-            """ + (HERE / "Tempo/05_native.lua").read_text(encoding="utf-8") + """
+            """
+                + (HERE / "Tempo/05_native.lua").read_text(encoding="utf-8")
+                + """
             local trial={mode="native",rate=3}
             local b={mode="battle"}
             function b:update(dt)
@@ -126,12 +150,15 @@ class ClockRuntime(unittest.TestCase):
                for i=1,n do self:update(sub)end
                self._speedSubStep=nil
             end
-            Tempo.observeSpeed(function(obj,k,v)obj[k]=v end,b,trial)
+            local restore=Tempo.observeSpeed(function(obj,k,v)obj[k]=v end,b,trial)
             b:update(1/60)
             local s=trial.speed
             assert(s.previous==1 and s.selected==3 and s.outer==1 and s.inner==3)
             assert(s.steps==1 and s.multiplier==3 and s.firstSteps[2]==1/60)
-            """)
+            restore()
+            assert(not b._battleSpeed and api.level(b)==1)
+            """
+            )
 
     def test_only_rescale_battle_and_restore_both_getters(self):
         src = (HERE / "Lab/61_damage_order.lua").read_text(encoding="utf-8")

@@ -24,7 +24,7 @@ local function selectLevel(b,api,rate,fields)
          local old=rawget(b,key)
          rawset(b,key,rate)
          local ok,read=pcall(api.level,b)
-         if ok and read==rate then return key end
+         if ok and read==rate then return key,old end
          rawset(b,key,old)
       end
    end
@@ -34,6 +34,7 @@ function Tempo.observeSpeed(set,b,t)
    local api=assert(Z.battle_speed)
    local v={levelReads=0,steps=0,multiplier=0,outer=0,inner=0,sub=0}
    local update,level,steps,mul=b.update,api.level,api.steps,api.multiplier
+   local ownUpdate,prior=rawget(b,"update")
    t.speed=v
    v.fields=keys(api)
    local function numbers(...)
@@ -74,7 +75,9 @@ function Tempo.observeSpeed(set,b,t)
       if obj==b and b.mode=="battle"then
          if not v.selection then
             v.previous=level(b)
-            v.selection=t.mode=="native"and selectLevel(b,api,t.rate,v.fields)or "unchanged"
+            if t.mode=="native"then
+               v.selection,prior=selectLevel(b,api,t.rate,v.fields)
+            else v.selection="unchanged"end
             v.selected=level(b)
          end
          if b._speedSubStep then
@@ -86,5 +89,11 @@ function Tempo.observeSpeed(set,b,t)
       end
       return update(obj,dt,...)
    end)
+   return function()
+      rawset(b,"update",ownUpdate)
+      for _,key in ipairs(v.fields)do
+         if v.selection==key then rawset(b,key,prior)end
+      end
+   end
 end
 end

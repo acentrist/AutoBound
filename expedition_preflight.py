@@ -13,7 +13,7 @@ SUPPORTED = frozenset(("verify","focus","bridge","harvest","guard","relay","bast
 
 
 def validate(files, plan):
-    require(files["study"] == "expedition", "Not an expedition")
+    require(files["study"] == "expedition" and "clock" not in files, "Not a fixed-clock expedition")
     for start in files["spec"].split(","):
         policy,label,wave = start.split(":")
         require(policy in SUPPORTED, "Unknown policy " + policy)
@@ -33,6 +33,10 @@ def check(stage, library):
     if files["study"] == "tempo":
         from tempo import schedule
         count = len(schedule(files))
+    elif files["study"] == "sprint":
+        from sprint import settings
+        settings(files)
+        count = 1
     else:
         count = validate(files,load(HERE / "evaluation.json"))
     catalog_for(files)

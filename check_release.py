@@ -13,6 +13,9 @@ import campaign_report as campaign
 from expedition import HERE, digest, require
 import expedition_store as store
 import policy_replay
+import private_study
+import sprint
+import tempo
 
 HISTORICAL = {"test_database.OfflineIndex", "test_mechanics.Evidence"}
 REQUIRED = ("campaigns.json", "Results.md", "attempts.csv", "milestones.csv", "longest.csv", "formation.json")
@@ -81,7 +84,14 @@ def audit(root, library=None):
             outputs[name] = digest(copy / name)
     totals.update({k:data[k] for k in ("waves","starts","clears","perfect","unresolved")})
     require(not library or totals["eligible_waves"] == decisions["waves"], "Missed a policy replay")
+    experiments = []
+    for module in (tempo, sprint):
+        for folder in sorted((root.parent / "experiments").glob(module.__name__ + "-*-*")):
+            extra = private_study.replay(folder, module.analyze, module.OUTPUTS)
+            require(extra["build"] == data["build"], "Different experiment build")
+            experiments.append(dict(study=extra["study"], stream=extra["stream"]))
     return dict(build=data["build"], totals=dict(totals), selected=data["selected"], outputs=outputs,
+                experiments=experiments,
                 lua=digest(library) if library else None, decisions=dict(decisions), archives=reports)
 
 
@@ -104,6 +114,8 @@ def main():
     result = audit(args.root, library)
     result["tests"] = test_result
     print("Verified archives", result["totals"])
+    if result["experiments"]:
+        print("Separate experiments", len(result["experiments"]))
     if result["decisions"]:
         print("Decisions checked in LuaJIT", result["decisions"])
     require(not args.require_perfect or result["totals"]["perfect"], "No flawless W1000 completion")

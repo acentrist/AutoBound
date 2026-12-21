@@ -7,7 +7,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from expedition import HERE, Review, catalog_for, digest, inspect, parse_line, read_lines, require
+from expedition import HERE, Review, catalog_for, digest, fixed_clock, inspect, parse_line, read_lines, require
 
 # Never include a loader, save, executable, Steam log or crash report.
 INPUTS = ("files.json", "mods/results.jsonl", "mods/Catalog/observe.lua",
@@ -63,6 +63,7 @@ def progress(folder):
     """Read the flushed prefix, without certifying a clear before the final envelope exists."""
     stage = Path(folder) / "capture"
     files = load(stage / "files.json")
+    require(files["study"] in ("expedition", "sprint"), "Missing wave study")
     catalog = catalog_for(files)
     active, prev = None, None
     last_at = 0
@@ -78,6 +79,8 @@ def progress(folder):
         elif kind == "first_hit":
             active.signal = v
         elif kind == "wave":
+            if files["study"] == "expedition":
+                fixed_clock(v)
             active.wave(v)
             last_at = event["at"]
         elif kind == "end":
@@ -92,6 +95,9 @@ def progress(folder):
             raise ValueError("Unknown record " + kind)
     if active:
         rows.append(summary(active, "prefix",last_at))
+    if files["study"] == "sprint":
+        for row in rows:
+            row.update(experimental=True, clock=files["clock"], eligible_for_clear=False)
     return rows
 
 
