@@ -48,7 +48,8 @@ class Scene(unittest.TestCase):
         events = list(read_lines(root / "watch.jsonl"))
         result = load(root / "result.json")
         self.assertNotEqual(result["reason"], "blocked", (result, events[-4:]))
-        return receipts.verify(events, result, options)
+        self.waves = []
+        return receipts.verify(events, result, options, self.waves)
 
     def test_full_flow_and_second_wave(self):
         report = self.session(False)
@@ -56,6 +57,9 @@ class Scene(unittest.TestCase):
         self.assertEqual(report["waves"], 2)
         self.assertEqual((report["observed_wins"], report["observed_losses"], report["without_result"]), (1, 0, 1))
         self.assertEqual(report["last_3x"], 2)
+        self.assertEqual([r["result"] for r in self.waves], ["win", "unknown"])
+        self.assertEqual([r["purchases"] for r in self.waves], [0, 1])
+        self.assertTrue(all(r["native_3x"] and r["spins"] == r["paid"] == 1 for r in self.waves))
         actions = report["transactions"]
         self.assertEqual(actions["shop_buy"], 1)
         self.assertEqual(actions["spin"], 2)
@@ -66,3 +70,4 @@ class Scene(unittest.TestCase):
         r = self.session(True)
         self.assertEqual(r["reason"], "inspected")
         self.assertEqual(r["actions"], 0)
+        self.assertFalse(self.waves)

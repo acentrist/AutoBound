@@ -1,10 +1,30 @@
 """Positive and negative transaction controls without a running game."""
 import unittest
 
+from autobound.watch import lineup
 from autobound.watch.input_checks import ManualCores, Replacement, confirm, settlement
 
 
 class Receipts(unittest.TestCase):
+    def test_formation_on_expiry_and_free_unit(self):
+        units = [dict(id=7, boss=True, tier="boss", follower=True, leaves=80),
+                 dict(id=9, owner="W09", traits=[dict(id="32")], level=250, imprints=[]),
+                 dict(id=4, follower=True),
+                 dict(id=2, owner="A09", level=32, traits=[dict(id="14"), dict(id="32")],
+                      imprints=[dict(id="overlord", level=3)]),
+                 dict(id=3, symbol="A", grade="advanced", level=20, traits=[],
+                      imprints=[dict(id="blind", level=4), dict(id="earthquake", level=1)])]
+        info = dict(units=5, roster=units, paid=3, wave=80, gold=20, essence=2)
+        values = dict(phantom=250, seraph=32, dual=1, followers=1, overlord=3, paid=3)
+        receipt = dict(ids=[9, 4, 2, 3], fighters=3, lineup=values)
+        self.assertEqual(lineup.inspect(info, receipt)["followers"], 1)
+        with self.assertRaisesRegex(ValueError, "identities"):
+            lineup.inspect(info, dict(receipt, ids=[9, 2, 4, 3]))
+        with self.assertRaisesRegex(ValueError, "slot"):
+            lineup.inspect(dict(info, paid=4), receipt)
+        with self.assertRaisesRegex(ValueError, "Wrong observed formation"):
+            lineup.inspect(info, dict(receipt, lineup=dict(values, dual=2)))
+
     def test_formation_envelope(self):
         desired = dict(id=32, role="seraph", x=362, y=209)
         goal = dict(desired, x=360, y=199, nominal=desired)

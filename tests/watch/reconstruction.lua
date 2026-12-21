@@ -106,7 +106,7 @@ function compareAdmission(test)
       b.rosterUnits[i]=u
       b.allies[i]={rosterIndex=i,sym=u.isShadowMinion and "ENEMY_"..u.kind or u.sym,alive=true}
    end
-   local ids,paid=W.admission(view.units)
+   local ids,paid,entered=W.admission(view.units)
    same(ids,receipt.entryIds,"admission")
    local expected=0
    for _,u in ipairs(view.units)do if not u.follower then expected=expected+1 end end
@@ -118,7 +118,8 @@ function compareAdmission(test)
       b.rosterUnits[1]=b.rosterUnits[2]
       assert(not pcall(W.admission,view.units),"Invalid unit accepted")
    end
-   return W.json({retired=#view.units-#ids,matched=W.json(roles)==W.json(r.roles),count=#roles})
+   return W.json({retired=#view.units-#ids,matched=W.json(roles)==W.json(r.roles),count=#roles,
+                  lineup=W.lineup(entered),fighters=#paid})
 end
 function verifyRetirement()
    local guest={id=1,follower=true,boss=true,kind="Grimwolf Orc",tier="boss",leaves=80}

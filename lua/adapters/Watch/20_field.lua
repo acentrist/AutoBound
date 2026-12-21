@@ -138,6 +138,24 @@ function W.admission(units)
       local actor=assert(live[u.id],"Missing admitted fighter")
       if not u.follower then paid[#paid+1]=actor end
    end
-   return ids,paid
+   return ids,paid,entered
+end
+function W.lineup(entered)
+   local data={phantom=0,seraph=0,overlord=0,followers=0,dual=0,paid=0}
+   for _,u in ipairs(entered)do
+      data.paid=data.paid+T.cost(u)
+      if u.follower then data.followers=data.followers+1
+      elseif u.owner=="W09"then data.phantom=math.max(data.phantom,u.level)
+      elseif u.owner=="A09"then
+         if u.level>data.seraph then
+            data.seraph=u.level
+            data.overlord=T.mark(u,"overlord")
+         end
+      elseif u.symbol=="A"and (u.grade=="advanced"or u.grade=="rare")
+          and T.mark(u,"blind")>0 and T.mark(u,"earthquake")>0 then
+         data.dual=data.dual+1
+      end
+   end
+   return data
 end
 end

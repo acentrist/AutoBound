@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import Counter
 
 from autobound.core.records import digest, load, read_lines, require
+from autobound.watch import lineup
 from autobound.watch.assemble import BUILD, MOD
 from autobound.watch.input_checks import ManualCores, Replacement, confirm, number, settlement
 
@@ -32,8 +33,10 @@ def emitted(gesture):
     yield "mousereleased", [x, y, b, False, 1]
 
 
-def verify(events, result, options):
+def verify(events, result, options, waves=None):
     counts = Counter()
+    actions_this_wave = Counter()
+    deployed = {}
     replacement = Replacement()
     manual = ManualCores()
     started = guarded = done = False
@@ -100,6 +103,7 @@ def verify(events, result, options):
                         and not merge and not stone, "Unexpected battle")
                 battle = receipt["wave"]
                 fighters = receipt["fighters"]
+                deployed = lineup.inspect(info, receipt)
             elif name == "door":
                 require(closed == 30 + 10 * info["depth"] and last_door != closed, "Unexpected door wave")
                 last_door = closed
@@ -127,6 +131,8 @@ def verify(events, result, options):
                 require(merge == info, "Intake differs from preview")
                 merge = None
             counts[name] += 1
+            if started:
+                actions_this_wave[name] += 1
             actions += 1
             pending = None
         elif kind == "start":
@@ -162,6 +168,9 @@ def verify(events, result, options):
             expected = "defeat" if terminal else "damage" if dropped or x["shield"] else "no base loss"
             require(x["outcome"] == expected, "Unexpected outcome")
             damage += int(dropped or x["shield"])
+            if waves is not None:
+                waves.append(lineup.close(deployed, x, speed, actions_this_wave))
+            actions_this_wave.clear()
             dropped = False
             minimum = min(minimum, x["hp"])
             closed = battle
@@ -199,10 +208,10 @@ def verify(events, result, options):
                 detail=result.get("detail"))
 
 
-def audit(folder):
+def audit(folder, waves=None):
     mods = folder / "mods"
     manifest = load(folder / "manifest.json")
     require(manifest["mode"] == "watch" and manifest["schema"] == 1
             and manifest["program"] == digest(mods / MOD / "watch.lua")
             and manifest["patch"] == digest(mods / MOD / "lovely.toml"), "Watch source changed")
-    return verify(read_lines(mods / "watch.jsonl"), load(mods / "result.json"), manifest["options"])
+    return verify(read_lines(mods / "watch.jsonl"), load(mods / "result.json"), manifest["options"], waves)

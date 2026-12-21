@@ -35,15 +35,20 @@ local function admit()
    local p=W.button(ui,"_battleStartRect _startBattleButtonRect")or W.button(b,"battleStartRect")
    if not p then return W.wait("battle start button")end
    local shield=not not b._earlyBaseShieldUsed
-   W.click("battle",p,{wave=W.wave,units=#v.units,paid=v.used,gear=v.gear,cores=W.inventory()},function()
+   local offer={wave=W.wave,units=#v.units,paid=v.used,gear=v.gear,cores=W.inventory(),
+                roster=v.units,gold=coins,essence=jungsu}
+   W.click("battle",p,offer,function()
       if b.mode~="battle"then return end
       assert(b.wave.id==W.wave,"Battle number changed")
       W.inBattle=W.wave
       W.startedBattle=W.time()
       W.shield=shield
-      local ids
-      ids,W.paid=W.admission(v.units)
-      return {wave=b.wave.id,hp=b.baseHP,ids=ids,fighters=#W.paid}
+      local ids,entered
+      ids,W.paid,entered=W.admission(v.units)
+      local line=W.lineup(entered)
+      W.line=("slots %d/%d | Phantom %d | Seraph %d | Overlord %d | followers %d | dual archers %d"):format(
+         line.paid,W.limit,line.phantom,line.seraph,line.overlord,line.followers,line.dual)
+      return {wave=b.wave.id,hp=b.baseHP,ids=ids,fighters=#W.paid,lineup=line}
    end,function()return b.mode=="spin"and not W.spinning()and #b.rosterUnits==#v.units end,15)
 end
 local function settle()
@@ -71,6 +76,7 @@ local function settle()
    W.notice=nil
    W.closed=W.wave;W.inBattle=nil;W.turn=nil;W.paid=nil;W.dropped=false
    W.status((result and (result.victory and "won"or "lost")or "finished").." - "..outcome,true)
+   W.line=nil
    if terminal then W.finish("defeat");return end
    if W.waves>0 and W.closed>=W.waves then W.finish("horizon");return end
    W.wave=W.closed+1

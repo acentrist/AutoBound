@@ -55,8 +55,8 @@ function W.status(task,force)
    W.task=task
    if not force and W.recent and now<W.recent+2 then return end
    W.recent=now
-   W.file("progress.txt",("W%d | HP %s | %s | %d actions | %ds"):format(
-        W.wave,tostring(W.hp or "-"),task,W.accepted,now))
+   W.file("progress.txt",("W%d | HP %s | %s | %d actions | %ds%s"):format(
+        W.wave,tostring(W.hp or "-"),task,W.accepted,now,W.line and " | "..W.line or ""))
 end
 function W.finish(reason,message)
    if W.done then return end

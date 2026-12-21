@@ -9,7 +9,7 @@ from pathlib import Path
 
 from autobound.policy.policy_replay import LIBRARY, Lua
 from autobound.policy.roster_index import lua_value
-from autobound.watch import assemble
+from autobound.watch import assemble, lineup
 from autobound.workspace import OUTPUT
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
@@ -64,6 +64,11 @@ class Reconstruction(unittest.TestCase):
                         swaps.append((data["wave"], out["old"], out["removed"]))
                 else:
                     out = v.read_json("compareAdmission", payload)
+                    observation = payload["request"]["input"]
+                    info = dict(wave=observation["wave"], roster=observation["units"], units=out["count"],
+                                paid=observation["used"], gold=observation["gold"], essence=0)
+                    got = dict(ids=payload["receipt"]["entryIds"], fighters=out["fighters"], lineup=out["lineup"])
+                    lineup.inspect(info, got)
                     counts["battle"] += 1
                     counts["positions"] += out["count"]
                     counts["retired"] += out["retired"]

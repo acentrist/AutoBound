@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from autobound.core.records import require, write
+from autobound.core.records import require, write, write_csv
 from autobound.watch.assemble import DEFAULT_GAME, assemble
 from autobound.watch.receipts import audit
 
@@ -23,8 +23,11 @@ def main():
         print(f"Verified build {info['options']['build']} and compiled the input driver.")
     else:
         require(not (args.inspect or args.trace or args.waves), "Launch settings do not apply to replay")
-        report = audit(args.verify)
+        waves = []
+        report = audit(args.verify, waves)
         write(args.verify / "session.json", report)
+        if waves:
+            write_csv(args.verify / "waves.csv", waves)
         print(json.dumps(report, ensure_ascii=True, indent=2))
         if report["reason"] == "blocked":
             raise SystemExit(2)
