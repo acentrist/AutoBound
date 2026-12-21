@@ -197,6 +197,18 @@ def render(data, best):
                          x["got_hammer"],x["seraph"],x["prism_d"],x["eligible"],x["recruiting"],x["majority_gate"],
                          x["last"],x["clears"],x["perfect"]] for x in data["cohorts"]]))
     lines.extend(["", "## Retain or absorb", ""])
+    if best["previews"]:
+        lines.extend(["The first eligible setup and later gatekeepers show the immediate trade. "
+                      "Only the W signature can advance Majesty by one. When Majesty is capped, conversion adds "
+                      "eight levels. Growth is the relative change in Seraph’s level multiplier for attack. "
+                      "It excludes lost attacks, targeting, effective attack speed and the potential extra archer. "
+                      "A forecast never counts as an actual absorption.", ""])
+        lines.extend(table(["Wave","Phantom LV","Seraph LV","Majesty","Freed slots","Added LV",
+                            "Attack growth","Result"],
+                           [[x["wave"],x["victim_level"],x["receiver_level"],f"{x['majesty']} → {x['updated']}",
+                             x["freed"],x["gain"],f"{x['attack']:.2%}",
+                             "Applied" if x["transferred"] else "Forecast"] for x in best["previews"]]))
+        lines.append("")
     if data["comparisons"]:
         lines.extend(table(["Draw label","Actions","History","First difference","Decision wave","Keep repeated"],
                            [[x["label"]," / ".join(x["policy"]),x["status"],x.get("first_difference"),x.get("wave"),

@@ -7,8 +7,10 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from expedition import arr, crest, encounter, parse_line, require, slot_count
+from expedition import arr, catalog_for, crest, encounter, parse_line, require, slot_count
+from expedition_ledger import slots
 from expedition_store import load, packed, verify_inputs
+import rules
 
 
 def signature(value):
@@ -31,6 +33,25 @@ def eligible(units):
         return False
     m = crest(a, "majesty")
     return m > 0 and m + 1 >= crest(h, "majesty")
+
+
+def transfer_preview(units, grades):
+    """Immediate, individual level effect only. This makes no assumption about the next battle."""
+    if not eligible(units):
+        return None
+    a, h = fighter(units, "A09"), fighter(units, "W09")
+    held = h["imprints"]
+    m = crest(a, "majesty")
+    require(h["grade"] == a["grade"] == "prism" and grades["majesty"] == "prism",
+            "Unsupported handoff grades")
+    extra = next((int(x["value"]) for x in h["traits"] if x["id"] == "12"), 0)
+    gain = rules.absorb_gain(h["level"], [x["level"] for x in held], extra,
+                             h["grade"] if m == 5 else None, held_grades=[grades[x["id"]] for x in held])
+    before = rules.growth(a["level"]-1)
+    after = rules.growth(a["level"]-1+gain)
+    return dict(victim=h["id"], receiver=a["id"], victim_level=h["level"], receiver_level=a["level"],
+                gain=gain, freed=slots(h), majesty=m, updated=min(5,m+1),
+                attack=after["atk"]/before["atk"]-1, rate=after["aspd"]/before["aspd"]-1)
 
 
 def fingerprint(row, fork=False):
@@ -174,7 +195,7 @@ def block(rows):
 class PathAudit:
     """Accumulate small summaries. Raw waves stay in the original compressed log."""
 
-    def __init__(self, archive, report, index, begin):
+    def __init__(self, archive, report, index, begin, grades):
         self.id = archive + "/" + str(index)
         self.run = report["runs"][index-1]
         self.program = report["program"]
@@ -184,6 +205,7 @@ class PathAudit:
         self.root = signature(dict(build=report["build"], profile={k: v for k, v in begin.items() if k != "config"},
                                    label=self.cfg["label"], waves=self.cfg["waves"]))
         self.rows, self.trace = [], [self.root]
+        self.grades, self.previews = grades, []
         self.fork = None
         self.breakpoint = None
         self.owner = None
@@ -204,7 +226,15 @@ class PathAudit:
             require(fighter(r["field"], "A09").get("id") == self.owner, "Lost the designated successor")
         if self.arm:
             self.trace.append(fingerprint(r))
-        self.rows.append(metrics(r))
+        row = metrics(r)
+        if row["eligible"]:
+            raw = r.get("transition", {}).get("roster", r["field"])
+            preview = transfer_preview(raw, self.grades)
+            if row["decision"] and self.arm == "absorb":
+                require(row["level_gain"] == preview["gain"], "Transfer level change disagrees with preview")
+            if not self.previews or row["encounter"] == "gatekeeper" or row["decision"]:
+                self.previews.append(dict(wave=w, transferred=bool(row["level_gain"]), **preview))
+        self.rows.append(row)
 
     def summary(self):
         require(len(self.rows) == self.run["waves"], "Missing waves")
@@ -220,7 +250,8 @@ class PathAudit:
                     all_won=self.run["all_waves_won"], elapsed=self.run["elapsed"],
                     write=self.run.get("writeTime"), first=first, totals=block(self.rows),
                     after_recruit=block(self.rows[first["recruit"]-1:]) if first.get("recruit") else None,
-                    gates=gates, blocks=[block(self.rows[i:i+50]) for i in range(0,len(self.rows),50)],
+                    gates=gates, previews=self.previews,
+                    blocks=[block(self.rows[i:i+50]) for i in range(0,len(self.rows),50)],
                     bottlenecks={k:next(r["wave"] for r in self.rows if r["blockage"]==k)
                                  for k in sorted({r["blockage"] for r in self.rows if r["blockage"]})})
 
@@ -253,19 +284,22 @@ def attempts(archive):
     meta = load(archive / "manifest.json")
     verify_inputs(archive, meta)
     report = load(archive / "report.json")
+    with gzip.open(archive / packed("files.json"), "rt", encoding="utf-8") as f:
+        signatures = catalog_for(parse_line(f.read()))["signature_queries"]
+    grades = {tag: g for series in signatures.values() for g, tag in series.items()}
     active = None
     with gzip.open(archive / packed("mods/waves.jsonl"), "rt", encoding="utf-8") as stream:
         for line in stream:
             require(line.endswith("\n"), "Incomplete record")
             event = parse_line(line)
             if event["kind"] == "begin":
-                active = PathAudit(archive.name, report, event["run"], event["value"])
+                active = PathAudit(archive.name, report, event["run"], event["value"], grades)
             elif event["kind"] == "wave":
                 active.append(event["value"])
             elif event["kind"] == "end":
                 if active is None:
                     require("error" in event["value"], "Missing begin")
-                    active = PathAudit(archive.name, report, event["run"], {})
+                    active = PathAudit(archive.name, report, event["run"], {}, grades)
                 yield active
                 active = None
         require(active is None, "Unresolved stream")

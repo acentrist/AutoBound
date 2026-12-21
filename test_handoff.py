@@ -49,6 +49,23 @@ class Transition(unittest.TestCase):
         a["imprints"] = [dict(id="majesty", level=5)]
         self.assertFalse(handoff.eligible([hero, a]))
 
+    def test_preview_does_not_transfer_five_imprints(self):
+        h,a = eligible_pair()
+        h["grade"] = a["grade"] = "prism"
+        grades = {"majesty":"prism"}
+        h["traits"] = [{"id":"12","value":"+2"}, {"id":"32"}]
+        p = handoff.transfer_preview([h,a], grades)
+        self.assertEqual((p["majesty"],p["updated"],p["freed"]), (4,5,2))
+        self.assertEqual(p["gain"], 1+737//3+5+4+2)
+        self.assertAlmostEqual(p["attack"], p["gain"]/(3000+228))
+        a["imprints"][0]["level"] = 5
+        h["traits"].append({"id":"14"})
+        capped = handoff.transfer_preview([h,a], grades)
+        self.assertEqual(capped["gain"]-p["gain"], 8)
+        self.assertEqual((capped["updated"],capped["freed"]), (5,0))
+        self.assertIsNone(handoff.transfer_preview([h], grades))
+        self.assertEqual(len(a["imprints"]), 2)
+
     def test_current_decision_does_not_enter_the_key(self):
         keep, take = paired_row("keep"), paired_row("absorb")
         handoff.verify_fork(keep, "keep")
