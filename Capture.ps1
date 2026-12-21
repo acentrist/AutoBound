@@ -7,7 +7,10 @@ param(
     [string]$OutDir = (Join-Path $PSScriptRoot 'output'),
     [string]$Previous,
     [switch]$WithMechanics,
-    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition')][string]$Study,
+    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo')][string]$Study,
+    [ValidatePattern('^(?:(?:get|step|profile):[0-9]+(?:\.[0-9]+)?)(?:,(?:get|step|profile):[0-9]+(?:\.[0-9]+)?)*$')]
+    [string]$TempoSpec = 'get:1,get:1,get:2,get:3,get:8,step:3,step:8,step:12,profile:1',
+    [ValidateRange(1,1000)][int]$TempoWave = 581,
     [ValidatePattern('^[a-z][a-z0-9]*:[0-9]{1,9}:[0-9]{1,4}(,[a-z][a-z0-9]*:[0-9]{1,9}:[0-9]{1,4})*$')]
     [string]$RunSpec = 'focus:137:90',
     [ValidateRange(1,1000000)][int]$BattleLimit = 108000,
@@ -20,6 +23,10 @@ param(
 $ErrorActionPreference='Stop'
 if ($Study -and $WithMechanics) {throw 'Choose either -Study or -WithMechanics'}
 if ($PreviousStudy -and !$Study) {throw 'Use -Study with -PreviousStudy'}
+if ($Study -ne 'tempo' -and ($PSBoundParameters.ContainsKey('TempoSpec') -or $PSBoundParameters.ContainsKey('TempoWave'))) {
+    throw 'Timing experiments require -Study tempo. Expedition clocks are fixed.'
+}
+if ($Study -eq 'tempo' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Tempo uses a supplied fixture, not a run schedule.'}
 $collectLab = $WithMechanics -or $Study
 $GameDir=(Resolve-Path -LiteralPath $GameDir).Path
 $gameExe=Join-Path $GameDir 'Slotbound.exe'
@@ -50,18 +57,21 @@ foreach ($name in 'Slotbound.exe','Slotbound.dat','love.dll','lua51.dll') {
     $files[$name]=(Get-FileHash -LiteralPath (Join-Path $GameDir $name) -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 $stage=Join-Path ([IO.Path]::GetTempPath()) ('Slotbound-Catalog-'+[guid]::NewGuid().ToString('N'))
-if ($Study -eq 'expedition') {
+if ($Study -in 'expedition','tempo') {
     if (!$PSBoundParameters.ContainsKey('OutDir') -or (Test-Path -LiteralPath $OutDir)) {
-        throw 'Use a fresh -OutDir for the expedition.'
+        throw 'Use a fresh -OutDir for this capture.'
     }
-    if ($PreviousStudy -or $Previous) {throw 'Compare expedition traces offline.'}
+    if ($PreviousStudy -or $Previous) {throw 'Compare the traces offline.'}
     $OutDir=[System.IO.Path]::GetFullPath($OutDir, (Get-Location).Path)
     $stage=Join-Path $OutDir 'capture'
     $revision=git -C $PSScriptRoot rev-parse --verify HEAD 2>$null
     $files['revision']=if ($LASTEXITCODE) {'unversioned'} else {$revision}
     $files['study']=$Study
     $files['build']=$build
-    $files['spec']=$RunSpec
+    if ($Study -eq 'tempo') {
+        $files['spec']=$TempoSpec
+        $files['wave']=$TempoWave
+    } else { $files['spec']=$RunSpec }
     $files['battle_limit']=$BattleLimit
 }
 $mods=Join-Path $stage 'mods'
@@ -121,7 +131,8 @@ if ($collectLab) {
         } elseif ($Study -and $part.Name -eq '99_run.lua') {
             $common=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Strategy') -File -Filter '*.lua' | Sort-Object Name)
             if (!$common -or $common[0].Name -ne '00_setup.lua') {throw 'Missing strategy setup'}
-            $folder=@{openings='Opening'; tactics='Tactics'; gatekeeper='Gatekeeper'; upgrades='Upgrades'}[$Study]
+            $folder=@{openings='Opening'; tactics='Tactics'; gatekeeper='Gatekeeper'; upgrades='Upgrades'; tempo='Tempo'}[$Study]
+            if ($Study -eq 'tempo') { "local Tempo={spec='$TempoSpec',wave=$TempoWave,limit=$BattleLimit}" }
             $extra=@()
             if ($folder) {
                 $extra=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot $folder) -File -Filter '*.lua' | Sort-Object Name)
@@ -149,9 +160,9 @@ if ($collectLab) {
 }
 $meta=Join-Path $stage 'files.json'
 $files | ConvertTo-Json | Set-Content -LiteralPath $meta -Encoding utf8
-if ($Study -eq 'expedition') {
+if ($Study -in 'expedition','tempo') {
     & $python -B -X utf8 (Join-Path $PSScriptRoot 'expedition_preflight.py') $stage (Join-Path $GameDir 'lua51.dll')
-    if ($LASTEXITCODE) {throw 'Expedition preflight failed. The game folder has not been changed.'}
+    if ($LASTEXITCODE) {throw 'Capture preflight failed. The game folder has not been changed.'}
 }
 if ($AssembleOnly) {return}
 if (!$LovelyZip) {
@@ -206,10 +217,10 @@ function Save-CatalogReview([string]$Reason) {
     & $python -B -X utf8 (Join-Path $PSScriptRoot 'review.py') --mods $mods --build $build --out $OutDir --reason $Reason
     if ($LASTEXITCODE) {Write-Warning "Could not copy diagnostics. Inspect $stage"}
 }
-if ($Study -eq 'expedition') {
+if ($Study -in 'expedition','tempo') {
     if ($failure) {throw $failure}
-    & $python -B -X utf8 (Join-Path $PSScriptRoot 'expedition.py') $OutDir
-    if ($LASTEXITCODE) {throw "Expedition check failed. Logs retained in $OutDir"}
+    & $python -B -X utf8 (Join-Path $PSScriptRoot "$Study.py") $OutDir
+    if ($LASTEXITCODE) {throw "Capture check failed. Logs retained in $OutDir"}
     return
 }
 if ($failure) {

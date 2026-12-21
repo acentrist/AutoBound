@@ -30,7 +30,11 @@ def validate(files, plan):
 
 def check(stage, library):
     files = load(stage / "files.json")
-    count = validate(files,load(HERE / "evaluation.json"))
+    if files["study"] == "tempo":
+        from tempo import schedule
+        count = len(schedule(files))
+    else:
+        count = validate(files,load(HERE / "evaluation.json"))
     catalog_for(files)
     source = stage / "mods/Catalog/observe.lua"
     require(digest(source) == files["combined.lua"], "Collector changed")
@@ -40,7 +44,7 @@ def check(stage, library):
     # The validator compiles only. No game modules or entry points are executed.
     with Lua(library) as runtime:
         runtime.status(runtime.dll.luaL_loadbuffer(runtime.state,code,len(code),b"@observe.lua"))
-    print(f"Verified build {files['build']} and collector syntax for {count} scheduled starts.")
+    print(f"Verified build {files['build']} and {files['study']} syntax for {count} trials.")
 
 
 if __name__ == "__main__":

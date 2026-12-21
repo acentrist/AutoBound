@@ -1,0 +1,139 @@
+"""Regression checks against a supplied W581 and the standalone clock adapter."""
+
+import copy
+import gzip
+import json
+import os
+import unittest
+from pathlib import Path
+
+import policy_replay as lua
+import tempo
+from expedition import HERE
+
+LIBRARY = Path(os.getenv("AUTOBOUND_LUA", lua.LIBRARY))
+
+
+class ClockChecks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        path = next((HERE / "output/stage1-27477013").glob("tactics-*/raw/results.jsonl.gz"))
+        with gzip.open(path, "rt", encoding="utf-8") as stream:
+            data = next(x["data"] for x in map(json.loads, stream) if x["name"] == "spread")
+        # Substitute only instrumentation fields missing from this earlier trial.
+        q = dict(data["stages"][0], seed=217, randomCalls=1234)
+        start = dict(
+            roster=[x["final"] for x in data["units"]],
+            seed=217,
+            **{k: data[k] for k in ("map", "gear", "supply", "held")},
+        )
+        cls.base = {
+            "start": start,
+            "mode": "get",
+            "rate": 1,
+            "reads": 0,
+            "privateReads": 0,
+            "battle": q,
+            "ticks": q["t"],
+            "points": [{"tick": 1, "clock": 0.95 / 60, "memoryKB": 1234}],
+            "wall": 30,
+        }
+
+    def test_schedule(self):
+        files = {
+            "study": "tempo",
+            "spec": "get:1,get:1,get:3,step:7.5,profile:1",
+            "wave": 581,
+            "battle_limit": 30000,
+        }
+        self.assertEqual(tempo.schedule(files)[3], ("step", 7.5))
+        for spec in (
+            "get:1",
+            "step:1,get:1",
+            "get:1,get:1,profile:3",
+            "get:1,get:1,get:101",
+            "get:1,get:1,step:nan",
+            "get:1,get:1,step:1e2",
+            "get:1,get:1,step:00",
+        ):
+            with self.assertRaises(ValueError):
+                tempo.schedule(dict(files, spec=spec))
+        with self.assertRaises(ValueError):
+            tempo.schedule(dict(files, study="expedition"))
+
+    def test_inputs_and_observations(self):
+        r = copy.deepcopy(self.base)
+        tempo.validate(r, ("get", 1), 581, 32000)
+        r["wall"] /= 2
+        r["points"][0]["memoryKB"] *= 2
+        result = tempo.describe(2, r, self.base)
+        self.assertTrue(result["identical_observations"])
+        self.assertEqual(result["same_result_wall_gain"], 2)
+        self.assertAlmostEqual(result["effective_dt"], 0.95 / 60)
+        r["battle"]["randomCalls"] += 1
+        self.assertFalse(tempo.events_match(r, self.base))
+        self.assertTrue(tempo.describe(2, r, self.base)["same_result"])
+        r["start"]["roster"][0]["traits"] = []
+        self.assertIsNone(tempo.describe(2, r, self.base)["same_result_wall_gain"])
+        r["start"]["roster"][1]["imprints"][0]["level"] -= 1
+        with self.assertRaisesRegex(ValueError, "fixture"):
+            tempo.validate(r, ("get", 1), 581, 32000)
+
+    def test_foes_and_lost_battles_are_distinct(self):
+        r = copy.deepcopy(self.base)
+        r["battle"]["foes"][0]["maxhp"] *= 2
+        self.assertFalse(tempo.describe(2, r, self.base)["same_foes"])
+        r = copy.deepcopy(self.base)
+        r["battle"]["result"]["victory"] = False
+        self.assertIsNone(tempo.describe(2, r, self.base)["same_result_wall_gain"])
+        r["battle"].pop("result")
+        self.assertIsNone(tempo.describe(2, r, self.base)["victory"])
+        with self.assertRaisesRegex(ValueError, "timing"):
+            tempo.validate(r, ("get", 1), 581, 20)
+
+
+@unittest.skipUnless(LIBRARY.is_file(), "Set AUTOBOUND_LUA to the matching lua51.dll")
+class ClockRuntime(unittest.TestCase):
+    def test_only_rescale_battle_and_restore_both_getters(self):
+        src = (HERE / "Lab/61_damage_order.lua").read_text(encoding="utf-8")
+        guard = src[src.index("local function substituted") : src.index("local function argLabel")]
+        clock = (HERE / "Tempo/00_rates.lua").read_text(encoding="utf-8")
+        with lua.Lua(LIBRARY) as vm:
+            vm.execute(
+                guard
+                + """
+            local love={timer={getTime=os.clock}}
+            local Tempo={}
+            local function drawCountNow()return 0 end
+            local function initial()return 1 end
+            local up={getBattleSpeedMultiplier=initial}
+            local function module()return up end
+            """
+                + clock
+                + """
+            local seen={}
+            local function tick(dt)seen[#seen+1]=dt end
+            local s={tick=tick,b={allies={},enemies={}},up={getBattleSpeedMultiplier=initial}}
+            local function restored()
+               assert(s.tick==tick and up.getBattleSpeedMultiplier==initial and s.up.getBattleSpeedMultiplier==initial)
+            end
+            local function fight()
+               s.b.mode="spin";s.tick(1/60)
+               s.b.mode="battle";s.tick(1/60)
+               return {t=1,m=up.getBattleSpeedMultiplier(),private=s.up.getBattleSpeedMultiplier()}
+            end
+            local a=Tempo.timed(s,"step",8,fight)
+            assert(seen[1]==1/60 and seen[2]==8/60 and a.ticks==1 and a.battle.m==1 and a.battle.private==1)
+            restored()
+            local b=Tempo.timed(s,"get",3,fight)
+            assert(seen[3]==1/60 and seen[4]==1/60 and b.battle.m==3 and b.battle.private==3)
+            assert(b.reads==1 and b.privateReads==1)
+            restored()
+            assert(not pcall(Tempo.timed,s,"get",2,function() error("cancelled")end))
+            restored()
+            """
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
