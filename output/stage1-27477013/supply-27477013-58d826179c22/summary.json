@@ -1,0 +1,532 @@
+{
+  "exact_demand": {
+    "A_advanced": {
+      "maximum": 7,
+      "median": 2.0,
+      "need": 42,
+      "paths_meeting": 0
+    },
+    "A_prism": {
+      "maximum": 0,
+      "median": 0.0,
+      "need": 1,
+      "paths_meeting": 0
+    },
+    "D_normal": {
+      "maximum": 12,
+      "median": 3.0,
+      "need": 5,
+      "paths_meeting": 22
+    },
+    "D_prism": {
+      "maximum": 0,
+      "median": 0.0,
+      "need": 3,
+      "paths_meeting": 0
+    },
+    "D_rare": {
+      "maximum": 1,
+      "median": 0.0,
+      "need": 5,
+      "paths_meeting": 0
+    },
+    "H_normal": {
+      "maximum": 28,
+      "median": 3.0,
+      "need": 33,
+      "paths_meeting": 0
+    },
+    "M_normal": {
+      "maximum": 84,
+      "median": 5.0,
+      "need": 4,
+      "paths_meeting": 39
+    },
+    "W_legendary": {
+      "maximum": 8,
+      "median": 0.0,
+      "need": 7,
+      "paths_meeting": 5
+    },
+    "W_prism": {
+      "maximum": 9,
+      "median": 0.0,
+      "need": 1,
+      "paths_meeting": 5
+    }
+  },
+  "first_difference": {
+    "137": {
+      "first_different_step": 1,
+      "focused": {
+        "level_after": 37,
+        "level_before": 33,
+        "recipient": 4,
+        "victim": 19
+      },
+      "same_open": true,
+      "same_spin_records": true,
+      "split": {
+        "level_after": 2,
+        "level_before": 1,
+        "recipient": 10,
+        "victim": 19
+      },
+      "wave": 9
+    },
+    "563": {
+      "first_different_step": 6,
+      "focused": {
+        "level_after": 34,
+        "level_before": 32,
+        "recipient": 2,
+        "victim": 21
+      },
+      "same_open": true,
+      "same_spin_records": true,
+      "split": {
+        "level_after": 2,
+        "level_before": 1,
+        "recipient": 14,
+        "victim": 21
+      },
+      "wave": 7
+    }
+  },
+  "highest_observed_donor_level": 56,
+  "horizon": 90,
+  "last_focus_leader_if_absorbed": {
+    "focus/137": {
+      "body_id": 36,
+      "from_imprints": 24,
+      "from_level": 513,
+      "level": 1541,
+      "lunchbox": 0,
+      "owner": "W09",
+      "projected_gain": 538,
+      "signature": "majesty"
+    },
+    "focus/563": {
+      "body_id": 38,
+      "from_imprints": 29,
+      "from_level": 534,
+      "level": 1603,
+      "lunchbox": 0,
+      "owner": "W09",
+      "projected_gain": 564,
+      "signature": "majesty"
+    }
+  },
+  "limit": "Better allocation cannot add a missing body to a fixed stream. Altered play changes the stream.",
+  "meeting_combined_requirements": {
+    "all_101": 0,
+    "blind5_quake1_pairs": 2,
+    "five_prisms": 0,
+    "one_elf_with_both": 17
+  },
+  "normal_options": {
+    "focus/137": {
+      "A": [
+        25,
+        30,
+        32,
+        40,
+        49,
+        55,
+        58,
+        59,
+        62,
+        64,
+        73,
+        87,
+        89
+      ],
+      "D": [
+        27
+      ]
+    },
+    "focus/563": {
+      "A": [
+        47,
+        50,
+        51,
+        60,
+        77,
+        87,
+        88,
+        90
+      ],
+      "D": [
+        84
+      ]
+    }
+  },
+  "policy_count": 32,
+  "prism_symbols": {
+    "M": 1,
+    "S": 2,
+    "W": 27
+  },
+  "scope": "Stage 1, map 44, full research, observed receipts before consumption. Shared labels. Controls excluded.",
+  "screen": "The visible grid, free space, actual W reserve, W X2 payment and planned off-target ban identify possible branch points. No retargeted outcome is observed.",
+  "seed_labels": [
+    137,
+    563
+  ],
+  "six_archer_budget": {
+    "focus/137": {
+      "all_six_by": 85,
+      "cost": {
+        "A_advanced": 4,
+        "A_rare": 3,
+        "W_advanced": 45,
+        "W_legendary": 6,
+        "W_normal": 7
+      },
+      "excluded_ids": [
+        7,
+        9,
+        11,
+        12,
+        15,
+        19,
+        20,
+        22,
+        23,
+        27,
+        41,
+        44,
+        45,
+        48,
+        51,
+        58,
+        62,
+        64,
+        70,
+        87,
+        93,
+        105,
+        106,
+        110,
+        112,
+        117,
+        122,
+        138,
+        149,
+        165,
+        174,
+        181,
+        193,
+        214,
+        221,
+        224,
+        229,
+        233,
+        239,
+        255,
+        262,
+        275,
+        286,
+        295,
+        299,
+        307,
+        317,
+        327,
+        332,
+        334,
+        338,
+        355,
+        365,
+        369,
+        374,
+        384,
+        388,
+        393,
+        407,
+        411,
+        416,
+        435,
+        439,
+        445,
+        461,
+        465,
+        478,
+        488,
+        501,
+        509,
+        513,
+        524,
+        536,
+        538,
+        553,
+        568,
+        571,
+        577,
+        584,
+        593,
+        606,
+        611,
+        629,
+        631,
+        640,
+        648,
+        661,
+        667
+      ],
+      "input_count": 65,
+      "paid_slots_with_carry_and_one_reserve": 8,
+      "ready_count": 6,
+      "recipients": [
+        {
+          "bash": 5,
+          "blind": 1,
+          "earthquake": 1,
+          "goal": 18,
+          "grade": "rare",
+          "id": 50,
+          "level": 24,
+          "ready": 43,
+          "wave": 16
+        },
+        {
+          "bash": 5,
+          "blind": 0,
+          "earthquake": 1,
+          "goal": 14,
+          "grade": "advanced",
+          "id": 102,
+          "level": 17,
+          "ready": 54,
+          "wave": 24
+        },
+        {
+          "bash": 5,
+          "blind": 0,
+          "earthquake": 1,
+          "goal": 14,
+          "grade": "advanced",
+          "id": 284,
+          "level": 20,
+          "ready": 64,
+          "wave": 44
+        },
+        {
+          "bash": 5,
+          "blind": 0,
+          "earthquake": 1,
+          "goal": 14,
+          "grade": "advanced",
+          "id": 309,
+          "level": 15,
+          "ready": 66,
+          "wave": 48
+        },
+        {
+          "bash": 5,
+          "blind": 0,
+          "earthquake": 1,
+          "goal": 18,
+          "grade": "rare",
+          "id": 311,
+          "level": 20,
+          "ready": 70,
+          "wave": 48
+        },
+        {
+          "bash": 5,
+          "blind": 0,
+          "earthquake": 1,
+          "goal": 18,
+          "grade": "rare",
+          "id": 378,
+          "level": 20,
+          "ready": 85,
+          "wave": 57
+        }
+      ],
+      "reserved_excluded": {
+        "advanced": 13,
+        "normal": 73,
+        "rare": 2
+      }
+    },
+    "focus/563": {
+      "all_six_by": 75,
+      "cost": {
+        "A_advanced": 6,
+        "A_rare": 1,
+        "W_advanced": 40,
+        "W_legendary": 6,
+        "W_normal": 7
+      },
+      "excluded_ids": [
+        1,
+        4,
+        7,
+        9,
+        14,
+        16,
+        17,
+        18,
+        23,
+        28,
+        34,
+        48,
+        57,
+        67,
+        72,
+        74,
+        86,
+        89,
+        95,
+        96,
+        101,
+        107,
+        112,
+        119,
+        128,
+        134,
+        139,
+        147,
+        155,
+        160,
+        168,
+        178,
+        179,
+        195,
+        208,
+        214,
+        219,
+        255,
+        277,
+        282,
+        287,
+        295,
+        318,
+        332,
+        347,
+        360,
+        364,
+        365,
+        370,
+        386,
+        390,
+        399,
+        412,
+        429,
+        433,
+        440,
+        446,
+        454,
+        487,
+        494,
+        510,
+        514,
+        524,
+        535,
+        542,
+        554,
+        574,
+        576,
+        597,
+        601,
+        605,
+        612,
+        624,
+        630,
+        636,
+        659,
+        667,
+        670,
+        677,
+        681,
+        687
+      ],
+      "input_count": 60,
+      "paid_slots_with_carry_and_one_reserve": 8,
+      "ready_count": 6,
+      "recipients": [
+        {
+          "bash": 5,
+          "blind": 1,
+          "earthquake": 1,
+          "goal": 18,
+          "grade": "rare",
+          "id": 45,
+          "level": 20,
+          "ready": 45,
+          "wave": 15
+        },
+        {
+          "bash": 5,
+          "blind": 0,
+          "earthquake": 1,
+          "goal": 14,
+          "grade": "advanced",
+          "id": 81,
+          "level": 15,
+          "ready": 43,
+          "wave": 21
+        },
+        {
+          "bash": 5,
+          "blind": 0,
+          "earthquake": 1,
+          "goal": 14,
+          "grade": "advanced",
+          "id": 105,
+          "level": 15,
+          "ready": 54,
+          "wave": 28
+        },
+        {
+          "bash": 5,
+          "blind": 0,
+          "earthquake": 1,
+          "goal": 14,
+          "grade": "advanced",
+          "id": 248,
+          "level": 15,
+          "ready": 57,
+          "wave": 46
+        },
+        {
+          "bash": 5,
+          "blind": 0,
+          "earthquake": 1,
+          "goal": 14,
+          "grade": "advanced",
+          "id": 288,
+          "level": 16,
+          "ready": 75,
+          "wave": 49
+        },
+        {
+          "bash": 5,
+          "blind": 0,
+          "earthquake": 1,
+          "goal": 14,
+          "grade": "advanced",
+          "id": 350,
+          "level": 16,
+          "ready": 75,
+          "wave": 54
+        }
+      ],
+      "reserved_excluded": {
+        "advanced": 10,
+        "legendary": 1,
+        "normal": 67,
+        "rare": 3
+      }
+    }
+  },
+  "spins": 6333,
+  "starts": 64,
+  "surviving_at_horizon": [
+    "focus/137",
+    "focus/563"
+  ],
+  "unique_within_path": 9781,
+  "waves": 2106
+}

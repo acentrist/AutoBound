@@ -1,0 +1,27 @@
+{
+  "checks": 838763,
+  "examples": [],
+  "failed": 0,
+  "failures": {},
+  "totals": {
+    "development": 102782,
+    "intake_value": 67284,
+    "market_cycle": 15406,
+    "run_board": 44744,
+    "run_calls": 23246,
+    "run_cash": 80592,
+    "run_design": 859,
+    "run_door": 919,
+    "run_hand": 10808,
+    "run_map": 12725,
+    "run_plan": 27889,
+    "run_rates": 1211,
+    "run_roster": 94144,
+    "run_shop": 53938,
+    "run_spin": 201278,
+    "run_stone": 4560,
+    "run_trace": 21661,
+    "run_window": 15359,
+    "seal_run": 59358
+  }
+}

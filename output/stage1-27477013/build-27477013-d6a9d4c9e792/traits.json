@@ -1,0 +1,943 @@
+{
+  "01": {
+    "description_en": "{atk.png} +6~10%",
+    "effect": "{atk.png} +6~10%",
+    "icon": "src/sprites/icons/randomoption/01attackup.png",
+    "id": "01",
+    "name": "전투 본능",
+    "name_en": "Battle Instinct",
+    "rarity": "common",
+    "source": "Spawn",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+6%"
+      },
+      {
+        "chance": 0.25,
+        "value": "+7%"
+      },
+      {
+        "chance": 0.18,
+        "value": "+8%"
+      },
+      {
+        "chance": 0.12,
+        "value": "+9%"
+      },
+      {
+        "chance": 0.05,
+        "value": "+10%"
+      }
+    ]
+  },
+  "02": {
+    "description_en": "{hp.png} +8~12%",
+    "effect": "{hp.png} +8~12%",
+    "icon": "src/sprites/icons/randomoption/02hpup.png",
+    "id": "02",
+    "name": "생존 본능",
+    "name_en": "Survival Instinct",
+    "rarity": "common",
+    "source": "Spawn",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+8%"
+      },
+      {
+        "chance": 0.25,
+        "value": "+9%"
+      },
+      {
+        "chance": 0.18,
+        "value": "+10%"
+      },
+      {
+        "chance": 0.12,
+        "value": "+11%"
+      },
+      {
+        "chance": 0.05,
+        "value": "+12%"
+      }
+    ]
+  },
+  "03": {
+    "description_en": "{aspd.png} +4~8%",
+    "effect": "{aspd.png} +4~8%",
+    "icon": "src/sprites/icons/randomoption/03aspdup.png",
+    "id": "03",
+    "name": "반사 신경",
+    "name_en": "Reflexes",
+    "rarity": "common",
+    "source": "Spawn",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+4%"
+      },
+      {
+        "chance": 0.25,
+        "value": "+5%"
+      },
+      {
+        "chance": 0.18,
+        "value": "+6%"
+      },
+      {
+        "chance": 0.12,
+        "value": "+7%"
+      },
+      {
+        "chance": 0.05,
+        "value": "+8%"
+      }
+    ]
+  },
+  "04": {
+    "description_en": "First attack {atk.png} +60~120%",
+    "effect": "첫 공격 피해 {atk.png} +60~120%",
+    "icon": "src/sprites/icons/randomoption/04firsthit.png",
+    "id": "04",
+    "name": "개시 일격",
+    "name_en": "Opening Strike",
+    "rarity": "common",
+    "source": "Both",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+60%"
+      },
+      {
+        "chance": 0.25,
+        "value": "+75%"
+      },
+      {
+        "chance": 0.18,
+        "value": "+90%"
+      },
+      {
+        "chance": 0.12,
+        "value": "+105%"
+      },
+      {
+        "chance": 0.05,
+        "value": "+120%"
+      }
+    ]
+  },
+  "05": {
+    "description_en": "Damage to the last remaining enemy: {atk.png} +12~24%",
+    "effect": "마지막 적 피해 {atk.png} +12~24%",
+    "icon": "src/sprites/icons/randomoption/05lasthit.png",
+    "id": "05",
+    "name": "마무리 일격",
+    "name_en": "Finishing Blow",
+    "rarity": "common",
+    "source": "Both",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+12%"
+      },
+      {
+        "chance": 0.25,
+        "value": "+15%"
+      },
+      {
+        "chance": 0.18,
+        "value": "+18%"
+      },
+      {
+        "chance": 0.12,
+        "value": "+21%"
+      },
+      {
+        "chance": 0.05,
+        "value": "+24%"
+      }
+    ]
+  },
+  "06": {
+    "description_en": "On kill: {aspd.png} +15~35% for 5s",
+    "effect": "적 처치 시 5초간 {aspd.png} +15~35%",
+    "icon": "src/sprites/icons/randomoption/06killhaste.png",
+    "id": "06",
+    "name": "처치 가속",
+    "name_en": "Kill Haste",
+    "rarity": "rare",
+    "source": "Both",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+15%"
+      },
+      {
+        "chance": 0.25,
+        "value": "+20%"
+      },
+      {
+        "chance": 0.18,
+        "value": "+25%"
+      },
+      {
+        "chance": 0.12,
+        "value": "+30%"
+      },
+      {
+        "chance": 0.05,
+        "value": "+35%"
+      }
+    ]
+  },
+  "07": {
+    "description_en": "On death: survive once for 1s at 1 {hp.png}",
+    "effect": "사망시 {hp.png} 1로 한번 1초간 생존",
+    "icon": "src/sprites/icons/randomoption/07survive.png",
+    "id": "07",
+    "name": "불굴",
+    "name_en": "Undying",
+    "rarity": "common",
+    "source": "Both",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 1,
+        "value": "1회"
+      }
+    ]
+  },
+  "08": {
+    "description_en": "{atk.png} +18~32% / Damage Taken +10~18%",
+    "effect": "{atk.png} +18~32% / 받는 피해 +10~18%",
+    "icon": "src/sprites/icons/randomoption/08berserk.png",
+    "id": "08",
+    "name": "광기",
+    "name_en": "Frenzy",
+    "rarity": "rare",
+    "source": "Both",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "dmgTaken": "+10%",
+        "value": "+18%"
+      },
+      {
+        "chance": 0.25,
+        "dmgTaken": "+12%",
+        "value": "+22%"
+      },
+      {
+        "chance": 0.18,
+        "dmgTaken": "+14%",
+        "value": "+26%"
+      },
+      {
+        "chance": 0.12,
+        "dmgTaken": "+16%",
+        "value": "+29%"
+      },
+      {
+        "chance": 0.05,
+        "dmgTaken": "+18%",
+        "value": "+32%"
+      }
+    ]
+  },
+  "09": {
+    "description_en": "Missing HP grants up to {atk.png} +25~45%",
+    "effect": "잃은 HP 비례 {atk.png} 최대 +25~45%",
+    "icon": "src/sprites/icons/randomoption/09bloodrage.png",
+    "id": "09",
+    "name": "피의 사투",
+    "name_en": "Blood Feud",
+    "rarity": "rare",
+    "source": "Both",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+25%"
+      },
+      {
+        "chance": 0.25,
+        "value": "+30%"
+      },
+      {
+        "chance": 0.18,
+        "value": "+35%"
+      },
+      {
+        "chance": 0.12,
+        "value": "+40%"
+      },
+      {
+        "chance": 0.05,
+        "value": "+45%"
+      }
+    ]
+  },
+  "10": {
+    "description_en": "Every 2s after battle starts: {atk.png} +3~7% (max 5 stacks)",
+    "effect": "전투 시작 후 2초마다 {atk.png} +3~7% (최대 5중첩)",
+    "icon": "src/sprites/icons/randomoption/10battlefervor.png",
+    "id": "10",
+    "name": "전투 고조",
+    "name_en": "Battle Fervor",
+    "rarity": "rare",
+    "source": "Both",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+3%"
+      },
+      {
+        "chance": 0.25,
+        "value": "+4%"
+      },
+      {
+        "chance": 0.18,
+        "value": "+5%"
+      },
+      {
+        "chance": 0.12,
+        "value": "+6%"
+      },
+      {
+        "chance": 0.05,
+        "value": "+7%"
+      }
+    ]
+  },
+  "11": {
+    "description_en": "{atk.png} +4~8% per fallen ally",
+    "effect": "쓰러진 아군 1명당 {atk.png} +4~8%",
+    "icon": "src/sprites/icons/randomoption/11allydeath.png",
+    "id": "11",
+    "initiallyUnlocked": false,
+    "name": "혈전",
+    "name_en": "Bloodbath",
+    "rarity": "rare",
+    "source": "Both",
+    "unlock_node": "unlock_trait_11",
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+4%"
+      },
+      {
+        "chance": 0.25,
+        "value": "+5%"
+      },
+      {
+        "chance": 0.18,
+        "value": "+6%"
+      },
+      {
+        "chance": 0.12,
+        "value": "+7%"
+      },
+      {
+        "chance": 0.05,
+        "value": "+8%"
+      }
+    ]
+  },
+  "12": {
+    "description_en": "When this unit is absorbed: Absorb LV +1~5",
+    "effect": "흡수될 시 흡수 LV +1~5",
+    "icon": "src/sprites/icons/randomoption/12concentrate.png",
+    "id": "12",
+    "name": "도시락",
+    "name_en": "Lunchbox",
+    "permittedGrades": {
+      "advanced": true,
+      "normal": true,
+      "rare": true
+    },
+    "rarity": "common",
+    "source": "Spawn",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+1"
+      },
+      {
+        "chance": 0.25,
+        "value": "+2"
+      },
+      {
+        "chance": 0.18,
+        "value": "+3"
+      },
+      {
+        "chance": 0.12,
+        "value": "+4"
+      },
+      {
+        "chance": 0.05,
+        "value": "+5"
+      }
+    ]
+  },
+  "13": {
+    "description_en": "When this unit is absorbed: {essence.png} +1~5",
+    "effect": "흡수될 시 {essence.png} +1~5",
+    "icon": "src/sprites/icons/randomoption/13jungsu.png",
+    "id": "13",
+    "name": "황금알",
+    "name_en": "Golden Egg",
+    "permittedGrades": {
+      "advanced": true,
+      "normal": true,
+      "rare": true
+    },
+    "rarity": "common",
+    "source": "Spawn",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+1"
+      },
+      {
+        "chance": 0.25,
+        "value": "+2"
+      },
+      {
+        "chance": 0.18,
+        "value": "+3"
+      },
+      {
+        "chance": 0.12,
+        "value": "+4"
+      },
+      {
+        "chance": 0.05,
+        "value": "+5"
+      }
+    ]
+  },
+  "14": {
+    "description_en": "This unit does not count toward the maximum unit capacity.",
+    "effect": "최대 유닛수에 해당 유닛 미적용",
+    "icon": "src/sprites/icons/randomoption/14slotsplus.png",
+    "id": "14",
+    "incompatibleWith": "32",
+    "initiallyUnlocked": false,
+    "name": "통솔력",
+    "name_en": "Concentration",
+    "rarity": "legend",
+    "source": "Promotion",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 1,
+        "value": "적용"
+      }
+    ]
+  },
+  "15": {
+    "description_en": "Above 50% HP: {atk.png} +20%. At 50% HP or below: Damage Taken -20%",
+    "effect": "HP 50% 초과: {atk.png} +20%, HP 50% 이하: 받는 피해 -20%",
+    "icon": "src/sprites/icons/randomoption/15combatshift.png",
+    "id": "15",
+    "name": "공수 전환",
+    "name_en": "Combat Shift",
+    "rarity": "legend",
+    "source": "Promotion",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 1,
+        "damageReduction": "-20%",
+        "value": "+20%"
+      }
+    ]
+  },
+  "16": {
+    "description_en": "On kill, restore 4~8% of max {hp.png}. Up to 3 times per battle",
+    "effect": "적 처치 시 최대 {hp.png}의 4~8% 회복. 전투당 최대 3회",
+    "icon": "src/sprites/icons/randomoption/16victoryfeast.png",
+    "id": "16",
+    "name": "처치 회복",
+    "name_en": "Kill Recovery",
+    "rarity": "rare",
+    "source": "Both",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "4%"
+      },
+      {
+        "chance": 0.25,
+        "value": "5%"
+      },
+      {
+        "chance": 0.18,
+        "value": "6%"
+      },
+      {
+        "chance": 0.12,
+        "value": "7%"
+      },
+      {
+        "chance": 0.05,
+        "value": "8%"
+      }
+    ]
+  },
+  "17": {
+    "description_en": "If there are no other allies of the same class: {atk.png} +8~16%, damage taken -3~7%",
+    "effect": "같은 계열의 다른 아군이 없으면 {atk.png} +8~16%, 받는 피해 -3~7%",
+    "icon": "src/sprites/icons/randomoption/17lonewolf.png",
+    "id": "17",
+    "name": "독보적",
+    "name_en": "Lone Wolf",
+    "rarity": "rare",
+    "source": "Promotion",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "damageReduction": "-3%",
+        "value": "+8%"
+      },
+      {
+        "chance": 0.25,
+        "damageReduction": "-4%",
+        "value": "+10%"
+      },
+      {
+        "chance": 0.18,
+        "damageReduction": "-5%",
+        "value": "+12%"
+      },
+      {
+        "chance": 0.12,
+        "damageReduction": "-6%",
+        "value": "+14%"
+      },
+      {
+        "chance": 0.05,
+        "damageReduction": "-7%",
+        "value": "+16%"
+      }
+    ]
+  },
+  "18": {
+    "description_en": "When this unit is absorbed: {gold.png} +50~250",
+    "effect": "흡수될 시 {gold.png} +50~250",
+    "icon": "src/sprites/icons/randomoption/18gold.png",
+    "id": "18",
+    "name": "비상금",
+    "name_en": "Growth Acceleration",
+    "permittedGrades": {
+      "advanced": true,
+      "normal": true,
+      "rare": true
+    },
+    "rarity": "common",
+    "source": "Spawn",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+50"
+      },
+      {
+        "chance": 0.25,
+        "value": "+75"
+      },
+      {
+        "chance": 0.18,
+        "value": "+100"
+      },
+      {
+        "chance": 0.12,
+        "value": "+150"
+      },
+      {
+        "chance": 0.05,
+        "value": "+250"
+      }
+    ]
+  },
+  "19": {
+    "description_en": "Prioritize enemies near the base and deal {atk.png} +15~35% damage to that enemy",
+    "effect": "기지 근처의 적을 우선 공격하고, 해당 적에게 주는 피해 {atk.png} +15~35%",
+    "icon": "src/sprites/icons/randomoption/19baseguardian.png",
+    "id": "19",
+    "name": "기지 수호자",
+    "name_en": "Base Guardian",
+    "rarity": "rare",
+    "source": "Promotion",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+15%"
+      },
+      {
+        "chance": 0.25,
+        "value": "+20%"
+      },
+      {
+        "chance": 0.18,
+        "value": "+25%"
+      },
+      {
+        "chance": 0.12,
+        "value": "+30%"
+      },
+      {
+        "chance": 0.05,
+        "value": "+35%"
+      }
+    ]
+  },
+  "20": {
+    "description_en": "{atk.png} +30~50% in Judgment Wave",
+    "effect": "심판 웨이브 전투시 {atk.png} +30~50%",
+    "icon": "src/sprites/icons/randomoption/20judgementprep.png",
+    "id": "20",
+    "name": "결전의 날",
+    "name_en": "Rear Guard",
+    "rarity": "legend",
+    "source": "Both",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+30%"
+      },
+      {
+        "chance": 0.25,
+        "value": "+35%"
+      },
+      {
+        "chance": 0.18,
+        "value": "+40%"
+      },
+      {
+        "chance": 0.12,
+        "value": "+45%"
+      },
+      {
+        "chance": 0.05,
+        "value": "+50%"
+      }
+    ]
+  },
+  "21": {
+    "description_en": "{atk.png} +30~50% in Boss Wave",
+    "effect": "보스 웨이브 전투시 {atk.png} +30~50%",
+    "icon": "src/sprites/icons/randomoption/21bossprep.png",
+    "id": "21",
+    "name": "보스 슬레이어",
+    "name_en": "Solitude",
+    "rarity": "legend",
+    "source": "Both",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+30%"
+      },
+      {
+        "chance": 0.25,
+        "value": "+35%"
+      },
+      {
+        "chance": 0.18,
+        "value": "+40%"
+      },
+      {
+        "chance": 0.12,
+        "value": "+45%"
+      },
+      {
+        "chance": 0.05,
+        "value": "+50%"
+      }
+    ]
+  },
+  "22": {
+    "description_en": "Active skill cooldown -8~16%",
+    "effect": "액티브 스킬 쿨타임 -8~16%",
+    "icon": "src/sprites/icons/randomoption/22skillmastery.png",
+    "id": "22",
+    "name": "기술 가속",
+    "name_en": "Skill Acceleration",
+    "rarity": "rare",
+    "requiresActiveSkill": true,
+    "source": "Promotion",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "-8%"
+      },
+      {
+        "chance": 0.25,
+        "value": "-10%"
+      },
+      {
+        "chance": 0.18,
+        "value": "-12%"
+      },
+      {
+        "chance": 0.12,
+        "value": "-14%"
+      },
+      {
+        "chance": 0.05,
+        "value": "-16%"
+      }
+    ]
+  },
+  "23": {
+    "description_en": "Every 2 nudges or blasts that create a new winning line grant {atk.png} +1%.",
+    "effect": "넛지나 폭파로 새 당첨선을 2회 만들 때마다 {atk.png} +1%.",
+    "icon": "src/sprites/icons/randomoption/23calculatedluck.png",
+    "id": "23",
+    "initiallyUnlocked": false,
+    "name": "노림수",
+    "name_en": "Calculated Luck",
+    "rarity": "rare",
+    "source": "Spawn",
+    "unlock_node": "unlock_trait_23",
+    "variants": [
+      {
+        "chance": 1,
+        "value": "+1%"
+      }
+    ]
+  },
+  "24": {
+    "description_en": "Every 10 enemies killed: basic attack damage +1%.",
+    "effect": "적을 10명 처치할 때마다 기본 공격 피해 +1%.",
+    "icon": "src/sprites/icons/randomoption/24combatexperience.png",
+    "id": "24",
+    "name": "전투 경험",
+    "name_en": "Combat Experience",
+    "rarity": "common",
+    "requiresBasicAttack": true,
+    "source": "Spawn",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 1
+      }
+    ]
+  },
+  "25": {
+    "description_en": "Basic attacks prioritize the attackable enemy with the lowest current {hp.png}.",
+    "effect": "기본 공격 시, 공격 가능한 적 중 현재 {hp.png}이 가장 적은 적을 우선 공격합니다.",
+    "icon": "src/sprites/icons/randomoption/25predatoryinstinct.png",
+    "id": "25",
+    "initiallyUnlocked": false,
+    "name": "사냥 본능",
+    "name_en": "Predatory Instinct",
+    "rarity": "rare",
+    "requiresBasicAttack": true,
+    "source": "Both",
+    "unlock_node": "unlock_trait_25",
+    "variants": [
+      {
+        "chance": 1
+      }
+    ]
+  },
+  "26": {
+    "description_en": "Receives the effects of every class's basic training manuals you own, regardless of its own class.",
+    "effect": "자신의 계열과 관계없이 모든 계열의 기본 훈련서 효과를 받습니다.",
+    "icon": "src/sprites/icons/randomoption/26versatile.png",
+    "id": "26",
+    "initiallyUnlocked": false,
+    "name": "다재다능",
+    "name_en": "Versatile",
+    "rarity": "legend",
+    "source": "Promotion",
+    "unlock_node": "unlock_trait_26",
+    "variants": [
+      {
+        "chance": 1
+      }
+    ]
+  },
+  "27": {
+    "description_en": "Basic attack damage +15~35% against debuffed enemies.",
+    "effect": "디버프 상태인 적에게 기본 공격 피해 +15~35%.",
+    "icon": "src/sprites/icons/randomoption/27opportunitystrikes.png",
+    "id": "27",
+    "name": "기회 포착",
+    "name_en": "Opportunity Strikes",
+    "rarity": "common",
+    "requiresBasicAttack": true,
+    "source": "Both",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+15%"
+      },
+      {
+        "chance": 0.25,
+        "value": "+20%"
+      },
+      {
+        "chance": 0.18,
+        "value": "+25%"
+      },
+      {
+        "chance": 0.12,
+        "value": "+30%"
+      },
+      {
+        "chance": 0.05,
+        "value": "+35%"
+      }
+    ]
+  },
+  "28": {
+    "description_en": "{aspd.png} +40%. {atk.png} -30%.",
+    "effect": "{aspd.png} +40%. {atk.png} -30%.",
+    "icon": "src/sprites/icons/randomoption/28rapidstrikes.png",
+    "id": "28",
+    "initiallyUnlocked": false,
+    "name": "속공",
+    "name_en": "Rapid Strikes",
+    "rarity": "rare",
+    "requiresBasicAttack": true,
+    "source": "Promotion",
+    "unlock_node": "unlock_trait_28",
+    "variants": [
+      {
+        "chance": 1
+      }
+    ]
+  },
+  "29": {
+    "description_en": "Cannot move voluntarily. {dist.png} +40, {atk.png} +15%.",
+    "effect": "이동할 수 없는 대신 {dist.png} +40, {atk.png} +15%.",
+    "icon": "src/sprites/icons/randomoption/29anchoredstance.png",
+    "id": "29",
+    "initiallyUnlocked": false,
+    "name": "고정 태세",
+    "name_en": "Anchored Stance",
+    "notForHealers": true,
+    "rarity": "rare",
+    "requiresRangedBasicAttack": true,
+    "source": "Promotion",
+    "unlock_node": "unlock_trait_29",
+    "variants": [
+      {
+        "chance": 1
+      }
+    ]
+  },
+  "30": {
+    "description_en": "Kills with an attack skill reduce its remaining cooldown by 15~35%. Once per cast.",
+    "effect": "공격 스킬로 적을 처치하면 해당 스킬의 남은 쿨타임 -15~35%. 스킬 1회당 한 번만 발동합니다.",
+    "icon": "src/sprites/icons/randomoption/30chaincasting.png",
+    "id": "30",
+    "name": "연쇄 시전",
+    "name_en": "Chain Casting",
+    "rarity": "rare",
+    "requiresAttackSkill": true,
+    "source": "Promotion",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "-15%"
+      },
+      {
+        "chance": 0.25,
+        "value": "-20%"
+      },
+      {
+        "chance": 0.18,
+        "value": "-25%"
+      },
+      {
+        "chance": 0.12,
+        "value": "-30%"
+      },
+      {
+        "chance": 0.05,
+        "value": "-35%"
+      }
+    ]
+  },
+  "31": {
+    "description_en": "Gain {gold.png} +5~9 for each enemy killed.",
+    "effect": "적을 처치할 때마다 {gold.png} +5~9.",
+    "icon": "src/sprites/icons/randomoption/31bounty.png",
+    "id": "31",
+    "name": "현상금",
+    "name_en": "Bounty",
+    "permittedGrades": {
+      "advanced": true,
+      "normal": true,
+      "rare": true
+    },
+    "rarity": "common",
+    "requiresBountySource": true,
+    "source": "Both",
+    "unlock_node": null,
+    "variants": [
+      {
+        "chance": 0.4,
+        "value": "+5"
+      },
+      {
+        "chance": 0.25,
+        "value": "+6"
+      },
+      {
+        "chance": 0.18,
+        "value": "+7"
+      },
+      {
+        "chance": 0.12,
+        "value": "+8"
+      },
+      {
+        "chance": 0.05,
+        "value": "+9"
+      }
+    ]
+  },
+  "32": {
+    "description_en": "Occupies 2 unit slots. {hp.png} +50%, {atk.png} +35%.",
+    "effect": "유닛 슬롯을 2명분 차지하는 대신 {hp.png} +50%, {atk.png} +35%.",
+    "icon": "src/sprites/icons/randomoption/32heavyweight.png",
+    "id": "32",
+    "incompatibleWith": "14",
+    "initiallyUnlocked": false,
+    "name": "거물",
+    "name_en": "Heavyweight",
+    "rarity": "rare",
+    "requiresDeploymentRoom": true,
+    "source": "Promotion",
+    "unlock_node": "unlock_trait_32",
+    "variants": [
+      {
+        "chance": 1
+      }
+    ]
+  }
+}

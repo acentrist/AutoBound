@@ -2,7 +2,7 @@
 
 This local project measures the installed Windows Steam game. Its inputs are Lua table exports, queries and controlled tests on detached Stage 1 objects. The captured streams contain no player history, executable game functions or third-party wiki records. The game language setting is unchanged.
 
-**Start with the [Stage 1 strategy guide](Strategy.md).** It covers the five-Prism roster, control timing, follower recruitment, the cost of target jackpots and the overtime limit. The [donor guide](Materials.md) explains when Golden Lever helps or overshoots the required grade. The [English index](output/build-27477013-a7026c71322c/index_en.json) covers game definitions. See [the mechanics notes](Mechanics.md) for further examples and [the manifest](output/build-27477013-a7026c71322c/manifest.json) for provenance.
+**Start with the [Stage 1 strategy guide](Strategy.md).** It covers the five-Prism roster, control timing, follower recruitment, the cost of target jackpots and the overtime limit. The [W1 guide](Opening.md) traces the two W90 starts, the missing ingredients and a six-archer training budget. The [donor guide](Materials.md) explains when Golden Lever helps or overshoots the required grade. The [English index](output/build-27477013-a7026c71322c/index_en.json) covers game definitions. See [the mechanics notes](Mechanics.md) for further examples and [the manifest](output/build-27477013-a7026c71322c/manifest.json) for provenance.
 
 ## Reproduce the included strategy evidence
 
@@ -12,12 +12,15 @@ The [five-study package](output/stage1-27477013/outlook-27477013-de8b9ce659d5/gu
 python -B -X utf8 outlook.py .\output\stage1-27477013 --verify
 python -B -X utf8 priorities.py .\output\stage1-27477013 --verify
 python -B -X utf8 materials.py --replay .\output\stage1-27477013\materials-27477013-435d2457afbb
-python -B -X utf8 -m unittest -q test_balance test_materials
+python -B -X utf8 supply.py --replay .\output\stage1-27477013\supply-27477013-58d826179c22
+python -B -X utf8 -m unittest -q test_balance test_materials test_supply
 ```
 
 The [decision calculations](output/stage1-27477013/priorities-dedef3c36b1c.json) link follower IDs to boss damage and estimate upgrade thresholds, host choices and conditional wait times. To refresh a single study, use `pwsh -NoProfile -File .\Capture.ps1 -Study tactics -OutDir .\output\new-set` with a fresh destination. The five names are `strategy`, `openings`, `tactics`, `gatekeeper` and `upgrades`. See [the update procedure](Strategy.md#reproduce-and-update) before collecting a new set.
 
 The optional [materials study](Materials.md#check-another-board-offline) uses a separate pair of payout panels. Pass `-Study materials` to collect these panels on a new build. Its archived reference came from an earlier two-panel wrapper. The current capture command has been checked for assembly and syntax offline. A live capture using this new switch remains unverified.
+
+The [W1 receipt analysis](Opening.md#evidence-and-refresh) has its own earlier recording on the same build. It can also read a verified full mechanics snapshot when one is already present. The included W1 recording has two labels per policy. It cannot satisfy checks for all sixteen.
 
 ## Working with a full mechanics capture
 

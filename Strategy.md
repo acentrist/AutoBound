@@ -4,7 +4,7 @@
 
 **First choice for further testing** — one Seraph to recruit enemies and seven High Elves to keep them from acting. A single Prism recipient can hold all five recruiting and finishing imprints. Four more Prisms become donors. The other seven fighters each use just two imprint slots.
 
-The opening and the finish need different solutions. Start by surviving until the Seraph lands killing blows. Put the resulting followers in front on the next wave. They inherit enemy attack and use no paid slots. Keep replacing them as the waves rise. The most valuable scarce resource in this plan is a Prism **D**, which supplies Overlord.
+The opening and the finish need different solutions. From W1, the best observed starting policy [concentrated levels on one fighter](Opening.md), eventually a Phantom. During the transition to the late team, protect the Seraph until it lands killing blows. Put the resulting followers in front on the next wave. They inherit enemy attack and use no paid slots. Keep replacing them as the waves rise. The most valuable scarce resource in this plan is a Prism **D**, which supplies Overlord.
 
 ## What the game actually did
 
@@ -20,6 +20,12 @@ The three winning tests held base HP at 7. These were separate, detached Stage 1
 These observations establish feasible combat states. Acquisition from W1, repeated success on other maps, the best possible roster, a leaderboard result and indefinite survival all remain open. No player history was used.
 
 [W581 trial](output/stage1-27477013/tactics-27477013-3ea3e38f26fa/waves.json) · [W1200 timeline](output/stage1-27477013/gatekeeper-27477013-0551450716b7/timeline.csv) · [Pre-boss intervention](output/stage1-27477013/gatekeeper-27477013-0551450716b7/setup.json) · [Consecutive waves](output/stage1-27477013/strategy-27477013-0552ce0167e9/waves.csv) · [Comparison](output/stage1-27477013/outlook-27477013-de8b9ce659d5/guide.md)
+
+## From the opening to the late team
+
+The archived W1 panel contains 64 starts with two shared labels across 32 policies. Only the two focused W paths reached W90 without defeat. Each won all 90 battles, kept 7 HP and obtained eight or nine W Prisms. No path supplied a Prism A or D. Even with perfect storage, neither surviving path supplied the 42 Advanced A required below. An intermediate [six-archer allocation](Opening.md#use-surplus-w-to-train-six-archers) reached the material and level thresholds for Bash 5 and Earthquake 1 on both streams while excluding all reserved donors. Its combat performance is unknown.
+
+Look for a spare Normal D and an opening for a target change before filling the last paid slot. The [two decision points](Opening.md#when-to-try-a-different-symbol) show the actual prior receipts and next visible grids. The W1 paths, the W41 funding tests and the supplied late teams are separate experiments.
 
 ## Build the five-Prism roster
 
@@ -157,7 +163,7 @@ The projections integrate overtime through its ceiling. They assume stationary p
 
 ## What to test next
 
-Start with one decision that can invalidate the plan. Can the team protect a D donor and a free slot, acquire the seven Legendary W donors and 42 Advanced A bodies, and keep winning before the final formation exists? Trace the first unavailable action and the first uncovered enemy. Stop on a failed prerequisite. Preserve incidental Prism drops separately. Only then compare spending on marked and unmarked attempts under the same starting conditions. A longer list of small lineup variations will not answer this question.
+Test one decision that can invalidate the plan. Protect a Normal D during final trimming while retaining a W reserve. Use the first eligible change of target. Measure actual D fixed cells, the next available D, costs and the first change in combat outcome. Stop on a failed prerequisite. Preserve incidental Prism drops separately. For the provisional Bash team, check whether diverted levels weaken the carry before funding another archer.
 
 For late bosses, retain per-follower entry stats and the time of the first unblocked attack. Check whether the decoy actually draws it and whether boss damage can scale with HP after the overtime ceiling. Character level by itself is a poor proxy for either outcome.
 
