@@ -1,0 +1,219 @@
+{
+  "counters": "Read units since Rare or better and units since Legendary or better immediately before delivery. Update after each body.",
+  "crossovers": [
+    {
+      "axis": "legendary",
+      "first_plain_ahead": 67,
+      "golden": 0.087975,
+      "grade": "legendary",
+      "plain": 0.090799,
+      "symbol": "W"
+    },
+    {
+      "axis": "both",
+      "first_plain_ahead": 24,
+      "golden": 0.2775,
+      "grade": "rare",
+      "plain": 0.285475,
+      "symbol": "D"
+    }
+  ],
+  "scope": "Conditional on a known board, final cell, fresh lines and full research. Two base grants per line. Skip bonus grants. No Joker's Grin in the table. Stone weights exclude symbol and access.",
+  "stones": [
+    {
+      "id": "01",
+      "listed_grade_weights": {
+        "advanced": 0.33,
+        "legendary": 0.008,
+        "normal": 0.55,
+        "prism": 0.002,
+        "rare": 0.11,
+        "special": 0
+      },
+      "name": "Origin Stone",
+      "stone_grade": "C"
+    },
+    {
+      "id": "02",
+      "listed_grade_weights": {
+        "advanced": 0.1,
+        "legendary": 0.017,
+        "normal": 0.7,
+        "prism": 0.003,
+        "rare": 0.18,
+        "special": 0
+      },
+      "name": "Breeze Stone",
+      "stone_grade": "C"
+    },
+    {
+      "id": "03",
+      "listed_grade_weights": {
+        "advanced": 0.24,
+        "legendary": 0.004,
+        "normal": 0.7,
+        "prism": 0.001,
+        "rare": 0.055,
+        "special": 0
+      },
+      "name": "Twin Stone",
+      "stone_grade": "C"
+    },
+    {
+      "id": "04",
+      "listed_grade_weights": {
+        "advanced": 0.33,
+        "legendary": 0.008,
+        "normal": 0.55,
+        "prism": 0.002,
+        "rare": 0.11,
+        "special": 0
+      },
+      "name": "Omen Stone",
+      "stone_grade": "C"
+    },
+    {
+      "id": "08",
+      "listed_grade_weights": {
+        "advanced": 0.78,
+        "legendary": 0.025,
+        "normal": 0,
+        "prism": 0.005,
+        "rare": 0.19,
+        "special": 0
+      },
+      "name": "Milestone",
+      "stone_grade": "B"
+    },
+    {
+      "id": "09",
+      "listed_grade_weights": {
+        "advanced": 0,
+        "legendary": 0.09,
+        "normal": 0.9,
+        "prism": 0.01,
+        "rare": 0,
+        "special": 0
+      },
+      "name": "Rift Stone",
+      "stone_grade": "B"
+    },
+    {
+      "id": "10",
+      "listed_grade_weights": {
+        "advanced": 0.3,
+        "legendary": 0.025,
+        "normal": 0.35,
+        "prism": 0.005,
+        "rare": 0.17,
+        "special": 0.15
+      },
+      "name": "Special Stone",
+      "stone_grade": "B"
+    },
+    {
+      "id": "11",
+      "listed_grade_weights": {
+        "advanced": 0.3,
+        "legendary": 0.008,
+        "normal": 0.6,
+        "prism": 0.002,
+        "rare": 0.09,
+        "special": 0
+      },
+      "name": "Mastery Stone",
+      "stone_grade": "B"
+    },
+    {
+      "id": "14",
+      "listed_grade_weights": {
+        "advanced": 0.65,
+        "legendary": 0.06,
+        "normal": 0,
+        "prism": 0.01,
+        "rare": 0.28,
+        "special": 0
+      },
+      "name": "Blessing Stone",
+      "stone_grade": "A"
+    },
+    {
+      "id": "15",
+      "listed_grade_weights": {
+        "advanced": 0.85,
+        "legendary": 0.135,
+        "normal": 0,
+        "prism": 0.015,
+        "rare": 0,
+        "special": 0
+      },
+      "name": "Gambit Stone",
+      "stone_grade": "A"
+    },
+    {
+      "id": "16",
+      "listed_grade_weights": {
+        "advanced": 0.42,
+        "legendary": 0.026,
+        "normal": 0.4,
+        "prism": 0.004,
+        "rare": 0.15,
+        "special": 0
+      },
+      "name": "Constellation Stone",
+      "stone_grade": "A"
+    },
+    {
+      "id": "17",
+      "listed_grade_weights": {
+        "advanced": 0,
+        "legendary": 0.027,
+        "normal": 0,
+        "prism": 0.003,
+        "rare": 0.97,
+        "special": 0
+      },
+      "name": "Sanctum Stone",
+      "stone_grade": "A"
+    },
+    {
+      "id": "20",
+      "listed_grade_weights": {
+        "advanced": 0.2,
+        "legendary": 0.17,
+        "normal": 0,
+        "prism": 0.03,
+        "rare": 0.6,
+        "special": 0
+      },
+      "name": "Zenith Stone",
+      "stone_grade": "S"
+    },
+    {
+      "id": "21",
+      "listed_grade_weights": {
+        "advanced": 0.5,
+        "legendary": 0,
+        "normal": 0,
+        "prism": 0.05,
+        "rare": 0.45,
+        "special": 0
+      },
+      "name": "Eclipse Stone",
+      "stone_grade": "S"
+    },
+    {
+      "id": "22",
+      "listed_grade_weights": {
+        "advanced": 0.6,
+        "legendary": 0.035,
+        "normal": 0,
+        "prism": 0.005,
+        "rare": 0.36,
+        "special": 0
+      },
+      "name": "Galaxy Stone",
+      "stone_grade": "S"
+    }
+  ]
+}

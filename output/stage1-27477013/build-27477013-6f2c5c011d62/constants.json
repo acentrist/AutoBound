@@ -1,0 +1,2440 @@
+{
+  "economy": {
+    "absorb": {
+      "rewardByRank": {}
+    },
+    "spins": {
+      "freePerWave": 3,
+      "paidCostStep": 50,
+      "paidMaxPerWave": 3,
+      "paidStartCost": 100,
+      "refundOnFail": 0
+    },
+    "wave": {
+      "baseClear": 100,
+      "condolenceOnFail": 10,
+      "fastClearBonusMax": 20,
+      "fastClearTime": 20,
+      "survivalBonusMax": 10
+    }
+  },
+  "evolution": {
+    "absorbAspdEfficiency": [
+      {
+        "maxLevel": 30,
+        "ratio": 1
+      },
+      {
+        "maxLevel": 200,
+        "ratio": 0.5
+      },
+      {
+        "maxLevel": {
+          "$luaNumber": "inf"
+        },
+        "ratio": 0.1
+      }
+    ],
+    "absorbGrowthEfficiency": [
+      {
+        "maxLevel": 30,
+        "ratio": 1
+      },
+      {
+        "maxLevel": {
+          "$luaNumber": "inf"
+        },
+        "ratio": 0.5
+      }
+    ],
+    "absorbGrowthVersion": 4,
+    "aspdGrowth": {
+      "displayDeltaMul": 8,
+      "internalScale": 0.35,
+      "maxDeltaPerAbsorb": 1.2,
+      "maxDeltaRel": 0.35
+    },
+    "baseDeltaPWR": {
+      "base": 58,
+      "scaleByAbsorber": 0.12
+    },
+    "classBonus": {
+      "A": 0.35,
+      "S": 0.3,
+      "W": 0.35
+    },
+    "effectiveAbsorbLevels": {
+      "$lua": "function"
+    },
+    "getAbsorbLvMultipliers": {
+      "$lua": "function"
+    },
+    "maxRankByGrade": {
+      "advanced": 3,
+      "legendary": 3,
+      "normal": 3,
+      "prism": 3,
+      "rare": 3,
+      "special": 3
+    },
+    "maxTier": {
+      "mins": {
+        "aspd": 0.1,
+        "atk": 3,
+        "hp": 6
+      },
+      "rates": {
+        "A": {
+          "aspd": 0.03
+        },
+        "S": {
+          "atk": 0.04
+        },
+        "W": {
+          "hp": 0.05
+        }
+      }
+    },
+    "maxTierBonus": 1.25,
+    "rankMultipliers": {
+      "advanced": [
+        1,
+        2.7,
+        6
+      ],
+      "legendary": [
+        1,
+        3.6,
+        9.5
+      ],
+      "normal": [
+        1,
+        2.2,
+        4.8
+      ],
+      "prism": [
+        1,
+        4.2,
+        12.8
+      ],
+      "rare": [
+        1,
+        3.1,
+        7.2
+      ],
+      "special": [
+        1,
+        3.1,
+        7.2
+      ]
+    },
+    "rankThresholds": {
+      "advanced": {
+        "2": 6,
+        "3": 14
+      },
+      "legendary": {
+        "2": 10,
+        "3": 20
+      },
+      "normal": {
+        "2": 5,
+        "3": 12
+      },
+      "prism": {
+        "2": 16,
+        "3": 28
+      },
+      "rare": {
+        "2": 8,
+        "3": 18
+      },
+      "special": {
+        "2": 8,
+        "3": 18
+      }
+    },
+    "rebaseLegacyAbsorbStats": {
+      "$lua": "function"
+    }
+  },
+  "hiddenLuck": {
+    "debtMax": 3,
+    "debtMin": -3,
+    "debugLogs": false,
+    "early": {
+      "2": {
+        "chances": {
+          "3": 0.25,
+          "4": 0.6,
+          "5": 1
+        },
+        "maxPermanentUnits": 1
+      },
+      "3": {
+        "chances": {
+          "4": 0.2,
+          "5": 0.55,
+          "6": 1
+        },
+        "maxPermanentUnits": 2
+      }
+    },
+    "grade": {
+      "legendary": {
+        "start": [
+          80,
+          70,
+          60
+        ],
+        "step": 0.005
+      },
+      "rare": {
+        "cap": 0.4,
+        "start": 20,
+        "step": 0.02
+      }
+    },
+    "naturalWinProbability": 0.2274,
+    "round": {
+      "chances": {
+        "2": 0.7,
+        "3": 0.7,
+        "4": 0.7,
+        "5": 0.7,
+        "6": 0.45,
+        "7": 0.2
+      },
+      "fromSpin": 3
+    },
+    "roundEndless": {
+      "chance": 0.45,
+      "fromWave": 8
+    },
+    "streak": {
+      "certainAt": 8,
+      "chances": {
+        "4": 0.15,
+        "5": 0.3,
+        "6": 0.5,
+        "7": 0.75
+      },
+      "minWave": 4
+    }
+  },
+  "imprint": {
+    "definitions": {
+      "amplify": {
+        "condition": "스킬 발동 시",
+        "effects_en": {
+          "1": "Skill size +30%",
+          "2": "Skill size +35%",
+          "3": "Skill size +40%",
+          "4": "Skill size +45%",
+          "5": "Skill size +50%"
+        },
+        "icon": "src/sprites/icons/imprinticons/01Amplify.png",
+        "id": "amplify",
+        "levels": [
+          {
+            "desc": "스킬 크기 30% 증가",
+            "shortDesc": "범위증가",
+            "stats": {
+              "skillRangeMult": 1.3
+            }
+          },
+          {
+            "desc": "스킬 크기 35% 증가",
+            "shortDesc": "범위증가",
+            "stats": {
+              "skillRangeMult": 1.35
+            }
+          },
+          {
+            "desc": "스킬 크기 40% 증가",
+            "shortDesc": "범위증가",
+            "stats": {
+              "skillRangeMult": 1.4
+            }
+          },
+          {
+            "desc": "스킬 크기 45% 증가",
+            "shortDesc": "범위증가",
+            "stats": {
+              "skillRangeMult": 1.45
+            }
+          },
+          {
+            "desc": "스킬 크기 50% 증가",
+            "shortDesc": "범위증가",
+            "stats": {
+              "skillRangeMult": 1.5
+            }
+          }
+        ],
+        "name": "증폭 (스킬)",
+        "name_en": "Amplify (Skill)",
+        "shortDesc": "범위증가",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/skillsizeupgrade.png",
+        "short_en": "Area Increase",
+        "tag": "buff"
+      },
+      "bash": {
+        "condition": "공격시 18%",
+        "effects_en": {
+          "1": "18% chance on attack: stun target for 0.5s",
+          "2": "18% chance on attack: stun target for 0.7s",
+          "3": "18% chance on attack: stun target for 0.9s",
+          "4": "18% chance on attack: stun target for 1.1s",
+          "5": "18% chance on attack: stun target for 1.3s"
+        },
+        "icon": "src/sprites/icons/imprinticons/02Bash.png",
+        "id": "bash",
+        "levels": [
+          {
+            "desc": "공격 시 18% 확률로 대상을 0.5초간 기절",
+            "shortDesc": "기절",
+            "stats": {
+              "chance": 0.18,
+              "icd": 2,
+              "stunDur": 0.5
+            }
+          },
+          {
+            "desc": "공격 시 18% 확률로 대상을 0.7초간 기절",
+            "shortDesc": "기절",
+            "stats": {
+              "chance": 0.18,
+              "icd": 2,
+              "stunDur": 0.7
+            }
+          },
+          {
+            "desc": "공격 시 18% 확률로 대상을 0.9초간 기절",
+            "shortDesc": "기절",
+            "stats": {
+              "chance": 0.18,
+              "icd": 2,
+              "stunDur": 0.9
+            }
+          },
+          {
+            "desc": "공격 시 18% 확률로 대상을 1.1초간 기절",
+            "shortDesc": "기절",
+            "stats": {
+              "chance": 0.18,
+              "icd": 2,
+              "stunDur": 1.1
+            }
+          },
+          {
+            "desc": "공격 시 18% 확률로 대상을 1.3초간 기절",
+            "shortDesc": "기절",
+            "stats": {
+              "chance": 0.18,
+              "icd": 2,
+              "stunDur": 1.3
+            }
+          }
+        ],
+        "name": "충격타",
+        "name_en": "Bash",
+        "shortDesc": "기절",
+        "short_en": "Stun",
+        "tag": "buff"
+      },
+      "blind": {
+        "condition": "공격시 16%",
+        "effects_en": {
+          "1": "16% chance on attack: blind target for 0.4s (attacks miss)",
+          "2": "16% chance on attack: blind target for 0.6s (attacks miss)",
+          "3": "16% chance on attack: blind target for 0.8s (attacks miss)",
+          "4": "16% chance on attack: blind target for 1s (attacks miss)",
+          "5": "16% chance on attack: blind target for 1.3s (attacks miss)"
+        },
+        "icon": "src/sprites/icons/imprinticons/02Blind.png",
+        "id": "blind",
+        "levels": [
+          {
+            "desc": "공격 시 16% 확률로 대상 적이 실명 상태가 되어 0.4초간 공격이 빗나간다",
+            "shortDesc": "공격무효",
+            "stats": {
+              "blindDur": 0.4,
+              "chance": 0.16,
+              "icd": 2
+            }
+          },
+          {
+            "desc": "공격 시 16% 확률로 대상 적이 실명 상태가 되어 0.6초간 공격이 빗나간다",
+            "shortDesc": "공격무효",
+            "stats": {
+              "blindDur": 0.6,
+              "chance": 0.16,
+              "icd": 2
+            }
+          },
+          {
+            "desc": "공격 시 16% 확률로 대상 적이 실명 상태가 되어 0.8초간 공격이 빗나간다",
+            "shortDesc": "공격무효",
+            "stats": {
+              "blindDur": 0.8,
+              "chance": 0.16,
+              "icd": 2
+            }
+          },
+          {
+            "desc": "공격 시 16% 확률로 대상 적이 실명 상태가 되어 1초간 공격이 빗나간다",
+            "shortDesc": "공격무효",
+            "stats": {
+              "blindDur": 1,
+              "chance": 0.16,
+              "icd": 2
+            }
+          },
+          {
+            "desc": "공격 시 16% 확률로 대상 적이 실명 상태가 되어 1.3초간 공격이 빗나간다",
+            "shortDesc": "공격무효",
+            "stats": {
+              "blindDur": 1.3,
+              "chance": 0.16,
+              "icd": 2
+            }
+          }
+        ],
+        "name": "실명",
+        "name_en": "Blind",
+        "shortDesc": "공격무효",
+        "short_en": "Blind",
+        "tag": "buff"
+      },
+      "block": {
+        "condition": "상시",
+        "effects_en": {
+          "1": "15% chance to block incoming attacks",
+          "2": "18% chance to block incoming attacks",
+          "3": "22% chance to block incoming attacks",
+          "4": "26% chance to block incoming attacks",
+          "5": "30% chance to block incoming attacks"
+        },
+        "icon": "src/sprites/icons/imprinticons/02Block.png",
+        "id": "block",
+        "levels": [
+          {
+            "desc": "피격 시 15% 확률로 공격을 막아낸다",
+            "shortDesc": "공격차단",
+            "stats": {
+              "blockProb": 0.15
+            }
+          },
+          {
+            "desc": "피격 시 18% 확률로 공격을 막아낸다",
+            "shortDesc": "공격차단",
+            "stats": {
+              "blockProb": 0.18
+            }
+          },
+          {
+            "desc": "피격 시 22% 확률로 공격을 막아낸다",
+            "shortDesc": "공격차단",
+            "stats": {
+              "blockProb": 0.22
+            }
+          },
+          {
+            "desc": "피격 시 26% 확률로 공격을 막아낸다",
+            "shortDesc": "공격차단",
+            "stats": {
+              "blockProb": 0.26
+            }
+          },
+          {
+            "desc": "피격 시 30% 확률로 공격을 막아낸다",
+            "shortDesc": "공격차단",
+            "stats": {
+              "blockProb": 0.3
+            }
+          }
+        ],
+        "name": "블록",
+        "name_en": "Block",
+        "shortDesc": "공격차단",
+        "short_en": "Block",
+        "tag": "buff"
+      },
+      "brace": {
+        "condition": "공격시",
+        "effects_en": {
+          "1": "After a basic attack, the next basic attack is empowered by {atk.png} +25%.",
+          "2": "After a basic attack, the next basic attack is empowered by {atk.png} +35%.",
+          "3": "After a basic attack, the next basic attack is empowered by {atk.png} +50%.",
+          "4": "After a basic attack, the next basic attack is empowered by {atk.png} +65%.",
+          "5": "After a basic attack, the next basic attack is empowered by {atk.png} +80%."
+        },
+        "icon": "src/sprites/icons/imprinticons/01Brace.png",
+        "id": "brace",
+        "levels": [
+          {
+            "desc": "기본 공격 후 힘을 모아, 다음 기본 공격이 {atk.png} +25% 강화됩니다.",
+            "shortDesc": "공격강화",
+            "stats": {
+              "afterAttackDelay": 0.25,
+              "nextHitDamageMult": 1.25
+            }
+          },
+          {
+            "desc": "기본 공격 후 힘을 모아, 다음 기본 공격이 {atk.png} +35% 강화됩니다.",
+            "shortDesc": "공격강화",
+            "stats": {
+              "afterAttackDelay": 0.25,
+              "nextHitDamageMult": 1.35
+            }
+          },
+          {
+            "desc": "기본 공격 후 힘을 모아, 다음 기본 공격이 {atk.png} +50% 강화됩니다.",
+            "shortDesc": "공격강화",
+            "stats": {
+              "afterAttackDelay": 0.25,
+              "nextHitDamageMult": 1.5
+            }
+          },
+          {
+            "desc": "기본 공격 후 힘을 모아, 다음 기본 공격이 {atk.png} +65% 강화됩니다.",
+            "shortDesc": "공격강화",
+            "stats": {
+              "afterAttackDelay": 0.25,
+              "nextHitDamageMult": 1.65
+            }
+          },
+          {
+            "desc": "기본 공격 후 힘을 모아, 다음 기본 공격이 {atk.png} +80% 강화됩니다.",
+            "shortDesc": "공격강화",
+            "stats": {
+              "afterAttackDelay": 0.25,
+              "nextHitDamageMult": 1.8
+            }
+          }
+        ],
+        "name": "굳히기",
+        "name_en": "Buildup",
+        "shortDesc": "공격강화",
+        "short_en": "Strike Boost",
+        "tag": "buff"
+      },
+      "chain": {
+        "condition": "공격 적중 시",
+        "effects_en": {
+          "1": "On hit, damage chains once to the nearest other enemy.",
+          "2": "On hit, damage chains 2 times, each time to the nearest other enemy.",
+          "3": "On hit, damage chains 3 times, each time to the nearest other enemy.",
+          "4": "On hit, damage chains 4 times, each time to the nearest other enemy.",
+          "5": "On hit, damage chains 5 times, each time to the nearest other enemy."
+        },
+        "icon": "src/sprites/icons/imprinticons/03Chain.png",
+        "id": "chain",
+        "levels": [
+          {
+            "desc": "공격이 적중하면 가장 가까운 다른 적에게 1회 연쇄 피해를 준다",
+            "shortDesc": "연쇄타격",
+            "stats": {
+              "bounceDamageFrac": 0.4,
+              "bounces": 1,
+              "chance": 0.3
+            }
+          },
+          {
+            "desc": "공격이 적중하면 가장 가까운 다른 적에게 2회 연쇄 피해를 준다",
+            "shortDesc": "연쇄타격",
+            "stats": {
+              "bounceDamageFrac": 0.4,
+              "bounces": 2,
+              "chance": 0.3
+            }
+          },
+          {
+            "desc": "공격이 적중하면 가장 가까운 다른 적에게 3회 연쇄 피해를 준다",
+            "shortDesc": "연쇄타격",
+            "stats": {
+              "bounceDamageFrac": 0.4,
+              "bounces": 3,
+              "chance": 0.3
+            }
+          },
+          {
+            "desc": "공격이 적중하면 가장 가까운 다른 적에게 4회 연쇄 피해를 준다",
+            "shortDesc": "연쇄타격",
+            "stats": {
+              "bounceDamageFrac": 0.4,
+              "bounces": 4,
+              "chance": 0.3
+            }
+          },
+          {
+            "desc": "공격이 적중하면 가장 가까운 다른 적에게 5회 연쇄 피해를 준다",
+            "shortDesc": "연쇄타격",
+            "stats": {
+              "bounceDamageFrac": 0.4,
+              "bounces": 5,
+              "chance": 0.3
+            }
+          }
+        ],
+        "name": "연쇄",
+        "name_en": "Chain",
+        "shortDesc": "연쇄타격",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/multihit.png",
+        "short_en": "Chain Hit",
+        "tag": "spawn"
+      },
+      "chill": {
+        "condition": "공격시",
+        "effects_en": {
+          "1": "On attack: reduces the target's {aspd.png} and {spd.png} by 25% for 2s (half against bosses).",
+          "2": "On attack: reduces the target's {aspd.png} and {spd.png} by 30% for 2s (half against bosses).",
+          "3": "On attack: reduces the target's {aspd.png} and {spd.png} by 35% for 2s (half against bosses).",
+          "4": "On attack: reduces the target's {aspd.png} and {spd.png} by 40% for 2s (half against bosses).",
+          "5": "On attack: reduces the target's {aspd.png} and {spd.png} by 45% for 2s (half against bosses)."
+        },
+        "icon": "src/sprites/icons/imprinticons/03Chill.png",
+        "id": "chill",
+        "levels": [
+          {
+            "desc": "공격 시 2초 동안 적의 {aspd.png} 및 {spd.png}가 25% 감소한다 (보스는 절반)",
+            "shortDesc": "냉기둔화",
+            "stats": {
+              "bossSlowFrac": 0.125,
+              "dur": 2,
+              "slowFrac": 0.25
+            }
+          },
+          {
+            "desc": "공격 시 2초 동안 적의 {aspd.png} 및 {spd.png}가 30% 감소한다 (보스는 절반)",
+            "shortDesc": "냉기둔화",
+            "stats": {
+              "bossSlowFrac": 0.15,
+              "dur": 2,
+              "slowFrac": 0.3
+            }
+          },
+          {
+            "desc": "공격 시 2초 동안 적의 {aspd.png} 및 {spd.png}가 35% 감소한다 (보스는 절반)",
+            "shortDesc": "냉기둔화",
+            "stats": {
+              "bossSlowFrac": 0.175,
+              "dur": 2,
+              "slowFrac": 0.35
+            }
+          },
+          {
+            "desc": "공격 시 2초 동안 적의 {aspd.png} 및 {spd.png}가 40% 감소한다 (보스는 절반)",
+            "shortDesc": "냉기둔화",
+            "stats": {
+              "bossSlowFrac": 0.2,
+              "dur": 2,
+              "slowFrac": 0.4
+            }
+          },
+          {
+            "desc": "공격 시 2초 동안 적의 {aspd.png} 및 {spd.png}가 45% 감소한다 (보스는 절반)",
+            "shortDesc": "냉기둔화",
+            "stats": {
+              "bossSlowFrac": 0.225,
+              "dur": 2,
+              "slowFrac": 0.45
+            }
+          }
+        ],
+        "name": "냉기",
+        "name_en": "Chill",
+        "shortDesc": "냉기둔화",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/ice.png",
+        "short_en": "Slow",
+        "tag": "buff"
+      },
+      "colossus_descent": {
+        "condition": "상시",
+        "effects_en": {
+          "1": "Summon a Colossus (200% of this unit's {hp.png}, 40% of this unit's {atk.png})",
+          "2": "Summon a Colossus (240% of this unit's {hp.png}, 50% of this unit's {atk.png})",
+          "3": "Summon a Colossus (300% of this unit's {hp.png}, 60% of this unit's {atk.png}). After knocking enemies back, the Colossus stuns them for 0.4s",
+          "4": "Summon a Colossus (340% of this unit's {hp.png}, 75% of this unit's {atk.png}). After knocking enemies back, the Colossus stuns them for 0.6s",
+          "5": "Summon a Colossus (400% of this unit's {hp.png}, 90% of this unit's {atk.png}). After knocking enemies back, the Colossus stuns them for 0.8s"
+        },
+        "icon": "src/sprites/icons/imprinticons/05ColossusDescent.png",
+        "id": "colossus_descent",
+        "levels": [
+          {
+            "desc": "유닛의 {hp.png} 200%, {atk.png} 40%인 거신을 소환한다.",
+            "shortDesc": "거신소환",
+            "stats": {
+              "atkFrac": 0.4,
+              "hpFrac": 2,
+              "knockback": 20,
+              "respawn": 3,
+              "skillDmg": 1,
+              "skillEvery": 5,
+              "skillTargets": 5,
+              "stun": 0
+            }
+          },
+          {
+            "desc": "유닛의 {hp.png} 240%, {atk.png} 50%인 거신을 소환한다.",
+            "shortDesc": "거신소환",
+            "stats": {
+              "atkFrac": 0.5,
+              "hpFrac": 2.4,
+              "knockback": 22,
+              "respawn": 3,
+              "skillDmg": 1.4,
+              "skillEvery": 5,
+              "skillTargets": 5,
+              "stun": 0
+            }
+          },
+          {
+            "desc": "유닛의 {hp.png} 300%, {atk.png} 60%인 거신을 소환한다. 거신이 넉백후 적을 0.4초 기절 시킨다",
+            "shortDesc": "거신소환",
+            "stats": {
+              "atkFrac": 0.6,
+              "hpFrac": 3,
+              "knockback": 25,
+              "respawn": 3,
+              "skillDmg": 2,
+              "skillEvery": 5,
+              "skillTargets": 5,
+              "stun": 0.4
+            }
+          },
+          {
+            "desc": "유닛의 {hp.png} 340%, {atk.png} 75%인 거신을 소환한다. 거신이 넉백후 적을 0.6초 기절 시킨다",
+            "shortDesc": "거신소환",
+            "stats": {
+              "atkFrac": 0.75,
+              "hpFrac": 3.4,
+              "knockback": 28,
+              "respawn": 3,
+              "skillDmg": 2.4,
+              "skillEvery": 5,
+              "skillTargets": 5,
+              "stun": 0.6
+            }
+          },
+          {
+            "desc": "유닛의 {hp.png} 400%, {atk.png} 90%인 거신을 소환한다. 거신이 넉백후 적을 0.8초 기절 시킨다",
+            "shortDesc": "거신소환",
+            "stats": {
+              "atkFrac": 0.9,
+              "hpFrac": 4,
+              "knockback": 32,
+              "respawn": 3,
+              "skillDmg": 3,
+              "skillEvery": 5,
+              "skillTargets": 5,
+              "stun": 0.8
+            }
+          }
+        ],
+        "name": "거신강림",
+        "name_en": "Colossus",
+        "shortDesc": "거신소환",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/golem.png",
+        "short_en": "Colossus",
+        "tag": "spawn"
+      },
+      "earthquake": {
+        "condition": "공격 시 12% 확률",
+        "effects_en": {
+          "1": "Attacks have a 12% chance to deal 100% {atk.png} damage to all enemies on the battlefield and stun them.",
+          "2": "Attacks have a 12% chance to deal 120% {atk.png} damage to all enemies on the battlefield and stun them.",
+          "3": "Attacks have a 12% chance to deal 140% {atk.png} damage to all enemies on the battlefield and stun them.",
+          "4": "Attacks have a 12% chance to deal 160% {atk.png} damage to all enemies on the battlefield and stun them.",
+          "5": "Attacks have a 12% chance to deal 180% {atk.png} damage to all enemies on the battlefield and stun them."
+        },
+        "icon": "src/sprites/icons/imprinticons/04Earthquake.png",
+        "id": "earthquake",
+        "levels": [
+          {
+            "desc": "공격 시 12% 확률로 전장 적 전체에게 {atk.png} 100% 피해와 기절을 준다.",
+            "shortDesc": "전장붕괴",
+            "stats": {
+              "chance": 0.12,
+              "damageMult": 1,
+              "icd": 7,
+              "stunDur": 0.8
+            }
+          },
+          {
+            "desc": "공격 시 12% 확률로 전장 적 전체에게 {atk.png} 120% 피해와 기절을 준다.",
+            "shortDesc": "전장붕괴",
+            "stats": {
+              "chance": 0.12,
+              "damageMult": 1.2,
+              "icd": 7,
+              "stunDur": 0.8
+            }
+          },
+          {
+            "desc": "공격 시 12% 확률로 전장 적 전체에게 {atk.png} 140% 피해와 기절을 준다.",
+            "shortDesc": "전장붕괴",
+            "stats": {
+              "chance": 0.12,
+              "damageMult": 1.4,
+              "icd": 6.5,
+              "stunDur": 0.8
+            }
+          },
+          {
+            "desc": "공격 시 12% 확률로 전장 적 전체에게 {atk.png} 160% 피해와 기절을 준다.",
+            "shortDesc": "전장붕괴",
+            "stats": {
+              "chance": 0.12,
+              "damageMult": 1.6,
+              "icd": 6.5,
+              "stunDur": 0.8
+            }
+          },
+          {
+            "desc": "공격 시 12% 확률로 전장 적 전체에게 {atk.png} 180% 피해와 기절을 준다.",
+            "shortDesc": "전장붕괴",
+            "stats": {
+              "chance": 0.12,
+              "damageMult": 1.8,
+              "icd": 6,
+              "stunDur": 0.8
+            }
+          }
+        ],
+        "name": "지진",
+        "name_en": "Earthquake",
+        "shortDesc": "전장붕괴",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/earthquake.png",
+        "short_en": "AoE Stun",
+        "tag": "body"
+      },
+      "enlarge": {
+        "condition": "피격시 15% 확률로",
+        "effects_en": {
+          "1": "When hit: 15% chance to become Giant for 3s, gaining +30% max {hp.png} and +25% {atk.png}.",
+          "2": "When hit: 15% chance to become Giant for 3.5s, gaining +32% max {hp.png} and +27% {atk.png}.",
+          "3": "When hit: 15% chance to become Giant for 4s, gaining +35% max {hp.png} and +30% {atk.png}.",
+          "4": "When hit: 15% chance to become Giant for 4.5s, gaining +38% max {hp.png} and +33% {atk.png}.",
+          "5": "When hit: 15% chance to become Giant for 5s, gaining +40% max {hp.png} and +35% {atk.png}."
+        },
+        "icon": "src/sprites/icons/imprinticons/03Enlarge.png",
+        "id": "enlarge",
+        "levels": [
+          {
+            "desc": "피격 시 15% 확률로 3초 동안 거대화해 최대 {hp.png}이 30%, {atk.png}이 25% 증가한다.",
+            "shortDesc": "거대화",
+            "stats": {
+              "atkBoost": 0.25,
+              "chance": 0.15,
+              "duration": 3,
+              "hpBoost": 0.3
+            }
+          },
+          {
+            "desc": "피격 시 15% 확률로 3.5초 동안 거대화해 최대 {hp.png}이 32%, {atk.png}이 27% 증가한다.",
+            "shortDesc": "거대화",
+            "stats": {
+              "atkBoost": 0.27,
+              "chance": 0.15,
+              "duration": 3.5,
+              "hpBoost": 0.32
+            }
+          },
+          {
+            "desc": "피격 시 15% 확률로 4초 동안 거대화해 최대 {hp.png}이 35%, {atk.png}이 30% 증가한다.",
+            "shortDesc": "거대화",
+            "stats": {
+              "atkBoost": 0.3,
+              "chance": 0.15,
+              "duration": 4,
+              "hpBoost": 0.35
+            }
+          },
+          {
+            "desc": "피격 시 15% 확률로 4.5초 동안 거대화해 최대 {hp.png}이 38%, {atk.png}이 33% 증가한다.",
+            "shortDesc": "거대화",
+            "stats": {
+              "atkBoost": 0.33,
+              "chance": 0.15,
+              "duration": 4.5,
+              "hpBoost": 0.38
+            }
+          },
+          {
+            "desc": "피격 시 15% 확률로 5초 동안 거대화해 최대 {hp.png}이 40%, {atk.png}이 35% 증가한다.",
+            "shortDesc": "거대화",
+            "stats": {
+              "atkBoost": 0.35,
+              "chance": 0.15,
+              "duration": 5,
+              "hpBoost": 0.4
+            }
+          }
+        ],
+        "name": "거대화",
+        "name_en": "Enlarge",
+        "shortDesc": "거대화",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/enlarge.png",
+        "short_en": "Giant Form",
+        "tag": "buff"
+      },
+      "execute": {
+        "condition": "기본 공격 시",
+        "effects_en": {
+          "1": "On hit, instantly kills enemies at 10% {hp.png} or less.",
+          "2": "On hit, instantly kills enemies at 12% {hp.png} or less.",
+          "3": "On hit, instantly kills enemies at 14% {hp.png} or less.",
+          "4": "On hit, instantly kills enemies at 16% {hp.png} or less.",
+          "5": "On hit, instantly kills enemies at 18% {hp.png} or less."
+        },
+        "icon": "src/sprites/icons/imprinticons/03Execute.png",
+        "id": "execute",
+        "levels": [
+          {
+            "desc": "공격 적중 시 {hp.png}이 10% 이하인 적을 즉시 처치한다.",
+            "shortDesc": "처형",
+            "stats": {
+              "icd": 1.5,
+              "threshold": 0.1
+            }
+          },
+          {
+            "desc": "공격 적중 시 {hp.png}이 12% 이하인 적을 즉시 처치한다.",
+            "shortDesc": "처형",
+            "stats": {
+              "icd": 1.3,
+              "threshold": 0.12
+            }
+          },
+          {
+            "desc": "공격 적중 시 {hp.png}이 14% 이하인 적을 즉시 처치한다.",
+            "shortDesc": "처형",
+            "stats": {
+              "icd": 1.1,
+              "threshold": 0.14
+            }
+          },
+          {
+            "desc": "공격 적중 시 {hp.png}이 16% 이하인 적을 즉시 처치한다.",
+            "shortDesc": "처형",
+            "stats": {
+              "icd": 0.9,
+              "threshold": 0.16
+            }
+          },
+          {
+            "desc": "공격 적중 시 {hp.png}이 18% 이하인 적을 즉시 처치한다.",
+            "shortDesc": "처형",
+            "stats": {
+              "icd": 0.7,
+              "threshold": 0.18
+            }
+          }
+        ],
+        "name": "처형",
+        "name_en": "Execute",
+        "shortDesc": "처형",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/execute.png",
+        "short_en": "Execute",
+        "tag": "buff"
+      },
+      "fear": {
+        "condition": "기본 공격 시",
+        "effects_en": {
+          "1": "Hits have a 15% chance to make the target flee in fear for 0.8s.",
+          "2": "Hits have a 17% chance to make the target flee in fear for 0.9s.",
+          "3": "Hits have a 19% chance to make the target flee in fear for 1s.",
+          "4": "Hits have a 22% chance to make the target flee in fear for 1.1s.",
+          "5": "Hits have a 25% chance to make the target flee in fear for 1.2s."
+        },
+        "icon": "src/sprites/icons/imprinticons/03Fear.png",
+        "id": "fear",
+        "levels": [
+          {
+            "desc": "공격 적중 시 15% 확률로 적을 공포에 빠뜨려 0.8초 동안 도망치게 한다.",
+            "shortDesc": "공포도주",
+            "stats": {
+              "chance": 0.15,
+              "duration": 0.8,
+              "icd": 3
+            }
+          },
+          {
+            "desc": "공격 적중 시 17% 확률로 적을 공포에 빠뜨려 0.9초 동안 도망치게 한다.",
+            "shortDesc": "공포도주",
+            "stats": {
+              "chance": 0.17,
+              "duration": 0.9,
+              "icd": 3
+            }
+          },
+          {
+            "desc": "공격 적중 시 19% 확률로 적을 공포에 빠뜨려 1초 동안 도망치게 한다.",
+            "shortDesc": "공포도주",
+            "stats": {
+              "chance": 0.19,
+              "duration": 1,
+              "icd": 2.8
+            }
+          },
+          {
+            "desc": "공격 적중 시 22% 확률로 적을 공포에 빠뜨려 1.1초 동안 도망치게 한다.",
+            "shortDesc": "공포도주",
+            "stats": {
+              "chance": 0.22,
+              "duration": 1.1,
+              "icd": 2.6
+            }
+          },
+          {
+            "desc": "공격 적중 시 25% 확률로 적을 공포에 빠뜨려 1.2초 동안 도망치게 한다.",
+            "shortDesc": "공포도주",
+            "stats": {
+              "chance": 0.25,
+              "duration": 1.2,
+              "icd": 2.4
+            }
+          }
+        ],
+        "name": "공포",
+        "name_en": "Fear",
+        "shortDesc": "공포도주",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/fireskeleton.png",
+        "short_en": "Panic",
+        "tag": "body"
+      },
+      "fortify": {
+        "condition": "상시",
+        "effects_en": {
+          "1": "DMG taken -15%",
+          "2": "DMG taken -22%",
+          "3": "DMG taken -27%",
+          "4": "DMG taken -31%",
+          "5": "DMG taken -34%"
+        },
+        "icon": "src/sprites/icons/imprinticons/01Fortify.png",
+        "id": "fortify",
+        "levels": [
+          {
+            "desc": "받는 피해 15% 감소",
+            "shortDesc": "피해감소",
+            "stats": {
+              "damageReduction": 0.15
+            }
+          },
+          {
+            "desc": "받는 피해 22% 감소",
+            "shortDesc": "피해감소",
+            "stats": {
+              "damageReduction": 0.22
+            }
+          },
+          {
+            "desc": "받는 피해 27% 감소",
+            "shortDesc": "피해감소",
+            "stats": {
+              "damageReduction": 0.27
+            }
+          },
+          {
+            "desc": "받는 피해 31% 감소",
+            "shortDesc": "피해감소",
+            "stats": {
+              "damageReduction": 0.31
+            }
+          },
+          {
+            "desc": "받는 피해 34% 감소",
+            "shortDesc": "피해감소",
+            "stats": {
+              "damageReduction": 0.34
+            }
+          }
+        ],
+        "name": "견고함",
+        "name_en": "Fortify",
+        "shortDesc": "피해감소",
+        "short_en": "DMG Reduce",
+        "tag": "buff"
+      },
+      "knockback": {
+        "condition": "공격시 18%",
+        "effects_en": {
+          "1": "18% chance on attack: slightly knock back target",
+          "2": "18% chance on attack: firmly knock back target",
+          "3": "18% chance on attack: push target back far",
+          "4": "18% chance on attack: powerfully knock back target",
+          "5": "18% chance on attack: launch target far away"
+        },
+        "icon": "src/sprites/icons/imprinticons/02Knockback.png",
+        "id": "knockback",
+        "levels": [
+          {
+            "desc": "공격 시 18% 확률로 대상 적을 살짝 밀쳐낸다",
+            "shortDesc": "밀쳐내기",
+            "stats": {
+              "chance": 0.18,
+              "icd": 2,
+              "knockbackDist": 10
+            }
+          },
+          {
+            "desc": "공격 시 18% 확률로 대상 적을 확실히 밀쳐낸다",
+            "shortDesc": "밀쳐내기",
+            "stats": {
+              "chance": 0.18,
+              "icd": 2,
+              "knockbackDist": 12
+            }
+          },
+          {
+            "desc": "공격 시 18% 확률로 대상 적을 크게 밀쳐낸다",
+            "shortDesc": "밀쳐내기",
+            "stats": {
+              "chance": 0.18,
+              "icd": 2,
+              "knockbackDist": 14
+            }
+          },
+          {
+            "desc": "공격 시 18% 확률로 대상 적을 강하게 밀쳐낸다",
+            "shortDesc": "밀쳐내기",
+            "stats": {
+              "chance": 0.18,
+              "icd": 2,
+              "knockbackDist": 16
+            }
+          },
+          {
+            "desc": "공격 시 18% 확률로 대상 적을 멀리 밀쳐낸다",
+            "shortDesc": "밀쳐내기",
+            "stats": {
+              "chance": 0.18,
+              "icd": 2,
+              "knockbackDist": 18
+            }
+          }
+        ],
+        "name": "넉백",
+        "name_en": "Knockback",
+        "shortDesc": "밀쳐내기",
+        "short_en": "Knockback",
+        "tag": "body"
+      },
+      "lifesteal": {
+        "condition": "상시",
+        "effects_en": {
+          "1": "Recover 4% of dmg dealt as HP",
+          "2": "Recover 6% of dmg dealt as HP",
+          "3": "Recover 8% of dmg dealt as HP",
+          "4": "Recover 10% of dmg dealt as HP",
+          "5": "Recover 12% of dmg dealt as HP"
+        },
+        "icon": "src/sprites/icons/imprinticons/02Lifesteal.png",
+        "id": "lifesteal",
+        "levels": [
+          {
+            "desc": "공격으로 준 피해의 4%를 체력으로 회복한다",
+            "shortDesc": "체력흡혈",
+            "stats": {
+              "stealFrac": 0.04
+            }
+          },
+          {
+            "desc": "공격으로 준 피해의 6%를 체력으로 회복한다",
+            "shortDesc": "체력흡혈",
+            "stats": {
+              "stealFrac": 0.06
+            }
+          },
+          {
+            "desc": "공격으로 준 피해의 8%를 체력으로 회복한다",
+            "shortDesc": "체력흡혈",
+            "stats": {
+              "stealFrac": 0.08
+            }
+          },
+          {
+            "desc": "공격으로 준 피해의 10%를 체력으로 회복한다",
+            "shortDesc": "체력흡혈",
+            "stats": {
+              "stealFrac": 0.1
+            }
+          },
+          {
+            "desc": "공격으로 준 피해의 12%를 체력으로 회복한다",
+            "shortDesc": "체력흡혈",
+            "stats": {
+              "stealFrac": 0.12
+            }
+          }
+        ],
+        "name": "흡혈",
+        "name_en": "Lifesteal",
+        "shortDesc": "체력흡혈",
+        "short_en": "Lifesteal",
+        "tag": "buff"
+      },
+      "majesty": {
+        "condition": "상시 (생존 시)",
+        "effects_en": {
+          "1": "Presence: all enemies -12% {atk.png}, -15% Max {hp.png}",
+          "2": "Presence: all enemies -20% {atk.png}, -23% Max {hp.png}",
+          "3": "Presence: all enemies -27% {atk.png}, -30% Max {hp.png}",
+          "4": "Presence: all enemies -35% {atk.png}, -38% Max {hp.png}",
+          "5": "Presence: all enemies -42% {atk.png}, -45% Max {hp.png}"
+        },
+        "icon": "src/sprites/icons/imprinticons/05Majesty.png",
+        "id": "majesty",
+        "levels": [
+          {
+            "desc": "존재만으로 모든 적의 {atk.png} -12%, 최대 {hp.png} -15% 감소",
+            "shortDesc": "적 약화",
+            "stats": {
+              "atkDebuff": 0.12,
+              "hpDebuff": 0.15
+            }
+          },
+          {
+            "desc": "존재만으로 모든 적의 {atk.png} -20%, 최대 {hp.png} -23% 감소",
+            "shortDesc": "적 약화",
+            "stats": {
+              "atkDebuff": 0.2,
+              "hpDebuff": 0.23
+            }
+          },
+          {
+            "desc": "존재만으로 모든 적의 {atk.png} -27%, 최대 {hp.png} -30% 감소",
+            "shortDesc": "적 약화",
+            "stats": {
+              "atkDebuff": 0.27,
+              "hpDebuff": 0.3
+            }
+          },
+          {
+            "desc": "존재만으로 모든 적의 {atk.png} -35%, 최대 {hp.png} -38% 감소",
+            "shortDesc": "적 약화",
+            "stats": {
+              "atkDebuff": 0.35,
+              "hpDebuff": 0.38
+            }
+          },
+          {
+            "desc": "존재만으로 모든 적의 {atk.png} -42%, 최대 {hp.png} -45% 감소",
+            "shortDesc": "적 약화",
+            "stats": {
+              "atkDebuff": 0.42,
+              "hpDebuff": 0.45
+            }
+          }
+        ],
+        "name": "위엄",
+        "name_en": "Majesty",
+        "shortDesc": "적 약화",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/angry.png",
+        "short_en": "Debuff Foes",
+        "tag": "debuff"
+      },
+      "meteor": {
+        "condition": "기본 공격 시 10% 확률",
+        "effects_en": {
+          "1": "Basic attacks have a 10% chance to call down a meteor, dealing 180% {atk.png} damage to each of up to 3 nearby enemies. Higher maximum {hp.png} increases the meteor size and blast radius.",
+          "2": "Basic attacks have a 10% chance to call down a meteor, dealing 210% {atk.png} damage to each of up to 3 nearby enemies. Higher maximum {hp.png} increases the meteor size and blast radius.",
+          "3": "Basic attacks have a 10% chance to call down a meteor, dealing 240% {atk.png} damage to each of up to 3 nearby enemies. Higher maximum {hp.png} increases the meteor size and blast radius.",
+          "4": "Basic attacks have a 10% chance to call down a meteor, dealing 270% {atk.png} damage to each of up to 3 nearby enemies. Higher maximum {hp.png} increases the meteor size and blast radius.",
+          "5": "Basic attacks have a 10% chance to call down a meteor, dealing 300% {atk.png} damage to each of up to 3 nearby enemies. Higher maximum {hp.png} increases the meteor size and blast radius."
+        },
+        "icon": "src/sprites/icons/imprinticons/04Meteor.png",
+        "id": "meteor",
+        "levels": [
+          {
+            "desc": "기본 공격 시 10% 확률로 메테오를 떨어뜨려 주변 적 최대 3명에게 각각 {atk.png} 180% 피해를 줍니다. 자신의 최대 {hp.png}가 높을수록 운석과 폭발 범위가 커집니다.",
+            "shortDesc": "대재앙",
+            "stats": {
+              "chance": 0.1,
+              "damageMult": 1.8,
+              "icd": 6
+            }
+          },
+          {
+            "desc": "기본 공격 시 10% 확률로 메테오를 떨어뜨려 주변 적 최대 3명에게 각각 {atk.png} 210% 피해를 줍니다. 자신의 최대 {hp.png}가 높을수록 운석과 폭발 범위가 커집니다.",
+            "shortDesc": "대재앙",
+            "stats": {
+              "chance": 0.1,
+              "damageMult": 2.1,
+              "icd": 6
+            }
+          },
+          {
+            "desc": "기본 공격 시 10% 확률로 메테오를 떨어뜨려 주변 적 최대 3명에게 각각 {atk.png} 240% 피해를 줍니다. 자신의 최대 {hp.png}가 높을수록 운석과 폭발 범위가 커집니다.",
+            "shortDesc": "대재앙",
+            "stats": {
+              "chance": 0.1,
+              "damageMult": 2.4,
+              "icd": 6
+            }
+          },
+          {
+            "desc": "기본 공격 시 10% 확률로 메테오를 떨어뜨려 주변 적 최대 3명에게 각각 {atk.png} 270% 피해를 줍니다. 자신의 최대 {hp.png}가 높을수록 운석과 폭발 범위가 커집니다.",
+            "shortDesc": "대재앙",
+            "stats": {
+              "chance": 0.1,
+              "damageMult": 2.7,
+              "icd": 6
+            }
+          },
+          {
+            "desc": "기본 공격 시 10% 확률로 메테오를 떨어뜨려 주변 적 최대 3명에게 각각 {atk.png} 300% 피해를 줍니다. 자신의 최대 {hp.png}가 높을수록 운석과 폭발 범위가 커집니다.",
+            "shortDesc": "대재앙",
+            "stats": {
+              "chance": 0.1,
+              "damageMult": 3,
+              "icd": 6
+            }
+          }
+        ],
+        "name": "메테오",
+        "name_en": "Meteor",
+        "shortDesc": "대재앙",
+        "short_en": "Cataclysm",
+        "tag": "spawn"
+      },
+      "overdrive": {
+        "condition": "적 처치 후",
+        "effects_en": {
+          "1": "After defeating an enemy, the next basic attack is empowered by {atk.png} +100%.",
+          "2": "After defeating an enemy, the next basic attack is empowered by {atk.png} +150%.",
+          "3": "After defeating an enemy, the next basic attack is empowered by {atk.png} +200%.",
+          "4": "After defeating an enemy, the next basic attack is empowered by {atk.png} +250%.",
+          "5": "After defeating an enemy, the next basic attack is empowered by {atk.png} +300%."
+        },
+        "icon": "src/sprites/icons/imprinticons/01Overdrive.png",
+        "id": "overdrive",
+        "levels": [
+          {
+            "desc": "적 처치 시 다음 기본 공격이 {atk.png} +100% 강화됩니다.",
+            "shortDesc": "격파강화",
+            "stats": {
+              "killDamageBoost": 1
+            }
+          },
+          {
+            "desc": "적 처치 시 다음 기본 공격이 {atk.png} +150% 강화됩니다.",
+            "shortDesc": "격파강화",
+            "stats": {
+              "killDamageBoost": 1.5
+            }
+          },
+          {
+            "desc": "적 처치 시 다음 기본 공격이 {atk.png} +200% 강화됩니다.",
+            "shortDesc": "격파강화",
+            "stats": {
+              "killDamageBoost": 2
+            }
+          },
+          {
+            "desc": "적 처치 시 다음 기본 공격이 {atk.png} +250% 강화됩니다.",
+            "shortDesc": "격파강화",
+            "stats": {
+              "killDamageBoost": 2.5
+            }
+          },
+          {
+            "desc": "적 처치 시 다음 기본 공격이 {atk.png} +300% 강화됩니다.",
+            "shortDesc": "격파강화",
+            "stats": {
+              "killDamageBoost": 3
+            }
+          }
+        ],
+        "name": "오버드라이브",
+        "name_en": "Overdrive",
+        "shortDesc": "격파강화",
+        "short_en": "Kill Boost",
+        "tag": "buff"
+      },
+      "overlord": {
+        "condition": "적 처치 후",
+        "effects_en": {
+          "1": "Turn up to 2 enemies this unit slays into followers. Boss followers stay only until the next boss fight.",
+          "2": "Turn up to 3 enemies this unit slays into followers. Boss followers stay only until the next boss fight.",
+          "3": "Turn up to 4 enemies this unit slays into followers. Boss followers stay only until the next boss fight.",
+          "4": "Turn up to 4 enemies this unit slays into followers with +25% {hp.png} and {atk.png}. Boss followers get no bonus and stay only until the next boss fight.",
+          "5": "Turn up to 4 enemies this unit slays into followers with +50% {hp.png} and {atk.png}. Boss followers get no bonus and stay only until the next boss fight."
+        },
+        "icon": "src/sprites/icons/imprinticons/05Overlord.png",
+        "id": "overlord",
+        "levels": [
+          {
+            "desc": "직접 처치한 적을 최대 2명 부하로 만든다. 보스 부하는 다음 보스전까지만 따른다",
+            "shortDesc": "그림자 군주",
+            "stats": {
+              "maxFollowers": 2,
+              "pwrMul": 1
+            }
+          },
+          {
+            "desc": "직접 처치한 적을 최대 3명 부하로 만든다. 보스 부하는 다음 보스전까지만 따른다",
+            "shortDesc": "그림자 군주",
+            "stats": {
+              "maxFollowers": 3,
+              "pwrMul": 1
+            }
+          },
+          {
+            "desc": "직접 처치한 적을 최대 4명 부하로 만든다. 보스 부하는 다음 보스전까지만 따른다",
+            "shortDesc": "그림자 군주",
+            "stats": {
+              "maxFollowers": 4,
+              "pwrMul": 1
+            }
+          },
+          {
+            "desc": "직접 처치한 적을 최대 4명 부하로 만들고 부하의 {hp.png}과 {atk.png}이 25% 증가한다. 보스 부하는 강해지지 않으며 다음 보스전까지만 따른다",
+            "shortDesc": "그림자 군주",
+            "stats": {
+              "maxFollowers": 4,
+              "pwrMul": 1.25
+            }
+          },
+          {
+            "desc": "직접 처치한 적을 최대 4명 부하로 만들고 부하의 {hp.png}과 {atk.png}이 50% 증가한다. 보스 부하는 강해지지 않으며 다음 보스전까지만 따른다",
+            "shortDesc": "그림자 군주",
+            "stats": {
+              "maxFollowers": 4,
+              "pwrMul": 1.5
+            }
+          }
+        ],
+        "name": "군주",
+        "name_en": "Overlord",
+        "shortDesc": "그림자 군주",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/fear.png",
+        "short_en": "Shadow Lord",
+        "tag": "spawn"
+      },
+      "pierce": {
+        "condition": "기본 공격 시",
+        "effects_en": {
+          "1": "Basic attacks pierce up to 1 additional target, dealing {atk.png} 25% damage.",
+          "2": "Basic attacks pierce up to 1 additional target, dealing {atk.png} 35% damage.",
+          "3": "Basic attacks pierce up to 2 additional targets, dealing {atk.png} 35% damage.",
+          "4": "Basic attacks pierce up to 2 additional targets, dealing {atk.png} 45% damage.",
+          "5": "Basic attacks pierce up to 3 additional targets, dealing {atk.png} 35% damage."
+        },
+        "icon": "src/sprites/icons/imprinticons/01Pierce.png",
+        "id": "pierce",
+        "levels": [
+          {
+            "desc": "기본 공격이 최대 1명 추가 관통하고 {atk.png} 25% 피해를 입힙니다.",
+            "shortDesc": "공격관통",
+            "stats": {
+              "maxPierceTargets": 1,
+              "pierceDamageFrac": 0.25
+            }
+          },
+          {
+            "desc": "기본 공격이 최대 1명 추가 관통하고 {atk.png} 35% 피해를 입힙니다.",
+            "shortDesc": "공격관통",
+            "stats": {
+              "maxPierceTargets": 1,
+              "pierceDamageFrac": 0.35
+            }
+          },
+          {
+            "desc": "기본 공격이 최대 2명 추가 관통하고 {atk.png} 35% 피해를 입힙니다.",
+            "shortDesc": "공격관통",
+            "stats": {
+              "maxPierceTargets": 2,
+              "pierceDamageFrac": 0.35
+            }
+          },
+          {
+            "desc": "기본 공격이 최대 2명 추가 관통하고 {atk.png} 45% 피해를 입힙니다.",
+            "shortDesc": "공격관통",
+            "stats": {
+              "maxPierceTargets": 2,
+              "pierceDamageFrac": 0.45
+            }
+          },
+          {
+            "desc": "기본 공격이 최대 3명 추가 관통하고 {atk.png} 35% 피해를 입힙니다.",
+            "shortDesc": "공격관통",
+            "stats": {
+              "maxPierceTargets": 3,
+              "pierceDamageFrac": 0.35
+            }
+          }
+        ],
+        "name": "관통",
+        "name_en": "Pierce",
+        "shortDesc": "공격관통",
+        "short_en": "Piercing Hit",
+        "tag": "buff"
+      },
+      "poison": {
+        "condition": "공격시",
+        "effects_en": {
+          "1": "25% chance on attack: poison the target for 2s, dealing 1.2% of its max {hp.png} every 0.5s",
+          "2": "25% chance on attack: poison the target for 2.5s, dealing 1.4% of its max {hp.png} every 0.5s",
+          "3": "25% chance on attack: poison the target for 3s, dealing 1.6% of its max {hp.png} every 0.5s",
+          "4": "25% chance on attack: poison the target for 4s, dealing 1.8% of its max {hp.png} every 0.5s",
+          "5": "25% chance on attack: poison the target for 5s, dealing 2% of its max {hp.png} every 0.5s"
+        },
+        "icon": "src/sprites/icons/imprinticons/02Poison.png",
+        "id": "poison",
+        "levels": [
+          {
+            "desc": "공격 시 25% 확률로 적을 중독시켜 2초 동안 0.5초마다 최대 {hp.png}의 1.2% 피해를 준다",
+            "shortDesc": "맹독",
+            "stats": {
+              "chance": 0.25,
+              "duration": 2,
+              "maxHPFrac": 0.012,
+              "maxStacks": 1,
+              "tickInterval": 0.5
+            }
+          },
+          {
+            "desc": "공격 시 25% 확률로 적을 중독시켜 2.5초 동안 0.5초마다 최대 {hp.png}의 1.4% 피해를 준다",
+            "shortDesc": "맹독",
+            "stats": {
+              "chance": 0.25,
+              "duration": 2.5,
+              "maxHPFrac": 0.014,
+              "maxStacks": 1,
+              "tickInterval": 0.5
+            }
+          },
+          {
+            "desc": "공격 시 25% 확률로 적을 중독시켜 3초 동안 0.5초마다 최대 {hp.png}의 1.6% 피해를 준다",
+            "shortDesc": "맹독",
+            "stats": {
+              "chance": 0.25,
+              "duration": 3,
+              "maxHPFrac": 0.016,
+              "maxStacks": 1,
+              "tickInterval": 0.5
+            }
+          },
+          {
+            "desc": "공격 시 25% 확률로 적을 중독시켜 4초 동안 0.5초마다 최대 {hp.png}의 1.8% 피해를 준다",
+            "shortDesc": "맹독",
+            "stats": {
+              "chance": 0.25,
+              "duration": 4,
+              "maxHPFrac": 0.018,
+              "maxStacks": 1,
+              "tickInterval": 0.5
+            }
+          },
+          {
+            "desc": "공격 시 25% 확률로 적을 중독시켜 5초 동안 0.5초마다 최대 {hp.png}의 2% 피해를 준다",
+            "shortDesc": "맹독",
+            "stats": {
+              "chance": 0.25,
+              "duration": 5,
+              "maxHPFrac": 0.02,
+              "maxStacks": 1,
+              "tickInterval": 0.5
+            }
+          }
+        ],
+        "name": "독",
+        "name_en": "Poison",
+        "shortDesc": "맹독",
+        "short_en": "Poison",
+        "tag": "buff"
+      },
+      "relentless": {
+        "condition": "공격시",
+        "effects_en": {
+          "1": "Gain {aspd.png} +4% per consecutive attack (max 4 stacks)",
+          "2": "Gain {aspd.png} +5% per consecutive attack (max 4 stacks)",
+          "3": "Gain {aspd.png} +5% per consecutive attack (max 5 stacks)",
+          "4": "Gain {aspd.png} +6% per consecutive attack (max 5 stacks)",
+          "5": "Gain {aspd.png} +6% per consecutive attack (max 6 stacks)"
+        },
+        "icon": "src/sprites/icons/imprinticons/01Relentless.png",
+        "id": "relentless",
+        "levels": [
+          {
+            "desc": "연속 공격마다 {aspd.png} +4% (최대 4중첩)",
+            "shortDesc": "연타가속",
+            "stats": {
+              "aspdPerStack": 0.04,
+              "maxStacks": 4,
+              "resetAfter": 0.5
+            }
+          },
+          {
+            "desc": "연속 공격마다 {aspd.png} +5% (최대 4중첩)",
+            "shortDesc": "연타가속",
+            "stats": {
+              "aspdPerStack": 0.05,
+              "maxStacks": 4,
+              "resetAfter": 0.5
+            }
+          },
+          {
+            "desc": "연속 공격마다 {aspd.png} +5% (최대 5중첩)",
+            "shortDesc": "연타가속",
+            "stats": {
+              "aspdPerStack": 0.05,
+              "maxStacks": 5,
+              "resetAfter": 0.5
+            }
+          },
+          {
+            "desc": "연속 공격마다 {aspd.png} +6% (최대 5중첩)",
+            "shortDesc": "연타가속",
+            "stats": {
+              "aspdPerStack": 0.06,
+              "maxStacks": 5,
+              "resetAfter": 0.5
+            }
+          },
+          {
+            "desc": "연속 공격마다 {aspd.png} +6% (최대 6중첩)",
+            "shortDesc": "연타가속",
+            "stats": {
+              "aspdPerStack": 0.06,
+              "maxStacks": 6,
+              "resetAfter": 0.5
+            }
+          }
+        ],
+        "name": "집요함",
+        "name_en": "Relentless",
+        "shortDesc": "연타가속",
+        "short_en": "Combo Speed",
+        "tag": "buff"
+      },
+      "revival": {
+        "condition": "사망 시",
+        "effects_en": {
+          "1": "Revive once at 40% {hp.png} with +20% {atk.png} for 8s",
+          "2": "Revive once at 50% {hp.png} with +25% {atk.png} for 10s",
+          "3": "Revive once at 60% {hp.png} with +30% {atk.png} for 12s",
+          "4": "Revive once at 70% {hp.png} with +35% {atk.png} for 14s",
+          "5": "Revive once at 80% {hp.png} with +40% {atk.png} for 16s"
+        },
+        "icon": "src/sprites/icons/imprinticons/04Revival.png",
+        "id": "revival",
+        "levels": [
+          {
+            "desc": "사망 시 한 번 부활한다. {hp.png} 40%로 되살아나며 {atk.png} +20% (8초)",
+            "shortDesc": "전장복귀",
+            "stats": {
+              "atkBoost": 0.2,
+              "duration": 8,
+              "hpFrac": 0.4
+            }
+          },
+          {
+            "desc": "사망 시 한 번 부활한다. {hp.png} 50%로 되살아나며 {atk.png} +25% (10초)",
+            "shortDesc": "전장복귀",
+            "stats": {
+              "atkBoost": 0.25,
+              "duration": 10,
+              "hpFrac": 0.5
+            }
+          },
+          {
+            "desc": "사망 시 한 번 부활한다. {hp.png} 60%로 되살아나며 {atk.png} +30% (12초)",
+            "shortDesc": "전장복귀",
+            "stats": {
+              "atkBoost": 0.3,
+              "duration": 12,
+              "hpFrac": 0.6
+            }
+          },
+          {
+            "desc": "사망 시 한 번 부활한다. {hp.png} 70%로 되살아나며 {atk.png} +35% (14초)",
+            "shortDesc": "전장복귀",
+            "stats": {
+              "atkBoost": 0.35,
+              "duration": 14,
+              "hpFrac": 0.7
+            }
+          },
+          {
+            "desc": "사망 시 한 번 부활한다. {hp.png} 80%로 되살아나며 {atk.png} +40% (16초)",
+            "shortDesc": "전장복귀",
+            "stats": {
+              "atkBoost": 0.4,
+              "duration": 16,
+              "hpFrac": 0.8
+            }
+          }
+        ],
+        "name": "부활",
+        "name_en": "Revival",
+        "shortDesc": "전장복귀",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/cross.png",
+        "short_en": "Revive",
+        "tag": "buff"
+      },
+      "ruin": {
+        "condition": "상시",
+        "effects_en": {
+          "1": "Presence: all enemies take 6% {atk.png} as DoT/sec",
+          "2": "Presence: all enemies take 9% {atk.png} as DoT/sec",
+          "3": "Presence: all enemies take 12% {atk.png} as DoT/sec",
+          "4": "Presence: all enemies take 16% {atk.png} as DoT/sec",
+          "5": "Presence: all enemies take 20% {atk.png} as DoT/sec"
+        },
+        "icon": "src/sprites/icons/imprinticons/05Ruin.png",
+        "id": "ruin",
+        "levels": [
+          {
+            "desc": "존재만으로 모든 적이 1초마다 해당 유닛 {atk.png}의 6% 지속 피해를 받는다.",
+            "shortDesc": "지속압살",
+            "stats": {
+              "dotRatio": 0.06
+            }
+          },
+          {
+            "desc": "존재만으로 모든 적이 1초마다 해당 유닛 {atk.png}의 9% 지속 피해를 받는다.",
+            "shortDesc": "지속압살",
+            "stats": {
+              "dotRatio": 0.09
+            }
+          },
+          {
+            "desc": "존재만으로 모든 적이 1초마다 해당 유닛 {atk.png}의 12% 지속 피해를 받는다.",
+            "shortDesc": "지속압살",
+            "stats": {
+              "dotRatio": 0.12
+            }
+          },
+          {
+            "desc": "존재만으로 모든 적이 1초마다 해당 유닛 {atk.png}의 16% 지속 피해를 받는다.",
+            "shortDesc": "지속압살",
+            "stats": {
+              "dotRatio": 0.16
+            }
+          },
+          {
+            "desc": "존재만으로 모든 적이 1초마다 해당 유닛 {atk.png}의 20% 지속 피해를 받는다.",
+            "shortDesc": "지속압살",
+            "stats": {
+              "dotRatio": 0.2
+            }
+          }
+        ],
+        "name": "섬멸",
+        "name_en": "Ruin",
+        "shortDesc": "지속압살",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/eye.png",
+        "short_en": "DoT Aura",
+        "tag": "buff"
+      },
+      "self_destruct": {
+        "condition": "사망시",
+        "effects_en": {
+          "1": "On death, explodes, dealing 60% of its max {hp.png} to each nearby enemy and stunning them for 1s.",
+          "2": "On death, explodes, dealing 70% of its max {hp.png} to each nearby enemy and stunning them for 1s.",
+          "3": "On death, explodes, dealing 80% of its max {hp.png} to each nearby enemy and stunning them for 1s.",
+          "4": "On death, explodes, dealing 90% of its max {hp.png} to each nearby enemy and stunning them for 1s.",
+          "5": "On death, explodes, dealing 100% of its max {hp.png} to each nearby enemy and stunning them for 1s."
+        },
+        "icon": "src/sprites/icons/imprinticons/03SelfDestruct.png",
+        "id": "self_destruct",
+        "levels": [
+          {
+            "desc": "사망 시 폭발하여 주변 적 각각에게 자신의 최대 {hp.png}의 60% 피해를 주고 1초 동안 기절시킨다",
+            "shortDesc": "대폭발",
+            "stats": {
+              "hpDamageFrac": 0.6,
+              "stunDur": 1
+            }
+          },
+          {
+            "desc": "사망 시 폭발하여 주변 적 각각에게 자신의 최대 {hp.png}의 70% 피해를 주고 1초 동안 기절시킨다",
+            "shortDesc": "대폭발",
+            "stats": {
+              "hpDamageFrac": 0.7,
+              "stunDur": 1
+            }
+          },
+          {
+            "desc": "사망 시 폭발하여 주변 적 각각에게 자신의 최대 {hp.png}의 80% 피해를 주고 1초 동안 기절시킨다",
+            "shortDesc": "대폭발",
+            "stats": {
+              "hpDamageFrac": 0.8,
+              "stunDur": 1
+            }
+          },
+          {
+            "desc": "사망 시 폭발하여 주변 적 각각에게 자신의 최대 {hp.png}의 90% 피해를 주고 1초 동안 기절시킨다",
+            "shortDesc": "대폭발",
+            "stats": {
+              "hpDamageFrac": 0.9,
+              "stunDur": 1
+            }
+          },
+          {
+            "desc": "사망 시 폭발하여 주변 적 각각에게 자신의 최대 {hp.png}의 100% 피해를 주고 1초 동안 기절시킨다",
+            "shortDesc": "대폭발",
+            "stats": {
+              "hpDamageFrac": 1,
+              "stunDur": 1
+            }
+          }
+        ],
+        "name": "자폭",
+        "name_en": "Self-Destruct",
+        "shortDesc": "대폭발",
+        "short_en": "Explosion",
+        "tag": "body"
+      },
+      "shadow_clone": {
+        "condition": "상시 (전투 시)",
+        "effects_en": {
+          "1": "Summon a clone (55% of this unit's {hp.png}, 70% of its {atk.png}) to fight alongside it for 8s. A new clone appears 2s after the last one is gone.",
+          "2": "Summon a clone (60% of this unit's {hp.png}, 75% of its {atk.png}) to fight alongside it for 8s. A new clone appears 2s after the last one is gone.",
+          "3": "Summon a clone (65% of this unit's {hp.png}, 80% of its {atk.png}) to fight alongside it for 8s. A new clone appears 2s after the last one is gone.",
+          "4": "Summon a clone (70% of this unit's {hp.png}, 85% of its {atk.png}) to fight alongside it for 8s. A new clone appears 2s after the last one is gone.",
+          "5": "Summon a clone (75% of this unit's {hp.png}, 90% of its {atk.png}) to fight alongside it for 8s. A new clone appears 2s after the last one is gone."
+        },
+        "icon": "src/sprites/icons/imprinticons/04ShadowClone.png",
+        "id": "shadow_clone",
+        "levels": [
+          {
+            "desc": "유닛의 {hp.png} 55%, {atk.png} 70%인 분신을 8초 동안 소환해 함께 싸운다. 분신이 사라지면 2초 후 다시 소환된다",
+            "shortDesc": "그림자분신",
+            "stats": {
+              "atkFrac": 0.7,
+              "dur": 8,
+              "hpFrac": 0.55,
+              "respawn": 2
+            }
+          },
+          {
+            "desc": "유닛의 {hp.png} 60%, {atk.png} 75%인 분신을 8초 동안 소환해 함께 싸운다. 분신이 사라지면 2초 후 다시 소환된다",
+            "shortDesc": "그림자분신",
+            "stats": {
+              "atkFrac": 0.75,
+              "dur": 8,
+              "hpFrac": 0.6,
+              "respawn": 2
+            }
+          },
+          {
+            "desc": "유닛의 {hp.png} 65%, {atk.png} 80%인 분신을 8초 동안 소환해 함께 싸운다. 분신이 사라지면 2초 후 다시 소환된다",
+            "shortDesc": "그림자분신",
+            "stats": {
+              "atkFrac": 0.8,
+              "dur": 8,
+              "hpFrac": 0.65,
+              "respawn": 2
+            }
+          },
+          {
+            "desc": "유닛의 {hp.png} 70%, {atk.png} 85%인 분신을 8초 동안 소환해 함께 싸운다. 분신이 사라지면 2초 후 다시 소환된다",
+            "shortDesc": "그림자분신",
+            "stats": {
+              "atkFrac": 0.85,
+              "dur": 8,
+              "hpFrac": 0.7,
+              "respawn": 2
+            }
+          },
+          {
+            "desc": "유닛의 {hp.png} 75%, {atk.png} 90%인 분신을 8초 동안 소환해 함께 싸운다. 분신이 사라지면 2초 후 다시 소환된다",
+            "shortDesc": "그림자분신",
+            "stats": {
+              "atkFrac": 0.9,
+              "dur": 8,
+              "hpFrac": 0.75,
+              "respawn": 2
+            }
+          }
+        ],
+        "name": "분신술",
+        "name_en": "Shadow Clone",
+        "shortDesc": "그림자분신",
+        "short_en": "Clone",
+        "tag": "spawn"
+      },
+      "shrink": {
+        "condition": "기본 공격 시 확률 발동",
+        "effects_en": {
+          "1": "On basic attack, has a 10% chance to shrink the enemy for 3 seconds. Shrunk enemies have {atk.png} -20%, and their {aspd.png} becomes slower than this unit's.",
+          "2": "On basic attack, has a 12% chance to shrink the enemy for 3 seconds. Shrunk enemies have {atk.png} -25%, and their {aspd.png} becomes slower than this unit's.",
+          "3": "On basic attack, has a 14% chance to shrink the enemy for 3 seconds. Shrunk enemies have {atk.png} -30%, and their {aspd.png} becomes slower than this unit's.",
+          "4": "On basic attack, has a 16% chance to shrink the enemy for 3 seconds. Shrunk enemies have {atk.png} -35%, and their {aspd.png} becomes slower than this unit's.",
+          "5": "On basic attack, has a 20% chance to shrink the enemy for 3 seconds. Shrunk enemies have {atk.png} -40%, and their {aspd.png} becomes slower than this unit's."
+        },
+        "icon": "src/sprites/icons/imprinticons/47Shrink.png",
+        "id": "shrink",
+        "levels": [
+          {
+            "desc": "기본 공격 시 10% 확률로 적을 3초간 작아지게 만듭니다. 축소된 적은 {atk.png} -20%, {aspd.png}가 이 유닛보다 느려집니다.",
+            "shortDesc": "약체화",
+            "stats": {
+              "atkReduction": 0.2,
+              "chance": 0.1,
+              "duration": 3,
+              "visualScale": 0.75
+            }
+          },
+          {
+            "desc": "기본 공격 시 12% 확률로 적을 3초간 작아지게 만듭니다. 축소된 적은 {atk.png} -25%, {aspd.png}가 이 유닛보다 느려집니다.",
+            "shortDesc": "약체화",
+            "stats": {
+              "atkReduction": 0.25,
+              "chance": 0.12,
+              "duration": 3,
+              "visualScale": 0.75
+            }
+          },
+          {
+            "desc": "기본 공격 시 14% 확률로 적을 3초간 작아지게 만듭니다. 축소된 적은 {atk.png} -30%, {aspd.png}가 이 유닛보다 느려집니다.",
+            "shortDesc": "약체화",
+            "stats": {
+              "atkReduction": 0.3,
+              "chance": 0.14,
+              "duration": 3,
+              "visualScale": 0.75
+            }
+          },
+          {
+            "desc": "기본 공격 시 16% 확률로 적을 3초간 작아지게 만듭니다. 축소된 적은 {atk.png} -35%, {aspd.png}가 이 유닛보다 느려집니다.",
+            "shortDesc": "약체화",
+            "stats": {
+              "atkReduction": 0.35,
+              "chance": 0.16,
+              "duration": 3,
+              "visualScale": 0.75
+            }
+          },
+          {
+            "desc": "기본 공격 시 20% 확률로 적을 3초간 작아지게 만듭니다. 축소된 적은 {atk.png} -40%, {aspd.png}가 이 유닛보다 느려집니다.",
+            "shortDesc": "약체화",
+            "stats": {
+              "atkReduction": 0.4,
+              "chance": 0.2,
+              "duration": 3,
+              "visualScale": 0.75
+            }
+          }
+        ],
+        "name": "축소",
+        "name_en": "Shrink",
+        "shortDesc": "약체화",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/shrink.png",
+        "short_en": "Weaken",
+        "tag": "debuff"
+      },
+      "skyward_strike": {
+        "condition": "기본 공격 적중 시 12% 확률 (성공 후 6초 쉼)",
+        "effects_en": {
+          "1": "Hits have a 12% chance to launch the enemy into the air for 0.8s. When it lands, nearby enemies take 110% {atk.png} damage.",
+          "2": "Hits have a 12% chance to launch the enemy into the air for 0.9s. When it lands, nearby enemies take 130% {atk.png} damage.",
+          "3": "Hits have a 12% chance to launch the enemy into the air for 1s. When it lands, nearby enemies take 150% {atk.png} damage.",
+          "4": "Hits have a 12% chance to launch the enemy into the air for 1.1s. When it lands, nearby enemies take 175% {atk.png} damage.",
+          "5": "Hits have a 12% chance to launch the enemy into the air for 1.2s. When it lands, nearby enemies take 200% {atk.png} damage."
+        },
+        "icon": "src/sprites/icons/imprinticons/04SkywardStrike.png",
+        "id": "skyward_strike",
+        "levels": [
+          {
+            "desc": "공격 적중 시 12% 확률로 적을 0.8초 동안 공중에 띄운다. 떨어질 때 주변 적에게 {atk.png} 110% 피해를 준다.",
+            "shortDesc": "공중띄움",
+            "stats": {
+              "airDur": 0.8,
+              "chance": 0.12,
+              "damageMult": 1.1,
+              "icd": 6
+            }
+          },
+          {
+            "desc": "공격 적중 시 12% 확률로 적을 0.9초 동안 공중에 띄운다. 떨어질 때 주변 적에게 {atk.png} 130% 피해를 준다.",
+            "shortDesc": "공중띄움",
+            "stats": {
+              "airDur": 0.9,
+              "chance": 0.12,
+              "damageMult": 1.3,
+              "icd": 6
+            }
+          },
+          {
+            "desc": "공격 적중 시 12% 확률로 적을 1초 동안 공중에 띄운다. 떨어질 때 주변 적에게 {atk.png} 150% 피해를 준다.",
+            "shortDesc": "공중띄움",
+            "stats": {
+              "airDur": 1,
+              "chance": 0.12,
+              "damageMult": 1.5,
+              "icd": 6
+            }
+          },
+          {
+            "desc": "공격 적중 시 12% 확률로 적을 1.1초 동안 공중에 띄운다. 떨어질 때 주변 적에게 {atk.png} 175% 피해를 준다.",
+            "shortDesc": "공중띄움",
+            "stats": {
+              "airDur": 1.1,
+              "chance": 0.12,
+              "damageMult": 1.75,
+              "icd": 6
+            }
+          },
+          {
+            "desc": "공격 적중 시 12% 확률로 적을 1.2초 동안 공중에 띄운다. 떨어질 때 주변 적에게 {atk.png} 200% 피해를 준다.",
+            "shortDesc": "공중띄움",
+            "stats": {
+              "airDur": 1.2,
+              "chance": 0.12,
+              "damageMult": 2,
+              "icd": 6
+            }
+          }
+        ],
+        "name": "띄워치기",
+        "name_en": "Skyward Strike",
+        "shortDesc": "공중띄움",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/launch.png",
+        "short_en": "Launch",
+        "tag": "body"
+      },
+      "soul_split": {
+        "condition": "기본 공격 적중 시",
+        "effects_en": {
+          "1": "Basic attack hits pull the enemy's soul out of its body for 3s. Damage dealt to the soul is also dealt to the body.",
+          "2": "Basic attack hits pull the enemy's soul out of its body for 3.5s. Damage dealt to the soul is also dealt to the body.",
+          "3": "Basic attack hits pull the enemy's soul out of its body for 4s. Damage dealt to the soul is also dealt to the body.",
+          "4": "Basic attack hits pull the enemy's soul out of its body for 4.5s. Damage dealt to the soul is also dealt to the body.",
+          "5": "Basic attack hits pull the enemy's soul out of its body for 5s. Damage dealt to the soul is also dealt to the body."
+        },
+        "icon": "src/sprites/icons/imprinticons/04SoulSplit.png",
+        "id": "soul_split",
+        "levels": [
+          {
+            "desc": "기본 공격 적중 시 적의 영혼을 3초 동안 몸 밖으로 끄집어낸다. 영혼이 받는 피해는 본체에도 그대로 전달된다.",
+            "shortDesc": "영혼분리",
+            "stats": {
+              "duration": 3,
+              "icd": 8
+            }
+          },
+          {
+            "desc": "기본 공격 적중 시 적의 영혼을 3.5초 동안 몸 밖으로 끄집어낸다. 영혼이 받는 피해는 본체에도 그대로 전달된다.",
+            "shortDesc": "영혼분리",
+            "stats": {
+              "duration": 3.5,
+              "icd": 8
+            }
+          },
+          {
+            "desc": "기본 공격 적중 시 적의 영혼을 4초 동안 몸 밖으로 끄집어낸다. 영혼이 받는 피해는 본체에도 그대로 전달된다.",
+            "shortDesc": "영혼분리",
+            "stats": {
+              "duration": 4,
+              "icd": 8
+            }
+          },
+          {
+            "desc": "기본 공격 적중 시 적의 영혼을 4.5초 동안 몸 밖으로 끄집어낸다. 영혼이 받는 피해는 본체에도 그대로 전달된다.",
+            "shortDesc": "영혼분리",
+            "stats": {
+              "duration": 4.5,
+              "icd": 8
+            }
+          },
+          {
+            "desc": "기본 공격 적중 시 적의 영혼을 5초 동안 몸 밖으로 끄집어낸다. 영혼이 받는 피해는 본체에도 그대로 전달된다.",
+            "shortDesc": "영혼분리",
+            "stats": {
+              "duration": 5,
+              "icd": 8
+            }
+          }
+        ],
+        "name": "영혼 분리",
+        "name_en": "Soul Split",
+        "shortDesc": "영혼분리",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/soul.png",
+        "short_en": "Soul Split",
+        "tag": "spawn"
+      },
+      "timeless": {
+        "condition": "공격 시 8% 확률로",
+        "effects_en": {
+          "1": "8% chance on attack: stop time for 3s",
+          "2": "10% chance on attack: stop time for 3.5s",
+          "3": "12% chance on attack: stop time for 4s",
+          "4": "15% chance on attack: stop time for 5s",
+          "5": "18% chance on attack: stop time for 6s"
+        },
+        "icon": "src/sprites/icons/imprinticons/05Timeless.png",
+        "id": "timeless",
+        "levels": [
+          {
+            "desc": "공격 시 8% 확률로 3초동안 시간을 정지 시킨다",
+            "shortDesc": "시간정지",
+            "stats": {
+              "chance": 0.08,
+              "duration": 3,
+              "icd": 8
+            }
+          },
+          {
+            "desc": "공격 시 10% 확률로 3.5초동안 시간을 정지 시킨다",
+            "shortDesc": "시간정지",
+            "stats": {
+              "chance": 0.1,
+              "duration": 3.5,
+              "icd": 8
+            }
+          },
+          {
+            "desc": "공격 시 12% 확률로 4초동안 시간을 정지 시킨다",
+            "shortDesc": "시간정지",
+            "stats": {
+              "chance": 0.12,
+              "duration": 4,
+              "icd": 8
+            }
+          },
+          {
+            "desc": "공격 시 15% 확률로 5초동안 시간을 정지 시킨다",
+            "shortDesc": "시간정지",
+            "stats": {
+              "chance": 0.15,
+              "duration": 5,
+              "icd": 8
+            }
+          },
+          {
+            "desc": "공격 시 18% 확률로 6초동안 시간을 정지 시킨다",
+            "shortDesc": "시간정지",
+            "stats": {
+              "chance": 0.18,
+              "duration": 6,
+              "icd": 8
+            }
+          }
+        ],
+        "name": "타임리스",
+        "name_en": "Timeless",
+        "shortDesc": "시간정지",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/hourglass.png",
+        "short_en": "Time Stop",
+        "tag": "buff"
+      },
+      "transfer": {
+        "condition": "공격시",
+        "effects_en": {
+          "1": "On attack, 30% of the damage dealt spreads to 1 other nearby enemy.",
+          "2": "On attack, 40% of the damage dealt spreads to 1 other nearby enemy.",
+          "3": "On attack, 35% of the damage dealt spreads to 2 other nearby enemies.",
+          "4": "On attack, 40% of the damage dealt spreads to 2 other nearby enemies.",
+          "5": "On attack, 30% of the damage dealt spreads to 3 other nearby enemies."
+        },
+        "icon": "src/sprites/icons/imprinticons/01Diffusion.png",
+        "id": "transfer",
+        "levels": [
+          {
+            "desc": "공격 시 주변의 다른 적 1명에게 준 피해의 30%가 전이됩니다.",
+            "shortDesc": "피해전이",
+            "stats": {
+              "spreadFrac": 0.3,
+              "spreadRange": 36,
+              "spreadTargets": 1
+            }
+          },
+          {
+            "desc": "공격 시 주변의 다른 적 1명에게 준 피해의 40%가 전이됩니다.",
+            "shortDesc": "피해전이",
+            "stats": {
+              "spreadFrac": 0.4,
+              "spreadRange": 36,
+              "spreadTargets": 1
+            }
+          },
+          {
+            "desc": "공격 시 주변의 다른 적 2명에게 준 피해의 35%가 전이됩니다.",
+            "shortDesc": "피해전이",
+            "stats": {
+              "spreadFrac": 0.35,
+              "spreadRange": 36,
+              "spreadTargets": 2
+            }
+          },
+          {
+            "desc": "공격 시 주변의 다른 적 2명에게 준 피해의 40%가 전이됩니다.",
+            "shortDesc": "피해전이",
+            "stats": {
+              "spreadFrac": 0.4,
+              "spreadRange": 36,
+              "spreadTargets": 2
+            }
+          },
+          {
+            "desc": "공격 시 주변의 다른 적 3명에게 준 피해의 30%가 전이됩니다.",
+            "shortDesc": "피해전이",
+            "stats": {
+              "spreadFrac": 0.3,
+              "spreadRange": 36,
+              "spreadTargets": 3
+            }
+          }
+        ],
+        "name": "전이",
+        "name_en": "Transfer",
+        "shortDesc": "피해전이",
+        "short_en": "Spread",
+        "tag": "buff"
+      },
+      "undying_soul": {
+        "condition": "사망 시",
+        "effects_en": {
+          "1": "On death: remain in battle as a Soul (40% {atk.png})",
+          "2": "On death: remain in battle as a Soul (50% {atk.png})",
+          "3": "On death: remain in battle as a Soul (60% {atk.png})",
+          "4": "On death: remain in battle as a Soul (70% {atk.png})",
+          "5": "On death: remain in battle as a Soul (80% {atk.png})"
+        },
+        "icon": "src/sprites/icons/imprinticons/05UndyingSoul.png",
+        "id": "undying_soul",
+        "levels": [
+          {
+            "desc": "사망 시, {atk.png} 40%의 불사혼 상태로 전투에 남는다",
+            "shortDesc": "사후전투",
+            "stats": {
+              "atkFrac": 0.4
+            }
+          },
+          {
+            "desc": "사망 시, {atk.png} 50%의 불사혼 상태로 전투에 남는다",
+            "shortDesc": "사후전투",
+            "stats": {
+              "atkFrac": 0.5
+            }
+          },
+          {
+            "desc": "사망 시, {atk.png} 60%의 불사혼 상태로 전투에 남는다",
+            "shortDesc": "사후전투",
+            "stats": {
+              "atkFrac": 0.6
+            }
+          },
+          {
+            "desc": "사망 시, {atk.png} 70%의 불사혼 상태로 전투에 남는다",
+            "shortDesc": "사후전투",
+            "stats": {
+              "atkFrac": 0.7
+            }
+          },
+          {
+            "desc": "사망 시, {atk.png} 80%의 불사혼 상태로 전투에 남는다",
+            "shortDesc": "사후전투",
+            "stats": {
+              "atkFrac": 0.8
+            }
+          }
+        ],
+        "name": "불사혼",
+        "name_en": "Undying Soul",
+        "shortDesc": "사후전투",
+        "shortIcon": "src/sprites/icons/imprinticons/shortsicons/holy.png",
+        "short_en": "Soul",
+        "tag": "buff"
+      },
+      "volley": {
+        "condition": "3번째 공격마다",
+        "effects_en": {
+          "1": "Every 3rd basic attack immediately strikes the same target again for {atk.png} 40% damage.",
+          "2": "Every 3rd basic attack immediately strikes the same target again for {atk.png} 60% damage.",
+          "3": "Every 3rd basic attack immediately strikes the same target again for {atk.png} 80% damage.",
+          "4": "Every 3rd basic attack immediately strikes the same target again for {atk.png} 100% damage.",
+          "5": "Every 3rd basic attack immediately strikes the same target again for {atk.png} 130% damage."
+        },
+        "icon": "src/sprites/icons/imprinticons/01Volley.png",
+        "id": "volley",
+        "levels": [
+          {
+            "desc": "3번째 기본 공격마다 동일 대상을 {atk.png} 40% 피해로 즉시 한 번 더 공격합니다.",
+            "shortDesc": "공격추가",
+            "stats": {
+              "every": 3,
+              "extraHitFrac": 0.4
+            }
+          },
+          {
+            "desc": "3번째 기본 공격마다 동일 대상을 {atk.png} 60% 피해로 즉시 한 번 더 공격합니다.",
+            "shortDesc": "공격추가",
+            "stats": {
+              "every": 3,
+              "extraHitFrac": 0.6
+            }
+          },
+          {
+            "desc": "3번째 기본 공격마다 동일 대상을 {atk.png} 80% 피해로 즉시 한 번 더 공격합니다.",
+            "shortDesc": "공격추가",
+            "stats": {
+              "every": 3,
+              "extraHitFrac": 0.8
+            }
+          },
+          {
+            "desc": "3번째 기본 공격마다 동일 대상을 {atk.png} 100% 피해로 즉시 한 번 더 공격합니다.",
+            "shortDesc": "공격추가",
+            "stats": {
+              "every": 3,
+              "extraHitFrac": 1
+            }
+          },
+          {
+            "desc": "3번째 기본 공격마다 동일 대상을 {atk.png} 130% 피해로 즉시 한 번 더 공격합니다.",
+            "shortDesc": "공격추가",
+            "stats": {
+              "every": 3,
+              "extraHitFrac": 1.3
+            }
+          }
+        ],
+        "name": "연사",
+        "name_en": "Volley",
+        "shortDesc": "공격추가",
+        "short_en": "Extra Strike",
+        "tag": "spawn"
+      }
+    },
+    "slots": {
+      "advanced": 2,
+      "legendary": 4,
+      "normal": 1,
+      "prism": 5,
+      "rare": 3,
+      "special": 3
+    }
+  },
+  "power": {
+    "absorb": {
+      "aspdPerPower": 0.035,
+      "atkPerPower": 0.09,
+      "equalize": {
+        "bonusByVictim": {},
+        "enabled": true,
+        "powerPerPower": 0.6
+      },
+      "gaugePerPower": 0.0045,
+      "hpPerPower": 0.3
+    },
+    "alpha": 0.6,
+    "aspdTau": 0.08,
+    "baseline": {
+      "ASPD0": 1.5,
+      "ATK0": 9,
+      "HP0": 70
+    },
+    "beta": 0.8,
+    "betaASPD": 1.1,
+    "betaAtk": 0.7,
+    "skill": {
+      "encounterHorizon": 12,
+      "expectedSecondaryTargetRate": 0.45,
+      "maxUtilityRatio": 0.45,
+      "utilityWeight": 0.75
+    }
+  },
+  "slot": {
+    "forceWinProb": 0,
+    "symbolWeights": {
+      "A": 0.2,
+      "D": 0.1,
+      "H": 0.15,
+      "M": 0.15,
+      "S": 0.2,
+      "W": 0.2
+    },
+    "winSuppressProb": 0,
+    "winTiers": [
+      {
+        "key": "jackpot",
+        "labelEn": "Jackpot!",
+        "labelKo": "잭팟!",
+        "lines": 5
+      },
+      {
+        "key": "overdrive",
+        "labelEn": "Overdrive!",
+        "labelKo": "폭주!",
+        "lines": 4
+      },
+      {
+        "key": "burst",
+        "labelEn": "Burst!",
+        "labelKo": "폭발!",
+        "lines": 3
+      }
+    ]
+  },
+  "unitGrades": {
+    "colors": {
+      "advanced": [
+        0.6,
+        0.85,
+        0.65,
+        1
+      ],
+      "legendary": [
+        0.9215686274509803,
+        0.5725490196078431,
+        0.16862745098039217,
+        1
+      ],
+      "normal": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "prism": [
+        0.8,
+        0.4,
+        1,
+        1
+      ],
+      "rare": [
+        0.6,
+        0.75,
+        1,
+        1
+      ],
+      "special": [
+        0.9411764705882353,
+        0.30980392156862746,
+        0.8470588235294118,
+        1
+      ]
+    },
+    "labels": {
+      "advanced": "고급",
+      "legendary": "전설",
+      "normal": "일반",
+      "prism": "프리즘",
+      "rare": "희귀",
+      "special": "특수"
+    },
+    "order": [
+      "normal",
+      "advanced",
+      "rare",
+      "legendary",
+      "prism"
+    ],
+    "probabilities": {
+      "advanced": 0.15,
+      "legendary": 0.004,
+      "normal": 0.7999999999999999,
+      "prism": 0.001,
+      "rare": 0.045,
+      "special": 0
+    }
+  }
+}

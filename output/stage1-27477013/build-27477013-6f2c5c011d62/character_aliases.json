@@ -1,0 +1,2087 @@
+{
+  "aliases": {
+    "Abyss Mage": [
+      "심연술사"
+    ],
+    "Ancient Spearman": [
+      "고대 창병"
+    ],
+    "Angel": [
+      "천사"
+    ],
+    "Angel of Ruin": [
+      "파멸의 천사"
+    ],
+    "Antler": [
+      "안틀러"
+    ],
+    "Apocalypse": [
+      "아포칼립스"
+    ],
+    "Arbiter": [
+      "심판관"
+    ],
+    "Arcanist": [
+      "비술사"
+    ],
+    "Arch-Shaman": [
+      "대주술사"
+    ],
+    "Archangel": [
+      "대천사"
+    ],
+    "Archer": [
+      "MiniArcherMan",
+      "궁수"
+    ],
+    "Archmage": [
+      "대마법사",
+      "아크메이지"
+    ],
+    "Arena Spearman": [
+      "투기 창병"
+    ],
+    "Artillerist": [
+      "화포수"
+    ],
+    "Bagg": [
+      "바그"
+    ],
+    "Barbarian Cavalry": [
+      "야만 기병"
+    ],
+    "Basic": [
+      "기본"
+    ],
+    "Bear": [
+      "곰",
+      "곰 (Bear)"
+    ],
+    "Beast Cavalry": [
+      "환수기병"
+    ],
+    "Beast Knight": [
+      "야수 기사"
+    ],
+    "Best Unit": [
+      "최고 유닛"
+    ],
+    "Black Guard": [
+      "흑위병"
+    ],
+    "Black Panther": [
+      "MiniPanther",
+      "흑표범",
+      "흑표범 (Black Panther)"
+    ],
+    "Boar": [
+      "멧돼지",
+      "멧돼지 (Boar.png)"
+    ],
+    "Bone Mage": [
+      "본 메이지",
+      "해골술사"
+    ],
+    "Bone Spearman": [
+      "백골 창병"
+    ],
+    "Cannoneer": [
+      "캐노니어"
+    ],
+    "Cavalry": [
+      "MiniHorseMan",
+      "기병"
+    ],
+    "Centaur": [
+      "켄타우로스",
+      "켄타우로스"
+    ],
+    "Chaos": [
+      "카오스"
+    ],
+    "Charger": [
+      "돌격병"
+    ],
+    "Chrono Walker": [
+      "크로노워커"
+    ],
+    "Colossus": [
+      "MiniColossus",
+      "거신",
+      "거신 (Colossus)"
+    ],
+    "Crescent Queen": [
+      "초승달 여왕"
+    ],
+    "Crossbowman": [
+      "MiniArcherMan02",
+      "석궁수"
+    ],
+    "Crusher": [
+      "크러셔"
+    ],
+    "Crystal Mage": [
+      "수정술사"
+    ],
+    "Cupid": [
+      "큐피드"
+    ],
+    "Dark Archer": [
+      "암사수",
+      "암흑사수"
+    ],
+    "Dark General": [
+      "암흑 장군"
+    ],
+    "Dark Mage": [
+      "암흑 술사",
+      "흑마법사"
+    ],
+    "Dark Swordsman": [
+      "암검사"
+    ],
+    "Death Knight": [
+      "데스 나이트"
+    ],
+    "Death Lord": [
+      "데스 로드"
+    ],
+    "Decoy Dummy": [
+      "DecoyDummy",
+      "미끼 인형"
+    ],
+    "Demolitionist": [
+      "폭파대장"
+    ],
+    "Diviner": [
+      "예지술사"
+    ],
+    "Dominion": [
+      "도미니온"
+    ],
+    "Dread Cavalry": [
+      "사령기병"
+    ],
+    "Druid": [
+      "드루이드"
+    ],
+    "Duelist": [
+      "MiniPrinceMan",
+      "결투사"
+    ],
+    "Dullahan": [
+      "듀라한"
+    ],
+    "Eclipse": [
+      "이클립스"
+    ],
+    "Eldguard": [
+      "엘드가드"
+    ],
+    "Elf Archer": [
+      "엘프 궁수"
+    ],
+    "Elf Cavalry": [
+      "MiniHorseMan03_hp03",
+      "엘프 기병"
+    ],
+    "Elf Guard": [
+      "엘프 근위병"
+    ],
+    "Elf Knight": [
+      "엘프 기사"
+    ],
+    "Elf Lancer": [
+      "엘프 중기병"
+    ],
+    "Elf Mage": [
+      "엘프 법사"
+    ],
+    "Elf Marksman": [
+      "엘프 사수"
+    ],
+    "Elf Sage": [
+      "엘프 현자"
+    ],
+    "Elf Shaman": [
+      "엘프 주술사"
+    ],
+    "Elf Soldier": [
+      "엘프 병사"
+    ],
+    "Elf Spearman": [
+      "엘프 창병"
+    ],
+    "Emperor": [
+      "황제"
+    ],
+    "Ent": [
+      "엔트"
+    ],
+    "Ent Lord": [
+      "엔트 로드"
+    ],
+    "Executioner": [
+      "처형자"
+    ],
+    "Fallen Angel": [
+      "타락천사"
+    ],
+    "Ferret": [
+      "RingmasterFerret",
+      "페럿",
+      "페럿 (Ferret)"
+    ],
+    "Ferret Tamer": [
+      "FerretTamer",
+      "페럿 조련사",
+      "페럿 조련사 (Ferret Tamer)"
+    ],
+    "Fighter": [
+      "투사"
+    ],
+    "Fire Knight": [
+      "화염 기사"
+    ],
+    "Fire Spirit": [
+      "불 정령"
+    ],
+    "Flame Fighter": [
+      "염투사"
+    ],
+    "Flame Spirit": [
+      "화염 정령"
+    ],
+    "Flamecaller": [
+      "화령술사"
+    ],
+    "Flare": [
+      "플레어"
+    ],
+    "Forbidden Mage": [
+      "금단술사"
+    ],
+    "Frankenstein": [
+      "프랑켄슈타인"
+    ],
+    "Frost Empress": [
+      "빙결여제"
+    ],
+    "Frostblade": [
+      "서리칼날"
+    ],
+    "Gaze": [
+      "게이즈"
+    ],
+    "Gladiator": [
+      "글래디에이터"
+    ],
+    "Gloom": [
+      "글룸"
+    ],
+    "Glory": [
+      "글로리"
+    ],
+    "Grail Knight": [
+      "성배기사"
+    ],
+    "Green Shadow": [
+      "그린 섀도우"
+    ],
+    "Grenadier": [
+      "척탄병"
+    ],
+    "Grizzle": [
+      "그리즐"
+    ],
+    "Guard": [
+      "MiniSpearMan03",
+      "근위병"
+    ],
+    "Guardian": [
+      "수호자"
+    ],
+    "Guardian Golem": [
+      "GuardianGolem",
+      "수호 골렘"
+    ],
+    "Gunslinger": [
+      "총포수"
+    ],
+    "Healer": [
+      "치유술사"
+    ],
+    "Heavy Cavalry": [
+      "MiniHorseMan03",
+      "중기병"
+    ],
+    "High Elf Cavalry": [
+      "하이 엘프 기병"
+    ],
+    "Holy Cavalier": [
+      "MiniHorseMan03_hp02",
+      "성기병"
+    ],
+    "Holy Emperor": [
+      "성황"
+    ],
+    "Holy Knight": [
+      "성기사"
+    ],
+    "Huscarl": [
+      "허스칼"
+    ],
+    "Hussar": [
+      "후사르"
+    ],
+    "Illusion Archer": [
+      "환영사수"
+    ],
+    "Illusionist": [
+      "환술사",
+      "환술사 (Illusionist)"
+    ],
+    "Infantry": [
+      "보병"
+    ],
+    "Iron Cavalry": [
+      "철기병"
+    ],
+    "Jester": [
+      "광대",
+      "광대 (Jester)"
+    ],
+    "Knight": [
+      "MiniSwordMan03",
+      "기사"
+    ],
+    "Lance Master": [
+      "랜스마스터"
+    ],
+    "Lancer": [
+      "랜서"
+    ],
+    "Lich": [
+      "리치"
+    ],
+    "Lich Lord": [
+      "리치로드"
+    ],
+    "Light Cavalry": [
+      "경기병"
+    ],
+    "Longbowman": [
+      "MiniArcherMan03",
+      "장궁병"
+    ],
+    "Luciel": [
+      "루시엘"
+    ],
+    "Luna Sage": [
+      "루나 현자"
+    ],
+    "Mace Soldier": [
+      "철퇴병"
+    ],
+    "Mage": [
+      "MiniMage",
+      "마법사"
+    ],
+    "Magic Swordsman": [
+      "마검사"
+    ],
+    "Magnus": [
+      "마그누스"
+    ],
+    "Marksman Soldier": [
+      "사수 병사"
+    ],
+    "Mirage": [
+      "미라지"
+    ],
+    "Moon Priestess": [
+      "월광사제"
+    ],
+    "Nightmare": [
+      "나이트메어"
+    ],
+    "Oracle": [
+      "예언자"
+    ],
+    "Paladin": [
+      "RarePaladin",
+      "팔라딘"
+    ],
+    "Patroller": [
+      "순찰자"
+    ],
+    "Phantom": [
+      "팬텀"
+    ],
+    "Phase": [
+      "페이즈"
+    ],
+    "Pirate": [
+      "해적"
+    ],
+    "Pirate King": [
+      "해적왕"
+    ],
+    "Primitive Mage": [
+      "원시 법사"
+    ],
+    "Raider": [
+      "약탈자"
+    ],
+    "Rampage Cavalry": [
+      "광폭 기병"
+    ],
+    "Raven": [
+      "레이븐"
+    ],
+    "Reaper": [
+      "리퍼"
+    ],
+    "Reaper Knight": [
+      "사신 기사"
+    ],
+    "Revenant": [
+      "레버넌트"
+    ],
+    "Ringmaster": [
+      "서커스 단장",
+      "서커스 단장 (Ringmaster)"
+    ],
+    "Robin Hood": [
+      "로빈 후드"
+    ],
+    "Rotter": [
+      "부패자"
+    ],
+    "Sage Elf": [
+      "현자 엘프"
+    ],
+    "Salamander": [
+      "샐러맨더"
+    ],
+    "Scout": [
+      "정찰병"
+    ],
+    "Seraph": [
+      "세라프"
+    ],
+    "Shade": [
+      "셰이드"
+    ],
+    "Shadow Knight": [
+      "암기사"
+    ],
+    "Shaman": [
+      "주술사"
+    ],
+    "Sharpshooter": [
+      "명궁"
+    ],
+    "Silencer": [
+      "침묵병"
+    ],
+    "Silver Sniper": [
+      "은빛사수"
+    ],
+    "Skeleton Archer": [
+      "해골궁수"
+    ],
+    "Skull Fighter": [
+      "해골 기사",
+      "해골 투사",
+      "해골 투사"
+    ],
+    "Skull Guard": [
+      "해골 근위병"
+    ],
+    "Skull Lancer": [
+      "해골 중기병"
+    ],
+    "Skull Mage": [
+      "해골 마도사"
+    ],
+    "Skull Marksman": [
+      "해골 사수"
+    ],
+    "Sky Spearman": [
+      "천공병"
+    ],
+    "Slayer": [
+      "슬레이어"
+    ],
+    "Soldier": [
+      "MiniSwordMan02",
+      "병사"
+    ],
+    "Sorcerer": [
+      "마도사"
+    ],
+    "Soul Reaper": [
+      "소울 리퍼",
+      "소울리퍼"
+    ],
+    "Spartan": [
+      "스파르타"
+    ],
+    "Spear Adept": [
+      "창술사"
+    ],
+    "Spear Fighter": [
+      "창투사"
+    ],
+    "Spearguard": [
+      "MiniSpearMan02",
+      "창위병"
+    ],
+    "Spearman": [
+      "MiniSpearMan",
+      "창병"
+    ],
+    "Specter": [
+      "스펙터"
+    ],
+    "Steppe Cavalry": [
+      "초원 기병"
+    ],
+    "Sword Emperor": [
+      "검성제",
+      "검황"
+    ],
+    "Sylvan": [
+      "실반"
+    ],
+    "Templar": [
+      "템플러"
+    ],
+    "Titan": [
+      "타이탄"
+    ],
+    "Trickster": [
+      "트릭스터",
+      "트릭스터 (Trickster)"
+    ],
+    "Undead": [
+      "망자"
+    ],
+    "Undead Abomination": [
+      "언데드 흉물"
+    ],
+    "Undead Brute": [
+      "언데드 거한"
+    ],
+    "Undead Butcher": [
+      "망자 도살자"
+    ],
+    "Undead Swordman": [
+      "망자 검병"
+    ],
+    "Undine": [
+      "운디네"
+    ],
+    "Unit": [
+      "유닛"
+    ],
+    "Urgan": [
+      "우르간"
+    ],
+    "Valkyrie": [
+      "발키리"
+    ],
+    "Victor": [
+      "빅터"
+    ],
+    "Viol": [
+      "바이올"
+    ],
+    "Violet Doom": [
+      "바이올렛 둠"
+    ],
+    "Void Knight": [
+      "공허 기사"
+    ],
+    "Warbear": [
+      "워베어"
+    ],
+    "Warlock": [
+      "워록"
+    ],
+    "Warrior": [
+      "MiniSwordMan",
+      "전사"
+    ],
+    "White Knight": [
+      "백기사"
+    ],
+    "Wild Mage": [
+      "야생 법사"
+    ],
+    "Wildheart": [
+      "숲의 심장"
+    ],
+    "Winged Hussar": [
+      "윙드 후사르"
+    ],
+    "Wolf": [
+      "늑대"
+    ],
+    "Wood Warden": [
+      "우드 워든"
+    ],
+    "Wraith": [
+      "망령"
+    ],
+    "Wraith Spearman": [
+      "망령병"
+    ],
+    "Zen": [
+      "젠"
+    ]
+  },
+  "display": {
+    "Abyss Mage": "심연술사",
+    "Angel": "천사",
+    "Angel of Ruin": "파멸의 천사",
+    "Apocalypse": "아포칼립스",
+    "Archangel": "대천사",
+    "Archmage": "아크메이지",
+    "Beast Cavalry": "환수기병",
+    "Chrono Walker": "크로노워커",
+    "Crescent Queen": "초승달 여왕",
+    "CrownRevenant": "타이탄",
+    "Cupid": "큐피드",
+    "Dark Mage": "흑마법사",
+    "Diviner": "예지술사",
+    "Dominion": "도미니온",
+    "Dread Cavalry": "사령기병",
+    "Dullahan": "듀라한",
+    "Eclipse": "이클립스",
+    "Fallen Angel": "타락천사",
+    "Forbidden Mage": "금단술사",
+    "Grail Knight": "성배기사",
+    "Lance Master": "랜스마스터",
+    "Lancer": "랜서",
+    "LegendarySpecter": "스펙터",
+    "Lich": "리치",
+    "Lich Lord": "리치로드",
+    "Moon Priestess": "월광사제",
+    "Nightmare": "나이트메어",
+    "Oracle": "예언자",
+    "Phantom": "팬텀",
+    "Phase": "페이즈",
+    "Reaper": "리퍼",
+    "Rotter": "부패자",
+    "Seraph": "세라프",
+    "Shade": "셰이드",
+    "Sharpshooter": "명궁",
+    "Silver Sniper": "은빛사수",
+    "Skull Fighter": "해골 투사",
+    "Sky Spearman": "천공병",
+    "Slayer": "슬레이어",
+    "Soul Reaper": "소울리퍼",
+    "Spear Adept": "창술사",
+    "Specter": "스펙터",
+    "Sylvan": "실반",
+    "Titan": "타이탄",
+    "Undead": "망자",
+    "Undead Abomination": "언데드 흉물",
+    "Undead Brute": "언데드 거한",
+    "Undead Butcher": "망자 도살자",
+    "Undead Swordman": "망자 검병",
+    "Valkyrie": "발키리",
+    "Warlock": "워록",
+    "White Knight": "백기사",
+    "Wildheart": "숲의 심장",
+    "공허기사": "공허 기사",
+    "금단술사 (Forbidden Mage)": "금단술사",
+    "나이트메어 (Nightmare)": "나이트메어",
+    "대천사 (Archangel)": "대천사",
+    "도미니온 (Dominion)": "도미니온",
+    "듀라한 (Dullahan)": "듀라한",
+    "랜서 (Lancer)": "랜서",
+    "랜스마스터 (Lance Master)": "랜스마스터",
+    "리치 (Lich)": "리치",
+    "리치로드 (Lich Lord)": "리치로드",
+    "리퍼 (Reaper)": "리퍼",
+    "망자 (Undead)": "망자",
+    "망자 검병 (Undead Swordman)": "망자 검병",
+    "망자 도살자 (Undead Butcher)": "망자 도살자",
+    "명궁 (Sharpshooter)": "명궁",
+    "발키리 (Valkyrie)": "발키리",
+    "백기사 (White Knight)": "백기사",
+    "본메이지": "본 메이지",
+    "부패자 (Rotter)": "부패자",
+    "사령기병 (Dread Cavalry)": "사령기병",
+    "사신기사": "사신 기사",
+    "성배기사 (Grail Knight)": "성배기사",
+    "세라프 (Seraph)": "세라프",
+    "셰이드 (Shade)": "셰이드",
+    "소울리퍼 (Soul Reaper)": "소울리퍼",
+    "숲의 심장 (Wildheart)": "숲의 심장",
+    "스펙터 (Specter)": "스펙터",
+    "슬레이어 (Slayer)": "슬레이어",
+    "실반 (Sylvan)": "실반",
+    "심연술사 (Abyss Mage)": "심연술사",
+    "아크메이지 (Archmage)": "아크메이지",
+    "아포칼립스 (Apocalypse)": "아포칼립스",
+    "암흑술사": "암흑 술사",
+    "암흑장군": "암흑 장군",
+    "야생법사": "야생 법사",
+    "야수기사": "야수 기사",
+    "언데드 거한 (Undead Brute)": "언데드 거한",
+    "언데드 흉물 (Undead Abomination)": "언데드 흉물",
+    "엔트로드": "엔트 로드",
+    "엘프궁수": "엘프 궁수",
+    "엘프기병": "엘프 기병",
+    "엘프기사": "엘프 기사",
+    "엘프법사": "엘프 법사",
+    "엘프병사": "엘프 병사",
+    "엘프창병": "엘프 창병",
+    "예언자 (Oracle)": "예언자",
+    "예지술사 (Diviner)": "예지술사",
+    "우드워든": "우드 워든",
+    "워록 (Warlock)": "워록",
+    "원시법사": "원시 법사",
+    "월광사제 (Moon Priestess)": "월광사제",
+    "은빛사수 (Silver Sniper)": "은빛사수",
+    "이클립스 (Eclipse)": "이클립스",
+    "창술사 (Spear Adept)": "창술사",
+    "천공병 (Sky Spearman)": "천공병",
+    "천사 (Angel)": "천사",
+    "초승달 여왕 (Crescent Queen)": "초승달 여왕",
+    "켄타로우스": "켄타우로스",
+    "켄타로우스 (Centaur)": "켄타우로스",
+    "큐피드 (Cupid)": "큐피드",
+    "크로노워커 (Chrono Walker)": "크로노워커",
+    "타락천사 (Fallen Angel)": "타락천사",
+    "타이탄 (Titan)": "타이탄",
+    "파멸의 천사 (Angel of Ruin)": "파멸의 천사",
+    "팬텀 (Phantom)": "팬텀",
+    "페이즈 (Phase)": "페이즈",
+    "해골 투사_aspd02": "해골 투사",
+    "해골기사": "해골 기사",
+    "화염기사": "화염 기사",
+    "환수기병 (Beast Cavalry)": "환수기병",
+    "흑마법사 (Dark Mage)": "흑마법사"
+  },
+  "factions": {
+    "Abyss Mage": "abyss",
+    "Ancient Spearman": "empire",
+    "Angel of Ruin": "abyss",
+    "Apocalypse": "undead",
+    "Arbiter": "holy",
+    "Archangel": "celestial",
+    "Archmage": "abyss",
+    "Arena Spearman": "outlaw",
+    "Black Guard": "abyss",
+    "Centaur": "tribe",
+    "Chrono Walker": "arcane",
+    "Crescent Queen": "celestial",
+    "CrownRevenant": "abyss",
+    "Crystal Mage": "forest",
+    "Cupid": "celestial",
+    "Dark Archer": "abyss",
+    "Dark Mage": "undead",
+    "Diviner": "arcane",
+    "Dominion": "celestial",
+    "Dullahan": "undead",
+    "Eclipse": "engineer",
+    "Executioner": "abyss",
+    "Fallen Angel": "abyss",
+    "Flamecaller": "arcane",
+    "Frost Empress": "arcane",
+    "Frostblade": "arcane",
+    "Gladiator": "outlaw",
+    "Grail Knight": "holy",
+    "Hussar": "empire",
+    "Illusion Archer": "undead",
+    "Lance Master": "empire",
+    "LegendarySpecter": "abyss",
+    "Lich": "undead",
+    "Lich Lord": "undead",
+    "MiniArcherMan02": "empire",
+    "MiniArcherMan03": "empire",
+    "MiniHorseMan03": "empire",
+    "MiniSpearMan02": "empire",
+    "MiniSpearMan03": "empire",
+    "MiniSwordMan02": "empire",
+    "MiniSwordMan03": "empire",
+    "Mirage": "undead",
+    "Moon Priestess": "celestial",
+    "Nightmare": "undead",
+    "Oracle": "arcane",
+    "Paladin": "holy",
+    "Phantom": "undead",
+    "Phase": "arcane",
+    "RarePaladin": "holy",
+    "Raven": "abyss",
+    "Reaper": "undead",
+    "Revenant": "undead",
+    "Salamander": "arcane",
+    "Seraph": "celestial",
+    "Silver Sniper": "engineer",
+    "Sky Spearman": "celestial",
+    "Soul Reaper": "undead",
+    "Spartan": "empire",
+    "Spear Adept": "empire",
+    "SpearRevenant": "undead",
+    "Specter": "abyss",
+    "Steppe Cavalry": "tribe",
+    "Sylvan": "forest",
+    "Titan": "abyss",
+    "Undine": "forest",
+    "Valkyrie": "celestial",
+    "Warlock": "undead",
+    "White Knight": "holy",
+    "Wildheart": "forest",
+    "Winged Hussar": "empire",
+    "Wraith Spearman": "undead",
+    "검황": "empire",
+    "게이즈": "abyss",
+    "고대 창병": "empire",
+    "광폭 기병": "tribe",
+    "근위병": "empire",
+    "글래디에이터": "outlaw",
+    "기사": "empire",
+    "나이트메어": "undead",
+    "나이트메어 (Nightmare)": "undead",
+    "대사제": "holy",
+    "대주술사": "tribe",
+    "대천사": "celestial",
+    "대천사 (Archangel)": "celestial",
+    "데드아이": "outlaw",
+    "도끼 기병": "outlaw",
+    "도미니온": "celestial",
+    "도미니온 (Dominion)": "celestial",
+    "돌격병": "empire",
+    "듀라한": "undead",
+    "듀라한 (Dullahan)": "undead",
+    "랜스마스터": "empire",
+    "랜스마스터 (Lance Master)": "empire",
+    "레버넌트": "abyss",
+    "레버넌트 (Revenant)": "undead",
+    "레이븐": "abyss",
+    "레이븐 (Raven)": "abyss",
+    "레인저": "outlaw",
+    "리치": "undead",
+    "리치 (Lich)": "undead",
+    "리치로드": "undead",
+    "리치로드 (Lich Lord)": "undead",
+    "리퍼": "undead",
+    "리퍼 (Reaper)": "undead",
+    "마검사": "abyss",
+    "마그누스": "abyss",
+    "망령병": "undead",
+    "망령병 (Wraith Spearman)": "undead",
+    "명사수": "tribe",
+    "무법 기병": "outlaw",
+    "무법자": "outlaw",
+    "미라지": "undead",
+    "미라지 (Mirage)": "undead",
+    "바그": "tribe",
+    "바바리안": "tribe",
+    "바이킹": "tribe",
+    "발키리": "celestial",
+    "발키리 (Valkyrie)": "celestial",
+    "백기사": "holy",
+    "백기사 (White Knight)": "holy",
+    "베테랑": "outlaw",
+    "병사": "empire",
+    "빅터": "engineer",
+    "빙결여제": "arcane",
+    "빙결여제 (Frost Empress)": "arcane",
+    "사수 병사": "tribe",
+    "샐러맨더": "arcane",
+    "서리칼날": "arcane",
+    "서리칼날 (Frostblade)": "arcane",
+    "석궁수": "empire",
+    "성기사": "holy",
+    "성배기사": "holy",
+    "성배기사 (Grail Knight)": "holy",
+    "세라프": "celestial",
+    "세라프 (Seraph)": "celestial",
+    "소울리퍼": "undead",
+    "소울리퍼 (Soul Reaper)": "undead",
+    "수정술사": "forest",
+    "순찰자": "tribe",
+    "숲의 심장": "forest",
+    "숲의 심장 (Wildheart)": "forest",
+    "스파르타": "empire",
+    "스펙터": "abyss",
+    "스펙터 (Specter)": "abyss",
+    "실반": "forest",
+    "실반 (Sylvan)": "forest",
+    "심연술사": "abyss",
+    "심연술사 (Abyss Mage)": "abyss",
+    "심판관": "holy",
+    "심판관 (Arbiter)": "holy",
+    "아크메이지": "abyss",
+    "아크메이지 (Archmage)": "abyss",
+    "아포칼립스": "undead",
+    "아포칼립스 (Apocalypse)": "undead",
+    "암검사": "abyss",
+    "암흑사수": "abyss",
+    "암흑사수 (Dark Archer)": "abyss",
+    "야만 기병": "tribe",
+    "야생법사": "tribe",
+    "약탈자": "outlaw",
+    "엔트": "forest",
+    "엔트로드": "forest",
+    "엘프 궁수": "forest",
+    "엘프 기병": "forest",
+    "엘프 기사": "forest",
+    "엘프 법사": "forest",
+    "엘프 병사": "forest",
+    "엘프 보병": "forest",
+    "엘프 현자": "forest",
+    "엘프궁수": "forest",
+    "엘프기사": "forest",
+    "엘프법사": "forest",
+    "엘프병사": "forest",
+    "염투사": "arcane",
+    "예언자": "arcane",
+    "예언자 (Oracle)": "arcane",
+    "예지술사": "arcane",
+    "예지술사 (Diviner)": "arcane",
+    "운디네": "forest",
+    "워록": "undead",
+    "워록 (Warlock)": "undead",
+    "원시법사": "tribe",
+    "월광사제": "celestial",
+    "월광사제 (Moon Priestess)": "celestial",
+    "윙드 후사르": "empire",
+    "윙드 후사르 (Winged Hussar)": "empire",
+    "은빛사수": "engineer",
+    "은빛사수 (Silver Sniper)": "engineer",
+    "이클립스": "engineer",
+    "이클립스 (Eclipse)": "engineer",
+    "장군": "outlaw",
+    "장궁병": "empire",
+    "주술사": "tribe",
+    "중기병": "empire",
+    "창술사": "empire",
+    "창술사 (Spear Adept)": "empire",
+    "창위병": "empire",
+    "처형자": "abyss",
+    "처형자 (Executioner)": "abyss",
+    "척탄병": "engineer",
+    "천공병": "celestial",
+    "천공병 (Sky Spearman)": "celestial",
+    "초승달 여왕": "celestial",
+    "초승달 여왕 (Crescent Queen)": "celestial",
+    "초원 기병": "tribe",
+    "초원 기병 (Steppe Cavalry)": "tribe",
+    "치유술사": "holy",
+    "캐노니어": "outlaw",
+    "켄타로우스": "tribe",
+    "켄타로우스 (Centaur)": "tribe",
+    "켄타우로스": "tribe",
+    "켄타우로스 (Centaur)": "tribe",
+    "큐피드": "celestial",
+    "큐피드 (Cupid)": "celestial",
+    "크로노워커": "arcane",
+    "크로노워커 (Chrono Walker)": "arcane",
+    "타락천사": "abyss",
+    "타락천사 (Fallen Angel)": "abyss",
+    "타이탄": "abyss",
+    "타이탄 (Titan)": "abyss",
+    "템플러": "holy",
+    "투기 창병": "outlaw",
+    "파멸의 천사": "abyss",
+    "파멸의 천사 (Angel of Ruin)": "abyss",
+    "팔라딘": "holy",
+    "팔라딘 (Paladin)": "holy",
+    "팬텀": "undead",
+    "팬텀 (Phantom)": "undead",
+    "페이즈": "arcane",
+    "페이즈 (Phase)": "arcane",
+    "폭파대장": "engineer",
+    "프랑켄슈타인": "engineer",
+    "플레어": "arcane",
+    "하이 엘프": "forest",
+    "하이 엘프 기병": "forest",
+    "하이 엘프 보병": "forest",
+    "해적": "outlaw",
+    "해적대장": "outlaw",
+    "해적왕": "outlaw",
+    "화령술사": "arcane",
+    "화포수": "outlaw",
+    "환영사수": "undead",
+    "환영사수 (Illusion Archer)": "undead",
+    "황제": "empire",
+    "후사르": "empire",
+    "후사르 (Hussar)": "empire",
+    "흑마법사": "undead",
+    "흑마법사 (Dark Mage)": "undead",
+    "흑위병": "abyss",
+    "흑위병 (Black Guard)": "abyss"
+  },
+  "names": {
+    "DecoyDummy": "Decoy Dummy",
+    "FerretTamer": "Ferret Tamer",
+    "GuardianGolem": "Guardian Golem",
+    "MiniArcherMan": "Archer",
+    "MiniArcherMan02": "Crossbowman",
+    "MiniArcherMan03": "Longbowman",
+    "MiniColossus": "Colossus",
+    "MiniHorseMan": "Cavalry",
+    "MiniHorseMan03": "Heavy Cavalry",
+    "MiniHorseMan03_hp02": "Holy Cavalier",
+    "MiniHorseMan03_hp03": "Elf Cavalry",
+    "MiniMage": "Mage",
+    "MiniPanther": "Black Panther",
+    "MiniPrinceMan": "Duelist",
+    "MiniSpearMan": "Spearman",
+    "MiniSpearMan02": "Spearguard",
+    "MiniSpearMan03": "Guard",
+    "MiniSwordMan": "Warrior",
+    "MiniSwordMan02": "Soldier",
+    "MiniSwordMan03": "Knight",
+    "RarePaladin": "Paladin",
+    "RingmasterFerret": "Ferret",
+    "거신": "Colossus",
+    "거신 (Colossus)": "Colossus",
+    "검성제": "Sword Emperor",
+    "검황": "Sword Emperor",
+    "게이즈": "Gaze",
+    "결투사": "Duelist",
+    "경기병": "Light Cavalry",
+    "고대 창병": "Ancient Spearman",
+    "곰": "Bear",
+    "곰 (Bear)": "Bear",
+    "공허 기사": "Void Knight",
+    "광대": "Jester",
+    "광대 (Jester)": "Jester",
+    "광폭 기병": "Rampage Cavalry",
+    "궁수": "Archer",
+    "그리즐": "Grizzle",
+    "그린 섀도우": "Green Shadow",
+    "근위병": "Guard",
+    "글래디에이터": "Gladiator",
+    "글로리": "Glory",
+    "글룸": "Gloom",
+    "금단술사": "Forbidden Mage",
+    "기병": "Cavalry",
+    "기본": "Basic",
+    "기사": "Knight",
+    "나이트메어": "Nightmare",
+    "늑대": "Wolf",
+    "대마법사": "Archmage",
+    "대주술사": "Arch-Shaman",
+    "대천사": "Archangel",
+    "데스 나이트": "Death Knight",
+    "데스 로드": "Death Lord",
+    "도미니온": "Dominion",
+    "돌격병": "Charger",
+    "듀라한": "Dullahan",
+    "드루이드": "Druid",
+    "랜서": "Lancer",
+    "랜스마스터": "Lance Master",
+    "레버넌트": "Revenant",
+    "레이븐": "Raven",
+    "로빈 후드": "Robin Hood",
+    "루나 현자": "Luna Sage",
+    "루시엘": "Luciel",
+    "리치": "Lich",
+    "리치로드": "Lich Lord",
+    "리퍼": "Reaper",
+    "마검사": "Magic Swordsman",
+    "마그누스": "Magnus",
+    "마도사": "Sorcerer",
+    "마법사": "Mage",
+    "망령": "Wraith",
+    "망령병": "Wraith Spearman",
+    "망자": "Undead",
+    "망자 검병": "Undead Swordman",
+    "망자 도살자": "Undead Butcher",
+    "멧돼지": "Boar",
+    "멧돼지 (Boar.png)": "Boar",
+    "명궁": "Sharpshooter",
+    "미끼 인형": "Decoy Dummy",
+    "미라지": "Mirage",
+    "바그": "Bagg",
+    "바이올": "Viol",
+    "바이올렛 둠": "Violet Doom",
+    "발키리": "Valkyrie",
+    "백골 창병": "Bone Spearman",
+    "백기사": "White Knight",
+    "병사": "Soldier",
+    "보병": "Infantry",
+    "본 메이지": "Bone Mage",
+    "부패자": "Rotter",
+    "불 정령": "Fire Spirit",
+    "비술사": "Arcanist",
+    "빅터": "Victor",
+    "빙결여제": "Frost Empress",
+    "사령기병": "Dread Cavalry",
+    "사수 병사": "Marksman Soldier",
+    "사신 기사": "Reaper Knight",
+    "샐러맨더": "Salamander",
+    "서리칼날": "Frostblade",
+    "서커스 단장": "Ringmaster",
+    "서커스 단장 (Ringmaster)": "Ringmaster",
+    "석궁수": "Crossbowman",
+    "성기병": "Holy Cavalier",
+    "성기사": "Holy Knight",
+    "성배기사": "Grail Knight",
+    "성황": "Holy Emperor",
+    "세라프": "Seraph",
+    "셰이드": "Shade",
+    "소울 리퍼": "Soul Reaper",
+    "소울리퍼": "Soul Reaper",
+    "수정술사": "Crystal Mage",
+    "수호 골렘": "Guardian Golem",
+    "수호자": "Guardian",
+    "순찰자": "Patroller",
+    "숲의 심장": "Wildheart",
+    "스파르타": "Spartan",
+    "스펙터": "Specter",
+    "슬레이어": "Slayer",
+    "실반": "Sylvan",
+    "심연술사": "Abyss Mage",
+    "심판관": "Arbiter",
+    "아크메이지": "Archmage",
+    "아포칼립스": "Apocalypse",
+    "안틀러": "Antler",
+    "암검사": "Dark Swordsman",
+    "암기사": "Shadow Knight",
+    "암사수": "Dark Archer",
+    "암흑 술사": "Dark Mage",
+    "암흑 장군": "Dark General",
+    "암흑사수": "Dark Archer",
+    "야만 기병": "Barbarian Cavalry",
+    "야생 법사": "Wild Mage",
+    "야수 기사": "Beast Knight",
+    "약탈자": "Raider",
+    "언데드 거한": "Undead Brute",
+    "언데드 흉물": "Undead Abomination",
+    "엔트": "Ent",
+    "엔트 로드": "Ent Lord",
+    "엘드가드": "Eldguard",
+    "엘프 궁수": "Elf Archer",
+    "엘프 근위병": "Elf Guard",
+    "엘프 기병": "Elf Cavalry",
+    "엘프 기사": "Elf Knight",
+    "엘프 법사": "Elf Mage",
+    "엘프 병사": "Elf Soldier",
+    "엘프 사수": "Elf Marksman",
+    "엘프 주술사": "Elf Shaman",
+    "엘프 중기병": "Elf Lancer",
+    "엘프 창병": "Elf Spearman",
+    "엘프 현자": "Elf Sage",
+    "염투사": "Flame Fighter",
+    "예언자": "Oracle",
+    "예지술사": "Diviner",
+    "우드 워든": "Wood Warden",
+    "우르간": "Urgan",
+    "운디네": "Undine",
+    "워록": "Warlock",
+    "워베어": "Warbear",
+    "원시 법사": "Primitive Mage",
+    "월광사제": "Moon Priestess",
+    "윙드 후사르": "Winged Hussar",
+    "유닛": "Unit",
+    "은빛사수": "Silver Sniper",
+    "이클립스": "Eclipse",
+    "장궁병": "Longbowman",
+    "전사": "Warrior",
+    "정찰병": "Scout",
+    "젠": "Zen",
+    "주술사": "Shaman",
+    "중기병": "Heavy Cavalry",
+    "창병": "Spearman",
+    "창술사": "Spear Adept",
+    "창위병": "Spearguard",
+    "창투사": "Spear Fighter",
+    "처형자": "Executioner",
+    "척탄병": "Grenadier",
+    "천공병": "Sky Spearman",
+    "천사": "Angel",
+    "철기병": "Iron Cavalry",
+    "철퇴병": "Mace Soldier",
+    "초승달 여왕": "Crescent Queen",
+    "초원 기병": "Steppe Cavalry",
+    "총포수": "Gunslinger",
+    "최고 유닛": "Best Unit",
+    "치유술사": "Healer",
+    "침묵병": "Silencer",
+    "카오스": "Chaos",
+    "캐노니어": "Cannoneer",
+    "켄타로우스": "Centaur",
+    "켄타우로스": "Centaur",
+    "큐피드": "Cupid",
+    "크러셔": "Crusher",
+    "크로노워커": "Chrono Walker",
+    "타락천사": "Fallen Angel",
+    "타이탄": "Titan",
+    "템플러": "Templar",
+    "투기 창병": "Arena Spearman",
+    "투사": "Fighter",
+    "트릭스터": "Trickster",
+    "트릭스터 (Trickster)": "Trickster",
+    "파멸의 천사": "Angel of Ruin",
+    "팔라딘": "Paladin",
+    "팬텀": "Phantom",
+    "페럿": "Ferret",
+    "페럿 (Ferret)": "Ferret",
+    "페럿 조련사": "Ferret Tamer",
+    "페럿 조련사 (Ferret Tamer)": "Ferret Tamer",
+    "페이즈": "Phase",
+    "폭파대장": "Demolitionist",
+    "프랑켄슈타인": "Frankenstein",
+    "플레어": "Flare",
+    "하이 엘프 기병": "High Elf Cavalry",
+    "해골 근위병": "Skull Guard",
+    "해골 기사": "Skull Fighter",
+    "해골 마도사": "Skull Mage",
+    "해골 사수": "Skull Marksman",
+    "해골 중기병": "Skull Lancer",
+    "해골 투사": "Skull Fighter",
+    "해골 투사_aspd02": "Skull Fighter",
+    "해골궁수": "Skeleton Archer",
+    "해골술사": "Bone Mage",
+    "해적": "Pirate",
+    "해적왕": "Pirate King",
+    "허스칼": "Huscarl",
+    "현자 엘프": "Sage Elf",
+    "화령술사": "Flamecaller",
+    "화염 기사": "Fire Knight",
+    "화염 정령": "Flame Spirit",
+    "화포수": "Artillerist",
+    "환수기병": "Beast Cavalry",
+    "환술사": "Illusionist",
+    "환술사 (Illusionist)": "Illusionist",
+    "환영사수": "Illusion Archer",
+    "황제": "Emperor",
+    "후사르": "Hussar",
+    "흑마법사": "Dark Mage",
+    "흑위병": "Black Guard",
+    "흑표범": "Black Panther",
+    "흑표범 (Black Panther)": "Black Panther"
+  },
+  "skills": {
+    "Abyss Mage": [
+      "abyssal_ray"
+    ],
+    "Angel of Ruin": [
+      "doom_resonance"
+    ],
+    "Apocalypse": [
+      "cataclysm_flurry"
+    ],
+    "Arbiter": [
+      "judgments_radiance"
+    ],
+    "Archangel": [
+      "heavens_judgment"
+    ],
+    "Archmage": [
+      "arcane_unleashing"
+    ],
+    "Black Guard": [
+      "chain_spear"
+    ],
+    "Centaur": [
+      "wild_stampede"
+    ],
+    "Chrono Walker": [
+      "temporal_assault"
+    ],
+    "Crescent Queen": [
+      "crescent_requital"
+    ],
+    "CrownRevenant": [
+      "titans_gaze"
+    ],
+    "Crystal Mage": [
+      "cleansing_wave"
+    ],
+    "Cupid": [
+      "salvation_arrow"
+    ],
+    "Dark Archer": [
+      "arrow_rain"
+    ],
+    "Dark Mage": [
+      "life_siphon"
+    ],
+    "Dark Swordsman": [
+      "shadow_harvest"
+    ],
+    "Diviner": [
+      "spell_echo"
+    ],
+    "Dominion": [
+      "absolute_judgment"
+    ],
+    "Dullahan": [
+      "flash_slash"
+    ],
+    "Eclipse": [
+      "eclipse_snipe"
+    ],
+    "Executioner": [
+      "execution_chain"
+    ],
+    "Fallen Angel": [
+      "rupturing_descent"
+    ],
+    "Ferret Tamer": [
+      "ferret_courier"
+    ],
+    "FerretTamer": [
+      "ferret_courier"
+    ],
+    "Flamecaller": [
+      "flame_call"
+    ],
+    "Frost Empress": [
+      "glacial_shatter"
+    ],
+    "Frostblade": [
+      "frost_spike"
+    ],
+    "Gaze": [
+      "arcane_collapse"
+    ],
+    "Gladiator": [
+      "spear_cyclone"
+    ],
+    "Grail Knight": [
+      "grail_swordfall"
+    ],
+    "Hussar": [
+      "victory_signal"
+    ],
+    "Illusion Archer": [
+      "hollow_arrow"
+    ],
+    "Illusionist": [
+      "mass_charm"
+    ],
+    "J": [
+      "two_faced_card"
+    ],
+    "Jester": [
+      "two_faced_card"
+    ],
+    "Joker": [
+      "two_faced_card"
+    ],
+    "Lance Master": [
+      "peerless_spear"
+    ],
+    "LegendarySpecter": [
+      "shrink_ray"
+    ],
+    "Lich": [
+      "call_of_the_dead"
+    ],
+    "Lich Lord": [
+      "legion_of_the_dead"
+    ],
+    "Magic Swordsman": [
+      "spellblade_vortex"
+    ],
+    "Magnus": [
+      "ruin_tremor"
+    ],
+    "MiniArcherMan02": [
+      "twin_bolt"
+    ],
+    "MiniArcherMan03": [
+      "triple_shot"
+    ],
+    "MiniSpearMan02": [
+      "down_strike"
+    ],
+    "MiniSpearMan03": [
+      "impact_strike"
+    ],
+    "MiniSwordMan02": [
+      "guard_stance"
+    ],
+    "MiniSwordMan03": [
+      "counter_stance"
+    ],
+    "Mirage": [
+      "devouring_arrow"
+    ],
+    "Moon Priestess": [
+      "moonlit_memory"
+    ],
+    "Nightmare": [
+      "nightmare_flurry"
+    ],
+    "Oracle": [
+      "prophetic_mirror"
+    ],
+    "Paladin": [
+      "condemning_strike"
+    ],
+    "Phantom": [
+      "flash_barrage"
+    ],
+    "Phase": [
+      "dimensional_duel"
+    ],
+    "RarePaladin": [
+      "condemning_strike"
+    ],
+    "Raven": [
+      "twilight_barrage"
+    ],
+    "Reaper": [
+      "reapers_dance"
+    ],
+    "Ringmaster": [
+      "ferret_express"
+    ],
+    "Salamander": [
+      "flame_descent"
+    ],
+    "Seraph": [
+      "celestial_return"
+    ],
+    "Silver Sniper": [
+      "chain_snipe"
+    ],
+    "Sky Spearman": [
+      "rift_arsenal"
+    ],
+    "Soul Reaper": [
+      "soul_severance"
+    ],
+    "Spartan": [
+      "crushing_counter"
+    ],
+    "Spear Adept": [
+      "lance_extension"
+    ],
+    "SpearRevenant": [
+      "spectral_return"
+    ],
+    "Specter": [
+      "shrink_ray"
+    ],
+    "Steppe Cavalry": [
+      "call_of_the_plains"
+    ],
+    "Sylvan": [
+      "bramble_prison"
+    ],
+    "Titan": [
+      "titans_gaze"
+    ],
+    "Trickster": [
+      "charm"
+    ],
+    "Undine": [
+      "triple_tide"
+    ],
+    "Valkyrie": [
+      "celestial_arsenal"
+    ],
+    "Warlock": [
+      "soul_feast"
+    ],
+    "White Knight": [
+      "guardian_swordfall"
+    ],
+    "Wildheart": [
+      "elderwood_prison"
+    ],
+    "Winged Hussar": [
+      "wings_of_victory"
+    ],
+    "Wraith Spearman": [
+      "spectral_rush"
+    ],
+    "검황": [
+      "emperors_roar"
+    ],
+    "게이즈": [
+      "arcane_collapse"
+    ],
+    "게이즈 (Gaze)": [
+      "arcane_collapse"
+    ],
+    "고대 창병": [
+      "burst_thrust"
+    ],
+    "광대": [
+      "two_faced_card"
+    ],
+    "광폭 기병": [
+      "frenzied_assault"
+    ],
+    "근위병": [
+      "impact_strike"
+    ],
+    "글래디에이터": [
+      "spear_cyclone"
+    ],
+    "글래디에이터 (Gladiator)": [
+      "spear_cyclone"
+    ],
+    "기사": [
+      "counter_stance"
+    ],
+    "나이트메어": [
+      "nightmare_flurry"
+    ],
+    "나이트메어 (Nightmare)": [
+      "nightmare_flurry"
+    ],
+    "대사제": [
+      "healing_sanctuary"
+    ],
+    "대주술사": [
+      "arcane_core"
+    ],
+    "대천사": [
+      "heavens_judgment"
+    ],
+    "대천사 (Archangel)": [
+      "heavens_judgment"
+    ],
+    "데드아이": [
+      "deadly_bullet"
+    ],
+    "도끼 기병": [
+      "blood_price"
+    ],
+    "도미니온": [
+      "absolute_judgment"
+    ],
+    "도미니온 (Dominion)": [
+      "absolute_judgment"
+    ],
+    "돌격병": [
+      "ground_slam"
+    ],
+    "듀라한": [
+      "flash_slash"
+    ],
+    "듀라한 (Dullahan)": [
+      "flash_slash"
+    ],
+    "랜스마스터": [
+      "peerless_spear"
+    ],
+    "랜스마스터 (Lance Master)": [
+      "peerless_spear"
+    ],
+    "레이븐": [
+      "twilight_barrage"
+    ],
+    "레이븐 (Raven)": [
+      "twilight_barrage"
+    ],
+    "레인저": [
+      "piercing_bullet"
+    ],
+    "리치": [
+      "call_of_the_dead"
+    ],
+    "리치 (Lich)": [
+      "call_of_the_dead"
+    ],
+    "리치로드": [
+      "legion_of_the_dead"
+    ],
+    "리치로드 (Lich Lord)": [
+      "legion_of_the_dead"
+    ],
+    "리퍼": [
+      "reapers_dance"
+    ],
+    "리퍼 (Reaper)": [
+      "reapers_dance"
+    ],
+    "마검사": [
+      "spellblade_vortex"
+    ],
+    "마검사 (Magic Swordsman)": [
+      "spellblade_vortex"
+    ],
+    "마그누스": [
+      "ruin_tremor"
+    ],
+    "마그누스 (Magnus)": [
+      "ruin_tremor"
+    ],
+    "망령병": [
+      "spectral_rush"
+    ],
+    "망령병 (Wraith Spearman)": [
+      "spectral_rush"
+    ],
+    "명사수": [
+      "headshot"
+    ],
+    "무법 기병": [
+      "blood_rampage"
+    ],
+    "무법자": [
+      "savage_slash"
+    ],
+    "미라지": [
+      "devouring_arrow"
+    ],
+    "미라지 (Mirage)": [
+      "devouring_arrow"
+    ],
+    "바그": [
+      "beast_kick"
+    ],
+    "바바리안": [
+      "berserk_axe"
+    ],
+    "바이킹": [
+      "battle_cry"
+    ],
+    "발키리": [
+      "celestial_arsenal"
+    ],
+    "발키리 (Valkyrie)": [
+      "celestial_arsenal"
+    ],
+    "백기사": [
+      "guardian_swordfall"
+    ],
+    "백기사 (White Knight)": [
+      "guardian_swordfall"
+    ],
+    "베테랑": [
+      "piercing_thrust"
+    ],
+    "병사": [
+      "guard_stance"
+    ],
+    "빅터": [
+      "volt_saw"
+    ],
+    "빙결여제": [
+      "glacial_shatter"
+    ],
+    "빙결여제 (Frost Empress)": [
+      "glacial_shatter"
+    ],
+    "사수 병사": [
+      "heavy_kick"
+    ],
+    "샐러맨더": [
+      "flame_descent"
+    ],
+    "샐러맨더 (Salamander)": [
+      "flame_descent"
+    ],
+    "서리칼날": [
+      "frost_spike"
+    ],
+    "서리칼날 (Frostblade)": [
+      "frost_spike"
+    ],
+    "서커스 단장": [
+      "ferret_express"
+    ],
+    "서커스 단장 (Ringmaster)": [
+      "ferret_express"
+    ],
+    "석궁수": [
+      "twin_bolt"
+    ],
+    "성기사": [
+      "holy_barrier"
+    ],
+    "성배기사": [
+      "grail_swordfall"
+    ],
+    "성배기사 (Grail Knight)": [
+      "grail_swordfall"
+    ],
+    "세라프": [
+      "celestial_return"
+    ],
+    "세라프 (Seraph)": [
+      "celestial_return"
+    ],
+    "소울리퍼": [
+      "soul_severance"
+    ],
+    "소울리퍼 (Soul Reaper)": [
+      "soul_severance"
+    ],
+    "수정술사": [
+      "cleansing_wave"
+    ],
+    "수정술사 (Crystal Mage)": [
+      "cleansing_wave"
+    ],
+    "순찰자": [
+      "precision_shot"
+    ],
+    "숲의 심장": [
+      "elderwood_prison"
+    ],
+    "숲의 심장 (Wildheart)": [
+      "elderwood_prison"
+    ],
+    "스파르타": [
+      "crushing_counter"
+    ],
+    "스파르타 (Spartan)": [
+      "crushing_counter"
+    ],
+    "스펙터 (Specter)": [
+      "shrink_ray"
+    ],
+    "실반": [
+      "bramble_prison"
+    ],
+    "실반 (Sylvan)": [
+      "bramble_prison"
+    ],
+    "심연술사": [
+      "abyssal_ray"
+    ],
+    "심연술사 (Abyss Mage)": [
+      "abyssal_ray"
+    ],
+    "심판관": [
+      "judgments_radiance"
+    ],
+    "심판관 (Arbiter)": [
+      "judgments_radiance"
+    ],
+    "아크메이지": [
+      "arcane_unleashing"
+    ],
+    "아크메이지 (Archmage)": [
+      "arcane_unleashing"
+    ],
+    "아포칼립스": [
+      "cataclysm_flurry"
+    ],
+    "아포칼립스 (Apocalypse)": [
+      "cataclysm_flurry"
+    ],
+    "암검사": [
+      "shadow_harvest"
+    ],
+    "암검사 (Dark Swordsman)": [
+      "shadow_harvest"
+    ],
+    "암흑사수": [
+      "arrow_rain"
+    ],
+    "암흑사수 (Dark Archer)": [
+      "arrow_rain"
+    ],
+    "야만 기병": [
+      "assault_strike"
+    ],
+    "야생 법사": [
+      "savage_tusk"
+    ],
+    "야생법사": [
+      "savage_tusk"
+    ],
+    "약탈자": [
+      "bleeding_strike"
+    ],
+    "엔트": [
+      "life_sap"
+    ],
+    "엔트로드": [
+      "root_drain"
+    ],
+    "엘프 궁수": [
+      "shackle_arrow"
+    ],
+    "엘프 기병": [
+      "assault_guard"
+    ],
+    "엘프 법사": [
+      "binding_bolt"
+    ],
+    "엘프 보병": [
+      "guardian_challenge"
+    ],
+    "엘프 현자": [
+      "binding_circle"
+    ],
+    "엘프궁수": [
+      "shackle_arrow"
+    ],
+    "엘프기병": [
+      "assault_guard"
+    ],
+    "엘프기사": [
+      "guardblade"
+    ],
+    "엘프법사": [
+      "binding_bolt"
+    ],
+    "엘프병사": [
+      "guard_thrust"
+    ],
+    "염투사": [
+      "flame_eruption"
+    ],
+    "예언자": [
+      "prophetic_mirror"
+    ],
+    "예언자 (Oracle)": [
+      "prophetic_mirror"
+    ],
+    "예지술사": [
+      "spell_echo"
+    ],
+    "예지술사 (Diviner)": [
+      "spell_echo"
+    ],
+    "운디네": [
+      "triple_tide"
+    ],
+    "운디네 (Undine)": [
+      "triple_tide"
+    ],
+    "워록": [
+      "soul_feast"
+    ],
+    "워록 (Warlock)": [
+      "soul_feast"
+    ],
+    "원시 법사": [
+      "mountain_roar"
+    ],
+    "원시법사": [
+      "mountain_roar"
+    ],
+    "월광사제": [
+      "moonlit_memory"
+    ],
+    "월광사제 (Moon Priestess)": [
+      "moonlit_memory"
+    ],
+    "윙드 후사르": [
+      "wings_of_victory"
+    ],
+    "윙드 후사르 (Winged Hussar)": [
+      "wings_of_victory"
+    ],
+    "은빛사수": [
+      "chain_snipe"
+    ],
+    "은빛사수 (Silver Sniper)": [
+      "chain_snipe"
+    ],
+    "이클립스": [
+      "eclipse_snipe"
+    ],
+    "이클립스 (Eclipse)": [
+      "eclipse_snipe"
+    ],
+    "장군": [
+      "earth_crush"
+    ],
+    "장궁병": [
+      "triple_shot"
+    ],
+    "주술사": [
+      "arcane_orb"
+    ],
+    "중기병": [
+      "crushing_slam"
+    ],
+    "창술사": [
+      "lance_extension"
+    ],
+    "창술사 (Spear Adept)": [
+      "lance_extension"
+    ],
+    "창위병": [
+      "down_strike"
+    ],
+    "처형자": [
+      "execution_chain"
+    ],
+    "처형자 (Executioner)": [
+      "execution_chain"
+    ],
+    "척탄병": [
+      "timed_keg"
+    ],
+    "천공병": [
+      "rift_arsenal"
+    ],
+    "천공병 (Sky Spearman)": [
+      "rift_arsenal"
+    ],
+    "초승달 여왕": [
+      "crescent_requital"
+    ],
+    "초승달 여왕 (Crescent Queen)": [
+      "crescent_requital"
+    ],
+    "초원 기병": [
+      "call_of_the_plains"
+    ],
+    "초원 기병 (Steppe Cavalry)": [
+      "call_of_the_plains"
+    ],
+    "치유술사": [
+      "healing_field"
+    ],
+    "캐노니어": [
+      "shatter_cannon"
+    ],
+    "켄타로우스": [
+      "wild_stampede"
+    ],
+    "켄타로우스 (Centaur)": [
+      "wild_stampede"
+    ],
+    "켄타우로스": [
+      "wild_stampede"
+    ],
+    "켄타우로스 (Centaur)": [
+      "wild_stampede"
+    ],
+    "큐피드": [
+      "salvation_arrow"
+    ],
+    "큐피드 (Cupid)": [
+      "salvation_arrow"
+    ],
+    "크로노워커": [
+      "temporal_assault"
+    ],
+    "크로노워커 (Chrono Walker)": [
+      "temporal_assault"
+    ],
+    "타락천사": [
+      "rupturing_descent"
+    ],
+    "타락천사 (Fallen Angel)": [
+      "rupturing_descent"
+    ],
+    "타이탄": [
+      "titans_gaze"
+    ],
+    "타이탄 (Titan)": [
+      "titans_gaze"
+    ],
+    "템플러": [
+      "guardian_oath"
+    ],
+    "투기 창병": [
+      "collision_drive"
+    ],
+    "트릭스터": [
+      "charm"
+    ],
+    "트릭스터 (Trickster)": [
+      "charm"
+    ],
+    "파멸의 천사": [
+      "doom_resonance"
+    ],
+    "파멸의 천사 (Angel of Ruin)": [
+      "doom_resonance"
+    ],
+    "팔라딘 (Paladin)": [
+      "condemning_strike"
+    ],
+    "팬텀": [
+      "flash_barrage"
+    ],
+    "팬텀 (Phantom)": [
+      "flash_barrage"
+    ],
+    "페럿 조련사": [
+      "ferret_courier"
+    ],
+    "페럿 조련사 (Ferret Tamer)": [
+      "ferret_courier"
+    ],
+    "페이즈": [
+      "dimensional_duel"
+    ],
+    "페이즈 (Phase)": [
+      "dimensional_duel"
+    ],
+    "폭파대장": [
+      "concussion_bomb"
+    ],
+    "프랑켄슈타인": [
+      "overload_discharge"
+    ],
+    "플레어": [
+      "combustion_blast"
+    ],
+    "하이 엘프": [
+      "gale_bow"
+    ],
+    "하이 엘프 기병": [
+      "assault_barrier"
+    ],
+    "하이 엘프 보병": [
+      "ironwall_challenge"
+    ],
+    "해적": [
+      "blade_wave"
+    ],
+    "해적왕": [
+      "storm_blade"
+    ],
+    "화령술사": [
+      "flame_call"
+    ],
+    "화령술사 (Flamecaller)": [
+      "flame_call"
+    ],
+    "화포수": [
+      "suppressive_round"
+    ],
+    "환술사": [
+      "mass_charm"
+    ],
+    "환술사 (Illusionist)": [
+      "mass_charm"
+    ],
+    "환영사수": [
+      "hollow_arrow"
+    ],
+    "환영사수 (Illusion Archer)": [
+      "hollow_arrow"
+    ],
+    "황제": [
+      "blood_surge"
+    ],
+    "후사르": [
+      "victory_signal"
+    ],
+    "후사르 (Hussar)": [
+      "victory_signal"
+    ],
+    "흑마법사": [
+      "life_siphon"
+    ],
+    "흑마법사 (Dark Mage)": [
+      "life_siphon"
+    ],
+    "흑위병": [
+      "chain_spear"
+    ],
+    "흑위병 (Black Guard)": [
+      "chain_spear"
+    ]
+  }
+}

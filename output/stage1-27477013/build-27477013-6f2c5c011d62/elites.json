@@ -1,0 +1,227 @@
+{
+  "berserk": {
+    "en": {
+      "desc": "At half {hp.png} or below: +60% {atk.png}, +40% {aspd.png}, and it grows.",
+      "name": "Berserker"
+    },
+    "parameters": {
+      "enrageAspd": 0.4,
+      "enrageAt": 0.5,
+      "enrageAtk": 0.6,
+      "enrageScale": 1.4,
+      "hp": 2,
+      "ring": true,
+      "scale": 1.25
+    }
+  },
+  "champion": {
+    "en": {
+      "desc": "2.5x {hp.png}, 1.3x {atk.png}. Wears a golden crest outline.",
+      "name": "Champion"
+    },
+    "parameters": {
+      "atk": 1.3,
+      "hp": 2.5,
+      "ring": true,
+      "scale": 1.25
+    }
+  },
+  "charger": {
+    "en": {
+      "desc": "Rushes in fast until first contact; its first attack deals 2x damage.",
+      "name": "Charger"
+    },
+    "parameters": {
+      "chargeMove": 1.5,
+      "firstHit": 2,
+      "hp": 1.8,
+      "ring": true
+    }
+  },
+  "ember": {
+    "en": {
+      "desc": "When defeated, explodes for its {atk.png} in damage to nearby allies.",
+      "name": "Ember"
+    },
+    "parameters": {
+      "explode": 1,
+      "explodeR": 40,
+      "hp": 1.5,
+      "ring": true,
+      "scale": 0.75
+    }
+  },
+  "frost": {
+    "en": {
+      "desc": "Allies it hits get 20% lower {aspd.png} for 2 s.",
+      "name": "Frost"
+    },
+    "parameters": {
+      "chill": 0.2,
+      "chillDur": 2,
+      "hp": 1.8,
+      "look": true,
+      "ring": true
+    }
+  },
+  "giant": {
+    "en": {
+      "desc": "1.5x size. 3x {hp.png} and 1.5x {atk.png}, but 30% lower {spd.png} and {aspd.png}. Cannot be knocked back.",
+      "name": "Giant"
+    },
+    "parameters": {
+      "aspd": 0.7,
+      "atk": 1.5,
+      "hp": 3,
+      "move": 0.7,
+      "scale": 1.5,
+      "steady": true
+    }
+  },
+  "gilt": {
+    "en": {
+      "desc": "2.5x {hp.png}. Drops 25 {gold.png} when defeated.",
+      "name": "Gilded"
+    },
+    "parameters": {
+      "gold": 25,
+      "hp": 2.5,
+      "look": true,
+      "scale": 1.25
+    }
+  },
+  "guardian": {
+    "en": {
+      "desc": "Nearby enemies take 25% less damage.",
+      "name": "Guardian"
+    },
+    "parameters": {
+      "guardCut": 0.25,
+      "guardR": 80,
+      "hp": 2,
+      "ring": true,
+      "scale": 1.25
+    }
+  },
+  "ironclad": {
+    "en": {
+      "desc": "Takes 40% less direct damage; 15% lower {spd.png}.",
+      "name": "Ironclad"
+    },
+    "parameters": {
+      "directTaken": 0.6,
+      "hp": 1.5,
+      "move": 0.85,
+      "ring": true
+    }
+  },
+  "mirror": {
+    "en": {
+      "desc": "Reflects 20% of the ranged damage it takes.",
+      "name": "Mirror"
+    },
+    "parameters": {
+      "hp": 1.8,
+      "look": true,
+      "reflect": 0.2,
+      "ring": true
+    }
+  },
+  "regen": {
+    "en": {
+      "desc": "After 2 s without being hit, restores 4% of max {hp.png} per second.",
+      "name": "Regenerator"
+    },
+    "parameters": {
+      "hp": 2,
+      "regen": 0.04,
+      "regenDelay": 2,
+      "ring": true
+    }
+  },
+  "runt": {
+    "en": {
+      "desc": "Small body. 1.6x {spd.png}, 1.3x {aspd.png}.",
+      "name": "Runt"
+    },
+    "parameters": {
+      "aspd": 1.3,
+      "hp": 1.2,
+      "move": 1.6,
+      "ring": true,
+      "scale": 0.75
+    }
+  },
+  "shade": {
+    "en": {
+      "desc": "Dodges 25% of direct attacks.",
+      "name": "Shade"
+    },
+    "parameters": {
+      "dodge": 0.25,
+      "hp": 1.8,
+      "look": true
+    }
+  },
+  "splitter": {
+    "en": {
+      "desc": "When defeated, splits into two small copies with 25% {hp.png} each.",
+      "name": "Splitter"
+    },
+    "parameters": {
+      "hp": 2,
+      "ring": true,
+      "scale": 1.25,
+      "split": 2,
+      "splitHp": 0.25
+    }
+  },
+  "statue": {
+    "en": {
+      "desc": "Never loses more than 10% of its max {hp.png} to one hit. Very slow.",
+      "name": "Statue"
+    },
+    "parameters": {
+      "aspd": 0.75,
+      "hitCap": 0.1,
+      "hp": 2.2,
+      "look": true,
+      "move": 0.6,
+      "scale": 1.25
+    }
+  },
+  "vampire": {
+    "en": {
+      "desc": "Restores {hp.png} equal to 30% of the damage it deals.",
+      "name": "Vampire"
+    },
+    "parameters": {
+      "hp": 1.8,
+      "lifesteal": 0.3,
+      "look": true
+    }
+  },
+  "venom": {
+    "en": {
+      "desc": "Poisons allies it hits for 3 s (20% of that hit per second).",
+      "name": "Venom"
+    },
+    "parameters": {
+      "hp": 1.8,
+      "look": true,
+      "poison": 0.2,
+      "poisonDur": 3
+    }
+  },
+  "wraith": {
+    "en": {
+      "desc": "Ignores the first damage it takes.",
+      "name": "Wraith"
+    },
+    "parameters": {
+      "hp": 1.8,
+      "ignoreFirst": true,
+      "look": true
+    }
+  }
+}

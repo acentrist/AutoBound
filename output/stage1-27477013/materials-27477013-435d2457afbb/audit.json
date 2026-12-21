@@ -1,0 +1,14 @@
+{
+  "boards": 424,
+  "checks": 116563,
+  "examples": [],
+  "failed": 0,
+  "failures": {},
+  "recipients": 3484,
+  "reel_stops": 896,
+  "totals": {
+    "golden": 70069,
+    "grin_delivery": 1968,
+    "hammer": 44526
+  }
+}

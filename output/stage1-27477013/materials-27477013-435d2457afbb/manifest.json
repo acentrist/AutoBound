@@ -1,0 +1,32 @@
+{
+  "analyzer": {
+    "Lab/98_settlement.lua": "1ef4321aeffde25374a86a736554d1fd2aa484e5a387a6c20b6398a9d04edc93",
+    "analyze.py": "4140b7bff31e34f0cb27b90764132fc718c5ce35200cfea015951db41437926f",
+    "materials.py": "7e57902ba5e49a6695338a3c3b55ae846708da81606bf3b148dfc4023a7d3883",
+    "measure.py": "e44a50891ae849daad54331bfe644c5ba3704d9f6e8d000889c8c640b762d007",
+    "rules.py": "f2faff21a7b1ca3b78f62a0a0037bdd20779f0b55464b84cc75050d1a56fc2b3",
+    "settlement.py": "c995f8cdb416236c2ff00dad4ee3a21c9b0700b50e6b72e789ad7f81099eaaea"
+  },
+  "build": "27477013",
+  "catalog": "build-27477013-6f2c5c011d62",
+  "catalog_manifest": "cb4ad1171a4fc66206975124d5d047cf74b8d8fc5a9946c4b8234e076b3ba58e",
+  "hashes": {
+    "audit.json": "fdfc32fb8a9ba0fa8d090190ee496273242031c228c21136aada797d218b757b",
+    "grades.csv": "772ae1fc69575aa80ada327f489ef2e701b202595b04d167d17de955057fea7a",
+    "materials.json": "23d61082c197e8c2337ece9f3c6bc0c89644324064cad02af9650eafee4a6423"
+  },
+  "historical_harness": true,
+  "program": "c4904bdc53beb22250ed3a292b62d0055b2b1f5bf65e454a866b424d5723ea55",
+  "raw_sha256": "435d2457afbb840ccf8f2fdf86eb80177d2ed7b26c324facb5cc023a2a182412",
+  "runtime": {
+    "catalog_sha256": "6f2c5c011d6241433a9c827c96f81c9ea8849679c6a6662d9680017fe02a6029",
+    "hotfix": 0,
+    "love": "11.5",
+    "luajit": "LuaJIT 2.1.1700008891",
+    "schema": 2,
+    "stage": 1,
+    "version": "1.0.5"
+  },
+  "schema": 1,
+  "study": "materials"
+}

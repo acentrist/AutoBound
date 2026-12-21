@@ -104,6 +104,8 @@ Target **1 A pair, 2 D pairs and 1 W pair** if all five Prisms must come from gu
 
 An incidental Prism D is particularly valuable. With one in hand, only one X2 D jackpot is needed for Overlord 3. **Lock it immediately.** That shortcut uses up the D surplus that would have funded Overlord 4.
 
+**Target the exact donor grade.** On an already won X2 line at fresh counters, a golden A line gives a 96% chance of at least one Advanced A, versus 27.75% on a plain line. For Legendary W the advantage can reverse when the Legendary counter is high. On a nine-D X2 jackpot with Rare counter 0 and Legendary counter 75, a golden center raises the modeled chance of a third Prism D from 1.39% to 40.13%. Golden Lever 23 costs a core slot and neither measured plan equipped it. Treat it as a candidate during assembly. The [donor guide](Materials.md) gives the conditions, counters and stone choices.
+
 ### The two measured plans
 
 | W41 plan | Equipped core IDs | Charged setup and bet | A pairs | D pairs | W pairs |
@@ -187,4 +189,4 @@ if ($LASTEXITCODE) { throw 'Review the five captures' }
 python -B -X utf8 priorities.py $next
 ```
 
-Keep one study of each type in a set. Catalog, collector, game binary and analyzer fingerprints must match. Each new capture retains its own catalog. Older broad mechanics queries in [Mechanics.md](Mechanics.md) require their original full mechanics stream. The five focused studies are self-contained and cannot substitute for that stream.
+Keep one study of each type in a set. Catalog, collector, game binary and analyzer fingerprints must match. Each new capture retains its own catalog. The [optional materials study](Materials.md#check-another-board-offline) has its own replay and update procedure. Older broad mechanics queries in [Mechanics.md](Mechanics.md) require their original full mechanics stream. The five focused studies are self-contained and cannot substitute for that stream.

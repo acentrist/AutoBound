@@ -7,7 +7,7 @@ param(
     [string]$OutDir = (Join-Path $PSScriptRoot 'output'),
     [string]$Previous,
     [switch]$WithMechanics,
-    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades')][string]$Study,
+    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials')][string]$Study,
     [string]$PreviousStudy,
     [string]$PreviousMechanics,
     [ValidateRange(30,86400)][int]$TimeoutSeconds=39600
@@ -62,7 +62,9 @@ if ($collectLab) {
     $marker='pcall(collect)'
     if (($observer.Split($marker,[StringSplitOptions]::None)).Count -ne 2) {throw 'Catalog entry point changed'}
     $sections=foreach ($part in $parts) {
-        if ($Study -and $part.Name -eq '99_run.lua') {
+        if ($Study -eq 'materials' -and $part.Name -eq '99_run.lua') {
+            'suites={golden_delivery=assert(suites.golden_delivery),hammer_time=assert(suites.hammer_time)}'
+        } elseif ($Study -and $part.Name -eq '99_run.lua') {
             $common=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Strategy') -File -Filter '*.lua' | Sort-Object Name)
             if (!$common -or $common[0].Name -ne '00_setup.lua') {throw 'Missing strategy setup'}
             $folder=@{openings='Opening'; tactics='Tactics'; gatekeeper='Gatekeeper'; upgrades='Upgrades'}[$Study]
@@ -165,7 +167,8 @@ if ($LASTEXITCODE) {
 if ($Study) {
     $catalogSHA=(Get-FileHash -LiteralPath $raw).Hash.ToLowerInvariant()
     $catalogDir=Join-Path $OutDir ("build-"+$build+"-"+$catalogSHA.Substring(0,12))
-    $studyArgs=@('-B','-X','utf8',(Join-Path $PSScriptRoot 'stage_strategy.py'),$complete,'--catalog',$catalogDir,'--out',$OutDir)
+    $parser=if ($Study -eq 'materials') {'materials.py'} else {'stage_strategy.py'}
+    $studyArgs=@('-B','-X','utf8',(Join-Path $PSScriptRoot $parser),$complete,'--catalog',$catalogDir,'--out',$OutDir)
     if ($PreviousStudy) {$studyArgs+=@('--previous',$PreviousStudy)}
     & $python @studyArgs
     if ($LASTEXITCODE) {throw "Strategy validation failed. Inputs retained in $stage"}
