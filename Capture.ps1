@@ -7,7 +7,11 @@ param(
     [string]$OutDir = (Join-Path $PSScriptRoot 'output'),
     [string]$Previous,
     [switch]$WithMechanics,
-    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials')][string]$Study,
+    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition')][string]$Study,
+    [ValidatePattern('^[a-z][a-z0-9]*:[0-9]{1,9}:[0-9]{1,4}(,[a-z][a-z0-9]*:[0-9]{1,9}:[0-9]{1,4})*$')]
+    [string]$RunSpec = 'focus:137:90',
+    [ValidateRange(1,1000000)][int]$BattleLimit = 108000,
+    [switch]$AssembleOnly,
     [string]$PreviousStudy,
     [string]$PreviousMechanics,
     [ValidateRange(30,86400)][int]$TimeoutSeconds=39600
@@ -32,9 +36,11 @@ function Get-CatalogBuild {
 function Get-CatalogProcess {
     Get-Process -Name Slotbound -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $gameExe }
 }
-if (Get-Process -Name Slotbound -ErrorAction SilentlyContinue) {throw 'Close Slotbound before capture.'}
-if (!(Test-Path -LiteralPath $SteamExe -PathType Leaf) -or !(Get-Process -Name steam -ErrorAction SilentlyContinue)) {throw 'Start Steam first.'}
-if (Test-Path -LiteralPath $loader) {throw 'Existing winmm.dll. Nothing was changed. Use a clean game folder.'}
+if (!$AssembleOnly) {
+    if (Get-Process -Name Slotbound -ErrorAction SilentlyContinue) {throw 'Close Slotbound before capture.'}
+    if (!(Test-Path -LiteralPath $SteamExe -PathType Leaf) -or !(Get-Process -Name steam -ErrorAction SilentlyContinue)) {throw 'Start Steam first.'}
+    if (Test-Path -LiteralPath $loader) {throw 'Existing winmm.dll. Nothing was changed. Use a clean game folder.'}
+}
 $python=(Get-Command python.exe -CommandType Application | Select-Object -First 1).Source
 & $python -c 'import sys; sys.exit(0 if sys.version_info>=(3,11) else 1)'
 if ($LASTEXITCODE) {throw 'Python 3.11+ is required'}
@@ -44,6 +50,20 @@ foreach ($name in 'Slotbound.exe','Slotbound.dat','love.dll','lua51.dll') {
     $files[$name]=(Get-FileHash -LiteralPath (Join-Path $GameDir $name) -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 $stage=Join-Path ([IO.Path]::GetTempPath()) ('Slotbound-Catalog-'+[guid]::NewGuid().ToString('N'))
+if ($Study -eq 'expedition') {
+    if (!$PSBoundParameters.ContainsKey('OutDir') -or (Test-Path -LiteralPath $OutDir)) {
+        throw 'Use a fresh -OutDir for the expedition.'
+    }
+    if ($PreviousStudy -or $Previous) {throw 'Compare expedition traces offline.'}
+    $OutDir=[System.IO.Path]::GetFullPath($OutDir, (Get-Location).Path)
+    $stage=Join-Path $OutDir 'capture'
+    $revision=git -C $PSScriptRoot rev-parse --verify HEAD 2>$null
+    $files['revision']=if ($LASTEXITCODE) {'unversioned'} else {$revision}
+    $files['study']=$Study
+    $files['build']=$build
+    $files['spec']=$RunSpec
+    $files['battle_limit']=$BattleLimit
+}
 $mods=Join-Path $stage 'mods'
 $catalog=Join-Path $mods 'Catalog'
 [void][IO.Directory]::CreateDirectory($catalog)
@@ -62,7 +82,15 @@ if ($collectLab) {
     $marker='pcall(collect)'
     if (($observer.Split($marker,[StringSplitOptions]::None)).Count -ne 2) {throw 'Catalog entry point changed'}
     $sections=foreach ($part in $parts) {
-        if ($Study -eq 'materials' -and $part.Name -eq '99_run.lua') {
+        if ($Study -eq 'expedition' -and $part.Name -eq '99_run.lua') {
+            "local Expedition={spec='$RunSpec',battleLimit=$BattleLimit}"
+            $expedition=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Expedition') -File -Filter '*.lua' | Sort-Object Name)
+            if (!$expedition -or $expedition[-1].Name -ne '99_expedition.lua') {throw 'Incomplete expedition'}
+            foreach ($src in $expedition) {
+                $files["Expedition/"+$src.Name]=(Get-FileHash -LiteralPath $src.FullName).Hash.ToLowerInvariant()
+                [IO.File]::ReadAllText($src.FullName)
+            }
+        } elseif ($Study -eq 'materials' -and $part.Name -eq '99_run.lua') {
             'suites={golden_delivery=assert(suites.golden_delivery),hammer_time=assert(suites.hammer_time)}'
         } elseif ($Study -and $part.Name -eq '99_run.lua') {
             $common=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Strategy') -File -Filter '*.lua' | Sort-Object Name)
@@ -95,6 +123,7 @@ if ($collectLab) {
 }
 $meta=Join-Path $stage 'files.json'
 $files | ConvertTo-Json | Set-Content -LiteralPath $meta -Encoding utf8
+if ($AssembleOnly) {return}
 if (!$LovelyZip) {
     $LovelyZip=Join-Path $stage 'lovely-0.10.0.zip'
     Invoke-WebRequest -Uri 'https://github.com/ethangreen-dev/lovely-injector/releases/download/v0.10.0/lovely-x86_64-pc-windows-msvc.zip' -OutFile $LovelyZip -TimeoutSec 60
@@ -146,6 +175,12 @@ try {
 function Save-CatalogReview([string]$Reason) {
     & $python -B -X utf8 (Join-Path $PSScriptRoot 'review.py') --mods $mods --build $build --out $OutDir --reason $Reason
     if ($LASTEXITCODE) {Write-Warning "Could not copy diagnostics. Inspect $stage"}
+}
+if ($Study -eq 'expedition') {
+    if ($failure) {throw $failure}
+    & $python -B -X utf8 (Join-Path $PSScriptRoot 'expedition.py') $OutDir
+    if ($LASTEXITCODE) {throw "Expedition check failed. Logs retained in $OutDir"}
+    return
 }
 if ($failure) {
     # The Lab flushes each suite. Preserve readable completed records

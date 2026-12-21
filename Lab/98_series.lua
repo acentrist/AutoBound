@@ -223,7 +223,7 @@ function Journey.arm(s,row,w,opts)
    row.crown=K.selectOldCrownSymbol(target,ctx)
  end
  if allowed(s,"04")then
-    for _,key in ipairs(ordinary)do
+    for _,key in ipairs(opts.banOrder or ordinary)do
        if key~=target and row.grid:find(key)and K.selectBanStampSymbol(key,ctx)then
           row.ban=key;break
        end
@@ -558,10 +558,11 @@ function Journey.battle(s,opts,rec)
  rec.guests={}
  rec.fighters={}
  for _,u in ipairs(b.allies)do
-    if u.rosterIndex and not actors[u.rosterIndex]then
+    if u.rosterIndex and rec.field[u.rosterIndex] and not actors[u.rosterIndex]then
        actors[u.rosterIndex]=u
        local d=take(u,"sym grade rank hp maxhp dmg atkPeriod absorbLV x y")
        d.id=rec.field[u.rosterIndex].id
+       if u.isShadowMinion then d.follower=true end
        rec.fighters[u.rosterIndex]=d
     else
        rec.guests[#rec.guests+1]=take(u,"sym grade rank hp maxhp dmg atkPeriod x y isDecoyDummy isStructure isTower isGuardianGolem")
@@ -584,7 +585,7 @@ function Journey.battle(s,opts,rec)
    for i=ledger+1,#s.receipts do rec.income[#rec.income+1]=s.receipts[i]end
    finish(evt)
  end
- for tick=1,10800 do
+ for tick=1,opts.battleLimit or 10800 do
     s.tick(1/60)
     if b.gameOver or b.mode~="battle"then rec.ticks=tick;break end
  end
@@ -599,7 +600,7 @@ function Journey.battle(s,opts,rec)
  rec.shieldAfter=b._earlyBaseShieldUsed==true
  assert(rec.ticks,"Battle timeout")
 end
-function Journey.series(data,build,opts)
+function Journey.series(data,build,opts,driver)
  local s=build(opts)
  local b,env=s.b,s.env
  local state=Journey.snapshot
@@ -610,10 +611,12 @@ function Journey.series(data,build,opts)
  data.initial=state(s);data.map=b.endless.seed;data.difficulty=b.difficulty
  data.cores=Journey.owned()
  data.choices=copy(K.favoriteSet())
+ if driver then driver:begin(s,data)end
  for k=1,opts.waves do
     local w=b.wave.id+1
     local r={wave=w,spins={},steps={},hands={},open=state(s)}
     data.rows[k]=r
+    if driver then driver:open(s,r)end
     r.calls={open=drawCountNow()}
     s.phase="open"
     r.sealOpen=Journey.seal()
@@ -627,6 +630,7 @@ function Journey.series(data,build,opts)
     -- Only postpone a planned first-draw transfer on the one wave in
     -- which a pending Comeback Lever would overlap Bloodline Seal.
     local plan=opts
+    if driver then plan=driver:plan(s,r,opts)end
     if opts.train=="rotate"then
        plan=copy(opts);plan.target=s.target or opts.target;r.target=plan.target
     end
@@ -635,27 +639,37 @@ function Journey.series(data,build,opts)
     end
     for n=1,plan.draws do
        s.phase="draw"..n
-       if n==plan.consumeAt then Journey.redeem(s,plan,r)end
-       Journey.trim(s,opts,r,data.limit)
+       if driver and driver.prepare then driver:prepare(s,r,plan,n,data.limit)
+       else
+          if n==plan.consumeAt then Journey.redeem(s,plan,r)end
+          Journey.trim(s,opts,r,data.limit)
+       end
        if not Journey.spin(s,plan,r)then break end
     end
     r.calls.spins=drawCountNow()
     s.phase="field"
-    if s.hold then r.expired=Journey.identity(s,s.hold);s.hold=nil end
-    Journey.reserve(s,opts,r)
-    if opts.trim then Journey.trim(s,opts,r,opts.trim)end
-    if s.hold then
-       assert(Journey.identity(s,s.hold)==r.reserve,"Unknown reserved donor")
-    else r.reserve=nil end
+    if driver and driver.deploy then driver:deploy(s,r,opts,data.limit)
+    else
+       if s.hold then r.expired=Journey.identity(s,s.hold);s.hold=nil end
+       Journey.reserve(s,opts,r)
+       if opts.trim then Journey.trim(s,opts,r,opts.trim)end
+       if s.hold then
+          assert(Journey.identity(s,s.hold)==r.reserve,"Unknown reserved donor")
+       else r.reserve=nil end
+    end
     r.held=Journey.owned()
     r.sealPre=Journey.seal()
     r.stock=Journey.marketState(s.ui)
     r.calls.ready=drawCountNow()
-    Journey.battle(s,opts,r)
+    if driver then driver:battle(s,opts,r)
+    else Journey.battle(s,opts,r)end
     r.calls.battle=drawCountNow()
     r.sealClose=Journey.seal()
     if s.stone then r.closing=Journey.cards(s)end
-    if b.gameOver then break end
+    if b.gameOver then
+       if driver then driver:finish(s,r,data)end
+       break
+    end
     r.refresh=Journey.transition(s.up,s.ui,true,w,nil,I.offer)
     r.calls.refresh=drawCountNow()
     if b.endless.doorDepth then
@@ -664,6 +678,7 @@ function Journey.series(data,build,opts)
     r.after=state(s)
     r.sealNext=Journey.seal()
     r.calls.close=drawCountNow()
+    if driver then driver:finish(s,r,data)end
  end
  return data
 end
