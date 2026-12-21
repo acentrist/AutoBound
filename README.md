@@ -8,6 +8,8 @@ Use Python 3.11+ from this directory. All Python tools use the standard library.
 
 ```powershell
 python -B -X utf8 -m autobound --help
+python -B -X utf8 -m autobound browse --find Seraph
+python -B -X utf8 -m autobound browse owner:A09 imprint:blind core:26
 python -B -X utf8 -m autobound check-release --require-lua --require-perfect
 ```
 

@@ -10,7 +10,7 @@ from autobound.workspace import OUTPUT, lua_sources
 TOOLS = {
     "watch": "watch",
     "checks": "check_release expedition_preflight",
-    "catalog": "analyze measure compare database query replay report review",
+    "catalog": "browse analyze measure compare database query replay report review",
     "policy": "roster_index finite_choices menus reels vanguard projection policy_replay roster_replay",
     "campaign": "expedition expedition_store",
     "reports": "campaign_report",

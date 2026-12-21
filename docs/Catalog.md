@@ -2,6 +2,24 @@
 
 Run commands from the repository root. Use an isolated, new output folder for each new capture.
 
+## Browse the included dump
+
+Use `browse` without Steam, SQLite or a mechanics capture. The command checks the digest of the raw stream, normalizes the 27 tables again and compares their contents to the stored JSON. It prints UTF-8 JSON to standard output. A bare invocation lists the namespaces and counts.
+
+```powershell
+python -B -X utf8 -m autobound browse --find Seraph
+python -B -X utf8 -m autobound browse owner:A09 awakening:A09 form:A/prism/3.1.1
+python -B -X utf8 -m autobound browse symbol:D/prism imprint:overlord imprint:blind
+python -B -X utf8 -m autobound browse core:26 item:32 trait:32 stone:04 host:blood wave:0750
+python -B -X utf8 -m autobound browse --catalog .\output\build-27477013-a7026c71322c --find Phantom
+```
+
+Search the exact keys returned by `--find`. For example, `owner:A09` is Seraph and `awakening:A09` is Heavy Shot. Each record has its own definition and directed links. A link names its source, so a measured form's donation can be distinguished from a title lookup. All 63 items have records, with `stage1` indicating the 42 eligible items.
+
+For the reviewed catalog, `form` records come from measured promotions. The `policy` section shows the reviewed owner priorities and menu rules separately from the game definitions. Entries such as links to an unlock node do not imply a player has unlocked it. Point `--catalog` at another build directory to inspect it before review. That mode leaves out these promotion measurements and decisions. It never reads a live profile.
+
+The included snapshot records the original writer digest from commit `055663b`. Commit `446b909` made output line endings explicit. The command compares normalized values and retains the original manifest.
+
 ## Reproduce the included strategy evidence
 
 The [five-study package](../output/stage1-27477013/outlook-27477013-de8b9ce659d5/guide.md) includes compressed inputs, matching catalogs, JSON, CSV and local reports. Run from the project root with Python 3.11 or newer. No game launch or third-party Python package is needed.
