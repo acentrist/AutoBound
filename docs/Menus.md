@@ -19,6 +19,14 @@ A given observation and set of enabled actions give one choice. This is a determ
 
 The [Stone export](../autobound/policy/menus.py) uses basis points. Special Stone 10 has 8,500 ordinary points plus a separate 1,500 special points. Normalizing the five ordinary entries to 100% would overstate each of them.
 
+### Omen choices
+
+[Omen](../lua/policy/Menus/12_omen.lua) offers three possible bodies and grants one. Keep Prism and Legendary ahead of the lower grades. Among Prisms, prefer a missing W, a missing A, D for capacity through Overlord 3, W for Majesty, then D for Overlord 5. Count stored Prism D when assessing the shortage. A Legendary W supplies Earthquake.
+
+Once a Phantom reaches LV95, favor an Advanced A while any Advanced or Rare archer still lacks Blind 5, and build toward five archers. If the Prism A is present, check Execute 5, Transfer 4 and Relentless 5 in that order. The next choice uses the ordinary grade and symbol order. For identical families prefer Concentration, Lunchbox, extra Essence or Gold, an ordinary trait and finally Heavyweight. The picker records the physical card, checks its lock and confirms a revealed trait on the granted body.
+
+On 54 earlier expedition hands, using the opening roster with the same three revealed families changed nine choices from the Endurance grade and symbol order. One changed to Advanced A, six to Normal M and two to Normal D. These comparisons reuse historical hands, including related starts. They measure a changed decision, not its impact on later offers or survival. The tests permute all 4,495 distinct three-family subsets in four different lineups and compare all 32 × 32 trait pairs on a single family.
+
 ### Ban Stamp and archer supply
 
 Of the 107 actual Ban Stamp uses in the [W151 practice journal](../output/stage1-27477013/experiments/practice-27477013-abf136dc33c5/practice.json), 17 removed M or H at a nominal 15% while A at 20% was visible and was not the target. The revised rule would change eight of them, at W98, W107–109, W119, W123, W134 and W136. The other nine retain the archer opportunity because some Blind levels were still missing. This comparison uses the old boards and does not account for future changed draws. The menu tests cover all 64 symbol-presence masks with six targets and four different roster conditions. The planner rechecks visibility after every spin and consumes at most one Ban Stamp per wave.

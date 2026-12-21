@@ -254,6 +254,66 @@ class Decisions(unittest.TestCase):
                 counts.update(spins=1)
         self.assertEqual(counts, {"spins": 457, "12": 394, "04": 107, "26": 134, "07": 134})
 
+    def test_omen_orders_and_material_shortages(self):
+        self.vm.execute("""
+        local B=Expedition.book
+        local pool={}
+        for k,v in pairs(B.families)do
+           local f=B.forms[v]
+           pool[#pool+1]={sym=f.symbol,grade=f.grade}
+        end
+        local w={owner="W09",symbol="W",grade="prism",level=763,imprints={}}
+        local a={owner="A09",symbol="A",grade="prism",level=1697,imprints={{id="overlord",level=1}}}
+        local line={w,a}
+        for i=1,5 do
+           line[#line+1]={symbol="A",grade="advanced",imprints={{id="blind",level=i<=2 and 5 or 4}}}
+        end
+        local checked=0
+        for _,team in ipairs({{},{w},{w,a},line})do
+           local function pick(x,y,z)
+              local cards={pool[x],pool[y],pool[z]}
+              checked=checked+1
+              return cards[F.omen(cards,team)]
+           end
+           for i=1,#pool-2 do
+              for j=i+1,#pool-1 do
+                 for k=j+1,#pool do
+                    local p=pick(i,j,k)
+                    assert(p==pick(j,k,i)and p==pick(k,i,j)and p==pick(k,j,i)
+                        and p==pick(i,k,j)and p==pick(j,i,k),"Order-sensitive Omen")
+                 end
+              end
+           end
+        end
+        assert(checked==107880)
+        local x,y,z={sym="M",grade="normal"},{sym="A",grade="advanced"},{sym="S",grade="rare"}
+        local pos,reason=F.omen({x,y,z},line)
+        assert(pos==2 and reason=="blind")
+        assert(F.omen({x,y,z},{})==3)
+        for i=3,7 do line[i].imprints[1].level=5 end
+        assert(F.omen({x,y,z},line)==1)
+        a.imprints[2]={id="transfer",level=4}
+        assert(F.omen({x,y,z},line)==3)
+        y.locked=true
+        local d={sym="D",grade="prism"}
+        local h={sym="W",grade="prism"}
+        assert(F.omen({h,y,d},line)==3)
+        line[8]={symbol="D",grade="prism"};line[9]={symbol="D",grade="prism"}
+        assert(F.omen({h,y,d},line)==1)
+        h.locked=true;d.locked=true
+        assert(not pcall(F.omen,{d,h,y},line))
+        assert(not pcall(F.omen,{{sym="S",grade="new"}},line))
+        assert(not pcall(F.omen,{{sym="S",grade="rare",trait="33"}},line))
+        for i=1,32 do
+           for j=1,32 do
+              local p={sym="A",grade="rare",trait=("%02d"):format(i)}
+              local q={sym="A",grade="rare",trait=("%02d"):format(j)}
+              if i~=j then assert(F.omen({p,q},line)~=F.omen({q,p},line))end
+              if i==14 then assert(F.omen({p,q},line)==1)end
+           end
+        end
+        """)
+
     def test_invariant_under_button_order(self):
         for grid in ("WWAAMWHDW", "WDWWWWWSW", "WJWAWJHJM", "WWJJJAWWJ", "HHHJHHHHD", "JDHASMWWA"):
             for target in nudge.ORDINARY:

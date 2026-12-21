@@ -1,0 +1,76 @@
+-- Pick the best revealed Omen candidate for the current lineup. Do not
+-- assume that a card will roll a particular trait or be a successful donor.
+do
+local F,C,P=Expedition.pilot,Expedition.choices,Expedition.policy
+local function state(units)
+   local s={archers=0,blind=0,earthquake=0,stored=0}
+   for _,u in ipairs(units)do
+      if not u.follower then
+         if u.grade=="prism"then
+            if u.symbol=="A"and (not s.a or u.level>s.a.level)then s.a=u
+            elseif u.symbol=="W"and (not s.w or u.level>s.w.level)then s.w=u
+            elseif u.symbol=="D"then s.stored=s.stored+1 end
+         elseif u.symbol=="A"and (u.grade=="advanced"or u.grade=="rare")then
+            s.archers=s.archers+1
+            if P.count(u,"blind")<5 then s.blind=s.blind+1 end
+            if P.count(u,"earthquake")==0 then s.earthquake=s.earthquake+1 end
+         end
+      end
+   end
+   s.ready=s.w and s.w.owner=="W09"and s.w.level>=95
+   s.capacity=P.count(s.a,"overlord")+s.stored
+   return s
+end
+local function need(s,x)
+   local sym,grade=x.sym,x.grade
+   if grade=="prism"then
+      if sym=="W"and not s.w then return 96,"first W"end
+      if sym=="A"and not s.a then return 95,"first A"end
+      if sym=="D"and s.capacity<3 then return 94,"follower capacity"end
+      if sym=="W"and s.a and P.count(s.a,"majesty")<5 then return 93,"majesty"end
+      if sym=="D"and s.capacity<5 then return 92,"overlord"end
+      return 90,"prism"
+   end
+   if grade=="legendary"then
+      if sym=="W"and s.earthquake>0 then return 81,"earthquake"end
+      return 80,"legendary"
+   end
+   if s.ready and sym=="A"then
+      if grade=="advanced"and s.blind>0 then return 70,"blind"end
+      if (grade=="advanced"or grade=="rare")and s.archers<5 then return 69,"archer"end
+   end
+   if s.ready and s.a then
+      if sym=="D"and grade=="rare"and P.count(s.a,"execute")<5 then return 65,"execute"end
+      if sym=="M"and grade=="normal"and P.count(s.a,"transfer")<4 then return 64,"transfer"end
+      if sym=="D"and grade=="normal"and P.count(s.a,"relentless")<5 then return 63,"relentless"end
+   end
+   return 0,"grade"
+end
+local function better(x,y)
+   if x.sym~=y.sym or x.grade~=y.grade then return C.omen({x,y})==1 end
+   -- On identical families, prefer free capacity, then extra transfer levels
+   -- and resources. Use an ordinary card before one that occupies two slots.
+   local priority={["14"]=1,["12"]=2,["13"]=3,["18"]=4,["32"]=6}
+   local a,b=priority[x.trait]or 5,priority[y.trait]or 5
+   if a~=b then return a<b end
+   return (x.trait or "")<(y.trait or "")
+end
+function F.omen(cards,units)
+   local s=state(units)
+   local pos,top,why
+   for i,x in ipairs(cards)do
+      if not x.locked then
+         assert(Expedition.book.families[x.sym.."/"..x.grade],"Unknown Omen family")
+         if x.trait then
+            local n=tonumber(x.trait)
+            assert(n and n>=1 and n<=32 and ("%02d"):format(n)==x.trait,"Unknown Omen trait")
+         end
+         local score,reason=need(s,x)
+         if not pos or score>top or score==top and better(x,cards[pos])then
+            pos,top,why=i,score,reason
+         end
+      end
+   end
+   return assert(pos,"No legal Omen card"),why
+end
+end

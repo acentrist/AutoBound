@@ -5,6 +5,14 @@ from autobound.watch.input_checks import ManualCores, Replacement, confirm, sett
 
 
 class Receipts(unittest.TestCase):
+    def test_omen_and_hire_trait(self):
+        view = dict(cards=[dict(sym="W", grade="normal", trait="14")], pos=1)
+        got = dict(symbol="W", grade="normal", trait="14")
+        for name in ("omen", "hire_pick"):
+            confirm(name, view, got)
+            with self.assertRaisesRegex(ValueError, "trait"):
+                confirm(name, view, dict(got, trait="32"))
+
     def test_manual_sequence_and_consumption(self):
         log = ManualCores()
         log.arm("12", "W")

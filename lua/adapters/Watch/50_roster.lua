@@ -8,19 +8,23 @@ local function selectUnit(m)
       cards[i]={sym=u.sym,grade=u.grade,trait=(u.randomOption or {}).id,locked=not not o.locked}
    end
    local f,c=W.field()
-   local pos=m.stonePick and C.omen(cards)or V.hire(cards,f.units,c)
+   local pos,reason
+   if m.stonePick then pos,reason=Expedition.pilot.omen(cards,f.units)
+   else pos=V.hire(cards,f.units,c)end
    local name=m.stonePick and "omen"or "hire_pick"
    W.present(name)
    local p=W.button(m,"cardRects optionRects",pos)or W.button(W.b,"_classSelectRects",pos)
    if not p then return W.wait(name.." cards")end
    local n=#W.b.rosterUnits
    local selected=m.options[pos].mercCandidate
-   W.click(name,p,{cards=cards,pos=pos},function()
+   W.click(name,p,{cards=cards,pos=pos,reason=reason},function()
       local list=W.b.rosterUnits
       if #list==n+1 and W.b.classSelect~=m then
          local member=W.member(list[#list])
          assert(member.symbol==cards[pos].sym and member.grade==cards[pos].grade,"Wrong hire")
-         return {id=member.id,grade=member.grade,symbol=member.symbol}
+         local trait=(member.traits[1]or {}).id
+         assert(not cards[pos].trait or trait==cards[pos].trait,"Wrong recruit trait")
+         return {id=member.id,grade=member.grade,symbol=member.symbol,trait=trait}
       end
    end,function()return W.b.classSelect==m and m.options[pos].mercCandidate==selected end)
    return true

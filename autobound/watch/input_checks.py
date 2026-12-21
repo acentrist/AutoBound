@@ -163,6 +163,7 @@ def confirm(name, info, receipt):
     elif name in ("hire_pick", "omen"):
         chosen = card(info)
         require(receipt["grade"] == chosen["grade"] and receipt["symbol"] == chosen["sym"], "Wrong recruit")
+        require(not chosen.get("trait") or receipt.get("trait") == chosen["trait"], "Wrong recruit trait")
     elif name == "promote":
         chosen = card(info)
         require(receipt["id"] == info["id"] and receipt["rank"] == info["rank"] in (2, 3)
