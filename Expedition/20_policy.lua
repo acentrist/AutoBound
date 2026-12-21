@@ -34,6 +34,35 @@ local function highest(list,value)
    end
    return best
 end
+-- Direct the next material order by the actual state of the control line.
+-- A reserve competes with the last archer, so hold just one for this order.
+local function objective(t)
+   local a,h=t.seraph,t.hero
+   if not t.ready or h.level<235 and h~=a then return "W","foundation"end
+   local archers,area,blind=0,0,0
+   for _,u in ipairs(t.paid)do
+      if u~=h and u.symbol=="A"and (u.grade=="advanced"or u.grade=="rare")then
+         archers=archers+1
+         if count(u,"earthquake")>0 then area=area+1 end
+         blind=blind+count(u,"blind")
+      end
+   end
+   if archers<5 or blind<8 then return "A","archers"end
+   if area<4 or (area<5 and not a)then return "W","earthquake"end
+   if not a then return "A","seraph"end
+   if count(a,"overlord")<3 then return "D","recruits"end
+   if count(a,"majesty")<5 or area<5 then return "W","aura"end
+   if blind<25 then return "A","blind"end
+   if count(a,"overlord")<5 then return "D","power"end
+   return "A","support"
+end
+function P.awaken(hand)
+   local score={W11=8,W04=4,W01=6,W12=5,W27=5,W28=3,W02=4,W05=4,
+      A08=8,A07=6,A11=5,A09=-3,A25=6,A24=4,A04=3}
+   local best=1
+   for i,id in ipairs(hand)do if (score[id]or 0)>(score[hand[best]]or 0)then best=i end end
+   return best
+end
 function P.roster(v)
    local team={paid={},followers={},archers={},saved={},keep={},free=v.limit}
    for _,u in ipairs(v.units)do
@@ -61,6 +90,7 @@ function P.roster(v)
    team.ready=hero and (hero.grade=="prism"and hero.level>=95 or hero.level>=280)or false
    team.harvest=v.harvest
    team.guard=v.guard
+   team.bastion=v.bastion
    if v.harvest and hero and hero.level<31 then
       local previous=highest(team.paid,function(u)
          if u~=hero and u.level>=20 then return u.level end
@@ -81,8 +111,11 @@ function P.roster(v)
          if u.symbol=="D"and u.grade=="prism"and need>0 and lock(u,"overlord")then need=need-1 end
       end
    end
-   if hero and (not team.ready or not v.harvest and count(hero,"majesty")<2)then donor("W")end
-   if team.ready then
+   if v.bastion then
+      team.target,team.task=objective(team)
+      if team.task~="support"then donor(team.target)end
+   elseif hero and (not team.ready or not v.harvest and count(hero,"majesty")<2)then donor("W")end
+   if team.ready and not v.bastion then
       if count(seraph,"overlord")<3 and (seraph or not v.harvest)then donor("D")end
       if not seraph then donor("A")end
       if not team.saved.W and not seraph and not team.saved.A and not team.saved.D then donor("W")end
@@ -105,6 +138,17 @@ function P.roster(v)
    for _,u in ipairs(archers)do
       if #team.archers<enough and lock(u,"support")then team.archers[#team.archers+1]=u end
    end
+   if v.bastion and hero and count(hero,"earthquake")>0 then
+      local unarmed=false
+      for _,u in ipairs(team.archers)do
+         if count(u,"earthquake")==0 then unarmed=true end
+      end
+      if not unarmed and #team.archers<5 then
+         for _,u in ipairs(team.paid)do
+            if u.signature=="earthquake"and team.free>1 then lock(u,"earthquake")end
+         end
+      end
+   end
    return team
 end
 function P.match(t,sym)
@@ -118,14 +162,15 @@ end
 function P.spin(v,t)
    local target="W"
    if v.harvest then
-      if t.ready then
+      if t.target then target=t.target
+      elseif t.ready then
          if not t.seraph then target="A"
          elseif count(t.seraph,"overlord")<3 then target="D"
          elseif #t.archers<5 then target="A"
          else target="W"end
       end
       local bet=v.spore and v.gold>=v.price+350 and v.used<=v.limit and 2 or 1
-      return {target=target,donor=P.match(t,target),bet=bet,ban={"S","W","M","H","A","D"}}
+      return {target=target,task=t.task,donor=P.match(t,target),bet=bet,ban={"S","W","M","H","A","D"}}
    end
    if t.ready then
       local function viable(sym)
@@ -168,7 +213,8 @@ local function recipient(t,d)
    if weak and (t.ready or not t.harvest)and (key=="brace"or key=="self_destruct"or key=="overdrive"or key=="pierce")then
       return weak,control
    end
-   if hero==b then return b,recruit end
+   if hero==b or t.bastion and b and t.ready and hero.level>680 and key~="lifesteal"and
+      (key~="transfer"or count(b,"transfer")<4)then return b,recruit end
    return hero,carry
 end
 function P.absorb(v,t,donor,deploy)
