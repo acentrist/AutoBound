@@ -36,7 +36,10 @@ def validate(files, plan):
 
 def check(stage, library):
     files = load(stage / "files.json")
-    if files["study"] == "atlas":
+    if files["study"] == "effects":
+        from effects import config
+        count = config(files)
+    elif files["study"] == "atlas":
         from atlas import config
         count = config(files)
     elif files["study"] == "tempo":

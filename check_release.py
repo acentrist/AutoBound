@@ -11,6 +11,7 @@ import unittest
 
 import campaign_report as campaign
 import atlas
+import effects
 from expedition import HERE, digest, require
 import expedition_store as store
 import policy_replay
@@ -23,8 +24,9 @@ import tempo
 
 HISTORICAL = {"test_database.OfflineIndex", "test_mechanics.Evidence"}
 REQUIRED = ("campaigns.json", "Results.md", "attempts.csv", "milestones.csv", "longest.csv", "formation.json",
-            "opening_starts.csv", "opening_waves.csv")
-CONDITIONAL = ("gates.csv", "evaluation.csv", "orders.csv", "donor_path.csv", "gatekeepers.svg", "gate_timing.csv")
+            "opening_starts.csv", "opening_waves.csv", "status_catalog.csv")
+CONDITIONAL = ("gates.csv", "evaluation.csv", "orders.csv", "donor_path.csv", "gatekeepers.svg", "gate_timing.csv",
+               "poison_pulses.csv", "replacement_sources.csv")
 POLICIES = policy_replay.POLICIES
 
 
@@ -92,7 +94,7 @@ def audit(root, library=None):
     totals.update({k:data[k] for k in ("waves","starts","clears","perfect","unresolved")})
     require(not library or totals["eligible_waves"] == decisions["waves"], "Missed a policy replay")
     experiments = []
-    for module in (tempo, sprint, openingcase, relaycase, atlas):
+    for module in (tempo, sprint, openingcase, relaycase, atlas, effects):
         for folder in sorted((root.parent / "experiments").glob(module.__name__ + "-*-*")):
             extra = private_study.replay(folder, module.analyze, module.OUTPUTS)
             require(extra["build"] == data["build"], "Different experiment build")

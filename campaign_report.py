@@ -16,6 +16,7 @@ import procurement
 import gate_plot
 import gate_forecast
 import opening_audit
+import status_index
 from policy_replay import observations
 
 ROOT = HERE / "output" / "stage1-27477013" / "expeditions"
@@ -358,7 +359,14 @@ def build(root, *, verify=True):
     archive, n = selected.id.split("/")
     entries = (ev["value"] for ev in observations(root/archive) if ev["kind"] == "wave" and ev["run"] == int(n))
     formation = procurement.Formation()
-    orders,donors = procurement.material_stream(formation.observe(entries),selected.run.get("materials",{}))
+    status = status_index.StatusAudit()
+    orders,donors = procurement.material_stream(formation.observe(status.observe(entries)),selected.run.get("materials",{}))
+    write_csv(root/"status_catalog.csv",status_index.catalog(status.book))
+    if status.pulses:
+        write_csv(root/"poison_pulses.csv",status.pulses)
+    alternatives = status.opportunities()
+    if alternatives:
+        write_csv(root/"replacement_sources.csv",alternatives)
     with gzip.open(root/archive/store.packed("files.json"),"rt",encoding="utf-8") as f:
         data_tables = procurement.names(store.parse_line(f.read()))
     data = dict(schema=2, build=builds.pop(), starts=len(paths), waves=sum(len(p.rows) for p in paths),

@@ -48,6 +48,8 @@ The test used eight paid slots at entry. It briefly held nine bodies during prep
 
 ## Make every control slot count
 
+See the [status and donor analysis](Effects.md) for the distinction between attacks based on enemy HP, damage taken, damage over time, and control. Use the actual donor family to evaluate replacements.
+
 1. **Spread Earthquake before raising it to L5.** At L1 and L5 the listed trigger chance is 12%. Cooldown improves from 7 to 6 s. The measured stun timer gained 2 s on W581 and W1005, including a distant witness at W581, and 1 s on W1000. The raw 0.8 s field alone misses this behavior. Seven L1 sources could supply at most 2 seconds of stun per second on the ordinary target and 1 on the boss before failed rolls, travel or downtime. The second number leaves no margin.
 2. **Keep Blind for the gaps.** L5 lists a 16% trigger, 1.3 s duration and 2 s internal cooldown. In W1200 the first Blind arrived at update 349. All four hurts came on updates 273–323. Blind then stayed active through the boss's death, and 386 of 396 recorded miss checks returned true. A check and a hit have different denominators. The boss still began 66 casts.
 3. **Use two forms of control.** In forced contacts on W970, Blind suppressed direct damage but left 42 summon hits. In the W1000 stun-only contact, two area hits still landed. Applying both suppressed both kinds of damage in those controls. Permanent coverage against every enemy has not been shown.
