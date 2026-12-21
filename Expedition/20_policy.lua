@@ -58,6 +58,13 @@ function P.roster(v)
    team.hero=lock(hero or team.paid[1],"carry")
    team.seraph=hero==seraph and seraph or lock(seraph,"seraph")
    team.ready=hero and (hero.grade=="prism"and hero.level>=95 or hero.level>=280)or false
+   team.harvest=v.harvest
+   if v.harvest and hero and hero.level<31 then
+      local previous=highest(team.paid,function(u)
+         if u~=hero and u.level>=20 then return u.level end
+      end)
+      lock(previous,"guard")
+   end
    local function donor(sym)
       local d=highest(team.paid,function(u)
          if not team.keep[u.id]and u.symbol==sym and u.grade~="prism"and u.level==1 and slots(u)<=team.free then
@@ -72,13 +79,13 @@ function P.roster(v)
          if u.symbol=="D"and u.grade=="prism"and need>0 and lock(u,"overlord")then need=need-1 end
       end
    end
-   if hero and (not team.ready or count(hero,"majesty")<2)then donor("W")end
+   if hero and (not team.ready or not v.harvest and count(hero,"majesty")<2)then donor("W")end
    if team.ready then
-      if count(seraph,"overlord")<3 then donor("D")end
+      if count(seraph,"overlord")<3 and (seraph or not v.harvest)then donor("D")end
       if not seraph then donor("A")end
       if not team.saved.W and not seraph and not team.saved.A and not team.saved.D then donor("W")end
    end
-   local enough=team.ready and 7 or 0
+   local enough=team.ready and 7 or v.harvest and hero and hero.level>=30 and 2 or 0
    local archers={}
    for _,u in ipairs(team.paid)do
       if u.symbol=="A"and (u.grade=="advanced"or u.grade=="rare")and not team.keep[u.id]then
@@ -98,8 +105,26 @@ function P.roster(v)
    end
    return team
 end
+function P.match(t,sym)
+   local d=t.saved[sym]or highest(t.paid,function(u)
+      if not t.keep[u.id]and u.symbol==sym and u.grade~="prism"and u.level==1 then
+         return -rating(u)
+      end
+   end)
+   return d and d.id
+end
 function P.spin(v,t)
    local target="W"
+   if v.harvest then
+      if t.ready then
+         if not t.seraph then target="A"
+         elseif count(t.seraph,"overlord")<3 then target="D"
+         elseif #t.archers<5 then target="A"
+         else target="W"end
+      end
+      local bet=v.spore and v.gold>=v.price+350 and v.used<=v.limit and 2 or 1
+      return {target=target,donor=P.match(t,target),bet=bet,ban={"S","W","M","H","A","D"}}
+   end
    if t.ready then
       local function viable(sym)
          return t.saved[sym]and v.grid:find(sym,1,true)and v.seal and v.double and v.gold>=v.price+200
@@ -121,7 +146,7 @@ local function recipient(t,d)
    local key=d.signature
    local hero,b=t.hero,t.seraph
    if b and key=="overlord"then return b,recruit end
-   if b and key=="majesty"and (count(hero,key)>=2 or count(b,key)==0)then return b,recruit end
+   if b and key=="majesty"and (t.harvest or count(hero,key)>=2 or count(b,key)==0)then return b,recruit end
    if b and (key=="execute"or key=="relentless"or key=="transfer"and count(b,key)<4)then
       return b,recruit
    end
@@ -138,7 +163,7 @@ local function recipient(t,d)
    local weak=highest(t.archers,function(u)
       if u.level<(u.grade=="advanced"and 14 or 18)then return -u.level end
    end)
-   if weak and (key=="brace"or key=="self_destruct"or key=="overdrive"or key=="pierce")then
+   if weak and (t.ready or not t.harvest)and (key=="brace"or key=="self_destruct"or key=="overdrive"or key=="pierce")then
       return weak,control
    end
    if hero==b then return b,recruit end
@@ -152,7 +177,7 @@ function P.absorb(v,t,donor,deploy)
          candidates[#candidates+1]=u
       end
    end
-   local floor=t.ready and 0 or 4
+   local floor=t.ready and 0 or t.harvest and t.hero.level>=15 and 2 or 4
    if not donor and v.used<= (deploy and floor or v.limit)then return end
    local d=highest(candidates,function(u)return -rating(u)end)
    if not d then return end

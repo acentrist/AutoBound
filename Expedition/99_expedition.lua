@@ -23,7 +23,7 @@ local function expedition()
          elseif policy~="focus" then
             assert(Expedition.configure,"Unsupported policy")(driver,opts,cfg)
          end
-         local data={name=policy,machine="nudge",mode="full",opts=opts,rows={}}
+         local data={name=policy,machine=opts.machine or "nudge",mode="full",opts=opts,rows={}}
          Journey.profile(data.machine,data.mode,function(build)
             return seeded(cfg.label,Journey.series,data,build,opts,driver)
          end)

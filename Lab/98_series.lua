@@ -222,7 +222,7 @@ function Journey.arm(s,row,w,opts)
  if allowed(s,"12")and row.grid:find(target)then
    row.crown=K.selectOldCrownSymbol(target,ctx)
  end
- if allowed(s,"04")then
+ if allowed(s,"04")and (not opts.banAt or n>=opts.banAt)then
     for _,key in ipairs(opts.banOrder or ordinary)do
        if key~=target and row.grid:find(key)and K.selectBanStampSymbol(key,ctx)then
           row.ban=key;break

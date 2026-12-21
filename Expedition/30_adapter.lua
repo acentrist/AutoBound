@@ -4,6 +4,7 @@ local P=Expedition.policy
 local function view(s,limit)
    local v={limit=limit,used=s.b:getOwnedUnitCount(),units=Journey.roster(s),
             gold=s.env.coins,price=s.price(),grid=gridString(s.slot.grid),
+            harvest=s.harvest,spore=K.isOwned(K.getById("45")),
             seal=K.isOwned(K.getById("15")),double=K.isOwned(K.getById("07"))}
    local raw={}
    for i,u in ipairs(v.units)do
@@ -42,12 +43,15 @@ local function plan(self,s,r,opts)
    local a=P.spin(v,t)
    r.decision=a;r.target=a.target
    local cfg=setmetatable({target=a.target,banOrder=a.ban},{__index=opts})
+   if a.bet then cfg.consumeAt=a.bet;cfg.double=a.bet;cfg.banAt=a.bet end
    return cfg
 end
 local function prepare(self,s,r,opts,n,limit)
-   if n==opts.consumeAt and r.decision.donor then
+   if n==opts.consumeAt and (r.decision.donor or s.harvest)then
       local v,t,raw=view(s,limit)
-      local a=P.absorb(v,t,r.decision.donor,false)
+      local d=r.decision.donor
+      if s.harvest and not d then d=P.match(t,opts.target)end
+      local a=d and P.absorb(v,t,d,false)
       if a then
          intake(s,r,a,raw)
          r.redeem=a.victim
@@ -73,13 +77,20 @@ local function deploy(self,s,r,opts,limit)
    end
 end
 function Expedition.configure(driver,opts,cfg)
-   assert(cfg.policy=="bridge","Unknown policy "..cfg.policy)
+   assert(cfg.policy=="bridge"or cfg.policy=="harvest","Unknown policy "..cfg.policy)
    driver.plan=plan;driver.prepare=prepare;driver.deploy=deploy
    opts.targets={"15","27","07","04","19","12","22","39"}
    opts.other={"13","30","20","23","18","31","11","16","08","29","06","24"}
    opts.redraw=4
    opts.items={"51","02","11","01","06","07","38","32","44","03","53","25","10","28","48"}
    opts.trim=nil
+   if cfg.policy=="harvest"then
+      driver.onOpen=function(self,s,r)s.harvest=true end
+      opts.machine="blast"
+      opts.targets={"15","27","07","45","04","12","41","22"}
+      opts.boost={"15","45"}
+      opts.items={"51","07","38","32","01","44","53","48"}
+   end
 end
 Expedition.view=view
 end
