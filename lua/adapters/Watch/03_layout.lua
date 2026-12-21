@@ -62,6 +62,9 @@ local function useful(k)
           or s:find("nudge")or s:find("hammer")or s:find("equipped")or s:find("owned")or s:find("toggle")
           or s:find("absorb")or s:find("hit")or s:find("shop")or s:find("stone")or s:find("spin")
           or s:find("start")or s:find("menu")or s:find("battle")or s:find("door")or s:find("roster")
+          or s:find("offer")or s:find("choice")or s:find("lever")or s:find("splash")or s:find("transition")
+          or s:find("reel")or s:find("speed")or s:find("drag")or s:find("cooldown")or s:find("panel")
+          or s:find("victory")or s:find("section")or s:find("machine")or s:find("endless")or s:find("target")
 end
 local function view(t,depth,seen)
    if type(t)~="table"or depth<0 or seen[t]then return end
@@ -86,7 +89,7 @@ local function view(t,depth,seen)
 end
 local seen,shots={},0
 function W.inspectLayout(label,force)
-   if not W.trace or shots>=80 or (not force and seen[label])then return end
+   if not W.trace or (not force and (shots>=80 or seen[label]))then return end
    shots=shots+1;seen[label]=true
    local w,h=love.graphics.getDimensions()
    local main=package.loaded["src.ui.mainmenu"]
@@ -95,10 +98,23 @@ function W.inspectLayout(label,force)
    local function add(k,t,depth)snap[k]=view(t,depth or 4,{})end
    add("virtual",(ui and ui.virtual)or virtual,2)
    add("menu",main);add("ui",ui);add("battle",battlefield);add("slot",slot)
+   local flow=package.loaded["src.ui.flow"]
+   if type(flow)=="table"then
+      add("machines",flow.machine_select)
+      add("doors",flow.abyss_doors)
+   end
+   add("transition",menuPlayTransition,2)
+   add("nudgeBtns",nudgeBtns,2)
+   add("intro",StartupSplash,2)
+   add("spinHitRectDrag",spinHitRectDrag,2)
    add("mainmenu",mainmenu);add("scrollIntroAnim",scrollIntroAnim,2);add("waveTimer",waveTimer,2)
    add("layout",lastLayout,3)
    add("imprint",package.loaded["src.ui.imprint"],3)
    add("drag",drag,2)
+   if W.pending then
+      local p=W.pending
+      snap.pending={id=p.id,name=p.name,from=p.gesture.from,to=p.gesture.to,pressed=p.pressed,up=p.up}
+   end
    if ui then
       add("section",ui.battlefieldSections,2)
       add("control",ui._coreSelect,3)

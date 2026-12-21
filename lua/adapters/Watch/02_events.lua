@@ -41,7 +41,7 @@ function W.issue(name,gesture,details,ack,guard,timeout,ready)
       g={from=point(gesture.from),button=b,to=gesture.to and point(gesture.to)}
    end
    local id=W.accepted+1
-   local p={id=id,name=name,gesture=g,start=W.frame,deadline=W.time()+(timeout or 10),
+   local p={id=id,name=name,gesture=g,start=W.frame,issued=W.time(),deadline=W.time()+(timeout or 10),
             guard=guard,ready=ready,ack=ack}
    W.pending=p
    W.record("request",{action=id,name=name,gesture=g,info=details})
@@ -64,11 +64,14 @@ function W.poll()
          W.record("accepted",{action=p.id,name=p.name,receipt=result})
          W.accepted=p.id;W.pending=nil
          W.waitSince=W.time()
+      elseif W.trace and W.time()-p.issued>1.2 then
+         W.inspectLayout("await "..p.name)
       end
    elseif p.pressed then
       local age=W.frame-p.down
       if age<1 then return true end
       if g.to and age<=4 then
+         if W.trace and age==1 then W.inspectLayout("held "..p.name)end
          local f=age/4
          move(p,{x=g.from.x+(g.to.x-g.from.x)*f,y=g.from.y+(g.to.y-g.from.y)*f})
       else
