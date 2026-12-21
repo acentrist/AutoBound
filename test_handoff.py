@@ -29,6 +29,18 @@ def paired_row(arm):
 
 
 class Transition(unittest.TestCase):
+    def test_fallen_actor_who_stands_at_settlement(self):
+        h,a = eligible_pair()
+        roster = [h,a,dict(id=202,owner="A03"),dict(id=301,follower=True)]
+        fighters = [dict(id=u["id"],result={"_battleDeaths":n,"alive":i==0})
+                    for i,(u,n) in enumerate(zip(roster,[1,0,1,1]))]
+        row = dict(field=roster,fighters=fighters,event=dict(allyDeaths=3))
+        self.assertEqual(handoff.survival(row),
+                         dict(hero_deaths=1,seraph_deaths=0,other_paid_deaths=1,follower_deaths=1,
+                              hero_standing=1,seraph_standing=0,death_difference=0))
+        row["event"]["allyDeaths"] += 1
+        self.assertEqual(handoff.survival(row)["death_difference"],1)
+
     def test_gate_uses_two_denominators_and_dates(self):
         foe = dict(boss=True, kind="shaman", hp=100, dmg=5, first=4, exposed=0)
         row = dict(wave=200, event=dict(victory=True,duration=75),ticks=5000,timing=dict(combat=1),

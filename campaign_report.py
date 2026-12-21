@@ -165,6 +165,14 @@ def render(data, best):
                       "includes every recorded source, including unknown ones. It can miss HP removal outside "
                       "that hook. A high gatekeeper share can coexist with a lower "
                       "share in ordinary fights. Damage credit, kills and recruitment are counted separately.", ""])
+        lines.extend([f"Since first recruitment, the deployed Phantom recorded {a['hero_deaths']} deaths, "
+                      f"Seraph {a['seraph_deaths']}, other paid fighters {a['other_paid_deaths']} and "
+                      f"followers {a['follower_deaths']}. Phantom finished alive on {a['hero_standing']} "
+                      "occasions when it had died during the fight. This measures exposure. The logs cannot "
+                      "say who would have been hit in its absence.", ""])
+        if a["death_difference"]:
+            lines.extend([f"The wave event count minus attributed actor deaths was {a['death_difference']}. "
+                          "Temporary units and unassigned events are outside the identity breakdown.", ""])
     else:
         lines.extend(["This path reached no new follower.", ""])
     gates = best["gates"]

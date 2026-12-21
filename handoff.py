@@ -147,6 +147,27 @@ def gate_record(r, births):
                 end_multiplier=rules.overtime(r["wave"],r["event"]["duration"])["mul"])
 
 
+def survival(row):
+    """Attribute recorded deaths to the deployed identities, before any next-wave revival."""
+    deployed = {u["id"]:u for u in row["field"]}
+    fighters = row["fighters"]
+    active = list(fighters.values()) if isinstance(fighters, dict) else fighters
+    events = Counter()
+    for f in active:
+        unit = deployed[f["id"]]
+        role = {"W09":"hero", "A09":"seraph"}.get(unit.get("owner"),
+                 "follower" if unit.get("follower") else "other_paid")
+        result = f["result"]
+        deaths = result.get("_battleDeaths", 0)
+        events[role] += deaths
+        if deaths and result.get("alive"):
+            events[role+"_standing"] += 1
+    roles = ("hero","seraph","other_paid","follower")
+    return {**{k+"_deaths":events[k] for k in roles},
+            "hero_standing":events["hero_standing"], "seraph_standing":events["seraph_standing"],
+            "death_difference":row["event"]["allyDeaths"]-sum(events[k] for k in roles)}
+
+
 def metrics(row):
     units, log = row["field"], row.get("combat", {})
     hero, a = fighter(units, "W09"), fighter(units, "A09")
@@ -186,6 +207,7 @@ def metrics(row):
                 shield=row["shieldAfter"] and not row["shield"],
                 hero=hero.get("id"), hero_level=hero.get("level"), seraph=a.get("id"),
                 seraph_level=a.get("level"), overlord=crest(a, "overlord"), deaths=row["event"]["allyDeaths"],
+                **survival(row),
                 hero_kills=log.get("kills", {}).get(str(hero.get("id")), 0),
                 seraph_kills=log.get("kills", {}).get(str(a.get("id")), 0),
                 support=sum(u.get("owner") == "A03" for u in units),
@@ -217,7 +239,9 @@ def block(rows):
     total = Counter()
     for row in rows:
         total.update({k: row[k] for k in (
-            "win", "lost", "shield", "deaths", "hero_kills", "seraph_kills", "recruits", "persistent", "turnover",
+            "win", "lost", "shield", "deaths", "hero_deaths", "seraph_deaths", "other_paid_deaths",
+            "follower_deaths", "hero_standing", "seraph_standing", "death_difference",
+            "hero_kills", "seraph_kills", "recruits", "persistent", "turnover",
             "follower_damage", "damage", "majority", "paid_hits", "before_control", "before_attacker_control",
             "gap", "duration", "ticks", "prepare", "spin", "combat", "settle", "hammer", "correct", "jackpot",
             "target_jackpot", "target_pair", "target_prisms", "guaranteed_prisms", "double", "spins", "observed")})
