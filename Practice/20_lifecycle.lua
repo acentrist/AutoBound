@@ -151,7 +151,7 @@ local function advance(dt)
    if Run.landed and (b.mode~="battle" or b.gameOver)then
       Run.closed=Run.landed.waveId
       Run.record("closed",{wave=Run.closed,hp=b.baseHP,victory=Run.landed.victory,
-                  terminal=not not b.gameOver,coins=coins,essence=jungsu})
+                  terminal=not not b.gameOver,coins=coins,essence=jungsu,followers=Run.followers()})
       status(("practice W%d %s hp=%s"):format(Run.closed,Run.landed.victory and "won" or "lost",b.baseHP))
       Run.landed=nil;Run.turn=nil;Run.wave=Run.closed+1;Run.waitDraw=Run.frame
       if b.gameOver then Run.finish("defeat");return end

@@ -5,7 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 import private_study as study
-from expedition import HERE, digest, read_lines, require
+from expedition import HERE, admit_units, arr, digest, read_lines, require
 from expedition_store import write
 from policy_replay import PRIORITIES, VANGUARD
 
@@ -91,14 +91,28 @@ def config(files, *, launch=True):
     return 1
 
 
+def follower_map(units):
+    """Preserve the identities of actual hires even when all four slots turn over."""
+    rows = arr(units)
+    group = {x["id"]: x for x in rows}
+    require(len(rows) == len(group) <= 4, "Duplicate or excess followers")
+    for u in rows:
+        require(u.get("follower") is True and u.get("kind"), "Invalid follower receipt")
+        if u.get("boss"):
+            require(u["tier"] == "boss" and u["leaves"] % 10 == 0, "Invalid boss tenure")
+    return group
+
+
 def receipt(kind, p, r, stops, wave):
     """Check only effects a positive acknowledgement can establish."""
     if kind == "battle":
         v = p["input"]
         ids = [x["id"] for x in v["units"]]
+        entrants = (admit_units(v["units"], wave, r["entryIds"])
+                    if "entryIds" in r else v["units"])
         require(
             r["wave"] == wave
-            and r["actors"] >= len(ids)
+            and r["actors"] >= len(entrants)
             and len(set(ids)) == len(ids)
             and ids == [x["id"] for x in p["roles"]]
             and v["used"] <= v["limit"],
@@ -273,6 +287,10 @@ def audit(data, events, vm=None):
     hp = data.get("profile", {}).get("hp")
     policy = data.get("policy", "pivot")
     adaptive = "roster.lua" in decisions(policy)
+    admission = data.get("admission")
+    require(admission in (None, 1), "Unknown admission receipt")
+    followers = {}
+    retired = set()
     dropped = pressure = False
     paid = []
 
@@ -388,6 +406,12 @@ def audit(data, events, vm=None):
                 accepted[name] += 1
                 if name == "battle":
                     require(planning, "Battle with no plan")
+                    require(("entryIds" in r) == bool(admission), "Missing or unexpected entry roster")
+                    if admission:
+                        units = p["input"]["units"]
+                        prepared = follower_map([u for u in units if u.get("follower")])
+                        require(prepared == followers, "Follower changed during preparation")
+                        retired.update(set(prepared) - set(arr(r["entryIds"])))
                     active = True
             elif kind == "stale":
                 stale += 1
@@ -421,6 +445,13 @@ def audit(data, events, vm=None):
                 "Unverified wave",
             )
             terminal = x["terminal"]
+            if admission:
+                closing = follower_map(x["followers"])
+                retired.update(followers.keys() - closing.keys())
+                require(retired.isdisjoint(closing), "Retired follower returned")
+                for uid in closing.keys() & followers.keys():
+                    require(closing[uid] == followers[uid], "Changed follower identity")
+                followers = closing
             if hp is not None:
                 require(x["hp"] == hp, "Unobserved HP change before close")
             won += int(x["victory"])

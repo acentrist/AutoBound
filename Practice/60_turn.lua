@@ -44,8 +44,8 @@ local function admit(t)
    end,function()
       if b.mode=="battle" and b.wave.id==w then
          Run.admitted=w
-         if V then Run.observePaid(b,v.units)end
-         return "accepted",{wave=w,hp=b.baseHP,actors=#b.allies,shield=not not b._earlyBaseShieldUsed}
+         local entry=Run.admitRoster(b,v.units,w)
+         return "accepted",{wave=w,hp=b.baseHP,actors=#b.allies,entryIds=entry,shield=not not b._earlyBaseShieldUsed}
       end
    end,900)
 end

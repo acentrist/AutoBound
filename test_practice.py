@@ -110,6 +110,43 @@ class Journal(unittest.TestCase):
         self.assertEqual(result["accepted"], {"battle": 1})
         self.assertEqual(result["hp_lost"], 0)
 
+    def test_boss_follower_leaves_before_assigning_actors(self):
+        boss = dict(id=8, follower=True, tier="boss", kind="Grimwolf Orc", boss=True, leaves=80)
+        veteran = dict(id=11, follower=True, tier="minion", kind="Orc Veteran")
+        units = [boss,dict(id=9),veteran]
+        p = dict(input=dict(units=units, used=1, limit=8), roles=[dict(id=u["id"]) for u in units])
+        r = dict(wave=80, actors=2, entryIds=[9,11])
+        practice.receipt("battle", p, r, {}, 80)
+        for changes in (dict(entryIds=[8,9,11], actors=3), dict(entryIds=[11,9]),
+                        dict(entryIds=[9]), dict(actors=1)):
+            with self.subTest(changes), self.assertRaises(ValueError):
+                practice.receipt("battle", p, r | changes, {}, 80)
+        with self.assertRaises(ValueError):
+            practice.receipt("battle", p, r | dict(wave=79), {}, 79)
+
+    def test_every_admission_reconciles_with_settlement(self):
+        events = copy.deepcopy(self.events)
+        data = dict(self.data, admission=1)
+        recv = events[6]["data"]["receipt"]
+        with self.assertRaisesRegex(ValueError, "entry roster"):
+            practice.audit(data, events)
+        recv.update(entryIds=[11])
+        unit = dict(id=14, kind="Orc Veteran", follower=True)
+        events[8]["data"]["followers"] = [unit]
+        self.assertEqual(practice.audit(data, events)["wins"], 1)
+        for bad in ([unit,unit], [dict(id=14)], [dict(unit,boss=True,leaves=7,tier="boss")]):
+            events[8]["data"]["followers"] = bad
+            with self.assertRaises(ValueError):
+                practice.audit(data, events)
+        events[8]["data"]["followers"] = {}
+        self.assertEqual(practice.audit(data, events)["wins"], 1)
+        proposal = events[5]["data"]["proposal"]
+        proposal["input"]["units"].append(unit)
+        proposal["roles"].append({"id":14})
+        recv.update(entryIds=[11,14], actors=2)
+        with self.assertRaisesRegex(ValueError, "during preparation"):
+            practice.audit(data, events)
+
     def test_pressure_uses_prior_paid_fighters_only(self):
         events = copy.deepcopy(self.events)
         data = dict(self.data, policy="vanguardpivot")
@@ -278,6 +315,32 @@ class ActionBarrier(unittest.TestCase):
         """
             + (HERE / "Practice/10_receipts.lua").read_text(encoding="utf8")
         )
+
+    def test_expiring_boss_does_not_shift_the_paid_actor(self):
+        self.vm.execute("""
+        Expedition={vanguard={}}
+        function module() return {} end
+        """ + (HERE / "Practice/30_roster.lua").read_text(encoding="utf8") + """
+        local boss={isShadowMinion=true,shadowTier="boss",isBossFollower=true,
+            kind="Orc",followerLeavesAtWave=80}
+        local vet={isShadowMinion=true,shadowTier="minion",kind="Veteran"}
+        local paid={}
+        Run.b={rosterUnits={boss,vet}}
+        local field=Run.followers()
+        field[3]={id=3,symbol="A"}
+        local archer={rosterIndex=2,sym="A",alive=true}
+        local b={rosterUnits={vet,paid},allies={
+           {rosterIndex=1,sym="ENEMY_Veteran"},archer,{sym="decoy"}}}
+        local entry=Run.admitRoster(b,field,80)
+        assert(#entry==2 and entry[1]==2 and entry[2]==3)
+        assert(#Run.paid==1 and Run.paid[1].actor==archer and Run.paid[1].id==3)
+        assert(not pcall(Run.admitRoster,b,field,79))
+        archer.sym="W"
+        assert(not pcall(Run.admitRoster,b,field,80))
+        archer.sym="A"
+        b.rosterUnits={paid,vet}
+        assert(not pcall(Run.admitRoster,b,field,80))
+        """)
 
     def test_one_pending_until_confirmed(self):
         self.vm.execute("""

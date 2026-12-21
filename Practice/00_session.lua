@@ -4,7 +4,8 @@ Run.original=assert(love.update)
 Run.now=love.timer.getTime
 Run.frame=0
 Run.step=0
-Run.data={waves=Run.waves,steps=Run.steps,policy=Run.policy,entries=0,actions=0,suppressed=assert(practiceWrites)}
+Run.data={waves=Run.waves,steps=Run.steps,policy=Run.policy,entries=0,actions=0,
+          admission=1,suppressed=assert(practiceWrites)}
 function Run.record(kind,values)
    local event={kind=kind,frame=Run.frame,step=Run.step,data=values}
    Run.data.entries=Run.data.entries+1

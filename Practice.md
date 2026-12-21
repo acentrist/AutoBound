@@ -14,6 +14,8 @@ The two Vanguard modes load only the checked roster data and pure decisions. The
 
 The journal records the displayed hand and observed traits before a hire or promotion. Classes come from the selected branch. The replay recomputes the branch, hire, shop purchase, spin plan, intake, imprint yield and battle roles. It reads the actual Hammer availability and pending Bloodline Seal before checking X2. Archival sessions without a policy field use the original Pivot rules.
 
+New sessions record `admission=1`. A boss follower can leave on its scheduled boss wave between preparation and the first battle update. The adapter compares the actual entry IDs with the remaining roster and checks each actor's symbol before assigning deaths to paid fighters. The audit checks follower identities again at wave close and at the next admission. Earlier journals lack this evidence and keep their original verification rules.
+
 ## Evidence and scope
 
 The [three-wave integration check](output/stage1-27477013/experiments/practice-27477013-df39039199fe/practice.json) reached W3 with all victories at 7 HP. It records Nudge, eight paid slots, two free core rerolls and Prism unlocked. The 33 accepted transactions include seven spins, three Nudges, five intakes, one promotion and one purchase. The Python audit validates transaction order and receipts. The LuaJIT check recomputes supported choices from recorded observations. These checks do not re-simulate the battles or prove that arbitrary future offers will work.

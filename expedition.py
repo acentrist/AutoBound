@@ -77,19 +77,25 @@ def without_followers(units):
     return {u["id"]: u for u in units if not u.get("follower")}
 
 
-def admitted_field(row):
-    """Check the post-entry identities separately from the preparation order."""
-    field = row["field"]
-    if "entryIds" not in row:
-        return field
+def admit_units(field, wave, ids):
+    """The game retires boss followers on their recorded departure wave."""
     active = []
     for u in field:
-        if u.get("follower") and u.get("boss") and u.get("leaves") == row["wave"]:
-            require(row["wave"] % 10 == 0 and u["tier"] == "boss", "Unexpected follower expiration")
-            require(all(x["id"] != u["id"] for x in row["finalRoster"]), "Expired follower returned")
+        if u.get("follower") and u.get("boss") and u.get("leaves") == wave:
+            require(wave % 10 == 0 and u["tier"] == "boss", "Unexpected follower expiration")
             continue
         active.append(u)
-    require(row["entryIds"] == [x["id"] for x in active], "Roster at admission differs")
+    require(arr(ids) == [x["id"] for x in active], "Roster at admission differs")
+    return active
+
+
+def admitted_field(row):
+    """Check the post-entry identities separately from the preparation order."""
+    if "entryIds" not in row:
+        return row["field"]
+    active = admit_units(row["field"], row["wave"], row["entryIds"])
+    retired = {x["id"] for x in row["field"]} - {x["id"] for x in active}
+    require(not retired.intersection(x["id"] for x in row["finalRoster"]), "Expired follower returned")
     return active
 
 

@@ -12,7 +12,8 @@ local function id(u)
 end
 local function member(u)
    if u.isShadowMinion then
-      return {id=id(u),follower=true,kind=u.kind,tier=u.shadowTier,leaves=u.followerLeavesAtWave}
+      return {id=id(u),follower=true,kind=u.kind,tier=u.shadowTier,
+              boss=u.isBossFollower,leaves=u.followerLeavesAtWave}
    end
    local out={id=id(u),symbol=assert(u.sym),grade=assert(u.grade),rank=assert(u.rank),
       level=assert(u.absorbLV),traits={},imprints={},owner=A.identity(u),awakened=A.stage(u),
@@ -39,20 +40,45 @@ function Run.formation(v)
    return v,V.context(v.wave,v.gear,v.pressure,branches)
 end
 
--- Keep references only until settlement, including dead actors removed from
--- the field during combat. Transient summons and followers never count here.
-function Run.observePaid(b,units)
+function Run.followers()
+   local followers={}
+   for _,u in ipairs(Run.b.rosterUnits)do
+      if u.isShadowMinion then followers[#followers+1]=member(u)end
+   end
+   return followers
+end
+
+-- Admission may retire a boss follower ahead of a paid unit. Compare the
+-- actual post-entry roster to the expected survivors before mapping indices.
+function Run.admitRoster(b,prepared,wave)
+   local units,entry={},{}
+   for _,u in ipairs(prepared)do
+      if u.follower and u.boss and u.leaves==wave then
+         assert(wave%10==0 and u.tier=="boss","Unexpected follower expiry")
+      else units[#units+1]=u end
+   end
+   assert(#units==#b.rosterUnits,"Roster count changed on admission")
+   for i,u in ipairs(b.rosterUnits)do
+      entry[i]=id(u)
+      assert(entry[i]==units[i].id,"Roster order changed on admission")
+   end
    local live={}
    for _,x in ipairs(b.allies)do
       local u=units[x.rosterIndex]
-      if u and not u.follower and not live[u.id]then live[u.id]=x end
+      if u and not live[u.id]then
+         local symbol=u.follower and "ENEMY_"..u.kind or u.symbol
+         assert(x.sym==symbol,"Admission actor mismatch")
+         live[u.id]=x
+      end
    end
    Run.paid={}
    for _,u in ipairs(units)do
-      if not u.follower then
-         Run.paid[#Run.paid+1]={id=u.id,actor=assert(live[u.id],"Missing paid actor")}
+      assert(live[u.id],"Missing admitted actor")
+      if V and not u.follower then
+         Run.paid[#Run.paid+1]={id=u.id,actor=live[u.id]}
       end
    end
+   return entry
 end
 function Run.checkSurvivors(r)
    local fighters={}
