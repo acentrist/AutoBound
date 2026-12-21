@@ -1,0 +1,34 @@
+"""Prepare or verify a visible Slotbound session. Start the game with AutoBound.cmd."""
+import argparse
+import json
+from pathlib import Path
+
+from autobound.core.records import require, write
+from autobound.watch.assemble import DEFAULT_GAME, assemble
+from autobound.watch.receipts import audit
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--assemble", type=Path, help="Prepare a new run folder without opening the game")
+    mode.add_argument("--verify", type=Path, help="Verify a completed input session")
+    parser.add_argument("--game", type=Path, default=DEFAULT_GAME)
+    parser.add_argument("--waves", type=int, default=0, help="0 continues until defeat or a stop request")
+    parser.add_argument("--trace", action="store_true", help="Save local layout diagnostics and game frames")
+    parser.add_argument("--inspect", action="store_true", help="Observe the title only, without inputs")
+    args = parser.parse_args()
+    if args.assemble:
+        info = assemble(args.game, args.assemble, args.waves, args.trace, args.inspect)
+        print(f"Verified build {info['options']['build']} and compiled the input driver.")
+    else:
+        require(not (args.inspect or args.trace or args.waves), "Launch settings do not apply to replay")
+        report = audit(args.verify)
+        write(args.verify / "session.json", report)
+        print(json.dumps(report, ensure_ascii=True, indent=2))
+        if report["reason"] == "blocked":
+            raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()

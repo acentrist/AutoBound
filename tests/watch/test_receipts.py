@@ -1,0 +1,95 @@
+"""Positive and negative transaction controls without a running game."""
+import unittest
+
+from autobound.watch.input_checks import confirm, settlement
+
+
+class Receipts(unittest.TestCase):
+    def test_actual_trait_and_awakening_progress(self):
+        proposal = dict(cards=[dict(trait="11"), dict(trait="17")], pos=1, rank=2, id=1, traits=1,
+                        form="H/normal/2.2")
+        got = dict(id=1, rank=2, trait="11", traits=2, form=proposal["form"])
+        confirm("promote", proposal, got)
+        for change in [dict(trait="17"), dict(form="H/normal/2.1"), dict(traits=1), dict(rank=3)]:
+            with self.assertRaisesRegex(ValueError, "promotion"):
+                confirm("promote", proposal, dict(got, **change))
+        before = dict(id=25, cards=["W10", "W02", "W04"], pos=2, stage=0)
+        actual = dict(id=25, choice="W02", stage=1)
+        confirm("awaken", before, actual)
+        for change in [dict(id=24), dict(choice="W10"), dict(stage=0)]:
+            with self.assertRaisesRegex(ValueError, "awakening"):
+                confirm("awaken", before, dict(actual, **change))
+        with self.assertRaisesRegex(ValueError, "awakening"):
+            confirm("awaken", dict(before, pos=0), dict(actual, choice="W04"))
+
+    def test_zero_gold_is_not_a_credit(self):
+        base = dict(armed={}, gold=0, credits=0, price=0, paid=1, left=5, number=2, total=20)
+        got = dict(active=True, gold=0, cost=0, extra=0, credits=0, paid=1)
+        confirm("spin", base, got)
+        final = dict(total=21, index=2, left=4, paid=1, grid="WWWWMAWWA")
+        settlement((base, got, set()), final)
+        with self.assertRaises(ValueError):
+            confirm("spin", base, dict(got, paid=2))
+        with self.assertRaises(ValueError):
+            confirm("stone_spin", dict(base, stone="04"), got)
+        with self.assertRaises(ValueError):
+            settlement((base, got, set()), dict(final, total=20))
+
+    def test_stone_keeps_ordinary_counters(self):
+        base = dict(armed={}, gold=1, credits=1, price=0, paid=4, number=5, stone="04", total=53, left=2)
+        got = dict(gold=1, active=True, credits=0, paid=4, cost=0, extra=0)
+        final = dict(total=53, index=4, left=2, paid=4, grid="JAJAJAJAJ", stone="04")
+        confirm("stone_spin", base, got)
+        settlement((base, got, set()), final)
+        for change in [dict(total=54), dict(index=5), dict(stone="10"), dict(left=1), dict(grid="AAA")]:
+            with self.assertRaises(ValueError):
+                settlement((base, got, set()), dict(final, **change))
+        with self.assertRaises(ValueError):
+            confirm("stone_spin", base, dict(got, credits=1))
+
+    def test_discount_and_x2(self):
+        base = dict(armed={"07": True, "26": True}, gold=550, price=100, paid=0, credits=0,
+                    total=43, number=1, left=6)
+        got = dict(active=True, gold=300, cost=50, extra=200, credits=0, paid=1)
+        confirm("spin", base, got)
+        for change in [dict(extra=0), dict(cost=0), dict(cost=150, gold=200), dict(gold=301), dict(paid=0)]:
+            with self.assertRaises(ValueError):
+                confirm("spin", base, dict(got, **change))
+        final = dict(total=44, index=1, left=5, paid=1, grid="WWWWWWWWJ")
+        settlement((base, got, {1, 2, 3}), final)
+        with self.assertRaisesRegex(ValueError, "Hammer"):
+            settlement((base, got, {1, 2}), final)
+
+    def test_core_delivery_reroll_and_skip(self):
+        hand = dict(cards=["01","15","21"], held=["10"], order=2, price=0, free=1, essence=3)
+        after = dict(order=2, free=1, essence=3, held=["10"])
+        info = dict(input=hand, choice=dict(kind="skip"))
+        confirm("core_skip", info, after)
+        for change in [dict(order=1), dict(held=["10","15"]), dict(free=0)]:
+            with self.assertRaises(ValueError):
+                confirm("core_skip", info, dict(after, **change))
+        info["choice"] = dict(kind="select", pos=2, id="15")
+        confirm("core_select", info, dict(after, held=["10","15"]))
+        with self.assertRaises(ValueError):
+            confirm("core_select", info, dict(after, held=["10","21"]))
+        info["choice"] = dict(kind="reroll")
+        confirm("core_reroll", info, dict(after, free=0, order=1))
+        info["input"] = dict(hand, price=2, free=0)
+        confirm("core_reroll", info, dict(after, free=0, order=1, essence=1))
+        with self.assertRaisesRegex(ValueError, "payment"):
+            confirm("core_reroll", info, dict(after, free=0, order=1, essence=2))
+
+    def test_intake_marks_and_roster_count(self):
+        info = dict(receiver=19, victim=16, count=7, expected=51, marks=[dict(id="overlord", level=5)])
+        ack = dict(id=19, count=6, level=51, marks=info["marks"])
+        confirm("intake", info, ack)
+        for change in [dict(id=16), dict(count=7), dict(level=50), dict(marks=[dict(id="overlord", level=4)])]:
+            with self.assertRaisesRegex(ValueError, "Intake"):
+                confirm("intake", info, dict(ack, **change))
+
+    def test_locked_or_wrong_door(self):
+        info = dict(cards=[dict(reward="gold"), dict(reward="core", locked=True), dict(reward="fate")], pos=1)
+        confirm("door", info, dict(reward="gold"))
+        for pos, reward in [(2, "core"), (3, "fate"), (1, "essence"), (0, "gold")]:
+            with self.assertRaises(ValueError):
+                confirm("door", dict(info, pos=pos), dict(reward=reward))

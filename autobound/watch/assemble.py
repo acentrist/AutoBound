@@ -1,0 +1,84 @@
+"""Build an independent Lovely mod for the normal render loop. No simulator or practice dispatch."""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from autobound.catalog.build import GAME_FILES, catalog_for
+from autobound.core.records import digest, require, write
+from autobound.policy.finite_choices import check_orders
+from autobound.policy.menus import MENU_FILES, check_menus
+from autobound.policy.policy_replay import (
+    LONG_POLICY,
+    POLICY,
+    PRIORITIES,
+    VANGUARD,
+    Lua,
+)
+from autobound.policy.roster_index import load_book, lua_value
+from autobound.workspace import source_file
+
+STEAM_ID = 4459590
+BUILD = "27477013"
+MOD = "AutoBound"
+TOML = "Watch/lovely.toml"
+PILOT = (POLICY[0], POLICY[1], "Pivot/10_route.lua", *VANGUARD, PRIORITIES, *LONG_POLICY, *MENU_FILES)
+PLATFORM = ("Watch/00_journal.lua", "Watch/01_guard.lua", "Watch/02_events.lua", "Watch/03_layout.lua")
+CONTROLS = ("Watch/10_title.lua", "Watch/20_field.lua", "Watch/30_menus.lua", "Watch/40_spins.lua",
+            "Watch/50_roster.lua", "Watch/60_turn.lua", "Watch/90_loop.lua")
+DEFAULT_GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Slotbound")
+
+
+def installed(game):
+    """Match the Steam ID and every executable input before preparing a launch."""
+    acf = game.parents[1] / f"appmanifest_{STEAM_ID}.acf"
+    text = acf.read_text(encoding="utf8")
+    for key, expected in (("appid", str(STEAM_ID)), ("installdir", "Slotbound"), ("buildid", BUILD)):
+        require(re.search(rf'"{key}"\s+"{expected}"', text, re.I), f"Unreviewed Slotbound {key}")
+    files = {name: digest(game / name) for name in GAME_FILES}
+    catalog_for(dict(build=BUILD, **files))
+    return files
+
+
+def compose(waves=0, trace=False, inspect=False):
+    require(type(waves) is int and 0 <= waves <= 9999, "Invalid wave horizon")
+    require(type(trace) is bool and type(inspect) is bool, "Invalid diagnostic settings")
+    check_orders()
+    check_menus()
+    book = load_book()
+    require(str(book["build"]) == BUILD, "Wrong roster build")
+    options = dict(waves=waves, inspect=inspect, trace=trace or inspect, build=BUILD)
+    text = ["local Expedition={}", "local Watch=" + lua_value(options)]
+    parts = {}
+    for name in (*PILOT, *PLATFORM, *CONTROLS):
+        if name == VANGUARD[0]:
+            text.append("Expedition.book=" + lua_value(book))
+        source = source_file(name)
+        parts[name] = digest(source)
+        body = source.read_text(encoding="utf8")
+        text.extend(("-- " + name, body))
+    text.append("return true\n")
+    return "\n".join(text), options, parts
+
+
+def assemble(game, folder, waves=0, trace=False, inspect=False):
+    """Validate all artifacts and compile the full chunk without running it."""
+    game = Path(game).resolve(strict=True)
+    files = installed(game)
+    program, settings, pieces = compose(waves, trace, inspect)
+    with Lua(game / "lua51.dll") as vm:
+        vm.execute("function checkWatch(s) assert(loadstring(s,'@watch.lua')) end")
+        vm.call("checkWatch", program)
+    folder = Path(folder).resolve()
+    require(not folder.is_relative_to(game), "Use a separate run folder")
+    folder.mkdir(parents=True, exist_ok=False)
+    target = folder / "mods" / MOD
+    target.mkdir(parents=True)
+    source = target / "watch.lua"
+    patch = target / "lovely.toml"
+    source.write_text(program, encoding="utf8", newline="\n")
+    patch.write_bytes(source_file(TOML).read_bytes())
+    manifest = dict(schema=1, mode="watch", game=files, options=settings, files=pieces,
+                    program=digest(source), patch=digest(patch))
+    write(folder / "manifest.json", manifest)
+    return manifest

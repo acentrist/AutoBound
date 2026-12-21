@@ -31,3 +31,22 @@ foreach ($name in 'evaluation','vanguard','pivot','vanguardpivot') {
 Test-AutoBoundProgram 'endurance' @{Study='expedition'; RunSpec='endurance:6101:1700'; BattleLimit=1000000}
 Test-AutoBoundProgram 'practice' @{Study='practice'; PracticeWaves=3; PracticePolicy='endurance'; PracticeSteps=1}
 Test-AutoBoundProgram 'atlas' @{Study='atlas'}
+
+# The ordinary-input version is assembled by its own entry point. Recheck
+# its provenance here so this test also covers execution outside the repo.
+$watch = Join-Path $OutDir 'watch'
+& (Join-Path $PSScriptRoot 'Watch.ps1') -GameDir $GameDir -RunDir $watch -Waves 3 -AssembleOnly
+$manifest = Get-Content -LiteralPath (Join-Path $watch 'manifest.json') -Raw | ConvertFrom-Json -AsHashtable
+$code = Join-Path $watch 'mods/AutoBound/watch.lua'
+$patch = Join-Path $watch 'mods/AutoBound/lovely.toml'
+$digest = (Get-FileHash -LiteralPath $code).Hash.ToLowerInvariant()
+$patchDigest = (Get-FileHash -LiteralPath $patch).Hash.ToLowerInvariant()
+if ($digest -cne $manifest.program -or $patchDigest -cne $manifest.patch -or
+    $manifest.mode -cne 'watch' -or $manifest.options.waves -ne 3 -or
+    $manifest.options.trace -or $manifest.options.inspect -or
+    !$manifest.files.ContainsKey('Watch/02_events.lua') -or
+    ($manifest.files.Keys -match '^(Practice|Lab|Clock|Sprint)/|^Expedition/24_hammer\.lua$') -or
+    (Get-ChildItem -LiteralPath $watch -Filter '*.dll' -Recurse -File)) {
+    throw 'Unexpected watch program or payload.'
+}
+[pscustomobject]@{Name='watch'; Build=$manifest.options.build; SHA256=$digest}

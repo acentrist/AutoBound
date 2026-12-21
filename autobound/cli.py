@@ -8,6 +8,7 @@ from autobound.workspace import OUTPUT, lua_sources
 
 # Keep the command surface explicit. Journal paths never select executable modules.
 TOOLS = {
+    "watch": "watch",
     "checks": "check_release expedition_preflight",
     "catalog": "analyze measure compare database query replay report review",
     "policy": "roster_index finite_choices menus reels vanguard projection policy_replay roster_replay",

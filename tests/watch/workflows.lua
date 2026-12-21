@@ -1,0 +1,183 @@
+-- Exercise real offer and roster drivers with a synthetic render loop.
+-- A test may change the fixture only after the requested button is released.
+local W,E=TestWatch,TestExpedition
+local seconds=0
+love.timer.getTime=function()return seconds end
+W.isolate()
+W.wave=1;W.hp=7;W.limit=8;W.started=true
+W.record("start",{wave=0,stage=1,empty=true,endless=true,hp=7,machine="nudge",slots=W.limit})
+local b={rosterUnits={},mode="spin"}
+W.b=b
+ui={_equippedCoreRects={},_itemPurchased={},virtual={W=1280,H=720}}
+coins=550;jungsu=11;spinCost=100;spinsLeft=1;freeSpinCredits=0;spinCount=0;spinsInWave=0;paidSpinsInWave=0
+coreSelectionsMade=9;coreFreeRerollsRemaining=0
+slot={grid={{"W","W","W"},{"W","W","W"},{"A","W","W"}},spin={},result={}}
+local function rect(x)return {x=x-10,y=50,w=20,h=20}end
+local function step()
+   seconds=seconds+.05;W.frame=W.frame+1;W.check()
+   return W.poll()
+end
+local function act(name,point,apply)
+   local p=assert(W.pending,"No pending "..name)
+   assert(p.name==name,p.name.." vs "..name)
+   assert(p.gesture.from.x==point,"Wrong button "..name)
+   for i=1,10 do
+      step()
+      if p.up then break end
+   end
+   assert(p.up and not p.pressed and W.pending==p)
+   apply()
+   step()
+   assert(not W.pending,"Missing receipt for "..name)
+   seconds=seconds+1
+end
+local function equip(index,id)
+   local r=rect(90+10*index)
+   r.inst={id=id}
+   ui._equippedCoreRects[index]=r
+end
+function replaceCore(stale)
+   for i,id in ipairs({"10","26","04","07","15","19","22","27"})do equip(i,id)end
+   local hand={offers={{id="01"},{id="12"},{id="23"}},active=true,rerollCost=2,
+               choiceRects={rect(210),rect(220),rect(230)},backRect=rect(240)}
+   ui._coreSelect=hand
+   ui._coreScrollRect=rect(250)
+   assert(W.cores())
+   act("core_defer",240,function()
+      hand.active=false;ui._deferredCoreSelect=hand
+   end)
+   local detail={mode="detail",active=true,offers={[2]={id="10"}},discardRect=rect(280)}
+   assert(W.cores())
+   act("inventory_open",100,function()ui._coreSelect=detail end)
+   assert(W.cores())
+   act("core_confirm",280,function()detail._discardConfirm=true end)
+   assert(W.cores())
+   act("core_discard",280,function()
+      table.remove(ui._equippedCoreRects,1)
+      detail.active=false
+   end)
+   assert(W.cores())
+   act("core_resume",250,function()
+      ui._coreSelect=hand;hand.active=true;ui._deferredCoreSelect=nil
+      if stale then hand.offers[3].id="24"end
+   end)
+   assert(W.cores())
+   act("core_select",220,function()
+      equip(8,"12");coreSelectionsMade=10;hand.active=false
+   end)
+   assert(not W.cores()and W.hand==nil and W.replace==nil)
+   hand.active=true;hand.offers[2].id="24";hand.skipRect=rect(290)
+   assert(W.cores())
+   act("core_skip",290,function()coreSelectionsMade=11;hand.active=false end)
+end
+function rerollShop()
+   local t={}
+   ui._shopMode=true;ui._itemShopPurchased={};ui._itemRerollCost=2
+   ui._itemOffers={{id="24",maxLevel=1,prices={5}}}
+   ui._itemShopRerollRect=rect(300);ui._itemShopSlotRects={rect(310)}
+   ui._shopSectionRect=rect(320)
+   assert(W.shop(t))
+   act("shop_reroll",300,function()
+      jungsu=9;ui._itemOffers={{id="51",maxLevel=2,prices={4,6}}}
+   end)
+   assert(W.shop(t))
+   act("shop_buy",310,function()
+      jungsu=6;ui._itemShopPurchased[1]=true
+      ui._itemPurchased={{id="51",level=1}};b._shopDiscountUsed=true
+   end)
+   assert(W.shop(t))
+   act("shop_close",320,function()ui._shopMode=false end)
+   assert(t.shopped and not W.shop(t))
+end
+function spinStone()
+   local t={spins=0,stones={},armed={}}
+   local a,z=rect(340),rect(350)
+   a.stone={id="01"};z.stone={id="20"}
+   a.quest={completed=true};z.quest={completed=true}
+   ui._stoneCardRects={a,z};ui._ownedStones={0,0};ui._spinButtonRect=rect(360)
+   assert(W.stone(t))
+   act("stone",350,function()
+      freeSpinCredits=1;ui._stoneActivated={phase="active"}
+   end)
+   assert(W.stone(t))
+   act("stone_spin",360,function()
+      freeSpinCredits=0;slot.spin.active=true
+   end)
+   assert(W.finishSpin(t))
+   slot.spin.active=false;slot.result.checked=true;slot.result.isStoneSpin=true
+   assert(W.finishSpin(t) and not t.active and t.spins==0 and not t.assist)
+end
+function tryNudge()
+   local t={assist=true,plan={target="W"}}
+   spinsLeft=0
+   ui._nudgeEnabled=true;ui._nudgeRects={rect(380),rect(390),rect(400)}
+   assert(W.assist(t))
+   act("nudge",380,function()
+      ui._nudgeUsedWaveId=1
+      slot.grid[3][1]="W"
+   end)
+   assert(not W.assist(t))
+end
+local function unit(x,sym)
+   return {x=x,y=200,sym=sym or "W",grade="normal",absorbLV=1,rank=1,imprints={},randomOptions={}}
+end
+function mergeByDrag(wrong)
+   local t={spins=1,plan={bet=1}}
+   local host=unit(300)
+   host.grade="prism"
+   local victim=unit(400,"D")
+   b.rosterUnits={host,victim}
+   W.limit=1
+   b.absorbButtonRect=rect(430)
+   assert(W.train(t,false))
+   act("absorb_mode",430,function()b.absorbMode=true end)
+   assert(W.train(t,false))
+   act("absorb_drag",400,function()
+      local m={absorber=host,victim=victim,pending={id=W.member(victim).signature},
+               preview={maxSlots=5},confirmRect=rect(440)}
+      if wrong then m.victim=host end
+      b.imprintModal=m
+   end)
+   assert(W.imprint(t))
+   act("intake",440,function()
+      host.absorbLV=2;host.imprints={{id=W.member(victim).signature,level=1}}
+      b.rosterUnits={host};b.imprintModal=nil
+   end)
+   assert(not t.intake and not W.train(t,false))
+end
+function rankAndAwaken(wrong)
+   local u=unit(400,"A")
+   u.grade="prism";u.absorbLV=50
+   b.rosterUnits={u}
+   local function key(branch)
+      for k,v in pairs(E.book.classes)do if v=="A/prism/2."..branch then return k end end
+      error("Missing class")
+   end
+   local function option(id,trait)return {id=id,randomOption={id=trait}}end
+   local places={rect(470),rect(480),rect(490)}
+   b.classSelect={options={option(key(2),"14"),option(key(1),"32")},ru=u,targetRank=2,cardRects=places}
+   assert(W.classes())
+   act("promote",480,function()
+      u.rank=2;u.subclassKey=key(wrong=="class"and 2 or 1)
+      u.randomOptions={{id="32"}};b.classSelect=nil
+   end)
+   b.classSelect={options={option("Seraph","32"),option("Seraph","22"),option("Seraph","14")},
+                  ru=u,targetRank=3,cardRects=places}
+   assert(W.classes())
+   act("promote",490,function()
+      u.rank=3;u.randomOptions[2]={id=wrong=="trait"and "22"or"14"};b.classSelect=nil
+   end)
+   assert(W.member(u).owner=="A09" and E.transfer.cost(W.member(u))==0)
+   local ids=E.orders.A09
+   b.awakeningModal={choices={ids[3],ids[1],ids[2]},ru=u,cardRects=places}
+   assert(W.classes())
+   act("awaken",480,function()
+      u.awakening={selected={ids[wrong=="awakening"and 2 or 1]}}
+      b.awakeningModal=nil
+   end)
+   assert(W.member(u).awakened==1)
+end
+function testInteraction(fn,condition)
+   local ok,why=pcall(assert(_G[fn]),condition)
+   if ok then W.finish("operator")else W.failed(why)end
+end

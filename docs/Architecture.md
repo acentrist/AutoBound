@@ -27,6 +27,7 @@ The local repository targets Slotbound Stage 1 Endless on Windows. Run the comma
 | [lua/simulator](../lua/simulator) | Detached game objects, controlled inputs and instrumentation |
 | [lua/studies](../lua/studies) | Focused experiments with supplied states |
 | [lua/adapters](../lua/adapters) | Dispatch and observe actions during an installed game session |
+| [autobound/watch](../autobound/watch) | Assemble the visible driver and verify each input against a transaction receipt |
 | [lua/verification](../lua/verification) | Decisions checked in a separate LuaJIT process or state |
 | [config](../config) | Fixed study schedules, verified source identities and migration records |
 | [scripts](../scripts), [sql](../sql), [tests](../tests) | Windows integration, example queries and tests grouped by feature |
@@ -53,6 +54,6 @@ python -B -X utf8 -m autobound check-release --require-lua --require-perfect
 pwsh -NoProfile -File .\scripts\Test-Assembly.ps1
 ```
 
-The last command assembles the four fixed panels plus Endurance, practice and the roster probe in a fresh directory. It checks signatures, syntax and the pinned bytes where available. It never stages the loader or starts Steam. The offline release check names the two integration classes that depend on an additional full mechanics capture. Use `--require-history` with `AUTOBOUND_MECHANICS` pointing to an accepted full snapshot to require them. See the [five-study replay](Catalog.md#reproduce-the-included-strategy-evidence) for the older strategy reports.
+The last command assembles the four fixed panels plus Endurance, practice, the roster probe and [Watch](Watch.md) in a fresh directory. It checks signatures, syntax and the pinned bytes where available. It never stages the loader or starts Steam. The offline release check names the two integration classes that depend on an additional full mechanics capture. Use `--require-history` with `AUTOBOUND_MECHANICS` pointing to an accepted full snapshot to require them. See the [five-study replay](Catalog.md#reproduce-the-included-strategy-evidence) for the older strategy reports.
 
 Run [a private expedition](Expedition.md#make-another-private-capture) or [a practice check](Practice.md#run-locally) only with Slotbound closed. Give each session a new destination. Keep diagnostic files and the temporary loader outside the published evidence.

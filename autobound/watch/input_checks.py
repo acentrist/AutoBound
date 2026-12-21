@@ -1,0 +1,142 @@
+"""Translate one intent plus one observed outcome into independently checked facts."""
+from __future__ import annotations
+
+from autobound.core.records import require
+
+
+def number(value):
+    return type(value) is int and value >= 0
+
+
+def grid(value):
+    return type(value) is str and len(value) == 9 and set(value) <= set("WASMDHJ")
+
+
+def card(intent):
+    pos = intent["pos"]
+    require(number(pos) and 1 <= pos <= len(intent["cards"]), "Invalid card index")
+    choice = intent["cards"][pos-1]
+    require(not choice.get("locked"), "Locked card")
+    return choice
+
+
+def core(name, info, receipt):
+    view = info["input"]
+    choice = info["choice"]
+    before, after = view["held"], receipt["held"]
+    held = set(before)
+    require(len(held) == len(before) <= 8 and len(set(after)) == len(after) <= 8, "Core cardinality")
+    deferred = bool(choice.get("discard"))
+    kind = "defer" if deferred else choice["kind"]
+    require(name == "core_" + kind, "Core action mismatch")
+    if choice["kind"] == "select":
+        pos = choice["pos"]
+        require(number(pos) and 1 <= pos <= 3 and view["cards"][pos-1] == choice["id"]
+                and choice["id"] not in held, "Wrong core card")
+        if deferred:
+            require(len(held) == 8 and choice["discard"] in held, "Unfounded replacement")
+        else:
+            held.add(choice["id"])
+    charge = view["price"] if kind == "reroll" else 0
+    require(number(charge) and view["essence"] >= charge
+            and receipt["essence"] == view["essence"] - charge
+            and receipt["free"] == view["free"] - int(kind == "reroll" and charge == 0)
+            and receipt["free"] >= 0, "Core payment mismatch")
+    require(set(after) == held and receipt["order"] == view["order"] - int(kind in ("reroll", "defer")),
+            "Core delivery or countdown mismatch")
+
+
+def confirm(name, info, receipt):
+    require(isinstance(receipt, dict) and receipt, "Empty receipt")
+    if name.startswith("menu_"):
+        require(info["screen"] != receipt["screen"], "Unchanged title selection")
+    elif name in ("core_select", "core_defer", "core_skip", "core_reroll"):
+        core(name, info, receipt)
+    elif name in ("inventory_open", "core_confirm", "core_discard"):
+        require(receipt["id"] == info["id"], "Unexpected inventory item")
+        if name == "core_confirm":
+            require(receipt["confirm"] is True, "Unconfirmed replacement")
+        if name == "core_discard":
+            require(receipt["held"] == 7, "Core not discarded")
+    elif name == "core_resume":
+        require(receipt["cards"] == info["cards"], "Replaced deferred hand")
+    elif name in ("shop_open", "shop_close"):
+        require(receipt["open"] is info["open"] is (name == "shop_open"), "Unexpected shop mode")
+    elif name in ("shop_buy", "shop_reroll"):
+        require(number(info["cost"]) and info["essence"] >= info["cost"]
+                and receipt["essence"] == info["essence"]-info["cost"], "Unconfirmed purchase cost")
+        if name == "shop_buy":
+            require(receipt["id"] == info["id"] and receipt["level"] == info["level"]+1, "Wrong purchase")
+    elif name == "door":
+        chosen = card(info)
+        require(receipt["reward"] == chosen["reward"] != "fate", "Unexpected door")
+    elif name == "stone":
+        require(receipt["id"] == info["id"] and receipt["credits"] == info["credits"]+1, "Missing Stone credit")
+    elif name == "hire_open":
+        require(receipt["gold"] == info["gold"]-200 and receipt["cost"] == 200, "Unexpected Merc Contract cost")
+    elif name in ("hire_pick", "omen"):
+        chosen = card(info)
+        require(receipt["grade"] == chosen["grade"] and receipt["symbol"] == chosen["sym"], "Wrong recruit")
+    elif name == "promote":
+        chosen = card(info)
+        require(receipt["id"] == info["id"] and receipt["rank"] == info["rank"] in (2, 3)
+                and receipt["form"] == info["form"] and receipt["trait"] == chosen["trait"]
+                and receipt["traits"] == info["traits"] + 1, "Wrong promotion")
+    elif name == "awaken":
+        require(number(info["pos"]) and 1 <= info["pos"] <= len(info["cards"])
+                and receipt["id"] == info["id"] and receipt["choice"] == info["cards"][info["pos"]-1]
+                and number(info["stage"]) and receipt["stage"] == info["stage"] + 1,
+                "Wrong awakening")
+    elif name == "absorb_mode":
+        require(receipt["enabled"] is info["enabled"], "Wrong merge mode")
+    elif name == "absorb_drag":
+        require(info["victim"] != info["receiver"]
+                and all(info[k] == receipt[k] for k in ("victim", "receiver", "signature")), "Wrong intake preview")
+    elif name == "imprint_select":
+        require(receipt["slot"] == info["slot"], "Imprint slot changed")
+    elif name == "intake":
+        require(receipt["id"] == info["receiver"] != info["victim"] and receipt["level"] == info["expected"]
+                and receipt["marks"] == info["marks"] and receipt["count"] == info["count"]-1, "Intake mismatch")
+    elif name == "place":
+        require(receipt["id"] == info["id"] and (receipt["x"]-info["x"])**2+(receipt["y"]-info["y"])**2 <= 225,
+                "Placement mismatch")
+    elif name in ("arm", "core_symbol"):
+        require(receipt["id"] == info["id"]
+                and (receipt.get("selecting") is True or receipt["target"] == info["target"]), "Core not armed")
+    elif name in ("spin", "stone_spin"):
+        c, extra = receipt["cost"], receipt["extra"]
+        require(number(c) and c <= info["price"] and extra == 200 * int(bool(info["armed"].get("07")))
+                and receipt["active"] is True and receipt["gold"] == info["gold"] - c - extra >= 0,
+                "Spin charge mismatch")
+        credit = info["credits"] > 0
+        require(receipt["credits"] == info["credits"] - int(credit) and (not credit or c == 0)
+                and receipt["paid"] == info["paid"] + int(c > 0)
+                and (bool(info.get("stone")) == (name == "stone_spin"))
+                and (name != "stone_spin" or credit and not extra), "Spin counter mismatch")
+    elif name == "hammer_stop":
+        require(receipt["col"] == info["col"] in (1, 2, 3) and receipt["requested"] == info["requested"]
+                and 6 <= receipt["actual"] <= 64 and 6 <= receipt["at"] <= info["requested"] <= 64,
+                "Wrong Hammer stop")
+    elif name == "nudge":
+        require(info["choice"]["kind"] == "nudge" and grid(receipt["grid"]), "Missing Nudge reveal")
+    elif name == "battle":
+        require(receipt["wave"] == info["wave"] and len(set(receipt["ids"])) == len(receipt["ids"])
+                and 0 < len(receipt["ids"]) <= info["units"] and 0 <= receipt["fighters"] <= len(receipt["ids"]),
+                "Invalid battlefield entry")
+    elif name == "speed":
+        require(receipt["after"] in (1, 2, 3) and receipt["after"] != info["before"], "Speed did not change")
+    elif name == "key":
+        require(receipt.get("ready") is True, "Missing key acknowledgment")
+    else:
+        raise ValueError("Unknown transaction " + name)
+
+
+def settlement(spin, x):
+    require(spin is not None, "Reveal without a spin")
+    info, receipt, stopped = spin
+    delta = int(not info.get("stone"))
+    require(x.get("stone") == info.get("stone") and x["total"] == info["total"] + delta
+            and x["index"] == info["number"] - 1 + delta and x["left"] == info["left"] - delta
+            and x["paid"] == receipt["paid"] and grid(x["grid"]), "Spin reveal mismatch")
+    expected = {1, 2, 3} if info["armed"].get("26") else set()
+    require(stopped == expected, "Missing or extra Hammer stops")

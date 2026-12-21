@@ -1,0 +1,184 @@
+"""Audit the event stream from a private, input-only session."""
+from __future__ import annotations
+
+from collections import Counter
+
+from autobound.core.records import digest, load, read_lines, require
+from autobound.watch.assemble import BUILD, MOD
+from autobound.watch.input_checks import confirm, number, settlement
+
+
+def emitted(gesture):
+    if "key" in gesture:
+        k = gesture["key"]
+        require(k in ("return", "space", "escape", *"123456789") and len(gesture) == 1, "Invalid key")
+        yield "keypressed", [k, k, False]
+        yield "keyreleased", [k, k]
+        return
+    x, y = gesture["from"]["x"], gesture["from"]["y"]
+    b = gesture["button"]
+    require(number(x) and number(y) and b in (1, 2) and number(b), "Invalid click")
+    yield "mousemoved", [x, y, 0, 0, False]
+    yield "mousepressed", [x, y, b, False, 1]
+    if "to" in gesture:
+        require(all(number(gesture["to"][k]) for k in ("x", "y")), "Invalid drag")
+        dx, dy = gesture["to"]["x"] - x, gesture["to"]["y"] - y
+        ox, oy = x, y
+        for step in range(1, 5):
+            xx, yy = (4*x + step*dx+2)//4, (4*y + step*dy+2)//4
+            yield "mousemoved", [xx, yy, xx-ox, yy-oy, False]
+            ox, oy = xx, yy
+        x, y = ox, oy
+    yield "mousereleased", [x, y, b, False, 1]
+
+
+def verify(events, result, options):
+    counts = Counter()
+    started = guarded = done = False
+    closed = actions = num = frame = at = 0
+    pending = battle = None
+    minimum = None
+    speed = None
+    spin = merge = stone = hp = fighters = None
+    tripled = total_spent = shop_spent = damage = 0
+    terminal = dropped = False
+    for num, ev in enumerate(events, 1):
+        require(not done and ev["n"] == num and number(ev["frame"]) and ev["frame"] >= frame
+                and ev["t"] >= at, "Journal order")
+        frame, at = ev["frame"], ev["t"]
+        kind, x = ev["kind"], ev["data"]
+        if num == 1:
+            require(kind == "boot" and options == x and x["build"] == BUILD and ev["wave"] == 0,
+                    "Unknown startup settings")
+            continue
+        require(kind == "end" or not terminal, "Play after defeat")
+        if started and kind != "end":
+            require(ev["wave"] == closed+1, "Action assigned to wrong wave")
+        if kind == "guard":
+            require(not guarded and not pending and x["identity"] == "AutoBoundWatch", "Unexpected isolation")
+            guarded = True
+        elif kind == "request":
+            require(guarded and not pending and not options["inspect"] and x["action"] == actions + 1,
+                    "Unprotected or overlapping action")
+            require(started != x["name"].startswith("menu_"), "Action outside the expected screen")
+            require((battle is not None) == (x["name"] == "speed"), "Preparation during combat")
+            pending = dict(name=x["name"], expected=list(emitted(x["gesture"])), last=frame-1,
+                           info=x.get("info", {}))
+        elif kind == "input":
+            require(pending and pending["expected"] and x["action"] == actions + 1 and frame > pending["last"],
+                    "Unexpected input or same-frame action")
+            pair = pending["expected"].pop(0)
+            if pair != (x["event"], x["args"]):
+                # A stop during a drag releases the current point without finishing the drag.
+                require(result["reason"] in ("blocked", "operator") and x["event"] == "mousereleased"
+                        and pair[0] == "mousemoved" and pending.get("down"), "Input differs from intent")
+                require(x["args"] == [*pending["last_point"], pending["button"], False, 1], "Wrong drag release")
+                pending["expected"] = []
+                pending["cancelled"] = True
+            if x["event"] == "mousemoved":
+                pending["last_point"] = x["args"][:2]
+            if x["event"] in ("mousepressed", "keypressed"):
+                pending["down"] = True
+                pending["button"] = x["args"][2]
+            if x["event"] in ("mousereleased", "keyreleased"):
+                pending["down"] = False
+            pending["last"] = frame
+        elif kind == "accepted":
+            require(pending and not pending["expected"] and not pending.get("cancelled")
+                    and frame > pending["last"] and x["action"] == actions+1 and pending["name"] == x["name"],
+                    "Unconfirmed or reordered receipt")
+            name, receipt = x["name"], x["receipt"]
+            info = pending["info"]
+            confirm(name, info, receipt)
+            if name == "battle":
+                require(started and battle is None and receipt["wave"] == closed+1 and not spin
+                        and not merge and not stone, "Unexpected battle")
+                battle = receipt["wave"]
+                fighters = receipt["fighters"]
+            elif name in ("shop_buy", "shop_reroll"):
+                shop_spent += info["cost"]
+            elif name == "stone":
+                require(not stone and not spin, "Overlapping Stone credit")
+                stone = info["id"]
+            elif name in ("spin", "stone_spin"):
+                require(not spin and stone == info.get("stone"), "Unsettled or mismatched spin")
+                spin = (info, receipt, set())
+                stone = None
+                total_spent += receipt["cost"] + receipt["extra"]
+            elif name == "hammer_stop":
+                require(spin and receipt["col"] not in spin[2], "Duplicate Hammer stop")
+                spin[2].add(receipt["col"])
+            elif name == "nudge":
+                require(not spin and receipt["wave"] == closed+1, "Unsettled Nudge")
+            elif name == "absorb_drag":
+                require(not merge, "Overlapping intake")
+                merge = info
+            elif name == "imprint_select":
+                require(merge and merge["index"] == info["slot"], "No requested imprint replacement")
+            elif name == "intake":
+                require(merge == info, "Intake differs from preview")
+                merge = None
+            counts[name] += 1
+            actions += 1
+            pending = None
+        elif kind == "start":
+            require(guarded and not started and not pending and not options["inspect"] and x["wave"] == 0 and x["empty"]
+                    and x["stage"] == 1 and x["endless"] and x["machine"] == "nudge", "Wrong stage or profile")
+            started = True
+            minimum = hp = x["hp"]
+        elif kind == "speed":
+            require(started and x["native"] == 3 and battle == closed+1 and speed != battle, "Missing native 3x")
+            speed = battle
+            tripled += 1
+        elif kind == "hp":
+            require(started and x["before"] == hp and hp != x["hp"], "Invalid HP")
+            dropped = dropped or x["hp"] < hp
+            hp = x["hp"]
+            minimum = min(minimum, hp)
+        elif kind == "closed":
+            require(started and not pending and x["wave"] == closed+1 == battle, "Non-contiguous settlement")
+            require(x["short"] is (speed != battle) and (not x["short"] or x["elapsed"] < 1), "Unverified speed")
+            require(x["hp"] == hp and x["hpDrop"] is dropped and fighters == x["fighters"]
+                    and 0 <= x["lost"] <= fighters, "Inconsistent outcome")
+            require(x["pressure"] is (dropped or x["shield"] or (fighters > 0 and 2*x["lost"] >= fighters)),
+                    "Pressure mismatch")
+            terminal = x["terminal"]
+            expected = "defeat" if terminal else "damage" if dropped or x["shield"] else "no base loss"
+            require(x["outcome"] == expected, "Unexpected outcome")
+            damage += int(dropped or x["shield"])
+            dropped = False
+            minimum = min(minimum, x["hp"])
+            closed = battle
+            battle = None
+        elif kind == "end":
+            require(x == result and guarded == result["isolated"] and closed == x["closed"]
+                    and x["accepted"] == actions and x.get("pending") == (pending and pending["name"]),
+                    "End envelope mismatch")
+            require(not pending or (not pending.get("down") and x["reason"] in ("operator", "blocked")),
+                    "Held input at shutdown")
+            require(x["reason"] in ("operator", "horizon", "defeat", "inspected", "blocked"), "Unknown stop")
+            require(terminal == (x["reason"] == "defeat"), "Defeat mismatch")
+            if x["reason"] == "horizon":
+                require(started and closed == options["waves"] > 0 and not battle, "Unreached goal")
+            if x["reason"] == "inspected":
+                require(options["inspect"] and guarded and not actions, "Inspection sent input")
+            done = True
+        elif kind == "state" and x.get("settled") == "spin":
+            settlement(spin, x)
+            spin = None
+        else:
+            require(kind in ("plan", "state", "transition"), "Unknown journal event")
+    require(done, "Session has no final receipt")
+    return dict(reason=result["reason"], waves=closed, actions=actions, transactions=dict(counts),
+                frames=frame, events=num, minimum_hp=minimum, last_3x=speed, elapsed_s=round(at, 3),
+                battles_3x=tripled, damage_waves=damage, spin_gold=total_spent, shop_essence=shop_spent,
+                detail=result.get("detail"))
+
+
+def audit(folder):
+    mods = folder / "mods"
+    manifest = load(folder / "manifest.json")
+    require(manifest["mode"] == "watch" and manifest["schema"] == 1
+            and manifest["program"] == digest(mods / MOD / "watch.lua")
+            and manifest["patch"] == digest(mods / MOD / "lovely.toml"), "Watch source changed")
+    return verify(read_lines(mods / "watch.jsonl"), load(mods / "result.json"), manifest["options"])

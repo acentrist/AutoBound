@@ -1,0 +1,37 @@
+# Watch a private Stage 1 run
+
+**Calibration in progress.** The new driver has passed offline checks. Verify actual control geometry and purchases on the reviewed build before relying on it. The [practice](Practice.md) and [expedition](Expedition.md) results use separate drivers.
+
+## Start and stop
+
+1. Use the Windows Steam installation of Slotbound build 27477013. Start Steam and close Slotbound. Leave the reviewed Nudge profile active with Stage 1 Endless and Prism unlocked. The opening expects 550 Gold, 2 Essence, 7 base HP, 8 paid slots and two free core redraws.
+2. Open [AutoBound.cmd](../AutoBound.cmd) in the extracted folder. Keep the console open while the game runs. The first launch needs an internet connection to obtain the pinned Lovely 0.10.0 archive. PowerShell 7.2+ and Python 3.11+ must be on PATH.
+3. Watch the normal game window. The console displays wave, HP, action count, elapsed time and current task. Avoid manual inputs during a run. Hold **F8** in the game to stop. Leave the console open until cleanup finishes.
+
+The default continues until a defeat, a stop request or an unrecognized state. To stop after a short session instead, use PowerShell from the project directory.
+
+```powershell
+.\AutoBound.cmd -Waves 3
+```
+
+The launcher checks the game files and rejects an unknown build, an existing loader or an active game. It installs its own temporary winmm.dll and removes it after Slotbound exits. It checks the location and content before removal. If the console or machine was forcibly closed, inspect any existing loader before the next launch. Do not overwrite an unrelated mod.
+
+## What the session does
+
+The [driver](../lua/adapters/Watch) observes the normal render loop and sends mouse movements, button presses and releases through the LÖVE event queue. A decision must receive an acknowledgment before the next input. An uncertain purchase or changed dialog stops play. A stop during a drag sends a release. Battle speed is requested through the game's 3× control. Game timing, draws and research are left unchanged.
+
+The strategy uses internal observations, including the circular reel strips, with the [current decision rules](Menus.md). It does not depend on OCR. It excludes the callback-based practice and simulation modules. The dedicated process reads the existing profile at startup, isolates subsequent filesystem activity and suppresses persistent saves, checkpoints, achievements and score reporting. This is an unranked test session. There is no continuation save.
+
+## Local diagnostics
+
+The run folder is printed at launch and defaults to `runs/watch-*`. `mods/progress.txt` contains progress, `mods/watch.jsonl` records requests and receipts, `mods/result.json` records the stop and `session.json` is the separate Python audit. Create `mods/stop.txt` in that run's folder for a second stop method. A five-minute display stall triggers a stop request. The launcher leaves unrelated processes alone.
+
+```powershell
+pwsh -NoProfile -File .\scripts\Watch.ps1 -AssembleOnly -Waves 3
+python -B -X utf8 -m unittest discover -s tests/watch -q
+python -B -X utf8 -m autobound watch --verify $runFolder
+```
+
+Use `-LovelyZip` to provide a local copy of the pinned archive. `-GameDir` and `-SteamExe` support nondefault locations. `-RunDir` must name a new directory. Developer switches `-InspectTitle` and `-TraceLayout` record private rendered frames and layout information locally. Inspection exits at the title without game input. The normal launcher does not collect these images. Keep local diagnostics out of shared packages.
+
+A closed battle records the observed base HP and shield use. This indicator alone does not prove a victory. A recorded 3× setting means it was observed in the battle. Before the first acknowledgment the beginning of a battle may run at the game's existing speed.
