@@ -15,7 +15,7 @@ import expedition_store as store
 import policy_replay
 
 HISTORICAL = {"test_database.OfflineIndex", "test_mechanics.Evidence"}
-REQUIRED = ("campaigns.json", "Results.md", "attempts.csv", "milestones.csv", "longest.csv")
+REQUIRED = ("campaigns.json", "Results.md", "attempts.csv", "milestones.csv", "longest.csv", "formation.json")
 CONDITIONAL = ("gates.csv", "evaluation.csv", "orders.csv", "donor_path.csv", "gatekeepers.svg")
 POLICIES = {"hammer", "keep", "absorb", "seek", "seekkeep", "seekabsorb"}
 

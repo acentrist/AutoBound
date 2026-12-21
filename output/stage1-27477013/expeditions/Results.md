@@ -25,6 +25,31 @@ Archive **expedition-27477013-8c2c2d07efa2/1** used **bridge** with draw label *
 | First gatekeeper above half | — |
 | First battle lost | 18 |
 
+## W192 at battle entry
+
+The first wave tracks the identity of each body at battle entry. A later promotion can give it the name shown here. For followers the recruitment wave can precede first deployment. Coordinates are the game’s starting positions.
+
+| Body | Unit | First wave | LV | Slots | Position | Imprints |
+|---|---|---|---|---|---|---|
+| 184 | Cannoneer | 41 | 30 | 1 | 357, 176 | Earthquake 1 · Bash 5 · Blind 5 |
+| 287 | Phantom | 52 | 3668 | 1 | 380, 209 | Relentless 5 · Volley 5 · Lifesteal 5 · Majesty 1 · Earthquake 5 |
+| 314 | High Elf | 53 | 26 | 1 | 357, 209 | Blind 5 · Earthquake 1 |
+| 350 | High Elf | 55 | 36 | 1 | 357, 242 | Blind 5 · Earthquake 1 |
+| 378 | High Elf | 57 | 38 | 1 | 317, 176 | Blind 5 · Earthquake 1 |
+| 824 | Seraph | 88 | 527 | 1 | 362, 209 | Volley 5 · Majesty 1 · Transfer 4 · Relentless 5 · Execute 5 |
+| 1977 | Normal W | 182 | 1 | 1 | 295, 231 | — |
+| 2065 | Normal D | 192 | 1 | 1 | 275, 183 | — |
+
+**Cores at entry**
+
+Witch's Torch (27, first seen W2) · Jester's Candle (39, first seen W5) · Bloodline Seal (15, first seen W8) · Black Note (19, first seen W27) · Wildcard (22, first seen W33) · Old Crown (12, first seen W41) · X2 (07, first seen W54) · Ban Stamp (04, first seen W70)
+
+**Equipment at entry**
+
+Sturdy Fist LV3 (01, first seen W1) · First Aid LV3 (03, first seen W2) · Archer Manual LV3 (32, first seen W5) · Sturdy Shield LV3 (02, first seen W7) · Dust Cloak LV3 (07, first seen W7) · Frontline Armor LV3 (06, first seen W11) · Rapid Fire Manual LV2 (38, first seen W13) · Ankle Trap LV3 (10, first seen W25)
+
+The [formation data](formation.json) also list traits, awakenings, attack, period and maximum HP.
+
 ## Where the materials came from
 
 Each row covers consecutive waves with the same goal. Counts include all slot, stone and hire receipts, even when the intended symbol differed. The cost counts accepted base wagers and X2 surcharges. It excludes shop purchases and does not subtract income.

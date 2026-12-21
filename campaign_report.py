@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 import csv
+import gzip
 from itertools import combinations
 from pathlib import Path
 
@@ -126,6 +127,26 @@ def chronology(r):
         ("First gatekeeper above half", "follower_gate"), ("First battle lost", "loss"))]
 
 
+def deployed(formation):
+    if not formation:
+        return []
+    team = formation["fighters"]
+    lines = ["", f"## W{formation['wave']} at battle entry", "",
+             "The first wave tracks the identity of each body at battle entry. A later promotion can give it "
+             "the name shown here. For followers the recruitment wave can precede first deployment. "
+             "Coordinates are the game’s starting positions.", ""]
+    lines += table(["Body","Unit","First wave","LV","Slots","Position","Imprints"],
+                   [[u["id"],u["name"],u["first"],u["level"],u["slots"],f"{u['x']}, {u['y']}",
+                     " · ".join(u["imprints"]) or None] for u in team])
+    lines += ["", "**Cores at entry**", "",
+              " · ".join(f"{x['name']} ({x['id']}, first seen W{x['seen']})" for x in formation["cores"])
+              or "None", "", "**Equipment at entry**", "",
+              " · ".join(f"{x['name']} LV{x['level']} ({x['id']}, first seen W{x['seen']})"
+                         for x in formation["equipment"]) or "None", "",
+              "The [formation data](formation.json) also list traits, awakenings, attack, period and maximum HP."]
+    return lines
+
+
 def render(data, best):
     t, n = best["totals"], data["starts"]
     full, clean = data["clears"], data["perfect"]
@@ -155,6 +176,7 @@ def render(data, best):
                       "three in-memory reel strips and requests a stop on each reel. Some strip cells can "
                       "change during rotation. The reveal and actual payout remain authoritative.", ""])
     lines.extend(table(["Event","First wave"],chronology(best)))
+    lines.extend(deployed(data.get("formation")))
     if data.get("orders"):
         lines.extend(["", "## Where the materials came from", "",
                       "Each row covers consecutive waves with the same goal. Counts include all slot, stone "
@@ -320,9 +342,13 @@ def build(root, *, verify=True):
     selected = keypath(paths)
     archive, n = selected.id.split("/")
     entries = (ev["value"] for ev in observations(root/archive) if ev["kind"] == "wave" and ev["run"] == int(n))
-    orders,donors = procurement.material_stream(entries,selected.run.get("materials",{}))
+    formation = procurement.Formation()
+    orders,donors = procurement.material_stream(formation.observe(entries),selected.run.get("materials",{}))
+    with gzip.open(root/archive/store.packed("files.json"),"rt",encoding="utf-8") as f:
+        data_tables = procurement.names(store.parse_line(f.read()))
     data = dict(schema=2, build=builds.pop(), starts=len(paths), waves=sum(len(p.rows) for p in paths),
                 long_starts=sum(p.cfg["waves"]==1000 for p in paths), selected=selected.id, orders=orders,
+                formation=formation.summary(data_tables),
                 clears=sum(g["clears"] for g in groups), perfect=sum(g["perfect"] for g in groups),
                 unresolved=sum(g["unresolved"] for g in groups), cohorts=groups, evaluation=evaluation.evaluate(root,paths),
                 comparisons=compare(paths), attempts=[p.summary() for p in paths])
@@ -330,6 +356,7 @@ def build(root, *, verify=True):
     if data["plot"]:
         (root / "gatekeepers.svg").write_text(gate_plot.svg(selected.gate_log),encoding="utf-8",newline="\n")
     store.write(root / "campaigns.json", data)
+    store.write(root / "formation.json", data["formation"])
     write_csv(root / "milestones.csv", [dict(archive=x["archive"],policy=x["policy"],horizon=x["horizon"],**m)
                                         for x in groups for m in x["milestones"]])
     write_csv(root / "longest.csv", selected.rows)

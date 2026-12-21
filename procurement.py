@@ -3,11 +3,68 @@ from __future__ import annotations
 
 from collections import Counter
 
-from expedition import crest, require
+from expedition import HERE, GAME_FILES, crest, require
+from expedition_ledger import slots
+from expedition_store import load
 from road import acquired, all_hands
 
 GOODS = ("prism_W","legendary_W","prism_A","advanced_A","prism_D","rare_D")
 KEY = ("earthquake","overlord","blind","majesty","execute","relentless","transfer")
+
+
+def names(files):
+    for catalog in (HERE/"output").glob("build-"+files["build"]+"-*"):
+        expected = load(catalog/"manifest.json")["files"]
+        if all(files[k] == expected.get(k) for k in GAME_FILES):
+            return {k:load(catalog/(k+".json")) for k in
+                    ("awakening_owners","awakenings","imprints","traits","items_stage1","cores")}
+    raise ValueError("No known definitions for formation")
+
+
+class Formation:
+    """Remember the first time an ID entered combat and the last actual deployment."""
+
+    def __init__(self):
+        self.cores, self.equipment, self.bodies = {}, {}, {}
+        self.last = None
+
+    def observe(self, entries):
+        for r in entries:
+            w = r["wave"]
+            for k in (*r["held"],*r.get("door",{}).get("held",[])):
+                self.cores.setdefault(k,w)
+            for item in r["equipment"]:
+                self.equipment.setdefault(item["id"],w)
+            for u in r["field"]:
+                self.bodies.setdefault(u["id"],w)
+            self.last = r
+            yield r
+
+    def summary(self, catalog):
+        r = self.last
+        if not r:
+            return None
+        def label(group,key):
+            row = catalog[group][key]
+            return row.get("name_en") or row.get("english") or key
+        def describe(u):
+            return dict(id=u["id"],name=label("items_stage1",u["id"]),level=u["level"],
+                        seen=self.equipment[u["id"]])
+        team = []
+        for u,f in zip(r["field"], r["fighters"], strict=True):
+            require(u["id"] == f["id"], "Unmatched body at admission")
+            owner = u.get("owner")
+            person = (u["kind"] if u.get("follower") else label("awakening_owners",owner)
+                      if owner else u["grade"].title()+" "+u["symbol"])
+            team.append(dict(id=u["id"],name=person,owner=owner,first=self.bodies[u["id"]],slots=slots(u),
+                             x=f["x"],y=f["y"],level=u.get("level"),entry_max_hp=f["maxhp"],
+                             attack=f["dmg"],period=f["atkPeriod"],
+                             imprints=[label("imprints",x["id"])+" "+str(x["level"])
+                                       for x in u.get("imprints",[])],
+                             traits=[label("traits",x["id"]) for x in u.get("traits",[])],
+                             awakenings=[label("awakenings",k) for k in u.get("chosen",[])]))
+        return dict(wave=r["wave"],fighters=team,equipment=[describe(u) for u in r["equipment"]],
+                    cores=[dict(id=k,name=label("cores",k),seen=self.cores[k]) for k in r["held"]])
 
 
 def order(row):

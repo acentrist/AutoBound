@@ -1,0 +1,292 @@
+{
+  "wave": 192,
+  "fighters": [
+    {
+      "id": 184,
+      "name": "Cannoneer",
+      "owner": "A05",
+      "first": 41,
+      "slots": 1,
+      "x": 357,
+      "y": 176,
+      "level": 30,
+      "entry_max_hp": 181,
+      "attack": 77.81279999999994,
+      "period": 0.9493070058857034,
+      "imprints": [
+        "Earthquake 1",
+        "Bash 5",
+        "Blind 5"
+      ],
+      "traits": [
+        "Golden Egg",
+        "Lone Wolf",
+        "Blood Feud"
+      ],
+      "awakenings": [
+        "Heavy Shot"
+      ]
+    },
+    {
+      "id": 287,
+      "name": "Phantom",
+      "owner": "W09",
+      "first": 52,
+      "slots": 1,
+      "x": 380,
+      "y": 209,
+      "level": 3668,
+      "entry_max_hp": 15271,
+      "attack": 1402.559999999999,
+      "period": 0.11640901471409922,
+      "imprints": [
+        "Relentless 5",
+        "Volley 5",
+        "Lifesteal 5",
+        "Majesty 1",
+        "Earthquake 5"
+      ],
+      "traits": [
+        "Undying",
+        "Predatory Instinct",
+        "Base Guardian"
+      ],
+      "awakenings": [
+        "Rear Guard",
+        "Twin Flash",
+        "Riposte"
+      ]
+    },
+    {
+      "id": 314,
+      "name": "High Elf",
+      "owner": "A03",
+      "first": 53,
+      "slots": 1,
+      "x": 357,
+      "y": 209,
+      "level": 26,
+      "entry_max_hp": 238,
+      "attack": 32.49999999999998,
+      "period": 0.4068141367912537,
+      "imprints": [
+        "Blind 5",
+        "Earthquake 1"
+      ],
+      "traits": [
+        "Golden Egg",
+        "Finishing Blow",
+        "Blood Feud"
+      ],
+      "awakenings": []
+    },
+    {
+      "id": 350,
+      "name": "High Elf",
+      "owner": "A03",
+      "first": 55,
+      "slots": 1,
+      "x": 357,
+      "y": 242,
+      "level": 36,
+      "entry_max_hp": 252,
+      "attack": 36.379200000000004,
+      "period": 0.39453957231910386,
+      "imprints": [
+        "Blind 5",
+        "Earthquake 1"
+      ],
+      "traits": [
+        "Battle Instinct",
+        "Finishing Blow",
+        "Chain Casting"
+      ],
+      "awakenings": [
+        "Long Reach"
+      ]
+    },
+    {
+      "id": 378,
+      "name": "High Elf",
+      "owner": "A03",
+      "first": 57,
+      "slots": 1,
+      "x": 317,
+      "y": 176,
+      "level": 38,
+      "entry_max_hp": 256,
+      "attack": 34.57999999999999,
+      "period": 0.39284626943361395,
+      "imprints": [
+        "Blind 5",
+        "Earthquake 1"
+      ],
+      "traits": [
+        "Growth Acceleration",
+        "Finishing Blow",
+        "Skill Acceleration"
+      ],
+      "awakenings": [
+        "Long Shot"
+      ]
+    },
+    {
+      "id": 824,
+      "name": "Seraph",
+      "owner": "A09",
+      "first": 88,
+      "slots": 1,
+      "x": 362,
+      "y": 209,
+      "level": 527,
+      "entry_max_hp": 1395,
+      "attack": 558.0960000000005,
+      "period": 0.33441600515000647,
+      "imprints": [
+        "Volley 5",
+        "Majesty 1",
+        "Transfer 4",
+        "Relentless 5",
+        "Execute 5"
+      ],
+      "traits": [
+        "Battle Instinct",
+        "Opening Strike",
+        "Battle Fervor"
+      ],
+      "awakenings": [
+        "Long Reach",
+        "Heavy Shot",
+        "Return Ward"
+      ]
+    },
+    {
+      "id": 1977,
+      "name": "Normal W",
+      "owner": null,
+      "first": 182,
+      "slots": 1,
+      "x": 295,
+      "y": 231,
+      "level": 1,
+      "entry_max_hp": 70,
+      "attack": 9,
+      "period": 0.6666666666666666,
+      "imprints": [],
+      "traits": [
+        "Combat Experience"
+      ],
+      "awakenings": []
+    },
+    {
+      "id": 2065,
+      "name": "Normal D",
+      "owner": null,
+      "first": 192,
+      "slots": 1,
+      "x": 275,
+      "y": 183,
+      "level": 1,
+      "entry_max_hp": 120,
+      "attack": 25.07,
+      "period": 0.8333333333333334,
+      "imprints": [],
+      "traits": [
+        "Battle Instinct"
+      ],
+      "awakenings": []
+    }
+  ],
+  "equipment": [
+    {
+      "id": "01",
+      "name": "Sturdy Fist",
+      "level": 3,
+      "seen": 1
+    },
+    {
+      "id": "03",
+      "name": "First Aid",
+      "level": 3,
+      "seen": 2
+    },
+    {
+      "id": "32",
+      "name": "Archer Manual",
+      "level": 3,
+      "seen": 5
+    },
+    {
+      "id": "02",
+      "name": "Sturdy Shield",
+      "level": 3,
+      "seen": 7
+    },
+    {
+      "id": "07",
+      "name": "Dust Cloak",
+      "level": 3,
+      "seen": 7
+    },
+    {
+      "id": "06",
+      "name": "Frontline Armor",
+      "level": 3,
+      "seen": 11
+    },
+    {
+      "id": "38",
+      "name": "Rapid Fire Manual",
+      "level": 2,
+      "seen": 13
+    },
+    {
+      "id": "10",
+      "name": "Ankle Trap",
+      "level": 3,
+      "seen": 25
+    }
+  ],
+  "cores": [
+    {
+      "id": "27",
+      "name": "Witch's Torch",
+      "seen": 2
+    },
+    {
+      "id": "39",
+      "name": "Jester's Candle",
+      "seen": 5
+    },
+    {
+      "id": "15",
+      "name": "Bloodline Seal",
+      "seen": 8
+    },
+    {
+      "id": "19",
+      "name": "Black Note",
+      "seen": 27
+    },
+    {
+      "id": "22",
+      "name": "Wildcard",
+      "seen": 33
+    },
+    {
+      "id": "12",
+      "name": "Old Crown",
+      "seen": 41
+    },
+    {
+      "id": "07",
+      "name": "X2",
+      "seen": 54
+    },
+    {
+      "id": "04",
+      "name": "Ban Stamp",
+      "seen": 70
+    }
+  ]
+}
