@@ -464,9 +464,13 @@ class Review:
                     comparison=(self.divergence or "matched") if self.ref else None, audit=review)
 
 
-def fixed_clock(row):
+def fixed_clock(row, *, instrumented=False):
     """On this build wins advance by .95/60 per update. Wipe cleanup can accelerate losses."""
     require("probe" not in row["timing"], "Exploratory clock in a campaign")
+    if instrumented:
+        import battle_clock
+        return battle_clock.validate(row)
+    require("ledger" not in row["timing"], "Unexpected clock ledger")
     if row["event"]["victory"]:
         expected = row["ticks"] * .95 / 60
         require(math.isclose(row["event"]["duration"], expected, rel_tol=1e-9, abs_tol=1e-7),
@@ -539,7 +543,10 @@ def review_stream(folder, observe_clock):
 
 
 def inspect(folder, *, allow_unresolved=False, quiet=False):
-    report, waves, aborted = review_stream(folder, lambda _, row: fixed_clock(row))
+    import battle_clock
+    setup = parse_line((Path(folder)/"capture/files.json").read_text(encoding="utf8"))
+    marked = battle_clock.control(setup)
+    report, waves, aborted = review_stream(folder, lambda _, row: fixed_clock(row, instrumented=marked))
     summaries = report["runs"]
     with (Path(folder) / "waves.csv").open("w", encoding="utf-8", newline="") as file:
         out = csv.DictWriter(file, fieldnames=list(waves[0]) if waves else ["run", "wave"], lineterminator="\n")

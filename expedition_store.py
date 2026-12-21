@@ -5,6 +5,7 @@ import gzip
 import json
 import shutil
 import tempfile
+import battle_clock
 from pathlib import Path
 
 from expedition import HERE, Review, catalog_for, digest, fixed_clock, inspect, parse_line, read_lines, require
@@ -14,7 +15,7 @@ INPUTS = ("files.json", "mods/results.jsonl", "mods/Catalog/observe.lua",
           "mods/tables.tsv", "mods/waves.jsonl")
 BOOT = "mods/Catalog/lovely.toml"
 TABLES = ("waves.csv", "report.json")
-CHECKS = ("expedition.py", "expedition_ledger.py", "expedition_store.py", "analyze.py", "measure.py", "road.py",
+CHECKS = ("expedition.py", "expedition_ledger.py", "expedition_store.py", "battle_clock.py", "analyze.py", "measure.py", "road.py",
           "rules.py", "journey.py", "budget.py", "draws.py", "formations.py", "offers.py",
           "comeback.py", "transactions.py", "settlement.py")
 
@@ -65,6 +66,7 @@ def progress(folder):
     stage = Path(folder) / "capture"
     files = load(stage / "files.json")
     require(files["study"] in ("expedition", "sprint"), "Missing wave study")
+    marked = battle_clock.control(files)
     catalog = catalog_for(files)
     active, prev = None, None
     last_at = 0
@@ -81,7 +83,7 @@ def progress(folder):
             active.signal = v
         elif kind == "wave":
             if files["study"] == "expedition":
-                fixed_clock(v)
+                fixed_clock(v, instrumented=marked)
             active.wave(v)
             last_at = event["at"]
         elif kind == "end":

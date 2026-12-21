@@ -10,14 +10,29 @@ from expedition_store import load
 from policy_replay import Lua
 
 SUPPORTED = frozenset(("verify","focus","bridge","harvest","guard","relay","bastion","knight",
-                       "hammer","seek","keep","absorb","seekkeep","seekabsorb","vanguard","pivot"))
+                       "hammer","seek","keep","absorb","seekkeep","seekabsorb","vanguard","pivot","vanguardpivot"))
 
 
 def validate(files, plan):
     require(files["study"] == "expedition" and "clock" not in files, "Not a fixed-clock expedition")
     arms = {x.split(":")[0] for x in files["spec"].split(",")}
     overlays = {k for k in files if k.startswith("Pivot/")}
-    if "pivot" in arms:
+    combined = "vanguardpivot" in arms
+    clock = {k for k in files if k.startswith("Clock/")}
+    require(clock == ({"Clock/10_receipts.lua"} if combined else set()), "Unexpected timing instrumentation")
+    if combined:
+        require(len(arms) == 1 and overlays == {"Pivot/10_route.lua", "Pivot/30_vanguard.lua"},
+                "Isolate the combined policy")
+        require("roster.lua" in files, "Missing combined roster")
+        for k in (*overlays, *clock):
+            require(files[k] == digest(HERE / k), "Combined source changed at " + k)
+        original = load(HERE / "vanguard.json")
+        for k, v in original["files"].items():
+            if k != "combined.lua":
+                require(files.get(k) == v, "Changed Vanguard component " + k)
+        if (HERE / "vanguardpivot.json").exists():
+            plan = load(HERE / "vanguardpivot.json")
+    elif "pivot" in arms:
         require(len(arms) == 1 and overlays == {"Pivot/10_route.lua","Pivot/20_adapter.lua"},
                 "Isolate the Pivot overlay")
         for k in overlays:
@@ -28,7 +43,7 @@ def validate(files, plan):
     if "vanguard" in arms:
         require(len(arms) == 1 and "roster.lua" in files, "Isolate Vanguard from earlier studies")
         plan=load(HERE / "vanguard.json")
-    else:
+    elif not combined:
         require("roster.lua" not in files, "Unexpected roster adapter")
     for start in files["spec"].split(","):
         policy,label,wave = start.split(":")

@@ -16,7 +16,7 @@ LIBRARY = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Slotbound\lua51.d
 POLICY = ("Expedition/20_policy.lua", "Expedition/22_choices.lua", "Expedition/24_hammer.lua")
 AUDITOR = "Replay/verify.lua"
 VANGUARD = ("Roster/10_transfer.lua", "Roster/20_field.lua", "Roster/30_plan.lua", "Roster/35_choices.lua")
-POLICIES = {"hammer", "seek", "keep", "absorb", "seekkeep", "seekabsorb", "vanguard", "pivot"}
+POLICIES = {"hammer", "seek", "keep", "absorb", "seekkeep", "seekabsorb", "vanguard", "pivot", "vanguardpivot"}
 
 
 class Lua:
@@ -224,10 +224,11 @@ def verify(path, library=LIBRARY, run=None):
             r = record["value"]
             if record["kind"] == "begin":
                 policy = r["config"]["policy"]
-                ex.require((policy == "pivot") == pivot, "Mismatched Pivot overlay")
+                ex.require((policy in {"pivot","vanguardpivot"}) == pivot, "Mismatched Pivot overlay")
                 eligible = policy in POLICIES
                 if eligible:
-                    vanguard = policy == "vanguard"
+                    vanguard = policy in {"vanguard","vanguardpivot"}
+                    ex.require(vanguard == ("roster.lua" in defs), "Mismatched Vanguard roster")
                     if vanguard and not loaded:
                         lua.vanguard()
                         loaded = True

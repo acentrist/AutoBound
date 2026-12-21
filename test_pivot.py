@@ -123,3 +123,19 @@ class Routing(unittest.TestCase):
         assert(t.task=="foundation" and P.absorb(v,t,10,false)==nil)
         assert(P.absorb(v,t,9,false).receiver==1)
         """)
+
+    def test_vanguard_handoff_routes_the_first_stun_to_an_archer(self):
+        self.vm.pivot()
+        self.vm.vanguard()
+        self.vm.execute("""
+        local V=Expedition.vanguard
+        v.context=V.context(90,{},false,{})
+        for i=3,7 do v.units[i].owner="A03" end
+        local t=V.roster(v)
+        assert(t.late and t.hero==h and t.seraph==b)
+        assert(V.spin(v,t).task=="first_recruit" and V.spin(v,t).target=="D")
+        local a=V.absorb(v,t,d.id,false)
+        assert(a.victim==d.id and a.receiver==3)
+        b.imprints[3]={id="overlord",level=1}
+        assert(V.roster(v).task=="earthquake")
+        """)

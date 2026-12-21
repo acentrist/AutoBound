@@ -43,6 +43,10 @@ if ($Study -eq 'atlas' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'T
 $instrumented = $Study -in 'expedition','sprint','openingcase','relaycase','counterplay'
 $vanguard = $RunSpec -cmatch '(^|,)vanguard:'
 $pivot = $RunSpec -cmatch '(^|,)pivot:'
+$combined = $RunSpec -cmatch '(^|,)vanguardpivot:'
+if ($combined -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^vanguardpivot:\d+:\d+(,vanguardpivot:\d+:\d+)*$')) {
+    throw 'Use a separate fixed-clock expedition for Vanguard with Pivot.'
+}
 if ($pivot -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^pivot:\d+:\d+(,pivot:\d+:\d+)*$')) {
     throw 'Use a separate fixed-clock expedition for Pivot.'
 }
@@ -203,14 +207,16 @@ if ($collectLab) {
                 $files["Expedition/"+$src.Name]=(Get-FileHash -LiteralPath $src.FullName).Hash.ToLowerInvariant()
                 [IO.File]::ReadAllText($src.FullName)
             }
-            if ($pivot) {
-                foreach ($relative in 'Pivot/10_route.lua','Pivot/20_adapter.lua') {
+            if ($pivot -or $combined) {
+                $routing=@('Pivot/10_route.lua')
+                if ($pivot) { $routing+='Pivot/20_adapter.lua' }
+                foreach ($relative in $routing) {
                     $path=Join-Path $PSScriptRoot $relative
                     $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
                     [IO.File]::ReadAllText($path)
                 }
             }
-            if ($vanguard) {
+            if ($vanguard -or $combined) {
                 $roster=Join-Path $stage 'roster.lua'
                 $null=& $python -B -X utf8 (Join-Path $PSScriptRoot 'roster_index.py') --lua $roster
                 if ($LASTEXITCODE) {throw 'Invalid roster book.'}
@@ -218,6 +224,13 @@ if ($collectLab) {
                 [IO.File]::ReadAllText($roster)
                 foreach ($relative in 'Roster/10_transfer.lua','Roster/20_field.lua','Roster/30_plan.lua',
                                         'Roster/35_choices.lua','Roster/40_adapter.lua') {
+                    $path=Join-Path $PSScriptRoot $relative
+                    $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+                    [IO.File]::ReadAllText($path)
+                }
+            }
+            if ($combined) {
+                foreach ($relative in 'Pivot/30_vanguard.lua','Clock/10_receipts.lua') {
                     $path=Join-Path $PSScriptRoot $relative
                     $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
                     [IO.File]::ReadAllText($path)
