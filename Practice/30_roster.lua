@@ -2,6 +2,8 @@
 -- indices as identities across a promotion, intake or change of wave.
 do
 local policy,choice=Expedition.policy,Expedition.choices
+local V=Expedition.vanguard
+local classes={}
 local imprints=module("ui.imprint")
 local serial,ids=0,setmetatable({},{__mode="k"})
 local function id(u)
@@ -17,7 +19,50 @@ local function member(u)
       signature=assert(imprints.getImprintFromUnit(u).id)}
    for j,x in ipairs(u.imprints or {})do out.imprints[j]=take(x,"id level")end
    for j,x in ipairs(u.randomOptions or {})do out.traits[j]={id=x.id,value=(x.variant or {}).value}end
+   if V and out.rank==2 then
+      local key=classes[out.id] or Expedition.book.classes[u.subclassKey] or Expedition.book.classes[u.subclass]
+      out.form=assert(key,"Missing rank two identity")
+      assert(Expedition.transfer.form(out).rank==2)
+   end
    return out
+end
+function Run.formation(v)
+   if not V then return end
+   if not v then
+      v={units={}}
+      for i,u in ipairs(Run.b.rosterUnits)do v.units[i]=member(u)end
+   end
+   v.wave=Run.wave;v.pressure=not not Run.pressure;v.gear={}
+   local branches={}
+   for _,u in ipairs(v.units)do if u.form then branches[u.id]=u.form end end
+   for i,x in ipairs(ui._itemPurchased or {})do v.gear[i]=take(x,"id level")end
+   return v,V.context(v.wave,v.gear,v.pressure,branches)
+end
+
+-- Keep references only until settlement, including dead actors removed from
+-- the field during combat. Transient summons and followers never count here.
+function Run.observePaid(b,units)
+   local live={}
+   for _,x in ipairs(b.allies)do
+      local u=units[x.rosterIndex]
+      if u and not u.follower and not live[u.id]then live[u.id]=x end
+   end
+   Run.paid={}
+   for _,u in ipairs(units)do
+      if not u.follower then
+         Run.paid[#Run.paid+1]={id=u.id,actor=assert(live[u.id],"Missing paid actor")}
+      end
+   end
+end
+function Run.checkSurvivors(r)
+   local fighters={}
+   for i,q in ipairs(assert(Run.paid))do
+      fighters[i]={id=q.id,result={alive=not not q.actor.alive}}
+   end
+   r.paid=fighters
+   Run.pressure=Run.dropped or V.pressure{event=r,hpChanges={},fighters=fighters}
+   r.pressure=not not Run.pressure
+   Run.paid=nil;Run.dropped=false
 end
 function Run.owned(key)
    return not not K.isOwned(assert(K.getById(key)))
@@ -45,16 +90,27 @@ function Run.view()
       assert(not raw[row.id],"Duplicate roster entry")
       v.units[i]=row;raw[row.id]=u
    end
+   if V then
+      v.hammer=Run.owned("26")
+      local _,c=Run.formation(v)
+      local model=Expedition.transfer.copy(v)
+      model.context=c
+      return v,V.roster(model),raw
+   end
    return v,policy.roster(v),raw
 end
 local function selectMember(m)
    local b=Run.b
    local cards={}
-   for i,o in ipairs(m.options)do cards[i]=take(o.mercCandidate,"sym grade")end
-   local pos=m.stonePick and choice.omen(cards)or choice.hire(cards,"W")
+   for i,o in ipairs(m.options)do
+      cards[i]=take(o.mercCandidate,"sym grade")
+      if V then cards[i].trait=(o.mercCandidate.randomOption or {}).id end
+   end
+   local field,ctx=Run.formation()
+   local pos=m.stonePick and choice.omen(cards)or V and V.hire(cards,field.units,ctx) or choice.hire(cards,"W")
    local c=m.options[pos].mercCandidate
    local n=#b.rosterSymbols
-   Run.issue(m.stonePick and "omen"or"hire_pick",{cards=cards,pos=pos,count=n},function()
+   Run.issue(m.stonePick and "omen"or"hire_pick",{cards=cards,pos=pos,count=n,field=field},function()
       assert(rawequal(b.classSelect,m)and rawequal(m.options[pos].mercCandidate,c))
       local result=m.onMercContractSelect(c)
       assert(result~=false and #b.rosterSymbols==n+1,"No unit grant")
@@ -75,9 +131,10 @@ local function promote(m)
       options[i]={class=c.id,trait=(c.randomOption or {}).id,locked=not not c.locked}
    end
    local rank=assert(m.targetRank)
-   local pos=choice.promotion(rank,options)
    local before=member(u)
-   Run.issue("promote",{before=before,rank=rank,cards=options,pos=pos},function()
+   local field,ctx=Run.formation()
+   local pos=V and V.promotion(before,options,field.units,ctx)or choice.promotion(rank,options)
+   Run.issue("promote",{before=before,rank=rank,cards=options,pos=pos,field=field},function()
       assert(rawequal(b.classSelect,m)and rawequal(m.ru,u)and not m.options[pos].locked)
       local card=copy(m.options[pos])
       card.choiceIndex=pos
@@ -85,7 +142,10 @@ local function promote(m)
       assert(m.applied,"Class selection refused")
       if rawequal(b.classSelect,m)then b.classSelect=nil end
    end,function()
-      if u.rank==rank and m.applied then return "accepted",{member=member(u)}end
+      if u.rank==rank and m.applied then
+         if V and rank==2 then classes[before.id]=assert(Expedition.book.classes[options[pos].class])end
+         return "accepted",{member=member(u)}
+      end
    end)
 end
 function Run.classes()
@@ -172,6 +232,7 @@ function Run.intake(a,raw,v)
          if u==host then found=true end
       end
       assert(found and #b.rosterUnits==n-1 and host.absorbLV>before.level,"Unverified intake")
+      classes[victim.id]=nil
       result.member=member(host);result.count=#b.rosterUnits
       return "accepted",result
    end)
@@ -183,7 +244,7 @@ function Run.place(v,t,raw)
       local role=t.keep[row.id]or(row.follower and "follower"or"spare")
       local group=(role=="follower"or role=="support")and role or "other"
       counts[group]=(counts[group]or 0)+1
-      local x,y=policy.position(t,row,counts[group])
+      local x,y=(V or policy).position(t,row,counts[group])
       local unit=assert(raw[row.id])
       unit.x,unit.y=b:clampToRosterArea(x,y)
       roles[i]={id=row.id,role=role,x=unit.x,y=unit.y}

@@ -7,6 +7,7 @@ from pathlib import Path
 import private_study as study
 from expedition import HERE, digest, read_lines, require
 from expedition_store import write
+from policy_replay import VANGUARD
 
 OUTPUTS = ("practice.json",)
 PARTS = (
@@ -19,13 +20,24 @@ PARTS = (
 )
 
 
+def decisions(policy):
+    require(policy in ("pivot", "vanguard", "vanguardpivot"), "Unknown decision rules")
+    parts = set(PARTS)
+    if policy == "vanguard":
+        parts.remove("Pivot/10_route.lua")
+    if policy != "pivot":
+        parts.update(VANGUARD)
+        parts.add("roster.lua")
+    return parts
+
+
 def config(files, *, launch=True):
     require(
         files["study"] == "practice" and files["build"] == "27477013",
         "Unknown practice build",
     )
     require(
-        not ({"clock", "spec", "roster.lua"} & files.keys()),
+        not ({"clock", "spec"} & files.keys()),
         "Separate practice from simulations",
     )
     require(
@@ -40,27 +52,34 @@ def config(files, *, launch=True):
         for k in files
         if k.endswith(".lua") and k not in ("combined.lua", "observe.lua")
     }
-    required = set(PARTS) | {
+    rules = decisions(files.get("policy", "pivot"))
+    required = rules | {
         "Practice/00_before.lua",
         "Practice/00_session.lua",
         "Practice/99_boot.lua",
     }
     require(
         required <= modules
-        and all(n in PARTS or n.startswith("Practice/") for n in modules),
+        and all(n in rules or n.startswith("Practice/") for n in modules),
         "Unexpected practice sources",
     )
     if launch:
         require(
             modules
-            == set(PARTS)
+            == rules
             | {
                 p.relative_to(HERE).as_posix()
                 for p in (HERE / "Practice").glob("*.lua")
             },
             "Inconsistent practice assembly",
         )
-        for name in modules:
+        if "roster.lua" in rules:
+            from hashlib import sha256
+            from roster_index import load_book, lua_value
+
+            expected = ("Expedition.book=" + lua_value(load_book()) + "\n").encode()
+            require(files["roster.lua"] == sha256(expected).hexdigest(), "Roster book changed")
+        for name in modules - {"roster.lua"}:
             require(files[name] == digest(HERE / name), "Changed practice file " + name)
         if files["waves"]:
             require(
@@ -250,6 +269,17 @@ def audit(data, events, vm=None):
     stale = rejected = count = steps = frames = loss = won = shield = attempts = 0
     summary = []
     hp = data.get("profile", {}).get("hp")
+    policy = data.get("policy", "pivot")
+    adaptive = "roster.lua" in decisions(policy)
+    dropped = pressure = False
+    paid = []
+
+    def field(v):
+        require(v.get("wave") == wave and v.get("pressure") is pressure and "gear" in v,
+                "Wrong decision context")
+        for u in v["units"]:
+            if not u.get("follower") and u["rank"] == 2:
+                require(u.get("form"), "Missing class branch")
 
     def replay(kind, p, r=None):
         if vm is not None:
@@ -289,6 +319,7 @@ def audit(data, events, vm=None):
                 "Not an empty Stage 1 field",
             )
             started = True
+            require(x.get("policy", "pivot") == policy, "Practice policy mismatch")
             replay(kind, x)
         elif kind == "open":
             require(
@@ -306,6 +337,8 @@ def audit(data, events, vm=None):
                 opened and not pending and not planning and x["wave"] == wave,
                 "Invalid plan",
             )
+            if adaptive:
+                field(x["input"])
             replay(kind, x)
             planning = True
         elif kind == "request":
@@ -340,6 +373,14 @@ def audit(data, events, vm=None):
             )
             if kind == "accepted":
                 name, p, r = x["kind"], pending["proposal"], x["receipt"]
+                if adaptive:
+                    if name in ("battle", "intake"):
+                        field(p["input"])
+                    if name in ("hire_pick", "omen", "promote", "shop_buy", "shop_reroll"):
+                        field(p["field"])
+                    if name == "battle":
+                        require(p["items"] == p["input"]["gear"], "Unreconciled equipment")
+                        paid = [u["id"] for u in p["input"]["units"] if not u.get("follower")]
                 receipt(name, p, r, stops, wave)
                 replay(name, p, r)
                 accepted[name] += 1
@@ -358,6 +399,14 @@ def audit(data, events, vm=None):
                 "Unexpected settlement",
             )
             settled = x
+            if adaptive:
+                fighters = x["paid"]
+                require(paid == [f["id"] for f in fighters], "Incomplete paid fighter list")
+                alive = [f["result"]["alive"] for f in fighters]
+                require(all(type(a) is bool for a in alive), "Invalid survival receipt")
+                pressure = dropped or not x["victory"] or bool(paid) and 2 * sum(alive) <= len(paid)
+                require(x["pressure"] is pressure, "Inconsistent combat pressure")
+                dropped = False
             if hp is not None:
                 require(x["hp"] == hp, "Unobserved loss at settlement")
             shield = max(shield, int(x["shield"]))
@@ -385,6 +434,7 @@ def audit(data, events, vm=None):
             require(started and x["wave"] == wave, "HP change outside admission")
             require(hp is None or hp == x["before"], "Broken HP history")
             hp = x["after"]
+            dropped = dropped or x["before"] > hp
             loss += max(0, x["before"] - x["after"])
         elif kind == "paused":
             halted = True
@@ -428,6 +478,7 @@ def audit(data, events, vm=None):
 def analyze(folder):
     files, info, data = study.load_capture(folder, "practice")
     config(files, launch=False)
+    require(files.get("policy", "pivot") == data.get("policy", "pivot"), "Wrong practice policy")
     require(
         (files["waves"], files["steps"]) == (data["waves"], data["steps"]),
         "Adapter settings changed",
@@ -453,7 +504,11 @@ def replay_archive(folder, library):
         unzip(folder / packed("mods/practice.jsonl"), "rt", encoding="utf8") as stream,
     ):
         vm.prepare()
-        vm.pivot()
+        rules = decisions(info["record"].get("policy", "pivot"))
+        if "Pivot/10_route.lua" in rules:
+            vm.pivot()
+        if "roster.lua" in rules:
+            vm.vanguard()
         vm.execute((HERE / "Replay/practice.lua").read_text(encoding="utf8"))
         result = audit(info["record"], map(parse_line, stream), vm)
         require(result == info["verification"], "Practice decisions changed")

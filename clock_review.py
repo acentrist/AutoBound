@@ -5,10 +5,11 @@ from itertools import combinations
 from pathlib import Path
 
 import expedition as game
+import evaluation
 import handoff
 import private_study
 import recruitment
-from expedition_store import write
+from expedition_store import write, load
 
 OUTPUTS = ("diagnostics.json",)
 
@@ -77,6 +78,11 @@ def analyze(folder):
         for a, b in combinations(attempts, 2)
         if a.arm and b.arm and a.cfg["label"] == b.cfg["label"]
     ]
+    for name in ("pivot", "vanguard"):
+        plan = load(game.HERE / (name + ".json"))
+        if files["spec"] == plan["opening"]:
+            declared = evaluation.verify_panel(plan, "opening", files, attempts)
+            info["diagnostic_panel"] = evaluation.score(attempts, plan, declared)
     write(folder / OUTPUTS[0], info)
     return info
 
@@ -87,6 +93,6 @@ if __name__ == "__main__":
     parser.add_argument("--archive", action="store_true")
     args = parser.parse_args()
     report = analyze(args.path)
-    print(len(report["outcomes"]), "excluded starts", report["violations"])
+    print(len(report["outcomes"]), "excluded starts,", len(report["violations"]), "clock discrepancies")
     if args.archive:
         print(private_study.archive(args.path, analyze, OUTPUTS))

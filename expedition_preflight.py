@@ -66,6 +66,9 @@ def check(stage, library):
     elif files["study"] == "counterplay":
         from counterplay import config
         count = config(files)
+    elif files["study"] == "pauses":
+        from pauses import config
+        count = config(files)
     elif files["study"] == "synergy":
         from synergy import config
         count = config(files)

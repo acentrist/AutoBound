@@ -1,7 +1,8 @@
 -- Preparation always yields to the normal update and rendering loop.
 -- A new turn starts only after the preceding settlement has been observed.
 do
-local policy=Expedition.policy
+local V=Expedition.vanguard
+local policy=V or Expedition.policy
 local function begin(t)
    local v,team=Run.view()
    t.plan=policy.spin(v,team)
@@ -13,7 +14,9 @@ local function train(t,deploy)
    local intake
    if not deploy and not t.redeemed and t.attempt==t.plan.bet then
       t.redeemed=true
-      local key=t.plan.donor or policy.match(team,t.plan.target)
+      local key
+      if V then key=V.redeem(team,t.plan)
+      else key=t.plan.donor or policy.match(team,t.plan.target)end
       if key then intake=policy.absorb(v,team,key,false)end
    end
    if not intake and (deploy or v.used>v.limit)then intake=policy.absorb(v,team,nil,deploy)end
@@ -41,6 +44,7 @@ local function admit(t)
    end,function()
       if b.mode=="battle" and b.wave.id==w then
          Run.admitted=w
+         if V then Run.observePaid(b,v.units)end
          return "accepted",{wave=w,hp=b.baseHP,actors=#b.allies,shield=not not b._earlyBaseShieldUsed}
       end
    end,900)

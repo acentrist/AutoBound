@@ -80,6 +80,7 @@ end
 local function observeHP()
    local hp=Run.b.baseHP
    if Run.hp~=hp then
+      if Run.hp>hp then Run.dropped=true end
       Run.record("hp",{before=Run.hp,after=hp,wave=Run.closed+1})
       Run.hp=hp
    end
@@ -93,6 +94,7 @@ local function observeBattle()
       observeHP()
       result.hp=b.baseHP
       result.shield=not not b._earlyBaseShieldUsed
+      if Expedition.vanguard then Run.checkSurvivors(result)end
       Run.record("settlement",result)
       Run.landed=result
       local reply=old(event,...)
@@ -132,7 +134,7 @@ local function start()
    observeBattle()
    Run.wave=1
    Run.hp=b.baseHP
-   Run.record("start",{state=Run.quick(),options=Run.options})
+   Run.record("start",{state=Run.quick(),options=Run.options,policy=Run.policy})
    status("practice started Stage 1")
 end
 local function advance(dt)

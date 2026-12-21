@@ -13,6 +13,26 @@ DLL = Path(os.getenv("AUTOBOUND_LUA", policy_replay.LIBRARY))
 
 
 class PracticeConfig(unittest.TestCase):
+    def test_adaptive_policies_use_only_the_decisions(self):
+        import hashlib
+        from roster_index import load_book, lua_value
+
+        digest_book = hashlib.sha256(("Expedition.book=" + lua_value(load_book()) + "\n").encode()).hexdigest()
+        for policy in ("vanguard", "vanguardpivot"):
+            parts = practice.decisions(policy)
+            self.assertEqual("Pivot/10_route.lua" in parts, policy == "vanguardpivot")
+            self.assertNotIn("Roster/40_adapter.lua", parts)
+            files = {"study": "practice", "waves": 12, "steps": 60,
+                     "build": "27477013", "policy": policy, "roster.lua": digest_book}
+            for p in [*(HERE / k for k in parts - {"roster.lua"}), *(HERE / "Practice").glob("*.lua")]:
+                files[p.relative_to(HERE).as_posix()] = digest(p)
+            self.assertEqual(practice.config(files), 1)
+            for key in ("roster.lua", "Roster/40_adapter.lua", "Lab/98_series.lua"):
+                with self.assertRaises(ValueError):
+                    practice.config({**files, key: "other"})
+        with self.assertRaises(ValueError):
+            practice.decisions("unknown")
+
     def test_no_profile_or_clock_in_the_visible_adapter(self):
         files = {"study": "practice", "waves": 0, "steps": 1, "build": "27477013"}
         for path in [
@@ -89,6 +109,35 @@ class Journal(unittest.TestCase):
         self.assertEqual(result["completed"], 1)
         self.assertEqual(result["accepted"], {"battle": 1})
         self.assertEqual(result["hp_lost"], 0)
+
+    def test_pressure_uses_prior_paid_fighters_only(self):
+        events = copy.deepcopy(self.events)
+        data = dict(self.data, policy="vanguardpivot")
+        events[2]["data"]["policy"] = data["policy"]
+        p = events[5]["data"]["proposal"]
+        v = p["input"]
+        v.update(wave=1, pressure=False, gear=[])
+        v["units"][0]["rank"] = 1
+        v["units"].append({"id": 23, "follower": True})
+        p["roles"].append({"id": 23})
+        p["items"] = []
+        events[6]["data"]["receipt"]["actors"] = 2
+        events[4]["data"]["input"] = v
+        settled = events[7]["data"]
+        settled.update(paid=[{"id": 11, "result": {"alive": False}}], pressure=True)
+        self.assertEqual(practice.audit(data, events)["wins"], 1)
+        for target, key, replacement in (
+            (settled, "pressure", False),
+            (v, "pressure", True),
+            (settled["paid"][0], "id", 23),
+            (v["units"][0], "rank", 2),
+            (p, "items", [{"id": "32", "level": 1}]),
+        ):
+            orig = target[key]
+            target[key] = replacement
+            with self.assertRaises(ValueError):
+                practice.audit(data, events)
+            target[key] = orig
 
     def test_settlement_damage_before_a_same_frame_heal(self):
         events = copy.deepcopy(self.events)

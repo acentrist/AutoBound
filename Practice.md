@@ -1,6 +1,18 @@
 # Local Stage 1 practice
 
-Practice runs the installed game's own update loop in a dedicated process. It opens the normal title first and requests an unlocked Stage 1 Endless session. It uses the active research, starting resources, machine, ordinary draws, and map. The driver shares the Hammer decisions with the [Pivot allocation rules](Pivot/10_route.lua). No archived W1 path is played back into the game. Practice records cannot qualify for the [expedition results](output/stage1-27477013/expeditions/Results.md).
+Practice runs the installed game's own update loop in a dedicated process. It opens the normal title first and requests an unlocked Stage 1 Endless session. It uses the active research, starting resources, machine, ordinary draws, and map. No archived W1 path is played back into the game. Practice records remain separate from the [expedition results](output/stage1-27477013/expeditions/Results.md).
+
+## Decision rules
+
+| `-PracticePolicy` | Early decisions | Later allocation |
+|---|---|---|
+| `pivot` (default) | Hammer | [Pivot](Pivot/10_route.lua) |
+| `vanguard` | [Vanguard](Vanguard.md), including the Nudge core order | Original Hammer routing |
+| `vanguardpivot` | Vanguard | Pivot |
+
+The two Vanguard modes load only the checked roster data and pure decisions. They keep a record of the current wave, available gear, the rank-two class chosen for each body, and the previous encounter's paid fighters at settlement. A loss, any base HP drop or the death of at least half the paid actors increases the priority of immediate survival on the next wave. Recruits and temporary summons do not enter this calculation.
+
+The journal records the displayed hand and observed traits before a hire or promotion. Classes come from the selected branch. The replay recomputes the branch, hire, shop purchase, spin plan, intake, imprint yield and battle roles. It reads the actual Hammer availability and pending Bloodline Seal before checking X2. Archival sessions without a policy field use the original Pivot rules.
 
 ## Evidence and scope
 

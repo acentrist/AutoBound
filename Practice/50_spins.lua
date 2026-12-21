@@ -38,7 +38,7 @@ local function stop(p,age)
 end
 local function arm(v,plan)
    local w=Run.wave
-   local cmd=choices.arm(v,plan)
+   local cmd=Expedition.vanguard and Expedition.vanguard.arm(v,plan,v.usableHammer,v.pendingSeal)or choices.arm(v,plan)
    local ctx={waveId=w,isFirstSpin=v.n==1,isPaidSpin=not v.credit,isStoneSpin=false,
       isAutomaticCoreRepeat=false,unitGradeProbabilities=copy(C.unitGrades.probabilities),
       grid=slot.grid,ui=ui,slot=slot,spinKey=w..":"..v.n,spinIndexInWave=v.n}
@@ -57,6 +57,12 @@ function Run.spin(t,stone)
    local plan=t.plan
    local v={n=spinsInWave+1,price=Run.price(),left=spinsLeft,credit=freeSpinCredits>0,
       credits=freeSpinCredits,gold=coins,grid=Run.grid(),total=spinCount,paid=paidSpinsInWave}
+   if Expedition.vanguard and not stone then
+      v.usableHammer=not not Run.usable("26")
+      for _,core in ipairs(K.exportState())do
+         if core.id=="15"then v.pendingSeal=core._bloodlinePendingSym end
+      end
+   end
    assert(not pending() and (v.credit or v.gold>=v.price) and (stone or v.left>0))
    Run.issue(stone and "stone_spin" or "spin",{input=v,plan=plan,stone=stone},function()
       local a=not stone and arm(v,plan) or {}

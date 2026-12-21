@@ -54,7 +54,7 @@ def load_capture(folder, name):
     return files, info, results["data"]
 
 
-def replay(folder, analyze, outputs):
+def replay(folder, analyze, outputs, *, inspect_capture=None):
     """Recompute every derived artifact from pinned JSON, catalog and driver bytes."""
     manifest = load(folder / "manifest.json")
     inputs = inputs_for(manifest["study"])
@@ -79,6 +79,8 @@ def replay(folder, analyze, outputs):
         for key in ("study", "stream", "build", "program"):
             require(manifest[key] == info[key], "Changed study identity " + key)
         require(folder.name == identifier(info), "Wrong study directory")
+        if inspect_capture is not None:
+            inspect_capture(target)
         return info
 
 

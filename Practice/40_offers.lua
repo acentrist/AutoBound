@@ -2,9 +2,16 @@
 -- returns a value. Do not send system input or move the user's pointer.
 do
 local choice=Expedition.choices
+local V=Expedition.vanguard
 Run.options={targets={"26","07","15","45","04","12","22","27"},
    other={"41","23","20","30","31","18","13","11","16","08"},
    items={"51","25","11","02","03","07","32","38"},redraw=12}
+if V then
+   Run.options={targets={"26","15","07","04","12","22","19","27"},
+      other={"39","23","20","30","31","18","13","11","16","08","36"},
+      items={"51","02","03","06","07","01","11","16","25","31","32","33","34","35","36","38"},
+      seek=true,redraw=12}
+end
 local function press(actions)
    assert(phase=="spin" and not Run.b.gameOver and Run.b.mode=="spin")
    local bindings={{_G,"toVirtual",function()return 550,420 end}}
@@ -213,7 +220,8 @@ function Run.shop(t)
    if not ui._itemOffers or #ui._itemOffers==0 then return true end
    local v={cards=offers(),step=t.shopStep or 1,essence=jungsu,price=ui._itemRerollCost,
             free=not not ui._freeRerollPending,hammer=Run.owned("26"),order=coreSelectionsMade+1}
-   local act=choice.shop(Run.options,v)
+   local field,c=Run.formation()
+   local act=V and V.shop(Run.options,v,field.units,c) or choice.shop(Run.options,v)
    if act.kind=="leave"or v.step>10 then
       t.shopped=true
       toggle(false)
@@ -222,7 +230,7 @@ function Run.shop(t)
    local item=act.pos and v.cards[act.pos]
    local cost=item and item.cost or (v.free and 0 or v.price)
    assert(cost>=0 and cost<=jungsu,"Invalid shop price")
-   Run.issue("shop_"..act.kind,{input=v,action=act,cost=cost},function()
+   Run.issue("shop_"..act.kind,{input=v,action=act,cost=cost,field=field},function()
       return Run.unchanged(v.cards,offers,function()
          press({hitTestItemShopSlots=function()
             if item then return {kind="sell",index=act.pos}end

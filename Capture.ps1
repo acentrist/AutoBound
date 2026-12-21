@@ -7,9 +7,10 @@ param(
     [string]$OutDir = (Join-Path $PSScriptRoot 'output'),
     [string]$Previous,
     [switch]$WithMechanics,
-    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo','sprint','openingcase','relaycase','atlas','effects','counterplay','practice','synergy')][string]$Study,
+    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo','sprint','openingcase','relaycase','atlas','effects','counterplay','practice','synergy','pauses')][string]$Study,
     [ValidateRange(0,1000)][int]$PracticeWaves=0,
     [ValidateRange(1,120)][int]$PracticeSteps=1,
+    [ValidateSet('pivot','vanguard','vanguardpivot')][string]$PracticePolicy='pivot',
     [ValidatePattern('^(?:get|step|native|jit):[0-9]+(?:\.[0-9]+)?$')][string]$BattleClock,
     [ValidatePattern('^(?:(?:get|step|native|profile|jit):[0-9]+(?:\.[0-9]+)?)(?:,(?:get|step|native|profile|jit):[0-9]+(?:\.[0-9]+)?)*$')]
     [string]$TempoSpec = 'get:1,get:1,native:2,native:3,get:3,get:8,step:3,step:8,step:12,profile:1',
@@ -26,8 +27,8 @@ param(
 $ErrorActionPreference='Stop'
 if ($Study -and $WithMechanics) {throw 'Choose either -Study or -WithMechanics'}
 if ($PreviousStudy -and !$Study) {throw 'Use -Study with -PreviousStudy'}
-if ($Study -ne 'practice' -and ($PSBoundParameters.ContainsKey('PracticeWaves') -or $PSBoundParameters.ContainsKey('PracticeSteps'))) {
-    throw 'Use -PracticeWaves and -PracticeSteps only with -Study practice.'
+if ($Study -ne 'practice' -and ($PSBoundParameters.ContainsKey('PracticeWaves') -or $PSBoundParameters.ContainsKey('PracticeSteps') -or $PSBoundParameters.ContainsKey('PracticePolicy'))) {
+    throw 'Practice settings require -Study practice.'
 }
 if ($Study -eq 'practice' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Practice uses the running game settings.'}
 if ($Study -ne 'tempo' -and ($PSBoundParameters.ContainsKey('TempoSpec') -or $PSBoundParameters.ContainsKey('TempoWave'))) {
@@ -37,7 +38,7 @@ if ($Study -eq 'tempo' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'T
 if (($Study -eq 'sprint') -ne $PSBoundParameters.ContainsKey('BattleClock')) {
     throw 'Use -BattleClock only with -Study sprint. A sprint requires an explicit clock.'
 }
-if ($Study -in 'openingcase','relaycase','effects','counterplay','synergy' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Supplied cases use fixed schedules.'}
+if ($Study -in 'openingcase','relaycase','effects','counterplay','synergy','pauses' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Supplied cases use fixed schedules.'}
 if ($Study -eq 'atlas' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'The roster study has no campaign schedule.'}
 $instrumented = $Study -in 'expedition','sprint','openingcase','relaycase','counterplay'
 $vanguard = $RunSpec -cmatch '(^|,)vanguard:'
@@ -48,7 +49,7 @@ if ($pivot -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^pivot:\d+:\d+
 if ($vanguard -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^vanguard:\d+:\d+(,vanguard:\d+:\d+)*$')) {
     throw 'Use a separate fixed-clock expedition for Vanguard.'
 }
-$standalone = $instrumented -or $Study -in 'tempo','atlas','effects','practice','synergy'
+$standalone = $instrumented -or $Study -in 'tempo','atlas','effects','practice','synergy','pauses'
 $collectLab = $WithMechanics -or $Study
 $GameDir=(Resolve-Path -LiteralPath $GameDir).Path
 $gameExe=Join-Path $GameDir 'Slotbound.exe'
@@ -93,10 +94,11 @@ if ($standalone) {
     if ($Study -eq 'practice') {
         $files['waves']=$PracticeWaves
         $files['steps']=$PracticeSteps
+        $files['policy']=$PracticePolicy.ToLowerInvariant()
     } elseif ($Study -eq 'tempo') {
         $files['spec']=$TempoSpec
         $files['wave']=$TempoWave
-    } elseif ($Study -notin 'openingcase','relaycase','atlas','effects','counterplay','synergy') { $files['spec']=$RunSpec }
+    } elseif ($Study -notin 'openingcase','relaycase','atlas','effects','counterplay','synergy','pauses') { $files['spec']=$RunSpec }
     if ($Study -eq 'sprint') { $files['clock']=$BattleClock }
     $files['battle_limit']=$BattleLimit
 }
@@ -161,13 +163,21 @@ if ($collectLab) {
     if (($observer.Split($marker,[StringSplitOptions]::None)).Count -ne 2) {throw 'Catalog entry point changed'}
     if ($Study -eq 'practice') {
         # Do not stage the simulator, its RNG or its test profile in the visible game.
-        $sections=@("local Run={waves=$PracticeWaves,steps=$PracticeSteps}")
+        $sections=@("local Run={waves=$PracticeWaves,steps=$PracticeSteps,policy='$($files['policy'])'}")
         $practice=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Practice') -File -Filter '*.lua' | Sort-Object Name)
         $sources=@('Lab/00_setup.lua','Lab/85_session_helpers.lua','Expedition/20_policy.lua',
-            'Expedition/22_choices.lua','Expedition/24_hammer.lua','Pivot/10_route.lua')
+            'Expedition/22_choices.lua','Expedition/24_hammer.lua')
+        if ($PracticePolicy -ne 'vanguard') { $sources+='Pivot/10_route.lua' }
+        if ($PracticePolicy -ne 'pivot') {
+            $roster=Join-Path $stage 'roster.lua'
+            $null=& $python -B -X utf8 (Join-Path $PSScriptRoot 'roster_index.py') --lua $roster
+            if ($LASTEXITCODE) {throw 'Invalid roster book.'}
+            $sources+='roster.lua','Roster/10_transfer.lua','Roster/20_field.lua','Roster/30_plan.lua','Roster/35_choices.lua'
+        }
         $sources+=@($practice | ForEach-Object { 'Practice/'+$_.Name })
         foreach ($relative in $sources) {
             $path=Join-Path $PSScriptRoot $relative
+            if ($relative -eq 'roster.lua') { $path=$roster }
             $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
             $code=[IO.File]::ReadAllText($path)
             if ($relative -eq 'Practice/00_before.lua') {
@@ -246,7 +256,7 @@ if ($collectLab) {
         } elseif ($Study -and $part.Name -eq '99_run.lua') {
             $common=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Strategy') -File -Filter '*.lua' | Sort-Object Name)
             if (!$common -or $common[0].Name -ne '00_setup.lua') {throw 'Missing strategy setup'}
-            $folder=@{openings='Opening'; tactics='Tactics'; gatekeeper='Gatekeeper'; upgrades='Upgrades'; tempo='Tempo'; effects='Effects'; synergy='Synergy'}[$Study]
+            $folder=@{openings='Opening'; tactics='Tactics'; gatekeeper='Gatekeeper'; upgrades='Upgrades'; tempo='Tempo'; effects='Effects'; synergy='Synergy'; pauses='Pauses'}[$Study]
             if ($Study -eq 'tempo') { "local Tempo={spec='$TempoSpec',wave=$TempoWave,limit=$BattleLimit}" }
             $extra=@()
             if ($folder) {
@@ -255,7 +265,7 @@ if ($collectLab) {
             }
             if ($Study -eq 'synergy') {
                 $ordered=@($common[0],(Get-Item -LiteralPath (Join-Path $PSScriptRoot 'Effects/10_contact.lua'))) + $extra
-            } elseif ($Study -eq 'effects') {
+            } elseif ($Study -in 'effects','pauses') {
                 $ordered=@($common[0]) + $extra
             } elseif ($Study -eq 'tactics') {
                 if ($extra[0].Name -ne '00_reuse.lua') {throw 'Missing tactics setup'}

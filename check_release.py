@@ -22,6 +22,7 @@ import openingcase
 import relaycase
 import synergy
 import practice
+import pauses
 import private_study
 import sprint
 import tempo
@@ -99,11 +100,19 @@ def audit(root, library=None):
     totals.update({k:data[k] for k in ("waves","starts","clears","perfect","unresolved")})
     require(not library or totals["eligible_waves"] == decisions["waves"], "Missed a policy replay")
     experiments = []
-    for module in (tempo, sprint, openingcase, relaycase, atlas, effects, counterplay, synergy, practice, clock_review):
+    for module in (tempo, sprint, openingcase, relaycase, atlas, effects, counterplay, synergy, practice, pauses, clock_review):
         for folder in sorted((root.parent / "experiments").glob(module.__name__ + "-*-*")):
-            extra = private_study.replay(folder, module.analyze, module.OUTPUTS)
+            recheck = {}
+            def check_diagnostic(destination):
+                recheck.update(policy_replay.verify(destination, library))
+            extra = private_study.replay(folder, module.analyze, module.OUTPUTS,
+                                        inspect_capture=check_diagnostic if module is clock_review and library else None)
             require(extra["build"] == data["build"], "Different experiment build")
             experiments.append(dict(study=extra["study"], stream=extra["stream"]))
+            if module is clock_review and library:
+                require(recheck["waves"] == sum(x["waves"] for x in extra["outcomes"]),
+                        "Incomplete diagnostic replay")
+                experiments[-1]["diagnostic_decisions"] = recheck
             if module is practice and library:
                 verified = practice.replay_archive(folder, library)
                 require(verified == extra["verification"]["completed"], "Missing practice replay")
