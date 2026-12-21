@@ -35,7 +35,10 @@ def validate(files, plan):
 
 def check(stage, library):
     files = load(stage / "files.json")
-    if files["study"] == "tempo":
+    if files["study"] == "atlas":
+        from atlas import config
+        count = config(files)
+    elif files["study"] == "tempo":
         from tempo import schedule
         count = len(schedule(files))
     elif files["study"] == "sprint":

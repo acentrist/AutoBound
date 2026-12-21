@@ -7,7 +7,7 @@ param(
     [string]$OutDir = (Join-Path $PSScriptRoot 'output'),
     [string]$Previous,
     [switch]$WithMechanics,
-    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo','sprint','openingcase')][string]$Study,
+    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo','sprint','openingcase','atlas')][string]$Study,
     [ValidatePattern('^(?:get|step|native):[0-9]+(?:\.[0-9]+)?$')][string]$BattleClock,
     [ValidatePattern('^(?:(?:get|step|native|profile):[0-9]+(?:\.[0-9]+)?)(?:,(?:get|step|native|profile):[0-9]+(?:\.[0-9]+)?)*$')]
     [string]$TempoSpec = 'get:1,get:1,native:2,native:3,get:3,get:8,step:3,step:8,step:12,profile:1',
@@ -32,12 +32,13 @@ if (($Study -eq 'sprint') -ne $PSBoundParameters.ContainsKey('BattleClock')) {
     throw 'Use -BattleClock only with -Study sprint. A sprint requires an explicit clock.'
 }
 if ($Study -eq 'openingcase' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Opening cases use fixed supplies.'}
+if ($Study -eq 'atlas' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'The roster study has no campaign schedule.'}
 $instrumented = $Study -in 'expedition','sprint','openingcase'
 $vanguard = $RunSpec -cmatch '(^|,)vanguard:'
 if ($vanguard -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^vanguard:\d+:\d+(,vanguard:\d+:\d+)*$')) {
     throw 'Use a separate fixed-clock expedition for Vanguard.'
 }
-$standalone = $instrumented -or $Study -eq 'tempo'
+$standalone = $instrumented -or $Study -in 'tempo','atlas'
 $collectLab = $WithMechanics -or $Study
 $GameDir=(Resolve-Path -LiteralPath $GameDir).Path
 $gameExe=Join-Path $GameDir 'Slotbound.exe'
@@ -82,7 +83,7 @@ if ($standalone) {
     if ($Study -eq 'tempo') {
         $files['spec']=$TempoSpec
         $files['wave']=$TempoWave
-    } elseif ($Study -ne 'openingcase') { $files['spec']=$RunSpec }
+    } elseif ($Study -notin 'openingcase','atlas') { $files['spec']=$RunSpec }
     if ($Study -eq 'sprint') { $files['clock']=$BattleClock }
     $files['battle_limit']=$BattleLimit
 }
@@ -170,6 +171,9 @@ if ($collectLab) {
                     [IO.File]::ReadAllText($path)
                 }
             }
+        } elseif ($Study -eq 'atlas' -and $part.Name -eq '99_run.lua') {
+            'do local forms,roster=assert(suites.branches),assert(suites.roster)'
+            'suites={atlas=function()return {branches=forms(),picker=roster()}end} end'
         } elseif ($Study -eq 'materials' -and $part.Name -eq '99_run.lua') {
             'suites={golden_delivery=assert(suites.golden_delivery),hammer_time=assert(suites.hammer_time)}'
         } elseif ($Study -and $part.Name -eq '99_run.lua') {

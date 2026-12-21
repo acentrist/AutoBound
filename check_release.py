@@ -10,6 +10,7 @@ import tempfile
 import unittest
 
 import campaign_report as campaign
+import atlas
 from expedition import HERE, digest, require
 import expedition_store as store
 import policy_replay
@@ -90,7 +91,7 @@ def audit(root, library=None):
     totals.update({k:data[k] for k in ("waves","starts","clears","perfect","unresolved")})
     require(not library or totals["eligible_waves"] == decisions["waves"], "Missed a policy replay")
     experiments = []
-    for module in (tempo, sprint, openingcase):
+    for module in (tempo, sprint, openingcase, atlas):
         for folder in sorted((root.parent / "experiments").glob(module.__name__ + "-*-*")):
             extra = private_study.replay(folder, module.analyze, module.OUTPUTS)
             require(extra["build"] == data["build"], "Different experiment build")
