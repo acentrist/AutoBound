@@ -74,6 +74,7 @@ def score(paths, plan, planned):
 def evaluate(root, paths):
     baseline = store.load(HERE / "evaluation.json")
     vanguard = store.load(HERE / "vanguard.json")
+    pivot = store.load(HERE / "pivot.json")
     panels = defaultdict(list)
     for p in paths:
         panels[p.id.split("/")[0]].append(p)
@@ -82,7 +83,7 @@ def evaluate(root, paths):
         with gzip.open(root/name/store.packed("files.json"), "rt", encoding="utf-8") as f:
             files = parse_line(f.read())
         for plan,key,study in ((baseline,"opening","opening"),(baseline,"comparison","comparison"),
-                               (vanguard,"opening","vanguard")):
+                               (vanguard,"opening","vanguard"),(pivot,"opening","pivot")):
             if files.get("spec") != plan[key]:
                 continue
             planned = verify_panel(plan,key,files,group)
@@ -94,7 +95,7 @@ def evaluate(root, paths):
 def present(panels, table):
     lines = []
     for panel in panels:
-        if panel["schedule"] not in ("opening","vanguard"):
+        if panel["schedule"] not in ("opening","vanguard","pivot"):
             continue
         intro = ("Vanguard uses one new start per label, in a separate process on Nudge. The schedule and "
                  "combined collector were fixed before the opening studies. It changes several decisions together. "
@@ -104,6 +105,11 @@ def present(panels, table):
                   "The two policies change core selection and shop spending together. A shared label does "
                   "not guarantee identical offers or combat.")
         title="Frozen Vanguard evaluation" if panel["schedule"]=="vanguard" else "Frozen opening evaluation"
+        if panel["schedule"] == "pivot":
+            title = "Pivot allocation check"
+            intro = ("Pivot uses Hammer's opening on Blast. It seeks the first Overlord before four archer "
+                     "stuns, and routes Legendary W to unmarked archers. These labels were observed in the "
+                     "original opening study. This is a development check without matched histories.")
         lines += ["## "+title, "", intro+" Count all started runs, including unresolved ones. "
                   "The W columns require an uninterrupted chain of wins with zero base loss through that wave.", "",
                   "Archive " + panel["archive"] + ". See the [protocol](../../../Evaluation.md).", ""]

@@ -22,6 +22,7 @@ def validate(files, plan):
                 "Isolate the Pivot overlay")
         for k in overlays:
             require(files[k] == digest(HERE / k), "Pivot source changed at " + k)
+        plan=load(HERE / "pivot.json")
     else:
         require(not overlays, "Unexpected Pivot overlay")
     if "vanguard" in arms:

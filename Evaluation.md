@@ -42,6 +42,14 @@ $v = Get-Content -Raw .\vanguard.json | ConvertFrom-Json
 .\Capture.ps1 -Study expedition -RunSpec $v.opening -LovelyZip $lovely -OutDir $validation
 ```
 
+## Pivot allocation check
+
+The [Pivot schedule](pivot.json) uses a W165 development pilot on 1193 and 947, followed by the ten previously studied opening labels through W151. The comparison with Hammer is descriptive. The new runs share the old labels, build, Blast and preparation budget. They can diverge before any new rule applies.
+
+* Keep Phantom and Seraph. Once the front line is ready and there are five eligible archers and at least eight total Blind levels, prioritize the first Prism D if Seraph still lacks Overlord. Return to the control order as soon as Overlord appears.
+* Send an available Legendary W to an archer missing Earthquake first. The first imprint unlocks the stun. Extra levels on a single owner must wait until all retained archers have coverage. Give Phantom a backup Majesty if Seraph has reached five and Phantom lacks the mark.
+* Use the same clean W151 criterion. Report the first D order, first recruit, four lasting followers and four archers with both marks. Record early defeats even if Pivot has not yet changed a decision. Retain the previous rule if the change prevents the control line from forming. Any later combined policy requires new data for a generalization test.
+
 ## Decisions after the test
 
 Keep Phantom by default if it fits and Seraph can renew followers. Change that recommendation only if measured benefits to survival, recruitment or control justify the irreversible transfer. If the opening still fails, identify the first limiting event before selecting a further test. Do not relabel a development attempt as a new start.

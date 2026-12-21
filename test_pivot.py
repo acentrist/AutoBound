@@ -13,6 +13,20 @@ DLL = Path(os.getenv("AUTOBOUND_LUA", policy_replay.LIBRARY))
 
 
 class Deployment(unittest.TestCase):
+    def test_schedule_keeps_the_hammer_labels(self):
+        import evaluation
+        plan = load(HERE / "pivot.json")
+        original = load(HERE / "evaluation.json")
+        template = evaluation.decode(original["opening"])[::2]
+        self.assertEqual(evaluation.decode(plan["opening"]), [dict(x,policy="pivot") for x in template])
+        self.assertEqual(plan["pilot"],"pivot:1193:165,pivot:947:165")
+        files = dict(plan["files"], spec=plan["opening"], study="expedition", build=plan["build"],
+                     battle_limit=plan["battle_limit"])
+        self.assertEqual(expedition_preflight.validate(files,original), 10)
+        for key in ("boot_guard","combined.lua","Pivot/10_route.lua","Expedition/20_policy.lua"):
+            with self.subTest(field=key),self.assertRaises(ValueError):
+                expedition_preflight.validate({**files,key:"other"},original)
+
     def test_isolated_overlay(self):
         study = load(HERE / "evaluation.json")
         files = {"study": "expedition", "spec": "pivot:1193:165"}
