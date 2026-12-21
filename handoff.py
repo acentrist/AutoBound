@@ -7,7 +7,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from expedition import arr, catalog_for, crest, encounter, parse_line, require, slot_count
+from expedition import admitted_field, arr, catalog_for, crest, encounter, parse_line, require, slot_count
 from expedition_ledger import slots
 from expedition_store import load, packed, verify_inputs
 from recruitment import markers
@@ -120,7 +120,7 @@ def gate_record(r, births):
     foe = foes[0]
     hp = foe["hp"]
     require(hp > 0, "Missing boss health")
-    followers = [u for u in r["field"] if u.get("follower")]
+    followers = [u for u in admitted_field(r) if u.get("follower")]
     dates = [births[x["id"]] for x in followers]
     require(all(w < r["wave"] for w in dates), "Gate recruits must predate entry")
     fighters = r["fighters"]

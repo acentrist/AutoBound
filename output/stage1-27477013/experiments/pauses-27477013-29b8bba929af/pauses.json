@@ -1,0 +1,6795 @@
+{
+  "schema": 1,
+  "study": "pauses",
+  "build": "27477013",
+  "revision": "8c11e1753397d29fa1d5bf2d6ad8d54d79438383",
+  "game": {
+    "catalog_sha256": "52418eaeb9bc732c2da040ae5d580bc3efa9c03abd8a420eeb50ae9392a9c3ba",
+    "hotfix": 0,
+    "love": "11.5",
+    "luajit": "LuaJIT 2.1.1700008891",
+    "schema": 2,
+    "stage": 1,
+    "version": "1.0.5"
+  },
+  "program": "bf9055faf0e19de58b031a9d926b9c248f1766bd07e6b469b5546514154774a1",
+  "stream": "29b8bba929af62aee2dcd70e9b811afaa86224e2b159fb639d0c6880feb9317a",
+  "eligible_for_clear": false,
+  "fixed_input": 0.016666666666666666,
+  "observations": [
+    {
+      "condition": "1/W09/active",
+      "wave": 1,
+      "actor": "W09",
+      "skill": "flash_barrage",
+      "muted": false,
+      "starts": 3,
+      "hits": 28,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1/W09/muted",
+      "wave": 1,
+      "actor": "W09",
+      "skill": "flash_barrage",
+      "muted": true,
+      "starts": 0,
+      "hits": 29,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1/H01/active",
+      "wave": 1,
+      "actor": "H01",
+      "skill": "crushing_slam",
+      "muted": false,
+      "starts": 3,
+      "hits": 15,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1/H01/muted",
+      "wave": 1,
+      "actor": "H01",
+      "skill": "crushing_slam",
+      "muted": true,
+      "starts": 0,
+      "hits": 12,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1/axe/active",
+      "wave": 1,
+      "actor": "axe",
+      "skill": "blood_price",
+      "muted": false,
+      "starts": 3,
+      "hits": 15,
+      "intervals": 3,
+      "lengths": "5 5 5",
+      "paused": 15,
+      "steps": 700,
+      "seconds": 10.84583333
+    },
+    {
+      "condition": "1/axe/muted",
+      "wave": 1,
+      "actor": "axe",
+      "skill": "blood_price",
+      "muted": true,
+      "starts": 0,
+      "hits": 14,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1/H02/active",
+      "wave": 1,
+      "actor": "H02",
+      "skill": "blood_rampage",
+      "muted": false,
+      "starts": 3,
+      "hits": 15,
+      "intervals": 3,
+      "lengths": "5 5 5",
+      "paused": 15,
+      "steps": 700,
+      "seconds": 10.84583333
+    },
+    {
+      "condition": "1/H02/muted",
+      "wave": 1,
+      "actor": "H02",
+      "skill": "blood_rampage",
+      "muted": true,
+      "starts": 0,
+      "hits": 14,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1/paladin/active",
+      "wave": 1,
+      "actor": "paladin",
+      "skill": "condemning_strike",
+      "muted": false,
+      "starts": 2,
+      "hits": 12,
+      "intervals": 2,
+      "lengths": "4 4",
+      "paused": 8,
+      "steps": 700,
+      "seconds": 10.95666667
+    },
+    {
+      "condition": "1/paladin/muted",
+      "wave": 1,
+      "actor": "paladin",
+      "skill": "condemning_strike",
+      "muted": true,
+      "starts": 0,
+      "hits": 12,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1/D05/active",
+      "wave": 1,
+      "actor": "D05",
+      "skill": "judgments_radiance",
+      "muted": false,
+      "starts": 2,
+      "hits": 12,
+      "intervals": 2,
+      "lengths": "7 7",
+      "paused": 14,
+      "steps": 700,
+      "seconds": 10.86166667
+    },
+    {
+      "condition": "1/D05/muted",
+      "wave": 1,
+      "actor": "D05",
+      "skill": "judgments_radiance",
+      "muted": true,
+      "starts": 0,
+      "hits": 12,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1/M09/active",
+      "wave": 1,
+      "actor": "M09",
+      "skill": "prophetic_mirror",
+      "muted": false,
+      "starts": 0,
+      "hits": 14,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1/M09/muted",
+      "wave": 1,
+      "actor": "M09",
+      "skill": "prophetic_mirror",
+      "muted": true,
+      "starts": 0,
+      "hits": 14,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1/savage/active",
+      "wave": 1,
+      "actor": "savage",
+      "skill": "assault_strike",
+      "muted": false,
+      "starts": 2,
+      "hits": 13,
+      "intervals": 2,
+      "lengths": "4 4",
+      "paused": 8,
+      "steps": 700,
+      "seconds": 10.95666667
+    },
+    {
+      "condition": "1/savage/muted",
+      "wave": 1,
+      "actor": "savage",
+      "skill": "assault_strike",
+      "muted": true,
+      "starts": 0,
+      "hits": 13,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1/H04/active",
+      "wave": 1,
+      "actor": "H04",
+      "skill": "frenzied_assault",
+      "muted": false,
+      "starts": 2,
+      "hits": 14,
+      "intervals": 2,
+      "lengths": "4 4",
+      "paused": 8,
+      "steps": 700,
+      "seconds": 10.95666667
+    },
+    {
+      "condition": "1/H04/muted",
+      "wave": 1,
+      "actor": "H04",
+      "skill": "frenzied_assault",
+      "muted": true,
+      "starts": 0,
+      "hits": 14,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1000/W09/active",
+      "wave": 1000,
+      "actor": "W09",
+      "skill": "flash_barrage",
+      "muted": false,
+      "starts": 3,
+      "hits": 28,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1000/W09/muted",
+      "wave": 1000,
+      "actor": "W09",
+      "skill": "flash_barrage",
+      "muted": true,
+      "starts": 0,
+      "hits": 29,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1000/H01/active",
+      "wave": 1000,
+      "actor": "H01",
+      "skill": "crushing_slam",
+      "muted": false,
+      "starts": 3,
+      "hits": 15,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1000/H01/muted",
+      "wave": 1000,
+      "actor": "H01",
+      "skill": "crushing_slam",
+      "muted": true,
+      "starts": 0,
+      "hits": 12,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1000/axe/active",
+      "wave": 1000,
+      "actor": "axe",
+      "skill": "blood_price",
+      "muted": false,
+      "starts": 3,
+      "hits": 15,
+      "intervals": 3,
+      "lengths": "5 5 5",
+      "paused": 15,
+      "steps": 700,
+      "seconds": 10.84583333
+    },
+    {
+      "condition": "1000/axe/muted",
+      "wave": 1000,
+      "actor": "axe",
+      "skill": "blood_price",
+      "muted": true,
+      "starts": 0,
+      "hits": 14,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1000/H02/active",
+      "wave": 1000,
+      "actor": "H02",
+      "skill": "blood_rampage",
+      "muted": false,
+      "starts": 3,
+      "hits": 15,
+      "intervals": 3,
+      "lengths": "5 5 5",
+      "paused": 15,
+      "steps": 700,
+      "seconds": 10.84583333
+    },
+    {
+      "condition": "1000/H02/muted",
+      "wave": 1000,
+      "actor": "H02",
+      "skill": "blood_rampage",
+      "muted": true,
+      "starts": 0,
+      "hits": 14,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1000/paladin/active",
+      "wave": 1000,
+      "actor": "paladin",
+      "skill": "condemning_strike",
+      "muted": false,
+      "starts": 2,
+      "hits": 12,
+      "intervals": 2,
+      "lengths": "4 4",
+      "paused": 8,
+      "steps": 700,
+      "seconds": 10.95666667
+    },
+    {
+      "condition": "1000/paladin/muted",
+      "wave": 1000,
+      "actor": "paladin",
+      "skill": "condemning_strike",
+      "muted": true,
+      "starts": 0,
+      "hits": 12,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1000/D05/active",
+      "wave": 1000,
+      "actor": "D05",
+      "skill": "judgments_radiance",
+      "muted": false,
+      "starts": 2,
+      "hits": 12,
+      "intervals": 2,
+      "lengths": "7 7",
+      "paused": 14,
+      "steps": 700,
+      "seconds": 10.86166667
+    },
+    {
+      "condition": "1000/D05/muted",
+      "wave": 1000,
+      "actor": "D05",
+      "skill": "judgments_radiance",
+      "muted": true,
+      "starts": 0,
+      "hits": 12,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1000/M09/active",
+      "wave": 1000,
+      "actor": "M09",
+      "skill": "prophetic_mirror",
+      "muted": false,
+      "starts": 0,
+      "hits": 14,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1000/M09/muted",
+      "wave": 1000,
+      "actor": "M09",
+      "skill": "prophetic_mirror",
+      "muted": true,
+      "starts": 0,
+      "hits": 14,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1000/savage/active",
+      "wave": 1000,
+      "actor": "savage",
+      "skill": "assault_strike",
+      "muted": false,
+      "starts": 2,
+      "hits": 13,
+      "intervals": 2,
+      "lengths": "4 4",
+      "paused": 8,
+      "steps": 700,
+      "seconds": 10.95666667
+    },
+    {
+      "condition": "1000/savage/muted",
+      "wave": 1000,
+      "actor": "savage",
+      "skill": "assault_strike",
+      "muted": true,
+      "starts": 0,
+      "hits": 13,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    },
+    {
+      "condition": "1000/H04/active",
+      "wave": 1000,
+      "actor": "H04",
+      "skill": "frenzied_assault",
+      "muted": false,
+      "starts": 2,
+      "hits": 14,
+      "intervals": 2,
+      "lengths": "4 4",
+      "paused": 8,
+      "steps": 700,
+      "seconds": 10.95666667
+    },
+    {
+      "condition": "1000/H04/muted",
+      "wave": 1000,
+      "actor": "H04",
+      "skill": "frenzied_assault",
+      "muted": true,
+      "starts": 0,
+      "hits": 14,
+      "intervals": 0,
+      "lengths": "",
+      "paused": 0,
+      "steps": 700,
+      "seconds": 11.08333333
+    }
+  ],
+  "contacts": {
+    "1/D05/active": {
+      "actor": "D05",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.574166666666555,
+      "hits": [
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 6
+        },
+        {
+          "basic": false,
+          "n": 151,
+          "tick": 57
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 120
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 178
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 236
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 294
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 352
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 410
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 468
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 525
+        },
+        {
+          "basic": false,
+          "n": 151,
+          "tick": 591
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 654
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 19,
+      "seed": 911,
+      "skill": "judgments_radiance",
+      "stalls": [
+        {
+          "clock": 1.615000000000002,
+          "first": 58,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 103,
+                "before": 102
+              },
+              "hitStopT": {
+                "after": 0.08333333333333334,
+                "before": 0.1
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 104,
+                "before": 103
+              },
+              "hitStopT": {
+                "after": 0.06666666666666668,
+                "before": 0.08333333333333334
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 105,
+                "before": 104
+              },
+              "hitStopT": {
+                "after": 0.05000000000000002,
+                "before": 0.06666666666666668
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 106,
+                "before": 105
+              },
+              "hitStopT": {
+                "after": 0.033333333333333354,
+                "before": 0.05000000000000002
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 107,
+                "before": 106
+              },
+              "hitStopT": {
+                "after": 0.016666666666666687,
+                "before": 0.033333333333333354
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 108,
+                "before": 107
+              },
+              "hitStopT": {
+                "after": 2.0816681711721685e-17,
+                "before": 0.016666666666666687
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 109,
+                "before": 108
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 2.0816681711721685e-17
+              }
+            }
+          ],
+          "last": 64,
+          "trigger": {
+            "_battleClock": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_cursedMushroomClock": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_detourFrame": {
+              "after": 102,
+              "before": 101
+            },
+            "_dreamboundFleshTime": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_geoEpoch": {
+              "after": 102,
+              "before": 101
+            },
+            "_ricochetClock": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_ruinTick": {
+              "after": 0.6150000000000007,
+              "before": 0.5991666666666673
+            },
+            "_tickAcc": {
+              "after": 0.8999999999999755,
+              "before": 0.9499999999999755
+            },
+            "_waveTimeAcc": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_x1Clock": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "hitStopT": {
+              "after": 0.1
+            }
+          }
+        },
+        {
+          "clock": 9.959166666666574,
+          "first": 592,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 637,
+                "before": 636
+              },
+              "hitStopT": {
+                "after": 0.08333333333333334,
+                "before": 0.1
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 638,
+                "before": 637
+              },
+              "hitStopT": {
+                "after": 0.06666666666666668,
+                "before": 0.08333333333333334
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 639,
+                "before": 638
+              },
+              "hitStopT": {
+                "after": 0.05000000000000002,
+                "before": 0.06666666666666668
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 640,
+                "before": 639
+              },
+              "hitStopT": {
+                "after": 0.033333333333333354,
+                "before": 0.05000000000000002
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 641,
+                "before": 640
+              },
+              "hitStopT": {
+                "after": 0.016666666666666687,
+                "before": 0.033333333333333354
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 642,
+                "before": 641
+              },
+              "hitStopT": {
+                "after": 2.0816681711721685e-17,
+                "before": 0.016666666666666687
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 643,
+                "before": 642
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 2.0816681711721685e-17
+              }
+            }
+          ],
+          "last": 598,
+          "trigger": {
+            "_battleClock": {
+              "after": 9.959166666666574,
+              "before": 9.943333333333241
+            },
+            "_cursedMushroomClock": {
+              "after": 9.959166666666574,
+              "before": 9.943333333333241
+            },
+            "_detourFrame": {
+              "after": 629,
+              "before": 628
+            },
+            "_dreamboundFleshTime": {
+              "after": 9.959166666666574,
+              "before": 9.943333333333241
+            },
+            "_geoEpoch": {
+              "after": 636,
+              "before": 635
+            },
+            "_ricochetClock": {
+              "after": 9.959166666666574,
+              "before": 9.943333333333241
+            },
+            "_ruinTick": {
+              "after": 0.9591666666666738,
+              "before": 0.9433333333333405
+            },
+            "_tickAcc": {
+              "after": 0.5499999999998466,
+              "before": 0.5999999999998469
+            },
+            "_waveTimeAcc": {
+              "after": 9.959166666666574,
+              "before": 9.943333333333241
+            },
+            "_x1Clock": {
+              "after": 9.959166666666574,
+              "before": 9.943333333333241
+            },
+            "hitStopT": {
+              "after": 0.1,
+              "before": 0
+            }
+          }
+        }
+      ],
+      "starts": [
+        24,
+        558
+      ],
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/D05/muted": {
+      "actor": "D05",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 6
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 64
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 122
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 180
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 237
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 295
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 353
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 411
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 469
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 527
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 585
+        },
+        {
+          "basic": true,
+          "n": 84,
+          "tick": 643
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 19,
+      "seed": 911,
+      "skill": "judgments_radiance",
+      "stalls": {},
+      "starts": {},
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/H01/active": {
+      "actor": "H01",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 10
+        },
+        {
+          "basic": false,
+          "n": 24,
+          "tick": 74
+        },
+        {
+          "basic": false,
+          "n": 24,
+          "tick": 106
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 126
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 184
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 241
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 299
+        },
+        {
+          "basic": false,
+          "n": 24,
+          "tick": 363
+        },
+        {
+          "basic": false,
+          "n": 24,
+          "tick": 395
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 415
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 473
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 531
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 589
+        },
+        {
+          "basic": false,
+          "n": 24,
+          "tick": 653
+        },
+        {
+          "basic": false,
+          "n": 24,
+          "tick": 685
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 19,
+      "seed": 911,
+      "skill": "crushing_slam",
+      "stalls": {},
+      "starts": [
+        60,
+        349,
+        639
+      ],
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/H01/muted": {
+      "actor": "H01",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 10
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 68
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 126
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 184
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 241
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 299
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 357
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 415
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 473
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 531
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 589
+        },
+        {
+          "basic": true,
+          "n": 34,
+          "tick": 647
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 19,
+      "seed": 911,
+      "skill": "crushing_slam",
+      "stalls": {},
+      "starts": {},
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/H02/active": {
+      "actor": "H02",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.558333333333222,
+      "hits": [
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 9
+        },
+        {
+          "basic": false,
+          "n": 128,
+          "tick": 33
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 69
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 121
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 174
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 226
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 279
+        },
+        {
+          "basic": false,
+          "n": 128,
+          "tick": 324
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 360
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 413
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 465
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 518
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 570
+        },
+        {
+          "basic": false,
+          "n": 128,
+          "tick": 615
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 651
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 19,
+      "seed": 911,
+      "skill": "blood_rampage",
+      "stalls": [
+        {
+          "clock": 1.2350000000000012,
+          "first": 34,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 79,
+                "before": 78
+              },
+              "hitStopT": {
+                "after": 0.053333333333333344,
+                "before": 0.07
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 80,
+                "before": 79
+              },
+              "hitStopT": {
+                "after": 0.03666666666666668,
+                "before": 0.053333333333333344
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 81,
+                "before": 80
+              },
+              "hitStopT": {
+                "after": 0.020000000000000014,
+                "before": 0.03666666666666668
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 82,
+                "before": 81
+              },
+              "hitStopT": {
+                "after": 0.003333333333333348,
+                "before": 0.020000000000000014
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 83,
+                "before": 82
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.003333333333333348
+              }
+            }
+          ],
+          "last": 38,
+          "trigger": {
+            "_battleClock": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_cursedMushroomClock": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_detourFrame": {
+              "after": 78,
+              "before": 77
+            },
+            "_dreamboundFleshTime": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_geoEpoch": {
+              "after": 78,
+              "before": 77
+            },
+            "_ricochetClock": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_ruinTick": {
+              "after": 0.2350000000000008,
+              "before": 0.21916666666666745
+            },
+            "_tickAcc": {
+              "after": 0.09999999999998099,
+              "before": 0.14999999999998126
+            },
+            "_waveTimeAcc": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_x1Clock": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "hitStopT": {
+              "after": 0.07
+            }
+          }
+        },
+        {
+          "clock": 5.763333333333291,
+          "first": 325,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 370,
+                "before": 369
+              },
+              "hitStopT": {
+                "after": 0.053333333333333344,
+                "before": 0.07
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 371,
+                "before": 370
+              },
+              "hitStopT": {
+                "after": 0.03666666666666668,
+                "before": 0.053333333333333344
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 372,
+                "before": 371
+              },
+              "hitStopT": {
+                "after": 0.020000000000000014,
+                "before": 0.03666666666666668
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 373,
+                "before": 372
+              },
+              "hitStopT": {
+                "after": 0.003333333333333348,
+                "before": 0.020000000000000014
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 374,
+                "before": 373
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.003333333333333348
+              }
+            }
+          ],
+          "last": 329,
+          "trigger": {
+            "_battleClock": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_cursedMushroomClock": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_detourFrame": {
+              "after": 364,
+              "before": 363
+            },
+            "_dreamboundFleshTime": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_geoEpoch": {
+              "after": 369,
+              "before": 368
+            },
+            "_ricochetClock": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_ruinTick": {
+              "after": 0.7633333333333372,
+              "before": 0.7475000000000038
+            },
+            "_tickAcc": {
+              "after": 0.7999999999999114,
+              "before": 0.8499999999999117
+            },
+            "_waveTimeAcc": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_x1Clock": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "hitStopT": {
+              "after": 0.07,
+              "before": 0
+            }
+          }
+        },
+        {
+          "clock": 10.29166666666657,
+          "first": 616,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 661,
+                "before": 660
+              },
+              "hitStopT": {
+                "after": 0.053333333333333344,
+                "before": 0.07
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 662,
+                "before": 661
+              },
+              "hitStopT": {
+                "after": 0.03666666666666668,
+                "before": 0.053333333333333344
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 663,
+                "before": 662
+              },
+              "hitStopT": {
+                "after": 0.020000000000000014,
+                "before": 0.03666666666666668
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 664,
+                "before": 663
+              },
+              "hitStopT": {
+                "after": 0.003333333333333348,
+                "before": 0.020000000000000014
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 665,
+                "before": 664
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.003333333333333348
+              }
+            }
+          ],
+          "last": 620,
+          "trigger": {
+            "_battleClock": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_cursedMushroomClock": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_detourFrame": {
+              "after": 650,
+              "before": 649
+            },
+            "_dreamboundFleshTime": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_geoEpoch": {
+              "after": 660,
+              "before": 659
+            },
+            "_ricochetClock": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_ruinTick": {
+              "after": 0.2916666666666739,
+              "before": 0.2758333333333406
+            },
+            "_tickAcc": {
+              "after": 0.49999999999984146,
+              "before": 0.5499999999998417
+            },
+            "_waveTimeAcc": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_x1Clock": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "hitStopT": {
+              "after": 0.07,
+              "before": 0
+            }
+          }
+        }
+      ],
+      "starts": [
+        24,
+        315,
+        606
+      ],
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/H02/muted": {
+      "actor": "H02",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 9
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 61
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 114
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 167
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 219
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 272
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 325
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 377
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 430
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 483
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 535
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 588
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 640
+        },
+        {
+          "basic": true,
+          "n": 58,
+          "tick": 693
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 19,
+      "seed": 911,
+      "skill": "blood_rampage",
+      "stalls": {},
+      "starts": {},
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/H04/active": {
+      "actor": "H04",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.669166666666554,
+      "hits": [
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 9
+        },
+        {
+          "basic": false,
+          "n": 135,
+          "tick": 96
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 127
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 170
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 213
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 256
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 309
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 361
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 414
+        },
+        {
+          "basic": false,
+          "n": 135,
+          "tick": 502
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 533
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 576
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 619
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 662
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 19,
+      "seed": 911,
+      "skill": "frenzied_assault",
+      "stalls": [
+        {
+          "clock": 2.2325,
+          "first": 97,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 142,
+                "before": 141
+              },
+              "hitStopT": {
+                "after": 0.043333333333333335,
+                "before": 0.06
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 143,
+                "before": 142
+              },
+              "hitStopT": {
+                "after": 0.02666666666666667,
+                "before": 0.043333333333333335
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 144,
+                "before": 143
+              },
+              "hitStopT": {
+                "after": 0.010000000000000002,
+                "before": 0.02666666666666667
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 145,
+                "before": 144
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.010000000000000002
+              }
+            }
+          ],
+          "last": 100,
+          "trigger": {
+            "_battleClock": {
+              "after": 2.2325,
+              "before": 2.216666666666667
+            },
+            "_cursedMushroomClock": {
+              "after": 2.2325,
+              "before": 2.216666666666667
+            },
+            "_detourFrame": {
+              "after": 141,
+              "before": 140
+            },
+            "_dreamboundFleshTime": {
+              "after": 2.2325,
+              "before": 2.216666666666667
+            },
+            "_geoEpoch": {
+              "after": 141,
+              "before": 140
+            },
+            "_ricochetClock": {
+              "after": 2.2325,
+              "before": 2.216666666666667
+            },
+            "_ruinTick": {
+              "after": 0.2325000000000015,
+              "before": 0.21666666666666817
+            },
+            "_tickAcc": {
+              "after": 0.9499999999999658,
+              "before": 0.9999999999999659
+            },
+            "_waveTimeAcc": {
+              "after": 2.2325,
+              "before": 2.216666666666667
+            },
+            "_x1Clock": {
+              "after": 2.2325,
+              "before": 2.216666666666667
+            },
+            "hitStopT": {
+              "after": 0.06
+            }
+          }
+        },
+        {
+          "clock": 8.597499999999924,
+          "first": 503,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 548,
+                "before": 547
+              },
+              "hitStopT": {
+                "after": 0.043333333333333335,
+                "before": 0.06
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 549,
+                "before": 548
+              },
+              "hitStopT": {
+                "after": 0.02666666666666667,
+                "before": 0.043333333333333335
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 550,
+                "before": 549
+              },
+              "hitStopT": {
+                "after": 0.010000000000000002,
+                "before": 0.02666666666666667
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 551,
+                "before": 550
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.010000000000000002
+              }
+            }
+          ],
+          "last": 506,
+          "trigger": {
+            "_battleClock": {
+              "after": 8.597499999999924,
+              "before": 8.58166666666659
+            },
+            "_cursedMushroomClock": {
+              "after": 8.597499999999924,
+              "before": 8.58166666666659
+            },
+            "_detourFrame": {
+              "after": 543,
+              "before": 542
+            },
+            "_dreamboundFleshTime": {
+              "after": 8.597499999999924,
+              "before": 8.58166666666659
+            },
+            "_geoEpoch": {
+              "after": 547,
+              "before": 546
+            },
+            "_ricochetClock": {
+              "after": 8.597499999999924,
+              "before": 8.58166666666659
+            },
+            "_ruinTick": {
+              "after": 0.5975000000000057,
+              "before": 0.5816666666666723
+            },
+            "_tickAcc": {
+              "after": 0.8499999999998678,
+              "before": 0.899999999999868
+            },
+            "_waveTimeAcc": {
+              "after": 8.597499999999924,
+              "before": 8.58166666666659
+            },
+            "_x1Clock": {
+              "after": 8.597499999999924,
+              "before": 8.58166666666659
+            },
+            "hitStopT": {
+              "after": 0.06,
+              "before": 0
+            }
+          }
+        }
+      ],
+      "starts": [
+        54,
+        460
+      ],
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/H04/muted": {
+      "actor": "H04",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 9
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 61
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 114
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 167
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 219
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 272
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 325
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 377
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 430
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 483
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 535
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 588
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 640
+        },
+        {
+          "basic": true,
+          "n": 75,
+          "tick": 693
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 19,
+      "seed": 911,
+      "skill": "frenzied_assault",
+      "stalls": {},
+      "starts": {},
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/M09/active": {
+      "actor": "M09",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 14
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 67
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 119
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 173
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 225
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 278
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 331
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 380
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 433
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 485
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 538
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 591
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 645
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 698
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 19,
+      "seed": 911,
+      "skill": "prophetic_mirror",
+      "stalls": {},
+      "starts": {},
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/M09/muted": {
+      "actor": "M09",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 14
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 67
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 119
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 173
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 225
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 278
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 331
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 380
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 433
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 485
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 538
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 591
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 645
+        },
+        {
+          "basic": true,
+          "n": 112,
+          "tick": 698
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 19,
+      "seed": 911,
+      "skill": "prophetic_mirror",
+      "stalls": {},
+      "starts": {},
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/W09/active": {
+      "actor": "W09",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 6
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 30
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 54
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 78
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 103
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 127
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 151
+        },
+        {
+          "basic": false,
+          "n": 216,
+          "tick": 179
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 212
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 236
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 261
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 285
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 309
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 333
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 357
+        },
+        {
+          "basic": false,
+          "n": 216,
+          "tick": 385
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 418
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 443
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 467
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 491
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 515
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 540
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 564
+        },
+        {
+          "basic": false,
+          "n": 216,
+          "tick": 592
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 625
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 649
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 673
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 697
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 18,
+      "seed": 911,
+      "skill": "flash_barrage",
+      "stalls": {},
+      "starts": [
+        152,
+        358,
+        565
+      ],
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/W09/muted": {
+      "actor": "W09",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 6
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 30
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 54
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 78
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 103
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 127
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 151
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 175
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 200
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 224
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 248
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 272
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 296
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 321
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 345
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 369
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 393
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 417
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 442
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 466
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 490
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 514
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 538
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 563
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 587
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 611
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 635
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 660
+        },
+        {
+          "basic": true,
+          "n": 72,
+          "tick": 684
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 18,
+      "seed": 911,
+      "skill": "flash_barrage",
+      "stalls": {},
+      "starts": {},
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/axe/active": {
+      "actor": "axe",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.558333333333222,
+      "hits": [
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 12
+        },
+        {
+          "basic": false,
+          "n": 76,
+          "tick": 33
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 72
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 124
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 177
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 229
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 282
+        },
+        {
+          "basic": false,
+          "n": 76,
+          "tick": 324
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 363
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 416
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 468
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 521
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 573
+        },
+        {
+          "basic": false,
+          "n": 76,
+          "tick": 615
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 654
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 26,
+      "seed": 911,
+      "skill": "blood_price",
+      "stalls": [
+        {
+          "clock": 1.2350000000000012,
+          "first": 34,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 79,
+                "before": 78
+              },
+              "hitStopT": {
+                "after": 0.053333333333333344,
+                "before": 0.07
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 80,
+                "before": 79
+              },
+              "hitStopT": {
+                "after": 0.03666666666666668,
+                "before": 0.053333333333333344
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 81,
+                "before": 80
+              },
+              "hitStopT": {
+                "after": 0.020000000000000014,
+                "before": 0.03666666666666668
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 82,
+                "before": 81
+              },
+              "hitStopT": {
+                "after": 0.003333333333333348,
+                "before": 0.020000000000000014
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 83,
+                "before": 82
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.003333333333333348
+              }
+            }
+          ],
+          "last": 38,
+          "trigger": {
+            "_battleClock": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_cursedMushroomClock": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_detourFrame": {
+              "after": 78,
+              "before": 77
+            },
+            "_dreamboundFleshTime": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_geoEpoch": {
+              "after": 78,
+              "before": 77
+            },
+            "_ricochetClock": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_ruinTick": {
+              "after": 0.2350000000000008,
+              "before": 0.21916666666666745
+            },
+            "_tickAcc": {
+              "after": 0.09999999999998099,
+              "before": 0.14999999999998126
+            },
+            "_waveTimeAcc": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_x1Clock": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "hitStopT": {
+              "after": 0.07
+            }
+          }
+        },
+        {
+          "clock": 5.763333333333291,
+          "first": 325,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 370,
+                "before": 369
+              },
+              "hitStopT": {
+                "after": 0.053333333333333344,
+                "before": 0.07
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 371,
+                "before": 370
+              },
+              "hitStopT": {
+                "after": 0.03666666666666668,
+                "before": 0.053333333333333344
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 372,
+                "before": 371
+              },
+              "hitStopT": {
+                "after": 0.020000000000000014,
+                "before": 0.03666666666666668
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 373,
+                "before": 372
+              },
+              "hitStopT": {
+                "after": 0.003333333333333348,
+                "before": 0.020000000000000014
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 374,
+                "before": 373
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.003333333333333348
+              }
+            }
+          ],
+          "last": 329,
+          "trigger": {
+            "_battleClock": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_cursedMushroomClock": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_detourFrame": {
+              "after": 364,
+              "before": 363
+            },
+            "_dreamboundFleshTime": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_geoEpoch": {
+              "after": 369,
+              "before": 368
+            },
+            "_ricochetClock": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_ruinTick": {
+              "after": 0.7633333333333372,
+              "before": 0.7475000000000038
+            },
+            "_tickAcc": {
+              "after": 0.7999999999999114,
+              "before": 0.8499999999999117
+            },
+            "_waveTimeAcc": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_x1Clock": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "hitStopT": {
+              "after": 0.07,
+              "before": 0
+            }
+          }
+        },
+        {
+          "clock": 10.29166666666657,
+          "first": 616,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 661,
+                "before": 660
+              },
+              "hitStopT": {
+                "after": 0.053333333333333344,
+                "before": 0.07
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 662,
+                "before": 661
+              },
+              "hitStopT": {
+                "after": 0.03666666666666668,
+                "before": 0.053333333333333344
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 663,
+                "before": 662
+              },
+              "hitStopT": {
+                "after": 0.020000000000000014,
+                "before": 0.03666666666666668
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 664,
+                "before": 663
+              },
+              "hitStopT": {
+                "after": 0.003333333333333348,
+                "before": 0.020000000000000014
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 665,
+                "before": 664
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.003333333333333348
+              }
+            }
+          ],
+          "last": 620,
+          "trigger": {
+            "_battleClock": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_cursedMushroomClock": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_detourFrame": {
+              "after": 650,
+              "before": 649
+            },
+            "_dreamboundFleshTime": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_geoEpoch": {
+              "after": 660,
+              "before": 659
+            },
+            "_ricochetClock": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_ruinTick": {
+              "after": 0.2916666666666739,
+              "before": 0.2758333333333406
+            },
+            "_tickAcc": {
+              "after": 0.49999999999984146,
+              "before": 0.5499999999998417
+            },
+            "_waveTimeAcc": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_x1Clock": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "hitStopT": {
+              "after": 0.07,
+              "before": 0
+            }
+          }
+        }
+      ],
+      "starts": [
+        24,
+        315,
+        606
+      ],
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/axe/muted": {
+      "actor": "axe",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 12
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 64
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 117
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 170
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 222
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 275
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 328
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 380
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 433
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 486
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 538
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 591
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 643
+        },
+        {
+          "basic": true,
+          "n": 38,
+          "tick": 696
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 26,
+      "seed": 911,
+      "skill": "blood_price",
+      "stalls": {},
+      "starts": {},
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/paladin/active": {
+      "actor": "paladin",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.669166666666554,
+      "hits": [
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 10
+        },
+        {
+          "basic": false,
+          "n": 108,
+          "tick": 57
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 121
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 179
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 237
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 295
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 353
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 411
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 469
+        },
+        {
+          "basic": false,
+          "n": 108,
+          "tick": 524
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 588
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 646
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 26,
+      "seed": 911,
+      "skill": "condemning_strike",
+      "stalls": [
+        {
+          "clock": 1.615000000000002,
+          "first": 58,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 103,
+                "before": 102
+              },
+              "hitStopT": {
+                "after": 0.04833333333333334,
+                "before": 0.065
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 104,
+                "before": 103
+              },
+              "hitStopT": {
+                "after": 0.031666666666666676,
+                "before": 0.04833333333333334
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 105,
+                "before": 104
+              },
+              "hitStopT": {
+                "after": 0.01500000000000001,
+                "before": 0.031666666666666676
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 106,
+                "before": 105
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.01500000000000001
+              }
+            }
+          ],
+          "last": 61,
+          "trigger": {
+            "_battleClock": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_cursedMushroomClock": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_detourFrame": {
+              "after": 102,
+              "before": 101
+            },
+            "_dreamboundFleshTime": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_geoEpoch": {
+              "after": 102,
+              "before": 101
+            },
+            "_ricochetClock": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_ruinTick": {
+              "after": 0.6150000000000007,
+              "before": 0.5991666666666673
+            },
+            "_tickAcc": {
+              "after": 0.8999999999999755,
+              "before": 0.9499999999999755
+            },
+            "_waveTimeAcc": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_x1Clock": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "hitStopT": {
+              "after": 0.065
+            }
+          }
+        },
+        {
+          "clock": 8.945833333333253,
+          "first": 525,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 570,
+                "before": 569
+              },
+              "hitStopT": {
+                "after": 0.04833333333333334,
+                "before": 0.065
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 571,
+                "before": 570
+              },
+              "hitStopT": {
+                "after": 0.031666666666666676,
+                "before": 0.04833333333333334
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 572,
+                "before": 571
+              },
+              "hitStopT": {
+                "after": 0.01500000000000001,
+                "before": 0.031666666666666676
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 573,
+                "before": 572
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.01500000000000001
+              }
+            }
+          ],
+          "last": 528,
+          "trigger": {
+            "_battleClock": {
+              "after": 8.945833333333253,
+              "before": 8.92999999999992
+            },
+            "_cursedMushroomClock": {
+              "after": 8.945833333333253,
+              "before": 8.92999999999992
+            },
+            "_detourFrame": {
+              "after": 565,
+              "before": 564
+            },
+            "_dreamboundFleshTime": {
+              "after": 8.945833333333253,
+              "before": 8.92999999999992
+            },
+            "_geoEpoch": {
+              "after": 569,
+              "before": 568
+            },
+            "_ricochetClock": {
+              "after": 8.945833333333253,
+              "before": 8.92999999999992
+            },
+            "_ruinTick": {
+              "after": 0.9458333333333397,
+              "before": 0.9300000000000064
+            },
+            "_tickAcc": {
+              "after": 0.7499999999998623,
+              "before": 0.7999999999998626
+            },
+            "_waveTimeAcc": {
+              "after": 8.945833333333253,
+              "before": 8.92999999999992
+            },
+            "_x1Clock": {
+              "after": 8.945833333333253,
+              "before": 8.92999999999992
+            },
+            "hitStopT": {
+              "after": 0.065,
+              "before": 0
+            }
+          }
+        }
+      ],
+      "starts": [
+        24,
+        491
+      ],
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/paladin/muted": {
+      "actor": "paladin",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 10
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 68
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 126
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 184
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 241
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 299
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 357
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 415
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 473
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 531
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 589
+        },
+        {
+          "basic": true,
+          "n": 60,
+          "tick": 647
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 26,
+      "seed": 911,
+      "skill": "condemning_strike",
+      "stalls": {},
+      "starts": {},
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/savage/active": {
+      "actor": "savage",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.669166666666554,
+      "hits": [
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 12
+        },
+        {
+          "basic": false,
+          "n": 80,
+          "tick": 99
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 134
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 188
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 243
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 298
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 353
+        },
+        {
+          "basic": false,
+          "n": 80,
+          "tick": 439
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 474
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 528
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 583
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 638
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 692
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 26,
+      "seed": 911,
+      "skill": "assault_strike",
+      "stalls": [
+        {
+          "clock": 2.2799999999999994,
+          "first": 100,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 145,
+                "before": 144
+              },
+              "hitStopT": {
+                "after": 0.043333333333333335,
+                "before": 0.06
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 146,
+                "before": 145
+              },
+              "hitStopT": {
+                "after": 0.02666666666666667,
+                "before": 0.043333333333333335
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 147,
+                "before": 146
+              },
+              "hitStopT": {
+                "after": 0.010000000000000002,
+                "before": 0.02666666666666667
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 148,
+                "before": 147
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.010000000000000002
+              }
+            }
+          ],
+          "last": 103,
+          "trigger": {
+            "_battleClock": {
+              "after": 2.2799999999999994,
+              "before": 2.264166666666666
+            },
+            "_cursedMushroomClock": {
+              "after": 2.2799999999999994,
+              "before": 2.264166666666666
+            },
+            "_detourFrame": {
+              "after": 144,
+              "before": 143
+            },
+            "_dreamboundFleshTime": {
+              "after": 2.2799999999999994,
+              "before": 2.264166666666666
+            },
+            "_geoEpoch": {
+              "after": 144,
+              "before": 143
+            },
+            "_ricochetClock": {
+              "after": 2.2799999999999994,
+              "before": 2.264166666666666
+            },
+            "_ruinTick": {
+              "after": 0.28000000000000147,
+              "before": 0.26416666666666816
+            },
+            "_tickAcc": {
+              "after": 0.7999999999999652,
+              "before": 0.8499999999999654
+            },
+            "_waveTimeAcc": {
+              "after": 2.2799999999999994,
+              "before": 2.264166666666666
+            },
+            "_x1Clock": {
+              "after": 2.2799999999999994,
+              "before": 2.264166666666666
+            },
+            "hitStopT": {
+              "after": 0.06
+            }
+          }
+        },
+        {
+          "clock": 7.599999999999936,
+          "first": 440,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 485,
+                "before": 484
+              },
+              "hitStopT": {
+                "after": 0.043333333333333335,
+                "before": 0.06
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 486,
+                "before": 485
+              },
+              "hitStopT": {
+                "after": 0.02666666666666667,
+                "before": 0.043333333333333335
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 487,
+                "before": 486
+              },
+              "hitStopT": {
+                "after": 0.010000000000000002,
+                "before": 0.02666666666666667
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 488,
+                "before": 487
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.010000000000000002
+              }
+            }
+          ],
+          "last": 443,
+          "trigger": {
+            "_battleClock": {
+              "after": 7.599999999999936,
+              "before": 7.5841666666666026
+            },
+            "_cursedMushroomClock": {
+              "after": 7.599999999999936,
+              "before": 7.5841666666666026
+            },
+            "_detourFrame": {
+              "after": 480,
+              "before": 479
+            },
+            "_dreamboundFleshTime": {
+              "after": 7.599999999999936,
+              "before": 7.5841666666666026
+            },
+            "_geoEpoch": {
+              "after": 484,
+              "before": 483
+            },
+            "_ricochetClock": {
+              "after": 7.599999999999936,
+              "before": 7.5841666666666026
+            },
+            "_ruinTick": {
+              "after": 0.600000000000005,
+              "before": 0.5841666666666716
+            },
+            "_tickAcc": {
+              "after": 0.9999999999998829,
+              "before": 0.04999999999988303
+            },
+            "_waveTimeAcc": {
+              "after": 7.599999999999936,
+              "before": 7.5841666666666026
+            },
+            "_x1Clock": {
+              "after": 7.599999999999936,
+              "before": 7.5841666666666026
+            },
+            "hitStopT": {
+              "after": 0.06,
+              "before": 0
+            }
+          }
+        }
+      ],
+      "starts": [
+        57,
+        397
+      ],
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1/savage/muted": {
+      "actor": "savage",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 12
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 67
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 121
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 176
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 231
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 286
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 340
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 395
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 450
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 504
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 559
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 614
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 669
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 26,
+      "seed": 911,
+      "skill": "assault_strike",
+      "stalls": {},
+      "starts": {},
+      "target": "Goblin",
+      "ticks": 700,
+      "wave": 1
+    },
+    "1000/D05/active": {
+      "actor": "D05",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.574166666666555,
+      "hits": [
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 6
+        },
+        {
+          "basic": false,
+          "n": 91,
+          "tick": 57
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 120
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 178
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 236
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 294
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 352
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 410
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 468
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 525
+        },
+        {
+          "basic": false,
+          "n": 91,
+          "tick": 591
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 654
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 19,
+      "seed": 911,
+      "skill": "judgments_radiance",
+      "stalls": [
+        {
+          "clock": 1.615000000000002,
+          "first": 58,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 103,
+                "before": 102
+              },
+              "hitStopT": {
+                "after": 0.08333333333333334,
+                "before": 0.1
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 104,
+                "before": 103
+              },
+              "hitStopT": {
+                "after": 0.06666666666666668,
+                "before": 0.08333333333333334
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 105,
+                "before": 104
+              },
+              "hitStopT": {
+                "after": 0.05000000000000002,
+                "before": 0.06666666666666668
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 106,
+                "before": 105
+              },
+              "hitStopT": {
+                "after": 0.033333333333333354,
+                "before": 0.05000000000000002
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 107,
+                "before": 106
+              },
+              "hitStopT": {
+                "after": 0.016666666666666687,
+                "before": 0.033333333333333354
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 108,
+                "before": 107
+              },
+              "hitStopT": {
+                "after": 2.0816681711721685e-17,
+                "before": 0.016666666666666687
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 109,
+                "before": 108
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 2.0816681711721685e-17
+              }
+            }
+          ],
+          "last": 64,
+          "trigger": {
+            "_battleClock": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_cursedMushroomClock": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_detourFrame": {
+              "after": 102,
+              "before": 101
+            },
+            "_dreamboundFleshTime": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_geoEpoch": {
+              "after": 102,
+              "before": 101
+            },
+            "_ricochetClock": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_ruinTick": {
+              "after": 0.6150000000000007,
+              "before": 0.5991666666666673
+            },
+            "_tickAcc": {
+              "after": 0.8999999999999755,
+              "before": 0.9499999999999755
+            },
+            "_waveTimeAcc": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_x1Clock": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "hitStopT": {
+              "after": 0.1
+            }
+          }
+        },
+        {
+          "clock": 9.959166666666574,
+          "first": 592,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 637,
+                "before": 636
+              },
+              "hitStopT": {
+                "after": 0.08333333333333334,
+                "before": 0.1
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 638,
+                "before": 637
+              },
+              "hitStopT": {
+                "after": 0.06666666666666668,
+                "before": 0.08333333333333334
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 639,
+                "before": 638
+              },
+              "hitStopT": {
+                "after": 0.05000000000000002,
+                "before": 0.06666666666666668
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 640,
+                "before": 639
+              },
+              "hitStopT": {
+                "after": 0.033333333333333354,
+                "before": 0.05000000000000002
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 641,
+                "before": 640
+              },
+              "hitStopT": {
+                "after": 0.016666666666666687,
+                "before": 0.033333333333333354
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 642,
+                "before": 641
+              },
+              "hitStopT": {
+                "after": 2.0816681711721685e-17,
+                "before": 0.016666666666666687
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 643,
+                "before": 642
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 2.0816681711721685e-17
+              }
+            }
+          ],
+          "last": 598,
+          "trigger": {
+            "_battleClock": {
+              "after": 9.959166666666574,
+              "before": 9.943333333333241
+            },
+            "_cursedMushroomClock": {
+              "after": 9.959166666666574,
+              "before": 9.943333333333241
+            },
+            "_detourFrame": {
+              "after": 629,
+              "before": 628
+            },
+            "_dreamboundFleshTime": {
+              "after": 9.959166666666574,
+              "before": 9.943333333333241
+            },
+            "_geoEpoch": {
+              "after": 636,
+              "before": 635
+            },
+            "_ricochetClock": {
+              "after": 9.959166666666574,
+              "before": 9.943333333333241
+            },
+            "_ruinTick": {
+              "after": 0.9591666666666738,
+              "before": 0.9433333333333405
+            },
+            "_tickAcc": {
+              "after": 0.5499999999998466,
+              "before": 0.5999999999998469
+            },
+            "_waveTimeAcc": {
+              "after": 9.959166666666574,
+              "before": 9.943333333333241
+            },
+            "_x1Clock": {
+              "after": 9.959166666666574,
+              "before": 9.943333333333241
+            },
+            "hitStopT": {
+              "after": 0.1,
+              "before": 0
+            }
+          }
+        }
+      ],
+      "starts": [
+        24,
+        558
+      ],
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/D05/muted": {
+      "actor": "D05",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 6
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 64
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 122
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 180
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 237
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 295
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 353
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 411
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 469
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 527
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 585
+        },
+        {
+          "basic": true,
+          "n": 50,
+          "tick": 643
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 22,
+      "seed": 911,
+      "skill": "judgments_radiance",
+      "stalls": {},
+      "starts": {},
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/H01/active": {
+      "actor": "H01",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 10
+        },
+        {
+          "basic": false,
+          "n": 14,
+          "tick": 74
+        },
+        {
+          "basic": false,
+          "n": 14,
+          "tick": 106
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 126
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 184
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 241
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 299
+        },
+        {
+          "basic": false,
+          "n": 14,
+          "tick": 363
+        },
+        {
+          "basic": false,
+          "n": 14,
+          "tick": 395
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 415
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 473
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 531
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 589
+        },
+        {
+          "basic": false,
+          "n": 14,
+          "tick": 653
+        },
+        {
+          "basic": false,
+          "n": 14,
+          "tick": 685
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 22,
+      "seed": 911,
+      "skill": "crushing_slam",
+      "stalls": {},
+      "starts": [
+        60,
+        349,
+        639
+      ],
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/H01/muted": {
+      "actor": "H01",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 10
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 68
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 126
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 184
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 241
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 299
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 357
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 415
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 473
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 531
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 589
+        },
+        {
+          "basic": true,
+          "n": 20,
+          "tick": 647
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 19,
+      "seed": 911,
+      "skill": "crushing_slam",
+      "stalls": {},
+      "starts": {},
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/H02/active": {
+      "actor": "H02",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.558333333333222,
+      "hits": [
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 9
+        },
+        {
+          "basic": false,
+          "n": 77,
+          "tick": 33
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 69
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 121
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 174
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 226
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 279
+        },
+        {
+          "basic": false,
+          "n": 77,
+          "tick": 324
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 360
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 413
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 465
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 518
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 570
+        },
+        {
+          "basic": false,
+          "n": 77,
+          "tick": 615
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 651
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 22,
+      "seed": 911,
+      "skill": "blood_rampage",
+      "stalls": [
+        {
+          "clock": 1.2350000000000012,
+          "first": 34,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 79,
+                "before": 78
+              },
+              "hitStopT": {
+                "after": 0.053333333333333344,
+                "before": 0.07
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 80,
+                "before": 79
+              },
+              "hitStopT": {
+                "after": 0.03666666666666668,
+                "before": 0.053333333333333344
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 81,
+                "before": 80
+              },
+              "hitStopT": {
+                "after": 0.020000000000000014,
+                "before": 0.03666666666666668
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 82,
+                "before": 81
+              },
+              "hitStopT": {
+                "after": 0.003333333333333348,
+                "before": 0.020000000000000014
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 83,
+                "before": 82
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.003333333333333348
+              }
+            }
+          ],
+          "last": 38,
+          "trigger": {
+            "_battleClock": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_cursedMushroomClock": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_detourFrame": {
+              "after": 78,
+              "before": 77
+            },
+            "_dreamboundFleshTime": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_geoEpoch": {
+              "after": 78,
+              "before": 77
+            },
+            "_ricochetClock": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_ruinTick": {
+              "after": 0.2350000000000008,
+              "before": 0.21916666666666745
+            },
+            "_tickAcc": {
+              "after": 0.09999999999998099,
+              "before": 0.14999999999998126
+            },
+            "_waveTimeAcc": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_x1Clock": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "hitStopT": {
+              "after": 0.07
+            }
+          }
+        },
+        {
+          "clock": 5.763333333333291,
+          "first": 325,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 370,
+                "before": 369
+              },
+              "hitStopT": {
+                "after": 0.053333333333333344,
+                "before": 0.07
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 371,
+                "before": 370
+              },
+              "hitStopT": {
+                "after": 0.03666666666666668,
+                "before": 0.053333333333333344
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 372,
+                "before": 371
+              },
+              "hitStopT": {
+                "after": 0.020000000000000014,
+                "before": 0.03666666666666668
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 373,
+                "before": 372
+              },
+              "hitStopT": {
+                "after": 0.003333333333333348,
+                "before": 0.020000000000000014
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 374,
+                "before": 373
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.003333333333333348
+              }
+            }
+          ],
+          "last": 329,
+          "trigger": {
+            "_battleClock": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_cursedMushroomClock": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_detourFrame": {
+              "after": 364,
+              "before": 363
+            },
+            "_dreamboundFleshTime": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_geoEpoch": {
+              "after": 369,
+              "before": 368
+            },
+            "_ricochetClock": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_ruinTick": {
+              "after": 0.7633333333333372,
+              "before": 0.7475000000000038
+            },
+            "_tickAcc": {
+              "after": 0.7999999999999114,
+              "before": 0.8499999999999117
+            },
+            "_waveTimeAcc": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_x1Clock": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "hitStopT": {
+              "after": 0.07,
+              "before": 0
+            }
+          }
+        },
+        {
+          "clock": 10.29166666666657,
+          "first": 616,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 661,
+                "before": 660
+              },
+              "hitStopT": {
+                "after": 0.053333333333333344,
+                "before": 0.07
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 662,
+                "before": 661
+              },
+              "hitStopT": {
+                "after": 0.03666666666666668,
+                "before": 0.053333333333333344
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 663,
+                "before": 662
+              },
+              "hitStopT": {
+                "after": 0.020000000000000014,
+                "before": 0.03666666666666668
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 664,
+                "before": 663
+              },
+              "hitStopT": {
+                "after": 0.003333333333333348,
+                "before": 0.020000000000000014
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 665,
+                "before": 664
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.003333333333333348
+              }
+            }
+          ],
+          "last": 620,
+          "trigger": {
+            "_battleClock": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_cursedMushroomClock": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_detourFrame": {
+              "after": 650,
+              "before": 649
+            },
+            "_dreamboundFleshTime": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_geoEpoch": {
+              "after": 660,
+              "before": 659
+            },
+            "_ricochetClock": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_ruinTick": {
+              "after": 0.2916666666666739,
+              "before": 0.2758333333333406
+            },
+            "_tickAcc": {
+              "after": 0.49999999999984146,
+              "before": 0.5499999999998417
+            },
+            "_waveTimeAcc": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_x1Clock": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "hitStopT": {
+              "after": 0.07,
+              "before": 0
+            }
+          }
+        }
+      ],
+      "starts": [
+        24,
+        315,
+        606
+      ],
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/H02/muted": {
+      "actor": "H02",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 9
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 61
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 114
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 167
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 219
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 272
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 325
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 377
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 430
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 483
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 535
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 588
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 640
+        },
+        {
+          "basic": true,
+          "n": 35,
+          "tick": 693
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 19,
+      "seed": 911,
+      "skill": "blood_rampage",
+      "stalls": {},
+      "starts": {},
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/H04/active": {
+      "actor": "H04",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.669166666666554,
+      "hits": [
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 9
+        },
+        {
+          "basic": false,
+          "n": 81,
+          "tick": 96
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 127
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 170
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 213
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 256
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 309
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 361
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 414
+        },
+        {
+          "basic": false,
+          "n": 81,
+          "tick": 502
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 533
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 576
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 619
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 662
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 19,
+      "seed": 911,
+      "skill": "frenzied_assault",
+      "stalls": [
+        {
+          "clock": 2.2325,
+          "first": 97,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 142,
+                "before": 141
+              },
+              "hitStopT": {
+                "after": 0.043333333333333335,
+                "before": 0.06
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 143,
+                "before": 142
+              },
+              "hitStopT": {
+                "after": 0.02666666666666667,
+                "before": 0.043333333333333335
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 144,
+                "before": 143
+              },
+              "hitStopT": {
+                "after": 0.010000000000000002,
+                "before": 0.02666666666666667
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 145,
+                "before": 144
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.010000000000000002
+              }
+            }
+          ],
+          "last": 100,
+          "trigger": {
+            "_battleClock": {
+              "after": 2.2325,
+              "before": 2.216666666666667
+            },
+            "_cursedMushroomClock": {
+              "after": 2.2325,
+              "before": 2.216666666666667
+            },
+            "_detourFrame": {
+              "after": 141,
+              "before": 140
+            },
+            "_dreamboundFleshTime": {
+              "after": 2.2325,
+              "before": 2.216666666666667
+            },
+            "_geoEpoch": {
+              "after": 141,
+              "before": 140
+            },
+            "_ricochetClock": {
+              "after": 2.2325,
+              "before": 2.216666666666667
+            },
+            "_ruinTick": {
+              "after": 0.2325000000000015,
+              "before": 0.21666666666666817
+            },
+            "_tickAcc": {
+              "after": 0.9499999999999658,
+              "before": 0.9999999999999659
+            },
+            "_waveTimeAcc": {
+              "after": 2.2325,
+              "before": 2.216666666666667
+            },
+            "_x1Clock": {
+              "after": 2.2325,
+              "before": 2.216666666666667
+            },
+            "hitStopT": {
+              "after": 0.06
+            }
+          }
+        },
+        {
+          "clock": 8.597499999999924,
+          "first": 503,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 548,
+                "before": 547
+              },
+              "hitStopT": {
+                "after": 0.043333333333333335,
+                "before": 0.06
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 549,
+                "before": 548
+              },
+              "hitStopT": {
+                "after": 0.02666666666666667,
+                "before": 0.043333333333333335
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 550,
+                "before": 549
+              },
+              "hitStopT": {
+                "after": 0.010000000000000002,
+                "before": 0.02666666666666667
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 551,
+                "before": 550
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.010000000000000002
+              }
+            }
+          ],
+          "last": 506,
+          "trigger": {
+            "_battleClock": {
+              "after": 8.597499999999924,
+              "before": 8.58166666666659
+            },
+            "_cursedMushroomClock": {
+              "after": 8.597499999999924,
+              "before": 8.58166666666659
+            },
+            "_detourFrame": {
+              "after": 543,
+              "before": 542
+            },
+            "_dreamboundFleshTime": {
+              "after": 8.597499999999924,
+              "before": 8.58166666666659
+            },
+            "_geoEpoch": {
+              "after": 547,
+              "before": 546
+            },
+            "_ricochetClock": {
+              "after": 8.597499999999924,
+              "before": 8.58166666666659
+            },
+            "_ruinTick": {
+              "after": 0.5975000000000057,
+              "before": 0.5816666666666723
+            },
+            "_tickAcc": {
+              "after": 0.8499999999998678,
+              "before": 0.899999999999868
+            },
+            "_waveTimeAcc": {
+              "after": 8.597499999999924,
+              "before": 8.58166666666659
+            },
+            "_x1Clock": {
+              "after": 8.597499999999924,
+              "before": 8.58166666666659
+            },
+            "hitStopT": {
+              "after": 0.06,
+              "before": 0
+            }
+          }
+        }
+      ],
+      "starts": [
+        54,
+        460
+      ],
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/H04/muted": {
+      "actor": "H04",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 9
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 61
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 114
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 167
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 219
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 272
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 325
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 377
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 430
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 483
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 535
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 588
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 640
+        },
+        {
+          "basic": true,
+          "n": 45,
+          "tick": 693
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 19,
+      "seed": 911,
+      "skill": "frenzied_assault",
+      "stalls": {},
+      "starts": {},
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/M09/active": {
+      "actor": "M09",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 12
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 64
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 117
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 170
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 222
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 275
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 328
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 380
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 433
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 485
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 538
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 591
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 643
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 696
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 19,
+      "seed": 911,
+      "skill": "prophetic_mirror",
+      "stalls": {},
+      "starts": {},
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/M09/muted": {
+      "actor": "M09",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 12
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 64
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 117
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 170
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 222
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 275
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 328
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 380
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 433
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 485
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 538
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 591
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 643
+        },
+        {
+          "basic": true,
+          "n": 67,
+          "tick": 696
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 16,
+      "seed": 911,
+      "skill": "prophetic_mirror",
+      "stalls": {},
+      "starts": {},
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/W09/active": {
+      "actor": "W09",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 6
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 30
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 54
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 78
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 103
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 127
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 151
+        },
+        {
+          "basic": false,
+          "n": 130,
+          "tick": 179
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 212
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 236
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 261
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 285
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 309
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 333
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 357
+        },
+        {
+          "basic": false,
+          "n": 130,
+          "tick": 385
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 418
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 443
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 467
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 491
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 515
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 540
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 564
+        },
+        {
+          "basic": false,
+          "n": 130,
+          "tick": 592
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 625
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 649
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 673
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 697
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 18,
+      "seed": 911,
+      "skill": "flash_barrage",
+      "stalls": {},
+      "starts": [
+        152,
+        358,
+        565
+      ],
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/W09/muted": {
+      "actor": "W09",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 6
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 30
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 54
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 78
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 103
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 127
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 151
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 175
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 200
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 224
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 248
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 272
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 296
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 321
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 345
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 369
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 393
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 417
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 442
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 466
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 490
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 514
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 538
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 563
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 587
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 611
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 635
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 660
+        },
+        {
+          "basic": true,
+          "n": 43,
+          "tick": 684
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 18,
+      "seed": 911,
+      "skill": "flash_barrage",
+      "stalls": {},
+      "starts": {},
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/axe/active": {
+      "actor": "axe",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.558333333333222,
+      "hits": [
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 12
+        },
+        {
+          "basic": false,
+          "n": 46,
+          "tick": 33
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 72
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 124
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 177
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 229
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 282
+        },
+        {
+          "basic": false,
+          "n": 46,
+          "tick": 324
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 363
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 416
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 468
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 521
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 573
+        },
+        {
+          "basic": false,
+          "n": 46,
+          "tick": 615
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 654
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 23,
+      "seed": 911,
+      "skill": "blood_price",
+      "stalls": [
+        {
+          "clock": 1.2350000000000012,
+          "first": 34,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 79,
+                "before": 78
+              },
+              "hitStopT": {
+                "after": 0.053333333333333344,
+                "before": 0.07
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 80,
+                "before": 79
+              },
+              "hitStopT": {
+                "after": 0.03666666666666668,
+                "before": 0.053333333333333344
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 81,
+                "before": 80
+              },
+              "hitStopT": {
+                "after": 0.020000000000000014,
+                "before": 0.03666666666666668
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 82,
+                "before": 81
+              },
+              "hitStopT": {
+                "after": 0.003333333333333348,
+                "before": 0.020000000000000014
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 83,
+                "before": 82
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.003333333333333348
+              }
+            }
+          ],
+          "last": 38,
+          "trigger": {
+            "_battleClock": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_cursedMushroomClock": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_detourFrame": {
+              "after": 78,
+              "before": 77
+            },
+            "_dreamboundFleshTime": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_geoEpoch": {
+              "after": 78,
+              "before": 77
+            },
+            "_ricochetClock": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_ruinTick": {
+              "after": 0.2350000000000008,
+              "before": 0.21916666666666745
+            },
+            "_tickAcc": {
+              "after": 0.09999999999998099,
+              "before": 0.14999999999998126
+            },
+            "_waveTimeAcc": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "_x1Clock": {
+              "after": 1.2350000000000012,
+              "before": 1.2191666666666678
+            },
+            "hitStopT": {
+              "after": 0.07
+            }
+          }
+        },
+        {
+          "clock": 5.763333333333291,
+          "first": 325,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 370,
+                "before": 369
+              },
+              "hitStopT": {
+                "after": 0.053333333333333344,
+                "before": 0.07
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 371,
+                "before": 370
+              },
+              "hitStopT": {
+                "after": 0.03666666666666668,
+                "before": 0.053333333333333344
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 372,
+                "before": 371
+              },
+              "hitStopT": {
+                "after": 0.020000000000000014,
+                "before": 0.03666666666666668
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 373,
+                "before": 372
+              },
+              "hitStopT": {
+                "after": 0.003333333333333348,
+                "before": 0.020000000000000014
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 374,
+                "before": 373
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.003333333333333348
+              }
+            }
+          ],
+          "last": 329,
+          "trigger": {
+            "_battleClock": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_cursedMushroomClock": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_detourFrame": {
+              "after": 364,
+              "before": 363
+            },
+            "_dreamboundFleshTime": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_geoEpoch": {
+              "after": 369,
+              "before": 368
+            },
+            "_ricochetClock": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_ruinTick": {
+              "after": 0.7633333333333372,
+              "before": 0.7475000000000038
+            },
+            "_tickAcc": {
+              "after": 0.7999999999999114,
+              "before": 0.8499999999999117
+            },
+            "_waveTimeAcc": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "_x1Clock": {
+              "after": 5.763333333333291,
+              "before": 5.747499999999958
+            },
+            "hitStopT": {
+              "after": 0.07,
+              "before": 0
+            }
+          }
+        },
+        {
+          "clock": 10.29166666666657,
+          "first": 616,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 661,
+                "before": 660
+              },
+              "hitStopT": {
+                "after": 0.053333333333333344,
+                "before": 0.07
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 662,
+                "before": 661
+              },
+              "hitStopT": {
+                "after": 0.03666666666666668,
+                "before": 0.053333333333333344
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 663,
+                "before": 662
+              },
+              "hitStopT": {
+                "after": 0.020000000000000014,
+                "before": 0.03666666666666668
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 664,
+                "before": 663
+              },
+              "hitStopT": {
+                "after": 0.003333333333333348,
+                "before": 0.020000000000000014
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 665,
+                "before": 664
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.003333333333333348
+              }
+            }
+          ],
+          "last": 620,
+          "trigger": {
+            "_battleClock": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_cursedMushroomClock": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_detourFrame": {
+              "after": 650,
+              "before": 649
+            },
+            "_dreamboundFleshTime": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_geoEpoch": {
+              "after": 660,
+              "before": 659
+            },
+            "_ricochetClock": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_ruinTick": {
+              "after": 0.2916666666666739,
+              "before": 0.2758333333333406
+            },
+            "_tickAcc": {
+              "after": 0.49999999999984146,
+              "before": 0.5499999999998417
+            },
+            "_waveTimeAcc": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "_x1Clock": {
+              "after": 10.29166666666657,
+              "before": 10.275833333333237
+            },
+            "hitStopT": {
+              "after": 0.07,
+              "before": 0
+            }
+          }
+        }
+      ],
+      "starts": [
+        24,
+        315,
+        606
+      ],
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/axe/muted": {
+      "actor": "axe",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 12
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 64
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 117
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 170
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 222
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 275
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 328
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 380
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 433
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 486
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 538
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 591
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 643
+        },
+        {
+          "basic": true,
+          "n": 23,
+          "tick": 696
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 26,
+      "seed": 911,
+      "skill": "blood_price",
+      "stalls": {},
+      "starts": {},
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/paladin/active": {
+      "actor": "paladin",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.669166666666554,
+      "hits": [
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 10
+        },
+        {
+          "basic": false,
+          "n": 65,
+          "tick": 57
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 121
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 179
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 237
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 295
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 353
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 411
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 469
+        },
+        {
+          "basic": false,
+          "n": 65,
+          "tick": 524
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 588
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 646
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 23,
+      "seed": 911,
+      "skill": "condemning_strike",
+      "stalls": [
+        {
+          "clock": 1.615000000000002,
+          "first": 58,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 103,
+                "before": 102
+              },
+              "hitStopT": {
+                "after": 0.04833333333333334,
+                "before": 0.065
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 104,
+                "before": 103
+              },
+              "hitStopT": {
+                "after": 0.031666666666666676,
+                "before": 0.04833333333333334
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 105,
+                "before": 104
+              },
+              "hitStopT": {
+                "after": 0.01500000000000001,
+                "before": 0.031666666666666676
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 106,
+                "before": 105
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.01500000000000001
+              }
+            }
+          ],
+          "last": 61,
+          "trigger": {
+            "_battleClock": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_cursedMushroomClock": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_detourFrame": {
+              "after": 102,
+              "before": 101
+            },
+            "_dreamboundFleshTime": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_geoEpoch": {
+              "after": 102,
+              "before": 101
+            },
+            "_ricochetClock": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_ruinTick": {
+              "after": 0.6150000000000007,
+              "before": 0.5991666666666673
+            },
+            "_tickAcc": {
+              "after": 0.8999999999999755,
+              "before": 0.9499999999999755
+            },
+            "_waveTimeAcc": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "_x1Clock": {
+              "after": 1.615000000000002,
+              "before": 1.5991666666666686
+            },
+            "hitStopT": {
+              "after": 0.065
+            }
+          }
+        },
+        {
+          "clock": 8.945833333333253,
+          "first": 525,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 570,
+                "before": 569
+              },
+              "hitStopT": {
+                "after": 0.04833333333333334,
+                "before": 0.065
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 571,
+                "before": 570
+              },
+              "hitStopT": {
+                "after": 0.031666666666666676,
+                "before": 0.04833333333333334
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 572,
+                "before": 571
+              },
+              "hitStopT": {
+                "after": 0.01500000000000001,
+                "before": 0.031666666666666676
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 573,
+                "before": 572
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.01500000000000001
+              }
+            }
+          ],
+          "last": 528,
+          "trigger": {
+            "_battleClock": {
+              "after": 8.945833333333253,
+              "before": 8.92999999999992
+            },
+            "_cursedMushroomClock": {
+              "after": 8.945833333333253,
+              "before": 8.92999999999992
+            },
+            "_detourFrame": {
+              "after": 565,
+              "before": 564
+            },
+            "_dreamboundFleshTime": {
+              "after": 8.945833333333253,
+              "before": 8.92999999999992
+            },
+            "_geoEpoch": {
+              "after": 569,
+              "before": 568
+            },
+            "_ricochetClock": {
+              "after": 8.945833333333253,
+              "before": 8.92999999999992
+            },
+            "_ruinTick": {
+              "after": 0.9458333333333397,
+              "before": 0.9300000000000064
+            },
+            "_tickAcc": {
+              "after": 0.7499999999998623,
+              "before": 0.7999999999998626
+            },
+            "_waveTimeAcc": {
+              "after": 8.945833333333253,
+              "before": 8.92999999999992
+            },
+            "_x1Clock": {
+              "after": 8.945833333333253,
+              "before": 8.92999999999992
+            },
+            "hitStopT": {
+              "after": 0.065,
+              "before": 0
+            }
+          }
+        }
+      ],
+      "starts": [
+        24,
+        491
+      ],
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/paladin/muted": {
+      "actor": "paladin",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 10
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 68
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 126
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 184
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 241
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 299
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 357
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 415
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 473
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 531
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 589
+        },
+        {
+          "basic": true,
+          "n": 36,
+          "tick": 647
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 26,
+      "seed": 911,
+      "skill": "condemning_strike",
+      "stalls": {},
+      "starts": {},
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/savage/active": {
+      "actor": "savage",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.669166666666554,
+      "hits": [
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 12
+        },
+        {
+          "basic": false,
+          "n": 48,
+          "tick": 99
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 134
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 188
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 243
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 298
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 353
+        },
+        {
+          "basic": false,
+          "n": 48,
+          "tick": 439
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 474
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 528
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 583
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 638
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 692
+        }
+      ],
+      "muted": false,
+      "other": {},
+      "randomCalls": 26,
+      "seed": 911,
+      "skill": "assault_strike",
+      "stalls": [
+        {
+          "clock": 2.2799999999999994,
+          "first": 100,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 145,
+                "before": 144
+              },
+              "hitStopT": {
+                "after": 0.043333333333333335,
+                "before": 0.06
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 146,
+                "before": 145
+              },
+              "hitStopT": {
+                "after": 0.02666666666666667,
+                "before": 0.043333333333333335
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 147,
+                "before": 146
+              },
+              "hitStopT": {
+                "after": 0.010000000000000002,
+                "before": 0.02666666666666667
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 148,
+                "before": 147
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.010000000000000002
+              }
+            }
+          ],
+          "last": 103,
+          "trigger": {
+            "_battleClock": {
+              "after": 2.2799999999999994,
+              "before": 2.264166666666666
+            },
+            "_cursedMushroomClock": {
+              "after": 2.2799999999999994,
+              "before": 2.264166666666666
+            },
+            "_detourFrame": {
+              "after": 144,
+              "before": 143
+            },
+            "_dreamboundFleshTime": {
+              "after": 2.2799999999999994,
+              "before": 2.264166666666666
+            },
+            "_geoEpoch": {
+              "after": 144,
+              "before": 143
+            },
+            "_ricochetClock": {
+              "after": 2.2799999999999994,
+              "before": 2.264166666666666
+            },
+            "_ruinTick": {
+              "after": 0.28000000000000147,
+              "before": 0.26416666666666816
+            },
+            "_tickAcc": {
+              "after": 0.7999999999999652,
+              "before": 0.8499999999999654
+            },
+            "_waveTimeAcc": {
+              "after": 2.2799999999999994,
+              "before": 2.264166666666666
+            },
+            "_x1Clock": {
+              "after": 2.2799999999999994,
+              "before": 2.264166666666666
+            },
+            "hitStopT": {
+              "after": 0.06
+            }
+          }
+        },
+        {
+          "clock": 7.599999999999936,
+          "first": 440,
+          "frames": [
+            {
+              "_geoEpoch": {
+                "after": 485,
+                "before": 484
+              },
+              "hitStopT": {
+                "after": 0.043333333333333335,
+                "before": 0.06
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 486,
+                "before": 485
+              },
+              "hitStopT": {
+                "after": 0.02666666666666667,
+                "before": 0.043333333333333335
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 487,
+                "before": 486
+              },
+              "hitStopT": {
+                "after": 0.010000000000000002,
+                "before": 0.02666666666666667
+              }
+            },
+            {
+              "_geoEpoch": {
+                "after": 488,
+                "before": 487
+              },
+              "hitStopT": {
+                "after": 0,
+                "before": 0.010000000000000002
+              }
+            }
+          ],
+          "last": 443,
+          "trigger": {
+            "_battleClock": {
+              "after": 7.599999999999936,
+              "before": 7.5841666666666026
+            },
+            "_cursedMushroomClock": {
+              "after": 7.599999999999936,
+              "before": 7.5841666666666026
+            },
+            "_detourFrame": {
+              "after": 480,
+              "before": 479
+            },
+            "_dreamboundFleshTime": {
+              "after": 7.599999999999936,
+              "before": 7.5841666666666026
+            },
+            "_geoEpoch": {
+              "after": 484,
+              "before": 483
+            },
+            "_ricochetClock": {
+              "after": 7.599999999999936,
+              "before": 7.5841666666666026
+            },
+            "_ruinTick": {
+              "after": 0.600000000000005,
+              "before": 0.5841666666666716
+            },
+            "_tickAcc": {
+              "after": 0.9999999999998829,
+              "before": 0.04999999999988303
+            },
+            "_waveTimeAcc": {
+              "after": 7.599999999999936,
+              "before": 7.5841666666666026
+            },
+            "_x1Clock": {
+              "after": 7.599999999999936,
+              "before": 7.5841666666666026
+            },
+            "hitStopT": {
+              "after": 0.06,
+              "before": 0
+            }
+          }
+        }
+      ],
+      "starts": [
+        57,
+        397
+      ],
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    },
+    "1000/savage/muted": {
+      "actor": "savage",
+      "actorHP": 1e+22,
+      "entry": 0.7125000000000001,
+      "exit": 11.795833333333219,
+      "hits": [
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 12
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 67
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 121
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 176
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 231
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 286
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 340
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 395
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 450
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 504
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 559
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 614
+        },
+        {
+          "basic": true,
+          "n": 30,
+          "tick": 669
+        }
+      ],
+      "muted": true,
+      "other": {},
+      "randomCalls": 29,
+      "seed": 911,
+      "skill": "assault_strike",
+      "stalls": {},
+      "starts": {},
+      "target": "Orc Arch Shaman",
+      "ticks": 700,
+      "wave": 1000
+    }
+  }
+}

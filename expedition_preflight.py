@@ -84,6 +84,9 @@ def check(stage, library):
     elif files["study"] == "pauses":
         from pauses import config
         count = config(files)
+    elif files["study"] == "pulses":
+        from pulses import config
+        count = config(files)
     elif files["study"] == "synergy":
         from synergy import config
         count = config(files)

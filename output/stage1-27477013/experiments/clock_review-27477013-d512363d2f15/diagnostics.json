@@ -1,0 +1,1527 @@
+{
+  "schema": 1,
+  "study": "clock_review",
+  "build": "27477013",
+  "revision": "03eaafdafcfcf8b1b3aee0a5ef1260dff28ff5e4",
+  "game": {
+    "catalog_sha256": "6ac4382ac33f881740691198b2051957cbd7743fa4e917ac199bc7534bbd465a",
+    "hotfix": 0,
+    "love": "11.5",
+    "luajit": "LuaJIT 2.1.1700008891",
+    "schema": 2,
+    "stage": 1,
+    "version": "1.0.5"
+  },
+  "program": "4530fe63f8adb73c282e846d20df9a18ce52b10728bb9891718ecf93ac6e3aa2",
+  "stream": "d512363d2f15aab188d79daeabbf3212a03c185f7510119c20dc9c0bb6f3fc1d",
+  "admission_discrepancies": [
+    {
+      "run": 3,
+      "wave": 80,
+      "expired": 1195,
+      "kind": "Grimwolf Orc",
+      "recorded": [
+        85,
+        189,
+        195,
+        202,
+        203,
+        205,
+        567,
+        1001,
+        1195,
+        1271,
+        1336
+      ],
+      "expected": [
+        85,
+        189,
+        195,
+        202,
+        203,
+        205,
+        567,
+        1001,
+        1271,
+        1336,
+        1383
+      ]
+    },
+    {
+      "run": 7,
+      "wave": 100,
+      "expired": 1231,
+      "kind": "Orc Arch Shaman",
+      "recorded": [
+        125,
+        208,
+        214,
+        221,
+        232,
+        241,
+        259,
+        1138,
+        1209,
+        1231,
+        1430
+      ],
+      "expected": [
+        125,
+        208,
+        214,
+        221,
+        232,
+        241,
+        259,
+        1138,
+        1209,
+        1430,
+        1452
+      ]
+    },
+    {
+      "run": 7,
+      "wave": 110,
+      "expired": 1453,
+      "kind": "Orc Arch Shaman",
+      "recorded": [
+        125,
+        208,
+        214,
+        221,
+        232,
+        241,
+        259,
+        1453,
+        1579,
+        1603,
+        1646
+      ],
+      "expected": [
+        125,
+        208,
+        214,
+        221,
+        232,
+        241,
+        259,
+        1579,
+        1603,
+        1646,
+        1647
+      ]
+    },
+    {
+      "run": 10,
+      "wave": 70,
+      "expired": 831,
+      "kind": "Orc Arch Shaman",
+      "recorded": [
+        55,
+        114,
+        172,
+        179,
+        193,
+        194,
+        244,
+        773,
+        810,
+        831
+      ],
+      "expected": [
+        55,
+        114,
+        172,
+        179,
+        193,
+        194,
+        244,
+        773,
+        810,
+        1007
+      ]
+    }
+  ],
+  "rejected_checks": [
+    {
+      "suite": "roster",
+      "at": "3/W80/bodies",
+      "actual": 11,
+      "expected": 12
+    },
+    {
+      "suite": "roster",
+      "at": "3/W80/actor10/follower",
+      "actual": null,
+      "expected": true
+    },
+    {
+      "suite": "payments",
+      "at": "3/W80/entry/count",
+      "actual": 11,
+      "expected": 12
+    },
+    {
+      "suite": "roster",
+      "at": "7/W100/bodies",
+      "actual": 11,
+      "expected": 12
+    },
+    {
+      "suite": "roster",
+      "at": "7/W100/actor10/follower",
+      "actual": null,
+      "expected": true
+    },
+    {
+      "suite": "payments",
+      "at": "7/W100/entry/count",
+      "actual": 11,
+      "expected": 12
+    },
+    {
+      "suite": "roster",
+      "at": "7/W110/bodies",
+      "actual": 11,
+      "expected": 12
+    },
+    {
+      "suite": "roster",
+      "at": "7/W110/actor10/follower",
+      "actual": null,
+      "expected": true
+    },
+    {
+      "suite": "payments",
+      "at": "7/W110/entry/count",
+      "actual": 11,
+      "expected": 12
+    },
+    {
+      "suite": "roster",
+      "at": "10/W70/bodies",
+      "actual": 10,
+      "expected": 11
+    },
+    {
+      "suite": "roster",
+      "at": "10/W70/actor9/follower",
+      "actual": null,
+      "expected": true
+    },
+    {
+      "suite": "payments",
+      "at": "10/W70/entry/count",
+      "actual": 10,
+      "expected": 11
+    }
+  ],
+  "eligible_for_clear": false,
+  "rejected_panel": "vanguard:3109:151,vanguard:3221:151,vanguard:3343:151,vanguard:3467:151,vanguard:3581:151,vanguard:3709:151,vanguard:3833:151,vanguard:3967:151,vanguard:4079:151,vanguard:4201:151",
+  "violations": [
+    {
+      "run": 1,
+      "wave": 5,
+      "ticks": 698,
+      "duration": 10.972499999999895,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 1,
+      "wave": 6,
+      "ticks": 730,
+      "duration": 11.39999999999989,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 1,
+      "wave": 7,
+      "ticks": 494,
+      "duration": 7.742499999999934,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 1,
+      "wave": 8,
+      "ticks": 594,
+      "duration": 9.325833333333248,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 1,
+      "wave": 9,
+      "ticks": 502,
+      "duration": 7.869166666666599,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 1,
+      "wave": 10,
+      "ticks": 714,
+      "duration": 11.14666666666656,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 1,
+      "wave": 11,
+      "ticks": 536,
+      "duration": 8.32833333333326,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 1,
+      "wave": 12,
+      "ticks": 565,
+      "duration": 8.787499999999921,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 1,
+      "wave": 13,
+      "ticks": 478,
+      "duration": 7.409999999999938,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 1,
+      "wave": 14,
+      "ticks": 555,
+      "duration": 8.62916666666659,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 1,
+      "wave": 15,
+      "ticks": 593,
+      "duration": 9.23083333333325,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 1,
+      "wave": 16,
+      "ticks": 521,
+      "duration": 8.090833333333263,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 1,
+      "wave": 17,
+      "ticks": 439,
+      "duration": 6.792499999999945,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 1,
+      "wave": 18,
+      "ticks": 489,
+      "duration": 7.5841666666666026,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 1,
+      "wave": 19,
+      "ticks": 463,
+      "duration": 7.172499999999941,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 1,
+      "wave": 20,
+      "ticks": 715,
+      "duration": 11.162499999999893,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 1,
+      "wave": 21,
+      "ticks": 431,
+      "duration": 6.744999999999946,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 2,
+      "wave": 15,
+      "ticks": 797,
+      "duration": 12.46083333333321,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 2,
+      "wave": 16,
+      "ticks": 706,
+      "duration": 11.019999999999895,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 2,
+      "wave": 17,
+      "ticks": 722,
+      "duration": 11.273333333333225,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 2,
+      "wave": 18,
+      "ticks": 745,
+      "duration": 11.716666666666553,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 2,
+      "wave": 19,
+      "ticks": 809,
+      "duration": 12.729999999999874,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 2,
+      "wave": 20,
+      "ticks": 1245,
+      "duration": 19.474999999999795,
+      "difference_in_updates": -15.0
+    },
+    {
+      "run": 2,
+      "wave": 21,
+      "ticks": 686,
+      "duration": 10.782499999999898,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 2,
+      "wave": 22,
+      "ticks": 784,
+      "duration": 12.25499999999988,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 2,
+      "wave": 23,
+      "ticks": 763,
+      "duration": 12.00166666666655,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 2,
+      "wave": 24,
+      "ticks": 777,
+      "duration": 12.144166666666548,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 2,
+      "wave": 25,
+      "ticks": 967,
+      "duration": 15.231666666666511,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 2,
+      "wave": 26,
+      "ticks": 917,
+      "duration": 14.281666666666522,
+      "difference_in_updates": -15.0
+    },
+    {
+      "run": 2,
+      "wave": 27,
+      "ticks": 1022,
+      "duration": 16.102499999999836,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 2,
+      "wave": 28,
+      "ticks": 1165,
+      "duration": 18.208333333333144,
+      "difference_in_updates": -15.0
+    },
+    {
+      "run": 2,
+      "wave": 29,
+      "ticks": 1202,
+      "duration": 18.79416666666647,
+      "difference_in_updates": -15.0
+    },
+    {
+      "run": 2,
+      "wave": 30,
+      "ticks": 1402,
+      "duration": 21.881666666666433,
+      "difference_in_updates": -20.0
+    },
+    {
+      "run": 2,
+      "wave": 31,
+      "ticks": 744,
+      "duration": 11.621666666666554,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 2,
+      "wave": 32,
+      "ticks": 755,
+      "duration": 11.795833333333219,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 2,
+      "wave": 33,
+      "ticks": 1101,
+      "duration": 17.194999999999823,
+      "difference_in_updates": -15.0
+    },
+    {
+      "run": 2,
+      "wave": 34,
+      "ticks": 1159,
+      "duration": 18.113333333333145,
+      "difference_in_updates": -15.0
+    },
+    {
+      "run": 3,
+      "wave": 5,
+      "ticks": 592,
+      "duration": 9.309999999999915,
+      "difference_in_updates": -4.0
+    },
+    {
+      "run": 5,
+      "wave": 3,
+      "ticks": 374,
+      "duration": 5.842499999999957,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 5,
+      "wave": 5,
+      "ticks": 556,
+      "duration": 8.724166666666589,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 5,
+      "wave": 6,
+      "ticks": 564,
+      "duration": 8.850833333333254,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 5,
+      "wave": 7,
+      "ticks": 549,
+      "duration": 8.613333333333257,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 5,
+      "wave": 8,
+      "ticks": 511,
+      "duration": 8.011666666666597,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 5,
+      "wave": 9,
+      "ticks": 471,
+      "duration": 7.378333333333272,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 5,
+      "wave": 10,
+      "ticks": 649,
+      "duration": 10.117499999999906,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 5,
+      "wave": 11,
+      "ticks": 465,
+      "duration": 7.283333333333273,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 5,
+      "wave": 12,
+      "ticks": 483,
+      "duration": 7.409999999999938,
+      "difference_in_updates": -15.0
+    },
+    {
+      "run": 5,
+      "wave": 13,
+      "ticks": 515,
+      "duration": 7.916666666666599,
+      "difference_in_updates": -15.0
+    },
+    {
+      "run": 5,
+      "wave": 14,
+      "ticks": 450,
+      "duration": 6.96666666666661,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 5,
+      "wave": 15,
+      "ticks": 573,
+      "duration": 8.834999999999921,
+      "difference_in_updates": -15.0
+    },
+    {
+      "run": 5,
+      "wave": 16,
+      "ticks": 480,
+      "duration": 7.441666666666604,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 5,
+      "wave": 17,
+      "ticks": 562,
+      "duration": 8.819166666666588,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 5,
+      "wave": 18,
+      "ticks": 388,
+      "duration": 5.984999999999955,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 5,
+      "wave": 19,
+      "ticks": 420,
+      "duration": 6.491666666666616,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 5,
+      "wave": 20,
+      "ticks": 751,
+      "duration": 11.811666666666552,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 6,
+      "wave": 5,
+      "ticks": 618,
+      "duration": 9.626666666666578,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 6,
+      "wave": 6,
+      "ticks": 500,
+      "duration": 7.758333333333267,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 6,
+      "wave": 7,
+      "ticks": 512,
+      "duration": 7.948333333333265,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 6,
+      "wave": 8,
+      "ticks": 477,
+      "duration": 7.394166666666605,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 6,
+      "wave": 9,
+      "ticks": 561,
+      "duration": 8.724166666666589,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 6,
+      "wave": 10,
+      "ticks": 651,
+      "duration": 10.069999999999906,
+      "difference_in_updates": -15.0
+    },
+    {
+      "run": 6,
+      "wave": 11,
+      "ticks": 534,
+      "duration": 8.296666666666594,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 6,
+      "wave": 12,
+      "ticks": 497,
+      "duration": 7.710833333333268,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 6,
+      "wave": 13,
+      "ticks": 504,
+      "duration": 7.8216666666666,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 6,
+      "wave": 14,
+      "ticks": 511,
+      "duration": 7.932499999999932,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 6,
+      "wave": 15,
+      "ticks": 562,
+      "duration": 8.739999999999922,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 6,
+      "wave": 16,
+      "ticks": 526,
+      "duration": 8.169999999999929,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 6,
+      "wave": 17,
+      "ticks": 550,
+      "duration": 8.62916666666659,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 6,
+      "wave": 18,
+      "ticks": 475,
+      "duration": 7.441666666666604,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 6,
+      "wave": 19,
+      "ticks": 544,
+      "duration": 8.534166666666591,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 6,
+      "wave": 20,
+      "ticks": 748,
+      "duration": 11.684999999999887,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 6,
+      "wave": 21,
+      "ticks": 454,
+      "duration": 7.109166666666608,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 6,
+      "wave": 22,
+      "ticks": 451,
+      "duration": 7.061666666666609,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 6,
+      "wave": 23,
+      "ticks": 502,
+      "duration": 7.869166666666599,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 7,
+      "wave": 4,
+      "ticks": 353,
+      "duration": 5.509999999999961,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 7,
+      "wave": 5,
+      "ticks": 567,
+      "duration": 8.898333333333253,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 7,
+      "wave": 6,
+      "ticks": 487,
+      "duration": 7.631666666666602,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 7,
+      "wave": 7,
+      "ticks": 561,
+      "duration": 8.803333333333255,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 7,
+      "wave": 8,
+      "ticks": 560,
+      "duration": 8.787499999999921,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 7,
+      "wave": 9,
+      "ticks": 602,
+      "duration": 9.452499999999914,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 7,
+      "wave": 10,
+      "ticks": 803,
+      "duration": 12.55583333333321,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 7,
+      "wave": 11,
+      "ticks": 619,
+      "duration": 9.721666666666577,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 7,
+      "wave": 12,
+      "ticks": 677,
+      "duration": 10.560833333333234,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 7,
+      "wave": 13,
+      "ticks": 717,
+      "duration": 11.19416666666656,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 7,
+      "wave": 14,
+      "ticks": 670,
+      "duration": 10.529166666666567,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 7,
+      "wave": 15,
+      "ticks": 824,
+      "duration": 12.888333333333206,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 7,
+      "wave": 16,
+      "ticks": 606,
+      "duration": 9.452499999999914,
+      "difference_in_updates": -9.0
+    },
+    {
+      "run": 7,
+      "wave": 17,
+      "ticks": 591,
+      "duration": 9.214999999999916,
+      "difference_in_updates": -9.0
+    },
+    {
+      "run": 7,
+      "wave": 18,
+      "ticks": 637,
+      "duration": 10.006666666666574,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 7,
+      "wave": 19,
+      "ticks": 567,
+      "duration": 8.898333333333253,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 7,
+      "wave": 20,
+      "ticks": 920,
+      "duration": 14.281666666666522,
+      "difference_in_updates": -18.0
+    },
+    {
+      "run": 7,
+      "wave": 21,
+      "ticks": 513,
+      "duration": 8.043333333333264,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 7,
+      "wave": 22,
+      "ticks": 583,
+      "duration": 9.088333333333251,
+      "difference_in_updates": -9.0
+    },
+    {
+      "run": 7,
+      "wave": 23,
+      "ticks": 656,
+      "duration": 10.24416666666657,
+      "difference_in_updates": -9.0
+    },
+    {
+      "run": 7,
+      "wave": 24,
+      "ticks": 578,
+      "duration": 9.072499999999918,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 7,
+      "wave": 25,
+      "ticks": 693,
+      "duration": 10.814166666666564,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 10,
+      "wave": 4,
+      "ticks": 380,
+      "duration": 5.937499999999956,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 10,
+      "wave": 5,
+      "ticks": 547,
+      "duration": 8.58166666666659,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 10,
+      "wave": 6,
+      "ticks": 407,
+      "duration": 6.3649999999999505,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 10,
+      "wave": 7,
+      "ticks": 574,
+      "duration": 9.009166666666585,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 10,
+      "wave": 8,
+      "ticks": 561,
+      "duration": 8.803333333333255,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 10,
+      "wave": 9,
+      "ticks": 566,
+      "duration": 8.88249999999992,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 10,
+      "wave": 10,
+      "ticks": 772,
+      "duration": 12.064999999999882,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 10,
+      "wave": 11,
+      "ticks": 597,
+      "duration": 9.373333333333248,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 10,
+      "wave": 12,
+      "ticks": 605,
+      "duration": 9.499999999999913,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 10,
+      "wave": 13,
+      "ticks": 587,
+      "duration": 9.214999999999916,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 10,
+      "wave": 14,
+      "ticks": 529,
+      "duration": 8.296666666666594,
+      "difference_in_updates": -5.0
+    },
+    {
+      "run": 10,
+      "wave": 15,
+      "ticks": 633,
+      "duration": 9.864166666666575,
+      "difference_in_updates": -10.0
+    },
+    {
+      "run": 10,
+      "wave": 17,
+      "ticks": 457,
+      "duration": 7.156666666666608,
+      "difference_in_updates": -5.0
+    }
+  ],
+  "outcomes": [
+    {
+      "attempt": "clock_review-27477013-d512363d2f15/1",
+      "policy": "vanguard",
+      "label": 3109,
+      "goal": 151,
+      "through": 151,
+      "perfect_151": true,
+      "first_problem": null,
+      "seraph": 23,
+      "first_D_order": 56,
+      "overlord": 72,
+      "first_recruit": 72,
+      "four_archers_with_earthquake": 55,
+      "four_archers_with_both": 55,
+      "end_dual_archers": 5,
+      "end_followers": 4,
+      "wait_for_earthquake": 25,
+      "longest_wait": 25,
+      "switches_before_recruit": 3,
+      "stun_spent": 6,
+      "stun_to_archer": 4,
+      "stun_new_archer": 4,
+      "stun_to_seraph": 0,
+      "stun_capped": 0,
+      "status": "horizon",
+      "waves": 151,
+      "hp": 7,
+      "decision": null,
+      "checks": 136163
+    },
+    {
+      "attempt": "clock_review-27477013-d512363d2f15/2",
+      "policy": "vanguard",
+      "label": 3221,
+      "goal": 151,
+      "through": 138,
+      "perfect_151": false,
+      "first_problem": 132,
+      "seraph": 38,
+      "first_D_order": null,
+      "overlord": null,
+      "first_recruit": null,
+      "four_archers_with_earthquake": null,
+      "four_archers_with_both": null,
+      "end_dual_archers": 0,
+      "end_followers": 0,
+      "wait_for_earthquake": 98,
+      "longest_wait": 98,
+      "switches_before_recruit": 2,
+      "stun_spent": 10,
+      "stun_to_archer": 0,
+      "stun_new_archer": 0,
+      "stun_to_seraph": 10,
+      "stun_capped": 5,
+      "status": "defeat",
+      "waves": 138,
+      "hp": 0,
+      "decision": null,
+      "checks": 113809
+    },
+    {
+      "attempt": "clock_review-27477013-d512363d2f15/3",
+      "policy": "vanguard",
+      "label": 3343,
+      "goal": 151,
+      "through": 151,
+      "perfect_151": true,
+      "first_problem": null,
+      "seraph": 18,
+      "first_D_order": 38,
+      "overlord": 57,
+      "first_recruit": 57,
+      "four_archers_with_earthquake": 37,
+      "four_archers_with_both": 37,
+      "end_dual_archers": 5,
+      "end_followers": 4,
+      "wait_for_earthquake": 16,
+      "longest_wait": 16,
+      "switches_before_recruit": 3,
+      "stun_spent": 5,
+      "stun_to_archer": 4,
+      "stun_new_archer": 4,
+      "stun_to_seraph": 0,
+      "stun_capped": 0,
+      "status": "invalid",
+      "waves": 151,
+      "hp": 7,
+      "decision": null,
+      "checks": 135519
+    },
+    {
+      "attempt": "clock_review-27477013-d512363d2f15/4",
+      "policy": "vanguard",
+      "label": 3467,
+      "goal": 151,
+      "through": 151,
+      "perfect_151": true,
+      "first_problem": null,
+      "seraph": 49,
+      "first_D_order": 48,
+      "overlord": 51,
+      "first_recruit": 51,
+      "four_archers_with_earthquake": 45,
+      "four_archers_with_both": 45,
+      "end_dual_archers": 5,
+      "end_followers": 4,
+      "wait_for_earthquake": 27,
+      "longest_wait": 27,
+      "switches_before_recruit": 3,
+      "stun_spent": 5,
+      "stun_to_archer": 4,
+      "stun_new_archer": 4,
+      "stun_to_seraph": 0,
+      "stun_capped": 0,
+      "status": "horizon",
+      "waves": 151,
+      "hp": 7,
+      "decision": null,
+      "checks": 140260
+    },
+    {
+      "attempt": "clock_review-27477013-d512363d2f15/5",
+      "policy": "vanguard",
+      "label": 3581,
+      "goal": 151,
+      "through": 151,
+      "perfect_151": false,
+      "first_problem": 147,
+      "seraph": 17,
+      "first_D_order": null,
+      "overlord": null,
+      "first_recruit": null,
+      "four_archers_with_earthquake": null,
+      "four_archers_with_both": null,
+      "end_dual_archers": 0,
+      "end_followers": 0,
+      "wait_for_earthquake": 123,
+      "longest_wait": 123,
+      "switches_before_recruit": 2,
+      "stun_spent": 4,
+      "stun_to_archer": 0,
+      "stun_new_archer": 0,
+      "stun_to_seraph": 4,
+      "stun_capped": 0,
+      "status": "horizon",
+      "waves": 151,
+      "hp": 6,
+      "decision": null,
+      "checks": 137063
+    },
+    {
+      "attempt": "clock_review-27477013-d512363d2f15/6",
+      "policy": "vanguard",
+      "label": 3709,
+      "goal": 151,
+      "through": 151,
+      "perfect_151": true,
+      "first_problem": null,
+      "seraph": 28,
+      "first_D_order": 56,
+      "overlord": 72,
+      "first_recruit": 72,
+      "four_archers_with_earthquake": 55,
+      "four_archers_with_both": 55,
+      "end_dual_archers": 6,
+      "end_followers": 4,
+      "wait_for_earthquake": 24,
+      "longest_wait": 24,
+      "switches_before_recruit": 3,
+      "stun_spent": 7,
+      "stun_to_archer": 5,
+      "stun_new_archer": 5,
+      "stun_to_seraph": 0,
+      "stun_capped": 0,
+      "status": "horizon",
+      "waves": 151,
+      "hp": 7,
+      "decision": null,
+      "checks": 135712
+    },
+    {
+      "attempt": "clock_review-27477013-d512363d2f15/7",
+      "policy": "vanguard",
+      "label": 3833,
+      "goal": 151,
+      "through": 151,
+      "perfect_151": true,
+      "first_problem": null,
+      "seraph": 35,
+      "first_D_order": 74,
+      "overlord": 82,
+      "first_recruit": 82,
+      "four_archers_with_earthquake": 73,
+      "four_archers_with_both": 73,
+      "end_dual_archers": 5,
+      "end_followers": 4,
+      "wait_for_earthquake": 30,
+      "longest_wait": 30,
+      "switches_before_recruit": 3,
+      "stun_spent": 6,
+      "stun_to_archer": 4,
+      "stun_new_archer": 4,
+      "stun_to_seraph": 0,
+      "stun_capped": 0,
+      "status": "invalid",
+      "waves": 151,
+      "hp": 7,
+      "decision": null,
+      "checks": 128643
+    },
+    {
+      "attempt": "clock_review-27477013-d512363d2f15/8",
+      "policy": "vanguard",
+      "label": 3967,
+      "goal": 151,
+      "through": 151,
+      "perfect_151": true,
+      "first_problem": null,
+      "seraph": 15,
+      "first_D_order": 80,
+      "overlord": 80,
+      "first_recruit": 80,
+      "four_archers_with_earthquake": 79,
+      "four_archers_with_both": 79,
+      "end_dual_archers": 6,
+      "end_followers": 4,
+      "wait_for_earthquake": 53,
+      "longest_wait": 53,
+      "switches_before_recruit": 3,
+      "stun_spent": 6,
+      "stun_to_archer": 5,
+      "stun_new_archer": 5,
+      "stun_to_seraph": 0,
+      "stun_capped": 0,
+      "status": "horizon",
+      "waves": 151,
+      "hp": 7,
+      "decision": null,
+      "checks": 135347
+    },
+    {
+      "attempt": "clock_review-27477013-d512363d2f15/9",
+      "policy": "vanguard",
+      "label": 4079,
+      "goal": 151,
+      "through": 151,
+      "perfect_151": true,
+      "first_problem": null,
+      "seraph": 15,
+      "first_D_order": null,
+      "overlord": null,
+      "first_recruit": null,
+      "four_archers_with_earthquake": null,
+      "four_archers_with_both": null,
+      "end_dual_archers": 0,
+      "end_followers": 0,
+      "wait_for_earthquake": 125,
+      "longest_wait": 125,
+      "switches_before_recruit": 2,
+      "stun_spent": 13,
+      "stun_to_archer": 0,
+      "stun_new_archer": 0,
+      "stun_to_seraph": 12,
+      "stun_capped": 7,
+      "status": "horizon",
+      "waves": 151,
+      "hp": 7,
+      "decision": null,
+      "checks": 135107
+    },
+    {
+      "attempt": "clock_review-27477013-d512363d2f15/10",
+      "policy": "vanguard",
+      "label": 4201,
+      "goal": 151,
+      "through": 151,
+      "perfect_151": true,
+      "first_problem": null,
+      "seraph": 29,
+      "first_D_order": null,
+      "overlord": 55,
+      "first_recruit": 55,
+      "four_archers_with_earthquake": null,
+      "four_archers_with_both": null,
+      "end_dual_archers": 0,
+      "end_followers": 4,
+      "wait_for_earthquake": 27,
+      "longest_wait": 27,
+      "switches_before_recruit": 2,
+      "stun_spent": 2,
+      "stun_to_archer": 0,
+      "stun_new_archer": 0,
+      "stun_to_seraph": 2,
+      "stun_capped": 0,
+      "status": "invalid",
+      "waves": 151,
+      "hp": 7,
+      "decision": null,
+      "checks": 135895
+    }
+  ],
+  "pairs": [],
+  "diagnostic_panel": [
+    {
+      "policy": "vanguard",
+      "scheduled": 10,
+      "started": 10,
+      "not_started": 0,
+      "defeats": 1,
+      "unresolved": 0,
+      "survived": 6,
+      "perfect": 5,
+      "milestones": {
+        "10": 10,
+        "25": 10,
+        "50": 10,
+        "100": 10,
+        "150": 8,
+        "151": 8
+      },
+      "hammer_by_20": 9,
+      "perfect_early": 5,
+      "perfect_eligible": 4,
+      "first_problem": {
+        "132": 1,
+        "147": 1
+      },
+      "counts": {
+        "hammer": 10,
+        "W09": 10,
+        "A09": 10,
+        "prism_D": 7,
+        "eligible": 7,
+        "recruit": 7,
+        "replacement_at_cap": 7
+      },
+      "attempts": [
+        {
+          "attempt": "clock_review-27477013-d512363d2f15/1",
+          "label": 3109,
+          "policy": "vanguard",
+          "status": "horizon",
+          "last": 151,
+          "first_hp_drop": null,
+          "first_bad": null,
+          "bad_type": null,
+          "hammer_at_failure": false,
+          "survived": true,
+          "clean": true,
+          "hammer": 8,
+          "W09": 22,
+          "A09": 23,
+          "prism_D": 72,
+          "eligible": 72,
+          "recruit": 72,
+          "replacement_at_cap": 82
+        },
+        {
+          "attempt": "clock_review-27477013-d512363d2f15/2",
+          "label": 3221,
+          "policy": "vanguard",
+          "status": "defeat",
+          "last": 138,
+          "first_hp_drop": 132,
+          "first_bad": 132,
+          "bad_type": "ordinary",
+          "hammer_at_failure": true,
+          "survived": false,
+          "clean": false,
+          "hammer": 26,
+          "W09": 35,
+          "A09": 38,
+          "prism_D": null,
+          "eligible": null,
+          "recruit": null,
+          "replacement_at_cap": null
+        },
+        {
+          "attempt": "clock_review-27477013-d512363d2f15/3",
+          "label": 3343,
+          "policy": "vanguard",
+          "status": "invalid",
+          "last": 151,
+          "first_hp_drop": null,
+          "first_bad": null,
+          "bad_type": null,
+          "hammer_at_failure": false,
+          "survived": false,
+          "clean": false,
+          "hammer": 5,
+          "W09": 11,
+          "A09": 18,
+          "prism_D": 57,
+          "eligible": 57,
+          "recruit": 57,
+          "replacement_at_cap": 68
+        },
+        {
+          "attempt": "clock_review-27477013-d512363d2f15/4",
+          "label": 3467,
+          "policy": "vanguard",
+          "status": "horizon",
+          "last": 151,
+          "first_hp_drop": null,
+          "first_bad": null,
+          "bad_type": null,
+          "hammer_at_failure": false,
+          "survived": true,
+          "clean": true,
+          "hammer": 5,
+          "W09": 8,
+          "A09": 49,
+          "prism_D": 51,
+          "eligible": 59,
+          "recruit": 51,
+          "replacement_at_cap": 54
+        },
+        {
+          "attempt": "clock_review-27477013-d512363d2f15/5",
+          "label": 3581,
+          "policy": "vanguard",
+          "status": "horizon",
+          "last": 151,
+          "first_hp_drop": 147,
+          "first_bad": 147,
+          "bad_type": "ordinary",
+          "hammer_at_failure": true,
+          "survived": true,
+          "clean": false,
+          "hammer": 8,
+          "W09": 20,
+          "A09": 17,
+          "prism_D": null,
+          "eligible": null,
+          "recruit": null,
+          "replacement_at_cap": null
+        },
+        {
+          "attempt": "clock_review-27477013-d512363d2f15/6",
+          "label": 3709,
+          "policy": "vanguard",
+          "status": "horizon",
+          "last": 151,
+          "first_hp_drop": null,
+          "first_bad": null,
+          "bad_type": null,
+          "hammer_at_failure": false,
+          "survived": true,
+          "clean": true,
+          "hammer": 8,
+          "W09": 17,
+          "A09": 28,
+          "prism_D": 72,
+          "eligible": 72,
+          "recruit": 72,
+          "replacement_at_cap": 80
+        },
+        {
+          "attempt": "clock_review-27477013-d512363d2f15/7",
+          "label": 3833,
+          "policy": "vanguard",
+          "status": "invalid",
+          "last": 151,
+          "first_hp_drop": null,
+          "first_bad": null,
+          "bad_type": null,
+          "hammer_at_failure": false,
+          "survived": false,
+          "clean": false,
+          "hammer": 13,
+          "W09": 24,
+          "A09": 35,
+          "prism_D": 82,
+          "eligible": 82,
+          "recruit": 82,
+          "replacement_at_cap": 100
+        },
+        {
+          "attempt": "clock_review-27477013-d512363d2f15/8",
+          "label": 3967,
+          "policy": "vanguard",
+          "status": "horizon",
+          "last": 151,
+          "first_hp_drop": null,
+          "first_bad": null,
+          "bad_type": null,
+          "hammer_at_failure": false,
+          "survived": true,
+          "clean": true,
+          "hammer": 5,
+          "W09": 7,
+          "A09": 15,
+          "prism_D": 80,
+          "eligible": 80,
+          "recruit": 80,
+          "replacement_at_cap": 84
+        },
+        {
+          "attempt": "clock_review-27477013-d512363d2f15/9",
+          "label": 4079,
+          "policy": "vanguard",
+          "status": "horizon",
+          "last": 151,
+          "first_hp_drop": null,
+          "first_bad": null,
+          "bad_type": null,
+          "hammer_at_failure": false,
+          "survived": true,
+          "clean": true,
+          "hammer": 2,
+          "W09": 13,
+          "A09": 15,
+          "prism_D": null,
+          "eligible": null,
+          "recruit": null,
+          "replacement_at_cap": null
+        },
+        {
+          "attempt": "clock_review-27477013-d512363d2f15/10",
+          "label": 4201,
+          "policy": "vanguard",
+          "status": "invalid",
+          "last": 151,
+          "first_hp_drop": null,
+          "first_bad": null,
+          "bad_type": null,
+          "hammer_at_failure": false,
+          "survived": false,
+          "clean": false,
+          "hammer": 12,
+          "W09": 15,
+          "A09": 29,
+          "prism_D": 55,
+          "eligible": 55,
+          "recruit": 55,
+          "replacement_at_cap": 82
+        }
+      ]
+    }
+  ]
+}

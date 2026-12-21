@@ -1,5 +1,11 @@
 # Measuring battle speed
 
+## Pauses within a fixed update loop
+
+The [isolated contacts](output/stage1-27477013/experiments/pauses-27477013-29b8bba929af/pauses.json) pair normal skills with disabled casting at W1 and W1000. Blood Price and Blood Rampage each caused five stopped updates per cast. Condemning Strike, Assault Strike and Frenzied Assault caused four. Judgments Radiance caused seven. None of the muted contacts stopped the clock. A shorter duration alone cannot establish the cause in older runs.
+
+The combined Vanguard and Pivot collector supplies one 1/60 second update at a time and records the hit stop timer before and after each stopped update. [Verification](battle_clock.py) checks that the timer counts down to zero, the normal increments are 0.95/60 and the intervals sum to the duration reported by the game. Unexplained clock changes on a win fail the check. Older expeditions retain their original checks.
+
 **The expedition runs without a frame wait.** Slotbound's private battlefield receives one 1/60 second update at a time. The in-game 1×, 2× and 3× button and the measured ratio of battle time to wall time are different quantities. The button can request more work per update. Only a shorter wall time for the same work helps reach W1000 sooner.
 
 ## Measure an actual run

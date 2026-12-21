@@ -10,13 +10,26 @@ import expedition_store as store
 
 
 class Observer(unittest.TestCase):
+    def test_contact_cooldown_pairs(self):
+        import private_study
+        folder = private_study.ROOT / "pauses-27477013-29b8bba929af"
+        info = store.load(folder / "pauses.json")
+        self.assertFalse(info["eligible_for_clear"])
+        self.assertEqual(len(info["observations"]), 36)
+        for item in info["observations"]:
+            self.assertEqual(item["steps"], 700)
+            if item["muted"]:
+                self.assertEqual((item["starts"], item["paused"]), (0,0))
+            if not item["muted"] and item["skill"] == "blood_rampage":
+                self.assertEqual(item["lengths"], "5 5 5")
+
     def setUp(self):
         t = bc.ADVANCE
         self.ledger = dict(entry=0, exit=98*t, input=bc.INPUT, ticks=100, ordinary=98,
                            maxError=1e-12, exceptions=[dict(first=58, last=59, clock=57*t, dt=0,
                             frames=[dict(before=.03, after=.03-bc.INPUT),
                                     dict(before=.03-bc.INPUT, after=0)])])
-        self.row = dict(wave=9, ticks=100, event=dict(victory=True, duration=98*t),
+        self.row = dict(wave=9, ticks=100, entryIds=[1], event=dict(victory=True, duration=98*t),
                         timing=dict(ledger=self.ledger))
 
     def test_exact_clock_with_observed_pauses_only(self):
@@ -24,6 +37,7 @@ class Observer(unittest.TestCase):
         with self.assertRaises(ValueError):
             expedition.fixed_clock(self.row)
         old = {**self.row, "timing":{}}
+        old.pop("entryIds")
         with self.assertRaisesRegex(ValueError, "clock drift"):
             expedition.fixed_clock(old)
         with self.assertRaises(ValueError):
@@ -31,6 +45,18 @@ class Observer(unittest.TestCase):
         with self.assertRaises(ValueError):
             expedition.fixed_clock({**self.row, "timing":{"probe": {}, "ledger":self.ledger}},
                                    instrumented=True)
+
+    def test_expiration_matches_only_the_named_boss_at_the_recorded_wave(self):
+        owner, veteran = dict(id=9), dict(id=11, follower=True, tier="minion")
+        guest = dict(id=8, follower=True, boss=True, tier="boss", leaves=80)
+        row = dict(wave=80, field=[guest, veteran, owner], entryIds=[11, 9], finalRoster=[owner])
+        self.assertEqual(expedition.admitted_field(row), [veteran, owner])
+        for change in (dict(wave=79), dict(entryIds=[9,11]), dict(entryIds=[11]),
+                       dict(entryIds=[9]), dict(finalRoster=[guest])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                expedition.admitted_field(row | change)
+        del row["entryIds"]
+        self.assertEqual(expedition.admitted_field(row), row["field"])
 
     def test_mutated_stopped_frame_and_step_count(self):
         for key, value in (("input", .05), ("entry", .1), ("ordinary", 100), ("maxError", .1),

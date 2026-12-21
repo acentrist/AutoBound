@@ -19,15 +19,22 @@ local function changes(before,after)
    return delta
 end
 local function actor(c,id,w)
-   if id~="axe" and id~="paladin" and id~="savage"then return late.scene({{id}},w,c)end
    local sym,grade,slot="H","normal",2
    if id=="paladin"then sym,grade,slot="D","rare",1 end
    if id=="savage"then grade="advanced" end
-   local base=spawnForm(sym,grade,1)
-   local m=assert(G.getPromotionOptions(base,2)[slot])
-   local b=lineup({{sym,grade,2,m.id}})
-   local u=b.rosterUnits[1]
-   u.x,u.y=110,146;u.imprints={}
+   local m=module("data.awakening").units[id]
+   local rank=3
+   if m then
+      sym,grade=m.sym,m.grade
+   else
+      m=assert(G.getPromotionOptions(spawnForm(sym,grade,1),2)[slot])
+      rank=2
+   end
+   -- Some branches use a sprite key distinct from the class name.
+   local key=rank==3 and m.key or m.id
+   local b=field(1)
+   b:spawn(sym,1,{grade=grade,rankOverride=rank,subclass=key,subclassKey=key,subclassName=m.name})
+   b.rosterSpawnMeta[1].randomOption=nil;b.rosterSpawnMeta[1].randomOptions={}
    b.wave.id=w-1;b.endless.wave=w;b.sandboxMode=false
    assert(b:beginBattle(area(),{}))
    late.warm(b,w)
@@ -36,6 +43,7 @@ end
 local function trial(c,id,w,mute)
    local b,list=actor(c,id,w)
    local x,e=list[1],late.single(b)
+   assert(x.skill,"No active skill for "..id)
    x.maxhp=1e22;x.hp=x.maxhp;x._baseMaxHP=x.hp
    e.maxhp=1e22;e.hp=e.maxhp;e._baseMaxHP=e.hp
    local r={wave=w,actor=id,skill=idOf(x.primarySkillDef),muted=mute,entry=b._waveTimeAcc,
@@ -58,6 +66,7 @@ local function trial(c,id,w,mute)
          x.x=440;x.y=240;e.x=455;e.y=240
          if mute then
             x.skill.cdT=0;x.skill.ready=false
+            if id=="W09"then x.skill.flashCharge=0 end
          elseif i==24 then x.skill.cdT=x.skill.cd;x.skill.ready=true end
          local before=scalar(b)
          b:update(1/60)
@@ -87,6 +96,7 @@ late.register("pauses",function(c)
       for _,id in ipairs({"W09","H01","axe","H02","paladin","D05","M09","savage","H04"})do
          for _,mute in ipairs({false,true})do
             local key=w.."/"..id..(mute and "/muted" or "/active")
+            status("pause "..key)
             out[key]=seeded(911,trial,c,id,w,mute)
          end
       end

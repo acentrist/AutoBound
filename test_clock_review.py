@@ -10,6 +10,23 @@ from expedition_store import load, packed
 
 
 class RejectedPanel(unittest.TestCase):
+    def test_expiring_boss_does_not_certify_mislabelled_actors(self):
+        folder = private_study.ROOT / "clock_review-27477013-d512363d2f15"
+        info = load(folder / clock_review.OUTPUTS[0])
+        self.assertFalse(info["eligible_for_clear"])
+        self.assertEqual(len(info["rejected_checks"]), 12)
+        self.assertEqual([r["wave"] for r in info["admission_discrepancies"]], [80,100,110,70])
+        self.assertEqual(sum(r["status"] == "invalid" for r in info["outcomes"]), 3)
+        self.assertEqual(len(info["outcomes"]), 10)
+        self.assertEqual(len(info["violations"]), 109)
+        with gzip.open(folder / packed("mods/waves.jsonl"), "rt", encoding="utf-8") as reader:
+            row = next(e["value"] for e in map(expedition.parse_line, reader)
+                       if e["run"] == 3 and e["kind"] == "wave" and e["value"]["wave"] == 80)
+        self.assertEqual(clock_review.admission_mismatch(3, row), info["admission_discrepancies"][0])
+        row["fighters"][-1]["sym"] = "other"
+        with self.assertRaises(ValueError):
+            clock_review.admission_mismatch(3, row)
+
     def test_excluded_battles_fail_normal_clock(self):
         folder = private_study.ROOT / "clock_review-27477013-e63afe309566"
         info = load(folder / clock_review.OUTPUTS[0])

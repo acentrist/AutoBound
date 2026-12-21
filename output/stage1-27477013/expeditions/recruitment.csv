@@ -2,6 +2,8 @@ attempt,policy,label,goal,through,perfect_151,first_problem,seraph,first_D_order
 expedition-27477013-318c59e4265e/1,seekkeep,3109,151,151,True,,12,118,76,76,117,117,5,4,50,50,2,2,1,1,0,0
 expedition-27477013-318c59e4265e/2,seekkeep,3109,151,147,False,146,25,,,,,,0,0,121,121,2,7,0,0,7,2
 expedition-27477013-318c59e4265e/3,seekabsorb,3109,151,147,False,146,25,,,,,,0,0,121,121,2,7,0,0,7,2
+expedition-27477013-5d68d7cc09b9/1,vanguardpivot,137,25,25,False,,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-5d68d7cc09b9/2,vanguardpivot,3221,151,151,True,,27,31,44,44,73,73,5,4,0,0,2,1,0,0,0,0
 expedition-27477013-5df1ebb50d72/1,guard,137,1000,17,False,12,,,,,,,0,0,0,0,0,0,0,0,0,0
 expedition-27477013-5df1ebb50d72/2,guard,563,1000,119,False,99,73,73,,,,,1,0,0,0,0,2,1,1,0,0
 expedition-27477013-5df1ebb50d72/3,relay,137,1000,18,False,17,,,,,,,0,0,0,0,0,0,0,0,0,0

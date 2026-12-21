@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 
 import private_study as study
+import battle_clock
 from campaign_report import write_csv
 from expedition import HERE, digest, require
 from expedition_store import write
@@ -44,6 +45,9 @@ def validate(data):
             require(last < s["first"] <= s["last"] <= r["ticks"], "Pause order")
             length = s["last"] - s["first"] + 1
             require(length == len(s["frames"]), "Missing stopped frames")
+            frames = [f.get("hitStopT", {}) for f in s["frames"]]
+            require(all(set(f) >= {"before", "after"} for f in frames), "Missing hit stop timer")
+            battle_clock.pause({"frames": frames}, length)
             expected = r["entry"] + (s["first"] - 1 - sum(spans)) * .95 / 60
             require(math.isclose(expected, s["clock"], abs_tol=1e-8), "Pause offset drift")
             spans.append(length)

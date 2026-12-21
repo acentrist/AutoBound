@@ -77,6 +77,22 @@ def without_followers(units):
     return {u["id"]: u for u in units if not u.get("follower")}
 
 
+def admitted_field(row):
+    """Check the post-entry identities separately from the preparation order."""
+    field = row["field"]
+    if "entryIds" not in row:
+        return field
+    active = []
+    for u in field:
+        if u.get("follower") and u.get("boss") and u.get("leaves") == row["wave"]:
+            require(row["wave"] % 10 == 0 and u["tier"] == "boss", "Unexpected follower expiration")
+            require(all(x["id"] != u["id"] for x in row["finalRoster"]), "Expired follower returned")
+            continue
+        active.append(u)
+    require(row["entryIds"] == [x["id"] for x in active], "Roster at admission differs")
+    return active
+
+
 def encounter(w):
     if w >= 100 and w % 50 == 0:
         return "gatekeeper"
@@ -171,12 +187,15 @@ def follow_roster(c, key, r, known, catalog):
             xy = [u["x"], u["y"]]
             c.check("roster", key + "/bounds", xy, formations.clamp(xy))
     actors = r["fighters"]
-    c.check("roster", key + "/bodies", len(actors), len(r["field"]))
+    admitted = admitted_field(r)
+    c.check("roster", key + "/bodies", len(actors), len(admitted))
     for i, u in enumerate(arr(actors)):
-        member = r["field"][i]
+        member = admitted[i]
         fields = dict(id=member["id"], follower=member.get("follower"))
         if not member.get("follower"):
             fields.update(sym=member["symbol"], grade=member["grade"], rank=member["rank"], absorbLV=member["level"])
+        elif "entryIds" in r:
+            fields["sym"] = "ENEMY_" + member["kind"]
         c.fields("roster", f"{key}/actor{i}", u, fields)
     c.check("roster", key + "/actors", r["actors"], len(actors) + len(r["guests"]))
     c.check("roster", key + "/decoy", sum(bool(x.get("isDecoyDummy")) for x in r["guests"]),
@@ -211,7 +230,7 @@ def money(c, key, r, pending):
              spinCount=start["spinCount"] + len(draws), mode="spin", finished=r["wave"] - 1,
              count=len(r["field"])))
     c.fields("payments", key + "/entry", enter, dict(coins=gold + interest(gold), jungsu=essence + pending,
-             mode="battle", finished=r["wave"], count=pre["count"], slots=pre["slots"], hp=pre["hp"]))
+             mode="battle", finished=r["wave"], count=len(admitted_field(r)), slots=pre["slots"], hp=pre["hp"]))
     c.fields("payments", key + "/settle", end, dict(coins=enter["coins"] + sum(r["income"]), jungsu=enter["jungsu"]))
     c.check("payments", key + "/events", [a["amount"] for a in r["credits"]], arr(r["income"]))
     bounties = {u["id"]: int(t["value"]) for u in r["field"] for t in u.get("traits", []) if t["id"] == "31"}
@@ -467,6 +486,7 @@ class Review:
 def fixed_clock(row, *, instrumented=False):
     """On this build wins advance by .95/60 per update. Wipe cleanup can accelerate losses."""
     require("probe" not in row["timing"], "Exploratory clock in a campaign")
+    require(("entryIds" in row) == instrumented, "Missing or unexpected roster at admission")
     if instrumented:
         import battle_clock
         return battle_clock.validate(row)

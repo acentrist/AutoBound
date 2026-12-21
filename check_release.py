@@ -23,6 +23,7 @@ import relaycase
 import synergy
 import practice
 import pauses
+import pulses
 import private_study
 import sprint
 import tempo
@@ -100,7 +101,7 @@ def audit(root, library=None):
     totals.update({k:data[k] for k in ("waves","starts","clears","perfect","unresolved")})
     require(not library or totals["eligible_waves"] == decisions["waves"], "Missed a policy replay")
     experiments = []
-    for module in (tempo, sprint, openingcase, relaycase, atlas, effects, counterplay, synergy, practice, pauses, clock_review):
+    for module in (tempo, sprint, openingcase, relaycase, atlas, effects, counterplay, synergy, practice, pauses, pulses, clock_review):
         for folder in sorted((root.parent / "experiments").glob(module.__name__ + "-*-*")):
             recheck = {}
             def check_diagnostic(destination):

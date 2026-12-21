@@ -1,0 +1,37 @@
+condition,wave,actor,skill,muted,starts,hits,intervals,lengths,paused,steps,seconds
+1/W09/active,1,W09,flash_barrage,False,3,28,0,,0,700,11.08333333
+1/W09/muted,1,W09,flash_barrage,True,0,29,0,,0,700,11.08333333
+1/H01/active,1,H01,crushing_slam,False,3,15,0,,0,700,11.08333333
+1/H01/muted,1,H01,crushing_slam,True,0,12,0,,0,700,11.08333333
+1/axe/active,1,axe,blood_price,False,3,15,3,5 5 5,15,700,10.84583333
+1/axe/muted,1,axe,blood_price,True,0,14,0,,0,700,11.08333333
+1/H02/active,1,H02,blood_rampage,False,3,15,3,5 5 5,15,700,10.84583333
+1/H02/muted,1,H02,blood_rampage,True,0,14,0,,0,700,11.08333333
+1/paladin/active,1,paladin,condemning_strike,False,2,12,2,4 4,8,700,10.95666667
+1/paladin/muted,1,paladin,condemning_strike,True,0,12,0,,0,700,11.08333333
+1/D05/active,1,D05,judgments_radiance,False,2,12,2,7 7,14,700,10.86166667
+1/D05/muted,1,D05,judgments_radiance,True,0,12,0,,0,700,11.08333333
+1/M09/active,1,M09,prophetic_mirror,False,0,14,0,,0,700,11.08333333
+1/M09/muted,1,M09,prophetic_mirror,True,0,14,0,,0,700,11.08333333
+1/savage/active,1,savage,assault_strike,False,2,13,2,4 4,8,700,10.95666667
+1/savage/muted,1,savage,assault_strike,True,0,13,0,,0,700,11.08333333
+1/H04/active,1,H04,frenzied_assault,False,2,14,2,4 4,8,700,10.95666667
+1/H04/muted,1,H04,frenzied_assault,True,0,14,0,,0,700,11.08333333
+1000/W09/active,1000,W09,flash_barrage,False,3,28,0,,0,700,11.08333333
+1000/W09/muted,1000,W09,flash_barrage,True,0,29,0,,0,700,11.08333333
+1000/H01/active,1000,H01,crushing_slam,False,3,15,0,,0,700,11.08333333
+1000/H01/muted,1000,H01,crushing_slam,True,0,12,0,,0,700,11.08333333
+1000/axe/active,1000,axe,blood_price,False,3,15,3,5 5 5,15,700,10.84583333
+1000/axe/muted,1000,axe,blood_price,True,0,14,0,,0,700,11.08333333
+1000/H02/active,1000,H02,blood_rampage,False,3,15,3,5 5 5,15,700,10.84583333
+1000/H02/muted,1000,H02,blood_rampage,True,0,14,0,,0,700,11.08333333
+1000/paladin/active,1000,paladin,condemning_strike,False,2,12,2,4 4,8,700,10.95666667
+1000/paladin/muted,1000,paladin,condemning_strike,True,0,12,0,,0,700,11.08333333
+1000/D05/active,1000,D05,judgments_radiance,False,2,12,2,7 7,14,700,10.86166667
+1000/D05/muted,1000,D05,judgments_radiance,True,0,12,0,,0,700,11.08333333
+1000/M09/active,1000,M09,prophetic_mirror,False,0,14,0,,0,700,11.08333333
+1000/M09/muted,1000,M09,prophetic_mirror,True,0,14,0,,0,700,11.08333333
+1000/savage/active,1000,savage,assault_strike,False,2,13,2,4 4,8,700,10.95666667
+1000/savage/muted,1000,savage,assault_strike,True,0,13,0,,0,700,11.08333333
+1000/H04/active,1000,H04,frenzied_assault,False,2,14,2,4 4,8,700,10.95666667
+1000/H04/muted,1000,H04,frenzied_assault,True,0,14,0,,0,700,11.08333333

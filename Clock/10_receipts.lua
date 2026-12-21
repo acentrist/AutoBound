@@ -17,10 +17,23 @@ local function record(c,i,start,finish,before,after)
    if dt==0 then block.frames[#block.frames+1]={before=before,after=after}end
 end
 function driver:battle(s,opts,r)
-   local b,step=s.b,s.tick
+   local b,step,enter=s.b,s.tick,s.enter
+   local prepared
    local c={ticks=0,ordinary=0,exceptions={},input=1/60,maxError=0}
    r.timing.ledger=c
    local function wrap(set)
+      -- A boss follower can leave during admission. Journey resolves both
+      -- fighter IDs and later bounty credits by the actual roster index.
+      set(s,"enter",function(rect)
+         prepared=assert(r.field)
+         local ok=enter(rect)
+         if ok then
+            r.field=Journey.roster(s)
+            r.entryIds={}
+            for j,x in ipairs(r.field)do r.entryIds[j]=x.id end
+         end
+         return ok
+      end)
       set(s,"tick",function(dt)
          assert(dt==c.input and b.mode=="battle","Unexpected battle input")
          local start=b._waveTimeAcc or 0
@@ -39,6 +52,7 @@ function driver:battle(s,opts,r)
       end)
    end
    substituted(wrap,function()battle(self,s,opts,r)end)
+   r.field=assert(prepared)
    assert(c.ticks==r.ticks and c.exit==r.event.duration,"Missing timed update")
 end
 end

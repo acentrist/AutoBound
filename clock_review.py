@@ -14,13 +14,42 @@ from expedition_store import write, load
 OUTPUTS = ("diagnostics.json",)
 
 
+def admission_mismatch(index, row):
+    """Explain a stale index in the old observer without repairing or accepting it."""
+    field = row["field"]
+    w = row["wave"]
+    leaving = [u for u in field if u.get("boss") and u.get("follower") and u.get("leaves") == w]
+    if not leaving:
+        return None
+    current = [u for u in field if u not in leaving]
+    ids = [u["id"] for u in current]
+    game.require(len(leaving) == 1 and "entryIds" not in row and
+                 game.admitted_field(row | dict(entryIds=ids)) == current,
+                 "Different expiration pattern")
+    actual = list(row["fighters"])
+    game.require(len(actual) == row["start"]["count"] == len(ids) == row["pre"]["count"] - 1,
+                 "Missing bodies beyond expired follower")
+    game.require([u["id"] for u in actual] == [u["id"] for u in field[:-1]], "Unexpected identity mismatch")
+    for u, a in zip(current, actual, strict=True):
+        expected = "ENEMY_" + u["kind"] if u.get("follower") else u["symbol"]
+        game.require(a["sym"] == expected and a.get("follower") == u.get("follower"),
+                     "Cannot explain actor after expiration")
+    return dict(run=index, wave=w, expired=leaving[0]["id"], kind=leaving[0]["kind"],
+                recorded=[u["id"] for u in actual], expected=ids)
+
+
 def analyze(folder):
     files, info, _ = private_study.load_capture(folder, "expedition")
     stage = folder / "capture"
     stream = stage / "mods/waves.jsonl"
     problems = []
+    departures = []
 
     def observe(index, r):
+        if r["pre"]["count"] != r["start"]["count"]:
+            issue = admission_mismatch(index, r)
+            game.require(issue is not None, "Unexplained entry count")
+            departures.append(issue)
         try:
             game.fixed_clock(r)
         except ValueError as exc:
@@ -39,10 +68,23 @@ def analyze(folder):
 
     report, _, _ = game.review_stream(folder, observe)
     game.require(problems, "A valid clock belongs in a regular archive")
-    game.require(
-        not any(x["audit"]["failed"] for x in report["runs"]),
-        "Additional audit failure",
-    )
+    failures = []
+    for i, run in enumerate(report["runs"], 1):
+        audit = run["audit"]
+        expired = [d for d in departures if d["run"] == i]
+        game.require(audit["failed"] == len(audit["examples"]) == 3 * len(expired),
+                     "Additional audit failure")
+        for d in expired:
+            prefix = f"{i}/W{d['wave']}/"
+            issues = [x for x in audit["examples"] if x["at"].startswith(prefix)]
+            paths = [x["at"].removeprefix(prefix) for x in issues]
+            game.require(len(issues) == 3 and paths[0] == "bodies" and paths[2] == "entry/count"
+                         and paths[1].startswith("actor") and paths[1].endswith("/follower")
+                         and [x["suite"] for x in issues] == ["roster", "roster", "payments"],
+                         "Unexpected expiration audit")
+            failures.extend(issues)
+    if failures:
+        info.update(admission_discrepancies=departures, rejected_checks=failures)
     defs = game.catalog_for(files)["signature_queries"]
     grades = {tag: grade for series in defs.values() for grade, tag in series.items()}
     info.update(
