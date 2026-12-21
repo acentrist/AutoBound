@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "study": "openingcase",
+  "build": "27477013",
+  "revision": "4a86fb7ebf0894530255acb27eac9c9b34d43135",
+  "game": {
+    "catalog_sha256": "84b20fb7a4b998cdc9251e1bc879c9768f9b0e9bdb581fdbf2c1d8550250ea5c",
+    "hotfix": 0,
+    "love": "11.5",
+    "luajit": "LuaJIT 2.1.1700008891",
+    "schema": 2,
+    "stage": 1,
+    "version": "1.0.5"
+  },
+  "program": "a73028bc126a6918d47bd8170bd4837bc2f6534edf725fcfd5ab978dc042e23d",
+  "stream": "3f69fc47748fde2d86e8321678c43f8b93baf5555ae4afca4ba447fe721080a2",
+  "cases": [
+    {
+      "wave": 9,
+      "arm": "field",
+      "n": 12,
+      "wins": 2,
+      "no_hit": 2,
+      "rescued": 0,
+      "reversed": 0,
+      "median_survivors": 0.0,
+      "median_boss_left": null
+    },
+    {
+      "wave": 9,
+      "arm": "promote",
+      "n": 12,
+      "wins": 8,
+      "no_hit": 8,
+      "rescued": 6,
+      "reversed": 0,
+      "median_survivors": 1.0,
+      "median_boss_left": null
+    },
+    {
+      "wave": 10,
+      "arm": "field",
+      "n": 12,
+      "wins": 0,
+      "no_hit": 0,
+      "rescued": 0,
+      "reversed": 0,
+      "median_survivors": 0.0,
+      "median_boss_left": 552.0
+    },
+    {
+      "wave": 10,
+      "arm": "promote",
+      "n": 12,
+      "wins": 0,
+      "no_hit": 0,
+      "rescued": 0,
+      "reversed": 0,
+      "median_survivors": 0.0,
+      "median_boss_left": 345.5
+    },
+    {
+      "wave": 19,
+      "arm": "field",
+      "n": 12,
+      "wins": 0,
+      "no_hit": 0,
+      "rescued": 0,
+      "reversed": 0,
+      "median_survivors": 0.0,
+      "median_boss_left": null
+    },
+    {
+      "wave": 19,
+      "arm": "partner",
+      "n": 12,
+      "wins": 12,
+      "no_hit": 12,
+      "rescued": 12,
+      "reversed": 0,
+      "median_survivors": 4.5,
+      "median_boss_left": null
+    },
+    {
+      "wave": 19,
+      "arm": "retire",
+      "n": 12,
+      "wins": 12,
+      "no_hit": 12,
+      "rescued": 12,
+      "reversed": 0,
+      "median_survivors": 3.0,
+      "median_boss_left": null
+    },
+    {
+      "wave": 20,
+      "arm": "field",
+      "n": 12,
+      "wins": 0,
+      "no_hit": 0,
+      "rescued": 0,
+      "reversed": 0,
+      "median_survivors": 0.0,
+      "median_boss_left": 1602.5
+    },
+    {
+      "wave": 20,
+      "arm": "partner",
+      "n": 12,
+      "wins": 12,
+      "no_hit": 12,
+      "rescued": 12,
+      "reversed": 0,
+      "median_survivors": 5.0,
+      "median_boss_left": 0.0
+    },
+    {
+      "wave": 20,
+      "arm": "retire",
+      "n": 12,
+      "wins": 12,
+      "no_hit": 12,
+      "rescued": 12,
+      "reversed": 0,
+      "median_survivors": 2.0,
+      "median_boss_left": 0.0
+    }
+  ],
+  "supplied": true,
+  "eligible": false,
+  "input_hash": "b88b68bda11194d034826bd631b1e7f0315bba48f467c57e22f28e9c376ea604"
+}

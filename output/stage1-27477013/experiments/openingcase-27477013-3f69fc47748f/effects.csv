@@ -1,0 +1,11 @@
+wave,arm,n,wins,no_hit,rescued,reversed,median_survivors,median_boss_left
+9,field,12,2,2,0,0,0.0,
+9,promote,12,8,8,6,0,1.0,
+10,field,12,0,0,0,0,0.0,552.0
+10,promote,12,0,0,0,0,0.0,345.5
+19,field,12,0,0,0,0,0.0,
+19,partner,12,12,12,12,0,4.5,
+19,retire,12,12,12,12,0,3.0,
+20,field,12,0,0,0,0,0.0,1602.5
+20,partner,12,12,12,12,0,5.0,0.0
+20,retire,12,12,12,12,0,2.0,0.0
