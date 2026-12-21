@@ -34,7 +34,8 @@ REQUIRED = ("campaigns.json", "Results.md", "attempts.csv", "milestones.csv", "l
             "opening_starts.csv", "opening_waves.csv", "status_catalog.csv", "status_support.csv",
             "recruitment.csv")
 CONDITIONAL = ("gates.csv", "evaluation.csv", "orders.csv", "donor_path.csv", "gatekeepers.svg", "gate_timing.csv",
-               "poison_pulses.csv", "replacement_sources.csv", "distance.csv", "training.csv")
+               "poison_pulses.csv", "replacement_sources.csv", "distance.csv", "training.csv",
+               "endurance_timing.csv")
 POLICIES = policy_replay.POLICIES
 STUDIES = (tempo, sprint, openingcase, relaycase, atlas, effects, counterplay,
            synergy, practice, pauses, pulses, clock_review)

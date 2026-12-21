@@ -12,6 +12,7 @@ from autobound.core.records import load, packed, parse_line, require, write, wri
 from autobound.policy.policy_replay import observations
 from autobound.reports import (
     distance,
+    endurance_timing,
     evaluation,
     gate_forecast,
     gate_plot,
@@ -262,6 +263,8 @@ def render(data, best):
                               "begin only after a first Blind, stun or time stop. They exclude the opening.", ""])
     if data.get("gate_timing"):
         lines.extend(gate_forecast.present(data["gate_timing"],table))
+    if data.get("endurance_timing"):
+        lines.extend(endurance_timing.present(data["endurance_timing"], table))
     lines.extend(["## Elapsed time", "",
                   f"Total time inside this attempt was **{elapsed(best['elapsed'])}**. The game reported "
                   f"{elapsed(t['duration'])} of combat. The ratio including preparation and output was "
@@ -407,6 +410,10 @@ def build(root, *, verify=True):
     if outlook:
         data["gate_timing"]=outlook
         write_csv(root/"gate_timing.csv",outlook["rows"])
+    projection = endurance_timing.for_panel(paths, data["build"])
+    if projection:
+        data["endurance_timing"] = projection
+        write_csv(root / "endurance_timing.csv", projection["rows"])
     if data["plot"]:
         (root / "gatekeepers.svg").write_text(gate_plot.svg(selected.gate_log),encoding="utf-8",newline="\n")
     write(root / "campaigns.json", data)
