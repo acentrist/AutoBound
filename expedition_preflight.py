@@ -17,6 +17,7 @@ def validate(files, plan):
     arms = {x.split(":")[0] for x in files["spec"].split(",")}
     if "vanguard" in arms:
         require(len(arms) == 1 and "roster.lua" in files, "Isolate Vanguard from earlier studies")
+        plan=load(HERE / "vanguard.json")
     else:
         require("roster.lua" not in files, "Unexpected roster adapter")
     for start in files["spec"].split(","):
@@ -25,7 +26,7 @@ def validate(files, plan):
         require(label == str(int(label)) and 0 <= int(label) < 10**9, "Use a canonical draw label")
         require(wave == str(int(wave)) and 1 <= int(wave) <= (90 if policy=="verify" else 1000),
                 "Invalid wave horizon for " + policy)
-    if files["spec"] in (plan["comparison"],plan["opening"]):
+    if files["spec"] in (plan.get("comparison"),plan["opening"]):
         require(files["build"] == plan["build"] and files["battle_limit"] == plan["battle_limit"],
                 "Frozen experiment build or timeout changed")
         for name,value in plan["files"].items():

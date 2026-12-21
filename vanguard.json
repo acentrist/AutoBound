@@ -1,0 +1,42 @@
+{
+  "build": "27477013",
+  "battle_limit": 108000,
+  "milestones": [
+    10,
+    25,
+    50,
+    100,
+    150,
+    151
+  ],
+  "primary": 151,
+  "prerequisites": [
+    "hammer",
+    "W09",
+    "A09",
+    "prism_D",
+    "eligible",
+    "recruit",
+    "replacement_at_cap"
+  ],
+  "revision": "c05934aba6e89b022d65c7bca4cb478315367bed",
+  "pilot": "vanguard:137:25,vanguard:563:25,vanguard:947:25",
+  "opening": "vanguard:3109:151,vanguard:3221:151,vanguard:3343:151,vanguard:3467:151,vanguard:3581:151,vanguard:3709:151,vanguard:3833:151,vanguard:3967:151,vanguard:4079:151,vanguard:4201:151",
+  "files": {
+    "Expedition/journey.patch": "e78aebc74721efbeb329ce5f3195116160d87c6e690d91afa9b4d29ed650976f",
+    "Expedition/00_driver.lua": "bdf636d19e147e215abda82854e84837e73fdc4caf6cba848489dc300a07dd95",
+    "Expedition/10_combat.lua": "2c2044713b62b0b6c8a1d69443a7997eb312b615708deb124b96c6f74eda5faf",
+    "Expedition/20_policy.lua": "2b158a9443b488d40603e865fe5218ba7f5502189a70f99f8fae5a33411b5f5d",
+    "Expedition/22_choices.lua": "85b7d5a8c77fd7885329e3fde95304d36c362e21d6f7eb68391d8111b700ec27",
+    "Expedition/24_hammer.lua": "121283f6c3c2528fc61f15c6fb8c6149b9787428fb31cdfcc858a80ac4b7676d",
+    "Expedition/30_adapter.lua": "53aeedae15a06815a21996cd003ea829a82709c35d93c836d0f351c926cb1d84",
+    "Expedition/99_expedition.lua": "05a9151abf6f16f117279b54af30abd9b3906b24a9a6fc2753e72bd5b2ff5b08",
+    "roster.lua": "6a1bb280202e46681018a6c9a402e7d76b438eb27822a823c043c985a41b2ca6",
+    "Roster/10_transfer.lua": "8b3f2c619ec52aa300306eb4939101c0d9ebb4d6c69a040f919493bb7a0a44e3",
+    "Roster/20_field.lua": "9376de1433f5d28a98384a18786279c425c830e436c8477ad2f41a440cb32a44",
+    "Roster/30_plan.lua": "073f7bf42406987e9e2af771e85c10fdb7b04b8d95519f7e50138dac102d201d",
+    "Roster/35_choices.lua": "eb4243fa256d3d975fbe25ea1256d941db560682076a78fca01855a1a1e298ad",
+    "Roster/40_adapter.lua": "4725fa33a2c9ac80e84ee542c500bb223d1aebc4f3184ecbc5d8ceba021e248b",
+    "combined.lua": "4530fe63f8adb73c282e846d20df9a18ce52b10728bb9891718ecf93ac6e3aa2"
+  }
+}

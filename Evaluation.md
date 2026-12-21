@@ -22,6 +22,18 @@ Require the same build, profile, options, public label, collector, every recorde
 
 Compare the decision wave through the next gatekeeper and following ordinary wave. The W151 cutoff can censor a late decision. Record the levels gained, first base loss, wins, deaths, hits on paid fighters, control gaps, kills, new followers and their share of effective damage. A survivor in one arm cannot prove the other would have failed.
 
+## Full roster opening
+
+The independent [Vanguard schedule](vanguard.json) fixes the complete W151 collector, including the versioned roster, before any of the three policies see these ten labels. The 25-wave pilot uses the earlier development labels 137, 563 and 947. Keep the pilot separate. A shorter campaign, a technical failure or a later policy revision cannot replace a declared result.
+
+Use one W1 start per label on the same map, difficulty, detached research and clock as the other policies. The machine is Nudge. The treatment changes hiring, classes, mark selection, donor allocation, the early shop and the target order together. Use the same W151 primary outcome, milestones, acquisition counts and denominators. A fresh start with the same public seed can diverge before combat. Treat a small advantage as a lead for follow-up. Each early loss is retained with the preceding field, including trained units that were consumed.
+
+```powershell
+$v = Get-Content -Raw .\vanguard.json | ConvertFrom-Json
+.\Capture.ps1 -Study expedition -RunSpec $v.pilot -LovelyZip $lovely -OutDir $pilot
+.\Capture.ps1 -Study expedition -RunSpec $v.opening -LovelyZip $lovely -OutDir $validation
+```
+
 ## Decisions after the test
 
 Keep Phantom by default if it fits and Seraph can renew followers. Change that recommendation only if measured benefits to survival, recruitment or control justify the irreversible transfer. If the opening still fails, identify the first limiting event before selecting a further test. Do not relabel a development attempt as a new start.

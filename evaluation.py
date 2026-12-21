@@ -1,4 +1,4 @@
-"""Score only the runs declared in evaluation.json, preserving every planned start."""
+"""Score only the predeclared panels, preserving every planned start."""
 from __future__ import annotations
 
 from collections import Counter, defaultdict
@@ -72,7 +72,8 @@ def score(paths, plan, planned):
 
 
 def evaluate(root, paths):
-    plan = store.load(HERE / "evaluation.json")
+    baseline = store.load(HERE / "evaluation.json")
+    vanguard = store.load(HERE / "vanguard.json")
     panels = defaultdict(list)
     for p in paths:
         panels[p.id.split("/")[0]].append(p)
@@ -80,11 +81,12 @@ def evaluate(root, paths):
     for name, group in panels.items():
         with gzip.open(root/name/store.packed("files.json"), "rt", encoding="utf-8") as f:
             files = parse_line(f.read())
-        for key in ("opening","comparison"):
+        for plan,key,study in ((baseline,"opening","opening"),(baseline,"comparison","comparison"),
+                               (vanguard,"opening","vanguard")):
             if files.get("spec") != plan[key]:
                 continue
             planned = verify_panel(plan,key,files,group)
-            result.append(dict(archive=name, schedule=key, end=plan["primary"],
+            result.append(dict(archive=name, schedule=study, end=plan["primary"],
                                groups=score(group,plan,planned)))
     return result
 
@@ -92,12 +94,17 @@ def evaluate(root, paths):
 def present(panels, table):
     lines = []
     for panel in panels:
-        if panel["schedule"] != "opening":
+        if panel["schedule"] not in ("opening","vanguard"):
             continue
-        lines += ["## Frozen opening evaluation", "",
+        intro = ("Vanguard uses one new start per label, in a separate process on Nudge. The schedule and "
+                 "combined collector were fixed before the opening studies. It changes several decisions together. "
+                 "These observations cannot isolate the effect of an individual transfer."
+                 if panel["schedule"]=="vanguard" else
                   "Each label appears once under each policy. The starting order alternates by label. "
                   "The two policies change core selection and shop spending together. A shared label does "
-                  "not guarantee identical offers or combat. Count all started runs, including unresolved ones. "
+                  "not guarantee identical offers or combat.")
+        title="Frozen Vanguard evaluation" if panel["schedule"]=="vanguard" else "Frozen opening evaluation"
+        lines += ["## "+title, "", intro+" Count all started runs, including unresolved ones. "
                   "The W columns require an uninterrupted chain of wins with zero base loss through that wave.", "",
                   "Archive " + panel["archive"] + ". See the [protocol](../../../Evaluation.md).", ""]
         groups = panel["groups"]

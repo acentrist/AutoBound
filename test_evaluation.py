@@ -31,6 +31,25 @@ class Opening(unittest.TestCase):
             self.assertTrue(x["waves"]==y["waves"]==151)
         self.assertEqual(len(evaluation.decode(self.plan["comparison"])),3)
 
+    def test_vanguard_has_its_own_fixed_collector(self):
+        plan=store.load(HERE/"vanguard.json")
+        draws=evaluation.decode(plan["opening"])
+        self.assertEqual([x["label"] for x in draws],[x["label"] for x in self.starts[::2]])
+        self.assertTrue(all(x["policy"]=="vanguard" and x["waves"]==151 for x in draws))
+        self.assertFalse({x["label"] for x in evaluation.decode(plan["pilot"])} & {x["label"] for x in draws})
+        meta=dict(plan["files"],build=plan["build"],study="expedition",battle_limit=108000,spec=plan["opening"])
+        self.assertEqual(expedition_preflight.validate(meta,self.plan),10)
+        for key in ("combined.lua","roster.lua","Roster/30_plan.lua","Expedition/20_policy.lua"):
+            with self.subTest(name=key),self.assertRaisesRegex(ValueError,"differs"):
+                expedition_preflight.validate({**meta,key:"changed"},self.plan)
+        path=test_run(1,5,broken=5,outcome="unresolved")
+        path.cfg=draws[0]
+        planned=evaluation.verify_panel(plan,"opening",meta,[path])
+        panel=evaluation.score([path],plan,planned)
+        self.assertEqual((panel[0]["started"],panel[0]["not_started"]),(1,9))
+        text=evaluation.present([dict(schedule="vanguard",archive="case",groups=panel)],lambda h,r:["table"])
+        self.assertIn("## Frozen Vanguard evaluation",text)
+
     def test_preflight_before_launch(self):
         f = dict(self.plan["files"],build="27477013",study="expedition",battle_limit=108000,
                  spec=self.plan["opening"])
