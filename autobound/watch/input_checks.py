@@ -46,6 +46,43 @@ def core(name, info, receipt):
             "Core delivery or countdown mismatch")
 
 
+class Replacement:
+    """Follow the same item and the same hand from deferral through selection."""
+    def __init__(self):
+        self.expect = None
+
+    def accept(self, name, info, receipt):
+        if not self.expect:
+            require(name not in {"inventory_open", "core_confirm", "core_discard", "core_resume"},
+                    "Core replacement without a deferral")
+            if name == "core_defer":
+                before, choice = info["input"], info["choice"]
+                self.old, self.new = choice["discard"], choice["id"]
+                self.remaining = set(before["held"])-{self.old}
+                self.cards, self.order = before["cards"], before["order"]
+                self.expect = "inventory_open"
+            return
+        # The released hand can reopen on its own or require the scroll.
+        require(name == self.expect or self.expect == "core_resume" and name == "core_select",
+                "Interrupted core replacement")
+        if name in ("inventory_open", "core_confirm", "core_discard"):
+            require(info["id"] == self.old, "Wrong discarded core")
+            if name == "core_discard":
+                require(set(receipt["remaining"]) == self.remaining and len(receipt["remaining"]) == 7,
+                        "Wrong remaining inventory")
+            self.expect = {"inventory_open": "core_confirm", "core_confirm": "core_discard",
+                           "core_discard": "core_resume"}[name]
+        elif name == "core_resume":
+            require(info["cards"] == self.cards, "Different deferred hand")
+            self.expect = "core_select"
+        else:
+            after = info["input"]
+            require(after["cards"] == self.cards and after["order"] == self.order
+                    and set(after["held"]) == self.remaining and info["choice"]["id"] == self.new,
+                    "Wrong replacement card")
+            self.expect = None
+
+
 def confirm(name, info, receipt):
     require(isinstance(receipt, dict) and receipt, "Empty receipt")
     if name.startswith("menu_"):

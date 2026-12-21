@@ -42,6 +42,7 @@ class Workflows(unittest.TestCase):
         self.assertEqual(list(result["transactions"]), ["core_defer", "inventory_open", "core_confirm",
                          "core_discard", "core_resume", "core_select", "core_skip"])
         self.assertEqual(self.play("replaceCore", True, "Deferred offer changed")["actions"], 4)
+        self.assertEqual(self.play("replaceCore", "other", "Wrong core discarded")["actions"], 3)
 
     def test_reroll_discount_then_exit(self):
         out = self.play("rerollShop")

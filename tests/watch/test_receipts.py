@@ -1,7 +1,7 @@
 """Positive and negative transaction controls without a running game."""
 import unittest
 
-from autobound.watch.input_checks import confirm, settlement
+from autobound.watch.input_checks import Replacement, confirm, settlement
 
 
 class Receipts(unittest.TestCase):
@@ -78,6 +78,27 @@ class Receipts(unittest.TestCase):
         confirm("core_reroll", info, dict(after, free=0, order=1, essence=1))
         with self.assertRaisesRegex(ValueError, "payment"):
             confirm("core_reroll", info, dict(after, free=0, order=1, essence=2))
+
+    def test_core_swap_tracks_discard_and_resumed_offer(self):
+        items = ["10", "26", "04", "07", "15", "19", "22", "27"]
+        hand = dict(cards=["01", "12", "21"], held=items, order=11)
+        before = dict(input=hand, choice=dict(id="12", discard="10"))
+        after = dict(input=dict(hand, held=items[1:]), choice=dict(id="12"))
+        log = Replacement()
+        log.accept("core_defer", before, {})
+        with self.assertRaisesRegex(ValueError, "discarded core"):
+            log.accept("inventory_open", dict(id="19"), {})
+        for step in ("inventory_open", "core_confirm"):
+            log.accept(step, dict(id="10"), {})
+        with self.assertRaisesRegex(ValueError, "remaining inventory"):
+            log.accept("core_discard", dict(id="10"), dict(remaining=items[:-1]))
+        log.accept("core_discard", dict(id="10"), dict(remaining=items[1:]))
+        with self.assertRaisesRegex(ValueError, "deferred hand"):
+            log.accept("core_resume", dict(cards=hand["cards"][::-1]), {})
+        with self.assertRaisesRegex(ValueError, "replacement card"):
+            log.accept("core_select", dict(after, choice=dict(id="01")), {})
+        log.accept("core_select", after, {})
+        self.assertIsNone(log.expect)
 
     def test_intake_marks_and_roster_count(self):
         info = dict(receiver=19, victim=16, count=7, expected=51, marks=[dict(id="overlord", level=5)])

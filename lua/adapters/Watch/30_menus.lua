@@ -9,6 +9,12 @@ end
 local function same(cards,initial)
    return W.json(ids(cards))==W.json(initial)
 end
+local function held(expected)
+   local list,current=W.inventory()
+   if #list~=#expected then return false end
+   for _,id in ipairs(expected)do if not current[id]then return false end end
+   return true
+end
 local function button(label,where,name,details,after,guard)
    if not where then return W.wait(label.." control")end
    W.click(name,where,details,after,guard)
@@ -45,17 +51,17 @@ local function swap(r,h,active)
             r.phase="confirm"
             return {id=old}
          end
-      end,function()return W.equipped(old) and ui._deferredCoreSelect~=nil end)
+      end,function()return held(r.before) and ui._deferredCoreSelect~=nil end)
    elseif r.phase=="resume"then
       if active and h.mode~="detail"then
-         assert(same(h.offers,r.cards),"Deferred offer changed")
+         assert(same(h.offers,r.cards)and held(r.remaining),"Deferred offer changed")
          W.replace=nil
          return true
       end
       return button("resume offer",W.button(ui,"_coreScrollRect"),"core_resume",{cards=r.cards},function()
          local now=ui._coreSelect
          if now and now.active and now.mode~="detail"then
-            assert(same(now.offers,r.cards),"Deferred offer changed")
+            assert(same(now.offers,r.cards)and held(r.remaining),"Deferred offer changed")
             W.replace=nil
             return {cards=r.cards}
          end
@@ -69,10 +75,11 @@ local function swap(r,h,active)
          if first then
             if h._discardConfirm then r.phase="discard";return {id=old,confirm=true}end
          elseif not W.equipped(old)and #W.inventory()==7 then
+            assert(held(r.remaining),"Wrong core discarded")
             r.phase="resume"
-            return {id=old,held=7}
+            return {id=old,held=7,remaining=W.inventory()}
          end
-      end,function()return h.active and W.equipped(old)and first~=not not h._discardConfirm end)
+      end,function()return h.active and held(r.before)and first~=not not h._discardConfirm end)
    end
    return true
 end
@@ -90,6 +97,9 @@ function W.cores()
             price=h.rerollCost,spent=hand.spent,essence=jungsu,free=coreFreeRerollsRemaining}
    local a=F.core(v)
    local kind=a.discard and "defer"or a.kind
+   if hand.replacement then
+      assert(kind=="select"and hand.replacement==a.id,"Different replacement after discard")
+   end
    local p
    if kind=="select"then p=W.button(h,"choiceRects cardRects",a.pos)or W.button(ui,"_coreSelectChoiceRects",a.pos)
    elseif kind=="defer"then p=W.button(h,"backRect")
@@ -97,23 +107,29 @@ function W.cores()
    return button("core "..kind,p,"core_"..kind,{input=v,choice=a},function()
       if kind=="defer"then
          if not ui._deferredCoreSelect then return end
-         assert(W.equipped(a.discard)and #W.inventory()==8,"Inventory changed on defer")
-         W.replace={old=a.discard,cards=v.cards,phase="open"}
+         assert(held(v.held)and #v.held==8,"Inventory changed on defer")
+         local remaining={}
+         for _,id in ipairs(v.held)do if id~=a.discard then remaining[#remaining+1]=id end end
+         hand.replacement=a.id
+         W.replace={old=a.discard,cards=v.cards,phase="open",before=v.held,remaining=remaining}
       elseif kind=="reroll"then
          local nextHand=ui._coreSelect
          if jungsu~=v.essence-v.price or coreFreeRerollsRemaining~=v.free-(v.price==0 and 1 or 0)then return end
          if not nextHand or not nextHand.active or #nextHand.offers~=3 then return end
-         assert(coreSelectionsMade==v.order-1,"Core count changed during redraw")
+         assert(coreSelectionsMade==v.order-1 and held(v.held),"Core count changed during redraw")
          hand.attempt=hand.attempt+1;hand.spent=hand.spent+v.price
       else
          if coreSelectionsMade~=v.order then return end
          if kind=="select"and not W.equipped(a.id)then return end
+         local expected=Expedition.transfer.copy(v.held)
+         if kind=="select"then expected[#expected+1]=a.id end
+         assert(held(expected),"Unexpected inventory after core selection")
          W.hand=nil
       end
       return {held=W.inventory(),order=coreSelectionsMade,free=coreFreeRerollsRemaining,essence=jungsu}
    end,function()
       return h.active and ui._coreSelect==h and same(h.offers,v.cards)and jungsu==v.essence
-             and coreFreeRerollsRemaining==v.free and h.rerollCost==v.price
+             and coreFreeRerollsRemaining==v.free and h.rerollCost==v.price and held(v.held)
    end)
 end
 local function shopCards()

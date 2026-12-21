@@ -54,12 +54,13 @@ function replaceCore(stale)
    assert(W.cores())
    act("core_discard",280,function()
       table.remove(ui._equippedCoreRects,1)
+      if stale=="other"then equip(5,"34")end
       detail.active=false
    end)
    assert(W.cores())
    act("core_resume",250,function()
       ui._coreSelect=hand;hand.active=true;ui._deferredCoreSelect=nil
-      if stale then hand.offers[3].id="24"end
+      if stale==true then hand.offers[3].id="24"end
    end)
    assert(W.cores())
    act("core_select",220,function()

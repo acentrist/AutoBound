@@ -5,7 +5,7 @@ from collections import Counter
 
 from autobound.core.records import digest, load, read_lines, require
 from autobound.watch.assemble import BUILD, MOD
-from autobound.watch.input_checks import confirm, number, settlement
+from autobound.watch.input_checks import Replacement, confirm, number, settlement
 
 
 def emitted(gesture):
@@ -34,6 +34,7 @@ def emitted(gesture):
 
 def verify(events, result, options):
     counts = Counter()
+    replacement = Replacement()
     started = guarded = done = False
     closed = actions = num = frame = at = 0
     pending = battle = None
@@ -90,6 +91,7 @@ def verify(events, result, options):
             name, receipt = x["name"], x["receipt"]
             info = pending["info"]
             confirm(name, info, receipt)
+            replacement.accept(name, info, receipt)
             if name == "battle":
                 require(started and battle is None and receipt["wave"] == closed+1 and not spin
                         and not merge and not stone, "Unexpected battle")
@@ -156,6 +158,8 @@ def verify(events, result, options):
                     "End envelope mismatch")
             require(not pending or (not pending.get("down") and x["reason"] in ("operator", "blocked")),
                     "Held input at shutdown")
+            require(not replacement.expect or x["reason"] in ("operator", "blocked"),
+                    "Incomplete core replacement")
             require(x["reason"] in ("operator", "horizon", "defeat", "inspected", "blocked"), "Unknown stop")
             require(terminal == (x["reason"] == "defeat"), "Defeat mismatch")
             if x["reason"] == "horizon":
