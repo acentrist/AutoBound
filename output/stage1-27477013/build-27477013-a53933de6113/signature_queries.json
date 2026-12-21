@@ -1,0 +1,47 @@
+{
+  "A": {
+    "advanced": "blind",
+    "legendary": "skyward_strike",
+    "normal": "volley",
+    "prism": "timeless",
+    "rare": "chain"
+  },
+  "D": {
+    "advanced": "lifesteal",
+    "legendary": "shadow_clone",
+    "normal": "relentless",
+    "prism": "overlord",
+    "rare": "execute"
+  },
+  "H": {
+    "advanced": "block",
+    "legendary": "revival",
+    "normal": "overdrive",
+    "prism": "ruin",
+    "rare": "enlarge"
+  },
+  "Joker": {
+    "special": "shrink"
+  },
+  "M": {
+    "advanced": "poison",
+    "legendary": "meteor",
+    "normal": "transfer",
+    "prism": "colossus_descent",
+    "rare": "chill"
+  },
+  "S": {
+    "advanced": "knockback",
+    "legendary": "soul_split",
+    "normal": "pierce",
+    "prism": "undying_soul",
+    "rare": "fear"
+  },
+  "W": {
+    "advanced": "bash",
+    "legendary": "earthquake",
+    "normal": "brace",
+    "prism": "majesty",
+    "rare": "self_destruct"
+  }
+}

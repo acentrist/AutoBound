@@ -1,0 +1,384 @@
+{
+  "BATTLEFIELD_WEIGHT": [
+    1.7,
+    1.5,
+    1.3,
+    1.2,
+    1.1,
+    1
+  ],
+  "BOSS_BASE": {
+    "Cosmic Sovereign": {
+      "dmg": 30,
+      "hp": 31500
+    },
+    "Doom Dragon": {
+      "dmg": 32,
+      "hp": 23400
+    },
+    "우주 제왕": {
+      "dmg": 30,
+      "hp": 31500
+    },
+    "우주 제왕 (Cosmic Sovereign)": {
+      "dmg": 30,
+      "hp": 31500
+    },
+    "파멸 드래곤": {
+      "dmg": 32,
+      "hp": 23400
+    },
+    "파멸 드래곤 (Doom Dragon)": {
+      "dmg": 32,
+      "hp": 23400
+    }
+  },
+  "BOSS_MEASURED": [
+    {
+      "10": 1.453,
+      "20": 3.957,
+      "30": 5.187
+    },
+    {
+      "10": 1.664,
+      "20": 3.274,
+      "30": 3.364
+    },
+    {
+      "10": 1.576,
+      "20": 3.456,
+      "30": 3.748
+    },
+    {
+      "10": 1.493,
+      "20": 3.851,
+      "30": 3.101
+    },
+    {
+      "10": 1.619,
+      "20": 3.101,
+      "30": 2.636
+    },
+    {
+      "10": 1.619,
+      "20": 2.636,
+      "30": 3.018
+    }
+  ],
+  "BOSS_SKIP": {
+    "champion": true,
+    "giant": true,
+    "mirror": true,
+    "runt": true,
+    "splitter": true
+  },
+  "BOSS_STEPS": [
+    100,
+    130,
+    160,
+    190,
+    220,
+    250,
+    300
+  ],
+  "BOSS_TARGET": 3.6,
+  "BOSS_WAVES": [
+    10,
+    20,
+    30
+  ],
+  "COLOR": [
+    0.74,
+    0.56,
+    1,
+    1
+  ],
+  "DEPTH_FROM": 41,
+  "DIFFICULTY": 3,
+  "DMG_GROWTH": 0.018,
+  "DOOR_ESSENCE_BASE": 6,
+  "DOOR_ESSENCE_STEP": 2,
+  "DOOR_FROM": 40,
+  "DOOR_GOLD_BASE": 900,
+  "DOOR_GOLD_STEP": 300,
+  "DOOR_REWARDS": {
+    "core": true,
+    "essence": true,
+    "fate": true,
+    "gold": true
+  },
+  "DOOR_TWICE_FROM": 5,
+  "EASE": 0.05,
+  "EASE_WAVES": 10,
+  "ELITES": {
+    "berserk": {
+      "enrageAspd": 0.4,
+      "enrageAt": 0.5,
+      "enrageAtk": 0.6,
+      "enrageScale": 1.4,
+      "hp": 2,
+      "ring": true,
+      "scale": 1.25
+    },
+    "champion": {
+      "atk": 1.3,
+      "hp": 2.5,
+      "ring": true,
+      "scale": 1.25
+    },
+    "charger": {
+      "chargeMove": 1.5,
+      "firstHit": 2,
+      "hp": 1.8,
+      "ring": true
+    },
+    "ember": {
+      "explode": 1,
+      "explodeR": 40,
+      "hp": 1.5,
+      "ring": true,
+      "scale": 0.75
+    },
+    "frost": {
+      "chill": 0.2,
+      "chillDur": 2,
+      "hp": 1.8,
+      "look": true,
+      "ring": true
+    },
+    "giant": {
+      "aspd": 0.7,
+      "atk": 1.5,
+      "hp": 3,
+      "move": 0.7,
+      "scale": 1.5,
+      "steady": true
+    },
+    "gilt": {
+      "gold": 25,
+      "hp": 2.5,
+      "look": true,
+      "scale": 1.25
+    },
+    "guardian": {
+      "guardCut": 0.25,
+      "guardR": 80,
+      "hp": 2,
+      "ring": true,
+      "scale": 1.25
+    },
+    "ironclad": {
+      "directTaken": 0.6,
+      "hp": 1.5,
+      "move": 0.85,
+      "ring": true
+    },
+    "mirror": {
+      "hp": 1.8,
+      "look": true,
+      "reflect": 0.2,
+      "ring": true
+    },
+    "regen": {
+      "hp": 2,
+      "regen": 0.04,
+      "regenDelay": 2,
+      "ring": true
+    },
+    "runt": {
+      "aspd": 1.3,
+      "hp": 1.2,
+      "move": 1.6,
+      "ring": true,
+      "scale": 0.75
+    },
+    "shade": {
+      "dodge": 0.25,
+      "hp": 1.8,
+      "look": true
+    },
+    "splitter": {
+      "hp": 2,
+      "ring": true,
+      "scale": 1.25,
+      "split": 2,
+      "splitHp": 0.25
+    },
+    "statue": {
+      "aspd": 0.75,
+      "hitCap": 0.1,
+      "hp": 2.2,
+      "look": true,
+      "move": 0.6,
+      "scale": 1.25
+    },
+    "vampire": {
+      "hp": 1.8,
+      "lifesteal": 0.3,
+      "look": true
+    },
+    "venom": {
+      "hp": 1.8,
+      "look": true,
+      "poison": 0.2,
+      "poisonDur": 3
+    },
+    "wraith": {
+      "hp": 1.8,
+      "ignoreFirst": true,
+      "look": true
+    }
+  },
+  "ELITE_FAMILY": [
+    [
+      "champion",
+      "giant",
+      "berserk",
+      "ironclad",
+      "runt",
+      "charger"
+    ],
+    [
+      "champion",
+      "wraith",
+      "shade",
+      "venom",
+      "splitter",
+      "regen"
+    ],
+    [
+      "champion",
+      "vampire",
+      "runt",
+      "charger",
+      "berserk",
+      "gilt"
+    ],
+    [
+      "champion",
+      "ironclad",
+      "regen",
+      "venom",
+      "statue",
+      "giant"
+    ],
+    [
+      "champion",
+      "ember",
+      "vampire",
+      "shade",
+      "wraith",
+      "berserk"
+    ],
+    [
+      "champion",
+      "mirror",
+      "frost",
+      "guardian",
+      "splitter",
+      "gilt"
+    ]
+  ],
+  "GATEKEEPER_EVERY": 50,
+  "GATEKEEPER_FROM": 100,
+  "GATEKEEPER_HP": 1.5,
+  "HP_GROWTH": 0.036,
+  "JUDGEMENT_WAVE": 25,
+  "LOOP_FROM": 30,
+  "MEDALS": [
+    {
+      "id": "bronze",
+      "wave": 50
+    },
+    {
+      "id": "silver",
+      "wave": 70
+    },
+    {
+      "id": "gold",
+      "wave": 90
+    },
+    {
+      "id": "abyss",
+      "wave": 110
+    }
+  ],
+  "NORMAL_WAVES": [
+    21,
+    22,
+    23,
+    24,
+    26,
+    27,
+    28,
+    29
+  ],
+  "ORIGINITE_DEEP_GATE": 20,
+  "ORIGINITE_HARD_MULTIPLIER": 3,
+  "ORIGINITE_HARD_TO_WAVE": 30,
+  "ORIGINITE_STAGE_MULTIPLIERS": [
+    2,
+    3,
+    4,
+    6,
+    9,
+    13
+  ],
+  "POISON_FLAT_FROM": 150,
+  "RANGED_REACH": 80,
+  "RECENT_MAX": 10,
+  "STACK_FROM": [
+    81,
+    121,
+    161
+  ],
+  "STAGES": 6,
+  "TRIBES": [
+    "deep",
+    "blood",
+    "frost",
+    "ash",
+    "venom",
+    "royal",
+    "shadow",
+    "sand"
+  ],
+  "TRIBE_TRAITS": {
+    "ash": {
+      "dotTaken": -0.4,
+      "hp": 0.06
+    },
+    "blood": {
+      "atk": 0.12,
+      "hp": -0.05
+    },
+    "deep": {
+      "hp": 0.1
+    },
+    "frost": {
+      "aspd": -0.1,
+      "hp": 0.2
+    },
+    "royal": {
+      "hp": 0.15,
+      "originite": 0.25
+    },
+    "sand": {
+      "aspd": 0.15,
+      "hp": -0.08
+    },
+    "shadow": {
+      "meleeTaken": 0.1,
+      "rangedTaken": -0.2
+    },
+    "venom": {
+      "atk": 0.06,
+      "healCut": 0.3,
+      "healCutDur": 2
+    }
+  },
+  "UNLOCK_DIFFICULTY": 1,
+  "UNLOCK_STAGE": 6,
+  "WEIGHT_FROM": 20,
+  "WEIGHT_FULL_AT": 40
+}

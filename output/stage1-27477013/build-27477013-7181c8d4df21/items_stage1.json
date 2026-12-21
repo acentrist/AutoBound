@@ -1,0 +1,2118 @@
+{
+  "01": {
+    "basicAttackDamageBonus": [
+      0.06,
+      0.09,
+      0.12
+    ],
+    "buildTypes": [
+      "기본 공격",
+      "범용 보강"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "모든 아군의 기본 공격 피해가 6% 증가합니다. (Lv.1)",
+    "effects_en": {
+      "1": "All allies basic attack damage +6%. (Lv.1)",
+      "2": "All allies basic attack damage +9%. (Lv.2)",
+      "3": "All allies basic attack damage +12%. (Lv.3)",
+      "4": "All allies basic attack damage +15%. (Lv.4)"
+    },
+    "gearLevel": {
+      "basicAttackDamageBonus": 0.15
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/01 Sturdy Fist.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "01",
+    "initiallyUnlocked": true,
+    "key": "SturdyFist",
+    "maxLevel": 3,
+    "name": "굳센 주먹 (Sturdy Fist)",
+    "name_en": "Sturdy Fist",
+    "price": 2,
+    "prices": [
+      2,
+      3,
+      4
+    ],
+    "rarity": "C",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "02": {
+    "buildTypes": [
+      "보호막",
+      "첫 교전",
+      "생존"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "전투 시작 시 모든 아군이 최대 {hp.png}의 8% 보호막을 얻습니다. 보호막은 처음 피해를 받은 뒤 5초간 유지됩니다. (Lv.1)",
+    "effects_en": {
+      "1": "At battle start, all allies gain a shield equal to 8% of max {hp.png}. Lasts 5 seconds after the first hit. (Lv.1)",
+      "2": "At battle start, all allies gain a shield equal to 12% of max {hp.png}. Lasts 5 seconds after the first hit. (Lv.2)",
+      "3": "At battle start, all allies gain a shield equal to 16% of max {hp.png}. Lasts 5 seconds after the first hit. (Lv.3)",
+      "4": "At battle start, all allies gain a shield equal to 20% of max {hp.png}. Lasts 5 seconds after the first hit. (Lv.4)"
+    },
+    "gearLevel": {
+      "shieldMaxHpRatio": 0.2
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/02 Sturdy Shield.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "02",
+    "initiallyUnlocked": true,
+    "key": "SturdyShield",
+    "maxLevel": 3,
+    "name": "튼튼한 방패 (Sturdy Shield)",
+    "name_en": "Sturdy Shield",
+    "price": 2,
+    "prices": [
+      2,
+      3,
+      4
+    ],
+    "rarity": "C",
+    "shieldDuration": 5,
+    "shieldMaxHpRatio": [
+      0.08,
+      0.12,
+      0.16
+    ],
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "03": {
+    "buildTypes": [
+      "긴급 회복",
+      "핵심 유닛 보호"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "전투당 1회, 처음 {hp.png} 30% 이하가 된 아군을 최대 {hp.png}의 20%만큼 즉시 회복시킵니다. (Lv.1)",
+    "effects_en": {
+      "1": "Once per battle, instantly heals the first ally to fall to 30% {hp.png} or less for 20% of max {hp.png}. (Lv.1)",
+      "2": "Once per battle, instantly heals the first ally to fall to 30% {hp.png} or less for 28% of max {hp.png}. (Lv.2)",
+      "3": "Once per battle, instantly heals the first ally to fall to 30% {hp.png} or less for 36% of max {hp.png}. (Lv.3)",
+      "4": "Once per battle, instantly heals the first ally to fall to 30% {hp.png} or less for 44% of max {hp.png}. (Lv.4)"
+    },
+    "gearLevel": {
+      "healPct": 0.44
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "healPct": [
+      0.2,
+      0.28,
+      0.36
+    ],
+    "icon": "src/sprites/icons/relics icon/item icons/03 First Aid.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "03",
+    "initiallyUnlocked": true,
+    "key": "FirstAid",
+    "maxLevel": 3,
+    "name": "응급 처치 (First Aid)",
+    "name_en": "First Aid",
+    "price": 2,
+    "prices": [
+      2,
+      3,
+      4
+    ],
+    "rarity": "C",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "04": {
+    "buildTypes": [
+      "보호막 전달",
+      "전열·후열 연계"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "아군의 보호막이 깨지면, {hp.png} 비율이 가장 낮은 다른 아군 1명이 최대 {hp.png}의 6% 보호막을 얻습니다. (Lv.1)",
+    "effects_en": {
+      "1": "When an ally's shield breaks, one other ally with the lowest {hp.png} percentage gains a shield of 6% of max {hp.png}. (Lv.1)",
+      "2": "When an ally's shield breaks, one other ally with the lowest {hp.png} percentage gains a shield of 9% of max {hp.png}. (Lv.2)",
+      "3": "When an ally's shield breaks, one other ally with the lowest {hp.png} percentage gains a shield of 12% of max {hp.png}. (Lv.3)",
+      "4": "When an ally's shield breaks, one other ally with the lowest {hp.png} percentage gains a shield of 15% of max {hp.png}. (Lv.4)"
+    },
+    "gearLevel": {
+      "shieldMaxHpRatio": 0.15
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/04 Broken Shield.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "04",
+    "initiallyUnlocked": true,
+    "key": "BrokenShield",
+    "maxLevel": 3,
+    "name": "부서진 방패 (Broken Shield)",
+    "name_en": "Broken Shield",
+    "price": 2,
+    "prices": [
+      2,
+      3,
+      4
+    ],
+    "rarity": "C",
+    "shieldDuration": 4,
+    "shieldMaxHpRatio": [
+      0.06,
+      0.09,
+      0.12
+    ],
+    "stage": "all",
+    "stage1": true,
+    "triggerCooldown": 3,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "05": {
+    "buildTypes": [
+      "원거리",
+      "헛공격 방지",
+      "처치 연계"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "날아가는 원거리 기본 공격의 대상이 먼저 죽으면, 다른 적을 추적해 20% 추가 피해를 줍니다. (Lv.1)",
+    "effects_en": {
+      "1": "If a ranged basic attack's target dies while the projectile is in flight, it tracks another enemy and deals 20% bonus damage. (Lv.1)",
+      "2": "If a ranged basic attack's target dies while the projectile is in flight, it tracks another enemy and deals 35% bonus damage. (Lv.2)",
+      "3": "If a ranged basic attack's target dies while the projectile is in flight, it tracks another enemy and deals 50% bonus damage. (Lv.3)",
+      "4": "If a ranged basic attack's target dies while the projectile is in flight, it tracks another enemy and deals 65% bonus damage. (Lv.4)"
+    },
+    "gearLevel": {
+      "retargetDamageBonus": 0.65
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/05 Hunter’s Lens.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "05",
+    "initiallyUnlocked": true,
+    "key": "HuntersLens",
+    "maxLevel": 3,
+    "name": "사냥꾼의 렌즈 (Hunter’s Lens)",
+    "name_en": "Hunter’s Lens",
+    "panelActivationFeedback": false,
+    "price": 2,
+    "prices": [
+      2,
+      3,
+      4
+    ],
+    "rarity": "C",
+    "retargetDamageBonus": [
+      0.2,
+      0.35,
+      0.5
+    ],
+    "retargetRadius": 90,
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "06": {
+    "buildTypes": [
+      "전열",
+      "큰 피해 방어"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "damageReduction": [
+      0.1,
+      0.15,
+      0.2
+    ],
+    "effect": "가장 앞에 배치한 아군 1명이 받는 피해 -10%. (Lv.1)",
+    "effects_en": {
+      "1": "The ally placed furthest forward takes 10% less damage. (Lv.1)",
+      "2": "The ally placed furthest forward takes 15% less damage. (Lv.2)",
+      "3": "The ally placed furthest forward takes 20% less damage. (Lv.3)",
+      "4": "The ally placed furthest forward takes 25% less damage. (Lv.4)"
+    },
+    "gearLevel": {
+      "damageReduction": 0.25
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/06 Frontline Armor.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "06",
+    "initiallyUnlocked": true,
+    "key": "FrontlineArmor",
+    "maxLevel": 3,
+    "name": "전열 갑옷 (Frontline Armor)",
+    "name_en": "Frontline Armor",
+    "price": 2,
+    "prices": [
+      2,
+      3,
+      4
+    ],
+    "rarity": "C",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "07": {
+    "blocks": [
+      1,
+      2,
+      3
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "원거리 아군은 전투마다 적의 원거리 기본 공격을 처음 1회 완전히 막습니다. (Lv.1)",
+    "effects_en": {
+      "1": "Each battle, ranged allies completely block the first enemy ranged basic attack that hits them. (Lv.1)",
+      "2": "Each battle, ranged allies completely block the first 2 enemy ranged basic attacks that hit them. (Lv.2)",
+      "3": "Each battle, ranged allies completely block the first 3 enemy ranged basic attacks that hit them. (Lv.3)",
+      "4": "Each battle, ranged allies completely block the first 4 enemy ranged basic attacks that hit them. (Lv.4)"
+    },
+    "gearLevel": {
+      "blocks": 4
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/07 Dust Cloak.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "07",
+    "initiallyUnlocked": false,
+    "key": "DustCloak",
+    "maxLevel": 3,
+    "name": "먼지 망토 (Dust Cloak)",
+    "name_en": "Dust Cloak",
+    "price": 2,
+    "prices": [
+      2,
+      3,
+      4
+    ],
+    "rangeThreshold": 100,
+    "rarity": "C",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": "unlock_item_07",
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "08": {
+    "buildTypes": [
+      "지속 피해",
+      "확산",
+      "물량 처리"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "독, 출혈, 화상에 걸린 적이 죽으면 남은 지속 피해의 60%가 가까운 다른 적 1명에게 옮겨갑니다.",
+    "effectTermColors": {
+      "en": {
+        "bleed": [
+          1,
+          0.38,
+          0.38
+        ],
+        "burn": [
+          1,
+          0.62,
+          0.24
+        ],
+        "poison": [
+          0.42,
+          0.88,
+          0.43
+        ]
+      },
+      "ja": {
+        "出血": [
+          1,
+          0.38,
+          0.38
+        ],
+        "毒": [
+          0.42,
+          0.88,
+          0.43
+        ],
+        "炎上": [
+          1,
+          0.62,
+          0.24
+        ]
+      },
+      "ko": {
+        "독": [
+          0.42,
+          0.88,
+          0.43
+        ],
+        "출혈": [
+          1,
+          0.38,
+          0.38
+        ],
+        "화상": [
+          1,
+          0.62,
+          0.24
+        ]
+      },
+      "zh": {
+        "中毒": [
+          0.42,
+          0.88,
+          0.43
+        ],
+        "流血": [
+          1,
+          0.38,
+          0.38
+        ],
+        "灼烧": [
+          1,
+          0.62,
+          0.24
+        ]
+      },
+      "zh-Hant": {
+        "中毒": [
+          0.42,
+          0.88,
+          0.43
+        ],
+        "流血": [
+          1,
+          0.38,
+          0.38
+        ],
+        "灼燒": [
+          1,
+          0.62,
+          0.24
+        ]
+      }
+    },
+    "effects_en": {
+      "1": "When an enemy dies with poison, bleed, or burn, 60% of its remaining damage over time transfers to one nearby enemy.",
+      "2": "When an enemy dies with poison, bleed, or burn, 80% of its remaining damage over time transfers to one nearby enemy.",
+      "3": "When an enemy dies with poison, bleed, or burn, 100% of its remaining damage over time transfers to one nearby enemy.",
+      "4": "When an enemy dies with poison, bleed, or burn, 120% of its remaining damage over time transfers to one nearby enemy."
+    },
+    "gearLevel": {
+      "transferRatio": 1.2
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/08 Cursed Mushroom.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "08",
+    "initiallyUnlocked": false,
+    "key": "CursedMushroom",
+    "maxLevel": 3,
+    "name": "저주버섯 (Cursed Mushroom)",
+    "name_en": "Cursed Mushroom",
+    "price": 2,
+    "prices": [
+      2,
+      3,
+      4
+    ],
+    "rarity": "C",
+    "stage": "all",
+    "stage1": true,
+    "transferRadius": 70,
+    "transferRatio": [
+      0.6,
+      0.8,
+      1
+    ],
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": "unlock_item_08",
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "09": {
+    "basicAttackBonus": [
+      0.25,
+      0.4,
+      0.55
+    ],
+    "buffDuration": 5,
+    "buildTypes": [
+      "첫 처치",
+      "부대 공격 신호"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "첫 적을 처치하면 북이 울립니다. 모든 아군의 다음 기본 공격 피해가 25% 증가합니다. (Lv.1)",
+    "effects_en": {
+      "1": "The drum sounds on the first enemy kill. All allies' next basic attack deals 25% more damage. (Lv.1)",
+      "2": "The drum sounds on the first enemy kill. All allies' next basic attack deals 40% more damage. (Lv.2)",
+      "3": "The drum sounds on the first enemy kill. All allies' next basic attack deals 55% more damage. (Lv.3)",
+      "4": "The drum sounds on the first enemy kill. All allies' next basic attack deals 70% more damage. (Lv.4)"
+    },
+    "gearLevel": {
+      "basicAttackBonus": 0.7
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/09 Vanguard Drum.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "09",
+    "initiallyUnlocked": true,
+    "key": "VanguardDrum",
+    "maxLevel": 3,
+    "name": "진격의 북 (Vanguard Drum)",
+    "name_en": "Vanguard Drum",
+    "price": 2,
+    "prices": [
+      2,
+      3,
+      4
+    ],
+    "rarity": "C",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "10": {
+    "bindDuration": [
+      0.8,
+      1.2,
+      1.6
+    ],
+    "buildTypes": [
+      "돌파 차단",
+      "원거리",
+      "속박"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "이동 중인 적을 처음 기본 공격하면 0.8초간 속박합니다. (Lv.1)",
+    "effects_en": {
+      "1": "The first basic attack to hit each moving enemy roots them for 0.8s. (Lv.1)",
+      "2": "The first basic attack to hit each moving enemy roots them for 1.2s. (Lv.2)",
+      "3": "The first basic attack to hit each moving enemy roots them for 1.6s. (Lv.3)",
+      "4": "The first basic attack to hit each moving enemy roots them for 2s. (Lv.4)"
+    },
+    "gearLevel": {
+      "bindDuration": 2
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/10 Ankle Trap.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "10",
+    "initiallyUnlocked": true,
+    "key": "AnkleTrap",
+    "maxLevel": 3,
+    "name": "발목 덫 (Ankle Trap)",
+    "name_en": "Ankle Trap",
+    "price": 2,
+    "prices": [
+      2,
+      3,
+      4
+    ],
+    "rarity": "C",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "11": {
+    "buildTypes": [
+      "회복 지대",
+      "배치",
+      "가마솥·성배 연계"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "아군 진영에 샘이 하나 솟습니다. 샘 안에 선 아군은 매초 최대 {hp.png}의 1.5%를 회복합니다. (Lv.1)",
+    "effects_en": {
+      "1": "A spring rises in your camp. Allies standing in it recover 1.5% of max {hp.png} every second. (Lv.1)",
+      "2": "A spring rises in your camp. Allies standing in it recover 2.5% of max {hp.png} every second. (Lv.2)",
+      "3": "A spring rises in your camp. Allies standing in it recover 3.5% of max {hp.png} every second. (Lv.3)"
+    },
+    "gearLevel": {
+      "healPerSecond": 0.035
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "healPerSecond": [
+      0.015,
+      0.025
+    ],
+    "icon": "src/sprites/icons/relics icon/item icons/11 Healing Spring.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "11",
+    "initiallyUnlocked": false,
+    "key": "HealingSpring",
+    "maxLevel": 2,
+    "name": "치유의 샘 (Healing Spring)",
+    "name_en": "Healing Spring",
+    "price": 4,
+    "prices": [
+      4,
+      6
+    ],
+    "rarity": "U",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": "unlock_item_11",
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "14": {
+    "buildTypes": [
+      "치명 피해 방어",
+      "회복 연계"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "처음 쓰러지는 아군은 1.5초간 석상이 되어 살아남고, 이후 최대 {hp.png}의 15%를 회복합니다. (Lv.1)",
+    "effects_en": {
+      "1": "The first ally to fall survives as a statue for 1.5s, then recovers 15% of max {hp.png}. (Lv.1)",
+      "2": "The first ally to fall survives as a statue for 2s, then recovers 22% of max {hp.png}. (Lv.2)",
+      "3": "The first ally to fall survives as a statue for 2.5s, then recovers 29% of max {hp.png}. (Lv.3)"
+    },
+    "gearLevel": {
+      "healPct": 0.29,
+      "survivalDuration": 2.5
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "healPct": [
+      0.15,
+      0.22
+    ],
+    "icon": "src/sprites/icons/relics icon/item icons/14 Oath Helm.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "14",
+    "initiallyUnlocked": true,
+    "key": "OathHelm",
+    "maxLevel": 2,
+    "name": "맹세의 투구 (Oath Helm)",
+    "name_en": "Oath Helm",
+    "price": 4,
+    "prices": [
+      4,
+      6
+    ],
+    "rarity": "U",
+    "stage": "all",
+    "stage1": true,
+    "survivalDuration": [
+      1.5,
+      2
+    ],
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "15": {
+    "buildTypes": [
+      "상태 이상 확산",
+      "원거리 분산 공격"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "damageBonus": [
+      0.15,
+      0.25
+    ],
+    "effect": "원거리 아군이 적을 번갈아 공격합니다. 대상을 바꾼 기본 공격의 피해가 15% 증가합니다. (Lv.1)",
+    "effects_en": {
+      "1": "Ranged allies cycle through enemies. Basic attacks deal 15% more damage when switching targets. (Lv.1)",
+      "2": "Ranged allies cycle through enemies. Basic attacks deal 25% more damage when switching targets. (Lv.2)",
+      "3": "Ranged allies cycle through enemies. Basic attacks deal 35% more damage when switching targets. (Lv.3)"
+    },
+    "gearLevel": {
+      "damageBonus": 0.35
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/15 Scatter Scope.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "15",
+    "initiallyUnlocked": true,
+    "key": "ScatterScope",
+    "maxLevel": 2,
+    "name": "분산 조준경 (Scatter Scope)",
+    "name_en": "Scatter Scope",
+    "panelActivationFeedback": false,
+    "price": 4,
+    "prices": [
+      4,
+      6
+    ],
+    "rarity": "U",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "16": {
+    "buildTypes": [
+      "소수 정예",
+      "전투 지속력"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "아군을 3명 이하로 출전시키면, 각 아군은 최대 {hp.png}의 20% 보호막을 얻습니다. (Lv.1)",
+    "effects_en": {
+      "1": "If you deploy 3 or fewer allies, each gains a shield equal to 20% of max {hp.png}. (Lv.1)",
+      "2": "If you deploy 3 or fewer allies, each gains a shield equal to 30% of max {hp.png}. (Lv.2)",
+      "3": "If you deploy 3 or fewer allies, each gains a shield equal to 40% of max {hp.png}. (Lv.3)"
+    },
+    "gearLevel": {
+      "shieldMaxHpRatio": 0.4
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/16 Solitary Oath.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "16",
+    "initiallyUnlocked": true,
+    "key": "SolitaryOath",
+    "maxLevel": 2,
+    "name": "고독한 맹세 (Solitary Oath)",
+    "name_en": "Solitary Oath",
+    "price": 4,
+    "prices": [
+      4,
+      6
+    ],
+    "rarity": "U",
+    "shieldMaxHpRatio": [
+      0.2,
+      0.3
+    ],
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "17": {
+    "atkCap": [
+      1.2,
+      2
+    ],
+    "buildTypes": [
+      "강한 한 방",
+      "초과 피해",
+      "처치 연결"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "적을 처치하면 초과 피해의 50%만큼 피해를 주는 도탄석이 다른 적 1명에게 날아갑니다. (Lv.1)",
+    "effects_en": {
+      "1": "On a kill, a ricochet stone flies at another enemy, dealing 50% of the excess damage. (Lv.1)",
+      "2": "On a kill, a ricochet stone flies at another enemy, dealing 80% of the excess damage. (Lv.2)",
+      "3": "On a kill, a ricochet stone flies at another enemy, dealing 100% of the excess damage. (Lv.3)"
+    },
+    "gearLevel": {
+      "overkillRatio": 1
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/17 Ricochet Stone.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "17",
+    "initiallyUnlocked": false,
+    "key": "RicochetStone",
+    "maxLevel": 2,
+    "name": "도탄석 (Ricochet Stone)",
+    "name_en": "Ricochet Stone",
+    "overkillRatio": [
+      0.5,
+      0.8
+    ],
+    "price": 4,
+    "prices": [
+      4,
+      6
+    ],
+    "rarity": "U",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": "unlock_item_17",
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "18": {
+    "attackIntervalMul": 1.3333333333333333,
+    "basicAttackDamageBonus": [
+      0.45,
+      0.65
+    ],
+    "buildTypes": [
+      "원거리",
+      "안정적인 화력"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "원거리 아군의 기본 공격 피해가 45% 증가하지만, {aspd.png} -25%. (Lv.1)",
+    "effects_en": {
+      "1": "Ranged allies deal 45% more basic attack damage, but {aspd.png} -25%. (Lv.1)",
+      "2": "Ranged allies deal 65% more basic attack damage, but {aspd.png} -25%. (Lv.2)",
+      "3": "Ranged allies deal 85% more basic attack damage, but {aspd.png} -25%. (Lv.3)"
+    },
+    "gearLevel": {
+      "basicAttackDamageBonus": 0.85
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/18 Tense String.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "18",
+    "initiallyUnlocked": true,
+    "key": "TenseString",
+    "maxLevel": 2,
+    "name": "긴장한 활시위 (Tense String)",
+    "name_en": "Tense String",
+    "price": 4,
+    "prices": [
+      4,
+      6
+    ],
+    "projectileVisualScale": 1.15,
+    "rarity": "U",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "20": {
+    "buildTypes": [
+      "집중 공격",
+      "처치 연계",
+      "단일 화력"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "6초마다 모든 아군이 가장 앞에 있는 적을 2초간 집중 공격합니다. (Lv.1)",
+    "effects_en": {
+      "1": "Every 6 seconds, all allies focus their attacks on the foremost enemy for 2 seconds. (Lv.1)",
+      "2": "Every 6 seconds, all allies focus their attacks on the foremost enemy for 3 seconds. (Lv.2)",
+      "3": "Every 6 seconds, all allies focus their attacks on the foremost enemy for 4 seconds. (Lv.3)"
+    },
+    "focusDuration": [
+      2,
+      3
+    ],
+    "gearLevel": {
+      "focusDuration": 4
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/20 Command Banner.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "20",
+    "initiallyUnlocked": true,
+    "key": "CommandBanner",
+    "maxLevel": 2,
+    "name": "지휘 깃발 (Command Banner)",
+    "name_en": "Command Banner",
+    "price": 4,
+    "prices": [
+      4,
+      6
+    ],
+    "rarity": "U",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "23": {
+    "buildTypes": [
+      "초과 회복",
+      "보호막",
+      "치유의 샘 연계"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "아군의 넘친 회복량 75%가 보호막으로 남습니다. 5초 동안 유지되며 최대 {hp.png}의 15%까지 쌓이고, 피해를 받은 뒤 2초 동안은 쌓이지 않습니다.",
+    "effects_en": {
+      "1": "75% of an ally's overflowing healing stays as a shield. It lasts 5 seconds and stacks up to 15% of max {hp.png}, but doesn't build for 2 seconds after taking damage.",
+      "2": "100% of an ally's overflowing healing stays as a shield. It lasts 5 seconds and stacks up to 15% of max {hp.png}, but doesn't build for 2 seconds after taking damage. (Lv.2)"
+    },
+    "gearLevel": {
+      "overflowRatio": 1
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/23 Overflowing Chalice.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "23",
+    "initiallyUnlocked": false,
+    "key": "OverflowingChalice",
+    "maxLevel": 1,
+    "name": "넘치는 성배 (Overflowing Chalice)",
+    "name_en": "Overflowing Chalice",
+    "overflowRatio": 0.75,
+    "price": 7,
+    "prices": [
+      7
+    ],
+    "rarity": "R",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": "unlock_item_23",
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "24": {
+    "atkRatio": 0.8,
+    "buildTypes": [
+      "기지 방어",
+      "돌파 저지"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "기지 앞에 수호 토템이 설치됩니다. 토템 선에 닿은 적은 2초마다 아군 최고 {atk.png}의 80% 피해를 받습니다.",
+    "effects_en": {
+      "1": "A Guardian Totem stands before the base. Enemies touching its line take 80% of the highest ally {atk.png} as damage every 2 seconds.",
+      "2": "A Guardian Totem stands before the base. Enemies touching its line take 120% of the highest ally {atk.png} as damage every 2 seconds. (Lv.2)"
+    },
+    "gearLevel": {
+      "atkRatio": 1.2
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/24 Guardian Totem.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "24",
+    "initiallyUnlocked": false,
+    "key": "GuardianTotem",
+    "maxLevel": 1,
+    "name": "수호 토템 (Guardian Totem)",
+    "name_en": "Guardian Totem",
+    "price": 7,
+    "prices": [
+      7
+    ],
+    "rarity": "R",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": "unlock_item_24",
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "25": {
+    "bladeDamage": 0.3,
+    "buildTypes": [
+      "흡수 집중",
+      "주력 보호",
+      "근접 화력"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "LV이 가장 높은 아군 뒤에 수호검 2개가 떠다니며 적을 베어냅니다.",
+    "effects_en": {
+      "1": "Two guardian blades float behind the ally with the highest LV and slash nearby enemies.",
+      "2": "Two guardian blades float behind the ally with the highest LV and slash nearby enemies. Blade damage +50%. (Lv.2)"
+    },
+    "gearLevel": {
+      "bladeDamage": 0.45
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/25 Guardian Blades.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "25",
+    "initiallyUnlocked": true,
+    "key": "CrownOfBlades",
+    "maxLevel": 1,
+    "name": "호위검 (Guardian Blades)",
+    "name_en": "Guardian Blades",
+    "price": 7,
+    "prices": [
+      7
+    ],
+    "rarity": "R",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "27": {
+    "buildTypes": [
+      "배치",
+      "적 후열 기습",
+      "근접"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "가장 뒤에 배치한 근접 아군이 전투 시작 때 땅속으로 들어가, 2초 뒤 가장 뒤에 있는 적의 등 뒤에서 튀어나옵니다. 튀어나온 뒤 첫 공격은 피해 +80%.",
+    "effects_en": {
+      "1": "At battle start, the rearmost melee ally burrows and pops out behind the rearmost enemy 2 s later. Its first attack after that deals +80% damage.",
+      "2": "At battle start, the rearmost melee ally burrows and pops out behind the rearmost enemy 2 s later. Its first attack after that deals +120% damage. (Lv.2)"
+    },
+    "gearLevel": {
+      "strikeBonus": 1.2
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/27 Tunnel.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "27",
+    "initiallyUnlocked": false,
+    "key": "Tunnel",
+    "maxLevel": 1,
+    "name": "땅굴 (Tunnel)",
+    "name_en": "Tunnel",
+    "price": 7,
+    "prices": [
+      7
+    ],
+    "rarity": "R",
+    "stage": "all",
+    "stage1": true,
+    "strikeBonus": 0.8,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": "unlock_item_27",
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "28": {
+    "buildTypes": [
+      "스킬 처치",
+      "연속 시전"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "스킬로 적을 처치하면 그 스킬 대기시간의 30%를 돌려받습니다. 유닛마다 8초에 한 번 발동합니다.",
+    "effects_en": {
+      "1": "Killing an enemy with a skill refunds 30% of that skill’s cooldown. Triggers once every 8 seconds per unit.",
+      "2": "Killing an enemy with a skill refunds 45% of that skill’s cooldown. Triggers once every 8 seconds per unit. (Lv.2)"
+    },
+    "gearLevel": {
+      "refundRatio": 0.45
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/28 Reaper’s Hourglass.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "28",
+    "initiallyUnlocked": false,
+    "key": "ReapersHourglass",
+    "maxLevel": 1,
+    "name": "사신의 모래시계 (Reaper’s Hourglass)",
+    "name_en": "Reaper’s Hourglass",
+    "price": 7,
+    "prices": [
+      7
+    ],
+    "rarity": "R",
+    "refundRatio": 0.3,
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": "unlock_item_28",
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "29": {
+    "buildTypes": [
+      "원거리 보호",
+      "탑승",
+      "배치"
+    ],
+    "cooldownSec": 0,
+    "currency": "골드",
+    "effect": "원거리 아군 1명을 사격탑에 배치합니다. {dist.png} +100, 타워는 마지막 공격 대상이 됩니다.",
+    "effects_en": {
+      "1": "Place 1 ranged ally in a watchtower. {dist.png} +100. Enemies target the tower last.",
+      "2": "Place 1 ranged ally in a watchtower. {dist.png} +150. Enemies target the tower last. (Lv.2)"
+    },
+    "gearLevel": {
+      "rangeBonus": 150
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/29 Wooden Watchtower.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "29",
+    "initiallyUnlocked": true,
+    "key": "WoodenWatchtower",
+    "maxLevel": 1,
+    "name": "목제 사격탑 (Wooden Watchtower)",
+    "name_en": "Wooden Watchtower",
+    "price": 7,
+    "prices": [
+      7
+    ],
+    "rangeBonus": 100,
+    "rarity": "R",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "31": {
+    "buildTypes": [
+      "전사",
+      "체력",
+      "전열"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "전사 계열의 {hp.png} +6%. (Lv.1)",
+    "effects_en": {
+      "1": "Warriors {hp.png} +6%. (Lv.1)",
+      "2": "Warriors {hp.png} +12%. (Lv.2)",
+      "3": "Warriors {hp.png} +18%. (Lv.3)",
+      "4": "Warriors {hp.png} +24%. (Lv.4)"
+    },
+    "gearLevel": {
+      "maxHpBonus": 0.24
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/31 Warrior Manual.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "31",
+    "initiallyUnlocked": true,
+    "key": "WarriorTraining",
+    "maxHpBonus": [
+      0.06,
+      0.12,
+      0.18
+    ],
+    "maxLevel": 3,
+    "name": "전사 훈련서 (Warrior Manual)",
+    "name_en": "Warrior Manual",
+    "price": 3,
+    "prices": [
+      3,
+      4,
+      5
+    ],
+    "rarity": "C",
+    "stage": "all",
+    "stage1": true,
+    "type": "TRAINING",
+    "typeKo": "훈련",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "32": {
+    "aspdBonus": [
+      0.05,
+      0.1,
+      0.15
+    ],
+    "buildTypes": [
+      "궁수",
+      "공격속도",
+      "기본 공격"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "궁수 계열의 {aspd.png} +5%. (Lv.1)",
+    "effects_en": {
+      "1": "Archers {aspd.png} +5%. (Lv.1)",
+      "2": "Archers {aspd.png} +10%. (Lv.2)",
+      "3": "Archers {aspd.png} +15%. (Lv.3)",
+      "4": "Archers {aspd.png} +20%. (Lv.4)"
+    },
+    "gearLevel": {
+      "aspdBonus": 0.2
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/32 Archer Manual.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "32",
+    "initiallyUnlocked": true,
+    "key": "ArcherTraining",
+    "maxLevel": 3,
+    "name": "궁수 훈련서 (Archer Manual)",
+    "name_en": "Archer Manual",
+    "price": 3,
+    "prices": [
+      3,
+      4,
+      5
+    ],
+    "rarity": "C",
+    "stage": "all",
+    "stage1": true,
+    "type": "TRAINING",
+    "typeKo": "훈련",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "33": {
+    "atkBonus": [
+      0.06,
+      0.12,
+      0.18
+    ],
+    "buildTypes": [
+      "창병",
+      "공격력",
+      "화력"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "창병 계열의 {atk.png} +6%. (Lv.1)",
+    "effects_en": {
+      "1": "Spearmen {atk.png} +6%. (Lv.1)",
+      "2": "Spearmen {atk.png} +12%. (Lv.2)",
+      "3": "Spearmen {atk.png} +18%. (Lv.3)",
+      "4": "Spearmen {atk.png} +24%. (Lv.4)"
+    },
+    "gearLevel": {
+      "atkBonus": 0.24
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/33 Spearman Manual.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "33",
+    "initiallyUnlocked": true,
+    "key": "SpearmanTraining",
+    "maxLevel": 3,
+    "name": "창병 훈련서 (Spearman Manual)",
+    "name_en": "Spearman Manual",
+    "price": 3,
+    "prices": [
+      3,
+      4,
+      5
+    ],
+    "rarity": "C",
+    "stage": "all",
+    "stage1": true,
+    "type": "TRAINING",
+    "typeKo": "훈련",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "34": {
+    "aspdBonus": [
+      0.04,
+      0.08,
+      0.12
+    ],
+    "atkBonus": [
+      0.05,
+      0.1,
+      0.15
+    ],
+    "buildTypes": [
+      "마법사",
+      "공격력",
+      "공격속도"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "마법사 계열의 {atk.png} +5%, {aspd.png} +4%. (Lv.1)",
+    "effects_en": {
+      "1": "Mages {atk.png} +5% and {aspd.png} +4%. (Lv.1)",
+      "2": "Mages {atk.png} +10% and {aspd.png} +8%. (Lv.2)",
+      "3": "Mages {atk.png} +15% and {aspd.png} +12%. (Lv.3)",
+      "4": "Mages {atk.png} +20% and {aspd.png} +16%. (Lv.4)"
+    },
+    "gearLevel": {
+      "aspdBonus": 0.16,
+      "atkBonus": 0.2
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/34 Mage Manual.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "34",
+    "initiallyUnlocked": true,
+    "key": "MageTraining",
+    "maxLevel": 3,
+    "name": "마법사 훈련서 (Mage Manual)",
+    "name_en": "Mage Manual",
+    "price": 3,
+    "prices": [
+      3,
+      4,
+      5
+    ],
+    "rarity": "C",
+    "stage": "all",
+    "stage1": true,
+    "type": "TRAINING",
+    "typeKo": "훈련",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "35": {
+    "atkBonus": [
+      0.04,
+      0.08,
+      0.12
+    ],
+    "buildTypes": [
+      "기병",
+      "체력",
+      "공격력"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "기병 계열의 {hp.png}와 {atk.png} +4%. (Lv.1)",
+    "effects_en": {
+      "1": "Cavalry {hp.png} and {atk.png} +4%. (Lv.1)",
+      "2": "Cavalry {hp.png} and {atk.png} +8%. (Lv.2)",
+      "3": "Cavalry {hp.png} and {atk.png} +12%. (Lv.3)",
+      "4": "Cavalry {hp.png} and {atk.png} +16%. (Lv.4)"
+    },
+    "gearLevel": {
+      "atkBonus": 0.16,
+      "maxHpBonus": 0.16
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/35 Cavalry Manual.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "35",
+    "initiallyUnlocked": true,
+    "key": "CavalryTraining",
+    "maxHpBonus": [
+      0.04,
+      0.08,
+      0.12
+    ],
+    "maxLevel": 3,
+    "name": "기병 훈련서 (Cavalry Manual)",
+    "name_en": "Cavalry Manual",
+    "price": 3,
+    "prices": [
+      3,
+      4,
+      5
+    ],
+    "rarity": "C",
+    "stage": "all",
+    "stage1": true,
+    "type": "TRAINING",
+    "typeKo": "훈련",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "36": {
+    "atkBonus": [
+      0.06,
+      0.12,
+      0.18
+    ],
+    "buildTypes": [
+      "결투사",
+      "공격력",
+      "단일 화력"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "결투사 계열의 {atk.png} +6%. (Lv.1)",
+    "effects_en": {
+      "1": "Duelists {atk.png} +6%. (Lv.1)",
+      "2": "Duelists {atk.png} +12%. (Lv.2)",
+      "3": "Duelists {atk.png} +18%. (Lv.3)",
+      "4": "Duelists {atk.png} +24%. (Lv.4)"
+    },
+    "gearLevel": {
+      "atkBonus": 0.24
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/36 Duelist Manual.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "36",
+    "initiallyUnlocked": true,
+    "key": "DuelistTraining",
+    "maxLevel": 3,
+    "name": "결투사 훈련서 (Duelist Manual)",
+    "name_en": "Duelist Manual",
+    "price": 3,
+    "prices": [
+      3,
+      4,
+      5
+    ],
+    "rarity": "C",
+    "stage": "all",
+    "stage1": true,
+    "type": "TRAINING",
+    "typeKo": "훈련",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "37": {
+    "cooldownSec": 0,
+    "currency": "정수",
+    "damageReduction": [
+      0.1,
+      0.18
+    ],
+    "effect": "전사 계열이 첫 교전 후 6초 동안 받는 피해가 10% 감소합니다. (Lv.1)",
+    "effects_en": {
+      "1": "After their first engagement, warriors take 10% less damage for 6s. (Lv.1)",
+      "2": "After their first engagement, warriors take 18% less damage for 6s. (Lv.2)",
+      "3": "After their first engagement, warriors take 26% less damage for 6s. (Lv.3)"
+    },
+    "engagementDuration": 6,
+    "gearLevel": {
+      "damageReduction": 0.26
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/37 Shield Manual.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "37",
+    "initiallyUnlocked": false,
+    "key": "ShieldManual",
+    "maxLevel": 2,
+    "name": "방패술 교본 (Shield Manual)",
+    "name_en": "Shield Manual",
+    "price": 4,
+    "prices": [
+      4,
+      6
+    ],
+    "rarity": "U",
+    "stage1": true,
+    "type": "TRAINING",
+    "typeKo": "훈련",
+    "unlock_node": "unlock_item_37",
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "38": {
+    "attackSpeedBonus": [
+      0.9,
+      1.2
+    ],
+    "buildTypes": [
+      "짧은 집중 사격",
+      "전열이 버티는 재장전",
+      "공격 횟수형 각인"
+    ],
+    "burstDuration": 3,
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "궁수 계열은 3초 동안 {aspd.png} +90%, 이후 2초간 재장전합니다. (Lv.1)",
+    "effects_en": {
+      "1": "Archers gain +90% {aspd.png} for 3 seconds, then reload for 2 seconds. (Lv.1)",
+      "2": "Archers gain +120% {aspd.png} for 3 seconds, then reload for 2 seconds. (Lv.2)",
+      "3": "Archers gain +150% {aspd.png} for 3 seconds, then reload for 2 seconds. (Lv.3)"
+    },
+    "gearLevel": {
+      "attackSpeedBonus": 1.5
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/38 Rapid Fire Manual.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "38",
+    "initiallyUnlocked": true,
+    "key": "RapidFireManual",
+    "maxLevel": 2,
+    "name": "속사 교본 (Rapid Fire Manual)",
+    "name_en": "Rapid Fire Manual",
+    "price": 4,
+    "prices": [
+      4,
+      6
+    ],
+    "rarity": "U",
+    "reloadDuration": 2,
+    "stage": "all",
+    "stage1": true,
+    "type": "TRAINING",
+    "typeKo": "훈련",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "40": {
+    "buildTypes": [
+      "마법사",
+      "배치",
+      "스킬 회전"
+    ],
+    "cooldownCut": [
+      0.2,
+      0.3
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "damageTakenBonus": 0.1,
+    "effect": "아군 진영에 마법진이 하나 그려집니다. 마법진 위에 선 마법사는 스킬 대기시간 -20%, 받는 피해 +10%. (Lv.1)",
+    "effects_en": {
+      "1": "A magic circle is drawn on your side of the field. Mages standing on it get -20% skill cooldown but take +10% damage. (Lv.1)",
+      "2": "A magic circle is drawn on your side of the field. Mages standing on it get -30% skill cooldown but take +10% damage. (Lv.2)",
+      "3": "A magic circle is drawn on your side of the field. Mages standing on it get -40% skill cooldown but take +10% damage. (Lv.3)"
+    },
+    "gearLevel": {
+      "cooldownCut": 0.4
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/40 Magic Circle.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "40",
+    "initiallyUnlocked": false,
+    "key": "MagicCircle",
+    "maxLevel": 2,
+    "name": "마법진 (Magic Circle)",
+    "name_en": "Magic Circle",
+    "price": 4,
+    "prices": [
+      4,
+      6
+    ],
+    "rarity": "U",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": "unlock_item_40",
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "44": {
+    "buildTypes": [
+      "혼합 계열",
+      "집중 공격",
+      "계열 조합"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "damagePerType": 0.08,
+    "effect": "같은 적을 공격하는 계열이 다양할수록 해당 적이 받는 피해가 증가합니다. 2종 8% / 3종 16% / 4종 이상 24%.",
+    "effects_en": {
+      "1": "Enemies take more damage as more distinct allied classes attack them: 2 classes +8% / 3 classes +16% / 4 or more classes +24%.",
+      "2": "Enemies take more damage as more distinct allied classes attack them: 2 classes +12% / 3 classes +24% / 4 or more classes +36%. (Lv.2)"
+    },
+    "gearLevel": {
+      "damagePerType": 0.12
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/44 Necklace of Unity.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "44",
+    "initiallyUnlocked": true,
+    "key": "NecklaceOfUnity",
+    "maxLevel": 1,
+    "name": "결속의 목걸이 (Necklace of Unity)",
+    "name_en": "Necklace of Unity",
+    "price": 10,
+    "prices": [
+      10
+    ],
+    "rarity": "L",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "45": {
+    "buildTypes": [
+      "매 전투 변화",
+      "아이템 실험",
+      "빈칸 보완"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "drawCount": 2,
+    "effect": "전투가 시작될 때마다 보따리에서 가지고 있지 않은 아이템 2개를 무작위로 꺼냅니다. 꺼낸 아이템은 그 전투 동안만 Lv.1로 작동합니다.",
+    "effects_en": {
+      "1": "At the start of each battle, 2 random items you don't own come out of the pack. They work at Lv.1 for that battle only.",
+      "2": "At the start of each battle, 3 random items you don't own come out of the pack. They work at Lv.1 for that battle only. (Lv.2)"
+    },
+    "gearLevel": {
+      "drawCount": 3
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/45 Peddler’s Pack.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "45",
+    "initiallyUnlocked": false,
+    "key": "PeddlersPack",
+    "maxLevel": 1,
+    "name": "행상의 보따리 (Peddler’s Pack)",
+    "name_en": "Peddler’s Pack",
+    "price": 10,
+    "prices": [
+      10
+    ],
+    "rarity": "L",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": "unlock_item_45",
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "48": {
+    "basicAttackBonus": 0.5,
+    "buildTypes": [
+      "기본 공격 집중",
+      "위험 보상"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "아군의 기본 공격 피해가 50% 증가하지만, 최대 {hp.png} -20%.",
+    "effects_en": {
+      "1": "Allies' basic attacks deal 50% more damage, but their max {hp.png} is -20%.",
+      "2": "Allies' basic attacks deal 60% more damage, but their max {hp.png} is -20%. (Lv.2)"
+    },
+    "gearLevel": {
+      "basicAttackBonus": 0.6
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/48 Burning Heart.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "48",
+    "initiallyUnlocked": false,
+    "key": "BurningHeart",
+    "maxHpRatio": 0.8,
+    "maxLevel": 1,
+    "name": "불타는 심장 (Burning Heart)",
+    "name_en": "Burning Heart",
+    "price": 10,
+    "prices": [
+      10
+    ],
+    "rarity": "L",
+    "stage": "all",
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": "unlock_item_48",
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "49": {
+    "buildTypes": [
+      "물량 분산",
+      "단일 화력",
+      "전열 안정"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "delayedEnemyCount": [
+      1,
+      2,
+      3
+    ],
+    "effect": "적이 4명 이상이면 가장 뒤의 적 1명이 2초 늦게 등장합니다. (Lv.1)",
+    "effects_en": {
+      "1": "If there are at least 4 enemies, the 1 rearmost enemy appears 2 seconds later. (Lv.1)",
+      "2": "If there are at least 4 enemies, the 2 rearmost enemies appear 2 seconds later. (Lv.2)",
+      "3": "If there are at least 4 enemies, the 3 rearmost enemies appear 2 seconds later. (Lv.3)",
+      "4": "If there are at least 4 enemies, the 4 rearmost enemies appear 2 seconds later. (Lv.4)"
+    },
+    "gearLevel": {
+      "delayedEnemyCount": 4
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/49 Rockfall.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "49",
+    "initiallyUnlocked": true,
+    "key": "Rockfall",
+    "maxLevel": 3,
+    "minimumEnemyCount": 4,
+    "name": "낙석 (Rockfall)",
+    "name_en": "Rockfall",
+    "price": 2,
+    "prices": [
+      2,
+      3,
+      4
+    ],
+    "rarity": "C",
+    "spawnDelaySec": 2,
+    "stage": 1,
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "50": {
+    "buildTypes": [
+      "위기 탈출",
+      "배치 변화",
+      "보호막"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "아군이 처음 {hp.png} 30% 이하가 되면 뒤로 물러나며 최대 {hp.png}의 8% 보호막을 얻습니다. (Lv.1)",
+    "effects_en": {
+      "1": "The first time each ally falls to 30% {hp.png} or lower, they retreat toward the base and gain a shield equal to 8% of their maximum {hp.png}. (Lv.1)",
+      "2": "The first time each ally falls to 30% {hp.png} or lower, they retreat toward the base and gain a shield equal to 12% of their maximum {hp.png}. (Lv.2)",
+      "3": "The first time each ally falls to 30% {hp.png} or lower, they retreat toward the base and gain a shield equal to 16% of their maximum {hp.png}. (Lv.3)",
+      "4": "The first time each ally falls to 30% {hp.png} or lower, they retreat toward the base and gain a shield equal to 20% of their maximum {hp.png}. (Lv.4)"
+    },
+    "gearLevel": {
+      "shieldMaxHpRatio": 0.2
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "hpThreshold": 0.3,
+    "icon": "src/sprites/icons/relics icon/item icons/50 Escape Cloak.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "50",
+    "initiallyUnlocked": true,
+    "key": "EscapeCloak",
+    "maxLevel": 3,
+    "name": "도피 망토 (Escape Cloak)",
+    "name_en": "Escape Cloak",
+    "price": 2,
+    "prices": [
+      2,
+      3,
+      4
+    ],
+    "rarity": "C",
+    "retreatDistance": 45,
+    "retreatDuration": 0.66,
+    "shieldMaxHpRatio": [
+      0.08,
+      0.12,
+      0.16
+    ],
+    "stage": 1,
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "51": {
+    "buildTypes": [
+      "적 유인",
+      "후열 보호",
+      "광역 공격"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "전투 시작 시 전열에 미끼 인형을 세웁니다. 적들은 인형을 우선 공격하며, 인형이 한 번이라도 맞으면 모든 아군이 적을 감지합니다. (Lv.1)",
+    "effects_en": {
+      "1": "Place a decoy dummy on the front line at the start of battle. Enemies prioritize attacking it. The first hit it takes alerts all allies to enemies. (Lv.1)",
+      "2": "Place a decoy dummy on the front line at the start of battle. Enemies prioritize attacking it. The first hit it takes alerts all allies to enemies. (Lv.2)",
+      "3": "Place a decoy dummy on the front line at the start of battle. Enemies prioritize attacking it. The first hit it takes alerts all allies to enemies. (Lv.3)"
+    },
+    "gearLevel": {
+      "hpRatio": 0.65
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "hpRatio": [
+      0.35,
+      0.5
+    ],
+    "icon": "src/sprites/icons/relics icon/item icons/51 Decoy Dummy.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "51",
+    "initiallyUnlocked": true,
+    "key": "DecoyDummy",
+    "maxLevel": 2,
+    "name": "미끼 인형 (Decoy Dummy)",
+    "name_en": "Decoy Dummy",
+    "price": 4,
+    "prices": [
+      4,
+      6
+    ],
+    "rarity": "U",
+    "stage": 1,
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "52": {
+    "buildTypes": [
+      "광역 스킬",
+      "물량 처리",
+      "스킬 조합"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "2명 이상을 공격하는 아군 스킬이 적 1명을 추가로 공격합니다. 추가 대상에게는 50% 피해를 줍니다. (Lv.1)",
+    "effects_en": {
+      "1": "Allied attack skills that can hit at least 2 enemies hit 1 additional enemy for 50% damage. (Lv.1)",
+      "2": "Allied attack skills that can hit at least 2 enemies hit 1 additional enemy for 80% damage. (Lv.2)",
+      "3": "Allied attack skills that can hit at least 2 enemies hit 1 additional enemy for 100% damage. (Lv.3)"
+    },
+    "extraTargetDamageRatio": [
+      0.5,
+      0.8
+    ],
+    "gearLevel": {
+      "extraTargetDamageRatio": 1
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/52 Branching Bloom.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "52",
+    "initiallyUnlocked": true,
+    "key": "BranchingBloom",
+    "maxLevel": 2,
+    "name": "갈래꽃 (Branching Bloom)",
+    "name_en": "Branching Bloom",
+    "panelActivationFeedback": false,
+    "price": 4,
+    "prices": [
+      4,
+      6
+    ],
+    "rarity": "U",
+    "stage": 1,
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  },
+  "53": {
+    "buildTypes": [
+      "단일 주력",
+      "강적 사냥",
+      "보스"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "damageBonus": 0.25,
+    "effect": "{atk.png}이 가장 높은 아군은 최대 {hp.png}이 가장 높은 적을 우선 공격하며, 그 적에게 주는 피해가 25% 증가합니다. (Lv.1)",
+    "effects_en": {
+      "1": "The ally with the highest {atk.png} prioritizes the enemy with the highest max {hp.png} within range and deals 25% more damage to it. (Lv.1)",
+      "2": "The ally with the highest {atk.png} prioritizes the enemy with the highest max {hp.png} within range and deals 40% more damage to it. (Lv.2)"
+    },
+    "gearLevel": {
+      "damageBonus": 0.4
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/53 Hunting Mask.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "53",
+    "initiallyUnlocked": true,
+    "key": "HuntingMask",
+    "maxLevel": 1,
+    "name": "사냥 가면 (Hunting Mask)",
+    "name_en": "Hunting Mask",
+    "panelActivationFeedback": false,
+    "price": 7,
+    "prices": [
+      7
+    ],
+    "rarity": "R",
+    "stage": 1,
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null
+  },
+  "54": {
+    "buildTypes": [
+      "추가 전열",
+      "회복",
+      "소환"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "돌 골렘 1마리가 전장에 추가됩니다. 아군이 회복받으면 회복량의 30%만큼 골렘도 회복합니다. (Lv.1)",
+    "effects_en": {
+      "1": "Adds 1 stone golem to the battlefield. When an ally is healed, the golem also recovers 30% of the HP restored. (Lv.1)",
+      "2": "Adds 1 stone golem to the battlefield. When an ally is healed, the golem also recovers 50% of the HP restored. (Lv.2)"
+    },
+    "gearLevel": {
+      "healShare": 0.5
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "healShare": 0.3,
+    "icon": "src/sprites/icons/relics icon/item icons/54 Guardian Golem.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "54",
+    "initiallyUnlocked": true,
+    "key": "GuardianGolem",
+    "maxLevel": 1,
+    "name": "수호 골렘 (Guardian Golem)",
+    "name_en": "Guardian Golem",
+    "price": 10,
+    "prices": [
+      10
+    ],
+    "rarity": "L",
+    "stage": 1,
+    "stage1": true,
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null
+  },
+  "57": {
+    "buildTypes": [
+      "근접·원거리 혼합",
+      "처치 연계",
+      "협공"
+    ],
+    "cooldownSec": 0,
+    "currency": "정수",
+    "effect": "근접 아군이 적을 처치하면 {atk.png}이 가장 높은 원거리 아군이 즉시 공격합니다(원거리 처치 시에는 반대). 4초에 한 번 발동합니다. (Lv.1)",
+    "effects_en": {
+      "1": "When a melee ally kills an enemy, the ranged ally with the highest {atk.png} immediately attacks. Ranged kills trigger the reverse. Triggers once every 4s. (Lv.1)",
+      "2": "When a melee ally kills an enemy, the ranged ally with the highest {atk.png} immediately attacks. Ranged kills trigger the reverse. Triggers once every 3s. (Lv.2)",
+      "3": "When a melee ally kills an enemy, the ranged ally with the highest {atk.png} immediately attacks. Ranged kills trigger the reverse. Triggers once every 2s. (Lv.3)"
+    },
+    "gearLevel": {
+      "triggerInterval": 2
+    },
+    "getEffectDescription": {
+      "$lua": "function"
+    },
+    "icon": "src/sprites/icons/relics icon/item icons/57 Crossfire Flare.png",
+    "iconH": 32,
+    "iconW": 32,
+    "id": "57",
+    "initiallyUnlocked": true,
+    "key": "CrossfireFlare",
+    "maxLevel": 2,
+    "name": "협공 신호탄 (Crossfire Flare)",
+    "name_en": "Crossfire Flare",
+    "price": 4,
+    "prices": [
+      4,
+      6
+    ],
+    "rarity": "U",
+    "stage": "all",
+    "stage1": true,
+    "triggerInterval": [
+      4,
+      3
+    ],
+    "type": "BATTLE",
+    "typeKo": "전투",
+    "unlock_node": null,
+    "updateEffectString": {
+      "$lua": "function"
+    }
+  }
+}

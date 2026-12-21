@@ -1,0 +1,1921 @@
+{
+  "cap_seconds": 415.6487757219439,
+  "doors": [
+    {
+      "choices": [
+        {
+          "atk": 35322354.758382306,
+          "body": "blood",
+          "gear": "shadow",
+          "hosts": [
+            "blood",
+            "shadow"
+          ],
+          "hp": 435939249333463.44,
+          "pos": 1,
+          "pressure": 12341738.038572052,
+          "reward": "gold"
+        },
+        {
+          "atk": 33430085.753468964,
+          "body": "venom",
+          "gear": "deep",
+          "hosts": [
+            "venom",
+            "deep"
+          ],
+          "hp": 504771762386115.6,
+          "pos": 2,
+          "pressure": 15099325.981649227,
+          "reward": "core"
+        },
+        {
+          "atk": 33430085.753468964,
+          "body": "ash",
+          "gear": "venom",
+          "hosts": [
+            "ash",
+            "venom"
+          ],
+          "hp": 486416425572075.06,
+          "pos": 3,
+          "pressure": 14550259.582316529,
+          "reward": "essence"
+        }
+      ],
+      "fixed_min": 1,
+      "fresh_min": 1,
+      "wave": 970
+    },
+    {
+      "choices": [
+        {
+          "atk": 37697227.05206328,
+          "body": "deep",
+          "gear": "sand",
+          "hosts": [
+            "deep",
+            "sand"
+          ],
+          "hp": 666653391087082.5,
+          "pos": 1,
+          "pressure": 17684414.563606333,
+          "reward": "gold"
+        },
+        {
+          "atk": 39959060.67518707,
+          "body": "frost",
+          "gear": "venom",
+          "hosts": [
+            "frost",
+            "venom"
+          ],
+          "hp": 784298107161273.4,
+          "pos": 2,
+          "pressure": 19627541.13607806,
+          "reward": "core"
+        },
+        {
+          "atk": 37697227.05206328,
+          "body": "sand",
+          "gear": "deep",
+          "hosts": [
+            "sand",
+            "deep"
+          ],
+          "hp": 666653391087082.5,
+          "pos": 3,
+          "pressure": 17684414.563606333,
+          "reward": "essence"
+        }
+      ],
+      "fixed_min": 1,
+      "fresh_min": 1,
+      "wave": 980
+    },
+    {
+      "choices": [
+        {
+          "atk": 47763159.86199926,
+          "body": "venom",
+          "gear": "deep",
+          "hosts": [
+            "venom",
+            "deep"
+          ],
+          "hp": 1023976901470560.8,
+          "pos": 1,
+          "pressure": 21438633.968713716,
+          "reward": "core"
+        },
+        {
+          "atk": 45059584.775470994,
+          "body": "deep",
+          "gear": "royal",
+          "hosts": [
+            "deep",
+            "royal"
+          ],
+          "hp": 1163610115307455.2,
+          "pos": 2,
+          "pressure": 25823809.09867788,
+          "reward": "essence"
+        },
+        {
+          "atk": 45059584.775470994,
+          "body": "sand",
+          "gear": "royal",
+          "hosts": [
+            "sand",
+            "royal"
+          ],
+          "hp": 996050258703181.8,
+          "pos": 3,
+          "pressure": 22105180.58846827,
+          "reward": "gold"
+        }
+      ],
+      "fixed_min": 3,
+      "fresh_min": 1,
+      "wave": 990
+    },
+    {
+      "choices": [
+        {
+          "atk": 53859828.398882985,
+          "body": "shadow",
+          "gear": "deep",
+          "hosts": [
+            "shadow",
+            "deep"
+          ],
+          "hp": 1458437135997613.8,
+          "pos": 1,
+          "pressure": 27078384.379476797,
+          "reward": "core"
+        },
+        {
+          "atk": 53859828.398882985,
+          "body": "ash",
+          "gear": "sand",
+          "hosts": [
+            "ash",
+            "sand"
+          ],
+          "hp": 1299334902979692,
+          "pos": 2,
+          "pressure": 24124378.810806595,
+          "reward": "essence"
+        },
+        {
+          "atk": 60323007.80674895,
+          "body": "royal",
+          "gear": "blood",
+          "hosts": [
+            "royal",
+            "blood"
+          ],
+          "hp": 1458437135997613.8,
+          "pos": 3,
+          "pressure": 24177128.910247136,
+          "reward": "gold"
+        }
+      ],
+      "fixed_min": 2,
+      "fresh_min": 2,
+      "wave": 1000
+    },
+    {
+      "choices": [
+        {
+          "atk": 68241507.2706228,
+          "body": "venom",
+          "gear": "frost",
+          "hosts": [
+            "venom",
+            "frost"
+          ],
+          "hp": 2266072649883435.5,
+          "pos": 1,
+          "pressure": 33206661.759344727,
+          "reward": "gold"
+        },
+        {
+          "atk": 64378780.443983786,
+          "body": "sand",
+          "gear": "frost",
+          "hosts": [
+            "sand",
+            "frost"
+          ],
+          "hp": 2115001139891206.8,
+          "pos": 2,
+          "pressure": 32852457.367245052,
+          "reward": "essence"
+        },
+        {
+          "atk": 64378780.443983786,
+          "body": "royal",
+          "gear": "shadow",
+          "hosts": [
+            "royal",
+            "shadow"
+          ],
+          "hp": 2171652956138292.2,
+          "pos": 3,
+          "pressure": 33732433.90386768,
+          "reward": "core"
+        }
+      ],
+      "fixed_min": 2,
+      "fresh_min": 2,
+      "wave": 1010
+    },
+    {
+      "choices": [
+        {
+          "atk": 76952108.73602833,
+          "body": "ash",
+          "gear": "frost",
+          "hosts": [
+            "ash",
+            "frost"
+          ],
+          "hp": 3388915048520959,
+          "pos": 1,
+          "pressure": 44039274.610993184,
+          "reward": "gold"
+        },
+        {
+          "atk": 76952108.73602833,
+          "body": "shadow",
+          "gear": "ash",
+          "hosts": [
+            "shadow",
+            "ash"
+          ],
+          "hp": 2850992024946204,
+          "pos": 2,
+          "pressure": 37048913.56162919,
+          "reward": "essence"
+        },
+        {
+          "atk": 76952108.73602833,
+          "body": "royal",
+          "gear": "shadow",
+          "hosts": [
+            "royal",
+            "shadow"
+          ],
+          "hp": 3093057385554843,
+          "pos": 3,
+          "pressure": 40194576.03384297,
+          "reward": "core"
+        }
+      ],
+      "fixed_min": 2,
+      "fresh_min": 2,
+      "wave": 1020
+    },
+    {
+      "choices": [
+        {
+          "atk": 131417700.99366456,
+          "body": "deep",
+          "gear": "frost",
+          "hosts": [
+            "deep",
+            "frost"
+          ],
+          "hp": 10102437022579168,
+          "pos": 1,
+          "pressure": 76872726.78028503,
+          "reward": "essence"
+        },
+        {
+          "atk": 139302763.05328444,
+          "body": "sand",
+          "gear": "venom",
+          "hosts": [
+            "sand",
+            "venom"
+          ],
+          "hp": 7149416969825258,
+          "pos": 2,
+          "pressure": 51322865.48466054,
+          "reward": "core"
+        },
+        {
+          "atk": 147187825.1129043,
+          "body": "blood",
+          "gear": "sand",
+          "hosts": [
+            "blood",
+            "sand"
+          ],
+          "hp": 6760861699726059,
+          "pos": 3,
+          "pressure": 45933566.13931867,
+          "reward": "gold"
+        }
+      ],
+      "fixed_min": 3,
+      "fresh_min": 3,
+      "wave": 1050
+    },
+    {
+      "choices": [
+        {
+          "atk": 320658506.4949521,
+          "body": "sand",
+          "gear": "frost",
+          "hosts": [
+            "sand",
+            "frost"
+          ],
+          "hp": 51013907764355648,
+          "pos": 1,
+          "pressure": 159091078.92373574,
+          "reward": "gold"
+        },
+        {
+          "atk": 320658506.4949521,
+          "body": "ash",
+          "gear": "frost",
+          "hosts": [
+            "ash",
+            "frost"
+          ],
+          "hp": 57390646234900096,
+          "pos": 2,
+          "pressure": 178977463.78920266,
+          "reward": "core"
+        },
+        {
+          "atk": 339898016.8846493,
+          "body": "venom",
+          "gear": "deep",
+          "hosts": [
+            "venom",
+            "deep"
+          ],
+          "hp": 50102945125706440,
+          "pos": 3,
+          "pressure": 147405817.73594108,
+          "reward": "essence"
+        }
+      ],
+      "fixed_min": 3,
+      "fresh_min": 3,
+      "wave": 1100
+    }
+  ],
+  "doubling": 39.54688506154128,
+  "forecast": [
+    {
+      "fresh_seconds": 376.1683333333359,
+      "held_seconds": 376.1683333333359,
+      "pressure": 1.0,
+      "wave": 1000
+    },
+    {
+      "fresh_seconds": 391.208280505898,
+      "held_seconds": 406.5165459471925,
+      "pressure": 2.402143071680879,
+      "wave": 1050
+    },
+    {
+      "fresh_seconds": 406.2482275328121,
+      "held_seconds": 457.56851930653954,
+      "pressure": 5.7702913368244495,
+      "wave": 1100
+    },
+    {
+      "fresh_seconds": 422.3251385261577,
+      "held_seconds": 744.7767540028622,
+      "pressure": 13.86106535633305,
+      "wave": 1150
+    },
+    {
+      "fresh_seconds": 455.7496691064595,
+      "held_seconds": 2428.1664250138033,
+      "pressure": 33.2962621118313,
+      "wave": 1200
+    },
+    {
+      "fresh_seconds": 536.0401736641172,
+      "held_seconds": 12294.877898181076,
+      "pressure": 79.9823853448061,
+      "wave": 1250
+    },
+    {
+      "fresh_seconds": 728.9094529090567,
+      "held_seconds": 70125.81090863905,
+      "pressure": 192.12913281253626,
+      "wave": 1300
+    },
+    {
+      "fresh_seconds": 2305.1209869540235,
+      "held_seconds": 2395801.208897277,
+      "pressure": 1108.641070619772,
+      "wave": 1400
+    },
+    {
+      "fresh_seconds": 11400.320746856469,
+      "held_seconds": 82291728.13613157,
+      "pressure": 6397.181965445054,
+      "wave": 1500
+    }
+  ],
+  "hosts": {
+    "ash|ash": {
+      "active": [
+        "ash"
+      ],
+      "aspd": 0,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": -0.4,
+      "fresh": 26093715.856586725,
+      "fresh_relative_to_min": 1.3645977011494252,
+      "held": 1405403058324973,
+      "held_relative_to_min": 1.218390804597701,
+      "hp": 1405403058324973,
+      "hp_model": 1405403058324973.2,
+      "melee": 0,
+      "ranged": 0
+    },
+    "ash|blood": {
+      "active": [
+        "ash",
+        "blood"
+      ],
+      "aspd": 0,
+      "atk": 60323007.80674895,
+      "attack_model": 60323007.80674895,
+      "dot": -0.4,
+      "fresh": 22199000.181226913,
+      "fresh_relative_to_min": 1.160919540229885,
+      "held": 1339110461234172.5,
+      "held_relative_to_min": 1.160919540229885,
+      "hp": 1339110461234172.5,
+      "hp_model": 1339110461234172.8,
+      "melee": 0,
+      "ranged": 0
+    },
+    "ash|deep": {
+      "active": [
+        "ash",
+        "deep"
+      ],
+      "aspd": 0,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": -0.4,
+      "fresh": 28555387.16381189,
+      "fresh_relative_to_min": 1.4933333333333334,
+      "held": 1537988252506574.2,
+      "held_relative_to_min": 1.3333333333333333,
+      "hp": 1537988252506574.2,
+      "hp_model": 1537988252506574.5,
+      "melee": 0,
+      "ranged": 0
+    },
+    "ash|frost": {
+      "active": [
+        "ash",
+        "frost"
+      ],
+      "aspd": -0.1,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": -0.4,
+      "fresh": 31017058.47103705,
+      "fresh_relative_to_min": 1.6220689655172413,
+      "held": 1670573446688175.2,
+      "held_relative_to_min": 1.4482758620689653,
+      "hp": 1670573446688175.2,
+      "hp_model": 1670573446688175.8,
+      "melee": 0,
+      "ranged": 0
+    },
+    "ash|royal": {
+      "active": [
+        "ash",
+        "royal"
+      ],
+      "aspd": 0,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": -0.4,
+      "fresh": 29786222.817424472,
+      "fresh_relative_to_min": 1.5577011494252875,
+      "held": 1604280849597375,
+      "held_relative_to_min": 1.3908045977011494,
+      "hp": 1604280849597375,
+      "hp_model": 1604280849597375.0,
+      "melee": 0,
+      "ranged": 0
+    },
+    "ash|sand": {
+      "active": [
+        "ash",
+        "sand"
+      ],
+      "aspd": 0.15,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": -0.4,
+      "fresh": 24124378.810806595,
+      "fresh_relative_to_min": 1.2616091954022988,
+      "held": 1299334902979692,
+      "held_relative_to_min": 1.1264367816091954,
+      "hp": 1299334902979692,
+      "hp_model": 1299334902979692.2,
+      "melee": 0,
+      "ranged": 0
+    },
+    "ash|shadow": {
+      "active": [
+        "ash",
+        "shadow"
+      ],
+      "aspd": 0,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": -0.4,
+      "fresh": 26093715.856586725,
+      "fresh_relative_to_min": 1.3645977011494252,
+      "held": 1405403058324973,
+      "held_relative_to_min": 1.218390804597701,
+      "hp": 1405403058324973,
+      "hp_model": 1405403058324973.2,
+      "melee": 0.1,
+      "ranged": -0.2
+    },
+    "ash|venom": {
+      "active": [
+        "ash",
+        "venom"
+      ],
+      "aspd": 0,
+      "atk": 57091418.10281596,
+      "attack_model": 57091418.10281597,
+      "dot": -0.4,
+      "fresh": 24616713.07225163,
+      "fresh_relative_to_min": 1.2873563218390804,
+      "held": 1405403058324973,
+      "held_relative_to_min": 1.218390804597701,
+      "hp": 1405403058324973,
+      "hp_model": 1405403058324973.2,
+      "melee": 0,
+      "ranged": 0
+    },
+    "blood|ash": {
+      "active": [
+        "blood",
+        "ash"
+      ],
+      "aspd": 0,
+      "atk": 60323007.80674895,
+      "attack_model": 60323007.80674895,
+      "dot": -0.4,
+      "fresh": 22199000.181226913,
+      "fresh_relative_to_min": 1.160919540229885,
+      "held": 1339110461234172.5,
+      "held_relative_to_min": 1.160919540229885,
+      "hp": 1339110461234172.5,
+      "hp_model": 1339110461234172.8,
+      "melee": 0,
+      "ranged": 0
+    },
+    "blood|blood": {
+      "active": [
+        "blood"
+      ],
+      "aspd": 0,
+      "atk": 60323007.80674895,
+      "attack_model": 60323007.80674895,
+      "dot": 0,
+      "fresh": 20880247.69521343,
+      "fresh_relative_to_min": 1.0919540229885054,
+      "held": 1259559344725211.5,
+      "held_relative_to_min": 1.0919540229885056,
+      "hp": 1259559344725211.5,
+      "hp_model": 1259559344725212.0,
+      "melee": 0,
+      "ranged": 0
+    },
+    "blood|deep": {
+      "active": [
+        "blood",
+        "deep"
+      ],
+      "aspd": 0,
+      "atk": 60323007.80674895,
+      "attack_model": 60323007.80674895,
+      "dot": 0,
+      "fresh": 23078168.505235903,
+      "fresh_relative_to_min": 1.2068965517241381,
+      "held": 1392144538906813,
+      "held_relative_to_min": 1.206896551724138,
+      "hp": 1392144538906813,
+      "hp_model": 1392144538906813.0,
+      "melee": 0,
+      "ranged": 0
+    },
+    "blood|frost": {
+      "active": [
+        "blood",
+        "frost"
+      ],
+      "aspd": -0.1,
+      "atk": 60323007.80674895,
+      "attack_model": 60323007.80674895,
+      "dot": 0,
+      "fresh": 25276089.315258365,
+      "fresh_relative_to_min": 1.32183908045977,
+      "held": 1524729733088414,
+      "held_relative_to_min": 1.32183908045977,
+      "hp": 1524729733088414,
+      "hp_model": 1524729733088414.2,
+      "melee": 0,
+      "ranged": 0
+    },
+    "blood|royal": {
+      "active": [
+        "blood",
+        "royal"
+      ],
+      "aspd": 0,
+      "atk": 60323007.80674895,
+      "attack_model": 60323007.80674895,
+      "dot": 0,
+      "fresh": 24177128.910247136,
+      "fresh_relative_to_min": 1.264367816091954,
+      "held": 1458437135997613.8,
+      "held_relative_to_min": 1.2643678160919543,
+      "hp": 1458437135997613.8,
+      "hp_model": 1458437135997613.8,
+      "melee": 0,
+      "ranged": 0
+    },
+    "blood|sand": {
+      "active": [
+        "blood",
+        "sand"
+      ],
+      "aspd": 0.15,
+      "atk": 60323007.80674895,
+      "attack_model": 60323007.80674895,
+      "dot": 0,
+      "fresh": 19121911.04719546,
+      "fresh_relative_to_min": 1.0,
+      "held": 1153491189379930.8,
+      "held_relative_to_min": 1.0,
+      "hp": 1153491189379930.8,
+      "hp_model": 1153491189379931.0,
+      "melee": 0,
+      "ranged": 0
+    },
+    "blood|shadow": {
+      "active": [
+        "blood",
+        "shadow"
+      ],
+      "aspd": 0,
+      "atk": 60323007.80674895,
+      "attack_model": 60323007.80674895,
+      "dot": 0,
+      "fresh": 20880247.69521343,
+      "fresh_relative_to_min": 1.0919540229885054,
+      "held": 1259559344725211.5,
+      "held_relative_to_min": 1.0919540229885056,
+      "hp": 1259559344725211.5,
+      "hp_model": 1259559344725212.0,
+      "melee": 0.1,
+      "ranged": -0.2
+    },
+    "blood|venom": {
+      "active": [
+        "blood",
+        "venom"
+      ],
+      "aspd": 0,
+      "atk": 63554597.51068192,
+      "attack_model": 63554597.510681935,
+      "dot": 0,
+      "fresh": 19818540.185287327,
+      "fresh_relative_to_min": 1.0364309370738358,
+      "held": 1259559344725211.5,
+      "held_relative_to_min": 1.0919540229885056,
+      "hp": 1259559344725211.5,
+      "hp_model": 1259559344725212.0,
+      "melee": 0,
+      "ranged": 0
+    },
+    "deep|ash": {
+      "active": [
+        "deep",
+        "ash"
+      ],
+      "aspd": 0,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": -0.4,
+      "fresh": 28555387.16381189,
+      "fresh_relative_to_min": 1.4933333333333334,
+      "held": 1537988252506574.2,
+      "held_relative_to_min": 1.3333333333333333,
+      "hp": 1537988252506574.2,
+      "hp_model": 1537988252506574.5,
+      "melee": 0,
+      "ranged": 0
+    },
+    "deep|blood": {
+      "active": [
+        "deep",
+        "blood"
+      ],
+      "aspd": 0,
+      "atk": 60323007.80674895,
+      "attack_model": 60323007.80674895,
+      "dot": 0,
+      "fresh": 23078168.505235903,
+      "fresh_relative_to_min": 1.2068965517241381,
+      "held": 1392144538906813,
+      "held_relative_to_min": 1.206896551724138,
+      "hp": 1392144538906813,
+      "hp_model": 1392144538906813.0,
+      "melee": 0,
+      "ranged": 0
+    },
+    "deep|deep": {
+      "active": [
+        "deep"
+      ],
+      "aspd": 0,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 27078384.379476797,
+      "fresh_relative_to_min": 1.4160919540229888,
+      "held": 1458437135997613.8,
+      "held_relative_to_min": 1.2643678160919543,
+      "hp": 1458437135997613.8,
+      "hp_model": 1458437135997613.8,
+      "melee": 0,
+      "ranged": 0
+    },
+    "deep|frost": {
+      "active": [
+        "deep",
+        "frost"
+      ],
+      "aspd": -0.1,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 32001726.993927117,
+      "fresh_relative_to_min": 1.6735632183908047,
+      "held": 1723607524360816,
+      "held_relative_to_min": 1.4942528735632183,
+      "hp": 1723607524360816,
+      "hp_model": 1723607524360816.2,
+      "melee": 0,
+      "ranged": 0
+    },
+    "deep|royal": {
+      "active": [
+        "deep",
+        "royal"
+      ],
+      "aspd": 0,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 30770891.340314537,
+      "fresh_relative_to_min": 1.6091954022988508,
+      "held": 1657314927270015.5,
+      "held_relative_to_min": 1.4367816091954024,
+      "hp": 1657314927270015.5,
+      "hp_model": 1657314927270015.5,
+      "melee": 0,
+      "ranged": 0
+    },
+    "deep|sand": {
+      "active": [
+        "deep",
+        "sand"
+      ],
+      "aspd": 0.15,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 25109047.33369666,
+      "fresh_relative_to_min": 1.3131034482758621,
+      "held": 1352368980652332.5,
+      "held_relative_to_min": 1.1724137931034482,
+      "hp": 1352368980652332.5,
+      "hp_model": 1352368980652332.8,
+      "melee": 0,
+      "ranged": 0
+    },
+    "deep|shadow": {
+      "active": [
+        "deep",
+        "shadow"
+      ],
+      "aspd": 0,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 27078384.379476797,
+      "fresh_relative_to_min": 1.4160919540229888,
+      "held": 1458437135997613.8,
+      "held_relative_to_min": 1.2643678160919543,
+      "hp": 1458437135997613.8,
+      "hp_model": 1458437135997613.8,
+      "melee": 0.1,
+      "ranged": -0.2
+    },
+    "deep|venom": {
+      "active": [
+        "deep",
+        "venom"
+      ],
+      "aspd": 0,
+      "atk": 57091418.10281596,
+      "attack_model": 57091418.10281597,
+      "dot": 0,
+      "fresh": 25545645.641015846,
+      "fresh_relative_to_min": 1.335935805682065,
+      "held": 1458437135997613.8,
+      "held_relative_to_min": 1.2643678160919543,
+      "hp": 1458437135997613.8,
+      "hp_model": 1458437135997613.8,
+      "melee": 0,
+      "ranged": 0
+    },
+    "frost|ash": {
+      "active": [
+        "frost",
+        "ash"
+      ],
+      "aspd": -0.1,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": -0.4,
+      "fresh": 31017058.47103705,
+      "fresh_relative_to_min": 1.6220689655172413,
+      "held": 1670573446688175.2,
+      "held_relative_to_min": 1.4482758620689653,
+      "hp": 1670573446688175.2,
+      "hp_model": 1670573446688175.8,
+      "melee": 0,
+      "ranged": 0
+    },
+    "frost|blood": {
+      "active": [
+        "frost",
+        "blood"
+      ],
+      "aspd": -0.1,
+      "atk": 60323007.80674895,
+      "attack_model": 60323007.80674895,
+      "dot": 0,
+      "fresh": 25276089.315258365,
+      "fresh_relative_to_min": 1.32183908045977,
+      "held": 1524729733088414,
+      "held_relative_to_min": 1.32183908045977,
+      "hp": 1524729733088414,
+      "hp_model": 1524729733088414.2,
+      "melee": 0,
+      "ranged": 0
+    },
+    "frost|deep": {
+      "active": [
+        "frost",
+        "deep"
+      ],
+      "aspd": -0.1,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 32001726.993927117,
+      "fresh_relative_to_min": 1.6735632183908047,
+      "held": 1723607524360816,
+      "held_relative_to_min": 1.4942528735632183,
+      "hp": 1723607524360816,
+      "hp_model": 1723607524360816.2,
+      "melee": 0,
+      "ranged": 0
+    },
+    "frost|frost": {
+      "active": [
+        "frost"
+      ],
+      "aspd": -0.1,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 29540055.686701953,
+      "fresh_relative_to_min": 1.5448275862068965,
+      "held": 1591022330179214.8,
+      "held_relative_to_min": 1.379310344827586,
+      "hp": 1591022330179214.8,
+      "hp_model": 1591022330179215.0,
+      "melee": 0,
+      "ranged": 0
+    },
+    "frost|royal": {
+      "active": [
+        "frost",
+        "royal"
+      ],
+      "aspd": -0.1,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 33232562.647539698,
+      "fresh_relative_to_min": 1.7379310344827585,
+      "held": 1789900121451616.5,
+      "held_relative_to_min": 1.5517241379310343,
+      "hp": 1789900121451616.5,
+      "hp_model": 1789900121451617.0,
+      "melee": 0,
+      "ranged": 0
+    },
+    "frost|sand": {
+      "active": [
+        "frost",
+        "sand"
+      ],
+      "aspd": 0.04999999999999999,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 27570718.640921827,
+      "fresh_relative_to_min": 1.4418390804597703,
+      "held": 1484954174833934,
+      "held_relative_to_min": 1.2873563218390807,
+      "hp": 1484954174833934,
+      "hp_model": 1484954174833934.0,
+      "melee": 0,
+      "ranged": 0
+    },
+    "frost|shadow": {
+      "active": [
+        "frost",
+        "shadow"
+      ],
+      "aspd": -0.1,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 29540055.686701953,
+      "fresh_relative_to_min": 1.5448275862068965,
+      "held": 1591022330179214.8,
+      "held_relative_to_min": 1.379310344827586,
+      "hp": 1591022330179214.8,
+      "hp_model": 1591022330179215.0,
+      "melee": 0.1,
+      "ranged": -0.2
+    },
+    "frost|venom": {
+      "active": [
+        "frost",
+        "venom"
+      ],
+      "aspd": -0.1,
+      "atk": 57091418.10281596,
+      "attack_model": 57091418.10281597,
+      "dot": 0,
+      "fresh": 27867977.062926374,
+      "fresh_relative_to_min": 1.4573845152895253,
+      "held": 1591022330179214.8,
+      "held_relative_to_min": 1.379310344827586,
+      "hp": 1591022330179214.8,
+      "hp_model": 1591022330179215.0,
+      "melee": 0,
+      "ranged": 0
+    },
+    "royal|ash": {
+      "active": [
+        "royal",
+        "ash"
+      ],
+      "aspd": 0,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": -0.4,
+      "fresh": 29786222.817424472,
+      "fresh_relative_to_min": 1.5577011494252875,
+      "held": 1604280849597375,
+      "held_relative_to_min": 1.3908045977011494,
+      "hp": 1604280849597375,
+      "hp_model": 1604280849597375.0,
+      "melee": 0,
+      "ranged": 0
+    },
+    "royal|blood": {
+      "active": [
+        "royal",
+        "blood"
+      ],
+      "aspd": 0,
+      "atk": 60323007.80674895,
+      "attack_model": 60323007.80674895,
+      "dot": 0,
+      "fresh": 24177128.910247136,
+      "fresh_relative_to_min": 1.264367816091954,
+      "held": 1458437135997613.8,
+      "held_relative_to_min": 1.2643678160919543,
+      "hp": 1458437135997613.8,
+      "hp_model": 1458437135997613.8,
+      "melee": 0,
+      "ranged": 0
+    },
+    "royal|deep": {
+      "active": [
+        "royal",
+        "deep"
+      ],
+      "aspd": 0,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 30770891.340314537,
+      "fresh_relative_to_min": 1.6091954022988508,
+      "held": 1657314927270015.5,
+      "held_relative_to_min": 1.4367816091954024,
+      "hp": 1657314927270015.5,
+      "hp_model": 1657314927270015.5,
+      "melee": 0,
+      "ranged": 0
+    },
+    "royal|frost": {
+      "active": [
+        "royal",
+        "frost"
+      ],
+      "aspd": -0.1,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 33232562.647539698,
+      "fresh_relative_to_min": 1.7379310344827585,
+      "held": 1789900121451616.5,
+      "held_relative_to_min": 1.5517241379310343,
+      "hp": 1789900121451616.5,
+      "hp_model": 1789900121451617.0,
+      "melee": 0,
+      "ranged": 0
+    },
+    "royal|royal": {
+      "active": [
+        "royal"
+      ],
+      "aspd": 0,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 28309220.03308937,
+      "fresh_relative_to_min": 1.4804597701149425,
+      "held": 1524729733088414,
+      "held_relative_to_min": 1.32183908045977,
+      "hp": 1524729733088414,
+      "hp_model": 1524729733088414.2,
+      "melee": 0,
+      "ranged": 0
+    },
+    "royal|sand": {
+      "active": [
+        "royal",
+        "sand"
+      ],
+      "aspd": 0.15,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 26339882.987309244,
+      "fresh_relative_to_min": 1.3774712643678162,
+      "held": 1418661577743133.2,
+      "held_relative_to_min": 1.2298850574712643,
+      "hp": 1418661577743133.2,
+      "hp_model": 1418661577743133.5,
+      "melee": 0,
+      "ranged": 0
+    },
+    "royal|shadow": {
+      "active": [
+        "royal",
+        "shadow"
+      ],
+      "aspd": 0,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 28309220.03308937,
+      "fresh_relative_to_min": 1.4804597701149425,
+      "held": 1524729733088414,
+      "held_relative_to_min": 1.32183908045977,
+      "hp": 1524729733088414,
+      "hp_model": 1524729733088414.2,
+      "melee": 0.1,
+      "ranged": -0.2
+    },
+    "royal|venom": {
+      "active": [
+        "royal",
+        "venom"
+      ],
+      "aspd": 0,
+      "atk": 57091418.10281596,
+      "attack_model": 57091418.10281597,
+      "dot": 0,
+      "fresh": 26706811.351971105,
+      "fresh_relative_to_min": 1.3966601604857949,
+      "held": 1524729733088414,
+      "held_relative_to_min": 1.32183908045977,
+      "hp": 1524729733088414,
+      "hp_model": 1524729733088414.2,
+      "melee": 0,
+      "ranged": 0
+    },
+    "sand|ash": {
+      "active": [
+        "sand",
+        "ash"
+      ],
+      "aspd": 0.15,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": -0.4,
+      "fresh": 24124378.810806595,
+      "fresh_relative_to_min": 1.2616091954022988,
+      "held": 1299334902979692,
+      "held_relative_to_min": 1.1264367816091954,
+      "hp": 1299334902979692,
+      "hp_model": 1299334902979692.2,
+      "melee": 0,
+      "ranged": 0
+    },
+    "sand|blood": {
+      "active": [
+        "sand",
+        "blood"
+      ],
+      "aspd": 0.15,
+      "atk": 60323007.80674895,
+      "attack_model": 60323007.80674895,
+      "dot": 0,
+      "fresh": 19121911.04719546,
+      "fresh_relative_to_min": 1.0,
+      "held": 1153491189379930.8,
+      "held_relative_to_min": 1.0,
+      "hp": 1153491189379930.8,
+      "hp_model": 1153491189379931.0,
+      "melee": 0,
+      "ranged": 0
+    },
+    "sand|deep": {
+      "active": [
+        "sand",
+        "deep"
+      ],
+      "aspd": 0.15,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 25109047.33369666,
+      "fresh_relative_to_min": 1.3131034482758621,
+      "held": 1352368980652332.5,
+      "held_relative_to_min": 1.1724137931034482,
+      "hp": 1352368980652332.5,
+      "hp_model": 1352368980652332.8,
+      "melee": 0,
+      "ranged": 0
+    },
+    "sand|frost": {
+      "active": [
+        "sand",
+        "frost"
+      ],
+      "aspd": 0.04999999999999999,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 27570718.640921827,
+      "fresh_relative_to_min": 1.4418390804597703,
+      "held": 1484954174833934,
+      "held_relative_to_min": 1.2873563218390807,
+      "hp": 1484954174833934,
+      "hp_model": 1484954174833934.0,
+      "melee": 0,
+      "ranged": 0
+    },
+    "sand|royal": {
+      "active": [
+        "sand",
+        "royal"
+      ],
+      "aspd": 0.15,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 26339882.987309244,
+      "fresh_relative_to_min": 1.3774712643678162,
+      "held": 1418661577743133.2,
+      "held_relative_to_min": 1.2298850574712643,
+      "hp": 1418661577743133.2,
+      "hp_model": 1418661577743133.5,
+      "melee": 0,
+      "ranged": 0
+    },
+    "sand|sand": {
+      "active": [
+        "sand"
+      ],
+      "aspd": 0.15,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 22647376.026471503,
+      "fresh_relative_to_min": 1.1843678160919544,
+      "held": 1219783786470731.5,
+      "held_relative_to_min": 1.0574712643678161,
+      "hp": 1219783786470731.5,
+      "hp_model": 1219783786470731.5,
+      "melee": 0,
+      "ranged": 0
+    },
+    "sand|shadow": {
+      "active": [
+        "sand",
+        "shadow"
+      ],
+      "aspd": 0.15,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 22647376.026471503,
+      "fresh_relative_to_min": 1.1843678160919544,
+      "held": 1219783786470731.5,
+      "held_relative_to_min": 1.0574712643678161,
+      "hp": 1219783786470731.5,
+      "hp_model": 1219783786470731.5,
+      "melee": 0.1,
+      "ranged": -0.2
+    },
+    "sand|venom": {
+      "active": [
+        "sand",
+        "venom"
+      ],
+      "aspd": 0.15,
+      "atk": 57091418.10281596,
+      "attack_model": 57091418.10281597,
+      "dot": 0,
+      "fresh": 21365449.081576888,
+      "fresh_relative_to_min": 1.117328128388636,
+      "held": 1219783786470731.5,
+      "held_relative_to_min": 1.0574712643678161,
+      "hp": 1219783786470731.5,
+      "hp_model": 1219783786470731.5,
+      "melee": 0,
+      "ranged": 0
+    },
+    "shadow|ash": {
+      "active": [
+        "shadow",
+        "ash"
+      ],
+      "aspd": 0,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": -0.4,
+      "fresh": 26093715.856586725,
+      "fresh_relative_to_min": 1.3645977011494252,
+      "held": 1405403058324973,
+      "held_relative_to_min": 1.218390804597701,
+      "hp": 1405403058324973,
+      "hp_model": 1405403058324973.2,
+      "melee": 0.1,
+      "ranged": -0.2
+    },
+    "shadow|blood": {
+      "active": [
+        "shadow",
+        "blood"
+      ],
+      "aspd": 0,
+      "atk": 60323007.80674895,
+      "attack_model": 60323007.80674895,
+      "dot": 0,
+      "fresh": 20880247.69521343,
+      "fresh_relative_to_min": 1.0919540229885054,
+      "held": 1259559344725211.5,
+      "held_relative_to_min": 1.0919540229885056,
+      "hp": 1259559344725211.5,
+      "hp_model": 1259559344725212.0,
+      "melee": 0.1,
+      "ranged": -0.2
+    },
+    "shadow|deep": {
+      "active": [
+        "shadow",
+        "deep"
+      ],
+      "aspd": 0,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 27078384.379476797,
+      "fresh_relative_to_min": 1.4160919540229888,
+      "held": 1458437135997613.8,
+      "held_relative_to_min": 1.2643678160919543,
+      "hp": 1458437135997613.8,
+      "hp_model": 1458437135997613.8,
+      "melee": 0.1,
+      "ranged": -0.2
+    },
+    "shadow|frost": {
+      "active": [
+        "shadow",
+        "frost"
+      ],
+      "aspd": -0.1,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 29540055.686701953,
+      "fresh_relative_to_min": 1.5448275862068965,
+      "held": 1591022330179214.8,
+      "held_relative_to_min": 1.379310344827586,
+      "hp": 1591022330179214.8,
+      "hp_model": 1591022330179215.0,
+      "melee": 0.1,
+      "ranged": -0.2
+    },
+    "shadow|royal": {
+      "active": [
+        "shadow",
+        "royal"
+      ],
+      "aspd": 0,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 28309220.03308937,
+      "fresh_relative_to_min": 1.4804597701149425,
+      "held": 1524729733088414,
+      "held_relative_to_min": 1.32183908045977,
+      "hp": 1524729733088414,
+      "hp_model": 1524729733088414.2,
+      "melee": 0.1,
+      "ranged": -0.2
+    },
+    "shadow|sand": {
+      "active": [
+        "shadow",
+        "sand"
+      ],
+      "aspd": 0.15,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 22647376.026471503,
+      "fresh_relative_to_min": 1.1843678160919544,
+      "held": 1219783786470731.5,
+      "held_relative_to_min": 1.0574712643678161,
+      "hp": 1219783786470731.5,
+      "hp_model": 1219783786470731.5,
+      "melee": 0.1,
+      "ranged": -0.2
+    },
+    "shadow|shadow": {
+      "active": [
+        "shadow"
+      ],
+      "aspd": 0,
+      "atk": 53859828.398882985,
+      "attack_model": 53859828.39888299,
+      "dot": 0,
+      "fresh": 24616713.07225163,
+      "fresh_relative_to_min": 1.2873563218390804,
+      "held": 1325851941816012.2,
+      "held_relative_to_min": 1.1494252873563218,
+      "hp": 1325851941816012.2,
+      "hp_model": 1325851941816012.5,
+      "melee": 0.1,
+      "ranged": -0.2
+    },
+    "shadow|venom": {
+      "active": [
+        "shadow",
+        "venom"
+      ],
+      "aspd": 0,
+      "atk": 57091418.10281596,
+      "attack_model": 57091418.10281597,
+      "dot": 0,
+      "fresh": 23223314.21910531,
+      "fresh_relative_to_min": 1.2144870960746044,
+      "held": 1325851941816012.2,
+      "held_relative_to_min": 1.1494252873563218,
+      "hp": 1325851941816012.2,
+      "hp_model": 1325851941816012.5,
+      "melee": 0.1,
+      "ranged": -0.2
+    },
+    "venom|ash": {
+      "active": [
+        "venom",
+        "ash"
+      ],
+      "aspd": 0,
+      "atk": 57091418.10281596,
+      "attack_model": 57091418.10281597,
+      "dot": -0.4,
+      "fresh": 24616713.07225163,
+      "fresh_relative_to_min": 1.2873563218390804,
+      "held": 1405403058324973,
+      "held_relative_to_min": 1.218390804597701,
+      "hp": 1405403058324973,
+      "hp_model": 1405403058324973.2,
+      "melee": 0,
+      "ranged": 0
+    },
+    "venom|blood": {
+      "active": [
+        "venom",
+        "blood"
+      ],
+      "aspd": 0,
+      "atk": 63554597.51068192,
+      "attack_model": 63554597.510681935,
+      "dot": 0,
+      "fresh": 19818540.185287327,
+      "fresh_relative_to_min": 1.0364309370738358,
+      "held": 1259559344725211.5,
+      "held_relative_to_min": 1.0919540229885056,
+      "hp": 1259559344725211.5,
+      "hp_model": 1259559344725212.0,
+      "melee": 0,
+      "ranged": 0
+    },
+    "venom|deep": {
+      "active": [
+        "venom",
+        "deep"
+      ],
+      "aspd": 0,
+      "atk": 57091418.10281596,
+      "attack_model": 57091418.10281597,
+      "dot": 0,
+      "fresh": 25545645.641015846,
+      "fresh_relative_to_min": 1.335935805682065,
+      "held": 1458437135997613.8,
+      "held_relative_to_min": 1.2643678160919543,
+      "hp": 1458437135997613.8,
+      "hp_model": 1458437135997613.8,
+      "melee": 0,
+      "ranged": 0
+    },
+    "venom|frost": {
+      "active": [
+        "venom",
+        "frost"
+      ],
+      "aspd": -0.1,
+      "atk": 57091418.10281596,
+      "attack_model": 57091418.10281597,
+      "dot": 0,
+      "fresh": 27867977.062926374,
+      "fresh_relative_to_min": 1.4573845152895253,
+      "held": 1591022330179214.8,
+      "held_relative_to_min": 1.379310344827586,
+      "hp": 1591022330179214.8,
+      "hp_model": 1591022330179215.0,
+      "melee": 0,
+      "ranged": 0
+    },
+    "venom|royal": {
+      "active": [
+        "venom",
+        "royal"
+      ],
+      "aspd": 0,
+      "atk": 57091418.10281596,
+      "attack_model": 57091418.10281597,
+      "dot": 0,
+      "fresh": 26706811.351971105,
+      "fresh_relative_to_min": 1.3966601604857949,
+      "held": 1524729733088414,
+      "held_relative_to_min": 1.32183908045977,
+      "hp": 1524729733088414,
+      "hp_model": 1524729733088414.2,
+      "melee": 0,
+      "ranged": 0
+    },
+    "venom|sand": {
+      "active": [
+        "venom",
+        "sand"
+      ],
+      "aspd": 0.15,
+      "atk": 57091418.10281596,
+      "attack_model": 57091418.10281597,
+      "dot": 0,
+      "fresh": 21365449.081576888,
+      "fresh_relative_to_min": 1.117328128388636,
+      "held": 1219783786470731.5,
+      "held_relative_to_min": 1.0574712643678161,
+      "hp": 1219783786470731.5,
+      "hp_model": 1219783786470731.5,
+      "melee": 0,
+      "ranged": 0
+    },
+    "venom|shadow": {
+      "active": [
+        "venom",
+        "shadow"
+      ],
+      "aspd": 0,
+      "atk": 57091418.10281596,
+      "attack_model": 57091418.10281597,
+      "dot": 0,
+      "fresh": 23223314.21910531,
+      "fresh_relative_to_min": 1.2144870960746044,
+      "held": 1325851941816012.2,
+      "held_relative_to_min": 1.1494252873563218,
+      "hp": 1325851941816012.2,
+      "hp_model": 1325851941816012.5,
+      "melee": 0.1,
+      "ranged": -0.2
+    },
+    "venom|venom": {
+      "active": [
+        "venom"
+      ],
+      "aspd": 0,
+      "atk": 57091418.10281596,
+      "attack_model": 57091418.10281597,
+      "dot": 0,
+      "fresh": 23223314.21910531,
+      "fresh_relative_to_min": 1.2144870960746044,
+      "held": 1325851941816012.2,
+      "held_relative_to_min": 1.1494252873563218,
+      "hp": 1325851941816012.2,
+      "hp_model": 1325851941816012.5,
+      "melee": 0,
+      "ranged": 0
+    }
+  },
+  "overtime": {
+    "FROM_WAVE": 31,
+    "HEAL": 0.5,
+    "MAX_MUL": 1000000000,
+    "RAMP": 0.06,
+    "START": 60
+  },
+  "probes": [
+    {
+      "atk": 1.4028803500000002,
+      "attack_model": 1.40288035,
+      "gate": false,
+      "hp": 1.4276857,
+      "hp_model": 1.4276857,
+      "poison": 1,
+      "poison_model": 1.0,
+      "source": 22,
+      "w": 31
+    },
+    {
+      "atk": 1.930413324881483,
+      "attack_model": 1.930413324881483,
+      "gate": false,
+      "hp": 2.3002237367400835,
+      "hp_model": 2.300223736740084,
+      "poison": 1,
+      "poison_model": 1.0,
+      "source": 10,
+      "w": 40
+    },
+    {
+      "atk": 1.9651607647293496,
+      "attack_model": 1.9651607647293496,
+      "gate": false,
+      "hosts": [
+        "deep"
+      ],
+      "hp": 2.6213349703889994,
+      "hp_model": 2.621334970389,
+      "poison": 1,
+      "poison_model": 1.0,
+      "source": 21,
+      "w": 41
+    },
+    {
+      "atk": 13.737442472204421,
+      "attack_model": 13.737442472204423,
+      "gate": true,
+      "hosts": [
+        "frost",
+        "royal"
+      ],
+      "hp": 151.94168707893104,
+      "hp_model": 151.94168707893107,
+      "poison": 1,
+      "poison_model": 1.0,
+      "source": 30,
+      "w": 150
+    },
+    {
+      "atk": 13.984716436704105,
+      "attack_model": 13.984716436704105,
+      "gate": false,
+      "hosts": [
+        "ash",
+        "shadow"
+      ],
+      "hp": 123.59724672785104,
+      "hp_model": 123.59724672785107,
+      "poison": 0.9652509652509652,
+      "poison_model": 0.9652509652509652,
+      "source": 21,
+      "w": 151
+    },
+    {
+      "atk": 1188.0928627398177,
+      "attack_model": 1188.0928627398177,
+      "gate": true,
+      "hosts": [
+        "ash",
+        "sand"
+      ],
+      "hp": 762971.1277780584,
+      "hp_model": 762971.1277780586,
+      "poison": 0.00014456432997764123,
+      "poison_model": 0.00014456432997764123,
+      "source": 30,
+      "w": 400
+    },
+    {
+      "atk": 7497.803463637566,
+      "attack_model": 7497.803463637569,
+      "gate": true,
+      "hosts": [
+        "royal",
+        "venom"
+      ],
+      "hp": 30757809.96519702,
+      "hp_model": 30757809.96519702,
+      "poison": 4.208095688806722e-06,
+      "poison_model": 4.208095688806722e-06,
+      "source": 30,
+      "w": 500
+    },
+    {
+      "atk": 30005.31601316581,
+      "attack_model": 30005.31601316582,
+      "gate": false,
+      "hosts": [
+        "shadow",
+        "deep"
+      ],
+      "hp": 516167245.8664116,
+      "hp_model": 516167245.8664117,
+      "poison": 2.3985314568354335e-07,
+      "poison_model": 2.3985314568354335e-07,
+      "source": 27,
+      "w": 581
+    },
+    {
+      "atk": 47165.45297702123,
+      "attack_model": 47165.45297702123,
+      "gate": true,
+      "hosts": [
+        "sand",
+        "blood"
+      ],
+      "hp": 799378314.455273,
+      "hp_model": 799378314.4552732,
+      "poison": 1.2249266004202077e-07,
+      "poison_model": 1.2249266004202077e-07,
+      "source": 30,
+      "w": 600
+    },
+    {
+      "atk": 1492662.3797591948,
+      "attack_model": 1492662.379759195,
+      "gate": true,
+      "hosts": [
+        "ash",
+        "shadow"
+      ],
+      "hp": 1149449926989.2358,
+      "hp_model": 1149449926989.236,
+      "poison": 1.0379082977447278e-10,
+      "poison_model": 1.0379082977447278e-10,
+      "source": 30,
+      "w": 800
+    },
+    {
+      "atk": 1816298.1694676843,
+      "attack_model": 1816298.1694676848,
+      "gate": false,
+      "hosts": [
+        "royal",
+        "deep"
+      ],
+      "hp": 2000099099304.8433,
+      "hp_model": 2000099099304.8433,
+      "poison": 7.03398883306351e-11,
+      "poison_model": 7.03398883306351e-11,
+      "source": 27,
+      "w": 811
+    },
+    {
+      "atk": 18583591.057796314,
+      "attack_model": 18583591.057796318,
+      "gate": false,
+      "hosts": [
+        "blood",
+        "frost"
+      ],
+      "hp": 147723303925558.97,
+      "hp_model": 147723303925559.0,
+      "poison": 8.761773130724555e-13,
+      "poison_model": 8.761773130724555e-13,
+      "source": 25,
+      "w": 935
+    },
+    {
+      "atk": 45059584.775470994,
+      "attack_model": 45059584.775471,
+      "gate": false,
+      "hosts": [
+        "sand",
+        "deep"
+      ],
+      "hp": 949505854090883.5,
+      "hp_model": 949505854090883.6,
+      "poison": 1.2090540073908992e-13,
+      "poison_model": 1.2090540073908992e-13,
+      "source": 29,
+      "w": 991
+    },
+    {
+      "atk": 51971997.55953059,
+      "attack_model": 51971997.55953059,
+      "gate": false,
+      "hosts": [
+        "sand",
+        "deep"
+      ],
+      "hp": 1260014926592787.5,
+      "hp_model": 1260014926592787.8,
+      "poison": 9.111033795718787e-14,
+      "poison_model": 9.111033795718787e-14,
+      "source": 27,
+      "w": 999
+    },
+    {
+      "atk": 52907493.51560214,
+      "attack_model": 52907493.51560215,
+      "gate": true,
+      "hosts": [
+        "sand",
+        "deep"
+      ],
+      "hp": 1305375463950127.8,
+      "hp_model": 1305375463950127.8,
+      "poison": 8.794434165751724e-14,
+      "poison_model": 8.794434165751724e-14,
+      "source": 30,
+      "w": 1000
+    },
+    {
+      "atk": 57091418.10281596,
+      "attack_model": 57091418.10281597,
+      "gate": false,
+      "hosts": [
+        "deep",
+        "venom"
+      ],
+      "hp": 1458437135997613.8,
+      "hp_model": 1458437135997613.8,
+      "poison": 8.488836067327919e-14,
+      "poison_model": 8.488836067327919e-14,
+      "source": 24,
+      "w": 1001
+    },
+    {
+      "atk": 67034879.44069039,
+      "attack_model": 67034879.440690406,
+      "gate": false,
+      "hosts": [
+        "deep",
+        "venom"
+      ],
+      "hp": 2005051411576399,
+      "hp_model": 2005051411576399.2,
+      "poison": 6.174621603469663e-14,
+      "poison_model": 6.174621603469663e-14,
+      "source": 20,
+      "w": 1010
+    },
+    {
+      "atk": 136839649.3647195,
+      "attack_model": 136839649.3647195,
+      "gate": true,
+      "hosts": [
+        "venom",
+        "deep"
+      ],
+      "hp": 8251173689365225,
+      "hp_model": 8251173689365226.0,
+      "poison": 1.5004451764170073e-14,
+      "poison_model": 1.5004451764170073e-14,
+      "source": 30,
+      "w": 1050
+    },
+    {
+      "atk": 352787354.8863914,
+      "attack_model": 352787354.8863914,
+      "gate": true,
+      "hosts": [
+        "blood",
+        "deep"
+      ],
+      "hp": 46163647228844992,
+      "hp_model": 4.6163647228845e+16,
+      "poison": 2.5599551773330332e-15,
+      "poison_model": 2.5599551773330332e-15,
+      "source": 30,
+      "w": 1100
+    },
+    {
+      "atk": 1875308782.5225873,
+      "attack_model": 1875308782.5225873,
+      "gate": true,
+      "hosts": [
+        "ash",
+        "royal"
+      ],
+      "hp": 1.827560343912339e+18,
+      "hp_model": 1.8275603439123392e+18,
+      "poison": 7.451725018847803e-17,
+      "poison_model": 7.451725018847803e-17,
+      "source": 30,
+      "w": 1200
+    },
+    {
+      "atk": 11164790741.016005,
+      "attack_model": 11164790741.016006,
+      "gate": true,
+      "hosts": [
+        "royal",
+        "frost"
+      ],
+      "hp": 7.004798789932771e+19,
+      "hp_model": 7.0047987899327726e+19,
+      "poison": 2.1691085159690835e-18,
+      "poison_model": 2.1691085159690835e-18,
+      "source": 30,
+      "w": 1300
+    },
+    {
+      "atk": 443224960950.70966,
+      "attack_model": 443224960950.7097,
+      "gate": true,
+      "hosts": [
+        "blood",
+        "sand"
+      ],
+      "hp": 5.3276076128562785e+22,
+      "hp_model": 5.3276076128562785e+22,
+      "poison": 1.837935209065384e-21,
+      "poison_model": 1.837935209065384e-21,
+      "source": 30,
+      "w": 1500
+    },
+    {
+      "atk": 2960023698565466,
+      "attack_model": 2960023698565466.5,
+      "gate": true,
+      "hosts": [
+        "ash"
+      ],
+      "hp": 3.105964932571768e+30,
+      "hp_model": 3.1059649325717686e+30,
+      "poison": 3.8410723976730947e-29,
+      "poison_model": 3.8410723976730947e-29,
+      "source": 30,
+      "w": 2000
+    }
+  ],
+  "ratio": 1.0176817288801572
+}

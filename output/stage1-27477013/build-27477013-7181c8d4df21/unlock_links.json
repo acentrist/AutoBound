@@ -1,0 +1,62 @@
+{
+  "core": {
+    "19": "unlock_core_19",
+    "20": "unlock_core_20",
+    "21": "unlock_core_21",
+    "22": "unlock_core_22",
+    "23": "unlock_core_23",
+    "24": "unlock_core_24",
+    "25": "unlock_core_25",
+    "26": "unlock_core_26",
+    "27": "unlock_core_27",
+    "28": "unlock_core_28",
+    "29": "unlock_core_29",
+    "30": "unlock_core_30",
+    "31": "unlock_core_31",
+    "32": "unlock_core_32",
+    "35": "unlock_core_35",
+    "36": "unlock_core_36",
+    "37": "unlock_core_37",
+    "38": "unlock_core_38",
+    "39": "unlock_core_39",
+    "40": "unlock_core_40",
+    "43": "unlock_core_43",
+    "44": "unlock_core_44",
+    "45": "unlock_core_45",
+    "46": "unlock_core_46",
+    "47": "unlock_core_47",
+    "48": "unlock_core_48"
+  },
+  "faction": {
+    "abyss": "unlock_faction_abyss",
+    "arcane": "unlock_faction_arcane",
+    "celestial": "unlock_faction_celestial",
+    "undead": "unlock_faction_undead"
+  },
+  "item": {
+    "07": "unlock_item_07",
+    "08": "unlock_item_08",
+    "11": "unlock_item_11",
+    "17": "unlock_item_17",
+    "23": "unlock_item_23",
+    "24": "unlock_item_24",
+    "27": "unlock_item_27",
+    "28": "unlock_item_28",
+    "37": "unlock_item_37",
+    "40": "unlock_item_40",
+    "45": "unlock_item_45",
+    "48": "unlock_item_48"
+  },
+  "machine": {
+    "blast": "blastmachine"
+  },
+  "trait": {
+    "11": "unlock_trait_11",
+    "23": "unlock_trait_23",
+    "25": "unlock_trait_25",
+    "26": "unlock_trait_26",
+    "28": "unlock_trait_28",
+    "29": "unlock_trait_29",
+    "32": "unlock_trait_32"
+  }
+}

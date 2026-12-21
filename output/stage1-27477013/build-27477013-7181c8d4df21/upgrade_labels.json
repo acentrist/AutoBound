@@ -1,0 +1,347 @@
+{
+  "battlespeed3": {
+    "description_en": "In Endless Mode, Fast Forward can go up to x3.",
+    "name_en": "Battle Haste",
+    "stat_en": "Top speed x2 -> x3"
+  },
+  "blastmastery": {
+    "description_en": "If a blast creates no new win, the next spin costs {gold.png} 50 less.",
+    "name_en": "Blast Mastery",
+    "stat_en": "Blast spin cost reduction"
+  },
+  "codex": {
+    "description_en": "Unlocks the Collection.",
+    "name_en": "Collection",
+    "stat_en": "Locked -> Unlocked"
+  },
+  "comebackgold": {
+    "description_en": "Gain {gold.png} 100 after a defeat if the run continues.",
+    "name_en": "Retry Supply",
+    "stat_en": "After defeat {gold.png} 0 -> 100"
+  },
+  "comebackgold2": {
+    "description_en": "The {gold.png} gained after a defeat, if the run continues, becomes 150.",
+    "name_en": "Retry Supply II",
+    "stat_en": "After defeat {gold.png} 100 -> 150"
+  },
+  "comebackspin": {
+    "description_en": "After losing life, guarantee the next spin wins. Once per run.",
+    "name_en": "Comeback Lever",
+    "stat_en": "First spin guaranteed win"
+  },
+  "corefav": {
+    "description_en": "Choose 1 rate-up core before a run. It shows up far more often.",
+    "name_en": "Core Rate-Up",
+    "stat_en": "Rate-ups 0 -> 1"
+  },
+  "corefav2": {
+    "description_en": "Choose 1 more rate-up core.",
+    "name_en": "Core Rate-Up II",
+    "stat_en": "Rate-ups 1 -> 2"
+  },
+  "corereroll": {
+    "description_en": "You can reroll core choices once per run for free.",
+    "name_en": "Core Reroll",
+    "stat_en": "Free reroll 0 -> 1"
+  },
+  "corereroll2": {
+    "description_en": "You can reroll core choices one more time per run for free.",
+    "name_en": "Core Reroll II",
+    "stat_en": "Free rerolls 1 -> 2"
+  },
+  "dormantpower": {
+    "description_en": "Unlocks the unit Awakening system.",
+    "name_en": "Dormant Power",
+    "stat_en": "Awakening disabled -> enabled"
+  },
+  "factionsynergy": {
+    "description_en": "Unlocks the Faction Synergy system.",
+    "name_en": "Crest of Alliance",
+    "stat_en": "Disabled -> Enabled"
+  },
+  "fatestone": {
+    "description_en": "Unlocks the Fate Stone system.",
+    "name_en": "Fate Stone Unlock",
+    "stat_en": "Disabled -> Enabled"
+  },
+  "firstcorespin": {
+    "description_en": "Reduces the spins required for the first core choice by 1.",
+    "name_en": "Early Pick",
+    "stat_en": "First core required spins 0 -> -1"
+  },
+  "firstcoreuncommon": {
+    "description_en": "Guarantees 1 uncommon-or-higher core in the first core choices.",
+    "name_en": "Radiant First Pick",
+    "stat_en": "Uncommon core appears"
+  },
+  "gateheal": {
+    "description_en": "Recover 1 life after clearing a Judgement or Boss wave.",
+    "name_en": "Gate Recovery",
+    "stat_en": "Life recovery"
+  },
+  "growthbranch": {
+    "description_en": "On 3-star promotion, choose one of three candidates with different traits.",
+    "name_en": "Growth Branch",
+    "stat_en": "3-star trait choice disabled -> enabled"
+  },
+  "interest": {
+    "description_en": "At battle start, gain {gold.png} 10 per {gold.png} 100 held, up to {gold.png} 50.",
+    "name_en": "Tactical Interest",
+    "stat_en": "Interest {gold.png} 0 -> 50"
+  },
+  "iteminventory": {
+    "description_en": "Item slots increase by 1.",
+    "name_en": "Item Slot Expansion I",
+    "stat_en": "Item slots 6 -> 7"
+  },
+  "iteminventory2": {
+    "description_en": "Item slots increase by 1.",
+    "name_en": "Item Slot Expansion II",
+    "stat_en": "Item slots 7 -> 8"
+  },
+  "itemrefund": {
+    "description_en": "Item deletion refund rate increases from 50% to 80%.",
+    "name_en": "Recycling Ledger",
+    "stat_en": "Refund rate 50% -> 80%"
+  },
+  "itemresearch": {
+    "description_en": "Piercing Manual and Arcane Training can appear in the shop.",
+    "name_en": "Specialist Item Research I",
+    "stat_en": "2 specialist items added"
+  },
+  "lastspin": {
+    "description_en": "The last spin of each wave costs {gold.png} 50 less.",
+    "name_en": "Spare Change Spin",
+    "stat_en": "Last spin {gold.png} -0 -> -50"
+  },
+  "maxhp": {
+    "description_en": "Increases maximum lives by 1.",
+    "name_en": "Extra Life I",
+    "stat_en": null
+  },
+  "maxhp2": {
+    "description_en": "Increases maximum lives by 1.",
+    "name_en": "Extra Life II",
+    "stat_en": "6 -> 7"
+  },
+  "maxunit": {
+    "description_en": "Increases the maximum number of deployed units by 1.",
+    "name_en": "Command Limit I",
+    "stat_en": null
+  },
+  "maxunit2": {
+    "description_en": "Increases the maximum deployed unit count by 1 more.",
+    "name_en": "Command Limit II",
+    "stat_en": "6 -> 7"
+  },
+  "maxunit3": {
+    "description_en": "Increases the maximum deployed unit count by 1 more.",
+    "name_en": "Command Limit III",
+    "stat_en": "7 -> 8"
+  },
+  "mercextend": {
+    "description_en": "Merc Contract can be used one more time.",
+    "name_en": "Contract Extension",
+    "stat_en": "Uses 2 -> 3"
+  },
+  "noviceshield": {
+    "description_en": "Prevents the first life loss once during waves 1~4.",
+    "name_en": "Novice Shield",
+    "stat_en": "First life loss 0 -> 1"
+  },
+  "preptime": {
+    "description_en": "Increases preparation time by 10 seconds.",
+    "name_en": "Prep Time I",
+    "stat_en": "60s -> 70s"
+  },
+  "preptime2": {
+    "description_en": "Increases preparation time by an additional 10 seconds.",
+    "name_en": "Prep Time II",
+    "stat_en": "70s -> 80s"
+  },
+  "preptimerdisabled": {
+    "description_en": "Removes the preparation time limit.",
+    "name_en": "Unbound Preparation",
+    "stat_en": "80s -> {infinity}"
+  },
+  "questreroll": {
+    "description_en": "Reroll 1 stone quest. Recharges after every boss kill.",
+    "name_en": "Quest Reroll",
+    "stat_en": "Rerolls 0 -> 1"
+  },
+  "secondcoreuncommon": {
+    "description_en": "The second core choices also guarantee 1 uncommon-or-higher core.",
+    "name_en": "Lingering Radiance",
+    "stat_en": "Uncommon+ guarantees 1 -> 2"
+  },
+  "shopdiscount": {
+    "description_en": "Once per run, one shop item costs {essence.png} 1 less.",
+    "name_en": "Regular's Discount",
+    "stat_en": "Discounts 0 -> 1"
+  },
+  "shoppin": {
+    "description_en": "Keep 1 shop item through the next refresh. Once per run.",
+    "name_en": "Product Pin",
+    "stat_en": "Pin product"
+  },
+  "shopreroll": {
+    "description_en": "Shop reroll cost is reduced by 1.",
+    "name_en": "Shop Reroll",
+    "stat_en": "Shop reroll cost reduction 0 -> 1"
+  },
+  "slotadvanced": {
+    "description_en": "Advanced units begin to appear.",
+    "name_en": "Advanced Unlock",
+    "stat_en": "Advanced 0% -> 5%"
+  },
+  "slotadvanced2": {
+    "description_en": "Increases the appearance chance of advanced units.",
+    "name_en": "Advanced Research I",
+    "stat_en": "Advanced 5% -> 10%"
+  },
+  "slotadvanced3": {
+    "description_en": "Further increases the appearance chance of advanced units.",
+    "name_en": "Advanced Research II",
+    "stat_en": "Advanced 10% -> 15%"
+  },
+  "slotlegend": {
+    "description_en": "Legendary units begin to appear.",
+    "name_en": "Legendary Unlock",
+    "stat_en": "Legendary 0% -> 0.1%"
+  },
+  "slotlegend2": {
+    "description_en": "Increases the appearance chance of legendary units.",
+    "name_en": "Legendary Research I",
+    "stat_en": "Legendary 0.1% -> 0.2%"
+  },
+  "slotlegend3": {
+    "description_en": "Further increases the appearance chance of legendary units.",
+    "name_en": "Legendary Research II",
+    "stat_en": "Legendary 0.2% -> 0.4%"
+  },
+  "slotnudge": {
+    "description_en": "If a nudge creates no new win, the next spin costs {gold.png} 50 less.",
+    "name_en": "Nudge Mastery",
+    "stat_en": "Nudge spin cost reduction"
+  },
+  "slotodds": {
+    "description_en": "The seal on upgrades is broken.",
+    "name_en": "Sigil of Unsealing",
+    "stat_en": "Locked -> Unsealed"
+  },
+  "slotprism": {
+    "description_en": "Prism units begin to appear.",
+    "name_en": "Prism Unlock",
+    "stat_en": "Prism 0% -> 0.02%"
+  },
+  "slotprism2": {
+    "description_en": "Increases the appearance chance of prism units.",
+    "name_en": "Prism Research I",
+    "stat_en": "Prism 0.02% -> 0.05%"
+  },
+  "slotprism3": {
+    "description_en": "Further increases the appearance chance of prism units.",
+    "name_en": "Prism Research II",
+    "stat_en": "Prism 0.05% -> 0.1%"
+  },
+  "slotrare": {
+    "description_en": "Rare units begin to appear.",
+    "name_en": "Rare Unlock",
+    "stat_en": "Rare 0% -> 2%"
+  },
+  "slotrare2": {
+    "description_en": "Increases the appearance chance of rare units.",
+    "name_en": "Rare Research I",
+    "stat_en": "Rare 2% -> 3%"
+  },
+  "slotrare3": {
+    "description_en": "Further increases the appearance chance of rare units.",
+    "name_en": "Rare Research II",
+    "stat_en": "Rare 3% -> 4.5%"
+  },
+  "startessence": {
+    "description_en": "Start each run with {essence.png} 2.",
+    "name_en": "Emergency Essence",
+    "stat_en": "Starting {essence.png} 0 -> 2"
+  },
+  "startgold": {
+    "description_en": "Start with an additional {gold.png} 50.",
+    "name_en": "Initial Supply",
+    "stat_en": "Starting {gold.png} 450 -> 500"
+  },
+  "startgold2": {
+    "description_en": "Start with an additional {gold.png} 50.",
+    "name_en": "Supply Warehouse",
+    "stat_en": "Starting {gold.png} 500 -> 550"
+  },
+  "startingmerccontract": {
+    "description_en": "Start each run with the expedition core \"Merc Contract\".",
+    "name_en": "Expedition Supply",
+    "stat_en": null
+  },
+  "stonebreeze": {
+    "description_en": "Breeze Stone can now appear on the C card. It skips Advanced to aim for Rare.",
+    "name_en": "Breeze Stone",
+    "stat_en": "Locked -> Unlocked"
+  },
+  "stoneconstellation": {
+    "description_en": "Constellation Stone can now appear on the A card. It grants 3 units.",
+    "name_en": "Constellation Stone",
+    "stat_en": "Locked -> Unlocked"
+  },
+  "stonegambit": {
+    "description_en": "Gambit Stone can now appear on the A card. Advanced, or Legendary / Prism!",
+    "name_en": "Gambit Stone",
+    "stat_en": "Locked -> Unlocked"
+  },
+  "stonemastery": {
+    "description_en": "Mastery Stone can now appear on the B card. The unit arrives at 2-Star.",
+    "name_en": "Mastery Stone",
+    "stat_en": "Locked -> Unlocked"
+  },
+  "stoneomen": {
+    "description_en": "Omen Stone can now appear on the C card. Pick 1 of 3 candidates.",
+    "name_en": "Omen Stone",
+    "stat_en": "Locked -> Unlocked"
+  },
+  "stonerift": {
+    "description_en": "Rift Stone can now appear on the B card. Normal, or Legendary / Prism!",
+    "name_en": "Rift Stone",
+    "stat_en": "Locked -> Unlocked"
+  },
+  "stonesanctum": {
+    "description_en": "Sanctum Stone can now appear on the A card. Rare or better guaranteed.",
+    "name_en": "Sanctum Stone",
+    "stat_en": "Locked -> Unlocked"
+  },
+  "stoneshop": {
+    "description_en": "Before each run, buy 1 Fate Stone on the machine select screen.",
+    "name_en": "Stone Stand",
+    "stat_en": "Stones on sale 0 -> 3"
+  },
+  "stoneshop2": {
+    "description_en": "The Stone Stand offers 1 more stone of any grade.",
+    "name_en": "Stone Stand +1",
+    "stat_en": "Stones on sale 3 -> 4"
+  },
+  "stonespecial": {
+    "description_en": "Special Stone can now appear on the B card. 15% chance of a Special unit.",
+    "name_en": "Special Stone",
+    "stat_en": "Locked -> Unlocked"
+  },
+  "stonetwin": {
+    "description_en": "Twin Stone can now appear on the C card. It grants 2 units.",
+    "name_en": "Twin Stone",
+    "stat_en": "Locked -> Unlocked"
+  },
+  "unlock_machine_blast": {
+    "description_en": "Unlocks the new Blast Slot Machine.",
+    "name_en": "Blast Slot Machine Unlock",
+    "stat_en": null
+  },
+  "wingold": {
+    "description_en": "Gain {gold.png} 5 more each time you win a wave.",
+    "name_en": "Victory Bonus",
+    "stat_en": "Wave win {gold.png} +0 -> +5"
+  }
+}

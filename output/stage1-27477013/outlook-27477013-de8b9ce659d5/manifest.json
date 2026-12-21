@@ -1,0 +1,37 @@
+{
+  "analyzer": "09ad58c4daba17433fb33d5c7f793dd19abdce438b3b300463aca2619cf8e319",
+  "build": "27477013",
+  "sources": {
+    "gatekeeper": {
+      "catalog": "build-27477013-e4dd360a9e0f",
+      "folder": "gatekeeper-27477013-0551450716b7",
+      "manifest": "5ea550e13429daa4835edcd93c265c787e256b0c58f44c8dfd3ca6d71d48be64",
+      "stream": "0551450716b7bdc54341b6529f3fa6555d37ef5e1a6963dc09cfb434eeeb4466"
+    },
+    "openings": {
+      "catalog": "build-27477013-a53933de6113",
+      "folder": "openings-27477013-c4da1e4eb016",
+      "manifest": "7f3c2ab8f46a8b3a22c06c9e3b07dc7dd0c455c69e5f55df4bc05f8821a3f9b0",
+      "stream": "c4da1e4eb01672060af710a166a15d1ba0f918510cfb6f8d7195fb9fff2ed719"
+    },
+    "strategy": {
+      "catalog": "build-27477013-7181c8d4df21",
+      "folder": "strategy-27477013-0552ce0167e9",
+      "manifest": "3ab521cad8b4edb4ad47d3960215d71566778b0708272453623e471300d0fde8",
+      "stream": "0552ce0167e9dd043322c5e217cbae8038f2160f58b91e60bd302fb5340f3f6f"
+    },
+    "tactics": {
+      "catalog": "build-27477013-71de0173e2f9",
+      "folder": "tactics-27477013-3ea3e38f26fa",
+      "manifest": "50a304b717086aaf798f25d88114ae7d12ac23b1d596be8ce05a2bc8d8656775",
+      "stream": "3ea3e38f26faca1fb201d3e6d198555ef272239bfdefb93bd6b615985cc94941"
+    },
+    "upgrades": {
+      "catalog": "build-27477013-f14a0d5120db",
+      "folder": "upgrades-27477013-85cee52869f1",
+      "manifest": "114e8f62e15a719524f23bcb4a3208d885ac45dedee8482e0f5ff720a033287c",
+      "stream": "85cee52869f197e885381af9b4be7f02234dd6e14a2b7db8ef6c81d78487b912"
+    }
+  },
+  "version": "1.0.5"
+}

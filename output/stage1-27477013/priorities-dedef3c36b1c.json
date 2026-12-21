@@ -1,0 +1,764 @@
+{
+  "analyzer": "8f684f2c178399be628b77e0f708b1fc419bb3a96c53f42165e5afdd21231400",
+  "cohorts": {
+    "minions": [
+      {
+        "first_retained": 991,
+        "id": "159",
+        "kind": "Orc Veteran",
+        "raw_share": 0.1947856526993538
+      },
+      {
+        "first_retained": 996,
+        "id": "165",
+        "kind": "Orc Berserker",
+        "raw_share": 0.24217716624443053
+      },
+      {
+        "first_retained": 998,
+        "id": "167",
+        "kind": "Orc War Chief",
+        "raw_share": 0.35119280528169644
+      },
+      {
+        "first_retained": 999,
+        "id": "168",
+        "kind": "Orc Veteran",
+        "raw_share": 0.21184425690300937
+      }
+    ],
+    "timing": [
+      {
+        "before_wave": 991,
+        "clipped_share_bounds": [
+          0.9999998803475726,
+          1
+        ],
+        "later_minion_ids": [
+          "159",
+          "165",
+          "167",
+          "168"
+        ],
+        "raw_share": 0.9999998811284901
+      },
+      {
+        "before_wave": 992,
+        "clipped_share_bounds": [
+          0.803934597800063,
+          0.8105040233733667
+        ],
+        "later_minion_ids": [
+          "165",
+          "167",
+          "168"
+        ],
+        "raw_share": 0.8052142284291364
+      },
+      {
+        "before_wave": 993,
+        "clipped_share_bounds": [
+          0.803934597800063,
+          0.8105040233733667
+        ],
+        "later_minion_ids": [
+          "165",
+          "167",
+          "168"
+        ],
+        "raw_share": 0.8052142284291364
+      },
+      {
+        "before_wave": 994,
+        "clipped_share_bounds": [
+          0.803934597800063,
+          0.8105040233733667
+        ],
+        "later_minion_ids": [
+          "165",
+          "167",
+          "168"
+        ],
+        "raw_share": 0.8052142284291364
+      },
+      {
+        "before_wave": 995,
+        "clipped_share_bounds": [
+          0.803934597800063,
+          0.8105040233733667
+        ],
+        "later_minion_ids": [
+          "165",
+          "167",
+          "168"
+        ],
+        "raw_share": 0.8052142284291364
+      },
+      {
+        "before_wave": 996,
+        "clipped_share_bounds": [
+          0.803934597800063,
+          0.8105040233733667
+        ],
+        "later_minion_ids": [
+          "165",
+          "167",
+          "168"
+        ],
+        "raw_share": 0.8052142284291364
+      },
+      {
+        "before_wave": 997,
+        "clipped_share_bounds": [
+          0.5601664666864362,
+          0.5667358922597397
+        ],
+        "later_minion_ids": [
+          "167",
+          "168"
+        ],
+        "raw_share": 0.5630370621847058
+      },
+      {
+        "before_wave": 998,
+        "clipped_share_bounds": [
+          0.5601664666864362,
+          0.5667358922597397
+        ],
+        "later_minion_ids": [
+          "167",
+          "168"
+        ],
+        "raw_share": 0.5630370621847058
+      },
+      {
+        "before_wave": 999,
+        "clipped_share_bounds": [
+          0.20666652640856195,
+          0.21323595198186548
+        ],
+        "later_minion_ids": [
+          "168"
+        ],
+        "raw_share": 0.21184425690300937
+      },
+      {
+        "before_wave": 1000,
+        "clipped_share_bounds": [
+          0,
+          0.0
+        ],
+        "later_minion_ids": [],
+        "raw_share": 0.0
+      }
+    ],
+    "wave": 1000
+  },
+  "doors": [
+    {
+      "ranges": [
+        {
+          "from": 0.0,
+          "positions": [
+            1
+          ],
+          "to": 1.0
+        }
+      ],
+      "wave": 970
+    },
+    {
+      "ranges": [
+        {
+          "from": 0.0,
+          "positions": [
+            1,
+            3
+          ],
+          "to": 1.0
+        }
+      ],
+      "wave": 980
+    },
+    {
+      "ranges": [
+        {
+          "from": 0.0,
+          "positions": [
+            3
+          ],
+          "to": 0.46728971962616894
+        },
+        {
+          "from": 0.46728971962616894,
+          "positions": [
+            1
+          ],
+          "to": 1.0
+        }
+      ],
+      "wave": 990
+    },
+    {
+      "ranges": [
+        {
+          "from": 0.0,
+          "positions": [
+            2
+          ],
+          "to": 1.0
+        }
+      ],
+      "wave": 1000
+    },
+    {
+      "ranges": [
+        {
+          "from": 0.0,
+          "positions": [
+            2
+          ],
+          "to": 1.0
+        }
+      ],
+      "wave": 1010
+    },
+    {
+      "ranges": [
+        {
+          "from": 0.0,
+          "positions": [
+            2
+          ],
+          "to": 1.0
+        }
+      ],
+      "wave": 1020
+    },
+    {
+      "ranges": [
+        {
+          "from": 0.0,
+          "positions": [
+            3
+          ],
+          "to": 1.0
+        }
+      ],
+      "wave": 1050
+    },
+    {
+      "ranges": [
+        {
+          "from": 0.0,
+          "positions": [
+            3
+          ],
+          "to": 1.0
+        }
+      ],
+      "wave": 1100
+    }
+  ],
+  "items": {
+    "decoy": [
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "route",
+        "wave": 581
+      },
+      {
+        "dummy_max": 77357455,
+        "follower_max": 154714910,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "route",
+        "wave": 811
+      },
+      {
+        "dummy_max": 25286276078,
+        "follower_max": 50572552156,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "route",
+        "wave": 935
+      },
+      {
+        "dummy_max": 25286276078,
+        "follower_max": 50572552156,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "route",
+        "wave": 991
+      },
+      {
+        "dummy_max": 511888147946,
+        "follower_max": 1023776295891,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "route",
+        "wave": 992
+      },
+      {
+        "dummy_max": 511888147946,
+        "follower_max": 1023776295891,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "route",
+        "wave": 993
+      },
+      {
+        "dummy_max": 511888147946,
+        "follower_max": 1023776295891,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "route",
+        "wave": 994
+      },
+      {
+        "dummy_max": 511888147946,
+        "follower_max": 1023776295891,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "route",
+        "wave": 995
+      },
+      {
+        "dummy_max": 511888147946,
+        "follower_max": 1023776295891,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "route",
+        "wave": 996
+      },
+      {
+        "dummy_max": 511888147946,
+        "follower_max": 1023776295891,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "route",
+        "wave": 997
+      },
+      {
+        "dummy_max": 511888147946,
+        "follower_max": 1023776295891,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "route",
+        "wave": 998
+      },
+      {
+        "dummy_max": 511888147946,
+        "follower_max": 1023776295891,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "route",
+        "wave": 999
+      },
+      {
+        "dummy_max": 590414885276,
+        "follower_max": 1180829770551,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "route",
+        "wave": 1000
+      },
+      {
+        "dummy_max": 590414885276,
+        "follower_max": 1180829770551,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "route",
+        "wave": 1001
+      },
+      {
+        "dummy_max": 159,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 318,
+        "source": "lean",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "217/both",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "217/neither",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "217/quake",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "217/stop",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "223/both",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "223/neither",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "223/quake",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "223/stop",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "227/both",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "227/neither",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "227/quake",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "227/stop",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "229/both",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "229/neither",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "229/quake",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "229/stop",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "233/both",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "233/neither",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "233/quake",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "233/stop",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "239/both",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "239/neither",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "239/quake",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "239/stop",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "241/both",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "241/neither",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "241/quake",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "241/stop",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "251/both",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "251/neither",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "251/quake",
+        "wave": 581
+      },
+      {
+        "dummy_max": 157,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 314,
+        "source": "251/stop",
+        "wave": 581
+      },
+      {
+        "dummy_max": 159,
+        "follower_max": 0,
+        "hp_ratio": 0.5,
+        "paid_max": 318,
+        "source": "spread",
+        "wave": 581
+      },
+      {
+        "dummy_max": 16550336865795,
+        "follower_max": 33100673731590,
+        "hp_ratio": 0.5,
+        "paid_max": 318,
+        "source": "gatekeeper",
+        "wave": 1200
+      }
+    ],
+    "guardian_totem_attack_query": {
+      "with_minion": 4209731800,
+      "without_minion": 72
+    }
+  },
+  "scope": {
+    "cohorts": "Observed W1000 callbacks with the expensive roster. Per-ID overkill is bounded.",
+    "doors": "Use constant attack frequency and survival. Omit rewards and other host traits. Normalize by the lowest attack on this menu. Both adjacent choices tie at a crossing.",
+    "items": "Starting Decoy Dummy HP and the separate Guardian Totem attack query only. Repeated openings share setups. Neither quantity measures damage absorbed or dealt.",
+    "supply": "Independent repeated funded W41 attempts, fixed measured rates and one target at a time. Only guaranteed pairs count. These are conditional attempts, never waves.",
+    "upgrades": "Compare single upgrades at fixed survival, contact and composition. New non-boss output scales with ATK."
+  },
+  "source": "outlook-27477013-de8b9ce659d5",
+  "source_manifest": "233e81e2fd9ef5682ab676a8c9cde70777957f8fc7a37d80536012c7f6b5019d",
+  "supply": {
+    "blast": {
+      "four_pairs": {
+        "mean": 215.33087290068423,
+        "median": 193,
+        "p90": 370
+      },
+      "one_D_in_hand": {
+        "mean": 138.0478540327597,
+        "median": 119,
+        "p90": 253
+      }
+    },
+    "nudge": {
+      "four_pairs": {
+        "mean": 1119.2558139534883,
+        "median": 981,
+        "p90": 1998
+      },
+      "one_D_in_hand": {
+        "mean": 664.1447028423772,
+        "median": 542,
+        "p90": 1285
+      }
+    }
+  },
+  "upgrades": [
+    {
+      "global_equivalent_gain": 0.10389610389610393,
+      "incoming_attack_ratio_with_majesty": 0.9090909090909092,
+      "majesty_from": 1,
+      "new_minion_gain": 0.25,
+      "overlord_from": 3,
+      "required_new_damage_share": 0.4155844155844157
+    },
+    {
+      "global_equivalent_gain": 0.10000000000000009,
+      "incoming_attack_ratio_with_majesty": 0.9125,
+      "majesty_from": 2,
+      "new_minion_gain": 0.25,
+      "overlord_from": 3,
+      "required_new_damage_share": 0.40000000000000036
+    },
+    {
+      "global_equivalent_gain": 0.12903225806451601,
+      "incoming_attack_ratio_with_majesty": 0.8904109589041096,
+      "majesty_from": 3,
+      "new_minion_gain": 0.25,
+      "overlord_from": 3,
+      "required_new_damage_share": 0.5161290322580641
+    },
+    {
+      "global_equivalent_gain": 0.1272727272727272,
+      "incoming_attack_ratio_with_majesty": 0.8923076923076924,
+      "majesty_from": 4,
+      "new_minion_gain": 0.25,
+      "overlord_from": 3,
+      "required_new_damage_share": 0.5090909090909088
+    },
+    {
+      "global_equivalent_gain": 0.10389610389610393,
+      "incoming_attack_ratio_with_majesty": 0.9090909090909092,
+      "majesty_from": 1,
+      "new_minion_gain": 0.19999999999999996,
+      "overlord_from": 4,
+      "required_new_damage_share": 0.5194805194805198
+    },
+    {
+      "global_equivalent_gain": 0.10000000000000009,
+      "incoming_attack_ratio_with_majesty": 0.9125,
+      "majesty_from": 2,
+      "new_minion_gain": 0.19999999999999996,
+      "overlord_from": 4,
+      "required_new_damage_share": 0.5000000000000006
+    },
+    {
+      "global_equivalent_gain": 0.12903225806451601,
+      "incoming_attack_ratio_with_majesty": 0.8904109589041096,
+      "majesty_from": 3,
+      "new_minion_gain": 0.19999999999999996,
+      "overlord_from": 4,
+      "required_new_damage_share": 0.6451612903225802
+    },
+    {
+      "global_equivalent_gain": 0.1272727272727272,
+      "incoming_attack_ratio_with_majesty": 0.8923076923076924,
+      "majesty_from": 4,
+      "new_minion_gain": 0.19999999999999996,
+      "overlord_from": 4,
+      "required_new_damage_share": 0.6363636363636361
+    }
+  ]
+}

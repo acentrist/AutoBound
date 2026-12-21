@@ -7,11 +7,16 @@ param(
     [string]$OutDir = (Join-Path $PSScriptRoot 'output'),
     [string]$Previous,
     [switch]$WithMechanics,
+    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades')][string]$Study,
+    [string]$PreviousStudy,
     [string]$PreviousMechanics,
     [ValidateRange(30,86400)][int]$TimeoutSeconds=39600
 )
 # Only a fresh launch can use this mod directory. Never stop an existing run.
 $ErrorActionPreference='Stop'
+if ($Study -and $WithMechanics) {throw 'Choose either -Study or -WithMechanics'}
+if ($PreviousStudy -and !$Study) {throw 'Use -Study with -PreviousStudy'}
+$collectLab = $WithMechanics -or $Study
 $GameDir=(Resolve-Path -LiteralPath $GameDir).Path
 $gameExe=Join-Path $GameDir 'Slotbound.exe'
 $loader=Join-Path $GameDir 'winmm.dll'
@@ -48,7 +53,7 @@ foreach ($name in 'lovely.toml','observe.lua') {
     Copy-Item -LiteralPath $src -Destination $catalog
     $files[$name]=(Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash.ToLowerInvariant()
 }
-if ($WithMechanics) {
+if ($collectLab) {
     $lab=Join-Path $PSScriptRoot 'Lab'
     $parts=@(Get-ChildItem -LiteralPath $lab -File -Filter '*.lua' | Sort-Object Name)
     if ($parts[0].Name -ne '00_setup.lua' -or $parts[-1].Name -ne '99_run.lua') {throw 'Incomplete Lab sources'}
@@ -57,6 +62,27 @@ if ($WithMechanics) {
     $marker='pcall(collect)'
     if (($observer.Split($marker,[StringSplitOptions]::None)).Count -ne 2) {throw 'Catalog entry point changed'}
     $sections=foreach ($part in $parts) {
+        if ($Study -and $part.Name -eq '99_run.lua') {
+            $common=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Strategy') -File -Filter '*.lua' | Sort-Object Name)
+            if (!$common -or $common[0].Name -ne '00_setup.lua') {throw 'Missing strategy setup'}
+            $folder=@{openings='Opening'; tactics='Tactics'; gatekeeper='Gatekeeper'; upgrades='Upgrades'}[$Study]
+            $extra=@()
+            if ($folder) {
+                $extra=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot $folder) -File -Filter '*.lua' | Sort-Object Name)
+                if (!$extra) {throw "Missing $folder sources"}
+            }
+            if ($Study -eq 'tactics') {
+                if ($extra[0].Name -ne '00_reuse.lua') {throw 'Missing tactics setup'}
+                $ordered=@($extra[0]) + $common + @($extra | Select-Object -Skip 1)
+            } else {
+                $ordered=$common + $extra
+            }
+            foreach ($studyFile in $ordered) {
+                $relative=$studyFile.Directory.Name + '/' + $studyFile.Name
+                $files[$relative]=(Get-FileHash -LiteralPath $studyFile.FullName).Hash.ToLowerInvariant()
+                [IO.File]::ReadAllText($studyFile.FullName)
+            }
+        }
         $files["Lab/"+$part.Name]=(Get-FileHash -LiteralPath $part.FullName).Hash.ToLowerInvariant()
         [IO.File]::ReadAllText($part.FullName)
     }
@@ -79,7 +105,7 @@ try {
 } finally { $zip.Dispose() }
 if ((Get-FileHash -LiteralPath $srcDll).Hash -ne $dllDigest) {throw 'Unexpected Lovely DLL'}
 $raw=Join-Path $mods 'tables.tsv'
-$complete=if ($WithMechanics) { Join-Path $mods 'results.jsonl' } else { $raw }
+$complete=if ($collectLab) { Join-Path $mods 'results.jsonl' } else { $raw }
 $added=$false
 $launched=$null
 $failure=$null
@@ -136,6 +162,14 @@ if ($LASTEXITCODE) {
     throw "Analysis failed. Raw snapshot is in $raw"
 }
 
+if ($Study) {
+    $catalogSHA=(Get-FileHash -LiteralPath $raw).Hash.ToLowerInvariant()
+    $catalogDir=Join-Path $OutDir ("build-"+$build+"-"+$catalogSHA.Substring(0,12))
+    $studyArgs=@('-B','-X','utf8',(Join-Path $PSScriptRoot 'stage_strategy.py'),$complete,'--catalog',$catalogDir,'--out',$OutDir)
+    if ($PreviousStudy) {$studyArgs+=@('--previous',$PreviousStudy)}
+    & $python @studyArgs
+    if ($LASTEXITCODE) {throw "Strategy validation failed. Inputs retained in $stage"}
+}
 if ($WithMechanics) {
     $catalogSHA=(Get-FileHash -LiteralPath $raw).Hash.ToLowerInvariant()
     $catalogDir=Join-Path $OutDir ("build-"+$build+"-"+$catalogSHA.Substring(0,12))

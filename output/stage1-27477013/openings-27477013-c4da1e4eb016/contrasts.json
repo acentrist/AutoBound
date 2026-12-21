@@ -1,0 +1,106 @@
+{
+  "both": {
+    "base_held": 8,
+    "charge": 5,
+    "charge_blind": 0,
+    "charge_exposure": 0,
+    "clean": 5,
+    "exposure": 0,
+    "median_ticks": 1800.0,
+    "no_gap": 8,
+    "observations": 8,
+    "observed_enemy_ticks": 66006,
+    "outcomes": {
+      "censored": 8
+    },
+    "total_falls": 3,
+    "total_hurts": 3,
+    "unreached": 0
+  },
+  "earthquake": [
+    {
+      "chance": 0.12,
+      "damageMult": 1,
+      "icd": 7,
+      "stunDur": 0.8
+    },
+    {
+      "chance": 0.12,
+      "damageMult": 1.2,
+      "icd": 7,
+      "stunDur": 0.8
+    },
+    {
+      "chance": 0.12,
+      "damageMult": 1.4,
+      "icd": 6.5,
+      "stunDur": 0.8
+    },
+    {
+      "chance": 0.12,
+      "damageMult": 1.6,
+      "icd": 6.5,
+      "stunDur": 0.8
+    },
+    {
+      "chance": 0.12,
+      "damageMult": 1.8,
+      "icd": 6,
+      "stunDur": 0.8
+    }
+  ],
+  "neither": {
+    "base_held": 0,
+    "charge": 5,
+    "charge_blind": 2,
+    "charge_exposure": 470,
+    "clean": 0,
+    "exposure": 5569,
+    "median_ticks": 700.0,
+    "no_gap": 0,
+    "observations": 8,
+    "observed_enemy_ticks": 22355,
+    "outcomes": {
+      "lost": 8
+    },
+    "total_falls": 77,
+    "total_hurts": 77,
+    "unreached": 9
+  },
+  "quake": {
+    "base_held": 8,
+    "charge": 5,
+    "charge_blind": 1,
+    "charge_exposure": 246,
+    "clean": 2,
+    "exposure": 1428,
+    "median_ticks": 1800.0,
+    "no_gap": 2,
+    "observations": 8,
+    "observed_enemy_ticks": 66006,
+    "outcomes": {
+      "censored": 8
+    },
+    "total_falls": 8,
+    "total_hurts": 8,
+    "unreached": 0
+  },
+  "stop": {
+    "base_held": 0,
+    "charge": 5,
+    "charge_blind": 2,
+    "charge_exposure": 1896,
+    "clean": 0,
+    "exposure": 11342,
+    "median_ticks": 1137.0,
+    "no_gap": 0,
+    "observations": 8,
+    "observed_enemy_ticks": 41711,
+    "outcomes": {
+      "lost": 8
+    },
+    "total_falls": 76,
+    "total_hurts": 76,
+    "unreached": 0
+  }
+}

@@ -1,5 +1,7 @@
 * text=auto eol=lf
 *.tsv -text
+# The last tab encodes an empty value in a typed field record.
+output/**/raw/tables.tsv whitespace=-blank-at-eol
 *.gz binary
 *.lua -text
 *.toml -text

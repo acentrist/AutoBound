@@ -1,0 +1,2451 @@
+{
+  "CrownRevenant": {
+    "awakening_owner_ids": [
+      "D07"
+    ],
+    "base": {
+      "aspd": 0.8,
+      "atk": 124,
+      "distance": 60,
+      "hp": 650
+    },
+    "faction": "abyss",
+    "label_key": "타이탄",
+    "name_en": "Titan",
+    "skill_ids": [
+      "titans_gaze"
+    ],
+    "source_key": "CrownRevenant"
+  },
+  "FerretTamer": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1,
+      "atk": 34,
+      "distance": 140,
+      "hp": 155
+    },
+    "faction": null,
+    "label_key": "페럿 조련사",
+    "name_en": "Ferret Tamer",
+    "skill_ids": [
+      "ferret_courier"
+    ],
+    "source_key": "FerretTamer"
+  },
+  "Illusionist": {
+    "awakening_owner_ids": [
+      "J01"
+    ],
+    "base": {
+      "aspd": 0.95,
+      "atk": 66,
+      "distance": 150,
+      "hp": 210
+    },
+    "faction": null,
+    "label_key": "환술사",
+    "name_en": "Illusionist",
+    "skill_ids": [
+      "mass_charm"
+    ],
+    "source_key": "Illusionist"
+  },
+  "LegendarySpecter": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 0.9,
+      "atk": 86,
+      "distance": 60,
+      "hp": 430
+    },
+    "faction": "abyss",
+    "label_key": "스펙터",
+    "name_en": "Specter",
+    "skill_ids": [
+      "shrink_ray"
+    ],
+    "source_key": "LegendarySpecter"
+  },
+  "RarePaladin": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.1,
+      "atk": 60,
+      "distance": 60,
+      "hp": 340
+    },
+    "faction": "holy",
+    "label_key": "RarePaladin",
+    "name_en": "Paladin",
+    "skill_ids": [
+      "condemning_strike"
+    ],
+    "source_key": "RarePaladin"
+  },
+  "Ringmaster": {
+    "awakening_owner_ids": [
+      "J02"
+    ],
+    "base": {
+      "aspd": 1,
+      "atk": 50,
+      "distance": 140,
+      "hp": 275
+    },
+    "faction": null,
+    "label_key": "서커스 단장",
+    "name_en": "Ringmaster",
+    "skill_ids": [
+      "ferret_express"
+    ],
+    "source_key": "Ringmaster"
+  },
+  "SpearRevenant": {
+    "awakening_owner_ids": [
+      "S08"
+    ],
+    "base": {
+      "aspd": 1.5,
+      "atk": 90,
+      "distance": 65,
+      "hp": 300
+    },
+    "faction": "undead",
+    "label_key": "레버넌트",
+    "name_en": "Revenant",
+    "skill_ids": [
+      "spectral_return"
+    ],
+    "source_key": "SpearRevenant"
+  },
+  "Trickster": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 0.95,
+      "atk": 42,
+      "distance": 145,
+      "hp": 125
+    },
+    "faction": null,
+    "label_key": "트릭스터",
+    "name_en": "Trickster",
+    "skill_ids": [
+      "charm"
+    ],
+    "source_key": "Trickster"
+  },
+  "검황": {
+    "awakening_owner_ids": [
+      "D01"
+    ],
+    "base": {
+      "aspd": 1.4,
+      "atk": 44,
+      "distance": 60,
+      "hp": 260
+    },
+    "faction": "empire",
+    "label_key": "검황",
+    "name_en": "Sword Emperor",
+    "skill_ids": [
+      "emperors_roar"
+    ],
+    "source_key": "검황"
+  },
+  "게이즈": {
+    "awakening_owner_ids": [
+      "W07"
+    ],
+    "base": {
+      "aspd": 1.7,
+      "atk": 78,
+      "distance": 50,
+      "hp": 340
+    },
+    "faction": "abyss",
+    "label_key": "게이즈",
+    "name_en": "Gaze",
+    "skill_ids": [
+      "arcane_collapse"
+    ],
+    "source_key": "게이즈"
+  },
+  "경기병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 32,
+      "distance": 55,
+      "hp": 170
+    },
+    "faction": null,
+    "label_key": "경기병",
+    "name_en": "Light Cavalry",
+    "skill_ids": [],
+    "source_key": "경기병"
+  },
+  "고대 창병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.3,
+      "atk": 38,
+      "distance": 60,
+      "hp": 210
+    },
+    "faction": "empire",
+    "label_key": "고대 창병",
+    "name_en": "Elder Spearman",
+    "skill_ids": [
+      "burst_thrust"
+    ],
+    "source_key": "고대 창병"
+  },
+  "광폭 기병": {
+    "awakening_owner_ids": [
+      "H04"
+    ],
+    "base": {
+      "aspd": 1.2,
+      "atk": 75,
+      "distance": 55,
+      "hp": 220
+    },
+    "faction": "tribe",
+    "label_key": "광폭 기병",
+    "name_en": "Raging Cavalry",
+    "skill_ids": [
+      "frenzied_assault"
+    ],
+    "source_key": "광폭 기병"
+  },
+  "근위병": {
+    "awakening_owner_ids": [
+      "S01"
+    ],
+    "base": {
+      "aspd": 1.25,
+      "atk": 26,
+      "distance": 55,
+      "hp": 240
+    },
+    "faction": "empire",
+    "label_key": "근위병",
+    "name_en": "Guard",
+    "skill_ids": [
+      "impact_strike"
+    ],
+    "source_key": "근위병"
+  },
+  "글래디에이터": {
+    "awakening_owner_ids": [
+      "S06"
+    ],
+    "base": {
+      "aspd": 1.5,
+      "atk": 58,
+      "distance": 60,
+      "hp": 250
+    },
+    "faction": "outlaw",
+    "label_key": "글래디에이터",
+    "name_en": "Gladiator",
+    "skill_ids": [
+      "spear_cyclone"
+    ],
+    "source_key": "글래디에이터"
+  },
+  "금단술사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 62,
+      "distance": 140,
+      "hp": 160
+    },
+    "faction": null,
+    "label_key": "금단술사",
+    "name_en": "Forbidden Mage",
+    "skill_ids": [],
+    "source_key": "금단술사"
+  },
+  "기사": {
+    "awakening_owner_ids": [
+      "W01"
+    ],
+    "base": {
+      "aspd": 1.3,
+      "atk": 25,
+      "distance": 50,
+      "hp": 300
+    },
+    "faction": "empire",
+    "label_key": "기사",
+    "name_en": "Knight",
+    "skill_ids": [
+      "counter_stance"
+    ],
+    "source_key": "기사"
+  },
+  "나이트메어": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.1,
+      "atk": 72,
+      "distance": 55,
+      "hp": 300
+    },
+    "faction": "undead",
+    "label_key": "나이트메어",
+    "name_en": "Nightmare",
+    "skill_ids": [
+      "nightmare_flurry"
+    ],
+    "source_key": "나이트메어"
+  },
+  "대사제": {
+    "awakening_owner_ids": [
+      "M02"
+    ],
+    "base": {
+      "aspd": 1.3,
+      "atk": 30,
+      "distance": 115,
+      "hp": 160
+    },
+    "faction": "holy",
+    "label_key": "대사제",
+    "name_en": "High Priest",
+    "skill_ids": [
+      "healing_sanctuary"
+    ],
+    "source_key": "대사제"
+  },
+  "대주술사": {
+    "awakening_owner_ids": [
+      "M01"
+    ],
+    "base": {
+      "aspd": 1.2,
+      "atk": 36,
+      "distance": 140,
+      "hp": 140
+    },
+    "faction": "tribe",
+    "label_key": "대주술사",
+    "name_en": "Arch-Shaman",
+    "skill_ids": [
+      "arcane_core"
+    ],
+    "source_key": "대주술사"
+  },
+  "대천사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 92,
+      "distance": 60,
+      "hp": 460
+    },
+    "faction": "celestial",
+    "label_key": "대천사",
+    "name_en": "Archangel",
+    "skill_ids": [
+      "heavens_judgment"
+    ],
+    "source_key": "대천사"
+  },
+  "데드아이": {
+    "awakening_owner_ids": [
+      "A04"
+    ],
+    "base": {
+      "aspd": 0.85,
+      "atk": 62,
+      "distance": 110,
+      "hp": 150
+    },
+    "faction": "outlaw",
+    "label_key": "데드아이",
+    "name_en": "Deadeye",
+    "skill_ids": [
+      "deadly_bullet"
+    ],
+    "source_key": "데드아이"
+  },
+  "도끼 기병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 38,
+      "distance": 55,
+      "hp": 110
+    },
+    "faction": "outlaw",
+    "label_key": "도끼 기병",
+    "name_en": "Axe Cavalry",
+    "skill_ids": [
+      "blood_price"
+    ],
+    "source_key": "도끼 기병"
+  },
+  "도미니온": {
+    "awakening_owner_ids": [
+      "D09"
+    ],
+    "base": {
+      "aspd": 1.2,
+      "atk": 124,
+      "distance": 65,
+      "hp": 700
+    },
+    "faction": "celestial",
+    "label_key": "도미니온",
+    "name_en": "Dominion",
+    "skill_ids": [
+      "absolute_judgment"
+    ],
+    "source_key": "도미니온"
+  },
+  "돌격병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 28,
+      "distance": 55,
+      "hp": 150
+    },
+    "faction": "empire",
+    "label_key": "돌격병",
+    "name_en": "Charger",
+    "skill_ids": [
+      "ground_slam"
+    ],
+    "source_key": "돌격병"
+  },
+  "듀라한": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 2.2,
+      "atk": 56,
+      "distance": 50,
+      "hp": 300
+    },
+    "faction": "undead",
+    "label_key": "듀라한",
+    "name_en": "Dullahan",
+    "skill_ids": [
+      "flash_slash"
+    ],
+    "source_key": "듀라한"
+  },
+  "드루이드": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.3,
+      "atk": 34,
+      "distance": 60,
+      "hp": 160
+    },
+    "faction": null,
+    "label_key": "드루이드",
+    "name_en": "Druid",
+    "skill_ids": [],
+    "source_key": "드루이드"
+  },
+  "랜서": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.4,
+      "atk": 52,
+      "distance": 60,
+      "hp": 220
+    },
+    "faction": null,
+    "label_key": "랜서",
+    "name_en": "Lancer",
+    "skill_ids": [],
+    "source_key": "랜서"
+  },
+  "랜스마스터": {
+    "awakening_owner_ids": [
+      "S10"
+    ],
+    "base": {
+      "aspd": 1.1,
+      "atk": 110,
+      "distance": 90,
+      "hp": 380
+    },
+    "faction": "empire",
+    "label_key": "랜스마스터",
+    "name_en": "Lance Master",
+    "skill_ids": [
+      "peerless_spear"
+    ],
+    "source_key": "랜스마스터"
+  },
+  "레이븐": {
+    "awakening_owner_ids": [
+      "A07"
+    ],
+    "base": {
+      "aspd": 1.7,
+      "atk": 60,
+      "distance": 150,
+      "hp": 210
+    },
+    "faction": "abyss",
+    "label_key": "레이븐",
+    "name_en": "Raven",
+    "skill_ids": [
+      "twilight_barrage"
+    ],
+    "source_key": "레이븐"
+  },
+  "레인저": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 0.8,
+      "atk": 32,
+      "distance": 110,
+      "hp": 85
+    },
+    "faction": "outlaw",
+    "label_key": "레인저",
+    "name_en": "Ranger",
+    "skill_ids": [
+      "piercing_bullet"
+    ],
+    "source_key": "레인저"
+  },
+  "리치": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.1,
+      "atk": 68,
+      "distance": 150,
+      "hp": 200
+    },
+    "faction": "undead",
+    "label_key": "리치",
+    "name_en": "Lich",
+    "skill_ids": [
+      "call_of_the_dead"
+    ],
+    "source_key": "리치"
+  },
+  "리치로드": {
+    "awakening_owner_ids": [
+      "M10"
+    ],
+    "base": {
+      "aspd": 1.1,
+      "atk": 96,
+      "distance": 150,
+      "hp": 280
+    },
+    "faction": "undead",
+    "label_key": "리치로드",
+    "name_en": "Lich Lord",
+    "skill_ids": [
+      "legion_of_the_dead"
+    ],
+    "source_key": "리치로드"
+  },
+  "리퍼": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.1,
+      "atk": 90,
+      "distance": 60,
+      "hp": 300
+    },
+    "faction": "undead",
+    "label_key": "리퍼",
+    "name_en": "Reaper",
+    "skill_ids": [
+      "reapers_dance"
+    ],
+    "source_key": "리퍼"
+  },
+  "마검사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.6,
+      "atk": 50,
+      "distance": 50,
+      "hp": 280
+    },
+    "faction": "abyss",
+    "label_key": "마검사",
+    "name_en": "Spellblade",
+    "skill_ids": [
+      "spellblade_vortex"
+    ],
+    "source_key": "마검사"
+  },
+  "마그누스": {
+    "awakening_owner_ids": [
+      "W08"
+    ],
+    "base": {
+      "aspd": 0.6,
+      "atk": 135,
+      "distance": 55,
+      "hp": 500
+    },
+    "faction": "abyss",
+    "label_key": "마그누스",
+    "name_en": "Magnus",
+    "skill_ids": [
+      "ruin_tremor"
+    ],
+    "source_key": "마그누스"
+  },
+  "마도사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 25,
+      "distance": 140,
+      "hp": 80
+    },
+    "faction": null,
+    "label_key": "마도사",
+    "name_en": "Sorcerer",
+    "skill_ids": [],
+    "source_key": "마도사"
+  },
+  "망령병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.4,
+      "atk": 68,
+      "distance": 60,
+      "hp": 220
+    },
+    "faction": "undead",
+    "label_key": "망령병",
+    "name_en": "Wraithspear",
+    "skill_ids": [
+      "spectral_rush"
+    ],
+    "source_key": "망령병"
+  },
+  "명궁": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 46,
+      "distance": 150,
+      "hp": 130
+    },
+    "faction": null,
+    "label_key": "명궁",
+    "name_en": "Sharpshooter",
+    "skill_ids": [],
+    "source_key": "명궁"
+  },
+  "명사수": {
+    "awakening_owner_ids": [
+      "A02"
+    ],
+    "base": {
+      "aspd": 1.5,
+      "atk": 24,
+      "distance": 150,
+      "hp": 110
+    },
+    "faction": "tribe",
+    "label_key": "명사수",
+    "name_en": "Marksman",
+    "skill_ids": [
+      "headshot"
+    ],
+    "source_key": "명사수"
+  },
+  "무법 기병": {
+    "awakening_owner_ids": [
+      "H02"
+    ],
+    "base": {
+      "aspd": 1.2,
+      "atk": 58,
+      "distance": 55,
+      "hp": 180
+    },
+    "faction": "outlaw",
+    "label_key": "무법 기병",
+    "name_en": "Outlaw Cavalry",
+    "skill_ids": [
+      "blood_rampage"
+    ],
+    "source_key": "무법 기병"
+  },
+  "무법자": {
+    "awakening_owner_ids": [
+      "S02"
+    ],
+    "base": {
+      "aspd": 1.5,
+      "atk": 34,
+      "distance": 55,
+      "hp": 180
+    },
+    "faction": "outlaw",
+    "label_key": "무법자",
+    "name_en": "Outlaw",
+    "skill_ids": [
+      "savage_slash"
+    ],
+    "source_key": "무법자"
+  },
+  "미라지": {
+    "awakening_owner_ids": [
+      "A08"
+    ],
+    "base": {
+      "aspd": 0.8,
+      "atk": 112,
+      "distance": 160,
+      "hp": 175
+    },
+    "faction": "undead",
+    "label_key": "미라지",
+    "name_en": "Mirage",
+    "skill_ids": [
+      "devouring_arrow"
+    ],
+    "source_key": "미라지"
+  },
+  "바그": {
+    "awakening_owner_ids": [
+      "W04"
+    ],
+    "base": {
+      "aspd": 1.5,
+      "atk": 40,
+      "distance": 50,
+      "hp": 280
+    },
+    "faction": "tribe",
+    "label_key": "바그",
+    "name_en": "Bagg",
+    "skill_ids": [
+      "beast_kick"
+    ],
+    "source_key": "바그"
+  },
+  "바바리안": {
+    "awakening_owner_ids": [
+      "S04"
+    ],
+    "base": {
+      "aspd": 1.2,
+      "atk": 60,
+      "distance": 55,
+      "hp": 200
+    },
+    "faction": "tribe",
+    "label_key": "바바리안",
+    "name_en": "Barbarian",
+    "skill_ids": [
+      "berserk_axe"
+    ],
+    "source_key": "바바리안"
+  },
+  "바이킹": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 36,
+      "distance": 55,
+      "hp": 135
+    },
+    "faction": "tribe",
+    "label_key": "바이킹",
+    "name_en": "Viking",
+    "skill_ids": [
+      "battle_cry"
+    ],
+    "source_key": "바이킹"
+  },
+  "발키리": {
+    "awakening_owner_ids": [
+      "S09"
+    ],
+    "base": {
+      "aspd": 1.5,
+      "atk": 104,
+      "distance": 70,
+      "hp": 480
+    },
+    "faction": "celestial",
+    "label_key": "발키리",
+    "name_en": "Valkyrie",
+    "skill_ids": [
+      "celestial_arsenal"
+    ],
+    "source_key": "발키리"
+  },
+  "백골 창병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 42,
+      "distance": 60,
+      "hp": 175
+    },
+    "faction": null,
+    "label_key": "백골 창병",
+    "name_en": "Bone Spearman",
+    "skill_ids": [],
+    "source_key": "백골 창병"
+  },
+  "백기사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.4,
+      "atk": 64,
+      "distance": 50,
+      "hp": 430
+    },
+    "faction": "holy",
+    "label_key": "백기사",
+    "name_en": "White Knight",
+    "skill_ids": [
+      "guardian_swordfall"
+    ],
+    "source_key": "백기사"
+  },
+  "베테랑": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 30,
+      "distance": 60,
+      "hp": 210
+    },
+    "faction": "outlaw",
+    "label_key": "베테랑",
+    "name_en": "Veteran",
+    "skill_ids": [
+      "piercing_thrust"
+    ],
+    "source_key": "베테랑"
+  },
+  "병사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.6,
+      "atk": 15,
+      "distance": 50,
+      "hp": 120
+    },
+    "faction": "empire",
+    "label_key": "병사",
+    "name_en": "Soldier",
+    "skill_ids": [
+      "guard_stance"
+    ],
+    "source_key": "병사"
+  },
+  "보병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 21,
+      "distance": 55,
+      "hp": 90
+    },
+    "faction": null,
+    "label_key": "보병",
+    "name_en": "Infantry",
+    "skill_ids": [],
+    "source_key": "보병"
+  },
+  "비술사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 36,
+      "distance": 140,
+      "hp": 105
+    },
+    "faction": null,
+    "label_key": "비술사",
+    "name_en": "Arcanist",
+    "skill_ids": [],
+    "source_key": "비술사"
+  },
+  "빅터": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 40,
+      "distance": 60,
+      "hp": 180
+    },
+    "faction": "engineer",
+    "label_key": "빅터",
+    "name_en": "Victor",
+    "skill_ids": [
+      "volt_saw"
+    ],
+    "source_key": "빅터"
+  },
+  "빙결여제": {
+    "awakening_owner_ids": [
+      "D06"
+    ],
+    "base": {
+      "aspd": 1.4,
+      "atk": 74,
+      "distance": 60,
+      "hp": 360
+    },
+    "faction": "arcane",
+    "label_key": "빙결여제",
+    "name_en": "Frost Empress",
+    "skill_ids": [
+      "glacial_shatter"
+    ],
+    "source_key": "빙결여제"
+  },
+  "사령기병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 46,
+      "distance": 55,
+      "hp": 220
+    },
+    "faction": null,
+    "label_key": "사령기병",
+    "name_en": "Dread Cavalry",
+    "skill_ids": [],
+    "source_key": "사령기병"
+  },
+  "사수 병사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.8,
+      "atk": 24,
+      "distance": 50,
+      "hp": 150
+    },
+    "faction": "tribe",
+    "label_key": "사수 병사",
+    "name_en": "Bowman",
+    "skill_ids": [
+      "heavy_kick"
+    ],
+    "source_key": "사수 병사"
+  },
+  "샐러맨더": {
+    "awakening_owner_ids": [
+      "M06"
+    ],
+    "base": {
+      "aspd": 1.1,
+      "atk": 48,
+      "distance": 140,
+      "hp": 165
+    },
+    "faction": "arcane",
+    "label_key": "샐러맨더",
+    "name_en": "Salamander",
+    "skill_ids": [
+      "flame_descent"
+    ],
+    "source_key": "샐러맨더"
+  },
+  "서리칼날": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.4,
+      "atk": 54,
+      "distance": 60,
+      "hp": 260
+    },
+    "faction": "arcane",
+    "label_key": "서리칼날",
+    "name_en": "Frostblade",
+    "skill_ids": [
+      "frost_spike"
+    ],
+    "source_key": "서리칼날"
+  },
+  "석궁수": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.1,
+      "atk": 16,
+      "distance": 150,
+      "hp": 70
+    },
+    "faction": "empire",
+    "label_key": "석궁수",
+    "name_en": "Crossbowman",
+    "skill_ids": [
+      "twin_bolt"
+    ],
+    "source_key": "석궁수"
+  },
+  "성기사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.5,
+      "atk": 32,
+      "distance": 50,
+      "hp": 240
+    },
+    "faction": "holy",
+    "label_key": "성기사",
+    "name_en": "Holy Knight",
+    "skill_ids": [
+      "holy_barrier"
+    ],
+    "source_key": "성기사"
+  },
+  "성배기사": {
+    "awakening_owner_ids": [
+      "W10"
+    ],
+    "base": {
+      "aspd": 1.2,
+      "atk": 88,
+      "distance": 50,
+      "hp": 780
+    },
+    "faction": "holy",
+    "label_key": "성배기사",
+    "name_en": "Grail Knight",
+    "skill_ids": [
+      "grail_swordfall"
+    ],
+    "source_key": "성배기사"
+  },
+  "세라프": {
+    "awakening_owner_ids": [
+      "A09"
+    ],
+    "base": {
+      "aspd": 1.5,
+      "atk": 84,
+      "distance": 150,
+      "hp": 280
+    },
+    "faction": "celestial",
+    "label_key": "세라프",
+    "name_en": "Seraph",
+    "skill_ids": [
+      "celestial_return"
+    ],
+    "source_key": "세라프"
+  },
+  "셰이드": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.3,
+      "atk": 54,
+      "distance": 60,
+      "hp": 250
+    },
+    "faction": null,
+    "label_key": "셰이드",
+    "name_en": "Shade",
+    "skill_ids": [],
+    "source_key": "셰이드"
+  },
+  "소울리퍼": {
+    "awakening_owner_ids": [
+      "D08"
+    ],
+    "base": {
+      "aspd": 1.1,
+      "atk": 128,
+      "distance": 60,
+      "hp": 430
+    },
+    "faction": "undead",
+    "label_key": "소울리퍼",
+    "name_en": "Soul Reaper",
+    "skill_ids": [
+      "soul_severance"
+    ],
+    "source_key": "소울리퍼"
+  },
+  "수정술사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 44,
+      "distance": 140,
+      "hp": 140
+    },
+    "faction": "forest",
+    "label_key": "수정술사",
+    "name_en": "Crystal Mage",
+    "skill_ids": [
+      "cleansing_wave"
+    ],
+    "source_key": "수정술사"
+  },
+  "수호자": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.3,
+      "atk": 46,
+      "distance": 60,
+      "hp": 220
+    },
+    "faction": null,
+    "label_key": "수호자",
+    "name_en": "Guardian",
+    "skill_ids": [],
+    "source_key": "수호자"
+  },
+  "순찰자": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.6,
+      "atk": 12,
+      "distance": 150,
+      "hp": 60
+    },
+    "faction": "tribe",
+    "label_key": "순찰자",
+    "name_en": "Patroller",
+    "skill_ids": [
+      "precision_shot"
+    ],
+    "source_key": "순찰자"
+  },
+  "숲의 심장": {
+    "awakening_owner_ids": [
+      "H09"
+    ],
+    "base": {
+      "aspd": 1.2,
+      "atk": 94,
+      "distance": 60,
+      "hp": 680,
+      "speed": 65
+    },
+    "faction": "forest",
+    "label_key": "숲의 심장",
+    "name_en": "Wildheart",
+    "skill_ids": [
+      "elderwood_prison"
+    ],
+    "source_key": "숲의 심장"
+  },
+  "스파르타": {
+    "awakening_owner_ids": [
+      "S05"
+    ],
+    "base": {
+      "aspd": 0.8,
+      "atk": 64,
+      "distance": 60,
+      "hp": 380
+    },
+    "faction": "empire",
+    "label_key": "스파르타",
+    "name_en": "Spartan",
+    "skill_ids": [
+      "crushing_counter"
+    ],
+    "source_key": "스파르타"
+  },
+  "슬레이어": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.6,
+      "atk": 46,
+      "distance": 50,
+      "hp": 240
+    },
+    "faction": null,
+    "label_key": "슬레이어",
+    "name_en": "Slayer",
+    "skill_ids": [],
+    "source_key": "슬레이어"
+  },
+  "실반": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 66,
+      "distance": 55,
+      "hp": 420,
+      "speed": 65
+    },
+    "faction": "forest",
+    "label_key": "실반",
+    "name_en": "Sylvan",
+    "skill_ids": [
+      "bramble_prison"
+    ],
+    "source_key": "실반"
+  },
+  "심연술사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 0.9,
+      "atk": 72,
+      "distance": 140,
+      "hp": 150
+    },
+    "faction": "abyss",
+    "label_key": "심연술사",
+    "name_en": "Abyss Mage",
+    "skill_ids": [
+      "abyssal_ray"
+    ],
+    "source_key": "심연술사"
+  },
+  "심판관": {
+    "awakening_owner_ids": [
+      "D05"
+    ],
+    "base": {
+      "aspd": 1.1,
+      "atk": 84,
+      "distance": 60,
+      "hp": 520
+    },
+    "faction": "holy",
+    "label_key": "심판관",
+    "name_en": "Arbiter",
+    "skill_ids": [
+      "judgments_radiance"
+    ],
+    "source_key": "심판관"
+  },
+  "아크메이지": {
+    "awakening_owner_ids": [
+      "M07"
+    ],
+    "base": {
+      "aspd": 1,
+      "atk": 110,
+      "distance": 140,
+      "hp": 220
+    },
+    "faction": "abyss",
+    "label_key": "아크메이지",
+    "name_en": "Archmage",
+    "skill_ids": [
+      "arcane_unleashing"
+    ],
+    "source_key": "아크메이지"
+  },
+  "아포칼립스": {
+    "awakening_owner_ids": [
+      "H07"
+    ],
+    "base": {
+      "aspd": 1.1,
+      "atk": 104,
+      "distance": 55,
+      "hp": 430
+    },
+    "faction": "undead",
+    "label_key": "아포칼립스",
+    "name_en": "Apocalypse",
+    "skill_ids": [
+      "cataclysm_flurry"
+    ],
+    "source_key": "아포칼립스"
+  },
+  "암검사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 76,
+      "distance": 50,
+      "hp": 240
+    },
+    "faction": "abyss",
+    "label_key": "암검사",
+    "name_en": "Dark Swordsman",
+    "skill_ids": [
+      "shadow_harvest"
+    ],
+    "source_key": "암검사"
+  },
+  "암흑사수": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.4,
+      "atk": 44,
+      "distance": 150,
+      "hp": 135
+    },
+    "faction": "abyss",
+    "label_key": "암흑사수",
+    "name_en": "Dark Archer",
+    "skill_ids": [
+      "arrow_rain"
+    ],
+    "source_key": "암흑사수"
+  },
+  "야만 기병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.15,
+      "atk": 50,
+      "distance": 55,
+      "hp": 150
+    },
+    "faction": "tribe",
+    "label_key": "야만 기병",
+    "name_en": "Savage Cavalry",
+    "skill_ids": [
+      "assault_strike"
+    ],
+    "source_key": "야만 기병"
+  },
+  "야생법사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1,
+      "atk": 42,
+      "distance": 50,
+      "hp": 130
+    },
+    "faction": "tribe",
+    "label_key": "야생 법사",
+    "name_en": "Wild Mage",
+    "skill_ids": [
+      "savage_tusk"
+    ],
+    "source_key": "야생법사"
+  },
+  "약탈자": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.5,
+      "atk": 20,
+      "distance": 55,
+      "hp": 95
+    },
+    "faction": "outlaw",
+    "label_key": "약탈자",
+    "name_en": "Raider",
+    "skill_ids": [
+      "bleeding_strike"
+    ],
+    "source_key": "약탈자"
+  },
+  "엔트": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.1,
+      "atk": 48,
+      "distance": 60,
+      "hp": 300
+    },
+    "faction": "forest",
+    "label_key": "엔트",
+    "name_en": "Ent",
+    "skill_ids": [
+      "life_sap"
+    ],
+    "source_key": "엔트"
+  },
+  "엔트로드": {
+    "awakening_owner_ids": [
+      "D03"
+    ],
+    "base": {
+      "aspd": 1.1,
+      "atk": 58,
+      "distance": 60,
+      "hp": 480
+    },
+    "faction": "forest",
+    "label_key": "엔트 로드",
+    "name_en": "Ent Lord",
+    "skill_ids": [
+      "root_drain"
+    ],
+    "source_key": "엔트로드"
+  },
+  "엘프 궁수": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.7,
+      "atk": 18,
+      "distance": 150,
+      "hp": 90
+    },
+    "faction": "forest",
+    "label_key": "엘프 궁수",
+    "name_en": "Elf Archer",
+    "skill_ids": [
+      "shackle_arrow"
+    ],
+    "source_key": "엘프 궁수"
+  },
+  "엘프 기병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.4,
+      "atk": 30,
+      "distance": 55,
+      "hp": 190
+    },
+    "faction": "forest",
+    "label_key": "엘프 기병",
+    "name_en": "Elf Cavalry",
+    "skill_ids": [
+      "assault_guard"
+    ],
+    "source_key": "엘프 기병"
+  },
+  "엘프 보병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.4,
+      "atk": 24,
+      "distance": 55,
+      "hp": 165
+    },
+    "faction": "forest",
+    "label_key": "엘프 보병",
+    "name_en": "Elf Infantry",
+    "skill_ids": [
+      "guardian_challenge"
+    ],
+    "source_key": "엘프 보병"
+  },
+  "엘프 현자": {
+    "awakening_owner_ids": [
+      "M03"
+    ],
+    "base": {
+      "aspd": 1.6,
+      "atk": 40,
+      "distance": 140,
+      "hp": 150
+    },
+    "faction": "forest",
+    "label_key": "엘프 현자",
+    "name_en": "Elf Sage",
+    "skill_ids": [
+      "binding_circle"
+    ],
+    "source_key": "엘프 현자"
+  },
+  "엘프기사": {
+    "awakening_owner_ids": [
+      "W03"
+    ],
+    "base": {
+      "aspd": 1.5,
+      "atk": 32,
+      "distance": 50,
+      "hp": 320
+    },
+    "faction": "forest",
+    "label_key": "엘프 기사",
+    "name_en": "Elf Knight",
+    "skill_ids": [
+      "guardblade"
+    ],
+    "source_key": "엘프기사"
+  },
+  "엘프법사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.35,
+      "atk": 30,
+      "distance": 140,
+      "hp": 100
+    },
+    "faction": "forest",
+    "label_key": "엘프 법사",
+    "name_en": "Elf Mage",
+    "skill_ids": [
+      "binding_bolt"
+    ],
+    "source_key": "엘프법사"
+  },
+  "엘프병사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.6,
+      "atk": 26,
+      "distance": 50,
+      "hp": 160
+    },
+    "faction": "forest",
+    "label_key": "엘프 병사",
+    "name_en": "Elf Soldier",
+    "skill_ids": [
+      "guard_thrust"
+    ],
+    "source_key": "엘프병사"
+  },
+  "염투사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.7,
+      "atk": 40,
+      "distance": 50,
+      "hp": 190
+    },
+    "faction": "arcane",
+    "label_key": "염투사",
+    "name_en": "Flame Fighter",
+    "skill_ids": [
+      "flame_eruption"
+    ],
+    "source_key": "염투사"
+  },
+  "예언자": {
+    "awakening_owner_ids": [
+      "M09"
+    ],
+    "base": {
+      "aspd": 1.2,
+      "atk": 112,
+      "distance": 150,
+      "hp": 320
+    },
+    "faction": "arcane",
+    "label_key": "예언자",
+    "name_en": "Oracle",
+    "skill_ids": [
+      "prophetic_mirror"
+    ],
+    "source_key": "예언자"
+  },
+  "예지술사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 80,
+      "distance": 150,
+      "hp": 220
+    },
+    "faction": "arcane",
+    "label_key": "예지술사",
+    "name_en": "Diviner",
+    "skill_ids": [
+      "spell_echo"
+    ],
+    "source_key": "예지술사"
+  },
+  "운디네": {
+    "awakening_owner_ids": [
+      "M05"
+    ],
+    "base": {
+      "aspd": 1.25,
+      "atk": 58,
+      "distance": 140,
+      "hp": 190
+    },
+    "faction": "forest",
+    "label_key": "운디네",
+    "name_en": "Undine",
+    "skill_ids": [
+      "triple_tide"
+    ],
+    "source_key": "운디네"
+  },
+  "워록": {
+    "awakening_owner_ids": [
+      "M08"
+    ],
+    "base": {
+      "aspd": 1.2,
+      "atk": 72,
+      "distance": 140,
+      "hp": 245
+    },
+    "faction": "undead",
+    "label_key": "워록",
+    "name_en": "Warlock",
+    "skill_ids": [
+      "soul_feast"
+    ],
+    "source_key": "워록"
+  },
+  "원시법사": {
+    "awakening_owner_ids": [
+      "M04"
+    ],
+    "base": {
+      "aspd": 0.9,
+      "atk": 75,
+      "distance": 50,
+      "hp": 230
+    },
+    "faction": "tribe",
+    "label_key": "원시 법사",
+    "name_en": "Primitive Mage",
+    "skill_ids": [
+      "mountain_roar"
+    ],
+    "source_key": "원시법사"
+  },
+  "월광사제": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 50,
+      "distance": 150,
+      "hp": 230
+    },
+    "faction": "celestial",
+    "label_key": "월광사제",
+    "name_en": "Moon Priestess",
+    "skill_ids": [
+      "moonlit_memory"
+    ],
+    "source_key": "월광사제"
+  },
+  "윙드 후사르": {
+    "awakening_owner_ids": [
+      "H06"
+    ],
+    "base": {
+      "aspd": 1.4,
+      "atk": 44,
+      "distance": 55,
+      "hp": 400
+    },
+    "faction": "empire",
+    "label_key": "윙드 후사르",
+    "name_en": "Winged Hussar",
+    "skill_ids": [
+      "wings_of_victory"
+    ],
+    "source_key": "윙드 후사르"
+  },
+  "은빛사수": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 0.8,
+      "atk": 104,
+      "distance": 200,
+      "hp": 160
+    },
+    "faction": "engineer",
+    "label_key": "은빛사수",
+    "name_en": "Silver Sniper",
+    "skill_ids": [
+      "chain_snipe"
+    ],
+    "source_key": "은빛사수"
+  },
+  "이클립스": {
+    "awakening_owner_ids": [
+      "A10"
+    ],
+    "base": {
+      "aspd": 0.8,
+      "atk": 130,
+      "distance": 250,
+      "hp": 220
+    },
+    "faction": "engineer",
+    "label_key": "이클립스",
+    "name_en": "Eclipse",
+    "skill_ids": [
+      "eclipse_snipe"
+    ],
+    "source_key": "이클립스"
+  },
+  "장군": {
+    "awakening_owner_ids": [
+      "D02"
+    ],
+    "base": {
+      "aspd": 1.2,
+      "atk": 40,
+      "distance": 60,
+      "hp": 360
+    },
+    "faction": "outlaw",
+    "label_key": "장군",
+    "name_en": "General",
+    "skill_ids": [
+      "earth_crush"
+    ],
+    "source_key": "장군"
+  },
+  "장궁병": {
+    "awakening_owner_ids": [
+      "A01"
+    ],
+    "base": {
+      "aspd": 1.2,
+      "atk": 26,
+      "distance": 150,
+      "hp": 120
+    },
+    "faction": "empire",
+    "label_key": "장궁병",
+    "name_en": "Longbowman",
+    "skill_ids": [
+      "triple_shot"
+    ],
+    "source_key": "장궁병"
+  },
+  "정찰병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 14,
+      "distance": 150,
+      "hp": 60
+    },
+    "faction": null,
+    "label_key": "정찰병",
+    "name_en": "Scout",
+    "skill_ids": [],
+    "source_key": "정찰병"
+  },
+  "주술사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 25,
+      "distance": 140,
+      "hp": 80
+    },
+    "faction": "tribe",
+    "label_key": "주술사",
+    "name_en": "Shaman",
+    "skill_ids": [
+      "arcane_orb"
+    ],
+    "source_key": "주술사"
+  },
+  "중기병": {
+    "awakening_owner_ids": [
+      "H01"
+    ],
+    "base": {
+      "aspd": 1.1,
+      "atk": 34,
+      "distance": 55,
+      "hp": 320
+    },
+    "faction": "empire",
+    "label_key": "중기병",
+    "name_en": "Heavy Cavalry",
+    "skill_ids": [
+      "crushing_slam"
+    ],
+    "source_key": "중기병"
+  },
+  "창술사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.1,
+      "atk": 68,
+      "distance": 80,
+      "hp": 290
+    },
+    "faction": "empire",
+    "label_key": "창술사",
+    "name_en": "Spear Adept",
+    "skill_ids": [
+      "lance_extension"
+    ],
+    "source_key": "창술사"
+  },
+  "창위병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.35,
+      "atk": 18,
+      "distance": 55,
+      "hp": 120
+    },
+    "faction": "empire",
+    "label_key": "창위병",
+    "name_en": "Spearguard",
+    "skill_ids": [
+      "down_strike"
+    ],
+    "source_key": "창위병"
+  },
+  "창투사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.3,
+      "atk": 30,
+      "distance": 60,
+      "hp": 130
+    },
+    "faction": null,
+    "label_key": "창투사",
+    "name_en": "Spear Fighter",
+    "skill_ids": [],
+    "source_key": "창투사"
+  },
+  "처형자": {
+    "awakening_owner_ids": [
+      "S07"
+    ],
+    "base": {
+      "aspd": 1.2,
+      "atk": 82,
+      "distance": 80,
+      "hp": 460
+    },
+    "faction": "abyss",
+    "label_key": "처형자",
+    "name_en": "Executioner",
+    "skill_ids": [
+      "execution_chain"
+    ],
+    "source_key": "처형자"
+  },
+  "척탄병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 0.4,
+      "atk": 28,
+      "distance": 140,
+      "hp": 85
+    },
+    "faction": "engineer",
+    "label_key": "척탄병",
+    "name_en": "Grenadier",
+    "skill_ids": [
+      "timed_keg"
+    ],
+    "source_key": "척탄병"
+  },
+  "천공병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.4,
+      "atk": 68,
+      "distance": 65,
+      "hp": 320
+    },
+    "faction": "celestial",
+    "label_key": "천공병",
+    "name_en": "Sky Spearman",
+    "skill_ids": [
+      "rift_arsenal"
+    ],
+    "source_key": "천공병"
+  },
+  "천사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.3,
+      "atk": 66,
+      "distance": 60,
+      "hp": 320
+    },
+    "faction": null,
+    "label_key": "천사",
+    "name_en": "Angel",
+    "skill_ids": [],
+    "source_key": "천사"
+  },
+  "철기병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.22,
+      "atk": 25,
+      "distance": 55,
+      "hp": 125
+    },
+    "faction": null,
+    "label_key": "철기병",
+    "name_en": "Iron Cavalry",
+    "skill_ids": [],
+    "source_key": "철기병"
+  },
+  "철퇴병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.4,
+      "atk": 16,
+      "distance": 50,
+      "hp": 100
+    },
+    "faction": null,
+    "label_key": "철퇴병",
+    "name_en": "Mace Soldier",
+    "skill_ids": [],
+    "source_key": "철퇴병"
+  },
+  "초승달 여왕": {
+    "awakening_owner_ids": [
+      "H08"
+    ],
+    "base": {
+      "aspd": 1.3,
+      "atk": 70,
+      "distance": 160,
+      "hp": 320
+    },
+    "faction": "celestial",
+    "label_key": "초승달 여왕",
+    "name_en": "Crescent Queen",
+    "skill_ids": [
+      "crescent_requital"
+    ],
+    "source_key": "초승달 여왕"
+  },
+  "초원 기병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 0.7,
+      "atk": 48,
+      "distance": 55,
+      "hp": 210
+    },
+    "faction": "tribe",
+    "label_key": "초원 기병",
+    "name_en": "Steppe Cavalry",
+    "skill_ids": [
+      "call_of_the_plains"
+    ],
+    "source_key": "초원 기병"
+  },
+  "총포수": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 0.8,
+      "atk": 26,
+      "distance": 145,
+      "hp": 70
+    },
+    "faction": null,
+    "label_key": "총포수",
+    "name_en": "Gunslinger",
+    "skill_ids": [],
+    "source_key": "총포수"
+  },
+  "치유술사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.3,
+      "atk": 18,
+      "distance": 115,
+      "hp": 90
+    },
+    "faction": "holy",
+    "label_key": "치유술사",
+    "name_en": "Healer",
+    "skill_ids": [
+      "healing_field"
+    ],
+    "source_key": "치유술사"
+  },
+  "캐노니어": {
+    "awakening_owner_ids": [
+      "A05"
+    ],
+    "base": {
+      "aspd": 0.8,
+      "atk": 52,
+      "distance": 160,
+      "hp": 125
+    },
+    "faction": "outlaw",
+    "label_key": "캐노니어",
+    "name_en": "Cannoneer",
+    "skill_ids": [
+      "shatter_cannon"
+    ],
+    "source_key": "캐노니어"
+  },
+  "켄타우로스": {
+    "awakening_owner_ids": [
+      "H05"
+    ],
+    "base": {
+      "aspd": 0.8,
+      "atk": 68,
+      "distance": 60,
+      "hp": 300
+    },
+    "faction": "tribe",
+    "label_key": "켄타우로스",
+    "name_en": "Centaur",
+    "skill_ids": [
+      "wild_stampede"
+    ],
+    "source_key": "켄타우로스"
+  },
+  "큐피드": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.4,
+      "atk": 58,
+      "distance": 150,
+      "hp": 190
+    },
+    "faction": "celestial",
+    "label_key": "큐피드",
+    "name_en": "Cupid",
+    "skill_ids": [
+      "salvation_arrow"
+    ],
+    "source_key": "큐피드"
+  },
+  "크로노워커": {
+    "awakening_owner_ids": [
+      "H10"
+    ],
+    "base": {
+      "aspd": 1.4,
+      "atk": 108,
+      "distance": 60,
+      "hp": 440,
+      "speed": 75
+    },
+    "faction": "arcane",
+    "label_key": "크로노워커",
+    "name_en": "Chrono Walker",
+    "skill_ids": [
+      "temporal_assault"
+    ],
+    "source_key": "크로노워커"
+  },
+  "타락천사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1,
+      "atk": 72,
+      "distance": 60,
+      "hp": 350
+    },
+    "faction": "abyss",
+    "label_key": "타락천사",
+    "name_en": "Fallen Angel",
+    "skill_ids": [
+      "rupturing_descent"
+    ],
+    "source_key": "타락천사"
+  },
+  "템플러": {
+    "awakening_owner_ids": [
+      "W05"
+    ],
+    "base": {
+      "aspd": 1.4,
+      "atk": 44,
+      "distance": 50,
+      "hp": 420
+    },
+    "faction": "holy",
+    "label_key": "템플러",
+    "name_en": "Templar",
+    "skill_ids": [
+      "guardian_oath"
+    ],
+    "source_key": "템플러"
+  },
+  "투기 창병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.4,
+      "atk": 44,
+      "distance": 60,
+      "hp": 185
+    },
+    "faction": "outlaw",
+    "label_key": "투기 창병",
+    "name_en": "Arena Spearman",
+    "skill_ids": [
+      "collision_drive"
+    ],
+    "source_key": "투기 창병"
+  },
+  "투사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.5,
+      "atk": 25,
+      "distance": 50,
+      "hp": 140
+    },
+    "faction": null,
+    "label_key": "투사",
+    "name_en": "Fighter",
+    "skill_ids": [],
+    "source_key": "투사"
+  },
+  "파멸의 천사": {
+    "awakening_owner_ids": [
+      "D10"
+    ],
+    "base": {
+      "aspd": 0.9,
+      "atk": 108,
+      "distance": 65,
+      "hp": 560
+    },
+    "faction": "abyss",
+    "label_key": "파멸의 천사",
+    "name_en": "Angel of Ruin",
+    "skill_ids": [
+      "doom_resonance"
+    ],
+    "source_key": "파멸의 천사"
+  },
+  "팬텀": {
+    "awakening_owner_ids": [
+      "W09"
+    ],
+    "base": {
+      "aspd": 2.6,
+      "atk": 72,
+      "distance": 50,
+      "hp": 520
+    },
+    "faction": "undead",
+    "label_key": "팬텀",
+    "name_en": "Phantom",
+    "skill_ids": [
+      "flash_barrage"
+    ],
+    "source_key": "팬텀"
+  },
+  "페이즈": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.4,
+      "atk": 78,
+      "distance": 55,
+      "hp": 320,
+      "speed": 75
+    },
+    "faction": "arcane",
+    "label_key": "페이즈",
+    "name_en": "Phase",
+    "skill_ids": [
+      "dimensional_duel"
+    ],
+    "source_key": "페이즈"
+  },
+  "폭파대장": {
+    "awakening_owner_ids": [
+      "A06"
+    ],
+    "base": {
+      "aspd": 0.45,
+      "atk": 36,
+      "distance": 140,
+      "hp": 115
+    },
+    "faction": "engineer",
+    "label_key": "폭파대장",
+    "name_en": "Demolitionist",
+    "skill_ids": [
+      "concussion_bomb"
+    ],
+    "source_key": "폭파대장"
+  },
+  "프랑켄슈타인": {
+    "awakening_owner_ids": [
+      "D04"
+    ],
+    "base": {
+      "aspd": 1.2,
+      "atk": 65,
+      "distance": 60,
+      "hp": 280
+    },
+    "faction": "engineer",
+    "label_key": "프랑켄슈타인",
+    "name_en": "Frankenstein",
+    "skill_ids": [
+      "overload_discharge"
+    ],
+    "source_key": "프랑켄슈타인"
+  },
+  "플레어": {
+    "awakening_owner_ids": [
+      "W06"
+    ],
+    "base": {
+      "aspd": 1.7,
+      "atk": 64,
+      "distance": 50,
+      "hp": 260
+    },
+    "faction": "arcane",
+    "label_key": "플레어",
+    "name_en": "Flare",
+    "skill_ids": [
+      "combustion_blast"
+    ],
+    "source_key": "플레어"
+  },
+  "하이 엘프": {
+    "awakening_owner_ids": [
+      "A03"
+    ],
+    "base": {
+      "aspd": 1.9,
+      "atk": 26,
+      "distance": 150,
+      "hp": 170
+    },
+    "faction": "forest",
+    "label_key": "하이 엘프",
+    "name_en": "High Elf",
+    "skill_ids": [
+      "gale_bow"
+    ],
+    "source_key": "하이 엘프"
+  },
+  "하이 엘프 기병": {
+    "awakening_owner_ids": [
+      "H03"
+    ],
+    "base": {
+      "aspd": 1.5,
+      "atk": 38,
+      "distance": 55,
+      "hp": 340
+    },
+    "faction": "forest",
+    "label_key": "하이 엘프 기병",
+    "name_en": "High Elf Cavalry",
+    "skill_ids": [
+      "assault_barrier"
+    ],
+    "source_key": "하이 엘프 기병"
+  },
+  "하이 엘프 보병": {
+    "awakening_owner_ids": [
+      "S03"
+    ],
+    "base": {
+      "aspd": 1.6,
+      "atk": 30,
+      "distance": 55,
+      "hp": 290
+    },
+    "faction": "forest",
+    "label_key": "하이 엘프 보병",
+    "name_en": "High Elf Infantry",
+    "skill_ids": [
+      "ironwall_challenge"
+    ],
+    "source_key": "하이 엘프 보병"
+  },
+  "해골 투사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.5,
+      "atk": 38,
+      "distance": 50,
+      "hp": 180
+    },
+    "faction": null,
+    "label_key": "해골 투사",
+    "name_en": "Skull Fighter",
+    "skill_ids": [],
+    "source_key": "해골 투사"
+  },
+  "해골궁수": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.1,
+      "atk": 36,
+      "distance": 150,
+      "hp": 95
+    },
+    "faction": null,
+    "label_key": "해골궁수",
+    "name_en": "Skeleton Archer",
+    "skill_ids": [],
+    "source_key": "해골궁수"
+  },
+  "해골술사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 46,
+      "distance": 140,
+      "hp": 125
+    },
+    "faction": null,
+    "label_key": "해골술사",
+    "name_en": "Bone Mage",
+    "skill_ids": [],
+    "source_key": "해골술사"
+  },
+  "해적": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.7,
+      "atk": 22,
+      "distance": 50,
+      "hp": 90
+    },
+    "faction": "outlaw",
+    "label_key": "해적",
+    "name_en": "Pirate",
+    "skill_ids": [
+      "blade_wave"
+    ],
+    "source_key": "해적"
+  },
+  "해적왕": {
+    "awakening_owner_ids": [
+      "W02"
+    ],
+    "base": {
+      "aspd": 1.8,
+      "atk": 36,
+      "distance": 50,
+      "hp": 160
+    },
+    "faction": "outlaw",
+    "label_key": "해적왕",
+    "name_en": "Pirate King",
+    "skill_ids": [
+      "storm_blade"
+    ],
+    "source_key": "해적왕"
+  },
+  "화령술사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.1,
+      "atk": 38,
+      "distance": 140,
+      "hp": 125
+    },
+    "faction": "arcane",
+    "label_key": "화령술사",
+    "name_en": "Flamecaller",
+    "skill_ids": [
+      "flame_call"
+    ],
+    "source_key": "화령술사"
+  },
+  "화포수": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 0.8,
+      "atk": 38,
+      "distance": 160,
+      "hp": 95
+    },
+    "faction": "outlaw",
+    "label_key": "화포수",
+    "name_en": "Artillerist",
+    "skill_ids": [
+      "suppressive_round"
+    ],
+    "source_key": "화포수"
+  },
+  "환수기병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.3,
+      "atk": 54,
+      "distance": 55,
+      "hp": 280,
+      "speed": 70
+    },
+    "faction": null,
+    "label_key": "환수기병",
+    "name_en": "Beast Cavalry",
+    "skill_ids": [],
+    "source_key": "환수기병"
+  },
+  "환영사수": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 0.8,
+      "atk": 72,
+      "distance": 160,
+      "hp": 115
+    },
+    "faction": "undead",
+    "label_key": "환영사수",
+    "name_en": "Illusion Archer",
+    "skill_ids": [
+      "hollow_arrow"
+    ],
+    "source_key": "환영사수"
+  },
+  "황제": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.25,
+      "atk": 34,
+      "distance": 60,
+      "hp": 180
+    },
+    "faction": "empire",
+    "label_key": "황제",
+    "name_en": "Emperor",
+    "skill_ids": [
+      "blood_surge"
+    ],
+    "source_key": "황제"
+  },
+  "후사르": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.4,
+      "atk": 34,
+      "distance": 55,
+      "hp": 260
+    },
+    "faction": "empire",
+    "label_key": "후사르",
+    "name_en": "Hussar",
+    "skill_ids": [
+      "victory_signal"
+    ],
+    "source_key": "후사르"
+  },
+  "흑마법사": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.2,
+      "atk": 48,
+      "distance": 140,
+      "hp": 175
+    },
+    "faction": "undead",
+    "label_key": "흑마법사",
+    "name_en": "Dark Mage",
+    "skill_ids": [
+      "life_siphon"
+    ],
+    "source_key": "흑마법사"
+  },
+  "흑위병": {
+    "awakening_owner_ids": [],
+    "base": {
+      "aspd": 1.1,
+      "atk": 56,
+      "distance": 75,
+      "hp": 300
+    },
+    "faction": "abyss",
+    "label_key": "흑위병",
+    "name_en": "Black Guard",
+    "skill_ids": [
+      "chain_spear"
+    ],
+    "source_key": "흑위병"
+  }
+}

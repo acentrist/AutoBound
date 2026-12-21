@@ -1,0 +1,98 @@
+{
+  "ash": {
+    "en": {
+      "intro": "Risen again from scorched earth.",
+      "name": "Ash Host",
+      "short": "Ash",
+      "trait": "This host: {hp.png} +6%, takes 40% less damage over time"
+    },
+    "parameters": {
+      "dotTaken": -0.4,
+      "hp": 0.06
+    }
+  },
+  "blood": {
+    "en": {
+      "intro": "Drawn in by the smell of blood.",
+      "name": "Blood Host",
+      "short": "Blood",
+      "trait": "This host: {atk.png} +12%, {hp.png} -5%"
+    },
+    "parameters": {
+      "atk": 0.12,
+      "hp": -0.05
+    }
+  },
+  "deep": {
+    "en": {
+      "intro": "Long hardened in the depths. As dark as they are tough.",
+      "name": "Deep Host",
+      "short": "Deep",
+      "trait": "This host: {hp.png} +10%"
+    },
+    "parameters": {
+      "hp": 0.1
+    }
+  },
+  "frost": {
+    "en": {
+      "intro": "They march in with the blizzard.",
+      "name": "Frost Host",
+      "short": "Frost",
+      "trait": "This host: {hp.png} +20%, {aspd.png} -10%"
+    },
+    "parameters": {
+      "aspd": -0.1,
+      "hp": 0.2
+    }
+  },
+  "royal": {
+    "en": {
+      "intro": "Decked out in their treasure.",
+      "name": "Gold Host",
+      "short": "Gold",
+      "trait": "This host: {hp.png} +15%, Judgement/Boss clear {originite.png} +25%"
+    },
+    "parameters": {
+      "hp": 0.15,
+      "originite": 0.25
+    }
+  },
+  "sand": {
+    "en": {
+      "intro": "Carried in on the desert wind.",
+      "name": "Sand Host",
+      "short": "Sand",
+      "trait": "This host: {aspd.png} +15%, {hp.png} -8%"
+    },
+    "parameters": {
+      "aspd": 0.15,
+      "hp": -0.08
+    }
+  },
+  "shadow": {
+    "en": {
+      "intro": "They shun the light.",
+      "name": "Shadow Host",
+      "short": "Shadow",
+      "trait": "This host takes 20% less ranged and 10% more melee damage"
+    },
+    "parameters": {
+      "meleeTaken": 0.1,
+      "rangedTaken": -0.2
+    }
+  },
+  "venom": {
+    "en": {
+      "intro": "They carry the poison of the marsh.",
+      "name": "Venom Host",
+      "short": "Venom",
+      "trait": "This host: {atk.png} +6%, allies it hits receive 30% less healing for 2 s"
+    },
+    "parameters": {
+      "atk": 0.06,
+      "healCut": 0.3,
+      "healCutDur": 2
+    }
+  }
+}

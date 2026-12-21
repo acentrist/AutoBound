@@ -1,0 +1,2584 @@
+{
+  "A01": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "11 slot wins within 8 waves",
+    "difficulty": "상",
+    "event": "win",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A01",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 11,
+    "name": "폭풍 수확",
+    "name_en": "Storm Harvest",
+    "number": "A01",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 11,
+    "within": 8
+  },
+  "A02": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "Promote 1 unit to {pwr.png}3 within 10 waves",
+    "difficulty": "상",
+    "event": "rank3",
+    "failed": false,
+    "fresh": true,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A02",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 1,
+    "name": "완성형",
+    "name_en": "Perfected",
+    "number": "A02",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1,
+    "within": 10
+  },
+  "A03": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "Raise an imprint to level 4 within 7 waves",
+    "difficulty": "상",
+    "event": "imprint4",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A03",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 1,
+    "name": "각인의 달인",
+    "name_en": "Imprint Master",
+    "number": "A03",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1,
+    "within": 7
+  },
+  "A04": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "deaths": 0
+    },
+    "current": 0,
+    "description_en": "5 wins in a row\nNo deaths",
+    "difficulty": "상",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A04",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "maxWave": 120,
+    "minWave": 11,
+    "n": 5,
+    "name": "흠 없는 다섯",
+    "name_en": "Flawless Five",
+    "number": "A04",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 5
+  },
+  "A05": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "hp": 0.8
+    },
+    "current": 0,
+    "description_en": "3 wins in a row\nTeam ends at {hp.png}80%+ total",
+    "difficulty": "상",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A05",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "maxWave": 120,
+    "n": 3,
+    "name": "압도적 셋",
+    "name_en": "Overwhelming Three",
+    "number": "A05",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 3
+  },
+  "A06": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "4 Nudge wins within 9 waves",
+    "difficulty": "상",
+    "event": "assist",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A06",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 4,
+    "name": "네 칸의 차이",
+    "name_en": "Edge Master",
+    "number": "A06",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 4,
+    "within": 9
+  },
+  "A07": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "zero": [
+        "nudge",
+        "shop"
+      ]
+    },
+    "current": 0,
+    "description_en": "5 wins in a row\nNo Nudge or shop use",
+    "difficulty": "상",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A07",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "n": 5,
+    "name": "고립된 원정",
+    "name_en": "Isolated March",
+    "number": "A07",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 5
+  },
+  "A08": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "families": 5
+    },
+    "current": 0,
+    "description_en": "Beat the next boss\nWith 5+ classes",
+    "difficulty": "상",
+    "failed": false,
+    "gate": "boss",
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A08",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "gate",
+    "makeup": true,
+    "n": 1,
+    "name": "다섯 계열의 보스",
+    "name_en": "Five-Class Boss",
+    "number": "A08",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1
+  },
+  "A09": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "4 winning lines in total in one wave",
+    "difficulty": "상",
+    "event": "line",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A09",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "wave",
+    "n": 4,
+    "name": "한 번에 네 줄",
+    "name_en": "Four Lines at Once",
+    "number": "A09",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 4
+  },
+  "A10": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "gold": 2000
+    },
+    "current": 0,
+    "description_en": "3 wins in a row\nStart battles with {gold.png}2,000+",
+    "difficulty": "상",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A10",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "minWave": 2,
+    "n": 3,
+    "name": "잠긴 금고",
+    "name_en": "Locked Vault",
+    "number": "A10",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 3
+  },
+  "A11": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "deaths": 1
+    },
+    "current": 0,
+    "description_en": "6 wins in a row\n1 death max",
+    "difficulty": "상",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A11",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "maxWave": 120,
+    "n": 6,
+    "name": "끈질긴 여섯",
+    "name_en": "Steady Six",
+    "number": "A11",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 6
+  },
+  "A12": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "hp": 0.5
+    },
+    "current": 0,
+    "description_en": "Beat the next boss\nTeam ends at {hp.png}50%+ total",
+    "difficulty": "상",
+    "failed": false,
+    "gate": "boss",
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A12",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "gate",
+    "n": 1,
+    "name": "압도적 공략",
+    "name_en": "Overwhelming Raid",
+    "number": "A12",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1
+  },
+  "A13": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "deaths": 0
+    },
+    "current": 0,
+    "description_en": "Beat the next boss\nNo deaths",
+    "difficulty": "상",
+    "failed": false,
+    "gate": "boss",
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A13",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "gate",
+    "n": 1,
+    "name": "무손실 보스",
+    "name_en": "Flawless Boss",
+    "number": "A13",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1
+  },
+  "A14": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "same": 5
+    },
+    "current": 0,
+    "description_en": "Beat the next boss\n5+ units of one class",
+    "difficulty": "상",
+    "failed": false,
+    "gate": "boss",
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A14",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "gate",
+    "makeup": true,
+    "n": 1,
+    "name": "같은 깃발의 보스",
+    "name_en": "One Banner Boss",
+    "number": "A14",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1
+  },
+  "A15": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "Raise imprints to level 3 on 2 units within 8 waves",
+    "difficulty": "상",
+    "event": "imprint3",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A15",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 2,
+    "name": "깊어진 각인 둘",
+    "name_en": "Twin Depths",
+    "number": "A15",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 2,
+    "within": 8
+  },
+  "A16": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "synergy": [
+        1,
+        1
+      ]
+    },
+    "current": 0,
+    "description_en": "3 wins in a row\n2+ faction synergies active",
+    "difficulty": "상",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A16",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "makeup": true,
+    "n": 3,
+    "name": "이중 결속",
+    "name_en": "Double Bond",
+    "number": "A16",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 3
+  },
+  "A17": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "families": 6
+    },
+    "current": 0,
+    "description_en": "Beat the next boss\nWith all 6 classes",
+    "difficulty": "상",
+    "failed": false,
+    "gate": "boss",
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A17",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "gate",
+    "makeup": true,
+    "n": 1,
+    "name": "여섯 개의 운명",
+    "name_en": "Six Fates",
+    "number": "A17",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1
+  },
+  "A18": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "Win all 6 classes within 10 waves",
+    "difficulty": "상",
+    "event": "summonfamily",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "A",
+    "history": {},
+    "id": "A18",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 6,
+    "name": "여섯 계열의 축복",
+    "name_en": "Blessing of Six",
+    "number": "A18",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 6,
+    "within": 10
+  },
+  "B01": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "9 slot wins within 8 waves",
+    "difficulty": "중",
+    "event": "win",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B01",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 9,
+    "name": "쏟아지는 수확",
+    "name_en": "Bountiful Harvest",
+    "number": "B01",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 9,
+    "within": 8
+  },
+  "B02": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "Promote 2 units to {pwr.png}2 within 8 waves",
+    "difficulty": "중",
+    "event": "rank2",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B02",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 2,
+    "name": "두 명의 2성",
+    "name_en": "Double Promotion",
+    "number": "B02",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 2,
+    "within": 8
+  },
+  "B03": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "Raise an imprint to level 3 within 5 waves",
+    "difficulty": "중",
+    "event": "imprint3",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B03",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 1,
+    "name": "깊어진 각인",
+    "name_en": "Deeper Imprint",
+    "number": "B03",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1,
+    "within": 5
+  },
+  "B04": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "deaths": 0
+    },
+    "current": 0,
+    "description_en": "3 wins in a row\nNo deaths",
+    "difficulty": "중",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B04",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "maxWave": 150,
+    "n": 3,
+    "name": "흠 없는 셋",
+    "name_en": "Flawless Three",
+    "number": "B04",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 3
+  },
+  "B05": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "hp": 0.7
+    },
+    "current": 0,
+    "description_en": "4 wins in a row\nTeam ends at {hp.png}70%+ total",
+    "difficulty": "중",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B05",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "maxWave": 120,
+    "n": 4,
+    "name": "건강한 넷",
+    "name_en": "Healthy Four",
+    "number": "B05",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 4
+  },
+  "B06": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "zero": "nudge"
+    },
+    "current": 0,
+    "description_en": "5 wins in a row\nNo Nudge",
+    "difficulty": "중",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B06",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "n": 5,
+    "name": "봉인된 넛지",
+    "name_en": "Sealed Nudge",
+    "number": "B06",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 5
+  },
+  "B07": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "zero": "shop"
+    },
+    "current": 0,
+    "description_en": "6 wins in a row\nNo shop use",
+    "difficulty": "중",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B07",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "n": 6,
+    "name": "자급자족",
+    "name_en": "Self-Sufficient",
+    "number": "B07",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 6
+  },
+  "B08": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "rank2": 3
+    },
+    "current": 0,
+    "description_en": "3 wins in a row\nWith 3+ units at {pwr.png}2 or higher",
+    "difficulty": "중",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B08",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "makeup": true,
+    "n": 3,
+    "name": "세 베테랑",
+    "name_en": "Three Veterans",
+    "number": "B08",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 3
+  },
+  "B09": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "3 Nudge wins within 8 waves",
+    "difficulty": "중",
+    "event": "assist",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B09",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 3,
+    "name": "세 칸의 차이",
+    "name_en": "Fine Margins",
+    "number": "B09",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 3,
+    "within": 8
+  },
+  "B10": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "gold": 1200
+    },
+    "current": 0,
+    "description_en": "3 wins in a row\nStart battles with {gold.png}1,200+",
+    "difficulty": "중",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B10",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "minWave": 2,
+    "n": 3,
+    "name": "전쟁 자금",
+    "name_en": "War Chest",
+    "number": "B10",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 3
+  },
+  "B11": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "3 slot wins in one wave",
+    "difficulty": "중",
+    "event": "win",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B11",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "wave",
+    "n": 3,
+    "name": "한 번에 셋",
+    "name_en": "Three at Once",
+    "number": "B11",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 3
+  },
+  "B12": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "deaths": 0
+    },
+    "current": 0,
+    "description_en": "Beat the next Judgment\nNo deaths",
+    "difficulty": "중",
+    "failed": false,
+    "gate": "judgment",
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B12",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "gate",
+    "maxWave": 120,
+    "n": 1,
+    "name": "무손실 공략",
+    "name_en": "Lossless Raid",
+    "number": "B12",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1
+  },
+  "B13": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "deaths": 1
+    },
+    "current": 0,
+    "description_en": "Beat the next boss\n1 death max",
+    "difficulty": "중",
+    "failed": false,
+    "gate": "boss",
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B13",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "gate",
+    "n": 1,
+    "name": "보스 공략",
+    "name_en": "Boss Breaker",
+    "number": "B13",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1
+  },
+  "B14": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "rank2": 2
+    },
+    "current": 0,
+    "description_en": "Beat the next boss\nWith 2+ units at {pwr.png}2 or higher",
+    "difficulty": "중",
+    "failed": false,
+    "gate": "boss",
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B14",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "gate",
+    "makeup": true,
+    "n": 1,
+    "name": "2성의 저력",
+    "name_en": "Two-Star Grit",
+    "number": "B14",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1
+  },
+  "B15": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "hp": 0.7
+    },
+    "current": 0,
+    "description_en": "Beat the next Judgment\nTeam ends at {hp.png}70%+ total",
+    "difficulty": "중",
+    "failed": false,
+    "gate": "judgment",
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B15",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "gate",
+    "maxWave": 120,
+    "n": 1,
+    "name": "거뜬한 심판",
+    "name_en": "Hale Judgment",
+    "number": "B15",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1
+  },
+  "B16": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "same": 4
+    },
+    "current": 0,
+    "description_en": "Beat the next Judgment\n4+ units of one class",
+    "difficulty": "중",
+    "failed": false,
+    "gate": "judgment",
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B16",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "gate",
+    "makeup": true,
+    "minWave": 6,
+    "n": 1,
+    "name": "같은 깃발의 심판",
+    "name_en": "One Banner Judgment",
+    "number": "B16",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1
+  },
+  "B17": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "synergy": [
+        1
+      ]
+    },
+    "current": 0,
+    "description_en": "3 wins in a row\n1+ faction synergy active",
+    "difficulty": "중",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B17",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "makeup": true,
+    "n": 3,
+    "name": "결속",
+    "name_en": "Bond",
+    "number": "B17",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 3
+  },
+  "B18": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "Win 2 lines in one spin within 7 waves",
+    "difficulty": "중",
+    "event": "win",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B18",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "spin",
+    "n": 2,
+    "name": "두 줄의 행운",
+    "name_en": "Double-Line Luck",
+    "number": "B18",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1,
+    "within": 7
+  },
+  "B19": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "Win 2 classes in one spin within 8 waves",
+    "difficulty": "중",
+    "event": "families",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B19",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "spin",
+    "n": 2,
+    "name": "운명의 선택",
+    "name_en": "Fate's Choice",
+    "number": "B19",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1,
+    "within": 8
+  },
+  "B20": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "Win with only 1 unit standing within 10 waves",
+    "difficulty": "중",
+    "event": "lastone",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B20",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 1,
+    "name": "구사일생",
+    "name_en": "Last One Standing",
+    "number": "B20",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1,
+    "within": 10
+  },
+  "B21": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "rank1": 3
+    },
+    "current": 0,
+    "description_en": "Beat the next Judgment\nWith 3+ {pwr.png}1 units",
+    "difficulty": "중",
+    "failed": false,
+    "gate": "judgment",
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B21",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "gate",
+    "makeup": true,
+    "minWave": 6,
+    "n": 1,
+    "name": "신병 훈련소",
+    "name_en": "Boot Camp",
+    "number": "B21",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1
+  },
+  "B22": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "relay": true
+    },
+    "current": 0,
+    "description_en": "3 wins in a row\nA new top damage dealer each time",
+    "difficulty": "중",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "B",
+    "history": {},
+    "id": "B22",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "n": 3,
+    "name": "릴레이 경주",
+    "name_en": "Relay Race",
+    "number": "B22",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 3
+  },
+  "C01": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "6 slot wins within 6 waves",
+    "difficulty": "하",
+    "event": "win",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C01",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 6,
+    "name": "수확",
+    "name_en": "Harvest",
+    "number": "C01",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 6,
+    "within": 6
+  },
+  "C02": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "Promote 1 unit to {pwr.png}2 within 4 waves",
+    "difficulty": "하",
+    "event": "rank2",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C02",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 1,
+    "name": "첫 전직",
+    "name_en": "First Promotion",
+    "number": "C02",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1,
+    "within": 4
+  },
+  "C03": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "Give a unit 2 imprints within 5 waves",
+    "difficulty": "하",
+    "event": "imprints2",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C03",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 1,
+    "name": "숙련자",
+    "name_en": "The Adept",
+    "number": "C03",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1,
+    "within": 5
+  },
+  "C04": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "Absorb 5 times within 6 waves",
+    "difficulty": "하",
+    "event": "absorb",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C04",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 5,
+    "name": "집중 흡수",
+    "name_en": "Focused Absorption",
+    "number": "C04",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 5,
+    "within": 6
+  },
+  "C05": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "deaths": 1
+    },
+    "current": 0,
+    "description_en": "3 wins in a row\n1 death max",
+    "difficulty": "하",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C05",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "maxWave": 150,
+    "n": 3,
+    "name": "굳건한 셋",
+    "name_en": "Steady Three",
+    "number": "C05",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 3
+  },
+  "C06": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "hp": 0.7
+    },
+    "current": 0,
+    "description_en": "3 wins in a row\nTeam ends at {hp.png}70%+ total",
+    "difficulty": "하",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C06",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "maxWave": 150,
+    "n": 3,
+    "name": "건강한 셋",
+    "name_en": "Healthy Three",
+    "number": "C06",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 3
+  },
+  "C07": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "zero": "nudge"
+    },
+    "current": 0,
+    "description_en": "4 wins in a row\nNo Nudge",
+    "difficulty": "하",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C07",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "n": 4,
+    "name": "손대지 않는 승부",
+    "name_en": "Hands Off",
+    "number": "C07",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 4
+  },
+  "C08": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "zero": "shop"
+    },
+    "current": 0,
+    "description_en": "4 wins in a row\nNo shop use",
+    "difficulty": "하",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C08",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "n": 4,
+    "name": "상점 없는 원정",
+    "name_en": "Shopless March",
+    "number": "C08",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 4
+  },
+  "C09": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "5 spins in one wave",
+    "difficulty": "하",
+    "event": "spin",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C09",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "wave",
+    "n": 5,
+    "name": "올인",
+    "name_en": "All In",
+    "number": "C09",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 5
+  },
+  "C10": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "gold": 500
+    },
+    "current": 0,
+    "description_en": "3 wins in a row\nStart battles with {gold.png}500+",
+    "difficulty": "하",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C10",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "minWave": 2,
+    "n": 3,
+    "name": "비축 자금",
+    "name_en": "Reserve Funds",
+    "number": "C10",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 3
+  },
+  "C11": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "same": 3
+    },
+    "current": 0,
+    "description_en": "3 wins in a row\n3+ units of one class",
+    "difficulty": "하",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C11",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "makeup": true,
+    "n": 3,
+    "name": "같은 깃발",
+    "name_en": "Same Banner",
+    "number": "C11",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 3
+  },
+  "C12": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "deaths": 1
+    },
+    "current": 0,
+    "description_en": "Beat the next Judgment\n1 death max",
+    "difficulty": "하",
+    "failed": false,
+    "gate": "judgment",
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C12",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "gate",
+    "maxWave": 150,
+    "n": 1,
+    "name": "가벼운 심판",
+    "name_en": "Light Judgment",
+    "number": "C12",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1
+  },
+  "C13": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "hp": 0.5
+    },
+    "current": 0,
+    "description_en": "Beat the next Judgment\nTeam ends at {hp.png}50%+ total",
+    "difficulty": "하",
+    "failed": false,
+    "gate": "judgment",
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C13",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "gate",
+    "maxWave": 150,
+    "n": 1,
+    "name": "건강한 심판",
+    "name_en": "Healthy Judgment",
+    "number": "C13",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1
+  },
+  "C14": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "recruits": 2
+    },
+    "current": 0,
+    "description_en": "Beat the next Judgment\nAt least 2 {pwr.png}1 units survive",
+    "difficulty": "하",
+    "failed": false,
+    "gate": "judgment",
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C14",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "gate",
+    "maxWave": 5,
+    "n": 1,
+    "name": "신병 둘",
+    "name_en": "Two Recruits",
+    "number": "C14",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1
+  },
+  "C15": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "families": 4
+    },
+    "current": 0,
+    "description_en": "Beat the next Judgment\nWith 4+ classes",
+    "difficulty": "하",
+    "failed": false,
+    "gate": "judgment",
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C15",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "gate",
+    "makeup": true,
+    "minWave": 6,
+    "n": 1,
+    "name": "네 계열의 심판",
+    "name_en": "Four-Class Judgment",
+    "number": "C15",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1
+  },
+  "C16": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "2 slot wins in one wave, within 4 waves",
+    "difficulty": "하",
+    "event": "win",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C16",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "wave",
+    "n": 2,
+    "name": "한 번에 둘",
+    "name_en": "Two at Once",
+    "number": "C16",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 2,
+    "within": 4
+  },
+  "C17": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "2 Nudge wins within 7 waves",
+    "difficulty": "하",
+    "event": "assist",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C17",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 2,
+    "name": "두 칸의 차이",
+    "name_en": "Close Call",
+    "number": "C17",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 2,
+    "within": 7
+  },
+  "C18": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "units_min": 5
+    },
+    "current": 0,
+    "description_en": "4 wins in a row\n5+ units in every battle",
+    "difficulty": "하",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C18",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "makeup": true,
+    "n": 4,
+    "name": "다섯의 대열",
+    "name_en": "Line of Five",
+    "number": "C18",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 4
+  },
+  "C19": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "A slot win while holding {gold.png}200 or less within 3 waves",
+    "difficulty": "하",
+    "event": "poorwin",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C19",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 1,
+    "name": "도박사의 본능",
+    "name_en": "Gambler's Instinct",
+    "number": "C19",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1,
+    "within": 3
+  },
+  "C20": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "odd": true
+    },
+    "current": 0,
+    "description_en": "3 wins in a row\nOnly units at an odd LV",
+    "difficulty": "하",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "C",
+    "history": {},
+    "id": "C20",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "makeup": true,
+    "n": 3,
+    "name": "홀수의 법칙",
+    "name_en": "Law of Odds",
+    "number": "C20",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 3
+  },
+  "S01": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "deaths": 0
+    },
+    "current": 0,
+    "description_en": "Beat the next 2 Judgments\nNo deaths",
+    "difficulty": "S",
+    "failed": false,
+    "gate": "judgment",
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "S",
+    "history": {},
+    "id": "S01",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "gate",
+    "maxWave": 120,
+    "n": 2,
+    "name": "연속 공략",
+    "name_en": "Back to Back",
+    "number": "S01",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 2
+  },
+  "S02": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "16 slot wins within 10 waves",
+    "difficulty": "S",
+    "event": "win",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "S",
+    "history": {},
+    "id": "S02",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 16,
+    "name": "끝없는 수확",
+    "name_en": "Endless Harvest",
+    "number": "S02",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 16,
+    "within": 10
+  },
+  "S03": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "deaths": 1
+    },
+    "current": 0,
+    "description_en": "7 wins in a row\n1 death max",
+    "difficulty": "S",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "S",
+    "history": {},
+    "id": "S03",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "maxWave": 120,
+    "minWave": 11,
+    "n": 7,
+    "name": "끈질긴 일곱",
+    "name_en": "Steady Seven",
+    "number": "S03",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 7
+  },
+  "S04": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "Raise an imprint to level 5 within 9 waves",
+    "difficulty": "S",
+    "event": "imprint5",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "S",
+    "history": {},
+    "id": "S04",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 1,
+    "name": "각인의 정점",
+    "name_en": "Imprint Apex",
+    "number": "S04",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 1,
+    "within": 9
+  },
+  "S05": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "Promote 3 units to {pwr.png}2 within 10 waves",
+    "difficulty": "S",
+    "event": "rank2",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "S",
+    "history": {},
+    "id": "S05",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "n": 3,
+    "name": "세 명의 2성",
+    "name_en": "Triple Promotion",
+    "number": "S05",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 3,
+    "within": 10
+  },
+  "S06": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {},
+    "current": 0,
+    "description_en": "Promote 2 units to {pwr.png}3 within 14 waves",
+    "difficulty": "S",
+    "event": "rank3",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "S",
+    "history": {},
+    "id": "S06",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "count",
+    "minWave": 11,
+    "n": 2,
+    "name": "두 명의 완성형",
+    "name_en": "Two Perfected",
+    "number": "S06",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 2,
+    "within": 14
+  },
+  "S07": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "hp": 0.7
+    },
+    "current": 0,
+    "description_en": "5 wins in a row\nTeam ends at {hp.png}70%+ total",
+    "difficulty": "S",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "S",
+    "history": {},
+    "id": "S07",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "maxWave": 120,
+    "minWave": 11,
+    "n": 5,
+    "name": "철벽의 다섯",
+    "name_en": "Iron Five",
+    "number": "S07",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 5
+  },
+  "S08": {
+    "addProgress": {
+      "$lua": "function"
+    },
+    "appearanceCondition": {
+      "$lua": "function"
+    },
+    "completed": false,
+    "conditions": {
+      "deaths": 1,
+      "synergy": [
+        1,
+        1
+      ]
+    },
+    "current": 0,
+    "description_en": "5 wins in a row\n2+ faction synergies active, 1 death max",
+    "difficulty": "S",
+    "failed": false,
+    "getProgressText": {
+      "$lua": "function"
+    },
+    "grade": "S",
+    "history": {},
+    "id": "S08",
+    "isAvailable": {
+      "$lua": "function"
+    },
+    "kind": "streak",
+    "maxWave": 120,
+    "minWave": 11,
+    "n": 5,
+    "name": "결속된 군단",
+    "name_en": "United Legion",
+    "number": "S08",
+    "resetRoundProgress": {
+      "$lua": "function"
+    },
+    "setProgress": {
+      "$lua": "function"
+    },
+    "target": 5
+  }
+}

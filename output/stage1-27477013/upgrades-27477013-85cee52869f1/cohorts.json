@@ -1,0 +1,80 @@
+[
+  {
+    "arm": "control",
+    "attack": 58660180285,
+    "base": 58660180285,
+    "hp": 6049331092032,
+    "kept": 0,
+    "kind": "Orc War Chief",
+    "level": 3,
+    "multiplier": 1,
+    "new_id": "102",
+    "trait": "18",
+    "wave": 1197
+  },
+  {
+    "arm": "control",
+    "attack": 97717194869,
+    "base": 97717194869,
+    "hp": 12316438103378,
+    "kept": 1,
+    "kind": "Orc War Chief",
+    "level": 3,
+    "multiplier": 1,
+    "new_id": "103",
+    "trait": "21",
+    "wave": 1198
+  },
+  {
+    "arm": "control",
+    "attack": 99476104376,
+    "base": 99476104376,
+    "hp": 33100673731590,
+    "kept": 2,
+    "kind": "Orc Veteran",
+    "level": 3,
+    "multiplier": 1,
+    "new_id": "104",
+    "trait": "05",
+    "wave": 1199
+  },
+  {
+    "arm": "increase",
+    "attack": 58660180285,
+    "base": 58660180285,
+    "hp": 6049331092032,
+    "kept": 0,
+    "kind": "Orc War Chief",
+    "level": 3,
+    "multiplier": 1,
+    "new_id": "102",
+    "trait": "18",
+    "wave": 1197
+  },
+  {
+    "arm": "increase",
+    "attack": 122146493586,
+    "base": 97717194869,
+    "hp": 15395547629222,
+    "kept": 1,
+    "kind": "Orc War Chief",
+    "level": 4,
+    "multiplier": 1.25,
+    "new_id": "105",
+    "trait": "13",
+    "wave": 1198
+  },
+  {
+    "arm": "increase",
+    "attack": 149214156564,
+    "base": 99476104376,
+    "hp": 49651010597385,
+    "kept": 2,
+    "kind": "Orc Veteran",
+    "level": 5,
+    "multiplier": 1.5,
+    "new_id": "108",
+    "trait": "05",
+    "wave": 1199
+  }
+]

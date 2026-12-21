@@ -1,0 +1,256 @@
+{
+  "donors": 93,
+  "gear": [
+    {
+      "id": "07",
+      "level": 3,
+      "name": "Dust Cloak",
+      "price": 9
+    },
+    {
+      "id": "32",
+      "level": 3,
+      "name": "Archer Manual",
+      "price": 12
+    },
+    {
+      "id": "38",
+      "level": 2,
+      "name": "Rapid Fire Manual",
+      "price": 10
+    },
+    {
+      "id": "44",
+      "level": 1,
+      "name": "Necklace of Unity",
+      "price": 10
+    },
+    {
+      "id": "53",
+      "level": 1,
+      "name": "Hunting Mask",
+      "price": 7
+    },
+    {
+      "id": "01",
+      "level": 3,
+      "name": "Sturdy Fist",
+      "price": 9
+    },
+    {
+      "id": "48",
+      "level": 1,
+      "name": "Burning Heart",
+      "price": 10
+    },
+    {
+      "id": "51",
+      "level": 2,
+      "name": "Decoy Dummy",
+      "price": 10
+    }
+  ],
+  "grants": 101,
+  "initial_cores": [
+    "10"
+  ],
+  "limit": 8,
+  "list_price": 77,
+  "paid": 8,
+  "pairs": {
+    "A": 1,
+    "D": 2,
+    "W": 1
+  },
+  "peak": 9,
+  "prism": {
+    "A": 1,
+    "D": 3,
+    "W": 1
+  },
+  "prisms": 5,
+  "roster": [
+    {
+      "absorbed": 23,
+      "imprints": {
+        "execute": 5,
+        "majesty": 1,
+        "overlord": 3,
+        "relentless": 5,
+        "transfer": 4
+      },
+      "index": 1,
+      "level": 29,
+      "name": "Seraph",
+      "owner": "A09",
+      "traits": [
+        {
+          "id": "05",
+          "value": "+24%"
+        },
+        {
+          "id": "17",
+          "value": "+8%"
+        }
+      ]
+    },
+    {
+      "absorbed": 10,
+      "imprints": {
+        "blind": 5,
+        "earthquake": 1
+      },
+      "index": 2,
+      "level": 15,
+      "name": "High Elf",
+      "owner": "A03",
+      "traits": [
+        {
+          "id": "07",
+          "value": "1회"
+        },
+        {
+          "id": "31",
+          "value": "+7"
+        }
+      ]
+    },
+    {
+      "absorbed": 10,
+      "imprints": {
+        "blind": 5,
+        "earthquake": 1
+      },
+      "index": 3,
+      "level": 15,
+      "name": "High Elf",
+      "owner": "A03",
+      "traits": [
+        {
+          "id": "22",
+          "value": "-8%"
+        },
+        {
+          "id": "10",
+          "value": "+3%"
+        }
+      ]
+    },
+    {
+      "absorbed": 10,
+      "imprints": {
+        "blind": 5,
+        "earthquake": 1
+      },
+      "index": 4,
+      "level": 15,
+      "name": "High Elf",
+      "owner": "A03",
+      "traits": [
+        {
+          "id": "31",
+          "value": "+6"
+        },
+        {
+          "id": "21",
+          "value": "+45%"
+        }
+      ]
+    },
+    {
+      "absorbed": 10,
+      "imprints": {
+        "blind": 5,
+        "earthquake": 1
+      },
+      "index": 5,
+      "level": 15,
+      "name": "High Elf",
+      "owner": "A03",
+      "traits": [
+        {
+          "id": "05",
+          "value": "+18%"
+        },
+        {
+          "id": "07",
+          "value": "1회"
+        }
+      ]
+    },
+    {
+      "absorbed": 10,
+      "imprints": {
+        "blind": 5,
+        "earthquake": 1
+      },
+      "index": 6,
+      "level": 15,
+      "name": "High Elf",
+      "owner": "A03",
+      "traits": [
+        {
+          "id": "09",
+          "value": "+30%"
+        },
+        {
+          "id": "07",
+          "value": "1회"
+        }
+      ]
+    },
+    {
+      "absorbed": 10,
+      "imprints": {
+        "blind": 5,
+        "earthquake": 1
+      },
+      "index": 7,
+      "level": 15,
+      "name": "High Elf",
+      "owner": "A03",
+      "traits": [
+        {
+          "id": "07",
+          "value": "1회"
+        },
+        {
+          "id": "04",
+          "value": "+75%"
+        }
+      ]
+    },
+    {
+      "absorbed": 10,
+      "imprints": {
+        "blind": 5,
+        "earthquake": 1
+      },
+      "index": 8,
+      "level": 15,
+      "name": "High Elf",
+      "owner": "A03",
+      "traits": [
+        {
+          "id": "27",
+          "value": "+20%"
+        },
+        {
+          "id": "07",
+          "value": "1회"
+        }
+      ]
+    }
+  ],
+  "supply": {
+    "A/advanced": 42,
+    "A/prism": 1,
+    "D/normal": 5,
+    "D/prism": 3,
+    "D/rare": 5,
+    "H/normal": 33,
+    "M/normal": 4,
+    "W/legendary": 7,
+    "W/prism": 1
+  }
+}

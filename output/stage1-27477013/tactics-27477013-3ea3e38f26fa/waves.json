@@ -1,0 +1,55 @@
+{
+  "spread": [
+    {
+      "active_slots": 8,
+      "ally_deaths": 0,
+      "boss": [],
+      "checks": 3,
+      "clipped_per_observed_hp": 0.874869249281505,
+      "clipped_share": 0.0,
+      "door": null,
+      "enemies": 5,
+      "entry": 7,
+      "execute": 3,
+      "exposed_ticks": 72,
+      "first_roster_gain": 230.21666666675569,
+      "hits": 0,
+      "hosts": [
+        "shadow",
+        "deep"
+      ],
+      "hp": 7,
+      "hurt_by_role": {},
+      "incoming": [],
+      "jump": true,
+      "misses": 1,
+      "never_controlled": 0,
+      "new": [
+        "102",
+        "103",
+        "105",
+        "106"
+      ],
+      "outcome": "won",
+      "outgoing": [
+        "102",
+        "103",
+        "105",
+        "106"
+      ],
+      "peak_stun_seconds": 137.64083333330967,
+      "prior": 0,
+      "seconds": 400.1716666666474,
+      "shadow_attack_in": 0,
+      "shadow_attack_out": 5642196.36,
+      "shadow_raw": 0,
+      "shadow_share": 0.0,
+      "source": 27,
+      "ticks": 25274,
+      "time_stop": 0.0,
+      "total_raw": 3.721065953854297e+17,
+      "unblinded": 1,
+      "wave": 581
+    }
+  ]
+}

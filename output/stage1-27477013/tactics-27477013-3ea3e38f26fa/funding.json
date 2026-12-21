@@ -1,0 +1,200 @@
+[
+  {
+    "forced_per_1000_gold": 0.1519097222222222,
+    "gold": 450.0,
+    "guaranteed": 280,
+    "ids": [
+      "04",
+      "07",
+      "12",
+      "15",
+      "22",
+      "27",
+      "41",
+      "45"
+    ],
+    "machine": "blast",
+    "marked": 3047,
+    "marked_success": 133,
+    "natural_extra": 2,
+    "rate": 0.0341796875,
+    "stages": {
+      "draw": 73,
+      "drawTorch": 67
+    },
+    "successes": 140,
+    "symbol": "A",
+    "trials": 4096,
+    "unmarked_success": 7,
+    "w40_setup_gold": 0,
+    "wilson95": [
+      0.029037488565238835,
+      0.04019481265216975
+    ]
+  },
+  {
+    "forced_per_1000_gold": 0.05750868055555555,
+    "gold": 450.0,
+    "guaranteed": 106,
+    "ids": [
+      "04",
+      "07",
+      "12",
+      "15",
+      "22",
+      "27",
+      "41",
+      "45"
+    ],
+    "machine": "blast",
+    "marked": 1976,
+    "marked_success": 53,
+    "natural_extra": 0,
+    "rate": 0.012939453125,
+    "stages": {
+      "draw": 28,
+      "drawTorch": 25
+    },
+    "successes": 53,
+    "symbol": "D",
+    "trials": 4096,
+    "unmarked_success": 0,
+    "w40_setup_gold": 0,
+    "wilson95": [
+      0.009906496085844563,
+      0.016885139621037056
+    ]
+  },
+  {
+    "forced_per_1000_gold": 0.1410590277777778,
+    "gold": 450.0,
+    "guaranteed": 260,
+    "ids": [
+      "04",
+      "07",
+      "12",
+      "15",
+      "22",
+      "27",
+      "41",
+      "45"
+    ],
+    "machine": "blast",
+    "marked": 3072,
+    "marked_success": 124,
+    "natural_extra": 0,
+    "rate": 0.03173828125,
+    "stages": {
+      "draw": 66,
+      "drawTorch": 64
+    },
+    "successes": 130,
+    "symbol": "W",
+    "trials": 4096,
+    "unmarked_success": 6,
+    "w40_setup_gold": 0,
+    "wilson95": [
+      0.026793100257844867,
+      0.03756096354456061
+    ]
+  },
+  {
+    "forced_per_1000_gold": 0.05859375,
+    "gold": 300.0,
+    "guaranteed": 72,
+    "ids": [
+      "04",
+      "07",
+      "12",
+      "13",
+      "15",
+      "19",
+      "22",
+      "39"
+    ],
+    "machine": "nudge",
+    "marked": 0,
+    "marked_success": 0,
+    "natural_extra": 0,
+    "rate": 0.0087890625,
+    "stages": {
+      "assist": 22,
+      "draw": 14
+    },
+    "successes": 36,
+    "symbol": "A",
+    "trials": 4096,
+    "unmarked_success": 36,
+    "w40_setup_gold": 200,
+    "wilson95": [
+      0.006355424717037815,
+      0.012143207384338531
+    ]
+  },
+  {
+    "forced_per_1000_gold": 0.0146484375,
+    "gold": 300.0,
+    "guaranteed": 18,
+    "ids": [
+      "04",
+      "07",
+      "12",
+      "13",
+      "15",
+      "19",
+      "22",
+      "39"
+    ],
+    "machine": "nudge",
+    "marked": 0,
+    "marked_success": 0,
+    "natural_extra": 0,
+    "rate": 0.002197265625,
+    "stages": {
+      "assist": 8,
+      "draw": 1
+    },
+    "successes": 9,
+    "symbol": "D",
+    "trials": 4096,
+    "unmarked_success": 9,
+    "w40_setup_gold": 200,
+    "wilson95": [
+      0.0011564392881765655,
+      0.0041709517926914125
+    ]
+  },
+  {
+    "forced_per_1000_gold": 0.06998697916666667,
+    "gold": 300.0,
+    "guaranteed": 86,
+    "ids": [
+      "04",
+      "07",
+      "12",
+      "13",
+      "15",
+      "19",
+      "22",
+      "39"
+    ],
+    "machine": "nudge",
+    "marked": 0,
+    "marked_success": 0,
+    "natural_extra": 0,
+    "rate": 0.010498046875,
+    "stages": {
+      "assist": 29,
+      "draw": 14
+    },
+    "successes": 43,
+    "symbol": "W",
+    "trials": 4096,
+    "unmarked_success": 43,
+    "w40_setup_gold": 200,
+    "wilson95": [
+      0.007803362608721715,
+      0.014110035683156804
+    ]
+  }
+]

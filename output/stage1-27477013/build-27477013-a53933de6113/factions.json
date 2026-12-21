@@ -1,0 +1,216 @@
+{
+  "abyss": {
+    "conditionKey": "synergy.abyss.condition",
+    "effectNameKey": "synergy.abyss.effect_name",
+    "markDuration": 5,
+    "name_en": "Abyss",
+    "synergy_en": {
+      "condition": "Enemies that attack an Abyss unit take more damage\nfrom Abyss units for 5 seconds.",
+      "effect_name": "Grudge",
+      "value_fmt": "Enemy takes +%d%% damage"
+    },
+    "thresholds": [
+      2,
+      3,
+      4
+    ],
+    "valueFormatKey": "synergy.abyss.value_fmt",
+    "values": [
+      20,
+      30,
+      40
+    ]
+  },
+  "arcane": {
+    "conditionKey": "synergy.arcane.condition",
+    "effectNameKey": "synergy.arcane.effect_name",
+    "name_en": "Arcane",
+    "synergy_en": {
+      "condition": "Arcane units deal more skill damage.",
+      "effect_name": "Arcane Surge",
+      "value_fmt": "Skill damage +%d%%"
+    },
+    "thresholds": [
+      2,
+      3,
+      4
+    ],
+    "valueFormatKey": "synergy.arcane.value_fmt",
+    "values": [
+      12,
+      22,
+      40
+    ]
+  },
+  "celestial": {
+    "conditionKey": "synergy.celestial.condition",
+    "effectNameKey": "synergy.celestial.effect_name",
+    "footerKey": "synergy.once_per_battle",
+    "name_en": "Celestial",
+    "synergy_en": {
+      "condition": "When only 1 ally is left standing,\nevery fallen ally rises again.",
+      "effect_name": "Miracle",
+      "value_fmt": "Revive with %d%% {hp.png}"
+    },
+    "thresholds": [
+      2,
+      3
+    ],
+    "valueFormatKey": "synergy.celestial.value_fmt",
+    "values": [
+      20,
+      40
+    ]
+  },
+  "empire": {
+    "conditionKey": "synergy.empire.condition",
+    "effectNameKey": "synergy.empire.effect_name",
+    "name_en": "Empire",
+    "synergy_en": {
+      "condition": "Applied to all Empire units at the start of battle",
+      "effect_name": "Imperial Shield",
+      "value_fmt": "%d%% max {hp.png} shield"
+    },
+    "thresholds": [
+      2,
+      4,
+      6
+    ],
+    "valueFormatKey": "synergy.empire.value_fmt",
+    "values": [
+      10,
+      20,
+      35
+    ]
+  },
+  "engineer": {
+    "conditionKey": "synergy.engineer.condition",
+    "effectNameKey": "synergy.engineer.effect_name",
+    "name_en": "Engineer",
+    "synergy_en": {
+      "condition": "In battle, items work one level higher.\n(Max-level items too)",
+      "effect_name": "Gear Upgrade",
+      "tier1": "Battle item level +1",
+      "tier2": "All item levels +1, manuals included"
+    },
+    "thresholds": [
+      2,
+      3
+    ],
+    "tierTextKeys": [
+      "synergy.engineer.tier1",
+      "synergy.engineer.tier2"
+    ],
+    "trainingFromTier": 2,
+    "values": [
+      1,
+      1
+    ]
+  },
+  "forest": {
+    "conditionKey": "synergy.forest.condition",
+    "effectNameKey": "synergy.forest.effect_name",
+    "footerKey": "synergy.once_per_battle",
+    "name_en": "Forest",
+    "synergy_en": {
+      "condition": "Triggers the first time each Forest unit falls to 50% {hp.png} or below",
+      "effect_name": "Regeneration",
+      "value_fmt": "Restore %d%% max {hp.png}"
+    },
+    "thresholds": [
+      2,
+      4,
+      6
+    ],
+    "valueFormatKey": "synergy.forest.value_fmt",
+    "values": [
+      10,
+      18,
+      30
+    ]
+  },
+  "holy": {
+    "conditionKey": "synergy.holy.condition",
+    "effectNameKey": "synergy.holy.effect_name",
+    "name_en": "Holy",
+    "synergy_en": {
+      "condition": "All allies receive more healing.",
+      "effect_name": "Grace",
+      "value_fmt": "Healing received +%d%%"
+    },
+    "thresholds": [
+      2,
+      3
+    ],
+    "valueFormatKey": "synergy.holy.value_fmt",
+    "values": [
+      20,
+      35
+    ]
+  },
+  "outlaw": {
+    "conditionKey": "synergy.outlaw.condition",
+    "effectNameKey": "synergy.outlaw.effect_name",
+    "name_en": "Outlaw",
+    "synergy_en": {
+      "condition": "Applies when attacking an enemy at 40% {hp.png} or below",
+      "effect_name": "Finish Them",
+      "value_fmt": "+%d%% damage"
+    },
+    "thresholds": [
+      2,
+      4,
+      6
+    ],
+    "valueFormatKey": "synergy.outlaw.value_fmt",
+    "values": [
+      15,
+      35,
+      60
+    ]
+  },
+  "tribe": {
+    "conditionKey": "synergy.tribe.condition",
+    "effectNameKey": "synergy.tribe.effect_name",
+    "fallenShare": 0.5,
+    "name_en": "Tribe",
+    "synergy_en": {
+      "condition": "Halved once the first Tribe unit falls",
+      "effect_name": "Momentum of War",
+      "value_fmt": "{aspd.png} +%d%%"
+    },
+    "thresholds": [
+      2,
+      4,
+      6
+    ],
+    "valueFormatKey": "synergy.tribe.value_fmt",
+    "values": [
+      8,
+      16,
+      30
+    ]
+  },
+  "undead": {
+    "conditionKey": "synergy.undead.condition",
+    "effectNameKey": "synergy.undead.effect_name",
+    "maxStacks": 10,
+    "name_en": "Undead",
+    "synergy_en": {
+      "condition": "Each time an ally or enemy falls,\nUndead units gain {atk.png} (up to 10 times)",
+      "effect_name": "Aura of Death",
+      "value_fmt": "{atk.png} +%d%% each"
+    },
+    "thresholds": [
+      2,
+      3,
+      4
+    ],
+    "valueFormatKey": "synergy.undead.value_fmt",
+    "values": [
+      3,
+      4,
+      5
+    ]
+  }
+}

@@ -2,6 +2,14 @@
 
 **Current scope** · Local Windows installation, Stage 1 Endless, no interface automation. Use the English [field guide](README.md), [mechanics notes](Mechanics.md), JSON evidence and [SQL queries](examples.sql) to assess each decision. The inputs come from fresh objects in the installed game. A previous run and a remembered eight-core combination do not define the expected answer.
 
+## Current decision
+
+The [five focused studies](Strategy.md) support a division of labor. One Seraph recruits ordinary enemies. Seven High Elves carry Blind and Earthquake. The small roster won an isolated W581 without incoming followers and a separate W1200 with assisted prior recruitment. A different, more expensive roster won W991 through W1001 consecutively after jumps. These are supplied combat states.
+
+**The next question is acquisition.** Record the first point at which an empty W1 start cannot follow the five-Prism recipe. Check access to the favorite, donor retention, progress to three D Prisms, seven Legendary W donors, 42 Advanced A bodies and the eight-slot limit. Preserve incidental receipts. Price each rejected or delayed action. A completed transfer, surviving the opening, keeping four followers and actually winning a boss are separate outcomes.
+
+Use the first missing prerequisite to select a single comparison. If D supply is decisive, compare committing the second bet on every opportunity with requiring an active D Spore. If contact breaks first, trace the first enemy attack past the decoy and the coverage gap. If contact stays safe but time is prohibitive, test effects that scale with enemy HP on a lone gatekeeper. Keep cost and damage observations separate. Avoid another broad lineup sweep.
+
 ## Questions in order
 
 1. **What can be acquired?** Index the forms, skills, awakening pools, factions, imprints, traits, items, cores, machines, stones, quests, enemies, hosts and unlocks. Link by category plus ID. Retain the English display name as an attribute.

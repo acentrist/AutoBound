@@ -2,9 +2,25 @@
 
 This local project measures the installed Windows Steam game. Its inputs are Lua table exports, queries and controlled tests on detached Stage 1 objects. The captured streams contain no player history, executable game functions or third-party wiki records. The game language setting is unchanged.
 
-**Start with [the English index](output/build-27477013-a7026c71322c/index_en.json)** for name lookup, [the mechanics notes](Mechanics.md) for verified examples and unresolved questions, or [the manifest](output/build-27477013-a7026c71322c/manifest.json) for provenance.
+**Start with the [Stage 1 strategy guide](Strategy.md).** It covers the five-Prism roster, control timing, follower recruitment, the cost of target jackpots and the overtime limit. The [English index](output/build-27477013-a7026c71322c/index_en.json) covers game definitions. See [the mechanics notes](Mechanics.md) for further examples and [the manifest](output/build-27477013-a7026c71322c/manifest.json) for provenance.
 
-## Explore the measurements
+## Reproduce the included strategy evidence
+
+The [five-study package](output/stage1-27477013/outlook-27477013-de8b9ce659d5/guide.md) includes compressed inputs, matching catalogs, JSON, CSV and local reports. Run from the project root with Python 3.11 or newer. No game launch or third-party Python package is needed.
+
+```powershell
+python -B -X utf8 outlook.py .\output\stage1-27477013 --verify
+python -B -X utf8 priorities.py .\output\stage1-27477013 --verify
+python -B -X utf8 -m unittest -q test_balance
+```
+
+The [decision calculations](output/stage1-27477013/priorities-dedef3c36b1c.json) link follower IDs to boss damage and estimate upgrade thresholds, host choices and conditional wait times. To refresh a single study, use `pwsh -NoProfile -File .\Capture.ps1 -Study tactics -OutDir .\output\new-set` with a fresh destination. The five names are `strategy`, `openings`, `tactics`, `gatekeeper` and `upgrades`. See [the update procedure](Strategy.md#reproduce-and-update) before collecting a new set.
+
+## Working with a full mechanics capture
+
+The commands in the following sections that use `query.py`, SQLite, `report.py`, `replay.py` or full test discovery depend on a separate accepted `mechanics-*` capture. That historical input is absent from this checkout. In particular, `test_database.OfflineIndex` and `test_mechanics.Evidence` need that input. The focused studies above can be verified on their own.
+
+### Explore the measurements
 
 From the repository root use Python 3.11 or later. The analysis uses only the standard library. A local full capture includes two immutable input streams, normalized JSON categories, an English Markdown guide and a SQLite index. Keep the matching `build-*` and `mechanics-*` folders next to each other. Every main index entry contains a definition, typed links and paths to supporting measurements. Core, item and owner IDs have separate namespaces.
 

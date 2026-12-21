@@ -1,0 +1,95 @@
+{
+  "gatekeeper": [
+    {
+      "active_slots": 8,
+      "ally_deaths": 0,
+      "boss": [
+        {
+          "_baseDmg": 53118381159,
+          "_baseMaxHP": 3.8833671125842795e+22,
+          "actions": 396,
+          "casts": 66,
+          "dmg": 46744175420,
+          "double": 19098,
+          "elites": [
+            "berserk",
+            "ironclad",
+            "charger"
+          ],
+          "endTick": 29212,
+          "exposed": 0,
+          "firstAny": 349,
+          "firstBlind": 349,
+          "firstCast": 561,
+          "firstStun": 403,
+          "highBlind": 546.680000000028,
+          "highStun": 4.208333333333334,
+          "hp": 3.3008620456966376e+22,
+          "isBoss": true,
+          "kind": "Orc Arch Shaman",
+          "locked": 28864,
+          "low": 0,
+          "maxhp": 3.3008620456966376e+22,
+          "miss": 386,
+          "open": 211,
+          "start": 64,
+          "stopped": 0,
+          "x": 614.9967291031427,
+          "y": 226
+        }
+      ],
+      "checks": 396,
+      "clipped_per_observed_hp": 1.0000000000000142,
+      "clipped_share": 0.9999999979437539,
+      "door": null,
+      "enemies": 1,
+      "entry": 7,
+      "execute": 0,
+      "exposed_ticks": 0,
+      "first_roster_gain": null,
+      "hits": 4,
+      "hosts": [
+        "ash",
+        "royal"
+      ],
+      "hp": 7,
+      "hurt_by_role": {
+        "shadow": {
+          "count": 4,
+          "first": 273,
+          "last": 323
+        }
+      },
+      "incoming": [
+        "102",
+        "103",
+        "104",
+        "105"
+      ],
+      "jump": false,
+      "misses": 386,
+      "never_controlled": 0,
+      "new": [],
+      "outcome": "won",
+      "outgoing": [
+        "102",
+        "103",
+        "104",
+        "105"
+      ],
+      "peak_stun_seconds": 4.208333333333334,
+      "prior": 1199,
+      "seconds": 462.7291666665905,
+      "shadow_attack_in": 359219265802,
+      "shadow_attack_out": 359219265802,
+      "shadow_raw": 3.3057317621946158e+22,
+      "shadow_share": 0.999999997946783,
+      "source": 30,
+      "ticks": 29225,
+      "time_stop": 0.0,
+      "total_raw": 3.3057317689820004e+22,
+      "unblinded": 0,
+      "wave": 1200
+    }
+  ]
+}

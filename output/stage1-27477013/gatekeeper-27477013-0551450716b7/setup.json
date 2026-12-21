@@ -1,0 +1,110 @@
+{
+  "followers": [
+    {
+      "base": {
+        "aspd": 1.1363636363636365,
+        "atk": 99476104376,
+        "hp": 33100673731590.465
+      },
+      "gift": {
+        "id": "overlord",
+        "level": 1
+      },
+      "index": 9,
+      "kind": "Orc Veteran",
+      "maxImprintSlots": 1,
+      "shadowHpRule": 2,
+      "shadowTier": "minion",
+      "stats": {
+        "aspd": 1.1363636363636365,
+        "atk": 99476104376,
+        "distance": 60,
+        "hp": 33100673731590
+      },
+      "trait": "05"
+    },
+    {
+      "base": {
+        "aspd": 1.1764705882352942,
+        "atk": 60790952674,
+        "hp": 6269066994619.406
+      },
+      "gift": {
+        "id": "overlord",
+        "level": 1
+      },
+      "index": 10,
+      "kind": "Orc War Chief",
+      "maxImprintSlots": 1,
+      "shadowHpRule": 2,
+      "shadowTier": "minion",
+      "stats": {
+        "aspd": 1.1764705882352942,
+        "atk": 60790952674,
+        "distance": 60,
+        "hp": 6770592354189
+      },
+      "trait": "02"
+    },
+    {
+      "base": {
+        "aspd": 1.3333333333333333,
+        "atk": 99476104376,
+        "hp": 12036608629669.258
+      },
+      "gift": {
+        "id": "overlord",
+        "level": 1
+      },
+      "index": 11,
+      "kind": "Orc Berserker",
+      "maxImprintSlots": 1,
+      "shadowHpRule": 2,
+      "shadowTier": "minion",
+      "stats": {
+        "aspd": 1.3333333333333333,
+        "atk": 99476104376,
+        "distance": 100,
+        "hp": 12036608629669
+      },
+      "trait": "20"
+    },
+    {
+      "base": {
+        "aspd": 1.1764705882352942,
+        "atk": 99476104376,
+        "hp": 12538133989238.812
+      },
+      "gift": {
+        "id": "overlord",
+        "level": 1
+      },
+      "index": 12,
+      "kind": "Orc War Chief",
+      "maxImprintSlots": 1,
+      "shadowHpRule": 2,
+      "shadowTier": "minion",
+      "stats": {
+        "aspd": 1.1764705882352942,
+        "atk": 99476104376,
+        "distance": 60,
+        "hp": 12538133989238
+      },
+      "trait": "20"
+    }
+  ],
+  "intervention": {
+    "heldStatus": true,
+    "hp": 1,
+    "position": true,
+    "wave": 1199
+  },
+  "map": 42,
+  "retained": [
+    "102",
+    "103",
+    "104",
+    "105"
+  ],
+  "seed": 217
+}

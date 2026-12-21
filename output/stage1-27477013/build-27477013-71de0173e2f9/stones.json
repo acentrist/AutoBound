@@ -1,0 +1,855 @@
+{
+  "01": {
+    "desc": "",
+    "description_en": "",
+    "effect": {
+      "probabilities": {
+        "advanced": 0.33,
+        "legendary": 0.008,
+        "normal": 0.55,
+        "prism": 0.002,
+        "rare": 0.11
+      },
+      "type": "unit_spawn_probability"
+    },
+    "glowColor": [
+      0.35,
+      0.75,
+      1,
+      1
+    ],
+    "grade": "C",
+    "icon": "src/sprites/icons/stoneicon/01Origin Stone.png",
+    "id": "01",
+    "key": "OriginStone",
+    "name": "근원 스톤",
+    "name_en": "Origin Stone",
+    "probs": {
+      "advanced": 0.33,
+      "legendary": 0.008,
+      "normal": 0.55,
+      "prism": 0.002,
+      "rare": 0.11
+    },
+    "questRequirements": {
+      "difficulty": "하",
+      "questNumbers": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20"
+      ]
+    }
+  },
+  "02": {
+    "desc": "",
+    "description_en": "",
+    "effect": {
+      "probabilities": {
+        "advanced": 0.1,
+        "legendary": 0.017,
+        "normal": 0.7,
+        "prism": 0.003,
+        "rare": 0.18
+      },
+      "type": "unit_spawn_probability"
+    },
+    "glowColor": [
+      0.55,
+      0.9,
+      0.85,
+      1
+    ],
+    "grade": "C",
+    "icon": "src/sprites/icons/stoneicon/02Breeze Stone.png",
+    "id": "02",
+    "key": "BreezeStone",
+    "name": "미풍 스톤",
+    "name_en": "Breeze Stone",
+    "probs": {
+      "advanced": 0.1,
+      "legendary": 0.017,
+      "normal": 0.7,
+      "prism": 0.003,
+      "rare": 0.18
+    },
+    "questRequirements": {
+      "difficulty": "하",
+      "questNumbers": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20"
+      ]
+    },
+    "unlock": "stonebreeze"
+  },
+  "03": {
+    "desc": "유닛 2명 소환",
+    "description_en": "Summon 2 units.",
+    "effect": {
+      "probabilities": {
+        "advanced": 0.24,
+        "legendary": 0.004,
+        "normal": 0.7,
+        "prism": 0.001,
+        "rare": 0.055
+      },
+      "type": "unit_spawn_probability"
+    },
+    "glowColor": [
+      0.85,
+      0.7,
+      0.95,
+      1
+    ],
+    "grade": "C",
+    "icon": "src/sprites/icons/stoneicon/03Twin Stone.png",
+    "id": "03",
+    "key": "TwinStone",
+    "lines": 2,
+    "name": "쌍둥이 스톤",
+    "name_en": "Twin Stone",
+    "probs": {
+      "advanced": 0.24,
+      "legendary": 0.004,
+      "normal": 0.7,
+      "prism": 0.001,
+      "rare": 0.055
+    },
+    "questRequirements": {
+      "difficulty": "하",
+      "questNumbers": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20"
+      ]
+    },
+    "unlock": "stonetwin"
+  },
+  "04": {
+    "desc": "후보 3명 중 1명 선택",
+    "description_en": "Choose 1 of 3 units.",
+    "effect": {
+      "probabilities": {
+        "advanced": 0.33,
+        "legendary": 0.008,
+        "normal": 0.55,
+        "prism": 0.002,
+        "rare": 0.11
+      },
+      "type": "unit_spawn_probability"
+    },
+    "glowColor": [
+      0.45,
+      0.65,
+      1,
+      1
+    ],
+    "grade": "C",
+    "icon": "src/sprites/icons/stoneicon/04Omen Stone.png",
+    "id": "04",
+    "key": "OmenStone",
+    "name": "점괘 스톤",
+    "name_en": "Omen Stone",
+    "pick": 3,
+    "probs": {
+      "advanced": 0.33,
+      "legendary": 0.008,
+      "normal": 0.55,
+      "prism": 0.002,
+      "rare": 0.11
+    },
+    "questRequirements": {
+      "difficulty": "하",
+      "questNumbers": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20"
+      ]
+    },
+    "unlock": "stoneomen"
+  },
+  "08": {
+    "desc": "",
+    "description_en": "",
+    "effect": {
+      "probabilities": {
+        "advanced": 0.78,
+        "legendary": 0.025,
+        "normal": 0,
+        "prism": 0.005,
+        "rare": 0.19
+      },
+      "type": "unit_spawn_probability"
+    },
+    "glowColor": [
+      0.8,
+      0.8,
+      0.8,
+      1
+    ],
+    "grade": "B",
+    "icon": "src/sprites/icons/stoneicon/08Milestone.png",
+    "id": "08",
+    "key": "MileStone",
+    "name": "마일 스톤",
+    "name_en": "Milestone",
+    "probs": {
+      "advanced": 0.78,
+      "legendary": 0.025,
+      "normal": 0,
+      "prism": 0.005,
+      "rare": 0.19
+    },
+    "questRequirements": {
+      "difficulty": "중",
+      "questNumbers": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B20",
+        "B21",
+        "B22"
+      ]
+    }
+  },
+  "09": {
+    "desc": "",
+    "description_en": "",
+    "effect": {
+      "probabilities": {
+        "advanced": 0,
+        "legendary": 0.09,
+        "normal": 0.9,
+        "prism": 0.01,
+        "rare": 0
+      },
+      "type": "unit_spawn_probability"
+    },
+    "glowColor": [
+      0.75,
+      0.4,
+      1,
+      1
+    ],
+    "grade": "B",
+    "icon": "src/sprites/icons/stoneicon/09Rift Stone.png",
+    "id": "09",
+    "key": "RiftStone",
+    "name": "균열 스톤",
+    "name_en": "Rift Stone",
+    "probs": {
+      "advanced": 0,
+      "legendary": 0.09,
+      "normal": 0.9,
+      "prism": 0.01,
+      "rare": 0
+    },
+    "questRequirements": {
+      "difficulty": "중",
+      "questNumbers": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B20",
+        "B21",
+        "B22"
+      ]
+    },
+    "unlock": "stonerift"
+  },
+  "10": {
+    "desc": "",
+    "description_en": "",
+    "effect": {
+      "probabilities": {
+        "advanced": 0.3,
+        "legendary": 0.025,
+        "normal": 0.35,
+        "prism": 0.005,
+        "rare": 0.17
+      },
+      "type": "unit_spawn_probability"
+    },
+    "glowColor": [
+      0.94,
+      0.31,
+      0.85,
+      1
+    ],
+    "grade": "B",
+    "icon": "src/sprites/icons/stoneicon/10Special Stone.png",
+    "id": "10",
+    "key": "SpecialStone",
+    "name": "특수 스톤",
+    "name_en": "Special Stone",
+    "probs": {
+      "advanced": 0.3,
+      "legendary": 0.025,
+      "normal": 0.35,
+      "prism": 0.005,
+      "rare": 0.17
+    },
+    "questRequirements": {
+      "difficulty": "중",
+      "questNumbers": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B20",
+        "B21",
+        "B22"
+      ]
+    },
+    "special": 0.15,
+    "unlock": "stonespecial"
+  },
+  "11": {
+    "desc": "{pwr.png}2 유닛 1명 소환\n클래스 2종 중 선택",
+    "description_en": "{pwr.png}2: Summon 1 unit.\nChoose between 2 subclasses.",
+    "effect": {
+      "probabilities": {
+        "advanced": 0.3,
+        "legendary": 0.008,
+        "normal": 0.6,
+        "prism": 0.002,
+        "rare": 0.09
+      },
+      "type": "unit_spawn_probability"
+    },
+    "glowColor": [
+      1,
+      0.7,
+      0.4,
+      1
+    ],
+    "grade": "B",
+    "icon": "src/sprites/icons/stoneicon/11Mastery Stone.png",
+    "id": "11",
+    "key": "MasteryStone",
+    "name": "숙련 스톤",
+    "name_en": "Mastery Stone",
+    "probs": {
+      "advanced": 0.3,
+      "legendary": 0.008,
+      "normal": 0.6,
+      "prism": 0.002,
+      "rare": 0.09
+    },
+    "questRequirements": {
+      "difficulty": "중",
+      "questNumbers": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B20",
+        "B21",
+        "B22"
+      ]
+    },
+    "rankTarget": 2,
+    "unlock": "stonemastery"
+  },
+  "14": {
+    "desc": "",
+    "description_en": "",
+    "effect": {
+      "probabilities": {
+        "advanced": 0.65,
+        "legendary": 0.06,
+        "normal": 0,
+        "prism": 0.01,
+        "rare": 0.28
+      },
+      "type": "unit_spawn_probability"
+    },
+    "glowColor": [
+      1,
+      0.84,
+      0,
+      1
+    ],
+    "grade": "A",
+    "icon": "src/sprites/icons/stoneicon/14Blessing Stone.png",
+    "id": "14",
+    "key": "BlessingStone",
+    "name": "축복 스톤",
+    "name_en": "Blessing Stone",
+    "probs": {
+      "advanced": 0.65,
+      "legendary": 0.06,
+      "normal": 0,
+      "prism": 0.01,
+      "rare": 0.28
+    },
+    "questRequirements": {
+      "difficulty": "상",
+      "questNumbers": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18"
+      ]
+    }
+  },
+  "15": {
+    "desc": "",
+    "description_en": "",
+    "effect": {
+      "probabilities": {
+        "advanced": 0.85,
+        "legendary": 0.135,
+        "normal": 0,
+        "prism": 0.015,
+        "rare": 0
+      },
+      "type": "unit_spawn_probability"
+    },
+    "glowColor": [
+      1,
+      0.35,
+      0.3,
+      1
+    ],
+    "grade": "A",
+    "icon": "src/sprites/icons/stoneicon/15Gambit Stone.png",
+    "id": "15",
+    "key": "GambitStone",
+    "name": "승부 스톤",
+    "name_en": "Gambit Stone",
+    "probs": {
+      "advanced": 0.85,
+      "legendary": 0.135,
+      "normal": 0,
+      "prism": 0.015,
+      "rare": 0
+    },
+    "questRequirements": {
+      "difficulty": "상",
+      "questNumbers": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18"
+      ]
+    },
+    "unlock": "stonegambit"
+  },
+  "16": {
+    "desc": "유닛 3명 소환",
+    "description_en": "Summon 3 units.",
+    "effect": {
+      "probabilities": {
+        "advanced": 0.42,
+        "legendary": 0.026,
+        "normal": 0.4,
+        "prism": 0.004,
+        "rare": 0.15
+      },
+      "type": "unit_spawn_probability"
+    },
+    "glowColor": [
+      1,
+      0.9,
+      0.45,
+      1
+    ],
+    "grade": "A",
+    "icon": "src/sprites/icons/stoneicon/16Constellation Stone.png",
+    "id": "16",
+    "key": "ConstellationStone",
+    "lines": 3,
+    "name": "별무리 스톤",
+    "name_en": "Constellation Stone",
+    "probs": {
+      "advanced": 0.42,
+      "legendary": 0.026,
+      "normal": 0.4,
+      "prism": 0.004,
+      "rare": 0.15
+    },
+    "questRequirements": {
+      "difficulty": "상",
+      "questNumbers": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18"
+      ]
+    },
+    "unlock": "stoneconstellation"
+  },
+  "17": {
+    "desc": "",
+    "description_en": "",
+    "effect": {
+      "probabilities": {
+        "advanced": 0,
+        "legendary": 0.027,
+        "normal": 0,
+        "prism": 0.003,
+        "rare": 0.97
+      },
+      "type": "unit_spawn_probability"
+    },
+    "glowColor": [
+      0.85,
+      0.92,
+      1,
+      1
+    ],
+    "grade": "A",
+    "icon": "src/sprites/icons/stoneicon/17Sanctum Stone.png",
+    "id": "17",
+    "key": "SanctumStone",
+    "name": "성역 스톤",
+    "name_en": "Sanctum Stone",
+    "probs": {
+      "advanced": 0,
+      "legendary": 0.027,
+      "normal": 0,
+      "prism": 0.003,
+      "rare": 0.97
+    },
+    "questRequirements": {
+      "difficulty": "상",
+      "questNumbers": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18"
+      ]
+    },
+    "unlock": "stonesanctum"
+  },
+  "20": {
+    "desc": "",
+    "description_en": "",
+    "effect": {
+      "probabilities": {
+        "advanced": 0.2,
+        "legendary": 0.17,
+        "normal": 0,
+        "prism": 0.03,
+        "rare": 0.6
+      },
+      "type": "unit_spawn_probability"
+    },
+    "glowColor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "grade": "S",
+    "icon": "src/sprites/icons/stoneicon/20Zenith Stone.png",
+    "id": "20",
+    "infiniteOnly": true,
+    "key": "ZenithStone",
+    "name": "정점 스톤",
+    "name_en": "Zenith Stone",
+    "probs": {
+      "advanced": 0.2,
+      "legendary": 0.17,
+      "normal": 0,
+      "prism": 0.03,
+      "rare": 0.6
+    },
+    "questRequirements": {
+      "difficulty": "S",
+      "questNumbers": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08"
+      ]
+    }
+  },
+  "21": {
+    "desc": "",
+    "description_en": "",
+    "effect": {
+      "probabilities": {
+        "advanced": 0.5,
+        "legendary": 0,
+        "normal": 0,
+        "prism": 0.05,
+        "rare": 0.45
+      },
+      "type": "unit_spawn_probability"
+    },
+    "glowColor": [
+      1,
+      0.6,
+      0.2,
+      1
+    ],
+    "grade": "S",
+    "icon": "src/sprites/icons/stoneicon/21Eclipse Stone.png",
+    "id": "21",
+    "infiniteOnly": true,
+    "key": "EclipseStone",
+    "name": "일식 스톤",
+    "name_en": "Eclipse Stone",
+    "needsPrism": true,
+    "probs": {
+      "advanced": 0.5,
+      "legendary": 0,
+      "normal": 0,
+      "prism": 0.05,
+      "rare": 0.45
+    },
+    "questRequirements": {
+      "difficulty": "S",
+      "questNumbers": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08"
+      ]
+    }
+  },
+  "22": {
+    "desc": "{pwr.png}3 유닛 1명 소환\n클래스 2종 중 선택",
+    "description_en": "{pwr.png}3: Summon 1 unit.\nChoose between 2 subclasses.",
+    "effect": {
+      "probabilities": {
+        "advanced": 0.6,
+        "legendary": 0.035,
+        "normal": 0,
+        "prism": 0.005,
+        "rare": 0.36
+      },
+      "type": "unit_spawn_probability"
+    },
+    "glowColor": [
+      0.7,
+      0.5,
+      1,
+      1
+    ],
+    "grade": "S",
+    "icon": "src/sprites/icons/stoneicon/22Galaxy Stone.png",
+    "id": "22",
+    "infiniteOnly": true,
+    "key": "GalaxyStone",
+    "name": "은하 스톤",
+    "name_en": "Galaxy Stone",
+    "probs": {
+      "advanced": 0.6,
+      "legendary": 0.035,
+      "normal": 0,
+      "prism": 0.005,
+      "rare": 0.36
+    },
+    "questRequirements": {
+      "difficulty": "S",
+      "questNumbers": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08"
+      ]
+    },
+    "rankTarget": 3
+  }
+}

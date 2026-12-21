@@ -1,0 +1,5707 @@
+[
+  {
+    "from": "character:CrownRevenant",
+    "relation": "awakening_pool",
+    "to": "owner:D07"
+  },
+  {
+    "from": "character:CrownRevenant",
+    "relation": "faction",
+    "to": "faction:abyss"
+  },
+  {
+    "from": "character:CrownRevenant",
+    "relation": "skill",
+    "to": "skill:titans_gaze"
+  },
+  {
+    "from": "character:FerretTamer",
+    "relation": "skill",
+    "to": "skill:ferret_courier"
+  },
+  {
+    "from": "character:Illusionist",
+    "relation": "awakening_pool",
+    "to": "owner:J01"
+  },
+  {
+    "from": "character:Illusionist",
+    "relation": "skill",
+    "to": "skill:mass_charm"
+  },
+  {
+    "from": "character:LegendarySpecter",
+    "relation": "faction",
+    "to": "faction:abyss"
+  },
+  {
+    "from": "character:LegendarySpecter",
+    "relation": "skill",
+    "to": "skill:shrink_ray"
+  },
+  {
+    "from": "character:RarePaladin",
+    "relation": "faction",
+    "to": "faction:holy"
+  },
+  {
+    "from": "character:RarePaladin",
+    "relation": "skill",
+    "to": "skill:condemning_strike"
+  },
+  {
+    "from": "character:Ringmaster",
+    "relation": "awakening_pool",
+    "to": "owner:J02"
+  },
+  {
+    "from": "character:Ringmaster",
+    "relation": "skill",
+    "to": "skill:ferret_express"
+  },
+  {
+    "from": "character:SpearRevenant",
+    "relation": "awakening_pool",
+    "to": "owner:S08"
+  },
+  {
+    "from": "character:SpearRevenant",
+    "relation": "faction",
+    "to": "faction:undead"
+  },
+  {
+    "from": "character:SpearRevenant",
+    "relation": "skill",
+    "to": "skill:spectral_return"
+  },
+  {
+    "from": "character:Trickster",
+    "relation": "skill",
+    "to": "skill:charm"
+  },
+  {
+    "from": "character:검황",
+    "relation": "awakening_pool",
+    "to": "owner:D01"
+  },
+  {
+    "from": "character:검황",
+    "relation": "faction",
+    "to": "faction:empire"
+  },
+  {
+    "from": "character:검황",
+    "relation": "skill",
+    "to": "skill:emperors_roar"
+  },
+  {
+    "from": "character:게이즈",
+    "relation": "awakening_pool",
+    "to": "owner:W07"
+  },
+  {
+    "from": "character:게이즈",
+    "relation": "faction",
+    "to": "faction:abyss"
+  },
+  {
+    "from": "character:게이즈",
+    "relation": "skill",
+    "to": "skill:arcane_collapse"
+  },
+  {
+    "from": "character:고대 창병",
+    "relation": "faction",
+    "to": "faction:empire"
+  },
+  {
+    "from": "character:고대 창병",
+    "relation": "skill",
+    "to": "skill:burst_thrust"
+  },
+  {
+    "from": "character:광폭 기병",
+    "relation": "awakening_pool",
+    "to": "owner:H04"
+  },
+  {
+    "from": "character:광폭 기병",
+    "relation": "faction",
+    "to": "faction:tribe"
+  },
+  {
+    "from": "character:광폭 기병",
+    "relation": "skill",
+    "to": "skill:frenzied_assault"
+  },
+  {
+    "from": "character:근위병",
+    "relation": "awakening_pool",
+    "to": "owner:S01"
+  },
+  {
+    "from": "character:근위병",
+    "relation": "faction",
+    "to": "faction:empire"
+  },
+  {
+    "from": "character:근위병",
+    "relation": "skill",
+    "to": "skill:impact_strike"
+  },
+  {
+    "from": "character:글래디에이터",
+    "relation": "awakening_pool",
+    "to": "owner:S06"
+  },
+  {
+    "from": "character:글래디에이터",
+    "relation": "faction",
+    "to": "faction:outlaw"
+  },
+  {
+    "from": "character:글래디에이터",
+    "relation": "skill",
+    "to": "skill:spear_cyclone"
+  },
+  {
+    "from": "character:기사",
+    "relation": "awakening_pool",
+    "to": "owner:W01"
+  },
+  {
+    "from": "character:기사",
+    "relation": "faction",
+    "to": "faction:empire"
+  },
+  {
+    "from": "character:기사",
+    "relation": "skill",
+    "to": "skill:counter_stance"
+  },
+  {
+    "from": "character:나이트메어",
+    "relation": "faction",
+    "to": "faction:undead"
+  },
+  {
+    "from": "character:나이트메어",
+    "relation": "skill",
+    "to": "skill:nightmare_flurry"
+  },
+  {
+    "from": "character:대사제",
+    "relation": "awakening_pool",
+    "to": "owner:M02"
+  },
+  {
+    "from": "character:대사제",
+    "relation": "faction",
+    "to": "faction:holy"
+  },
+  {
+    "from": "character:대사제",
+    "relation": "skill",
+    "to": "skill:healing_sanctuary"
+  },
+  {
+    "from": "character:대주술사",
+    "relation": "awakening_pool",
+    "to": "owner:M01"
+  },
+  {
+    "from": "character:대주술사",
+    "relation": "faction",
+    "to": "faction:tribe"
+  },
+  {
+    "from": "character:대주술사",
+    "relation": "skill",
+    "to": "skill:arcane_core"
+  },
+  {
+    "from": "character:대천사",
+    "relation": "faction",
+    "to": "faction:celestial"
+  },
+  {
+    "from": "character:대천사",
+    "relation": "skill",
+    "to": "skill:heavens_judgment"
+  },
+  {
+    "from": "character:데드아이",
+    "relation": "awakening_pool",
+    "to": "owner:A04"
+  },
+  {
+    "from": "character:데드아이",
+    "relation": "faction",
+    "to": "faction:outlaw"
+  },
+  {
+    "from": "character:데드아이",
+    "relation": "skill",
+    "to": "skill:deadly_bullet"
+  },
+  {
+    "from": "character:도끼 기병",
+    "relation": "faction",
+    "to": "faction:outlaw"
+  },
+  {
+    "from": "character:도끼 기병",
+    "relation": "skill",
+    "to": "skill:blood_price"
+  },
+  {
+    "from": "character:도미니온",
+    "relation": "awakening_pool",
+    "to": "owner:D09"
+  },
+  {
+    "from": "character:도미니온",
+    "relation": "faction",
+    "to": "faction:celestial"
+  },
+  {
+    "from": "character:도미니온",
+    "relation": "skill",
+    "to": "skill:absolute_judgment"
+  },
+  {
+    "from": "character:돌격병",
+    "relation": "faction",
+    "to": "faction:empire"
+  },
+  {
+    "from": "character:돌격병",
+    "relation": "skill",
+    "to": "skill:ground_slam"
+  },
+  {
+    "from": "character:듀라한",
+    "relation": "faction",
+    "to": "faction:undead"
+  },
+  {
+    "from": "character:듀라한",
+    "relation": "skill",
+    "to": "skill:flash_slash"
+  },
+  {
+    "from": "character:랜스마스터",
+    "relation": "awakening_pool",
+    "to": "owner:S10"
+  },
+  {
+    "from": "character:랜스마스터",
+    "relation": "faction",
+    "to": "faction:empire"
+  },
+  {
+    "from": "character:랜스마스터",
+    "relation": "skill",
+    "to": "skill:peerless_spear"
+  },
+  {
+    "from": "character:레이븐",
+    "relation": "awakening_pool",
+    "to": "owner:A07"
+  },
+  {
+    "from": "character:레이븐",
+    "relation": "faction",
+    "to": "faction:abyss"
+  },
+  {
+    "from": "character:레이븐",
+    "relation": "skill",
+    "to": "skill:twilight_barrage"
+  },
+  {
+    "from": "character:레인저",
+    "relation": "faction",
+    "to": "faction:outlaw"
+  },
+  {
+    "from": "character:레인저",
+    "relation": "skill",
+    "to": "skill:piercing_bullet"
+  },
+  {
+    "from": "character:리치",
+    "relation": "faction",
+    "to": "faction:undead"
+  },
+  {
+    "from": "character:리치",
+    "relation": "skill",
+    "to": "skill:call_of_the_dead"
+  },
+  {
+    "from": "character:리치로드",
+    "relation": "awakening_pool",
+    "to": "owner:M10"
+  },
+  {
+    "from": "character:리치로드",
+    "relation": "faction",
+    "to": "faction:undead"
+  },
+  {
+    "from": "character:리치로드",
+    "relation": "skill",
+    "to": "skill:legion_of_the_dead"
+  },
+  {
+    "from": "character:리퍼",
+    "relation": "faction",
+    "to": "faction:undead"
+  },
+  {
+    "from": "character:리퍼",
+    "relation": "skill",
+    "to": "skill:reapers_dance"
+  },
+  {
+    "from": "character:마검사",
+    "relation": "faction",
+    "to": "faction:abyss"
+  },
+  {
+    "from": "character:마검사",
+    "relation": "skill",
+    "to": "skill:spellblade_vortex"
+  },
+  {
+    "from": "character:마그누스",
+    "relation": "awakening_pool",
+    "to": "owner:W08"
+  },
+  {
+    "from": "character:마그누스",
+    "relation": "faction",
+    "to": "faction:abyss"
+  },
+  {
+    "from": "character:마그누스",
+    "relation": "skill",
+    "to": "skill:ruin_tremor"
+  },
+  {
+    "from": "character:망령병",
+    "relation": "faction",
+    "to": "faction:undead"
+  },
+  {
+    "from": "character:망령병",
+    "relation": "skill",
+    "to": "skill:spectral_rush"
+  },
+  {
+    "from": "character:명사수",
+    "relation": "awakening_pool",
+    "to": "owner:A02"
+  },
+  {
+    "from": "character:명사수",
+    "relation": "faction",
+    "to": "faction:tribe"
+  },
+  {
+    "from": "character:명사수",
+    "relation": "skill",
+    "to": "skill:headshot"
+  },
+  {
+    "from": "character:무법 기병",
+    "relation": "awakening_pool",
+    "to": "owner:H02"
+  },
+  {
+    "from": "character:무법 기병",
+    "relation": "faction",
+    "to": "faction:outlaw"
+  },
+  {
+    "from": "character:무법 기병",
+    "relation": "skill",
+    "to": "skill:blood_rampage"
+  },
+  {
+    "from": "character:무법자",
+    "relation": "awakening_pool",
+    "to": "owner:S02"
+  },
+  {
+    "from": "character:무법자",
+    "relation": "faction",
+    "to": "faction:outlaw"
+  },
+  {
+    "from": "character:무법자",
+    "relation": "skill",
+    "to": "skill:savage_slash"
+  },
+  {
+    "from": "character:미라지",
+    "relation": "awakening_pool",
+    "to": "owner:A08"
+  },
+  {
+    "from": "character:미라지",
+    "relation": "faction",
+    "to": "faction:undead"
+  },
+  {
+    "from": "character:미라지",
+    "relation": "skill",
+    "to": "skill:devouring_arrow"
+  },
+  {
+    "from": "character:바그",
+    "relation": "awakening_pool",
+    "to": "owner:W04"
+  },
+  {
+    "from": "character:바그",
+    "relation": "faction",
+    "to": "faction:tribe"
+  },
+  {
+    "from": "character:바그",
+    "relation": "skill",
+    "to": "skill:beast_kick"
+  },
+  {
+    "from": "character:바바리안",
+    "relation": "awakening_pool",
+    "to": "owner:S04"
+  },
+  {
+    "from": "character:바바리안",
+    "relation": "faction",
+    "to": "faction:tribe"
+  },
+  {
+    "from": "character:바바리안",
+    "relation": "skill",
+    "to": "skill:berserk_axe"
+  },
+  {
+    "from": "character:바이킹",
+    "relation": "faction",
+    "to": "faction:tribe"
+  },
+  {
+    "from": "character:바이킹",
+    "relation": "skill",
+    "to": "skill:battle_cry"
+  },
+  {
+    "from": "character:발키리",
+    "relation": "awakening_pool",
+    "to": "owner:S09"
+  },
+  {
+    "from": "character:발키리",
+    "relation": "faction",
+    "to": "faction:celestial"
+  },
+  {
+    "from": "character:발키리",
+    "relation": "skill",
+    "to": "skill:celestial_arsenal"
+  },
+  {
+    "from": "character:백기사",
+    "relation": "faction",
+    "to": "faction:holy"
+  },
+  {
+    "from": "character:백기사",
+    "relation": "skill",
+    "to": "skill:guardian_swordfall"
+  },
+  {
+    "from": "character:베테랑",
+    "relation": "faction",
+    "to": "faction:outlaw"
+  },
+  {
+    "from": "character:베테랑",
+    "relation": "skill",
+    "to": "skill:piercing_thrust"
+  },
+  {
+    "from": "character:병사",
+    "relation": "faction",
+    "to": "faction:empire"
+  },
+  {
+    "from": "character:병사",
+    "relation": "skill",
+    "to": "skill:guard_stance"
+  },
+  {
+    "from": "character:빅터",
+    "relation": "faction",
+    "to": "faction:engineer"
+  },
+  {
+    "from": "character:빅터",
+    "relation": "skill",
+    "to": "skill:volt_saw"
+  },
+  {
+    "from": "character:빙결여제",
+    "relation": "awakening_pool",
+    "to": "owner:D06"
+  },
+  {
+    "from": "character:빙결여제",
+    "relation": "faction",
+    "to": "faction:arcane"
+  },
+  {
+    "from": "character:빙결여제",
+    "relation": "skill",
+    "to": "skill:glacial_shatter"
+  },
+  {
+    "from": "character:사수 병사",
+    "relation": "faction",
+    "to": "faction:tribe"
+  },
+  {
+    "from": "character:사수 병사",
+    "relation": "skill",
+    "to": "skill:heavy_kick"
+  },
+  {
+    "from": "character:샐러맨더",
+    "relation": "awakening_pool",
+    "to": "owner:M06"
+  },
+  {
+    "from": "character:샐러맨더",
+    "relation": "faction",
+    "to": "faction:arcane"
+  },
+  {
+    "from": "character:샐러맨더",
+    "relation": "skill",
+    "to": "skill:flame_descent"
+  },
+  {
+    "from": "character:서리칼날",
+    "relation": "faction",
+    "to": "faction:arcane"
+  },
+  {
+    "from": "character:서리칼날",
+    "relation": "skill",
+    "to": "skill:frost_spike"
+  },
+  {
+    "from": "character:석궁수",
+    "relation": "faction",
+    "to": "faction:empire"
+  },
+  {
+    "from": "character:석궁수",
+    "relation": "skill",
+    "to": "skill:twin_bolt"
+  },
+  {
+    "from": "character:성기사",
+    "relation": "faction",
+    "to": "faction:holy"
+  },
+  {
+    "from": "character:성기사",
+    "relation": "skill",
+    "to": "skill:holy_barrier"
+  },
+  {
+    "from": "character:성배기사",
+    "relation": "awakening_pool",
+    "to": "owner:W10"
+  },
+  {
+    "from": "character:성배기사",
+    "relation": "faction",
+    "to": "faction:holy"
+  },
+  {
+    "from": "character:성배기사",
+    "relation": "skill",
+    "to": "skill:grail_swordfall"
+  },
+  {
+    "from": "character:세라프",
+    "relation": "awakening_pool",
+    "to": "owner:A09"
+  },
+  {
+    "from": "character:세라프",
+    "relation": "faction",
+    "to": "faction:celestial"
+  },
+  {
+    "from": "character:세라프",
+    "relation": "skill",
+    "to": "skill:celestial_return"
+  },
+  {
+    "from": "character:소울리퍼",
+    "relation": "awakening_pool",
+    "to": "owner:D08"
+  },
+  {
+    "from": "character:소울리퍼",
+    "relation": "faction",
+    "to": "faction:undead"
+  },
+  {
+    "from": "character:소울리퍼",
+    "relation": "skill",
+    "to": "skill:soul_severance"
+  },
+  {
+    "from": "character:수정술사",
+    "relation": "faction",
+    "to": "faction:forest"
+  },
+  {
+    "from": "character:수정술사",
+    "relation": "skill",
+    "to": "skill:cleansing_wave"
+  },
+  {
+    "from": "character:순찰자",
+    "relation": "faction",
+    "to": "faction:tribe"
+  },
+  {
+    "from": "character:순찰자",
+    "relation": "skill",
+    "to": "skill:precision_shot"
+  },
+  {
+    "from": "character:숲의 심장",
+    "relation": "awakening_pool",
+    "to": "owner:H09"
+  },
+  {
+    "from": "character:숲의 심장",
+    "relation": "faction",
+    "to": "faction:forest"
+  },
+  {
+    "from": "character:숲의 심장",
+    "relation": "skill",
+    "to": "skill:elderwood_prison"
+  },
+  {
+    "from": "character:스파르타",
+    "relation": "awakening_pool",
+    "to": "owner:S05"
+  },
+  {
+    "from": "character:스파르타",
+    "relation": "faction",
+    "to": "faction:empire"
+  },
+  {
+    "from": "character:스파르타",
+    "relation": "skill",
+    "to": "skill:crushing_counter"
+  },
+  {
+    "from": "character:실반",
+    "relation": "faction",
+    "to": "faction:forest"
+  },
+  {
+    "from": "character:실반",
+    "relation": "skill",
+    "to": "skill:bramble_prison"
+  },
+  {
+    "from": "character:심연술사",
+    "relation": "faction",
+    "to": "faction:abyss"
+  },
+  {
+    "from": "character:심연술사",
+    "relation": "skill",
+    "to": "skill:abyssal_ray"
+  },
+  {
+    "from": "character:심판관",
+    "relation": "awakening_pool",
+    "to": "owner:D05"
+  },
+  {
+    "from": "character:심판관",
+    "relation": "faction",
+    "to": "faction:holy"
+  },
+  {
+    "from": "character:심판관",
+    "relation": "skill",
+    "to": "skill:judgments_radiance"
+  },
+  {
+    "from": "character:아크메이지",
+    "relation": "awakening_pool",
+    "to": "owner:M07"
+  },
+  {
+    "from": "character:아크메이지",
+    "relation": "faction",
+    "to": "faction:abyss"
+  },
+  {
+    "from": "character:아크메이지",
+    "relation": "skill",
+    "to": "skill:arcane_unleashing"
+  },
+  {
+    "from": "character:아포칼립스",
+    "relation": "awakening_pool",
+    "to": "owner:H07"
+  },
+  {
+    "from": "character:아포칼립스",
+    "relation": "faction",
+    "to": "faction:undead"
+  },
+  {
+    "from": "character:아포칼립스",
+    "relation": "skill",
+    "to": "skill:cataclysm_flurry"
+  },
+  {
+    "from": "character:암검사",
+    "relation": "faction",
+    "to": "faction:abyss"
+  },
+  {
+    "from": "character:암검사",
+    "relation": "skill",
+    "to": "skill:shadow_harvest"
+  },
+  {
+    "from": "character:암흑사수",
+    "relation": "faction",
+    "to": "faction:abyss"
+  },
+  {
+    "from": "character:암흑사수",
+    "relation": "skill",
+    "to": "skill:arrow_rain"
+  },
+  {
+    "from": "character:야만 기병",
+    "relation": "faction",
+    "to": "faction:tribe"
+  },
+  {
+    "from": "character:야만 기병",
+    "relation": "skill",
+    "to": "skill:assault_strike"
+  },
+  {
+    "from": "character:야생법사",
+    "relation": "faction",
+    "to": "faction:tribe"
+  },
+  {
+    "from": "character:야생법사",
+    "relation": "skill",
+    "to": "skill:savage_tusk"
+  },
+  {
+    "from": "character:약탈자",
+    "relation": "faction",
+    "to": "faction:outlaw"
+  },
+  {
+    "from": "character:약탈자",
+    "relation": "skill",
+    "to": "skill:bleeding_strike"
+  },
+  {
+    "from": "character:엔트",
+    "relation": "faction",
+    "to": "faction:forest"
+  },
+  {
+    "from": "character:엔트",
+    "relation": "skill",
+    "to": "skill:life_sap"
+  },
+  {
+    "from": "character:엔트로드",
+    "relation": "awakening_pool",
+    "to": "owner:D03"
+  },
+  {
+    "from": "character:엔트로드",
+    "relation": "faction",
+    "to": "faction:forest"
+  },
+  {
+    "from": "character:엔트로드",
+    "relation": "skill",
+    "to": "skill:root_drain"
+  },
+  {
+    "from": "character:엘프 궁수",
+    "relation": "faction",
+    "to": "faction:forest"
+  },
+  {
+    "from": "character:엘프 궁수",
+    "relation": "skill",
+    "to": "skill:shackle_arrow"
+  },
+  {
+    "from": "character:엘프 기병",
+    "relation": "faction",
+    "to": "faction:forest"
+  },
+  {
+    "from": "character:엘프 기병",
+    "relation": "skill",
+    "to": "skill:assault_guard"
+  },
+  {
+    "from": "character:엘프 보병",
+    "relation": "faction",
+    "to": "faction:forest"
+  },
+  {
+    "from": "character:엘프 보병",
+    "relation": "skill",
+    "to": "skill:guardian_challenge"
+  },
+  {
+    "from": "character:엘프 현자",
+    "relation": "awakening_pool",
+    "to": "owner:M03"
+  },
+  {
+    "from": "character:엘프 현자",
+    "relation": "faction",
+    "to": "faction:forest"
+  },
+  {
+    "from": "character:엘프 현자",
+    "relation": "skill",
+    "to": "skill:binding_circle"
+  },
+  {
+    "from": "character:엘프기사",
+    "relation": "awakening_pool",
+    "to": "owner:W03"
+  },
+  {
+    "from": "character:엘프기사",
+    "relation": "faction",
+    "to": "faction:forest"
+  },
+  {
+    "from": "character:엘프기사",
+    "relation": "skill",
+    "to": "skill:guardblade"
+  },
+  {
+    "from": "character:엘프법사",
+    "relation": "faction",
+    "to": "faction:forest"
+  },
+  {
+    "from": "character:엘프법사",
+    "relation": "skill",
+    "to": "skill:binding_bolt"
+  },
+  {
+    "from": "character:엘프병사",
+    "relation": "faction",
+    "to": "faction:forest"
+  },
+  {
+    "from": "character:엘프병사",
+    "relation": "skill",
+    "to": "skill:guard_thrust"
+  },
+  {
+    "from": "character:염투사",
+    "relation": "faction",
+    "to": "faction:arcane"
+  },
+  {
+    "from": "character:염투사",
+    "relation": "skill",
+    "to": "skill:flame_eruption"
+  },
+  {
+    "from": "character:예언자",
+    "relation": "awakening_pool",
+    "to": "owner:M09"
+  },
+  {
+    "from": "character:예언자",
+    "relation": "faction",
+    "to": "faction:arcane"
+  },
+  {
+    "from": "character:예언자",
+    "relation": "skill",
+    "to": "skill:prophetic_mirror"
+  },
+  {
+    "from": "character:예지술사",
+    "relation": "faction",
+    "to": "faction:arcane"
+  },
+  {
+    "from": "character:예지술사",
+    "relation": "skill",
+    "to": "skill:spell_echo"
+  },
+  {
+    "from": "character:운디네",
+    "relation": "awakening_pool",
+    "to": "owner:M05"
+  },
+  {
+    "from": "character:운디네",
+    "relation": "faction",
+    "to": "faction:forest"
+  },
+  {
+    "from": "character:운디네",
+    "relation": "skill",
+    "to": "skill:triple_tide"
+  },
+  {
+    "from": "character:워록",
+    "relation": "awakening_pool",
+    "to": "owner:M08"
+  },
+  {
+    "from": "character:워록",
+    "relation": "faction",
+    "to": "faction:undead"
+  },
+  {
+    "from": "character:워록",
+    "relation": "skill",
+    "to": "skill:soul_feast"
+  },
+  {
+    "from": "character:원시법사",
+    "relation": "awakening_pool",
+    "to": "owner:M04"
+  },
+  {
+    "from": "character:원시법사",
+    "relation": "faction",
+    "to": "faction:tribe"
+  },
+  {
+    "from": "character:원시법사",
+    "relation": "skill",
+    "to": "skill:mountain_roar"
+  },
+  {
+    "from": "character:월광사제",
+    "relation": "faction",
+    "to": "faction:celestial"
+  },
+  {
+    "from": "character:월광사제",
+    "relation": "skill",
+    "to": "skill:moonlit_memory"
+  },
+  {
+    "from": "character:윙드 후사르",
+    "relation": "awakening_pool",
+    "to": "owner:H06"
+  },
+  {
+    "from": "character:윙드 후사르",
+    "relation": "faction",
+    "to": "faction:empire"
+  },
+  {
+    "from": "character:윙드 후사르",
+    "relation": "skill",
+    "to": "skill:wings_of_victory"
+  },
+  {
+    "from": "character:은빛사수",
+    "relation": "faction",
+    "to": "faction:engineer"
+  },
+  {
+    "from": "character:은빛사수",
+    "relation": "skill",
+    "to": "skill:chain_snipe"
+  },
+  {
+    "from": "character:이클립스",
+    "relation": "awakening_pool",
+    "to": "owner:A10"
+  },
+  {
+    "from": "character:이클립스",
+    "relation": "faction",
+    "to": "faction:engineer"
+  },
+  {
+    "from": "character:이클립스",
+    "relation": "skill",
+    "to": "skill:eclipse_snipe"
+  },
+  {
+    "from": "character:장군",
+    "relation": "awakening_pool",
+    "to": "owner:D02"
+  },
+  {
+    "from": "character:장군",
+    "relation": "faction",
+    "to": "faction:outlaw"
+  },
+  {
+    "from": "character:장군",
+    "relation": "skill",
+    "to": "skill:earth_crush"
+  },
+  {
+    "from": "character:장궁병",
+    "relation": "awakening_pool",
+    "to": "owner:A01"
+  },
+  {
+    "from": "character:장궁병",
+    "relation": "faction",
+    "to": "faction:empire"
+  },
+  {
+    "from": "character:장궁병",
+    "relation": "skill",
+    "to": "skill:triple_shot"
+  },
+  {
+    "from": "character:주술사",
+    "relation": "faction",
+    "to": "faction:tribe"
+  },
+  {
+    "from": "character:주술사",
+    "relation": "skill",
+    "to": "skill:arcane_orb"
+  },
+  {
+    "from": "character:중기병",
+    "relation": "awakening_pool",
+    "to": "owner:H01"
+  },
+  {
+    "from": "character:중기병",
+    "relation": "faction",
+    "to": "faction:empire"
+  },
+  {
+    "from": "character:중기병",
+    "relation": "skill",
+    "to": "skill:crushing_slam"
+  },
+  {
+    "from": "character:창술사",
+    "relation": "faction",
+    "to": "faction:empire"
+  },
+  {
+    "from": "character:창술사",
+    "relation": "skill",
+    "to": "skill:lance_extension"
+  },
+  {
+    "from": "character:창위병",
+    "relation": "faction",
+    "to": "faction:empire"
+  },
+  {
+    "from": "character:창위병",
+    "relation": "skill",
+    "to": "skill:down_strike"
+  },
+  {
+    "from": "character:처형자",
+    "relation": "awakening_pool",
+    "to": "owner:S07"
+  },
+  {
+    "from": "character:처형자",
+    "relation": "faction",
+    "to": "faction:abyss"
+  },
+  {
+    "from": "character:처형자",
+    "relation": "skill",
+    "to": "skill:execution_chain"
+  },
+  {
+    "from": "character:척탄병",
+    "relation": "faction",
+    "to": "faction:engineer"
+  },
+  {
+    "from": "character:척탄병",
+    "relation": "skill",
+    "to": "skill:timed_keg"
+  },
+  {
+    "from": "character:천공병",
+    "relation": "faction",
+    "to": "faction:celestial"
+  },
+  {
+    "from": "character:천공병",
+    "relation": "skill",
+    "to": "skill:rift_arsenal"
+  },
+  {
+    "from": "character:초승달 여왕",
+    "relation": "awakening_pool",
+    "to": "owner:H08"
+  },
+  {
+    "from": "character:초승달 여왕",
+    "relation": "faction",
+    "to": "faction:celestial"
+  },
+  {
+    "from": "character:초승달 여왕",
+    "relation": "skill",
+    "to": "skill:crescent_requital"
+  },
+  {
+    "from": "character:초원 기병",
+    "relation": "faction",
+    "to": "faction:tribe"
+  },
+  {
+    "from": "character:초원 기병",
+    "relation": "skill",
+    "to": "skill:call_of_the_plains"
+  },
+  {
+    "from": "character:치유술사",
+    "relation": "faction",
+    "to": "faction:holy"
+  },
+  {
+    "from": "character:치유술사",
+    "relation": "skill",
+    "to": "skill:healing_field"
+  },
+  {
+    "from": "character:캐노니어",
+    "relation": "awakening_pool",
+    "to": "owner:A05"
+  },
+  {
+    "from": "character:캐노니어",
+    "relation": "faction",
+    "to": "faction:outlaw"
+  },
+  {
+    "from": "character:캐노니어",
+    "relation": "skill",
+    "to": "skill:shatter_cannon"
+  },
+  {
+    "from": "character:켄타우로스",
+    "relation": "awakening_pool",
+    "to": "owner:H05"
+  },
+  {
+    "from": "character:켄타우로스",
+    "relation": "faction",
+    "to": "faction:tribe"
+  },
+  {
+    "from": "character:켄타우로스",
+    "relation": "skill",
+    "to": "skill:wild_stampede"
+  },
+  {
+    "from": "character:큐피드",
+    "relation": "faction",
+    "to": "faction:celestial"
+  },
+  {
+    "from": "character:큐피드",
+    "relation": "skill",
+    "to": "skill:salvation_arrow"
+  },
+  {
+    "from": "character:크로노워커",
+    "relation": "awakening_pool",
+    "to": "owner:H10"
+  },
+  {
+    "from": "character:크로노워커",
+    "relation": "faction",
+    "to": "faction:arcane"
+  },
+  {
+    "from": "character:크로노워커",
+    "relation": "skill",
+    "to": "skill:temporal_assault"
+  },
+  {
+    "from": "character:타락천사",
+    "relation": "faction",
+    "to": "faction:abyss"
+  },
+  {
+    "from": "character:타락천사",
+    "relation": "skill",
+    "to": "skill:rupturing_descent"
+  },
+  {
+    "from": "character:템플러",
+    "relation": "awakening_pool",
+    "to": "owner:W05"
+  },
+  {
+    "from": "character:템플러",
+    "relation": "faction",
+    "to": "faction:holy"
+  },
+  {
+    "from": "character:템플러",
+    "relation": "skill",
+    "to": "skill:guardian_oath"
+  },
+  {
+    "from": "character:투기 창병",
+    "relation": "faction",
+    "to": "faction:outlaw"
+  },
+  {
+    "from": "character:투기 창병",
+    "relation": "skill",
+    "to": "skill:collision_drive"
+  },
+  {
+    "from": "character:파멸의 천사",
+    "relation": "awakening_pool",
+    "to": "owner:D10"
+  },
+  {
+    "from": "character:파멸의 천사",
+    "relation": "faction",
+    "to": "faction:abyss"
+  },
+  {
+    "from": "character:파멸의 천사",
+    "relation": "skill",
+    "to": "skill:doom_resonance"
+  },
+  {
+    "from": "character:팬텀",
+    "relation": "awakening_pool",
+    "to": "owner:W09"
+  },
+  {
+    "from": "character:팬텀",
+    "relation": "faction",
+    "to": "faction:undead"
+  },
+  {
+    "from": "character:팬텀",
+    "relation": "skill",
+    "to": "skill:flash_barrage"
+  },
+  {
+    "from": "character:페이즈",
+    "relation": "faction",
+    "to": "faction:arcane"
+  },
+  {
+    "from": "character:페이즈",
+    "relation": "skill",
+    "to": "skill:dimensional_duel"
+  },
+  {
+    "from": "character:폭파대장",
+    "relation": "awakening_pool",
+    "to": "owner:A06"
+  },
+  {
+    "from": "character:폭파대장",
+    "relation": "faction",
+    "to": "faction:engineer"
+  },
+  {
+    "from": "character:폭파대장",
+    "relation": "skill",
+    "to": "skill:concussion_bomb"
+  },
+  {
+    "from": "character:프랑켄슈타인",
+    "relation": "awakening_pool",
+    "to": "owner:D04"
+  },
+  {
+    "from": "character:프랑켄슈타인",
+    "relation": "faction",
+    "to": "faction:engineer"
+  },
+  {
+    "from": "character:프랑켄슈타인",
+    "relation": "skill",
+    "to": "skill:overload_discharge"
+  },
+  {
+    "from": "character:플레어",
+    "relation": "awakening_pool",
+    "to": "owner:W06"
+  },
+  {
+    "from": "character:플레어",
+    "relation": "faction",
+    "to": "faction:arcane"
+  },
+  {
+    "from": "character:플레어",
+    "relation": "skill",
+    "to": "skill:combustion_blast"
+  },
+  {
+    "from": "character:하이 엘프",
+    "relation": "awakening_pool",
+    "to": "owner:A03"
+  },
+  {
+    "from": "character:하이 엘프",
+    "relation": "faction",
+    "to": "faction:forest"
+  },
+  {
+    "from": "character:하이 엘프",
+    "relation": "skill",
+    "to": "skill:gale_bow"
+  },
+  {
+    "from": "character:하이 엘프 기병",
+    "relation": "awakening_pool",
+    "to": "owner:H03"
+  },
+  {
+    "from": "character:하이 엘프 기병",
+    "relation": "faction",
+    "to": "faction:forest"
+  },
+  {
+    "from": "character:하이 엘프 기병",
+    "relation": "skill",
+    "to": "skill:assault_barrier"
+  },
+  {
+    "from": "character:하이 엘프 보병",
+    "relation": "awakening_pool",
+    "to": "owner:S03"
+  },
+  {
+    "from": "character:하이 엘프 보병",
+    "relation": "faction",
+    "to": "faction:forest"
+  },
+  {
+    "from": "character:하이 엘프 보병",
+    "relation": "skill",
+    "to": "skill:ironwall_challenge"
+  },
+  {
+    "from": "character:해적",
+    "relation": "faction",
+    "to": "faction:outlaw"
+  },
+  {
+    "from": "character:해적",
+    "relation": "skill",
+    "to": "skill:blade_wave"
+  },
+  {
+    "from": "character:해적왕",
+    "relation": "awakening_pool",
+    "to": "owner:W02"
+  },
+  {
+    "from": "character:해적왕",
+    "relation": "faction",
+    "to": "faction:outlaw"
+  },
+  {
+    "from": "character:해적왕",
+    "relation": "skill",
+    "to": "skill:storm_blade"
+  },
+  {
+    "from": "character:화령술사",
+    "relation": "faction",
+    "to": "faction:arcane"
+  },
+  {
+    "from": "character:화령술사",
+    "relation": "skill",
+    "to": "skill:flame_call"
+  },
+  {
+    "from": "character:화포수",
+    "relation": "faction",
+    "to": "faction:outlaw"
+  },
+  {
+    "from": "character:화포수",
+    "relation": "skill",
+    "to": "skill:suppressive_round"
+  },
+  {
+    "from": "character:환영사수",
+    "relation": "faction",
+    "to": "faction:undead"
+  },
+  {
+    "from": "character:환영사수",
+    "relation": "skill",
+    "to": "skill:hollow_arrow"
+  },
+  {
+    "from": "character:황제",
+    "relation": "faction",
+    "to": "faction:empire"
+  },
+  {
+    "from": "character:황제",
+    "relation": "skill",
+    "to": "skill:blood_surge"
+  },
+  {
+    "from": "character:후사르",
+    "relation": "faction",
+    "to": "faction:empire"
+  },
+  {
+    "from": "character:후사르",
+    "relation": "skill",
+    "to": "skill:victory_signal"
+  },
+  {
+    "from": "character:흑마법사",
+    "relation": "faction",
+    "to": "faction:undead"
+  },
+  {
+    "from": "character:흑마법사",
+    "relation": "skill",
+    "to": "skill:life_siphon"
+  },
+  {
+    "from": "character:흑위병",
+    "relation": "faction",
+    "to": "faction:abyss"
+  },
+  {
+    "from": "character:흑위병",
+    "relation": "skill",
+    "to": "skill:chain_spear"
+  },
+  {
+    "from": "core:19",
+    "relation": "unlock",
+    "to": "node:unlock_core_19"
+  },
+  {
+    "from": "core:20",
+    "relation": "unlock",
+    "to": "node:unlock_core_20"
+  },
+  {
+    "from": "core:21",
+    "relation": "unlock",
+    "to": "node:unlock_core_21"
+  },
+  {
+    "from": "core:22",
+    "relation": "unlock",
+    "to": "node:unlock_core_22"
+  },
+  {
+    "from": "core:23",
+    "relation": "unlock",
+    "to": "node:unlock_core_23"
+  },
+  {
+    "from": "core:24",
+    "relation": "unlock",
+    "to": "node:unlock_core_24"
+  },
+  {
+    "from": "core:25",
+    "relation": "unlock",
+    "to": "node:unlock_core_25"
+  },
+  {
+    "from": "core:26",
+    "relation": "unlock",
+    "to": "node:unlock_core_26"
+  },
+  {
+    "from": "core:27",
+    "relation": "unlock",
+    "to": "node:unlock_core_27"
+  },
+  {
+    "from": "core:28",
+    "relation": "unlock",
+    "to": "node:unlock_core_28"
+  },
+  {
+    "from": "core:29",
+    "relation": "unlock",
+    "to": "node:unlock_core_29"
+  },
+  {
+    "from": "core:30",
+    "relation": "unlock",
+    "to": "node:unlock_core_30"
+  },
+  {
+    "from": "core:31",
+    "relation": "unlock",
+    "to": "node:unlock_core_31"
+  },
+  {
+    "from": "core:32",
+    "relation": "unlock",
+    "to": "node:unlock_core_32"
+  },
+  {
+    "from": "core:35",
+    "relation": "unlock",
+    "to": "node:unlock_core_35"
+  },
+  {
+    "from": "core:36",
+    "relation": "unlock",
+    "to": "node:unlock_core_36"
+  },
+  {
+    "from": "core:37",
+    "relation": "unlock",
+    "to": "node:unlock_core_37"
+  },
+  {
+    "from": "core:38",
+    "relation": "unlock",
+    "to": "node:unlock_core_38"
+  },
+  {
+    "from": "core:39",
+    "relation": "unlock",
+    "to": "node:unlock_core_39"
+  },
+  {
+    "from": "core:40",
+    "relation": "unlock",
+    "to": "node:unlock_core_40"
+  },
+  {
+    "from": "core:43",
+    "relation": "unlock",
+    "to": "node:unlock_core_43"
+  },
+  {
+    "from": "core:44",
+    "relation": "unlock",
+    "to": "node:unlock_core_44"
+  },
+  {
+    "from": "core:45",
+    "relation": "unlock",
+    "to": "node:unlock_core_45"
+  },
+  {
+    "from": "core:46",
+    "relation": "unlock",
+    "to": "node:unlock_core_46"
+  },
+  {
+    "from": "core:47",
+    "relation": "unlock",
+    "to": "node:unlock_core_47"
+  },
+  {
+    "from": "core:48",
+    "relation": "unlock",
+    "to": "node:unlock_core_48"
+  },
+  {
+    "from": "item:07",
+    "relation": "unlock",
+    "to": "node:unlock_item_07"
+  },
+  {
+    "from": "item:08",
+    "relation": "unlock",
+    "to": "node:unlock_item_08"
+  },
+  {
+    "from": "item:11",
+    "relation": "unlock",
+    "to": "node:unlock_item_11"
+  },
+  {
+    "from": "item:17",
+    "relation": "unlock",
+    "to": "node:unlock_item_17"
+  },
+  {
+    "from": "item:23",
+    "relation": "unlock",
+    "to": "node:unlock_item_23"
+  },
+  {
+    "from": "item:24",
+    "relation": "unlock",
+    "to": "node:unlock_item_24"
+  },
+  {
+    "from": "item:27",
+    "relation": "unlock",
+    "to": "node:unlock_item_27"
+  },
+  {
+    "from": "item:28",
+    "relation": "unlock",
+    "to": "node:unlock_item_28"
+  },
+  {
+    "from": "item:37",
+    "relation": "unlock",
+    "to": "node:unlock_item_37"
+  },
+  {
+    "from": "item:40",
+    "relation": "unlock",
+    "to": "node:unlock_item_40"
+  },
+  {
+    "from": "item:45",
+    "relation": "unlock",
+    "to": "node:unlock_item_45"
+  },
+  {
+    "from": "item:48",
+    "relation": "unlock",
+    "to": "node:unlock_item_48"
+  },
+  {
+    "from": "owner:A01",
+    "relation": "candidate",
+    "to": "awakening:A01"
+  },
+  {
+    "from": "owner:A01",
+    "relation": "candidate",
+    "to": "awakening:A02"
+  },
+  {
+    "from": "owner:A01",
+    "relation": "candidate",
+    "to": "awakening:A04"
+  },
+  {
+    "from": "owner:A01",
+    "relation": "candidate",
+    "to": "awakening:A05"
+  },
+  {
+    "from": "owner:A01",
+    "relation": "candidate",
+    "to": "awakening:A07"
+  },
+  {
+    "from": "owner:A01",
+    "relation": "candidate",
+    "to": "awakening:A08"
+  },
+  {
+    "from": "owner:A01",
+    "relation": "candidate",
+    "to": "awakening:A09"
+  },
+  {
+    "from": "owner:A01",
+    "relation": "candidate",
+    "to": "awakening:A11"
+  },
+  {
+    "from": "owner:A01",
+    "relation": "candidate",
+    "to": "awakening:A12"
+  },
+  {
+    "from": "owner:A01",
+    "relation": "candidate",
+    "to": "awakening:A14"
+  },
+  {
+    "from": "owner:A01",
+    "relation": "signature_query",
+    "to": "imprint:volley"
+  },
+  {
+    "from": "owner:A02",
+    "relation": "candidate",
+    "to": "awakening:A01"
+  },
+  {
+    "from": "owner:A02",
+    "relation": "candidate",
+    "to": "awakening:A02"
+  },
+  {
+    "from": "owner:A02",
+    "relation": "candidate",
+    "to": "awakening:A04"
+  },
+  {
+    "from": "owner:A02",
+    "relation": "candidate",
+    "to": "awakening:A05"
+  },
+  {
+    "from": "owner:A02",
+    "relation": "candidate",
+    "to": "awakening:A07"
+  },
+  {
+    "from": "owner:A02",
+    "relation": "candidate",
+    "to": "awakening:A08"
+  },
+  {
+    "from": "owner:A02",
+    "relation": "candidate",
+    "to": "awakening:A09"
+  },
+  {
+    "from": "owner:A02",
+    "relation": "candidate",
+    "to": "awakening:A12"
+  },
+  {
+    "from": "owner:A02",
+    "relation": "candidate",
+    "to": "awakening:A13"
+  },
+  {
+    "from": "owner:A02",
+    "relation": "signature_query",
+    "to": "imprint:volley"
+  },
+  {
+    "from": "owner:A03",
+    "relation": "candidate",
+    "to": "awakening:A01"
+  },
+  {
+    "from": "owner:A03",
+    "relation": "candidate",
+    "to": "awakening:A02"
+  },
+  {
+    "from": "owner:A03",
+    "relation": "candidate",
+    "to": "awakening:A04"
+  },
+  {
+    "from": "owner:A03",
+    "relation": "candidate",
+    "to": "awakening:A05"
+  },
+  {
+    "from": "owner:A03",
+    "relation": "candidate",
+    "to": "awakening:A07"
+  },
+  {
+    "from": "owner:A03",
+    "relation": "candidate",
+    "to": "awakening:A08"
+  },
+  {
+    "from": "owner:A03",
+    "relation": "candidate",
+    "to": "awakening:A09"
+  },
+  {
+    "from": "owner:A03",
+    "relation": "candidate",
+    "to": "awakening:A11"
+  },
+  {
+    "from": "owner:A03",
+    "relation": "candidate",
+    "to": "awakening:A12"
+  },
+  {
+    "from": "owner:A03",
+    "relation": "candidate",
+    "to": "awakening:A14"
+  },
+  {
+    "from": "owner:A03",
+    "relation": "signature_query",
+    "to": "imprint:blind"
+  },
+  {
+    "from": "owner:A04",
+    "relation": "candidate",
+    "to": "awakening:A01"
+  },
+  {
+    "from": "owner:A04",
+    "relation": "candidate",
+    "to": "awakening:A02"
+  },
+  {
+    "from": "owner:A04",
+    "relation": "candidate",
+    "to": "awakening:A04"
+  },
+  {
+    "from": "owner:A04",
+    "relation": "candidate",
+    "to": "awakening:A05"
+  },
+  {
+    "from": "owner:A04",
+    "relation": "candidate",
+    "to": "awakening:A07"
+  },
+  {
+    "from": "owner:A04",
+    "relation": "candidate",
+    "to": "awakening:A08"
+  },
+  {
+    "from": "owner:A04",
+    "relation": "candidate",
+    "to": "awakening:A09"
+  },
+  {
+    "from": "owner:A04",
+    "relation": "candidate",
+    "to": "awakening:A12"
+  },
+  {
+    "from": "owner:A04",
+    "relation": "candidate",
+    "to": "awakening:A13"
+  },
+  {
+    "from": "owner:A04",
+    "relation": "signature_query",
+    "to": "imprint:blind"
+  },
+  {
+    "from": "owner:A05",
+    "relation": "candidate",
+    "to": "awakening:A01"
+  },
+  {
+    "from": "owner:A05",
+    "relation": "candidate",
+    "to": "awakening:A02"
+  },
+  {
+    "from": "owner:A05",
+    "relation": "candidate",
+    "to": "awakening:A04"
+  },
+  {
+    "from": "owner:A05",
+    "relation": "candidate",
+    "to": "awakening:A05"
+  },
+  {
+    "from": "owner:A05",
+    "relation": "candidate",
+    "to": "awakening:A07"
+  },
+  {
+    "from": "owner:A05",
+    "relation": "candidate",
+    "to": "awakening:A08"
+  },
+  {
+    "from": "owner:A05",
+    "relation": "candidate",
+    "to": "awakening:A09"
+  },
+  {
+    "from": "owner:A05",
+    "relation": "candidate",
+    "to": "awakening:A12"
+  },
+  {
+    "from": "owner:A05",
+    "relation": "candidate",
+    "to": "awakening:A13"
+  },
+  {
+    "from": "owner:A05",
+    "relation": "candidate",
+    "to": "awakening:A16"
+  },
+  {
+    "from": "owner:A05",
+    "relation": "candidate",
+    "to": "awakening:A17"
+  },
+  {
+    "from": "owner:A05",
+    "relation": "signature_query",
+    "to": "imprint:chain"
+  },
+  {
+    "from": "owner:A06",
+    "relation": "candidate",
+    "to": "awakening:A01"
+  },
+  {
+    "from": "owner:A06",
+    "relation": "candidate",
+    "to": "awakening:A02"
+  },
+  {
+    "from": "owner:A06",
+    "relation": "candidate",
+    "to": "awakening:A04"
+  },
+  {
+    "from": "owner:A06",
+    "relation": "candidate",
+    "to": "awakening:A05"
+  },
+  {
+    "from": "owner:A06",
+    "relation": "candidate",
+    "to": "awakening:A07"
+  },
+  {
+    "from": "owner:A06",
+    "relation": "candidate",
+    "to": "awakening:A08"
+  },
+  {
+    "from": "owner:A06",
+    "relation": "candidate",
+    "to": "awakening:A09"
+  },
+  {
+    "from": "owner:A06",
+    "relation": "candidate",
+    "to": "awakening:A12"
+  },
+  {
+    "from": "owner:A06",
+    "relation": "candidate",
+    "to": "awakening:A14"
+  },
+  {
+    "from": "owner:A06",
+    "relation": "candidate",
+    "to": "awakening:A15"
+  },
+  {
+    "from": "owner:A06",
+    "relation": "candidate",
+    "to": "awakening:A18"
+  },
+  {
+    "from": "owner:A06",
+    "relation": "candidate",
+    "to": "awakening:A19"
+  },
+  {
+    "from": "owner:A06",
+    "relation": "signature_query",
+    "to": "imprint:chain"
+  },
+  {
+    "from": "owner:A07",
+    "relation": "candidate",
+    "to": "awakening:A01"
+  },
+  {
+    "from": "owner:A07",
+    "relation": "candidate",
+    "to": "awakening:A02"
+  },
+  {
+    "from": "owner:A07",
+    "relation": "candidate",
+    "to": "awakening:A04"
+  },
+  {
+    "from": "owner:A07",
+    "relation": "candidate",
+    "to": "awakening:A05"
+  },
+  {
+    "from": "owner:A07",
+    "relation": "candidate",
+    "to": "awakening:A07"
+  },
+  {
+    "from": "owner:A07",
+    "relation": "candidate",
+    "to": "awakening:A08"
+  },
+  {
+    "from": "owner:A07",
+    "relation": "candidate",
+    "to": "awakening:A09"
+  },
+  {
+    "from": "owner:A07",
+    "relation": "candidate",
+    "to": "awakening:A11"
+  },
+  {
+    "from": "owner:A07",
+    "relation": "candidate",
+    "to": "awakening:A12"
+  },
+  {
+    "from": "owner:A07",
+    "relation": "candidate",
+    "to": "awakening:A14"
+  },
+  {
+    "from": "owner:A07",
+    "relation": "candidate",
+    "to": "awakening:A20"
+  },
+  {
+    "from": "owner:A07",
+    "relation": "candidate",
+    "to": "awakening:A21"
+  },
+  {
+    "from": "owner:A07",
+    "relation": "signature_query",
+    "to": "imprint:skyward_strike"
+  },
+  {
+    "from": "owner:A08",
+    "relation": "candidate",
+    "to": "awakening:A01"
+  },
+  {
+    "from": "owner:A08",
+    "relation": "candidate",
+    "to": "awakening:A02"
+  },
+  {
+    "from": "owner:A08",
+    "relation": "candidate",
+    "to": "awakening:A04"
+  },
+  {
+    "from": "owner:A08",
+    "relation": "candidate",
+    "to": "awakening:A05"
+  },
+  {
+    "from": "owner:A08",
+    "relation": "candidate",
+    "to": "awakening:A07"
+  },
+  {
+    "from": "owner:A08",
+    "relation": "candidate",
+    "to": "awakening:A08"
+  },
+  {
+    "from": "owner:A08",
+    "relation": "candidate",
+    "to": "awakening:A09"
+  },
+  {
+    "from": "owner:A08",
+    "relation": "candidate",
+    "to": "awakening:A12"
+  },
+  {
+    "from": "owner:A08",
+    "relation": "candidate",
+    "to": "awakening:A13"
+  },
+  {
+    "from": "owner:A08",
+    "relation": "candidate",
+    "to": "awakening:A22"
+  },
+  {
+    "from": "owner:A08",
+    "relation": "candidate",
+    "to": "awakening:A23"
+  },
+  {
+    "from": "owner:A08",
+    "relation": "signature_query",
+    "to": "imprint:skyward_strike"
+  },
+  {
+    "from": "owner:A09",
+    "relation": "candidate",
+    "to": "awakening:A01"
+  },
+  {
+    "from": "owner:A09",
+    "relation": "candidate",
+    "to": "awakening:A02"
+  },
+  {
+    "from": "owner:A09",
+    "relation": "candidate",
+    "to": "awakening:A04"
+  },
+  {
+    "from": "owner:A09",
+    "relation": "candidate",
+    "to": "awakening:A05"
+  },
+  {
+    "from": "owner:A09",
+    "relation": "candidate",
+    "to": "awakening:A07"
+  },
+  {
+    "from": "owner:A09",
+    "relation": "candidate",
+    "to": "awakening:A08"
+  },
+  {
+    "from": "owner:A09",
+    "relation": "candidate",
+    "to": "awakening:A09"
+  },
+  {
+    "from": "owner:A09",
+    "relation": "candidate",
+    "to": "awakening:A12"
+  },
+  {
+    "from": "owner:A09",
+    "relation": "candidate",
+    "to": "awakening:A24"
+  },
+  {
+    "from": "owner:A09",
+    "relation": "candidate",
+    "to": "awakening:A25"
+  },
+  {
+    "from": "owner:A09",
+    "relation": "signature_query",
+    "to": "imprint:timeless"
+  },
+  {
+    "from": "owner:A10",
+    "relation": "candidate",
+    "to": "awakening:A01"
+  },
+  {
+    "from": "owner:A10",
+    "relation": "candidate",
+    "to": "awakening:A02"
+  },
+  {
+    "from": "owner:A10",
+    "relation": "candidate",
+    "to": "awakening:A04"
+  },
+  {
+    "from": "owner:A10",
+    "relation": "candidate",
+    "to": "awakening:A05"
+  },
+  {
+    "from": "owner:A10",
+    "relation": "candidate",
+    "to": "awakening:A07"
+  },
+  {
+    "from": "owner:A10",
+    "relation": "candidate",
+    "to": "awakening:A08"
+  },
+  {
+    "from": "owner:A10",
+    "relation": "candidate",
+    "to": "awakening:A09"
+  },
+  {
+    "from": "owner:A10",
+    "relation": "candidate",
+    "to": "awakening:A12"
+  },
+  {
+    "from": "owner:A10",
+    "relation": "candidate",
+    "to": "awakening:A14"
+  },
+  {
+    "from": "owner:A10",
+    "relation": "candidate",
+    "to": "awakening:A26"
+  },
+  {
+    "from": "owner:A10",
+    "relation": "candidate",
+    "to": "awakening:A27"
+  },
+  {
+    "from": "owner:A10",
+    "relation": "signature_query",
+    "to": "imprint:timeless"
+  },
+  {
+    "from": "owner:D01",
+    "relation": "candidate",
+    "to": "awakening:D01"
+  },
+  {
+    "from": "owner:D01",
+    "relation": "candidate",
+    "to": "awakening:D02"
+  },
+  {
+    "from": "owner:D01",
+    "relation": "candidate",
+    "to": "awakening:D03"
+  },
+  {
+    "from": "owner:D01",
+    "relation": "candidate",
+    "to": "awakening:D04"
+  },
+  {
+    "from": "owner:D01",
+    "relation": "candidate",
+    "to": "awakening:D05"
+  },
+  {
+    "from": "owner:D01",
+    "relation": "candidate",
+    "to": "awakening:D06"
+  },
+  {
+    "from": "owner:D01",
+    "relation": "candidate",
+    "to": "awakening:D08"
+  },
+  {
+    "from": "owner:D01",
+    "relation": "candidate",
+    "to": "awakening:D10"
+  },
+  {
+    "from": "owner:D01",
+    "relation": "candidate",
+    "to": "awakening:D11"
+  },
+  {
+    "from": "owner:D01",
+    "relation": "candidate",
+    "to": "awakening:D12"
+  },
+  {
+    "from": "owner:D01",
+    "relation": "signature_query",
+    "to": "imprint:relentless"
+  },
+  {
+    "from": "owner:D02",
+    "relation": "candidate",
+    "to": "awakening:D01"
+  },
+  {
+    "from": "owner:D02",
+    "relation": "candidate",
+    "to": "awakening:D02"
+  },
+  {
+    "from": "owner:D02",
+    "relation": "candidate",
+    "to": "awakening:D03"
+  },
+  {
+    "from": "owner:D02",
+    "relation": "candidate",
+    "to": "awakening:D04"
+  },
+  {
+    "from": "owner:D02",
+    "relation": "candidate",
+    "to": "awakening:D05"
+  },
+  {
+    "from": "owner:D02",
+    "relation": "candidate",
+    "to": "awakening:D06"
+  },
+  {
+    "from": "owner:D02",
+    "relation": "candidate",
+    "to": "awakening:D08"
+  },
+  {
+    "from": "owner:D02",
+    "relation": "candidate",
+    "to": "awakening:D10"
+  },
+  {
+    "from": "owner:D02",
+    "relation": "candidate",
+    "to": "awakening:D11"
+  },
+  {
+    "from": "owner:D02",
+    "relation": "candidate",
+    "to": "awakening:D12"
+  },
+  {
+    "from": "owner:D02",
+    "relation": "candidate",
+    "to": "awakening:D14"
+  },
+  {
+    "from": "owner:D02",
+    "relation": "signature_query",
+    "to": "imprint:relentless"
+  },
+  {
+    "from": "owner:D03",
+    "relation": "candidate",
+    "to": "awakening:D01"
+  },
+  {
+    "from": "owner:D03",
+    "relation": "candidate",
+    "to": "awakening:D02"
+  },
+  {
+    "from": "owner:D03",
+    "relation": "candidate",
+    "to": "awakening:D03"
+  },
+  {
+    "from": "owner:D03",
+    "relation": "candidate",
+    "to": "awakening:D04"
+  },
+  {
+    "from": "owner:D03",
+    "relation": "candidate",
+    "to": "awakening:D05"
+  },
+  {
+    "from": "owner:D03",
+    "relation": "candidate",
+    "to": "awakening:D06"
+  },
+  {
+    "from": "owner:D03",
+    "relation": "candidate",
+    "to": "awakening:D08"
+  },
+  {
+    "from": "owner:D03",
+    "relation": "candidate",
+    "to": "awakening:D10"
+  },
+  {
+    "from": "owner:D03",
+    "relation": "candidate",
+    "to": "awakening:D11"
+  },
+  {
+    "from": "owner:D03",
+    "relation": "candidate",
+    "to": "awakening:D12"
+  },
+  {
+    "from": "owner:D03",
+    "relation": "candidate",
+    "to": "awakening:D13"
+  },
+  {
+    "from": "owner:D03",
+    "relation": "signature_query",
+    "to": "imprint:lifesteal"
+  },
+  {
+    "from": "owner:D04",
+    "relation": "candidate",
+    "to": "awakening:D01"
+  },
+  {
+    "from": "owner:D04",
+    "relation": "candidate",
+    "to": "awakening:D02"
+  },
+  {
+    "from": "owner:D04",
+    "relation": "candidate",
+    "to": "awakening:D03"
+  },
+  {
+    "from": "owner:D04",
+    "relation": "candidate",
+    "to": "awakening:D04"
+  },
+  {
+    "from": "owner:D04",
+    "relation": "candidate",
+    "to": "awakening:D05"
+  },
+  {
+    "from": "owner:D04",
+    "relation": "candidate",
+    "to": "awakening:D06"
+  },
+  {
+    "from": "owner:D04",
+    "relation": "candidate",
+    "to": "awakening:D08"
+  },
+  {
+    "from": "owner:D04",
+    "relation": "candidate",
+    "to": "awakening:D10"
+  },
+  {
+    "from": "owner:D04",
+    "relation": "candidate",
+    "to": "awakening:D11"
+  },
+  {
+    "from": "owner:D04",
+    "relation": "candidate",
+    "to": "awakening:D12"
+  },
+  {
+    "from": "owner:D04",
+    "relation": "signature_query",
+    "to": "imprint:lifesteal"
+  },
+  {
+    "from": "owner:D05",
+    "relation": "candidate",
+    "to": "awakening:D01"
+  },
+  {
+    "from": "owner:D05",
+    "relation": "candidate",
+    "to": "awakening:D03"
+  },
+  {
+    "from": "owner:D05",
+    "relation": "candidate",
+    "to": "awakening:D04"
+  },
+  {
+    "from": "owner:D05",
+    "relation": "candidate",
+    "to": "awakening:D05"
+  },
+  {
+    "from": "owner:D05",
+    "relation": "candidate",
+    "to": "awakening:D06"
+  },
+  {
+    "from": "owner:D05",
+    "relation": "candidate",
+    "to": "awakening:D08"
+  },
+  {
+    "from": "owner:D05",
+    "relation": "candidate",
+    "to": "awakening:D10"
+  },
+  {
+    "from": "owner:D05",
+    "relation": "candidate",
+    "to": "awakening:D11"
+  },
+  {
+    "from": "owner:D05",
+    "relation": "candidate",
+    "to": "awakening:D12"
+  },
+  {
+    "from": "owner:D05",
+    "relation": "candidate",
+    "to": "awakening:D15"
+  },
+  {
+    "from": "owner:D05",
+    "relation": "candidate",
+    "to": "awakening:D16"
+  },
+  {
+    "from": "owner:D05",
+    "relation": "candidate",
+    "to": "awakening:D17"
+  },
+  {
+    "from": "owner:D05",
+    "relation": "signature_query",
+    "to": "imprint:execute"
+  },
+  {
+    "from": "owner:D06",
+    "relation": "candidate",
+    "to": "awakening:D01"
+  },
+  {
+    "from": "owner:D06",
+    "relation": "candidate",
+    "to": "awakening:D03"
+  },
+  {
+    "from": "owner:D06",
+    "relation": "candidate",
+    "to": "awakening:D04"
+  },
+  {
+    "from": "owner:D06",
+    "relation": "candidate",
+    "to": "awakening:D05"
+  },
+  {
+    "from": "owner:D06",
+    "relation": "candidate",
+    "to": "awakening:D06"
+  },
+  {
+    "from": "owner:D06",
+    "relation": "candidate",
+    "to": "awakening:D08"
+  },
+  {
+    "from": "owner:D06",
+    "relation": "candidate",
+    "to": "awakening:D10"
+  },
+  {
+    "from": "owner:D06",
+    "relation": "candidate",
+    "to": "awakening:D12"
+  },
+  {
+    "from": "owner:D06",
+    "relation": "candidate",
+    "to": "awakening:D14"
+  },
+  {
+    "from": "owner:D06",
+    "relation": "candidate",
+    "to": "awakening:D15"
+  },
+  {
+    "from": "owner:D06",
+    "relation": "candidate",
+    "to": "awakening:D18"
+  },
+  {
+    "from": "owner:D06",
+    "relation": "candidate",
+    "to": "awakening:D19"
+  },
+  {
+    "from": "owner:D06",
+    "relation": "signature_query",
+    "to": "imprint:execute"
+  },
+  {
+    "from": "owner:D07",
+    "relation": "candidate",
+    "to": "awakening:D01"
+  },
+  {
+    "from": "owner:D07",
+    "relation": "candidate",
+    "to": "awakening:D02"
+  },
+  {
+    "from": "owner:D07",
+    "relation": "candidate",
+    "to": "awakening:D03"
+  },
+  {
+    "from": "owner:D07",
+    "relation": "candidate",
+    "to": "awakening:D04"
+  },
+  {
+    "from": "owner:D07",
+    "relation": "candidate",
+    "to": "awakening:D05"
+  },
+  {
+    "from": "owner:D07",
+    "relation": "candidate",
+    "to": "awakening:D06"
+  },
+  {
+    "from": "owner:D07",
+    "relation": "candidate",
+    "to": "awakening:D08"
+  },
+  {
+    "from": "owner:D07",
+    "relation": "candidate",
+    "to": "awakening:D10"
+  },
+  {
+    "from": "owner:D07",
+    "relation": "candidate",
+    "to": "awakening:D11"
+  },
+  {
+    "from": "owner:D07",
+    "relation": "candidate",
+    "to": "awakening:D12"
+  },
+  {
+    "from": "owner:D07",
+    "relation": "candidate",
+    "to": "awakening:D20"
+  },
+  {
+    "from": "owner:D07",
+    "relation": "candidate",
+    "to": "awakening:D21"
+  },
+  {
+    "from": "owner:D07",
+    "relation": "signature_query",
+    "to": "imprint:shadow_clone"
+  },
+  {
+    "from": "owner:D08",
+    "relation": "candidate",
+    "to": "awakening:D01"
+  },
+  {
+    "from": "owner:D08",
+    "relation": "candidate",
+    "to": "awakening:D02"
+  },
+  {
+    "from": "owner:D08",
+    "relation": "candidate",
+    "to": "awakening:D03"
+  },
+  {
+    "from": "owner:D08",
+    "relation": "candidate",
+    "to": "awakening:D04"
+  },
+  {
+    "from": "owner:D08",
+    "relation": "candidate",
+    "to": "awakening:D05"
+  },
+  {
+    "from": "owner:D08",
+    "relation": "candidate",
+    "to": "awakening:D06"
+  },
+  {
+    "from": "owner:D08",
+    "relation": "candidate",
+    "to": "awakening:D08"
+  },
+  {
+    "from": "owner:D08",
+    "relation": "candidate",
+    "to": "awakening:D10"
+  },
+  {
+    "from": "owner:D08",
+    "relation": "candidate",
+    "to": "awakening:D11"
+  },
+  {
+    "from": "owner:D08",
+    "relation": "candidate",
+    "to": "awakening:D12"
+  },
+  {
+    "from": "owner:D08",
+    "relation": "candidate",
+    "to": "awakening:D22"
+  },
+  {
+    "from": "owner:D08",
+    "relation": "candidate",
+    "to": "awakening:D23"
+  },
+  {
+    "from": "owner:D08",
+    "relation": "signature_query",
+    "to": "imprint:shadow_clone"
+  },
+  {
+    "from": "owner:D09",
+    "relation": "candidate",
+    "to": "awakening:D01"
+  },
+  {
+    "from": "owner:D09",
+    "relation": "candidate",
+    "to": "awakening:D02"
+  },
+  {
+    "from": "owner:D09",
+    "relation": "candidate",
+    "to": "awakening:D03"
+  },
+  {
+    "from": "owner:D09",
+    "relation": "candidate",
+    "to": "awakening:D04"
+  },
+  {
+    "from": "owner:D09",
+    "relation": "candidate",
+    "to": "awakening:D05"
+  },
+  {
+    "from": "owner:D09",
+    "relation": "candidate",
+    "to": "awakening:D06"
+  },
+  {
+    "from": "owner:D09",
+    "relation": "candidate",
+    "to": "awakening:D08"
+  },
+  {
+    "from": "owner:D09",
+    "relation": "candidate",
+    "to": "awakening:D10"
+  },
+  {
+    "from": "owner:D09",
+    "relation": "candidate",
+    "to": "awakening:D11"
+  },
+  {
+    "from": "owner:D09",
+    "relation": "candidate",
+    "to": "awakening:D12"
+  },
+  {
+    "from": "owner:D09",
+    "relation": "candidate",
+    "to": "awakening:D24"
+  },
+  {
+    "from": "owner:D09",
+    "relation": "candidate",
+    "to": "awakening:D25"
+  },
+  {
+    "from": "owner:D09",
+    "relation": "signature_query",
+    "to": "imprint:overlord"
+  },
+  {
+    "from": "owner:D10",
+    "relation": "candidate",
+    "to": "awakening:D01"
+  },
+  {
+    "from": "owner:D10",
+    "relation": "candidate",
+    "to": "awakening:D02"
+  },
+  {
+    "from": "owner:D10",
+    "relation": "candidate",
+    "to": "awakening:D03"
+  },
+  {
+    "from": "owner:D10",
+    "relation": "candidate",
+    "to": "awakening:D04"
+  },
+  {
+    "from": "owner:D10",
+    "relation": "candidate",
+    "to": "awakening:D05"
+  },
+  {
+    "from": "owner:D10",
+    "relation": "candidate",
+    "to": "awakening:D06"
+  },
+  {
+    "from": "owner:D10",
+    "relation": "candidate",
+    "to": "awakening:D08"
+  },
+  {
+    "from": "owner:D10",
+    "relation": "candidate",
+    "to": "awakening:D10"
+  },
+  {
+    "from": "owner:D10",
+    "relation": "candidate",
+    "to": "awakening:D11"
+  },
+  {
+    "from": "owner:D10",
+    "relation": "candidate",
+    "to": "awakening:D12"
+  },
+  {
+    "from": "owner:D10",
+    "relation": "candidate",
+    "to": "awakening:D26"
+  },
+  {
+    "from": "owner:D10",
+    "relation": "candidate",
+    "to": "awakening:D27"
+  },
+  {
+    "from": "owner:D10",
+    "relation": "signature_query",
+    "to": "imprint:overlord"
+  },
+  {
+    "from": "owner:H01",
+    "relation": "candidate",
+    "to": "awakening:H01"
+  },
+  {
+    "from": "owner:H01",
+    "relation": "candidate",
+    "to": "awakening:H02"
+  },
+  {
+    "from": "owner:H01",
+    "relation": "candidate",
+    "to": "awakening:H03"
+  },
+  {
+    "from": "owner:H01",
+    "relation": "candidate",
+    "to": "awakening:H04"
+  },
+  {
+    "from": "owner:H01",
+    "relation": "candidate",
+    "to": "awakening:H05"
+  },
+  {
+    "from": "owner:H01",
+    "relation": "candidate",
+    "to": "awakening:H07"
+  },
+  {
+    "from": "owner:H01",
+    "relation": "candidate",
+    "to": "awakening:H08"
+  },
+  {
+    "from": "owner:H01",
+    "relation": "candidate",
+    "to": "awakening:H09"
+  },
+  {
+    "from": "owner:H01",
+    "relation": "candidate",
+    "to": "awakening:H10"
+  },
+  {
+    "from": "owner:H01",
+    "relation": "candidate",
+    "to": "awakening:H13"
+  },
+  {
+    "from": "owner:H01",
+    "relation": "signature_query",
+    "to": "imprint:overdrive"
+  },
+  {
+    "from": "owner:H02",
+    "relation": "candidate",
+    "to": "awakening:H01"
+  },
+  {
+    "from": "owner:H02",
+    "relation": "candidate",
+    "to": "awakening:H02"
+  },
+  {
+    "from": "owner:H02",
+    "relation": "candidate",
+    "to": "awakening:H03"
+  },
+  {
+    "from": "owner:H02",
+    "relation": "candidate",
+    "to": "awakening:H04"
+  },
+  {
+    "from": "owner:H02",
+    "relation": "candidate",
+    "to": "awakening:H05"
+  },
+  {
+    "from": "owner:H02",
+    "relation": "candidate",
+    "to": "awakening:H07"
+  },
+  {
+    "from": "owner:H02",
+    "relation": "candidate",
+    "to": "awakening:H08"
+  },
+  {
+    "from": "owner:H02",
+    "relation": "candidate",
+    "to": "awakening:H09"
+  },
+  {
+    "from": "owner:H02",
+    "relation": "candidate",
+    "to": "awakening:H10"
+  },
+  {
+    "from": "owner:H02",
+    "relation": "candidate",
+    "to": "awakening:H11"
+  },
+  {
+    "from": "owner:H02",
+    "relation": "signature_query",
+    "to": "imprint:overdrive"
+  },
+  {
+    "from": "owner:H03",
+    "relation": "candidate",
+    "to": "awakening:H01"
+  },
+  {
+    "from": "owner:H03",
+    "relation": "candidate",
+    "to": "awakening:H02"
+  },
+  {
+    "from": "owner:H03",
+    "relation": "candidate",
+    "to": "awakening:H03"
+  },
+  {
+    "from": "owner:H03",
+    "relation": "candidate",
+    "to": "awakening:H04"
+  },
+  {
+    "from": "owner:H03",
+    "relation": "candidate",
+    "to": "awakening:H05"
+  },
+  {
+    "from": "owner:H03",
+    "relation": "candidate",
+    "to": "awakening:H07"
+  },
+  {
+    "from": "owner:H03",
+    "relation": "candidate",
+    "to": "awakening:H08"
+  },
+  {
+    "from": "owner:H03",
+    "relation": "candidate",
+    "to": "awakening:H09"
+  },
+  {
+    "from": "owner:H03",
+    "relation": "candidate",
+    "to": "awakening:H10"
+  },
+  {
+    "from": "owner:H03",
+    "relation": "signature_query",
+    "to": "imprint:block"
+  },
+  {
+    "from": "owner:H04",
+    "relation": "candidate",
+    "to": "awakening:H01"
+  },
+  {
+    "from": "owner:H04",
+    "relation": "candidate",
+    "to": "awakening:H02"
+  },
+  {
+    "from": "owner:H04",
+    "relation": "candidate",
+    "to": "awakening:H03"
+  },
+  {
+    "from": "owner:H04",
+    "relation": "candidate",
+    "to": "awakening:H04"
+  },
+  {
+    "from": "owner:H04",
+    "relation": "candidate",
+    "to": "awakening:H05"
+  },
+  {
+    "from": "owner:H04",
+    "relation": "candidate",
+    "to": "awakening:H07"
+  },
+  {
+    "from": "owner:H04",
+    "relation": "candidate",
+    "to": "awakening:H08"
+  },
+  {
+    "from": "owner:H04",
+    "relation": "candidate",
+    "to": "awakening:H09"
+  },
+  {
+    "from": "owner:H04",
+    "relation": "candidate",
+    "to": "awakening:H10"
+  },
+  {
+    "from": "owner:H04",
+    "relation": "signature_query",
+    "to": "imprint:block"
+  },
+  {
+    "from": "owner:H05",
+    "relation": "candidate",
+    "to": "awakening:H01"
+  },
+  {
+    "from": "owner:H05",
+    "relation": "candidate",
+    "to": "awakening:H02"
+  },
+  {
+    "from": "owner:H05",
+    "relation": "candidate",
+    "to": "awakening:H03"
+  },
+  {
+    "from": "owner:H05",
+    "relation": "candidate",
+    "to": "awakening:H04"
+  },
+  {
+    "from": "owner:H05",
+    "relation": "candidate",
+    "to": "awakening:H05"
+  },
+  {
+    "from": "owner:H05",
+    "relation": "candidate",
+    "to": "awakening:H07"
+  },
+  {
+    "from": "owner:H05",
+    "relation": "candidate",
+    "to": "awakening:H08"
+  },
+  {
+    "from": "owner:H05",
+    "relation": "candidate",
+    "to": "awakening:H09"
+  },
+  {
+    "from": "owner:H05",
+    "relation": "candidate",
+    "to": "awakening:H13"
+  },
+  {
+    "from": "owner:H05",
+    "relation": "candidate",
+    "to": "awakening:H15"
+  },
+  {
+    "from": "owner:H05",
+    "relation": "candidate",
+    "to": "awakening:H16"
+  },
+  {
+    "from": "owner:H05",
+    "relation": "candidate",
+    "to": "awakening:H17"
+  },
+  {
+    "from": "owner:H05",
+    "relation": "signature_query",
+    "to": "imprint:enlarge"
+  },
+  {
+    "from": "owner:H06",
+    "relation": "candidate",
+    "to": "awakening:H01"
+  },
+  {
+    "from": "owner:H06",
+    "relation": "candidate",
+    "to": "awakening:H02"
+  },
+  {
+    "from": "owner:H06",
+    "relation": "candidate",
+    "to": "awakening:H03"
+  },
+  {
+    "from": "owner:H06",
+    "relation": "candidate",
+    "to": "awakening:H05"
+  },
+  {
+    "from": "owner:H06",
+    "relation": "candidate",
+    "to": "awakening:H07"
+  },
+  {
+    "from": "owner:H06",
+    "relation": "candidate",
+    "to": "awakening:H08"
+  },
+  {
+    "from": "owner:H06",
+    "relation": "candidate",
+    "to": "awakening:H09"
+  },
+  {
+    "from": "owner:H06",
+    "relation": "candidate",
+    "to": "awakening:H10"
+  },
+  {
+    "from": "owner:H06",
+    "relation": "candidate",
+    "to": "awakening:H12"
+  },
+  {
+    "from": "owner:H06",
+    "relation": "candidate",
+    "to": "awakening:H14"
+  },
+  {
+    "from": "owner:H06",
+    "relation": "candidate",
+    "to": "awakening:H18"
+  },
+  {
+    "from": "owner:H06",
+    "relation": "candidate",
+    "to": "awakening:H19"
+  },
+  {
+    "from": "owner:H06",
+    "relation": "signature_query",
+    "to": "imprint:enlarge"
+  },
+  {
+    "from": "owner:H07",
+    "relation": "candidate",
+    "to": "awakening:H01"
+  },
+  {
+    "from": "owner:H07",
+    "relation": "candidate",
+    "to": "awakening:H02"
+  },
+  {
+    "from": "owner:H07",
+    "relation": "candidate",
+    "to": "awakening:H03"
+  },
+  {
+    "from": "owner:H07",
+    "relation": "candidate",
+    "to": "awakening:H04"
+  },
+  {
+    "from": "owner:H07",
+    "relation": "candidate",
+    "to": "awakening:H05"
+  },
+  {
+    "from": "owner:H07",
+    "relation": "candidate",
+    "to": "awakening:H07"
+  },
+  {
+    "from": "owner:H07",
+    "relation": "candidate",
+    "to": "awakening:H08"
+  },
+  {
+    "from": "owner:H07",
+    "relation": "candidate",
+    "to": "awakening:H09"
+  },
+  {
+    "from": "owner:H07",
+    "relation": "candidate",
+    "to": "awakening:H10"
+  },
+  {
+    "from": "owner:H07",
+    "relation": "candidate",
+    "to": "awakening:H13"
+  },
+  {
+    "from": "owner:H07",
+    "relation": "candidate",
+    "to": "awakening:H20"
+  },
+  {
+    "from": "owner:H07",
+    "relation": "candidate",
+    "to": "awakening:H21"
+  },
+  {
+    "from": "owner:H07",
+    "relation": "signature_query",
+    "to": "imprint:revival"
+  },
+  {
+    "from": "owner:H08",
+    "relation": "candidate",
+    "to": "awakening:H01"
+  },
+  {
+    "from": "owner:H08",
+    "relation": "candidate",
+    "to": "awakening:H02"
+  },
+  {
+    "from": "owner:H08",
+    "relation": "candidate",
+    "to": "awakening:H03"
+  },
+  {
+    "from": "owner:H08",
+    "relation": "candidate",
+    "to": "awakening:H04"
+  },
+  {
+    "from": "owner:H08",
+    "relation": "candidate",
+    "to": "awakening:H05"
+  },
+  {
+    "from": "owner:H08",
+    "relation": "candidate",
+    "to": "awakening:H07"
+  },
+  {
+    "from": "owner:H08",
+    "relation": "candidate",
+    "to": "awakening:H08"
+  },
+  {
+    "from": "owner:H08",
+    "relation": "candidate",
+    "to": "awakening:H09"
+  },
+  {
+    "from": "owner:H08",
+    "relation": "candidate",
+    "to": "awakening:H10"
+  },
+  {
+    "from": "owner:H08",
+    "relation": "candidate",
+    "to": "awakening:H15"
+  },
+  {
+    "from": "owner:H08",
+    "relation": "candidate",
+    "to": "awakening:H22"
+  },
+  {
+    "from": "owner:H08",
+    "relation": "candidate",
+    "to": "awakening:H23"
+  },
+  {
+    "from": "owner:H08",
+    "relation": "signature_query",
+    "to": "imprint:revival"
+  },
+  {
+    "from": "owner:H09",
+    "relation": "candidate",
+    "to": "awakening:H01"
+  },
+  {
+    "from": "owner:H09",
+    "relation": "candidate",
+    "to": "awakening:H02"
+  },
+  {
+    "from": "owner:H09",
+    "relation": "candidate",
+    "to": "awakening:H03"
+  },
+  {
+    "from": "owner:H09",
+    "relation": "candidate",
+    "to": "awakening:H04"
+  },
+  {
+    "from": "owner:H09",
+    "relation": "candidate",
+    "to": "awakening:H05"
+  },
+  {
+    "from": "owner:H09",
+    "relation": "candidate",
+    "to": "awakening:H07"
+  },
+  {
+    "from": "owner:H09",
+    "relation": "candidate",
+    "to": "awakening:H08"
+  },
+  {
+    "from": "owner:H09",
+    "relation": "candidate",
+    "to": "awakening:H09"
+  },
+  {
+    "from": "owner:H09",
+    "relation": "candidate",
+    "to": "awakening:H10"
+  },
+  {
+    "from": "owner:H09",
+    "relation": "candidate",
+    "to": "awakening:H15"
+  },
+  {
+    "from": "owner:H09",
+    "relation": "candidate",
+    "to": "awakening:H24"
+  },
+  {
+    "from": "owner:H09",
+    "relation": "candidate",
+    "to": "awakening:H25"
+  },
+  {
+    "from": "owner:H09",
+    "relation": "signature_query",
+    "to": "imprint:ruin"
+  },
+  {
+    "from": "owner:H10",
+    "relation": "candidate",
+    "to": "awakening:H01"
+  },
+  {
+    "from": "owner:H10",
+    "relation": "candidate",
+    "to": "awakening:H02"
+  },
+  {
+    "from": "owner:H10",
+    "relation": "candidate",
+    "to": "awakening:H03"
+  },
+  {
+    "from": "owner:H10",
+    "relation": "candidate",
+    "to": "awakening:H04"
+  },
+  {
+    "from": "owner:H10",
+    "relation": "candidate",
+    "to": "awakening:H05"
+  },
+  {
+    "from": "owner:H10",
+    "relation": "candidate",
+    "to": "awakening:H07"
+  },
+  {
+    "from": "owner:H10",
+    "relation": "candidate",
+    "to": "awakening:H08"
+  },
+  {
+    "from": "owner:H10",
+    "relation": "candidate",
+    "to": "awakening:H09"
+  },
+  {
+    "from": "owner:H10",
+    "relation": "candidate",
+    "to": "awakening:H10"
+  },
+  {
+    "from": "owner:H10",
+    "relation": "candidate",
+    "to": "awakening:H13"
+  },
+  {
+    "from": "owner:H10",
+    "relation": "candidate",
+    "to": "awakening:H26"
+  },
+  {
+    "from": "owner:H10",
+    "relation": "candidate",
+    "to": "awakening:H27"
+  },
+  {
+    "from": "owner:H10",
+    "relation": "signature_query",
+    "to": "imprint:ruin"
+  },
+  {
+    "from": "owner:J01",
+    "relation": "candidate",
+    "to": "awakening:J01"
+  },
+  {
+    "from": "owner:J01",
+    "relation": "candidate",
+    "to": "awakening:J02"
+  },
+  {
+    "from": "owner:J01",
+    "relation": "candidate",
+    "to": "awakening:J04"
+  },
+  {
+    "from": "owner:J01",
+    "relation": "candidate",
+    "to": "awakening:J05"
+  },
+  {
+    "from": "owner:J01",
+    "relation": "candidate",
+    "to": "awakening:J06"
+  },
+  {
+    "from": "owner:J01",
+    "relation": "candidate",
+    "to": "awakening:J07"
+  },
+  {
+    "from": "owner:J01",
+    "relation": "candidate",
+    "to": "awakening:J08"
+  },
+  {
+    "from": "owner:J01",
+    "relation": "candidate",
+    "to": "awakening:J09"
+  },
+  {
+    "from": "owner:J01",
+    "relation": "candidate",
+    "to": "awakening:J10"
+  },
+  {
+    "from": "owner:J01",
+    "relation": "candidate",
+    "to": "awakening:J11"
+  },
+  {
+    "from": "owner:J01",
+    "relation": "candidate",
+    "to": "awakening:J12"
+  },
+  {
+    "from": "owner:J02",
+    "relation": "candidate",
+    "to": "awakening:J01"
+  },
+  {
+    "from": "owner:J02",
+    "relation": "candidate",
+    "to": "awakening:J02"
+  },
+  {
+    "from": "owner:J02",
+    "relation": "candidate",
+    "to": "awakening:J04"
+  },
+  {
+    "from": "owner:J02",
+    "relation": "candidate",
+    "to": "awakening:J05"
+  },
+  {
+    "from": "owner:J02",
+    "relation": "candidate",
+    "to": "awakening:J06"
+  },
+  {
+    "from": "owner:J02",
+    "relation": "candidate",
+    "to": "awakening:J07"
+  },
+  {
+    "from": "owner:J02",
+    "relation": "candidate",
+    "to": "awakening:J08"
+  },
+  {
+    "from": "owner:J02",
+    "relation": "candidate",
+    "to": "awakening:J13"
+  },
+  {
+    "from": "owner:J02",
+    "relation": "candidate",
+    "to": "awakening:J14"
+  },
+  {
+    "from": "owner:J02",
+    "relation": "candidate",
+    "to": "awakening:J15"
+  },
+  {
+    "from": "owner:J02",
+    "relation": "candidate",
+    "to": "awakening:J16"
+  },
+  {
+    "from": "owner:M01",
+    "relation": "candidate",
+    "to": "awakening:M01"
+  },
+  {
+    "from": "owner:M01",
+    "relation": "candidate",
+    "to": "awakening:M02"
+  },
+  {
+    "from": "owner:M01",
+    "relation": "candidate",
+    "to": "awakening:M03"
+  },
+  {
+    "from": "owner:M01",
+    "relation": "candidate",
+    "to": "awakening:M04"
+  },
+  {
+    "from": "owner:M01",
+    "relation": "candidate",
+    "to": "awakening:M05"
+  },
+  {
+    "from": "owner:M01",
+    "relation": "candidate",
+    "to": "awakening:M06"
+  },
+  {
+    "from": "owner:M01",
+    "relation": "candidate",
+    "to": "awakening:M08"
+  },
+  {
+    "from": "owner:M01",
+    "relation": "candidate",
+    "to": "awakening:M10"
+  },
+  {
+    "from": "owner:M01",
+    "relation": "candidate",
+    "to": "awakening:M11"
+  },
+  {
+    "from": "owner:M01",
+    "relation": "candidate",
+    "to": "awakening:M12"
+  },
+  {
+    "from": "owner:M01",
+    "relation": "signature_query",
+    "to": "imprint:transfer"
+  },
+  {
+    "from": "owner:M02",
+    "relation": "candidate",
+    "to": "awakening:M01"
+  },
+  {
+    "from": "owner:M02",
+    "relation": "candidate",
+    "to": "awakening:M02"
+  },
+  {
+    "from": "owner:M02",
+    "relation": "candidate",
+    "to": "awakening:M03"
+  },
+  {
+    "from": "owner:M02",
+    "relation": "candidate",
+    "to": "awakening:M04"
+  },
+  {
+    "from": "owner:M02",
+    "relation": "candidate",
+    "to": "awakening:M05"
+  },
+  {
+    "from": "owner:M02",
+    "relation": "candidate",
+    "to": "awakening:M06"
+  },
+  {
+    "from": "owner:M02",
+    "relation": "candidate",
+    "to": "awakening:M13"
+  },
+  {
+    "from": "owner:M02",
+    "relation": "candidate",
+    "to": "awakening:M14"
+  },
+  {
+    "from": "owner:M02",
+    "relation": "candidate",
+    "to": "awakening:M15"
+  },
+  {
+    "from": "owner:M02",
+    "relation": "candidate",
+    "to": "awakening:M16"
+  },
+  {
+    "from": "owner:M02",
+    "relation": "candidate",
+    "to": "awakening:M17"
+  },
+  {
+    "from": "owner:M02",
+    "relation": "candidate",
+    "to": "awakening:M18"
+  },
+  {
+    "from": "owner:M02",
+    "relation": "signature_query",
+    "to": "imprint:transfer"
+  },
+  {
+    "from": "owner:M03",
+    "relation": "candidate",
+    "to": "awakening:M01"
+  },
+  {
+    "from": "owner:M03",
+    "relation": "candidate",
+    "to": "awakening:M02"
+  },
+  {
+    "from": "owner:M03",
+    "relation": "candidate",
+    "to": "awakening:M03"
+  },
+  {
+    "from": "owner:M03",
+    "relation": "candidate",
+    "to": "awakening:M04"
+  },
+  {
+    "from": "owner:M03",
+    "relation": "candidate",
+    "to": "awakening:M05"
+  },
+  {
+    "from": "owner:M03",
+    "relation": "candidate",
+    "to": "awakening:M06"
+  },
+  {
+    "from": "owner:M03",
+    "relation": "candidate",
+    "to": "awakening:M08"
+  },
+  {
+    "from": "owner:M03",
+    "relation": "candidate",
+    "to": "awakening:M10"
+  },
+  {
+    "from": "owner:M03",
+    "relation": "candidate",
+    "to": "awakening:M12"
+  },
+  {
+    "from": "owner:M03",
+    "relation": "signature_query",
+    "to": "imprint:poison"
+  },
+  {
+    "from": "owner:M04",
+    "relation": "candidate",
+    "to": "awakening:M01"
+  },
+  {
+    "from": "owner:M04",
+    "relation": "candidate",
+    "to": "awakening:M02"
+  },
+  {
+    "from": "owner:M04",
+    "relation": "candidate",
+    "to": "awakening:M03"
+  },
+  {
+    "from": "owner:M04",
+    "relation": "candidate",
+    "to": "awakening:M04"
+  },
+  {
+    "from": "owner:M04",
+    "relation": "candidate",
+    "to": "awakening:M05"
+  },
+  {
+    "from": "owner:M04",
+    "relation": "candidate",
+    "to": "awakening:M06"
+  },
+  {
+    "from": "owner:M04",
+    "relation": "candidate",
+    "to": "awakening:M19"
+  },
+  {
+    "from": "owner:M04",
+    "relation": "candidate",
+    "to": "awakening:M20"
+  },
+  {
+    "from": "owner:M04",
+    "relation": "candidate",
+    "to": "awakening:M22"
+  },
+  {
+    "from": "owner:M04",
+    "relation": "candidate",
+    "to": "awakening:M23"
+  },
+  {
+    "from": "owner:M04",
+    "relation": "candidate",
+    "to": "awakening:M24"
+  },
+  {
+    "from": "owner:M04",
+    "relation": "signature_query",
+    "to": "imprint:poison"
+  },
+  {
+    "from": "owner:M05",
+    "relation": "candidate",
+    "to": "awakening:M01"
+  },
+  {
+    "from": "owner:M05",
+    "relation": "candidate",
+    "to": "awakening:M02"
+  },
+  {
+    "from": "owner:M05",
+    "relation": "candidate",
+    "to": "awakening:M03"
+  },
+  {
+    "from": "owner:M05",
+    "relation": "candidate",
+    "to": "awakening:M08"
+  },
+  {
+    "from": "owner:M05",
+    "relation": "candidate",
+    "to": "awakening:M10"
+  },
+  {
+    "from": "owner:M05",
+    "relation": "candidate",
+    "to": "awakening:M12"
+  },
+  {
+    "from": "owner:M05",
+    "relation": "candidate",
+    "to": "awakening:M14"
+  },
+  {
+    "from": "owner:M05",
+    "relation": "candidate",
+    "to": "awakening:M15"
+  },
+  {
+    "from": "owner:M05",
+    "relation": "candidate",
+    "to": "awakening:M17"
+  },
+  {
+    "from": "owner:M05",
+    "relation": "candidate",
+    "to": "awakening:M18"
+  },
+  {
+    "from": "owner:M05",
+    "relation": "candidate",
+    "to": "awakening:M25"
+  },
+  {
+    "from": "owner:M05",
+    "relation": "candidate",
+    "to": "awakening:M26"
+  },
+  {
+    "from": "owner:M05",
+    "relation": "signature_query",
+    "to": "imprint:chill"
+  },
+  {
+    "from": "owner:M06",
+    "relation": "candidate",
+    "to": "awakening:M01"
+  },
+  {
+    "from": "owner:M06",
+    "relation": "candidate",
+    "to": "awakening:M05"
+  },
+  {
+    "from": "owner:M06",
+    "relation": "candidate",
+    "to": "awakening:M08"
+  },
+  {
+    "from": "owner:M06",
+    "relation": "candidate",
+    "to": "awakening:M10"
+  },
+  {
+    "from": "owner:M06",
+    "relation": "candidate",
+    "to": "awakening:M12"
+  },
+  {
+    "from": "owner:M06",
+    "relation": "candidate",
+    "to": "awakening:M19"
+  },
+  {
+    "from": "owner:M06",
+    "relation": "candidate",
+    "to": "awakening:M20"
+  },
+  {
+    "from": "owner:M06",
+    "relation": "candidate",
+    "to": "awakening:M22"
+  },
+  {
+    "from": "owner:M06",
+    "relation": "candidate",
+    "to": "awakening:M23"
+  },
+  {
+    "from": "owner:M06",
+    "relation": "candidate",
+    "to": "awakening:M24"
+  },
+  {
+    "from": "owner:M06",
+    "relation": "candidate",
+    "to": "awakening:M27"
+  },
+  {
+    "from": "owner:M06",
+    "relation": "candidate",
+    "to": "awakening:M28"
+  },
+  {
+    "from": "owner:M06",
+    "relation": "signature_query",
+    "to": "imprint:chill"
+  },
+  {
+    "from": "owner:M07",
+    "relation": "candidate",
+    "to": "awakening:M01"
+  },
+  {
+    "from": "owner:M07",
+    "relation": "candidate",
+    "to": "awakening:M02"
+  },
+  {
+    "from": "owner:M07",
+    "relation": "candidate",
+    "to": "awakening:M03"
+  },
+  {
+    "from": "owner:M07",
+    "relation": "candidate",
+    "to": "awakening:M04"
+  },
+  {
+    "from": "owner:M07",
+    "relation": "candidate",
+    "to": "awakening:M05"
+  },
+  {
+    "from": "owner:M07",
+    "relation": "candidate",
+    "to": "awakening:M06"
+  },
+  {
+    "from": "owner:M07",
+    "relation": "candidate",
+    "to": "awakening:M10"
+  },
+  {
+    "from": "owner:M07",
+    "relation": "candidate",
+    "to": "awakening:M12"
+  },
+  {
+    "from": "owner:M07",
+    "relation": "candidate",
+    "to": "awakening:M16"
+  },
+  {
+    "from": "owner:M07",
+    "relation": "candidate",
+    "to": "awakening:M17"
+  },
+  {
+    "from": "owner:M07",
+    "relation": "candidate",
+    "to": "awakening:M29"
+  },
+  {
+    "from": "owner:M07",
+    "relation": "candidate",
+    "to": "awakening:M30"
+  },
+  {
+    "from": "owner:M07",
+    "relation": "signature_query",
+    "to": "imprint:meteor"
+  },
+  {
+    "from": "owner:M08",
+    "relation": "candidate",
+    "to": "awakening:M01"
+  },
+  {
+    "from": "owner:M08",
+    "relation": "candidate",
+    "to": "awakening:M02"
+  },
+  {
+    "from": "owner:M08",
+    "relation": "candidate",
+    "to": "awakening:M03"
+  },
+  {
+    "from": "owner:M08",
+    "relation": "candidate",
+    "to": "awakening:M04"
+  },
+  {
+    "from": "owner:M08",
+    "relation": "candidate",
+    "to": "awakening:M05"
+  },
+  {
+    "from": "owner:M08",
+    "relation": "candidate",
+    "to": "awakening:M06"
+  },
+  {
+    "from": "owner:M08",
+    "relation": "candidate",
+    "to": "awakening:M10"
+  },
+  {
+    "from": "owner:M08",
+    "relation": "candidate",
+    "to": "awakening:M12"
+  },
+  {
+    "from": "owner:M08",
+    "relation": "candidate",
+    "to": "awakening:M14"
+  },
+  {
+    "from": "owner:M08",
+    "relation": "candidate",
+    "to": "awakening:M17"
+  },
+  {
+    "from": "owner:M08",
+    "relation": "candidate",
+    "to": "awakening:M31"
+  },
+  {
+    "from": "owner:M08",
+    "relation": "candidate",
+    "to": "awakening:M32"
+  },
+  {
+    "from": "owner:M08",
+    "relation": "signature_query",
+    "to": "imprint:meteor"
+  },
+  {
+    "from": "owner:M09",
+    "relation": "candidate",
+    "to": "awakening:M01"
+  },
+  {
+    "from": "owner:M09",
+    "relation": "candidate",
+    "to": "awakening:M02"
+  },
+  {
+    "from": "owner:M09",
+    "relation": "candidate",
+    "to": "awakening:M03"
+  },
+  {
+    "from": "owner:M09",
+    "relation": "candidate",
+    "to": "awakening:M04"
+  },
+  {
+    "from": "owner:M09",
+    "relation": "candidate",
+    "to": "awakening:M05"
+  },
+  {
+    "from": "owner:M09",
+    "relation": "candidate",
+    "to": "awakening:M06"
+  },
+  {
+    "from": "owner:M09",
+    "relation": "candidate",
+    "to": "awakening:M10"
+  },
+  {
+    "from": "owner:M09",
+    "relation": "candidate",
+    "to": "awakening:M12"
+  },
+  {
+    "from": "owner:M09",
+    "relation": "candidate",
+    "to": "awakening:M16"
+  },
+  {
+    "from": "owner:M09",
+    "relation": "candidate",
+    "to": "awakening:M17"
+  },
+  {
+    "from": "owner:M09",
+    "relation": "candidate",
+    "to": "awakening:M33"
+  },
+  {
+    "from": "owner:M09",
+    "relation": "candidate",
+    "to": "awakening:M34"
+  },
+  {
+    "from": "owner:M09",
+    "relation": "signature_query",
+    "to": "imprint:colossus_descent"
+  },
+  {
+    "from": "owner:M10",
+    "relation": "candidate",
+    "to": "awakening:M01"
+  },
+  {
+    "from": "owner:M10",
+    "relation": "candidate",
+    "to": "awakening:M02"
+  },
+  {
+    "from": "owner:M10",
+    "relation": "candidate",
+    "to": "awakening:M03"
+  },
+  {
+    "from": "owner:M10",
+    "relation": "candidate",
+    "to": "awakening:M05"
+  },
+  {
+    "from": "owner:M10",
+    "relation": "candidate",
+    "to": "awakening:M06"
+  },
+  {
+    "from": "owner:M10",
+    "relation": "candidate",
+    "to": "awakening:M19"
+  },
+  {
+    "from": "owner:M10",
+    "relation": "candidate",
+    "to": "awakening:M20"
+  },
+  {
+    "from": "owner:M10",
+    "relation": "candidate",
+    "to": "awakening:M22"
+  },
+  {
+    "from": "owner:M10",
+    "relation": "candidate",
+    "to": "awakening:M23"
+  },
+  {
+    "from": "owner:M10",
+    "relation": "candidate",
+    "to": "awakening:M24"
+  },
+  {
+    "from": "owner:M10",
+    "relation": "candidate",
+    "to": "awakening:M35"
+  },
+  {
+    "from": "owner:M10",
+    "relation": "candidate",
+    "to": "awakening:M36"
+  },
+  {
+    "from": "owner:M10",
+    "relation": "signature_query",
+    "to": "imprint:colossus_descent"
+  },
+  {
+    "from": "owner:S01",
+    "relation": "candidate",
+    "to": "awakening:S01"
+  },
+  {
+    "from": "owner:S01",
+    "relation": "candidate",
+    "to": "awakening:S03"
+  },
+  {
+    "from": "owner:S01",
+    "relation": "candidate",
+    "to": "awakening:S04"
+  },
+  {
+    "from": "owner:S01",
+    "relation": "candidate",
+    "to": "awakening:S05"
+  },
+  {
+    "from": "owner:S01",
+    "relation": "candidate",
+    "to": "awakening:S06"
+  },
+  {
+    "from": "owner:S01",
+    "relation": "candidate",
+    "to": "awakening:S07"
+  },
+  {
+    "from": "owner:S01",
+    "relation": "candidate",
+    "to": "awakening:S08"
+  },
+  {
+    "from": "owner:S01",
+    "relation": "candidate",
+    "to": "awakening:S09"
+  },
+  {
+    "from": "owner:S01",
+    "relation": "candidate",
+    "to": "awakening:S11"
+  },
+  {
+    "from": "owner:S01",
+    "relation": "candidate",
+    "to": "awakening:S12"
+  },
+  {
+    "from": "owner:S01",
+    "relation": "signature_query",
+    "to": "imprint:pierce"
+  },
+  {
+    "from": "owner:S02",
+    "relation": "candidate",
+    "to": "awakening:S01"
+  },
+  {
+    "from": "owner:S02",
+    "relation": "candidate",
+    "to": "awakening:S03"
+  },
+  {
+    "from": "owner:S02",
+    "relation": "candidate",
+    "to": "awakening:S04"
+  },
+  {
+    "from": "owner:S02",
+    "relation": "candidate",
+    "to": "awakening:S06"
+  },
+  {
+    "from": "owner:S02",
+    "relation": "candidate",
+    "to": "awakening:S07"
+  },
+  {
+    "from": "owner:S02",
+    "relation": "candidate",
+    "to": "awakening:S08"
+  },
+  {
+    "from": "owner:S02",
+    "relation": "candidate",
+    "to": "awakening:S09"
+  },
+  {
+    "from": "owner:S02",
+    "relation": "candidate",
+    "to": "awakening:S11"
+  },
+  {
+    "from": "owner:S02",
+    "relation": "candidate",
+    "to": "awakening:S12"
+  },
+  {
+    "from": "owner:S02",
+    "relation": "candidate",
+    "to": "awakening:S14"
+  },
+  {
+    "from": "owner:S02",
+    "relation": "signature_query",
+    "to": "imprint:pierce"
+  },
+  {
+    "from": "owner:S03",
+    "relation": "candidate",
+    "to": "awakening:S01"
+  },
+  {
+    "from": "owner:S03",
+    "relation": "candidate",
+    "to": "awakening:S03"
+  },
+  {
+    "from": "owner:S03",
+    "relation": "candidate",
+    "to": "awakening:S04"
+  },
+  {
+    "from": "owner:S03",
+    "relation": "candidate",
+    "to": "awakening:S06"
+  },
+  {
+    "from": "owner:S03",
+    "relation": "candidate",
+    "to": "awakening:S07"
+  },
+  {
+    "from": "owner:S03",
+    "relation": "candidate",
+    "to": "awakening:S08"
+  },
+  {
+    "from": "owner:S03",
+    "relation": "candidate",
+    "to": "awakening:S09"
+  },
+  {
+    "from": "owner:S03",
+    "relation": "candidate",
+    "to": "awakening:S10"
+  },
+  {
+    "from": "owner:S03",
+    "relation": "candidate",
+    "to": "awakening:S11"
+  },
+  {
+    "from": "owner:S03",
+    "relation": "candidate",
+    "to": "awakening:S12"
+  },
+  {
+    "from": "owner:S03",
+    "relation": "candidate",
+    "to": "awakening:S13"
+  },
+  {
+    "from": "owner:S03",
+    "relation": "signature_query",
+    "to": "imprint:knockback"
+  },
+  {
+    "from": "owner:S04",
+    "relation": "candidate",
+    "to": "awakening:S01"
+  },
+  {
+    "from": "owner:S04",
+    "relation": "candidate",
+    "to": "awakening:S03"
+  },
+  {
+    "from": "owner:S04",
+    "relation": "candidate",
+    "to": "awakening:S04"
+  },
+  {
+    "from": "owner:S04",
+    "relation": "candidate",
+    "to": "awakening:S06"
+  },
+  {
+    "from": "owner:S04",
+    "relation": "candidate",
+    "to": "awakening:S07"
+  },
+  {
+    "from": "owner:S04",
+    "relation": "candidate",
+    "to": "awakening:S08"
+  },
+  {
+    "from": "owner:S04",
+    "relation": "candidate",
+    "to": "awakening:S09"
+  },
+  {
+    "from": "owner:S04",
+    "relation": "candidate",
+    "to": "awakening:S11"
+  },
+  {
+    "from": "owner:S04",
+    "relation": "candidate",
+    "to": "awakening:S12"
+  },
+  {
+    "from": "owner:S04",
+    "relation": "signature_query",
+    "to": "imprint:knockback"
+  },
+  {
+    "from": "owner:S05",
+    "relation": "candidate",
+    "to": "awakening:S01"
+  },
+  {
+    "from": "owner:S05",
+    "relation": "candidate",
+    "to": "awakening:S03"
+  },
+  {
+    "from": "owner:S05",
+    "relation": "candidate",
+    "to": "awakening:S04"
+  },
+  {
+    "from": "owner:S05",
+    "relation": "candidate",
+    "to": "awakening:S06"
+  },
+  {
+    "from": "owner:S05",
+    "relation": "candidate",
+    "to": "awakening:S07"
+  },
+  {
+    "from": "owner:S05",
+    "relation": "candidate",
+    "to": "awakening:S08"
+  },
+  {
+    "from": "owner:S05",
+    "relation": "candidate",
+    "to": "awakening:S09"
+  },
+  {
+    "from": "owner:S05",
+    "relation": "candidate",
+    "to": "awakening:S10"
+  },
+  {
+    "from": "owner:S05",
+    "relation": "candidate",
+    "to": "awakening:S11"
+  },
+  {
+    "from": "owner:S05",
+    "relation": "candidate",
+    "to": "awakening:S13"
+  },
+  {
+    "from": "owner:S05",
+    "relation": "candidate",
+    "to": "awakening:S16"
+  },
+  {
+    "from": "owner:S05",
+    "relation": "candidate",
+    "to": "awakening:S17"
+  },
+  {
+    "from": "owner:S05",
+    "relation": "signature_query",
+    "to": "imprint:fear"
+  },
+  {
+    "from": "owner:S06",
+    "relation": "candidate",
+    "to": "awakening:S01"
+  },
+  {
+    "from": "owner:S06",
+    "relation": "candidate",
+    "to": "awakening:S03"
+  },
+  {
+    "from": "owner:S06",
+    "relation": "candidate",
+    "to": "awakening:S04"
+  },
+  {
+    "from": "owner:S06",
+    "relation": "candidate",
+    "to": "awakening:S06"
+  },
+  {
+    "from": "owner:S06",
+    "relation": "candidate",
+    "to": "awakening:S07"
+  },
+  {
+    "from": "owner:S06",
+    "relation": "candidate",
+    "to": "awakening:S08"
+  },
+  {
+    "from": "owner:S06",
+    "relation": "candidate",
+    "to": "awakening:S09"
+  },
+  {
+    "from": "owner:S06",
+    "relation": "candidate",
+    "to": "awakening:S11"
+  },
+  {
+    "from": "owner:S06",
+    "relation": "candidate",
+    "to": "awakening:S12"
+  },
+  {
+    "from": "owner:S06",
+    "relation": "candidate",
+    "to": "awakening:S15"
+  },
+  {
+    "from": "owner:S06",
+    "relation": "candidate",
+    "to": "awakening:S18"
+  },
+  {
+    "from": "owner:S06",
+    "relation": "candidate",
+    "to": "awakening:S19"
+  },
+  {
+    "from": "owner:S06",
+    "relation": "signature_query",
+    "to": "imprint:fear"
+  },
+  {
+    "from": "owner:S07",
+    "relation": "candidate",
+    "to": "awakening:S01"
+  },
+  {
+    "from": "owner:S07",
+    "relation": "candidate",
+    "to": "awakening:S03"
+  },
+  {
+    "from": "owner:S07",
+    "relation": "candidate",
+    "to": "awakening:S04"
+  },
+  {
+    "from": "owner:S07",
+    "relation": "candidate",
+    "to": "awakening:S06"
+  },
+  {
+    "from": "owner:S07",
+    "relation": "candidate",
+    "to": "awakening:S07"
+  },
+  {
+    "from": "owner:S07",
+    "relation": "candidate",
+    "to": "awakening:S08"
+  },
+  {
+    "from": "owner:S07",
+    "relation": "candidate",
+    "to": "awakening:S09"
+  },
+  {
+    "from": "owner:S07",
+    "relation": "candidate",
+    "to": "awakening:S11"
+  },
+  {
+    "from": "owner:S07",
+    "relation": "candidate",
+    "to": "awakening:S12"
+  },
+  {
+    "from": "owner:S07",
+    "relation": "candidate",
+    "to": "awakening:S14"
+  },
+  {
+    "from": "owner:S07",
+    "relation": "candidate",
+    "to": "awakening:S20"
+  },
+  {
+    "from": "owner:S07",
+    "relation": "candidate",
+    "to": "awakening:S21"
+  },
+  {
+    "from": "owner:S07",
+    "relation": "signature_query",
+    "to": "imprint:soul_split"
+  },
+  {
+    "from": "owner:S08",
+    "relation": "candidate",
+    "to": "awakening:S01"
+  },
+  {
+    "from": "owner:S08",
+    "relation": "candidate",
+    "to": "awakening:S03"
+  },
+  {
+    "from": "owner:S08",
+    "relation": "candidate",
+    "to": "awakening:S04"
+  },
+  {
+    "from": "owner:S08",
+    "relation": "candidate",
+    "to": "awakening:S05"
+  },
+  {
+    "from": "owner:S08",
+    "relation": "candidate",
+    "to": "awakening:S06"
+  },
+  {
+    "from": "owner:S08",
+    "relation": "candidate",
+    "to": "awakening:S07"
+  },
+  {
+    "from": "owner:S08",
+    "relation": "candidate",
+    "to": "awakening:S08"
+  },
+  {
+    "from": "owner:S08",
+    "relation": "candidate",
+    "to": "awakening:S09"
+  },
+  {
+    "from": "owner:S08",
+    "relation": "candidate",
+    "to": "awakening:S11"
+  },
+  {
+    "from": "owner:S08",
+    "relation": "candidate",
+    "to": "awakening:S12"
+  },
+  {
+    "from": "owner:S08",
+    "relation": "candidate",
+    "to": "awakening:S22"
+  },
+  {
+    "from": "owner:S08",
+    "relation": "candidate",
+    "to": "awakening:S23"
+  },
+  {
+    "from": "owner:S08",
+    "relation": "signature_query",
+    "to": "imprint:soul_split"
+  },
+  {
+    "from": "owner:S09",
+    "relation": "candidate",
+    "to": "awakening:S01"
+  },
+  {
+    "from": "owner:S09",
+    "relation": "candidate",
+    "to": "awakening:S03"
+  },
+  {
+    "from": "owner:S09",
+    "relation": "candidate",
+    "to": "awakening:S04"
+  },
+  {
+    "from": "owner:S09",
+    "relation": "candidate",
+    "to": "awakening:S06"
+  },
+  {
+    "from": "owner:S09",
+    "relation": "candidate",
+    "to": "awakening:S07"
+  },
+  {
+    "from": "owner:S09",
+    "relation": "candidate",
+    "to": "awakening:S08"
+  },
+  {
+    "from": "owner:S09",
+    "relation": "candidate",
+    "to": "awakening:S09"
+  },
+  {
+    "from": "owner:S09",
+    "relation": "candidate",
+    "to": "awakening:S10"
+  },
+  {
+    "from": "owner:S09",
+    "relation": "candidate",
+    "to": "awakening:S11"
+  },
+  {
+    "from": "owner:S09",
+    "relation": "candidate",
+    "to": "awakening:S12"
+  },
+  {
+    "from": "owner:S09",
+    "relation": "candidate",
+    "to": "awakening:S24"
+  },
+  {
+    "from": "owner:S09",
+    "relation": "candidate",
+    "to": "awakening:S25"
+  },
+  {
+    "from": "owner:S09",
+    "relation": "signature_query",
+    "to": "imprint:undying_soul"
+  },
+  {
+    "from": "owner:S10",
+    "relation": "candidate",
+    "to": "awakening:S01"
+  },
+  {
+    "from": "owner:S10",
+    "relation": "candidate",
+    "to": "awakening:S03"
+  },
+  {
+    "from": "owner:S10",
+    "relation": "candidate",
+    "to": "awakening:S04"
+  },
+  {
+    "from": "owner:S10",
+    "relation": "candidate",
+    "to": "awakening:S05"
+  },
+  {
+    "from": "owner:S10",
+    "relation": "candidate",
+    "to": "awakening:S06"
+  },
+  {
+    "from": "owner:S10",
+    "relation": "candidate",
+    "to": "awakening:S07"
+  },
+  {
+    "from": "owner:S10",
+    "relation": "candidate",
+    "to": "awakening:S08"
+  },
+  {
+    "from": "owner:S10",
+    "relation": "candidate",
+    "to": "awakening:S09"
+  },
+  {
+    "from": "owner:S10",
+    "relation": "candidate",
+    "to": "awakening:S11"
+  },
+  {
+    "from": "owner:S10",
+    "relation": "candidate",
+    "to": "awakening:S12"
+  },
+  {
+    "from": "owner:S10",
+    "relation": "candidate",
+    "to": "awakening:S26"
+  },
+  {
+    "from": "owner:S10",
+    "relation": "candidate",
+    "to": "awakening:S27"
+  },
+  {
+    "from": "owner:S10",
+    "relation": "signature_query",
+    "to": "imprint:undying_soul"
+  },
+  {
+    "from": "owner:W01",
+    "relation": "candidate",
+    "to": "awakening:W01"
+  },
+  {
+    "from": "owner:W01",
+    "relation": "candidate",
+    "to": "awakening:W02"
+  },
+  {
+    "from": "owner:W01",
+    "relation": "candidate",
+    "to": "awakening:W03"
+  },
+  {
+    "from": "owner:W01",
+    "relation": "candidate",
+    "to": "awakening:W04"
+  },
+  {
+    "from": "owner:W01",
+    "relation": "candidate",
+    "to": "awakening:W05"
+  },
+  {
+    "from": "owner:W01",
+    "relation": "candidate",
+    "to": "awakening:W06"
+  },
+  {
+    "from": "owner:W01",
+    "relation": "candidate",
+    "to": "awakening:W09"
+  },
+  {
+    "from": "owner:W01",
+    "relation": "candidate",
+    "to": "awakening:W10"
+  },
+  {
+    "from": "owner:W01",
+    "relation": "candidate",
+    "to": "awakening:W11"
+  },
+  {
+    "from": "owner:W01",
+    "relation": "candidate",
+    "to": "awakening:W12"
+  },
+  {
+    "from": "owner:W01",
+    "relation": "candidate",
+    "to": "awakening:W13"
+  },
+  {
+    "from": "owner:W01",
+    "relation": "candidate",
+    "to": "awakening:W18"
+  },
+  {
+    "from": "owner:W01",
+    "relation": "signature_query",
+    "to": "imprint:brace"
+  },
+  {
+    "from": "owner:W02",
+    "relation": "candidate",
+    "to": "awakening:W01"
+  },
+  {
+    "from": "owner:W02",
+    "relation": "candidate",
+    "to": "awakening:W02"
+  },
+  {
+    "from": "owner:W02",
+    "relation": "candidate",
+    "to": "awakening:W03"
+  },
+  {
+    "from": "owner:W02",
+    "relation": "candidate",
+    "to": "awakening:W04"
+  },
+  {
+    "from": "owner:W02",
+    "relation": "candidate",
+    "to": "awakening:W05"
+  },
+  {
+    "from": "owner:W02",
+    "relation": "candidate",
+    "to": "awakening:W06"
+  },
+  {
+    "from": "owner:W02",
+    "relation": "candidate",
+    "to": "awakening:W09"
+  },
+  {
+    "from": "owner:W02",
+    "relation": "candidate",
+    "to": "awakening:W10"
+  },
+  {
+    "from": "owner:W02",
+    "relation": "candidate",
+    "to": "awakening:W11"
+  },
+  {
+    "from": "owner:W02",
+    "relation": "candidate",
+    "to": "awakening:W12"
+  },
+  {
+    "from": "owner:W02",
+    "relation": "candidate",
+    "to": "awakening:W14"
+  },
+  {
+    "from": "owner:W02",
+    "relation": "candidate",
+    "to": "awakening:W17"
+  },
+  {
+    "from": "owner:W02",
+    "relation": "signature_query",
+    "to": "imprint:brace"
+  },
+  {
+    "from": "owner:W03",
+    "relation": "candidate",
+    "to": "awakening:W01"
+  },
+  {
+    "from": "owner:W03",
+    "relation": "candidate",
+    "to": "awakening:W02"
+  },
+  {
+    "from": "owner:W03",
+    "relation": "candidate",
+    "to": "awakening:W03"
+  },
+  {
+    "from": "owner:W03",
+    "relation": "candidate",
+    "to": "awakening:W04"
+  },
+  {
+    "from": "owner:W03",
+    "relation": "candidate",
+    "to": "awakening:W05"
+  },
+  {
+    "from": "owner:W03",
+    "relation": "candidate",
+    "to": "awakening:W06"
+  },
+  {
+    "from": "owner:W03",
+    "relation": "candidate",
+    "to": "awakening:W09"
+  },
+  {
+    "from": "owner:W03",
+    "relation": "candidate",
+    "to": "awakening:W10"
+  },
+  {
+    "from": "owner:W03",
+    "relation": "candidate",
+    "to": "awakening:W11"
+  },
+  {
+    "from": "owner:W03",
+    "relation": "candidate",
+    "to": "awakening:W12"
+  },
+  {
+    "from": "owner:W03",
+    "relation": "candidate",
+    "to": "awakening:W13"
+  },
+  {
+    "from": "owner:W03",
+    "relation": "candidate",
+    "to": "awakening:W14"
+  },
+  {
+    "from": "owner:W03",
+    "relation": "candidate",
+    "to": "awakening:W17"
+  },
+  {
+    "from": "owner:W03",
+    "relation": "candidate",
+    "to": "awakening:W18"
+  },
+  {
+    "from": "owner:W03",
+    "relation": "signature_query",
+    "to": "imprint:bash"
+  },
+  {
+    "from": "owner:W04",
+    "relation": "candidate",
+    "to": "awakening:W01"
+  },
+  {
+    "from": "owner:W04",
+    "relation": "candidate",
+    "to": "awakening:W02"
+  },
+  {
+    "from": "owner:W04",
+    "relation": "candidate",
+    "to": "awakening:W03"
+  },
+  {
+    "from": "owner:W04",
+    "relation": "candidate",
+    "to": "awakening:W04"
+  },
+  {
+    "from": "owner:W04",
+    "relation": "candidate",
+    "to": "awakening:W05"
+  },
+  {
+    "from": "owner:W04",
+    "relation": "candidate",
+    "to": "awakening:W06"
+  },
+  {
+    "from": "owner:W04",
+    "relation": "candidate",
+    "to": "awakening:W09"
+  },
+  {
+    "from": "owner:W04",
+    "relation": "candidate",
+    "to": "awakening:W10"
+  },
+  {
+    "from": "owner:W04",
+    "relation": "candidate",
+    "to": "awakening:W11"
+  },
+  {
+    "from": "owner:W04",
+    "relation": "candidate",
+    "to": "awakening:W12"
+  },
+  {
+    "from": "owner:W04",
+    "relation": "candidate",
+    "to": "awakening:W14"
+  },
+  {
+    "from": "owner:W04",
+    "relation": "candidate",
+    "to": "awakening:W17"
+  },
+  {
+    "from": "owner:W04",
+    "relation": "signature_query",
+    "to": "imprint:bash"
+  },
+  {
+    "from": "owner:W05",
+    "relation": "candidate",
+    "to": "awakening:W01"
+  },
+  {
+    "from": "owner:W05",
+    "relation": "candidate",
+    "to": "awakening:W02"
+  },
+  {
+    "from": "owner:W05",
+    "relation": "candidate",
+    "to": "awakening:W03"
+  },
+  {
+    "from": "owner:W05",
+    "relation": "candidate",
+    "to": "awakening:W05"
+  },
+  {
+    "from": "owner:W05",
+    "relation": "candidate",
+    "to": "awakening:W06"
+  },
+  {
+    "from": "owner:W05",
+    "relation": "candidate",
+    "to": "awakening:W09"
+  },
+  {
+    "from": "owner:W05",
+    "relation": "candidate",
+    "to": "awakening:W10"
+  },
+  {
+    "from": "owner:W05",
+    "relation": "candidate",
+    "to": "awakening:W11"
+  },
+  {
+    "from": "owner:W05",
+    "relation": "candidate",
+    "to": "awakening:W13"
+  },
+  {
+    "from": "owner:W05",
+    "relation": "candidate",
+    "to": "awakening:W18"
+  },
+  {
+    "from": "owner:W05",
+    "relation": "candidate",
+    "to": "awakening:W19"
+  },
+  {
+    "from": "owner:W05",
+    "relation": "candidate",
+    "to": "awakening:W20"
+  },
+  {
+    "from": "owner:W05",
+    "relation": "signature_query",
+    "to": "imprint:self_destruct"
+  },
+  {
+    "from": "owner:W06",
+    "relation": "candidate",
+    "to": "awakening:W01"
+  },
+  {
+    "from": "owner:W06",
+    "relation": "candidate",
+    "to": "awakening:W02"
+  },
+  {
+    "from": "owner:W06",
+    "relation": "candidate",
+    "to": "awakening:W04"
+  },
+  {
+    "from": "owner:W06",
+    "relation": "candidate",
+    "to": "awakening:W09"
+  },
+  {
+    "from": "owner:W06",
+    "relation": "candidate",
+    "to": "awakening:W10"
+  },
+  {
+    "from": "owner:W06",
+    "relation": "candidate",
+    "to": "awakening:W11"
+  },
+  {
+    "from": "owner:W06",
+    "relation": "candidate",
+    "to": "awakening:W12"
+  },
+  {
+    "from": "owner:W06",
+    "relation": "candidate",
+    "to": "awakening:W14"
+  },
+  {
+    "from": "owner:W06",
+    "relation": "candidate",
+    "to": "awakening:W16"
+  },
+  {
+    "from": "owner:W06",
+    "relation": "candidate",
+    "to": "awakening:W17"
+  },
+  {
+    "from": "owner:W06",
+    "relation": "candidate",
+    "to": "awakening:W21"
+  },
+  {
+    "from": "owner:W06",
+    "relation": "candidate",
+    "to": "awakening:W22"
+  },
+  {
+    "from": "owner:W06",
+    "relation": "signature_query",
+    "to": "imprint:self_destruct"
+  },
+  {
+    "from": "owner:W07",
+    "relation": "candidate",
+    "to": "awakening:W01"
+  },
+  {
+    "from": "owner:W07",
+    "relation": "candidate",
+    "to": "awakening:W02"
+  },
+  {
+    "from": "owner:W07",
+    "relation": "candidate",
+    "to": "awakening:W03"
+  },
+  {
+    "from": "owner:W07",
+    "relation": "candidate",
+    "to": "awakening:W04"
+  },
+  {
+    "from": "owner:W07",
+    "relation": "candidate",
+    "to": "awakening:W05"
+  },
+  {
+    "from": "owner:W07",
+    "relation": "candidate",
+    "to": "awakening:W06"
+  },
+  {
+    "from": "owner:W07",
+    "relation": "candidate",
+    "to": "awakening:W09"
+  },
+  {
+    "from": "owner:W07",
+    "relation": "candidate",
+    "to": "awakening:W10"
+  },
+  {
+    "from": "owner:W07",
+    "relation": "candidate",
+    "to": "awakening:W11"
+  },
+  {
+    "from": "owner:W07",
+    "relation": "candidate",
+    "to": "awakening:W12"
+  },
+  {
+    "from": "owner:W07",
+    "relation": "candidate",
+    "to": "awakening:W23"
+  },
+  {
+    "from": "owner:W07",
+    "relation": "candidate",
+    "to": "awakening:W24"
+  },
+  {
+    "from": "owner:W07",
+    "relation": "signature_query",
+    "to": "imprint:earthquake"
+  },
+  {
+    "from": "owner:W08",
+    "relation": "candidate",
+    "to": "awakening:W01"
+  },
+  {
+    "from": "owner:W08",
+    "relation": "candidate",
+    "to": "awakening:W02"
+  },
+  {
+    "from": "owner:W08",
+    "relation": "candidate",
+    "to": "awakening:W04"
+  },
+  {
+    "from": "owner:W08",
+    "relation": "candidate",
+    "to": "awakening:W05"
+  },
+  {
+    "from": "owner:W08",
+    "relation": "candidate",
+    "to": "awakening:W09"
+  },
+  {
+    "from": "owner:W08",
+    "relation": "candidate",
+    "to": "awakening:W10"
+  },
+  {
+    "from": "owner:W08",
+    "relation": "candidate",
+    "to": "awakening:W11"
+  },
+  {
+    "from": "owner:W08",
+    "relation": "candidate",
+    "to": "awakening:W12"
+  },
+  {
+    "from": "owner:W08",
+    "relation": "candidate",
+    "to": "awakening:W14"
+  },
+  {
+    "from": "owner:W08",
+    "relation": "candidate",
+    "to": "awakening:W15"
+  },
+  {
+    "from": "owner:W08",
+    "relation": "candidate",
+    "to": "awakening:W25"
+  },
+  {
+    "from": "owner:W08",
+    "relation": "candidate",
+    "to": "awakening:W26"
+  },
+  {
+    "from": "owner:W08",
+    "relation": "signature_query",
+    "to": "imprint:earthquake"
+  },
+  {
+    "from": "owner:W09",
+    "relation": "candidate",
+    "to": "awakening:W01"
+  },
+  {
+    "from": "owner:W09",
+    "relation": "candidate",
+    "to": "awakening:W02"
+  },
+  {
+    "from": "owner:W09",
+    "relation": "candidate",
+    "to": "awakening:W03"
+  },
+  {
+    "from": "owner:W09",
+    "relation": "candidate",
+    "to": "awakening:W04"
+  },
+  {
+    "from": "owner:W09",
+    "relation": "candidate",
+    "to": "awakening:W05"
+  },
+  {
+    "from": "owner:W09",
+    "relation": "candidate",
+    "to": "awakening:W06"
+  },
+  {
+    "from": "owner:W09",
+    "relation": "candidate",
+    "to": "awakening:W09"
+  },
+  {
+    "from": "owner:W09",
+    "relation": "candidate",
+    "to": "awakening:W10"
+  },
+  {
+    "from": "owner:W09",
+    "relation": "candidate",
+    "to": "awakening:W11"
+  },
+  {
+    "from": "owner:W09",
+    "relation": "candidate",
+    "to": "awakening:W12"
+  },
+  {
+    "from": "owner:W09",
+    "relation": "candidate",
+    "to": "awakening:W27"
+  },
+  {
+    "from": "owner:W09",
+    "relation": "candidate",
+    "to": "awakening:W28"
+  },
+  {
+    "from": "owner:W09",
+    "relation": "signature_query",
+    "to": "imprint:majesty"
+  },
+  {
+    "from": "owner:W10",
+    "relation": "candidate",
+    "to": "awakening:W01"
+  },
+  {
+    "from": "owner:W10",
+    "relation": "candidate",
+    "to": "awakening:W02"
+  },
+  {
+    "from": "owner:W10",
+    "relation": "candidate",
+    "to": "awakening:W03"
+  },
+  {
+    "from": "owner:W10",
+    "relation": "candidate",
+    "to": "awakening:W05"
+  },
+  {
+    "from": "owner:W10",
+    "relation": "candidate",
+    "to": "awakening:W06"
+  },
+  {
+    "from": "owner:W10",
+    "relation": "candidate",
+    "to": "awakening:W09"
+  },
+  {
+    "from": "owner:W10",
+    "relation": "candidate",
+    "to": "awakening:W10"
+  },
+  {
+    "from": "owner:W10",
+    "relation": "candidate",
+    "to": "awakening:W11"
+  },
+  {
+    "from": "owner:W10",
+    "relation": "candidate",
+    "to": "awakening:W12"
+  },
+  {
+    "from": "owner:W10",
+    "relation": "candidate",
+    "to": "awakening:W18"
+  },
+  {
+    "from": "owner:W10",
+    "relation": "candidate",
+    "to": "awakening:W29"
+  },
+  {
+    "from": "owner:W10",
+    "relation": "candidate",
+    "to": "awakening:W30"
+  },
+  {
+    "from": "owner:W10",
+    "relation": "signature_query",
+    "to": "imprint:majesty"
+  },
+  {
+    "from": "symbol:A/advanced",
+    "relation": "signature",
+    "to": "imprint:blind"
+  },
+  {
+    "from": "symbol:A/legendary",
+    "relation": "signature",
+    "to": "imprint:skyward_strike"
+  },
+  {
+    "from": "symbol:A/normal",
+    "relation": "signature",
+    "to": "imprint:volley"
+  },
+  {
+    "from": "symbol:A/prism",
+    "relation": "signature",
+    "to": "imprint:timeless"
+  },
+  {
+    "from": "symbol:A/rare",
+    "relation": "signature",
+    "to": "imprint:chain"
+  },
+  {
+    "from": "symbol:D/advanced",
+    "relation": "signature",
+    "to": "imprint:lifesteal"
+  },
+  {
+    "from": "symbol:D/legendary",
+    "relation": "signature",
+    "to": "imprint:shadow_clone"
+  },
+  {
+    "from": "symbol:D/normal",
+    "relation": "signature",
+    "to": "imprint:relentless"
+  },
+  {
+    "from": "symbol:D/prism",
+    "relation": "signature",
+    "to": "imprint:overlord"
+  },
+  {
+    "from": "symbol:D/rare",
+    "relation": "signature",
+    "to": "imprint:execute"
+  },
+  {
+    "from": "symbol:H/advanced",
+    "relation": "signature",
+    "to": "imprint:block"
+  },
+  {
+    "from": "symbol:H/legendary",
+    "relation": "signature",
+    "to": "imprint:revival"
+  },
+  {
+    "from": "symbol:H/normal",
+    "relation": "signature",
+    "to": "imprint:overdrive"
+  },
+  {
+    "from": "symbol:H/prism",
+    "relation": "signature",
+    "to": "imprint:ruin"
+  },
+  {
+    "from": "symbol:H/rare",
+    "relation": "signature",
+    "to": "imprint:enlarge"
+  },
+  {
+    "from": "symbol:Joker/special",
+    "relation": "signature",
+    "to": "imprint:shrink"
+  },
+  {
+    "from": "symbol:M/advanced",
+    "relation": "signature",
+    "to": "imprint:poison"
+  },
+  {
+    "from": "symbol:M/legendary",
+    "relation": "signature",
+    "to": "imprint:meteor"
+  },
+  {
+    "from": "symbol:M/normal",
+    "relation": "signature",
+    "to": "imprint:transfer"
+  },
+  {
+    "from": "symbol:M/prism",
+    "relation": "signature",
+    "to": "imprint:colossus_descent"
+  },
+  {
+    "from": "symbol:M/rare",
+    "relation": "signature",
+    "to": "imprint:chill"
+  },
+  {
+    "from": "symbol:S/advanced",
+    "relation": "signature",
+    "to": "imprint:knockback"
+  },
+  {
+    "from": "symbol:S/legendary",
+    "relation": "signature",
+    "to": "imprint:soul_split"
+  },
+  {
+    "from": "symbol:S/normal",
+    "relation": "signature",
+    "to": "imprint:pierce"
+  },
+  {
+    "from": "symbol:S/prism",
+    "relation": "signature",
+    "to": "imprint:undying_soul"
+  },
+  {
+    "from": "symbol:S/rare",
+    "relation": "signature",
+    "to": "imprint:fear"
+  },
+  {
+    "from": "symbol:W/advanced",
+    "relation": "signature",
+    "to": "imprint:bash"
+  },
+  {
+    "from": "symbol:W/legendary",
+    "relation": "signature",
+    "to": "imprint:earthquake"
+  },
+  {
+    "from": "symbol:W/normal",
+    "relation": "signature",
+    "to": "imprint:brace"
+  },
+  {
+    "from": "symbol:W/prism",
+    "relation": "signature",
+    "to": "imprint:majesty"
+  },
+  {
+    "from": "symbol:W/rare",
+    "relation": "signature",
+    "to": "imprint:self_destruct"
+  },
+  {
+    "from": "trait:11",
+    "relation": "unlock",
+    "to": "node:unlock_trait_11"
+  },
+  {
+    "from": "trait:23",
+    "relation": "unlock",
+    "to": "node:unlock_trait_23"
+  },
+  {
+    "from": "trait:25",
+    "relation": "unlock",
+    "to": "node:unlock_trait_25"
+  },
+  {
+    "from": "trait:26",
+    "relation": "unlock",
+    "to": "node:unlock_trait_26"
+  },
+  {
+    "from": "trait:28",
+    "relation": "unlock",
+    "to": "node:unlock_trait_28"
+  },
+  {
+    "from": "trait:29",
+    "relation": "unlock",
+    "to": "node:unlock_trait_29"
+  },
+  {
+    "from": "trait:32",
+    "relation": "unlock",
+    "to": "node:unlock_trait_32"
+  }
+]

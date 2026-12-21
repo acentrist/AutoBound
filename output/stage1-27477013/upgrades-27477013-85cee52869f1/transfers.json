@@ -1,0 +1,42 @@
+[
+  {
+    "after_wave": 1197,
+    "choices": [
+      "A04"
+    ],
+    "level": 4,
+    "receiver_level": 30,
+    "signature": "overlord",
+    "symbol": "D"
+  },
+  {
+    "after_wave": 1197,
+    "choices": [
+      "A04"
+    ],
+    "level": 2,
+    "receiver_level": 31,
+    "signature": "majesty",
+    "symbol": "W"
+  },
+  {
+    "after_wave": 1198,
+    "choices": [
+      "A04"
+    ],
+    "level": 5,
+    "receiver_level": 32,
+    "signature": "overlord",
+    "symbol": "D"
+  },
+  {
+    "after_wave": 1198,
+    "choices": [
+      "A04"
+    ],
+    "level": 3,
+    "receiver_level": 33,
+    "signature": "majesty",
+    "symbol": "W"
+  }
+]

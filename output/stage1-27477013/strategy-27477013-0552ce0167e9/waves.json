@@ -1,0 +1,853 @@
+{
+  "lean": [
+    {
+      "active_slots": 8,
+      "ally_deaths": 9,
+      "boss": [],
+      "checks": 20,
+      "clipped_per_observed_hp": 2.5639597512405362e-09,
+      "clipped_share": 0.0,
+      "door": null,
+      "enemies": 5,
+      "entry": 7,
+      "execute": 0,
+      "exposed_ticks": 1796,
+      "first_roster_gain": null,
+      "hits": 9,
+      "hosts": [
+        "shadow",
+        "deep"
+      ],
+      "hp": 2,
+      "hurt_by_role": {
+        "team": {
+          "count": 9,
+          "first": 656,
+          "last": 1684
+        }
+      },
+      "incoming": [],
+      "jump": true,
+      "misses": 2,
+      "never_controlled": 0,
+      "new": [],
+      "outcome": "lost",
+      "outgoing": [],
+      "peak_stun_seconds": 7.810000000000016,
+      "prior": 0,
+      "seconds": 32.25249999999964,
+      "shadow_attack_in": 0,
+      "shadow_attack_out": 0,
+      "shadow_raw": 0,
+      "shadow_share": 0.0,
+      "source": 27,
+      "ticks": 1877,
+      "time_stop": 0.0,
+      "total_raw": 25485,
+      "unblinded": 1,
+      "wave": 581
+    }
+  ],
+  "route": [
+    {
+      "active_slots": 8,
+      "ally_deaths": 0,
+      "boss": [],
+      "checks": 2,
+      "clipped_per_observed_hp": 0.9874716975368524,
+      "clipped_share": 0.0,
+      "door": null,
+      "enemies": 5,
+      "entry": 7,
+      "execute": 2,
+      "exposed_ticks": 0,
+      "first_roster_gain": 235.41000000009362,
+      "hits": 0,
+      "hosts": [
+        "shadow",
+        "deep"
+      ],
+      "hp": 7,
+      "hurt_by_role": {},
+      "incoming": [],
+      "jump": true,
+      "misses": 0,
+      "never_controlled": 0,
+      "new": [
+        "147",
+        "148",
+        "149"
+      ],
+      "outcome": "won",
+      "outgoing": [
+        "147",
+        "148",
+        "149"
+      ],
+      "peak_stun_seconds": 395.5191666666766,
+      "prior": 0,
+      "seconds": 394.9149999999855,
+      "shadow_attack_in": 0,
+      "shadow_attack_out": 4725833,
+      "shadow_raw": 0,
+      "shadow_share": 0.0,
+      "source": 27,
+      "ticks": 24942,
+      "time_stop": 0.6230053724641168,
+      "total_raw": 7563942610781,
+      "unblinded": 0,
+      "wave": 581
+    },
+    {
+      "active_slots": 8,
+      "ally_deaths": 0,
+      "boss": [],
+      "checks": 2,
+      "clipped_per_observed_hp": 0.9297042613949047,
+      "clipped_share": 0.31840199331726887,
+      "door": null,
+      "enemies": 4,
+      "entry": 7,
+      "execute": 1,
+      "exposed_ticks": 0,
+      "first_roster_gain": 309.0825000000636,
+      "hits": 0,
+      "hosts": [
+        "royal",
+        "deep"
+      ],
+      "hp": 7,
+      "hurt_by_role": {},
+      "incoming": [
+        "147",
+        "148",
+        "149"
+      ],
+      "jump": true,
+      "misses": 0,
+      "never_controlled": 0,
+      "new": [
+        "150",
+        "151",
+        "152",
+        "153"
+      ],
+      "outcome": "won",
+      "outgoing": [
+        "150",
+        "151",
+        "152",
+        "153"
+      ],
+      "peak_stun_seconds": 258.8924999999509,
+      "prior": 581,
+      "seconds": 391.01999999998907,
+      "shadow_attack_in": 4725833,
+      "shadow_attack_out": 447081792,
+      "shadow_raw": 7668770036126472,
+      "shadow_share": 0.11021014585049634,
+      "source": 27,
+      "ticks": 24696,
+      "time_stop": 0.6138645934564302,
+      "total_raw": 69583158401127688,
+      "unblinded": 0,
+      "wave": 811
+    },
+    {
+      "active_slots": 8,
+      "ally_deaths": 0,
+      "boss": [],
+      "checks": 6,
+      "clipped_per_observed_hp": 0.9986915969432602,
+      "clipped_share": 0.8685642880149254,
+      "door": null,
+      "enemies": 6,
+      "entry": 7,
+      "execute": 1,
+      "exposed_ticks": 114,
+      "first_roster_gain": null,
+      "hits": 0,
+      "hosts": [
+        "blood",
+        "frost"
+      ],
+      "hp": 7,
+      "hurt_by_role": {},
+      "incoming": [
+        "150",
+        "151",
+        "152",
+        "153"
+      ],
+      "jump": true,
+      "misses": 0,
+      "never_controlled": 0,
+      "new": [
+        "154",
+        "155"
+      ],
+      "outcome": "won",
+      "outgoing": [
+        "152",
+        "153",
+        "154",
+        "155"
+      ],
+      "peak_stun_seconds": 253.88833333326528,
+      "prior": 811,
+      "seconds": 399.30083333331487,
+      "shadow_attack_in": 447081792,
+      "shadow_attack_out": 1806201268.44,
+      "shadow_raw": 1.4210231057928893e+18,
+      "shadow_share": 0.8763822106659818,
+      "source": 25,
+      "ticks": 25219,
+      "time_stop": 0.616162417225108,
+      "total_raw": 1.621465028041844e+18,
+      "unblinded": 0,
+      "wave": 935
+    },
+    {
+      "active_slots": 8,
+      "ally_deaths": 0,
+      "boss": [],
+      "checks": 8,
+      "clipped_per_observed_hp": 0.9168024807424052,
+      "clipped_share": 0.601838331057535,
+      "door": null,
+      "enemies": 5,
+      "entry": 7,
+      "execute": 1,
+      "exposed_ticks": 0,
+      "first_roster_gain": null,
+      "hits": 0,
+      "hosts": [
+        "sand",
+        "deep"
+      ],
+      "hp": 7,
+      "hurt_by_role": {},
+      "incoming": [
+        "152",
+        "153",
+        "154",
+        "155"
+      ],
+      "jump": true,
+      "misses": 2,
+      "never_controlled": 0,
+      "new": [
+        "156",
+        "157",
+        "158",
+        "159"
+      ],
+      "outcome": "won",
+      "outgoing": [
+        "156",
+        "157",
+        "158",
+        "159"
+      ],
+      "peak_stun_seconds": 265.9924999999489,
+      "prior": 935,
+      "seconds": 401.3116666666464,
+      "shadow_attack_in": 1806201268.44,
+      "shadow_attack_out": 12977160409,
+      "shadow_raw": 8.782226515445344e+18,
+      "shadow_share": 0.5734795348209901,
+      "source": 29,
+      "ticks": 25346,
+      "time_stop": 0.6280280912175491,
+      "total_raw": 1.5313931853185815e+19,
+      "unblinded": 0,
+      "wave": 991
+    },
+    {
+      "active_slots": 8,
+      "ally_deaths": 0,
+      "boss": [],
+      "checks": 4,
+      "clipped_per_observed_hp": 0.9898805209849563,
+      "clipped_share": 0.9989258556416559,
+      "door": null,
+      "enemies": 5,
+      "entry": 7,
+      "execute": 1,
+      "exposed_ticks": 0,
+      "first_roster_gain": null,
+      "hits": 0,
+      "hosts": [
+        "sand",
+        "deep"
+      ],
+      "hp": 7,
+      "hurt_by_role": {},
+      "incoming": [
+        "156",
+        "157",
+        "158",
+        "159"
+      ],
+      "jump": false,
+      "misses": 0,
+      "never_controlled": 0,
+      "new": [
+        "160"
+      ],
+      "outcome": "won",
+      "outgoing": [
+        "157",
+        "158",
+        "159",
+        "160"
+      ],
+      "peak_stun_seconds": 278.8449999999536,
+      "prior": 991,
+      "seconds": 368.6316666666761,
+      "shadow_attack_in": 12977160409,
+      "shadow_attack_out": 14665002336,
+      "shadow_raw": 5.500511519295567e+18,
+      "shadow_share": 0.9989761327984394,
+      "source": 21,
+      "ticks": 23282,
+      "time_stop": 0.6185894682587406,
+      "total_raw": 5.506149084750345e+18,
+      "unblinded": 0,
+      "wave": 992
+    },
+    {
+      "active_slots": 8,
+      "ally_deaths": 0,
+      "boss": [],
+      "checks": 4,
+      "clipped_per_observed_hp": 0.8864663874708899,
+      "clipped_share": 0.9619303806614928,
+      "door": null,
+      "enemies": 6,
+      "entry": 7,
+      "execute": 3,
+      "exposed_ticks": 0,
+      "first_roster_gain": null,
+      "hits": 0,
+      "hosts": [
+        "sand",
+        "deep"
+      ],
+      "hp": 7,
+      "hurt_by_role": {},
+      "incoming": [
+        "157",
+        "158",
+        "159",
+        "160"
+      ],
+      "jump": false,
+      "misses": 0,
+      "never_controlled": 0,
+      "new": [
+        "161",
+        "162"
+      ],
+      "outcome": "won",
+      "outgoing": [
+        "157",
+        "159",
+        "161",
+        "162"
+      ],
+      "peak_stun_seconds": 249.50583333327978,
+      "prior": 992,
+      "seconds": 366.193333333345,
+      "shadow_attack_in": 14665002336,
+      "shadow_attack_out": 14864458042,
+      "shadow_raw": 7.686963495508047e+18,
+      "shadow_share": 0.9655377928715193,
+      "source": 23,
+      "ticks": 23128,
+      "time_stop": 0.6554825319958492,
+      "total_raw": 7.961328445411689e+18,
+      "unblinded": 0,
+      "wave": 993
+    },
+    {
+      "active_slots": 8,
+      "ally_deaths": 0,
+      "boss": [],
+      "checks": 11,
+      "clipped_per_observed_hp": 1.0000000000000038,
+      "clipped_share": 0.9797923341329831,
+      "door": null,
+      "enemies": 5,
+      "entry": 7,
+      "execute": 0,
+      "exposed_ticks": 0,
+      "first_roster_gain": null,
+      "hits": 0,
+      "hosts": [
+        "sand",
+        "deep"
+      ],
+      "hp": 7,
+      "hurt_by_role": {},
+      "incoming": [
+        "157",
+        "159",
+        "161",
+        "162"
+      ],
+      "jump": false,
+      "misses": 0,
+      "never_controlled": 0,
+      "new": [],
+      "outcome": "won",
+      "outgoing": [
+        "157",
+        "159",
+        "161",
+        "162"
+      ],
+      "peak_stun_seconds": 245.68583333327254,
+      "prior": 993,
+      "seconds": 376.20000000000255,
+      "shadow_attack_in": 14864458042,
+      "shadow_attack_out": 14864458042,
+      "shadow_raw": 1.6343489715327971e+19,
+      "shadow_share": 0.9817585668765426,
+      "source": 28,
+      "ticks": 23760,
+      "time_stop": 0.6061447811447811,
+      "total_raw": 1.6647157729750868e+19,
+      "unblinded": 0,
+      "wave": 994
+    },
+    {
+      "active_slots": 8,
+      "ally_deaths": 0,
+      "boss": [],
+      "checks": 13,
+      "clipped_per_observed_hp": 0.9172533338775816,
+      "clipped_share": 0.9035599213760653,
+      "door": null,
+      "enemies": 6,
+      "entry": 7,
+      "execute": 2,
+      "exposed_ticks": 0,
+      "first_roster_gain": null,
+      "hits": 1,
+      "hosts": [
+        "sand",
+        "deep"
+      ],
+      "hp": 7,
+      "hurt_by_role": {
+        "shadow": {
+          "count": 1,
+          "first": 322,
+          "last": 322
+        }
+      },
+      "incoming": [
+        "157",
+        "159",
+        "161",
+        "162"
+      ],
+      "jump": false,
+      "misses": 1,
+      "never_controlled": 0,
+      "new": [
+        "163",
+        "164"
+      ],
+      "outcome": "won",
+      "outgoing": [
+        "157",
+        "159",
+        "163",
+        "164"
+      ],
+      "peak_stun_seconds": 236.26583333328534,
+      "prior": 994,
+      "seconds": 358.98916666668487,
+      "shadow_attack_in": 14864458042,
+      "shadow_attack_out": 15139242034,
+      "shadow_raw": 8.150595218236256e+18,
+      "shadow_share": 0.9046499673058046,
+      "source": 25,
+      "ticks": 22673,
+      "time_stop": 0.6184889516164601,
+      "total_raw": 9.009667288785805e+18,
+      "unblinded": 0,
+      "wave": 995
+    },
+    {
+      "active_slots": 8,
+      "ally_deaths": 0,
+      "boss": [],
+      "checks": 16,
+      "clipped_per_observed_hp": 0.9235231939051337,
+      "clipped_share": 0.9999712631153924,
+      "door": null,
+      "enemies": 7,
+      "entry": 7,
+      "execute": 2,
+      "exposed_ticks": 0,
+      "first_roster_gain": null,
+      "hits": 0,
+      "hosts": [
+        "sand",
+        "deep"
+      ],
+      "hp": 7,
+      "hurt_by_role": {},
+      "incoming": [
+        "157",
+        "159",
+        "163",
+        "164"
+      ],
+      "jump": false,
+      "misses": 0,
+      "never_controlled": 0,
+      "new": [
+        "165"
+      ],
+      "outcome": "won",
+      "outgoing": [
+        "159",
+        "163",
+        "164",
+        "165"
+      ],
+      "peak_stun_seconds": 260.9624999999413,
+      "prior": 995,
+      "seconds": 365.5283333333456,
+      "shadow_attack_in": 15139242034,
+      "shadow_attack_out": 15479766627,
+      "shadow_raw": 8.327308101576693e+18,
+      "shadow_share": 0.9999736923225692,
+      "source": 26,
+      "ticks": 23086,
+      "time_stop": 0.5910075370354327,
+      "total_raw": 8.327527179475527e+18,
+      "unblinded": 0,
+      "wave": 996
+    },
+    {
+      "active_slots": 8,
+      "ally_deaths": 0,
+      "boss": [],
+      "checks": 5,
+      "clipped_per_observed_hp": 0.9298126480271891,
+      "clipped_share": 0.99011046456885,
+      "door": null,
+      "enemies": 6,
+      "entry": 7,
+      "execute": 1,
+      "exposed_ticks": 0,
+      "first_roster_gain": null,
+      "hits": 0,
+      "hosts": [
+        "sand",
+        "deep"
+      ],
+      "hp": 7,
+      "hurt_by_role": {},
+      "incoming": [
+        "159",
+        "163",
+        "164",
+        "165"
+      ],
+      "jump": false,
+      "misses": 0,
+      "never_controlled": 0,
+      "new": [
+        "166"
+      ],
+      "outcome": "won",
+      "outgoing": [
+        "159",
+        "164",
+        "165",
+        "166"
+      ],
+      "peak_stun_seconds": 245.5416666666058,
+      "prior": 996,
+      "seconds": 365.6866666666788,
+      "shadow_attack_in": 15479766627,
+      "shadow_attack_out": 15622149248,
+      "shadow_raw": 6.622142419525839e+18,
+      "shadow_share": 0.9901415746691835,
+      "source": 22,
+      "ticks": 23096,
+      "time_stop": 0.6235711811569102,
+      "total_raw": 6.688076320538671e+18,
+      "unblinded": 0,
+      "wave": 997
+    },
+    {
+      "active_slots": 8,
+      "ally_deaths": 0,
+      "boss": [],
+      "checks": 11,
+      "clipped_per_observed_hp": 0.9631632612152247,
+      "clipped_share": 0.8546513611225621,
+      "door": null,
+      "enemies": 4,
+      "entry": 7,
+      "execute": 2,
+      "exposed_ticks": 0,
+      "first_roster_gain": null,
+      "hits": 1,
+      "hosts": [
+        "sand",
+        "deep"
+      ],
+      "hp": 7,
+      "hurt_by_role": {
+        "shadow": {
+          "count": 1,
+          "first": 248,
+          "last": 248
+        }
+      },
+      "incoming": [
+        "159",
+        "164",
+        "165",
+        "166"
+      ],
+      "jump": false,
+      "misses": 0,
+      "never_controlled": 0,
+      "new": [
+        "167"
+      ],
+      "outcome": "won",
+      "outgoing": [
+        "159",
+        "164",
+        "165",
+        "167"
+      ],
+      "peak_stun_seconds": 221.89083333328344,
+      "prior": 997,
+      "seconds": 364.16666666668016,
+      "shadow_attack_in": 15622149248,
+      "shadow_attack_out": 15695268438,
+      "shadow_raw": 9.354054432019931e+18,
+      "shadow_share": 0.8629028466159256,
+      "source": 24,
+      "ticks": 23000,
+      "time_stop": 0.6261739130434782,
+      "total_raw": 1.0840217376387195e+19,
+      "unblinded": 0,
+      "wave": 998
+    },
+    {
+      "active_slots": 8,
+      "ally_deaths": 0,
+      "boss": [],
+      "checks": 4,
+      "clipped_per_observed_hp": 0.9106089971377749,
+      "clipped_share": 0.7691802575241221,
+      "door": null,
+      "enemies": 5,
+      "entry": 7,
+      "execute": 1,
+      "exposed_ticks": 95,
+      "first_roster_gain": null,
+      "hits": 1,
+      "hosts": [
+        "sand",
+        "deep"
+      ],
+      "hp": 7,
+      "hurt_by_role": {
+        "shadow": {
+          "count": 1,
+          "first": 647,
+          "last": 647
+        }
+      },
+      "incoming": [
+        "159",
+        "164",
+        "165",
+        "167"
+      ],
+      "jump": false,
+      "misses": 0,
+      "never_controlled": 0,
+      "new": [
+        "168"
+      ],
+      "outcome": "won",
+      "outgoing": [
+        "159",
+        "165",
+        "167",
+        "168"
+      ],
+      "peak_stun_seconds": 307.4141666666396,
+      "prior": 998,
+      "seconds": 367.99833333334334,
+      "shadow_attack_in": 15695268438,
+      "shadow_attack_out": 15985205586,
+      "shadow_raw": 1.2291330469230969e+19,
+      "shadow_share": 0.7565755709159127,
+      "source": 27,
+      "ticks": 23242,
+      "time_stop": 0.619654074520265,
+      "total_raw": 1.6246004948786606e+19,
+      "unblinded": 0,
+      "wave": 999
+    },
+    {
+      "active_slots": 8,
+      "ally_deaths": 0,
+      "boss": [
+        {
+          "_baseDmg": 1498612086,
+          "_baseMaxHP": 2.7737809934233965e+19,
+          "actions": 97,
+          "casts": 25,
+          "dmg": 869195010,
+          "double": 23037,
+          "elites": [
+            "ironclad",
+            "berserk",
+            "charger"
+          ],
+          "endTick": 23745,
+          "exposed": 0,
+          "firstAny": 330,
+          "firstBlind": 709,
+          "firstCast": 1322,
+          "firstStun": 331,
+          "highBlind": 238.60416666661013,
+          "highStun": 277.0966666666249,
+          "hp": 1.5255795463828683e+19,
+          "isBoss": true,
+          "kind": "Orc Arch Shaman",
+          "locked": 23416,
+          "low": 0,
+          "maxhp": 1.5255795463828683e+19,
+          "miss": 87,
+          "open": 209,
+          "start": 64,
+          "stopped": 14402,
+          "x": 614.9968220510166,
+          "y": 222
+        }
+      ],
+      "checks": 97,
+      "clipped_per_observed_hp": 1.0000000000000118,
+      "clipped_share": 0.9999998803475728,
+      "door": "gold",
+      "enemies": 1,
+      "entry": 7,
+      "execute": 0,
+      "exposed_ticks": 0,
+      "first_roster_gain": null,
+      "hits": 4,
+      "hosts": [
+        "sand",
+        "deep"
+      ],
+      "hp": 7,
+      "hurt_by_role": {
+        "shadow": {
+          "count": 4,
+          "first": 268,
+          "last": 308
+        }
+      },
+      "incoming": [
+        "159",
+        "165",
+        "167",
+        "168"
+      ],
+      "jump": false,
+      "misses": 87,
+      "never_controlled": 0,
+      "new": [],
+      "outcome": "won",
+      "outgoing": [
+        "159",
+        "165",
+        "167",
+        "168"
+      ],
+      "peak_stun_seconds": 277.0966666666249,
+      "prior": 999,
+      "seconds": 376.1683333333359,
+      "shadow_attack_in": 16304433662.64,
+      "shadow_attack_out": 16304433662.64,
+      "shadow_raw": 1.5356015451297071e+19,
+      "shadow_share": 0.9999998811284904,
+      "source": 30,
+      "ticks": 23758,
+      "time_stop": 0.6061958077279233,
+      "total_raw": 1.5356017276690026e+19,
+      "unblinded": 0,
+      "wave": 1000
+    },
+    {
+      "active_slots": 8,
+      "ally_deaths": 0,
+      "boss": [],
+      "checks": 6,
+      "clipped_per_observed_hp": 0.9926349784084577,
+      "clipped_share": 0.9807955372488886,
+      "door": null,
+      "enemies": 6,
+      "entry": 7,
+      "execute": 1,
+      "exposed_ticks": 0,
+      "first_roster_gain": null,
+      "hits": 0,
+      "hosts": [
+        "royal",
+        "blood"
+      ],
+      "hp": 7,
+      "hurt_by_role": {},
+      "incoming": [
+        "159",
+        "165",
+        "167",
+        "168"
+      ],
+      "jump": false,
+      "misses": 0,
+      "never_controlled": 0,
+      "new": [
+        "169"
+      ],
+      "outcome": "won",
+      "outgoing": [
+        "159",
+        "165",
+        "168",
+        "169"
+      ],
+      "peak_stun_seconds": 275.4949999999634,
+      "prior": 1000,
+      "seconds": 380.6966666666651,
+      "shadow_attack_in": 16304433662.64,
+      "shadow_attack_out": 17055300830.64,
+      "shadow_raw": 1.2214194410686183e+19,
+      "shadow_share": 0.9815456190061491,
+      "source": 24,
+      "ticks": 24044,
+      "time_stop": 0.6305107303277325,
+      "total_raw": 1.2443837733241072e+19,
+      "unblinded": 0,
+      "wave": 1001
+    }
+  ]
+}

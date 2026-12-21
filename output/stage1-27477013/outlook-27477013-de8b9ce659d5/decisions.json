@@ -1,0 +1,471 @@
+{
+  "checks": 376,
+  "coverage": [
+    {
+      "level": 1,
+      "minimum_freeze_fraction": 0.7142857142857143,
+      "minimum_wait_free_sources": 4,
+      "seconds_per_second": 0.2857142857142857,
+      "sources": 1,
+      "wave": 581
+    },
+    {
+      "level": 1,
+      "minimum_freeze_fraction": 0.0,
+      "minimum_wait_free_sources": 4,
+      "seconds_per_second": 1.1428571428571428,
+      "sources": 4,
+      "wave": 581
+    },
+    {
+      "level": 1,
+      "minimum_freeze_fraction": 0.0,
+      "minimum_wait_free_sources": 4,
+      "seconds_per_second": 2.0,
+      "sources": 7,
+      "wave": 581
+    },
+    {
+      "level": 5,
+      "minimum_freeze_fraction": 0.6666666666666667,
+      "minimum_wait_free_sources": 3,
+      "seconds_per_second": 0.3333333333333333,
+      "sources": 1,
+      "wave": 581
+    },
+    {
+      "level": 5,
+      "minimum_freeze_fraction": 0.0,
+      "minimum_wait_free_sources": 3,
+      "seconds_per_second": 1.3333333333333333,
+      "sources": 4,
+      "wave": 581
+    },
+    {
+      "level": 5,
+      "minimum_freeze_fraction": 0.0,
+      "minimum_wait_free_sources": 3,
+      "seconds_per_second": 2.3333333333333335,
+      "sources": 7,
+      "wave": 581
+    },
+    {
+      "level": 1,
+      "minimum_freeze_fraction": 0.8571428571428572,
+      "minimum_wait_free_sources": 7,
+      "seconds_per_second": 0.14285714285714285,
+      "sources": 1,
+      "wave": 1000
+    },
+    {
+      "level": 1,
+      "minimum_freeze_fraction": 0.4285714285714286,
+      "minimum_wait_free_sources": 7,
+      "seconds_per_second": 0.5714285714285714,
+      "sources": 4,
+      "wave": 1000
+    },
+    {
+      "level": 1,
+      "minimum_freeze_fraction": 0.0,
+      "minimum_wait_free_sources": 7,
+      "seconds_per_second": 1.0,
+      "sources": 7,
+      "wave": 1000
+    },
+    {
+      "level": 5,
+      "minimum_freeze_fraction": 0.8333333333333334,
+      "minimum_wait_free_sources": 6,
+      "seconds_per_second": 0.16666666666666666,
+      "sources": 1,
+      "wave": 1000
+    },
+    {
+      "level": 5,
+      "minimum_freeze_fraction": 0.33333333333333337,
+      "minimum_wait_free_sources": 6,
+      "seconds_per_second": 0.6666666666666666,
+      "sources": 4,
+      "wave": 1000
+    },
+    {
+      "level": 5,
+      "minimum_freeze_fraction": 0.0,
+      "minimum_wait_free_sources": 6,
+      "seconds_per_second": 1.1666666666666667,
+      "sources": 7,
+      "wave": 1000
+    },
+    {
+      "level": 1,
+      "minimum_freeze_fraction": 0.7142857142857143,
+      "minimum_wait_free_sources": 4,
+      "seconds_per_second": 0.2857142857142857,
+      "sources": 1,
+      "wave": 1005
+    },
+    {
+      "level": 1,
+      "minimum_freeze_fraction": 0.0,
+      "minimum_wait_free_sources": 4,
+      "seconds_per_second": 1.1428571428571428,
+      "sources": 4,
+      "wave": 1005
+    },
+    {
+      "level": 1,
+      "minimum_freeze_fraction": 0.0,
+      "minimum_wait_free_sources": 4,
+      "seconds_per_second": 2.0,
+      "sources": 7,
+      "wave": 1005
+    },
+    {
+      "level": 5,
+      "minimum_freeze_fraction": 0.6666666666666667,
+      "minimum_wait_free_sources": 3,
+      "seconds_per_second": 0.3333333333333333,
+      "sources": 1,
+      "wave": 1005
+    },
+    {
+      "level": 5,
+      "minimum_freeze_fraction": 0.0,
+      "minimum_wait_free_sources": 3,
+      "seconds_per_second": 1.3333333333333333,
+      "sources": 4,
+      "wave": 1005
+    },
+    {
+      "level": 5,
+      "minimum_freeze_fraction": 0.0,
+      "minimum_wait_free_sources": 3,
+      "seconds_per_second": 2.3333333333333335,
+      "sources": 7,
+      "wave": 1005
+    }
+  ],
+  "forecast": [
+    {
+      "renewed_capped_levels_seconds": 426.19928699187926,
+      "renewed_pairs_seconds": 445.0436662999372,
+      "renewed_seconds": 462.7291666665905,
+      "retained_seconds": 462.7291666665905,
+      "wave": 1200,
+      "work_factor": 1.0
+    },
+    {
+      "renewed_capped_levels_seconds": 465.0559280020557,
+      "renewed_pairs_seconds": 510.3228231970336,
+      "renewed_seconds": 552.8059253719996,
+      "retained_seconds": 775.0244259431365,
+      "wave": 1250,
+      "work_factor": 2.402143071680879
+    },
+    {
+      "renewed_capped_levels_seconds": 558.3951389934421,
+      "renewed_pairs_seconds": 667.1326976625628,
+      "renewed_seconds": 769.1831872156681,
+      "retained_seconds": 2605.4545817068856,
+      "wave": 1300,
+      "work_factor": 5.7702913368244495
+    },
+    {
+      "renewed_capped_levels_seconds": 782.6092779925609,
+      "renewed_pairs_seconds": 1043.8124511810822,
+      "renewed_seconds": 1288.952327622716,
+      "retained_seconds": 13334.00218403333,
+      "wave": 1350,
+      "work_factor": 13.86106535633305
+    },
+    {
+      "renewed_capped_levels_seconds": 1321.2037185621878,
+      "renewed_pairs_seconds": 1948.6511113380552,
+      "renewed_seconds": 2537.5121671250326,
+      "retained_seconds": 76216.34341565393,
+      "wave": 1400,
+      "work_factor": 33.2962621118313
+    },
+    {
+      "renewed_capped_levels_seconds": 2614.9846224223547,
+      "renewed_pairs_seconds": 4122.203029823137,
+      "renewed_seconds": 5536.731535164511,
+      "retained_seconds": 444783.3652847206,
+      "wave": 1450,
+      "work_factor": 79.9823853448061
+    },
+    {
+      "renewed_capped_levels_seconds": 5722.831456903083,
+      "renewed_pairs_seconds": 9343.385711750758,
+      "renewed_seconds": 12741.285560551652,
+      "retained_seconds": 2605034.509704969,
+      "wave": 1500,
+      "work_factor": 192.12913281253626
+    },
+    {
+      "renewed_capped_levels_seconds": 31121.505863377744,
+      "renewed_pairs_seconds": 52013.15871462819,
+      "renewed_seconds": 71620.03077556108,
+      "retained_seconds": 89479699.65035623,
+      "wave": 1600,
+      "work_factor": 1108.641070619772
+    },
+    {
+      "renewed_capped_levels_seconds": 177679.25675788338,
+      "renewed_pairs_seconds": 298230.1802173976,
+      "renewed_seconds": 411367.5442128241,
+      "retained_seconds": 3073959779.677127,
+      "wave": 1700,
+      "work_factor": 6397.181965445054
+    },
+    {
+      "renewed_capped_levels_seconds": 34061199.051709935,
+      "renewed_pairs_seconds": 57222543.43573684,
+      "renewed_seconds": 78959527.0688744,
+      "retained_seconds": 124630617634546.89,
+      "wave": 2000,
+      "work_factor": 1229085.0234649545
+    }
+  ],
+  "longest": {
+    "deaths": 0,
+    "first": 991,
+    "hp_in": 7,
+    "hp_out": 7,
+    "hurts": {
+      "shadow": 7
+    },
+    "last": 1001,
+    "replacements": 10,
+    "seconds": 4091.5708333334037,
+    "wins": 11
+  },
+  "pairs": {
+    "distributed": {
+      "leftover": {
+        "A": 1,
+        "D": 1,
+        "W": 1
+      },
+      "pairs": 4,
+      "requirements": {
+        "blast": {
+          "attempts": 215.33087290068423,
+          "by_symbol": {
+            "A": {
+              "attempts": 29.257142857142856,
+              "pairs": 1,
+              "w41_gold": 13165.714285714284
+            },
+            "D": {
+              "attempts": 154.56603773584905,
+              "pairs": 2,
+              "w41_gold": 69554.71698113208
+            },
+            "W": {
+              "attempts": 31.50769230769231,
+              "pairs": 1,
+              "w41_gold": 14178.461538461539
+            }
+          },
+          "w41_gold": 96898.8928053079
+        },
+        "nudge": {
+          "attempts": 1119.2558139534883,
+          "by_symbol": {
+            "A": {
+              "attempts": 113.77777777777777,
+              "pairs": 1,
+              "w41_gold": 34133.33333333333
+            },
+            "D": {
+              "attempts": 910.2222222222222,
+              "pairs": 2,
+              "w41_gold": 273066.6666666666
+            },
+            "W": {
+              "attempts": 95.25581395348837,
+              "pairs": 1,
+              "w41_gold": 28576.74418604651
+            }
+          },
+          "w41_gold": 335776.7441860465
+        }
+      },
+      "symbols": {
+        "A": 1,
+        "D": 2,
+        "W": 1
+      }
+    },
+    "reference": {
+      "leftover": {
+        "A": 0,
+        "D": 1,
+        "W": 1
+      },
+      "pairs": 15,
+      "requirements": {
+        "blast": {
+          "attempts": 589.6864192411363,
+          "by_symbol": {
+            "A": {
+              "attempts": 263.3142857142857,
+              "pairs": 9,
+              "w41_gold": 118491.42857142857
+            },
+            "D": {
+              "attempts": 231.8490566037736,
+              "pairs": 3,
+              "w41_gold": 104332.07547169812
+            },
+            "W": {
+              "attempts": 94.52307692307693,
+              "pairs": 3,
+              "w41_gold": 42535.38461538462
+            }
+          },
+          "w41_gold": 265358.8886585113
+        },
+        "nudge": {
+          "attempts": 2675.100775193798,
+          "by_symbol": {
+            "A": {
+              "attempts": 1024.0,
+              "pairs": 9,
+              "w41_gold": 307200.0
+            },
+            "D": {
+              "attempts": 1365.3333333333333,
+              "pairs": 3,
+              "w41_gold": 409600.0
+            },
+            "W": {
+              "attempts": 285.7674418604651,
+              "pairs": 3,
+              "w41_gold": 85730.23255813953
+            }
+          },
+          "w41_gold": 802530.2325581395
+        }
+      },
+      "symbols": {
+        "A": 9,
+        "D": 3,
+        "W": 3
+      }
+    }
+  },
+  "review": {},
+  "spending": [
+    {
+      "attempts_skipped": 1049,
+      "forced_per_1000_gold": 0.18021069746959792,
+      "kept_pairs": 133,
+      "observed_pairs": 140,
+      "omitted_pairs": 7,
+      "original_per_1000_gold": 0.1519097222222222,
+      "qualified": 3047,
+      "rate_if_marked": 0.04364949130292091,
+      "rate_without_mark": 0.00667302192564347,
+      "saved_fraction": 0.19919162326388884,
+      "saved_gold": 367150.0,
+      "symbol": "A",
+      "trials": 4096
+    },
+    {
+      "attempts_skipped": 2120,
+      "forced_per_1000_gold": 0.09625862695241555,
+      "kept_pairs": 53,
+      "observed_pairs": 53,
+      "omitted_pairs": 0,
+      "original_per_1000_gold": 0.05750868055555555,
+      "qualified": 1976,
+      "rate_if_marked": 0.026821862348178137,
+      "rate_without_mark": 0.0,
+      "saved_fraction": 0.40256076388888884,
+      "saved_gold": 742000.0,
+      "symbol": "D",
+      "trials": 4096
+    },
+    {
+      "attempts_skipped": 1024,
+      "forced_per_1000_gold": 0.16702586206896552,
+      "kept_pairs": 124,
+      "observed_pairs": 130,
+      "omitted_pairs": 6,
+      "original_per_1000_gold": 0.1410590277777778,
+      "qualified": 3072,
+      "rate_if_marked": 0.040364583333333336,
+      "rate_without_mark": 0.005859375,
+      "saved_fraction": 0.19444444444444442,
+      "saved_gold": 358400.0,
+      "symbol": "W",
+      "trials": 4096
+    }
+  ],
+  "trait_differences": {
+    "gatekeeper": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "openings": [
+      5,
+      6
+    ],
+    "upgrades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "upgrade_levels": [
+    {
+      "enemy_atk": 0.88,
+      "enemy_hp": 0.85,
+      "factor": 1,
+      "level": 1,
+      "pool": 2
+    },
+    {
+      "enemy_atk": 0.8,
+      "enemy_hp": 0.77,
+      "factor": 1,
+      "level": 2,
+      "pool": 3
+    },
+    {
+      "enemy_atk": 0.73,
+      "enemy_hp": 0.7,
+      "factor": 1,
+      "level": 3,
+      "pool": 4
+    },
+    {
+      "enemy_atk": 0.65,
+      "enemy_hp": 0.62,
+      "factor": 1.25,
+      "level": 4,
+      "pool": 4
+    },
+    {
+      "enemy_atk": 0.5800000000000001,
+      "enemy_hp": 0.55,
+      "factor": 1.5,
+      "level": 5,
+      "pool": 4
+    }
+  ]
+}
