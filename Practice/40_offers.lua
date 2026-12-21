@@ -164,6 +164,11 @@ end
 function Run.door()
    local b=Run.b
    if not b.endless.doorDepth then return false end
+   local modal=b.awakeningModal
+   if modal then
+      assert(modal.doors and modal.depth==b.endless.doorDepth,"Conflicting door modal")
+   end
+   -- modal.doors is the UI's type flag. The offer holds the actual cards.
    local menu=E.doorOffer(b,ui)
    if not menu or not menu.doors then return true end
    local offers={}
@@ -173,6 +178,7 @@ function Run.door()
    Run.issue("door",{cards=offers,pos=pos,depth=b.endless.doorDepth,field=field},function()
       local selected=assert(E.chooseDoor(b,pos))
       assert(selected.reward==offers[pos].reward)
+      if modal and rawequal(b.awakeningModal,modal)then b.awakeningModal=nil end
       assert(__slotEndlessDoorReward(selected),"Door award refused")
       return selected.reward
    end,function(reward)

@@ -60,9 +60,11 @@ function Run.drive()
    assert(Run.step-t.start<18000,"Preparation timed out")
    if Run.frame==t.first or phase~="spin"or uiLocked or pauseOverlayState and pauseOverlayState.active then return end
    if scrollIntroAnim and scrollIntroAnim.slideState and scrollIntroAnim.slideState~="done"then return end
+   -- The first Endless door uses the same modal slot as an awakening.
+   if b.endless.doorDepth and Run.door()then return end
    if b.classSelect or b.awakeningModal then Run.classes();return end
    if Run.spinning()then return end
-   if Run.door()or Run.cores()then return end
+   if Run.cores()then return end
    if #b.rosterSymbols~=#b.rosterUnits then return end
    if Run.classes()then return end
    if b.imprintModal then error("Unexpected imprint prompt")end

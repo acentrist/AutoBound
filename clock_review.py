@@ -14,6 +14,17 @@ from expedition_store import write, load
 OUTPUTS = ("diagnostics.json",)
 
 
+def legacy_outcome(path):
+    """Keep the original exclusion report schema when campaign metrics grow."""
+    columns = ("attempt", "policy", "label", "goal", "through", "perfect_151", "first_problem",
+               "seraph", "first_D_order", "overlord", "first_recruit", "four_archers_with_earthquake",
+               "four_archers_with_both", "end_dual_archers", "end_followers", "wait_for_earthquake",
+               "longest_wait", "switches_before_recruit", "stun_spent", "stun_to_archer", "stun_new_archer",
+               "stun_to_seraph", "stun_capped")
+    row = recruitment.row(path)
+    return {k: row[k] for k in columns}
+
+
 def admission_mismatch(index, row):
     """Explain a stale index in the old observer without repairing or accepting it."""
     field = row["field"]
@@ -106,7 +117,7 @@ def analyze(folder):
             attempts[-1].append(x["value"])
     info["outcomes"] = [
         dict(
-            recruitment.row(a),
+            legacy_outcome(a),
             status=a.run["outcome"],
             waves=len(a.rows),
             hp=a.run["hp"],
