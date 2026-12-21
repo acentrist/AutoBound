@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 from autobound.catalog import analyze, measure, query
+from autobound.checks.expedition_preflight import catalog_guard
 from autobound.workspace import PROJECT, source_file
 
 
@@ -21,9 +22,7 @@ def replay(folder, out):
             raise ValueError("Analyzer changed. Use the matching source revision for " + name)
     if analyze.digest(source_file("analyze.py")) != lib.companion["parser_sha256"]:
         raise ValueError("Catalog parser changed")
-    for path in source_file("Catalog").glob("*"):
-        if path.name in {"observe.lua", "lovely.toml"} and analyze.digest(path) != lib.companion["files"][path.name]:
-            raise ValueError("Collector changed "+path.name)
+    catalog_guard(lib.companion["files"])
     current = {p.name: analyze.digest(p) for p in source_file("Lab").glob("*.lua")}
     if current != lib.meta["lab"]:
         raise ValueError("Lab files changed. Check out the matching revision first.")

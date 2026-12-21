@@ -118,7 +118,7 @@ foreach ($name in 'lovely.toml','observe.lua') {
     Copy-Item -LiteralPath $src -Destination $catalog
     $files[$name]=(Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash.ToLowerInvariant()
 }
-if ($standalone -and $Study -ne 'practice') {
+if ($Study -ne 'practice') {
     # Mute the normal title's save-on-exit as well as the detached recorder.
     # Put this in the staged boot payload so the scheduled collector stays byte-identical.
     $manifest=Join-Path $catalog 'lovely.toml'
@@ -132,7 +132,10 @@ if ($standalone -and $Study -ne 'practice') {
     $payload="do`n"+$guard+"`nend`n"+$entry
     [IO.File]::WriteAllText($manifest,$manifestText.Replace($entry,$payload),[Text.UTF8Encoding]::new($false))
     $files['boot_guard']=(Get-FileHash -LiteralPath $guardPath).Hash.ToLowerInvariant()
-    $files['lovely.toml']=(Get-FileHash -LiteralPath $manifest).Hash.ToLowerInvariant()
+    # Legacy study analyzers compare the original template to the repository.
+    # Name the actual guarded launch separately for catalog-paired studies.
+    $key=if ($standalone) {'lovely.toml'} else {'staged_lovely'}
+    $files[$key]=(Get-FileHash -LiteralPath $manifest).Hash.ToLowerInvariant()
 }
 if ($collectLab) {
     $lab=Get-AutoBoundSource 'Lab'
@@ -328,8 +331,10 @@ $meta=Join-Path $stage 'files.json'
 $files | ConvertTo-Json | Set-Content -LiteralPath $meta -Encoding utf8
 if ($standalone) {
     & $python -B -X utf8 $AutoBoundCli expedition-preflight $stage (Join-Path $GameDir 'lua51.dll')
-    if ($LASTEXITCODE) {throw 'Capture preflight failed. The game folder has not been changed.'}
+} else {
+    & $python -B -X utf8 $AutoBoundCli expedition-preflight --catalog $stage
 }
+if ($LASTEXITCODE) {throw 'Capture preflight failed. The game folder has not been changed.'}
 if ($AssembleOnly) {return}
 if (!$LovelyZip) {
     $LovelyZip=Join-Path $stage 'lovely-0.10.0.zip'

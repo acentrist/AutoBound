@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import tomllib
 from pathlib import Path
 
@@ -68,14 +69,37 @@ def validate(files, plan):
     return len(files["spec"].split(","))
 
 
-def boot_guard(files, manifest):
-    """Check the isolated launch payload without changing the scheduled Lua program."""
+def expected_boot(files):
+    """Reconstruct the separate launch payload from its two reviewed sources."""
     template = source_file("Catalog/lovely.toml").read_bytes()
     entry = b'pcall(require, "stage1_catalog")'
     guard = source_file("Practice/00_before.lua")
-    if files["study"] != "practice":
+    if files.get("study") != "practice":
         require(files.get("boot_guard") == digest(guard), "Missing save guard")
+        require(template.count(entry) == 1, "Unknown catalog entry")
         template = template.replace(entry, b"do\n"+guard.read_bytes()+b"\nend\n"+entry)
+    return template
+
+
+def catalog_guard(files, stage=None):
+    """Permit original unguarded metadata only when replaying a historical capture."""
+    for name in ("observe.lua", "lovely.toml"):
+        require(files.get(name) == digest(source_file("Catalog/" + name)), "Collector changed " + name)
+    if stage is None and "boot_guard" not in files and "staged_lovely" not in files:
+        return
+    require("study" not in files, "Unexpected catalog settings")
+    template = expected_boot(files)
+    require(hashlib.sha256(template).hexdigest() == files.get("staged_lovely"), "Catalog launch guard changed")
+    if stage is not None:
+        catalog = stage / "mods/Catalog"
+        boot_guard(files, catalog / "lovely.toml")
+        require(digest(catalog / "observe.lua") == files.get("combined.lua", files["observe.lua"]),
+                "Catalog program changed")
+
+
+def boot_guard(files, manifest):
+    """Check the isolated launch payload without changing the scheduled Lua program."""
+    template = expected_boot(files)
     require(manifest.read_bytes() == template, "Unexpected boot payload")
     obj = tomllib.loads(template.decode("utf8"))
     payload, = (p["pattern"]["payload"] for p in obj["patches"] if "pattern" in p)
@@ -144,6 +168,15 @@ def check(stage, library):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage",type=Path)
-    p.add_argument("library",type=Path)
+    p.add_argument("library",type=Path,nargs="?")
+    p.add_argument("--catalog",action="store_true")
     args = p.parse_args()
-    check(args.stage,args.library)
+    if args.catalog:
+        if args.library:
+            p.error("No game library is needed to check the catalog launch")
+        catalog_guard(load(args.stage/"files.json"), args.stage)
+        print("Verified catalog launch guard and program.")
+    elif args.library:
+        check(args.stage,args.library)
+    else:
+        p.error("A standalone study requires the game library")

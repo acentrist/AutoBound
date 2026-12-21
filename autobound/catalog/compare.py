@@ -235,7 +235,7 @@ def compare(old, new):
         lib.verify()
     scripts = distinct(old.meta["lab"], new.meta["lab"])
     parsers = distinct(old.meta["analyzer"], new.meta["analyzer"])
-    loaders = ["observe.lua", "lovely.toml"]
+    loaders = ["observe.lua", "lovely.toml", "boot_guard", "staged_lovely"]
     files = old.companion["files"], new.companion["files"]
     payload = ["Slotbound.exe", "Slotbound.dat", "love.dll", "lua51.dll"]
 
