@@ -88,9 +88,11 @@ end
 function W.plan()
    local view,team=W.view()
    local choice=V.spin(view,team)
-   W.turn.plan=choice
+   W.turn.plan=T.copy(choice)
+   local ready
+   W.turn.plan.ban,ready=Expedition.pilot.stamp(choice.ban,view.units)
    W.record("plan",{target=choice.target,task=choice.task,donor=choice.donor,bet=choice.bet,
-                     paid=view.used,held=#view.units})
+                     paid=view.used,held=#view.units,ban=W.turn.plan.ban,fullBlind=ready})
    return choice
 end
 function W.startProfile()

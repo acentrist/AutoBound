@@ -105,6 +105,68 @@ class Decisions(unittest.TestCase):
         self.vm.call("compare", dict(view=view, expected=wanted))
         return wanted
 
+    def test_ban_stamp_masks_and_profile(self):
+        self.vm.execute("""
+        local C=Expedition.choices
+        local function ban(plan,units,board)
+           local order,ready=F.stamp(plan.ban,units)
+           local nextPlan={target=plan.target,bet=plan.bet,ban=order}
+           local v={price=100,gold=550,credit=false,n=1,left=6,grid=board}
+           local eligible=C.arm(v,nextPlan).ban
+           return eligible[1],ready
+        end
+        function verifyStamp(x)
+           local symbol,ready=ban(x.plan,x.units,x.grid)
+           assert(symbol==x.expected and ready==x.ready,"Ban Stamp mismatch: "..x.grid)
+        end
+        """)
+        order = list("SWMHAD")
+        weights = dict(W=20, A=20, S=20, M=15, H=15, D=10)
+        line = [dict(owner="A09")] + [dict(symbol="A", grade="advanced", imprints=[dict(id="blind", level=5)])]*5
+        extra = [dict(symbol="A", grade="rare", imprints=[])]
+        for roster, ready in [(line[1:], False), (line[:-1], False), (line+extra, False), (line, True)]:
+            for target in weights:
+                for mask in range(64):
+                    grid = "".join(k for i, k in enumerate(order) if mask & (1 << i)).ljust(9, "J")
+                    legal = [k for k in order if k in grid and k != target]
+                    winner = max(legal, key=weights.get) if ready and legal else next(iter(legal), None)
+                    obj = dict(plan=dict(ban=order, target=target, bet=1), units=roster, grid=grid, ready=ready)
+                    if winner:
+                        obj["expected"] = winner
+                    self.vm.call("verifyStamp", obj)
+        sample = OUTPUT / "stage1-27477013/experiments/practice-27477013-abf136dc33c5/raw/mods/practice.jsonl.gz"
+        requests = {}
+        seen = Counter()
+        with gzip.open(sample, "rt", encoding="utf8") as stream:
+            for line in stream:
+                e = json.loads(line)
+                d = e["data"]
+                if e["kind"] == "plan":
+                    units = d["input"]["units"]
+                if d.get("kind") != "spin":
+                    continue
+                if e["kind"] == "request":
+                    requests[d["id"]] = d["proposal"]
+                elif e["kind"] == "accepted":
+                    req = requests.pop(d["id"])
+                    old = d["receipt"]["armed"].get("ban")
+                    if not old:
+                        continue
+                    archers = [u for u in units if u.get("symbol") == "A" and u["grade"] in ("rare", "advanced")]
+                    full = [any(m["id"] == "blind" and m["level"] == 5 for m in u["imprints"]) for u in archers]
+                    ready = len(full) >= 5 and all(full) and any(u.get("owner") == "A09" for u in units)
+                    grid = req["input"]["grid"]
+                    valid = [k for k in req["plan"]["ban"] if k in grid and k != req["plan"]["target"]]
+                    self.assertEqual(old, valid[0])
+                    highest = max(valid, key=weights.get)
+                    pick = highest if ready else old
+                    self.vm.call("verifyStamp", dict(plan=req["plan"], units=units, grid=grid, ready=ready,
+                                                     expected=pick))
+                    seen["uses"] += 1
+                    seen["possible"] += old != highest
+                    seen["change"] += old != pick
+        self.assertEqual(seen, dict(uses=107, possible=17, change=8))
+
     def test_all_single_blocker_masks(self):
         # Whole-grid checks are independent of the full measurement fixture.
         count = 0

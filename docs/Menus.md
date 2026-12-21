@@ -10,6 +10,7 @@ A given observation and set of enabled actions give one choice. This is a determ
 |---|---|
 | Initial and later core offers | Prefer Hammer of Fate, Bloodline Seal, X2, Ban Stamp, Old Crown, Wildcard, Black Note and Witch's Torch in that order. Save free redraws on the first offer. Until choice six seek Hammer when missing. After that seek any target. Cap at 12 attempts and 12 paid Essence per offer. |
 | Full core inventory | Skip immediately when all eight targets are equipped. Otherwise keep the best eight by the same ordering. Replace a lower priority only after checking that the deferred offer and the held core still match. |
+| Ban Stamp | Keep the existing ban order during the transition. With Seraph and at least five Advanced or Rare archers all carrying Blind 5, sort by descending nominal weight. Retain the existing order for equal weights. Never ban the target, a Joker or an absent symbol. |
 | Hire, class, trait, awakening | Use the existing [promotion policy](../lua/policy/Endurance/15_prompts.lua). Account for front and back line coverage, the actual class, paid capacity, protected branches, zero and two-slot offers, locked cards and each owner's awakening pool. |
 | Shop | Preserve missing slots for items 01, 32, 48 and 51. Use current costs, ownership and upgrade caps. Keep cash for early core offers unless a protective purchase takes priority. Delay Burning Heart until after W100 with four followers, at least four dual archers, Overlord 3 or better and no pressure. Exit when all eight slots are fully upgraded. |
 | Multiple completed Stones | Order by opportunities at the required grade. Favor Advanced for Blind, Legendary for Earthquake and Prism for the primary carries and Overlord. Count the choices offered by Omen and the multiple summons of Twin and Constellation separately. Use grade quality, promotion rank and ID to break ties. These counts rank opportunities and do not estimate the chance of at least one exact class. |
@@ -17,6 +18,10 @@ A given observation and set of enabled actions give one choice. This is a determ
 | Equal options | Use stable IDs and retain the original physical card index. Unsupported items, unknown effects, incompatible machines and missing legal doors fail the policy check. |
 
 The [Stone export](../autobound/policy/menus.py) uses basis points. Special Stone 10 has 8,500 ordinary points plus a separate 1,500 special points. Normalizing the five ordinary entries to 100% would overstate each of them.
+
+### Ban Stamp and archer supply
+
+Of the 107 actual Ban Stamp uses in the [W151 practice journal](../output/stage1-27477013/experiments/practice-27477013-abf136dc33c5/practice.json), 17 removed M or H at a nominal 15% while A at 20% was visible and was not the target. The revised rule would change eight of them, at W98, W107–109, W119, W123, W134 and W136. The other nine retain the archer opportunity because some Blind levels were still missing. This comparison uses the old boards and does not account for future changed draws. The menu tests cover all 64 symbol-presence masks with six targets and four different roster conditions. The planner rechecks visibility after every spin and consumes at most one Ban Stamp per wave.
 
 ## Nudge and payout
 

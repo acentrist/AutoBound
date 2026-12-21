@@ -119,4 +119,32 @@ function F.stone(cards,task)
    end
    return best
 end
+
+-- Preserve the supply of archers until the Seraph and Blind line is built.
+-- Then remove the largest ordinary weight available, retaining the original
+-- tie order. C.arm still excludes the target and symbols absent from the grid.
+function F.stamp(order,units)
+   local seraph,capped,open=false,0,0
+   for _,u in ipairs(units)do
+      if u.owner=="A09"then seraph=true
+      elseif u.symbol=="A"and (u.grade=="advanced"or u.grade=="rare")then
+         if P.count(u,"blind")==5 then capped=capped+1
+         else open=open+1 end
+      end
+   end
+   local ready=seraph and capped>=5 and open==0
+   local copy,positions={},{}
+   for i,key in ipairs(order)do
+      assert(M.weights[key] and not positions[key],"Unexpected Ban Stamp list")
+      copy[i],positions[key]=key,i
+   end
+   assert(#copy==6,"Missing Ban Stamp candidate")
+   if ready then
+      table.sort(copy,function(a,b)
+         local x,y=M.weights[a],M.weights[b]
+         return x>y or x==y and positions[a]<positions[b]
+      end)
+   end
+   return copy,ready
+end
 end

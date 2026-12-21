@@ -19,7 +19,7 @@ function W.canSpin()
 end
 function W.hire(t)
    local core=W.core("10")
-   if t.hired or W.wave>3 or not core or coins<200 or core.disabled then return false end
+   if t.hired or W.wave>3 or not core or coins<200 or core.disabled or core.inst._mercContractUsedWave==W.wave then return false end
    W.present("contract")
    local p=W.center(core)
    if not p then return W.wait("Merc Contract icon")end
@@ -84,7 +84,11 @@ local function choose(t,cmd)
    for _,item in ipairs(order)do
       local id,target=item[1],item[2]
       local rect=W.core(id)
-      if target and rect and not rect.disabled and not t.armed[id]then return id,target,rect end
+      if target and rect and not rect.disabled and not t.armed[id]then
+         local used=id=="04"and (t.banned or rect.inst._banStampUsedWave==W.wave)
+                   or id=="26"and rect.inst._hammerFateUsedWave==W.wave
+         if not used then return id,target,rect end
+      end
    end
 end
 local function armed(id,target)
@@ -99,7 +103,8 @@ end
 local function arm(t,v)
    local hammer=W.core("26")
    local blood=W.core("15")
-   local command=V.arm(v,t.plan,hammer and not hammer.disabled,blood and blood.inst._bloodlinePendingSym)
+   local command=V.arm(v,t.plan,hammer and not hammer.disabled and hammer.inst._hammerFateUsedWave~=W.wave,
+                       blood and blood.inst._bloodlinePendingSym)
    local id,target,r=choose(t,command)
    if not id then return false end
    if armed(id,target)then t.armed[id]=target;return true end
@@ -152,6 +157,7 @@ function W.spin(t,stone)
       end
       local current={stone=stone,credits=credits,total=total,before=paid,armed=t.armed,start=W.time(),
                      left=v.left,number=v.n,paid=paidSpinsInWave}
+      if t.armed["04"]then t.banned=true end
       t.active=current;t.armed={};t.stone=nil
       return {gold=coins,credits=freeSpinCredits,paid=paidSpinsInWave,active=true,cost=cost,extra=extra}
    end,function()
