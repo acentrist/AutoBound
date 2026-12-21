@@ -96,6 +96,8 @@ def elapsed(seconds):
 
 
 def pct(n, d=1):
+    if d and 0.9995 <= n/d < 1:
+        return gate_plot.share(n/d) if n/d>=.99995 else f"{n/d:.3%}"
     return f"{100*n/d:.1f}%" if d else "—"
 
 
@@ -154,7 +156,8 @@ def render(data, best):
     t, n = best["totals"], data["starts"]
     full, clean = data["clears"], data["perfect"]
     lines = ["# Stage 1 Endless expedition results", "",
-             f"**{full} continuous W1000 clears. {clean} won every wave without losing base HP.**", "",
+             f"**{full} continuous W1000 {'clear' if full==1 else 'clears'}. "
+             f"{clean} won every wave without losing base HP.**", "",
              f"The archives contain {n} starts and {data['waves']:,} completed battles on Steam build {data['build']}. "
              f"{data['long_starts']} starts had a W1000 horizon. {data['unresolved']} attempts ended unresolved. "
              "Short reference checks, exploratory changes and repeated draw labels are included. These counts "
@@ -165,7 +168,7 @@ def render(data, best):
              "the experiment. The simulator does not establish a Steam score.", "",
              "## Longest verified path", "",
              f"Archive **{best['id']}** used **{best['config']['policy']}** with draw label "
-             f"**{best['config']['label']}**. W1–W{t['end']} recorded {t['win']} victories, "
+             f"**{best['config']['label']}**. W1–W{t['end']} recorded {t['win']:,} victories, "
              f"{t['lost']} base HP lost before healing, {t['shield']} shield activations and {t['deaths']} "
              f"ally deaths. Final base HP was {t['hp']}. The first base loss was "
              + (f"W{t['first_hit']}." if t["first_hit"] else "never observed."), ""]

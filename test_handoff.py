@@ -31,6 +31,11 @@ def paired_row(arm):
 
 
 class Transition(unittest.TestCase):
+    def test_fraction_rounded_near_full(self):
+        self.assertEqual(gate_plot.share(.9999907337), "99.999%")
+        self.assertNotIn("100",report.pct(.999999991))
+        self.assertEqual(report.pct(1), "100.0%")
+
     def test_chart_uses_first_joint_majority(self):
         rows = [dict(wave=100+50*i,fraction=share,followers_to_hp=share-.1,wall=i+2,duration=50*(i+1))
                 for i,share in enumerate((.2,.55,.65,.85))]

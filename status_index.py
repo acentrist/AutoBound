@@ -173,7 +173,12 @@ def support(book):
                 variants = x.get("effects_en") or {"1": x["description_en"]}
                 sources = []
                 limit = ""
-            end = max(variants, key=int)
+            end = str(x["maxLevel"]) if kind == "item" else max(variants, key=int)
+            if kind == "item":
+                require(
+                    end in variants and int(end) == len(x["prices"]),
+                    "Inconsistent shop levels " + k,
+                )
             rows.append(
                 {
                     "kind": kind,
@@ -187,6 +192,9 @@ def support(book):
                     "first": " ".join(variants["1"].split()),
                     "last_level": int(end),
                     "last": " ".join(variants[end].split()),
+                    "extra_text_levels": " ".join(
+                        sorted((i for i in variants if int(i) > int(end)), key=int)
+                    ),
                     "limit": limit,
                 }
             )

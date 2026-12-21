@@ -1,0 +1,21 @@
+signature,effect,family,available,first,fifth,ids,original_seraph_levels
+bash,stun,W/advanced,127,164,182,2674 2680 2688 2925 2981,16
+blind,direct attack denial,A/advanced,1962,151,154,2431 2454 2459 2474 2488,16
+block,survival or return,H/advanced,41,180,270,2961 4535 4709 4710 4722,15
+brace,attack output,W/normal,549,161,164,2627 2628 2672 2673 2675,10
+chain,attack output,A/rare,615,151,155,2428 2434 2469 2472 2507,20
+chill,attack and movement speed,M/rare,17,177,447,2914 4242 4911 5744 8110,20
+colossus_descent,summon and stun,M/prism,10,232,734,3937 3938 13207 13208 13623,45
+enlarge,survival or return,H/rare,16,228,541,3871 6263 6265 7739 9891,25
+fear,displacement or flight,S/rare,17,205,260,3416 4128 4132 4302 4493,22
+knockback,displacement or flight,S/advanced,63,171,242,2798 3191 3734 4127 4135,15
+meteor,attack output,M/legendary,2,312,,5484 6202,12
+overdrive,attack output,H/normal,161,180,227,2962 2977 3603 3834 3835,10
+pierce,attack output,S/normal,288,154,171,2504 2726 2799 2802 2803,10
+ruin,periodic owner attack,H/prism,10,270,392,4725 4726 6277 6278 6980,45
+self_destruct,owner HP and stun,W/rare,39,182,321,2979 4167 5020 5318 5657,20
+shrink,enemy attack and attack speed,Joker/special,4,172,,2806 7524 7525 7526,16
+skyward_strike,displacement or flight,A/legendary,46,160,205,2598 2770 2796 3316 3425,30
+soul_split,damage routing,S/legendary,2,461,,8349 10925,12
+timeless,time stop,A/prism,1371,151,153,2442 2443 2461 2462 2477,45
+undying_soul,survival or return,S/prism,4,242,,4143 4144 5480 5481,36

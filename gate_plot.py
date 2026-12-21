@@ -8,6 +8,13 @@ INK, FAINT, LINE = "#142f40", "#516575", "#d8dfdf"
 TEAL, BLUE, RUST = "#00756d", "#4b58a4", "#b34b2d"
 
 
+def share(v):
+    """Avoid rounding partial credit into a claim of complete attribution."""
+    if 0.99995 <= v < 1:
+        return f"{v:.3%}" if v<0.999995 else ">99.999%"
+    return f"{v:.2%}"
+
+
 def svg(gates):
     require(len(gates)>1 and all(b["wave"]>a["wave"] for a,b in zip(gates,gates[1:])),
             "Gate waves must increase")
@@ -21,7 +28,7 @@ def svg(gates):
            'role="img" aria-labelledby="title desc">',
            '<title id="title">Stage 1 gatekeepers and follower damage</title>',
            f'<desc id="desc">W{first} to W{last}. At W{last}, recorded follower damage reached '
-           f'{h["followers_to_hp"]:.2%} of maximum boss HP. The encounter took {h["duration"]:.1f} '
+           f'{escape(share(h["followers_to_hp"]))} of maximum boss HP. The encounter took {h["duration"]:.1f} '
            f'battle seconds and {h["wall"]:.1f} wall seconds.</desc>',
            '<rect width="1120" height="808" fill="#fbfcfa"/>',
            '<g font-family="Segoe UI,Arial,sans-serif">']
@@ -68,9 +75,9 @@ def svg(gates):
     series(complete,"fraction",y1,BLUE,100,True)
     series(gates,"followers_to_hp",y1,TEAL,100)
     text(932,203,f"W{last}",15,FAINT,True)
-    text(932,242,f"{h['followers_to_hp']:.2%}",23,TEAL,True)
+    text(932,242,share(h['followers_to_hp']),23,TEAL,True)
     text(932,263,"of boss HP",15,FAINT)
-    text(932,311,f"{h['fraction']:.2%}",23,BLUE,True)
+    text(932,311,share(h['fraction']),23,BLUE,True)
     text(932,332,"of logged damage",15,FAINT)
     line(52,423,1068,423)
     text(52,463,"Time per gatekeeper",20,INK,True)

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 808" width="1120" height="808" role="img" aria-labelledby="title desc">
+<title id="title">Stage 1 gatekeepers and follower damage</title>
+<desc id="desc">W100 to W1000. At W1000, recorded follower damage reached 99.999% of maximum boss HP. The encounter took 376.7 battle seconds and 21.6 wall seconds.</desc>
+<rect width="1120" height="808" fill="#fbfcfa"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="52.00" y="41.00" font-size="14" fill="#00756d" font-weight="700" text-anchor="start">AUTOBOUND   /   STAGE 1 ENDLESS</text>
+<text x="1068.00" y="41.00" font-size="14" fill="#516575" font-weight="700" text-anchor="end">19 SINGLE-BOSS FIGHTS   /   W100–W1000</text>
+<text x="52.00" y="87.00" font-size="32" fill="#142f40" font-weight="700" text-anchor="start">Follower damage and gatekeeper fight length</text>
+<text x="52.00" y="118.00" font-size="18" fill="#516575" font-weight="400" text-anchor="start">Both measures first pass 50% at W300.</text>
+<text x="52.00" y="167.00" font-size="20" fill="#142f40" font-weight="700" text-anchor="start">Follower contribution</text>
+<path d="M352.00 162.00L381.00 162.00" stroke="#4b58a4" stroke-width="3" stroke-dasharray="6 4" />
+<text x="391.00" y="167.00" font-size="15" fill="#516575" font-weight="400" text-anchor="start">Share of logged damage</text>
+<path d="M633.00 162.00L662.00 162.00" stroke="#00756d" stroke-width="3" />
+<text x="672.00" y="167.00" font-size="15" fill="#516575" font-weight="400" text-anchor="start">Relative to boss maximum HP</text>
+<text x="82.00" y="373.00" font-size="14" fill="#516575" font-weight="400" text-anchor="end">0%</text>
+<path d="M98.00 368.00L892.00 368.00" stroke="#516575" stroke-width="1" />
+<text x="82.00" y="329.25" font-size="14" fill="#516575" font-weight="400" text-anchor="end">25%</text>
+<path d="M98.00 324.25L892.00 324.25" stroke="#d8dfdf" stroke-width="1" />
+<text x="82.00" y="285.50" font-size="14" fill="#516575" font-weight="400" text-anchor="end">50%</text>
+<path d="M98.00 280.50L892.00 280.50" stroke="#d8dfdf" stroke-width="1" />
+<text x="82.00" y="241.75" font-size="14" fill="#516575" font-weight="400" text-anchor="end">75%</text>
+<path d="M98.00 236.75L892.00 236.75" stroke="#d8dfdf" stroke-width="1" />
+<text x="82.00" y="198.00" font-size="14" fill="#516575" font-weight="400" text-anchor="end">100%</text>
+<path d="M98.00 193.00L892.00 193.00" stroke="#d8dfdf" stroke-width="1" />
+<text x="98.00" y="393.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W100</text>
+<text x="186.22" y="393.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W200</text>
+<text x="274.44" y="393.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W300</text>
+<text x="362.67" y="393.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W400</text>
+<text x="450.89" y="393.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W500</text>
+<text x="539.11" y="393.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W600</text>
+<text x="627.33" y="393.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W700</text>
+<text x="715.56" y="393.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W800</text>
+<text x="803.78" y="393.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W900</text>
+<text x="892.00" y="393.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W1000</text>
+<polyline points="98.00,368.00 142.11,333.75 186.22,322.82 230.33,296.55 274.44,261.22 318.56,235.46 362.67,216.99 406.78,204.84 450.89,197.04 495.00,195.55 539.11,193.81 583.22,193.49 627.33,193.18 671.44,193.09 715.56,193.03 759.67,193.02 803.78,193.01 847.89,193.00 892.00,193.00" fill="none" stroke="#4b58a4" stroke-width="3.1" stroke-dasharray="7 6" />
+<circle cx="98.00" cy="368.00" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="142.11" cy="333.75" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="186.22" cy="322.82" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="230.33" cy="296.55" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="274.44" cy="261.22" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="318.56" cy="235.46" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="362.67" cy="216.99" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="406.78" cy="204.84" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="450.89" cy="197.04" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="495.00" cy="195.55" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="539.11" cy="193.81" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="583.22" cy="193.49" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="627.33" cy="193.18" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="671.44" cy="193.09" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="715.56" cy="193.03" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="759.67" cy="193.02" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="803.78" cy="193.01" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="847.89" cy="193.00" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<circle cx="892.00" cy="193.00" r="5" fill="#fbfcfa" stroke="#4b58a4" stroke-width="2"/>
+<polyline points="98.00,368.00 142.11,358.64 186.22,341.80 230.33,303.02 274.44,263.37 318.56,235.94 362.67,217.10 406.78,204.86 450.89,197.05 495.00,195.55 539.11,193.81 583.22,193.49 627.33,193.18 671.44,193.09 715.56,193.03 759.67,193.02 803.78,193.01 847.89,193.00 892.00,193.00" fill="none" stroke="#00756d" stroke-width="3.1" />
+<circle cx="98.00" cy="368.00" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="142.11" cy="358.64" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="186.22" cy="341.80" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="230.33" cy="303.02" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="274.44" cy="263.37" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="318.56" cy="235.94" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="362.67" cy="217.10" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="406.78" cy="204.86" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="450.89" cy="197.05" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="495.00" cy="195.55" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="539.11" cy="193.81" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="583.22" cy="193.49" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="627.33" cy="193.18" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="671.44" cy="193.09" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="715.56" cy="193.03" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="759.67" cy="193.02" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="803.78" cy="193.01" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="847.89" cy="193.00" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<circle cx="892.00" cy="193.00" r="3.6" fill="#00756d" stroke="#00756d" stroke-width="2"/>
+<text x="932.00" y="203.00" font-size="15" fill="#516575" font-weight="700" text-anchor="start">W1000</text>
+<text x="932.00" y="242.00" font-size="23" fill="#00756d" font-weight="700" text-anchor="start">99.999%</text>
+<text x="932.00" y="263.00" font-size="15" fill="#516575" font-weight="400" text-anchor="start">of boss HP</text>
+<text x="932.00" y="311.00" font-size="23" fill="#4b58a4" font-weight="700" text-anchor="start">99.999%</text>
+<text x="932.00" y="332.00" font-size="15" fill="#516575" font-weight="400" text-anchor="start">of logged damage</text>
+<path d="M52.00 423.00L1068.00 423.00" stroke="#d8dfdf" stroke-width="1" />
+<text x="52.00" y="463.00" font-size="20" fill="#142f40" font-weight="700" text-anchor="start">Time per gatekeeper</text>
+<path d="M352.00 458.00L381.00 458.00" stroke="#142f40" stroke-width="3" />
+<text x="391.00" y="463.00" font-size="15" fill="#516575" font-weight="400" text-anchor="start">Battle clock</text>
+<path d="M633.00 458.00L662.00 458.00" stroke="#b34b2d" stroke-width="3" />
+<text x="672.00" y="463.00" font-size="15" fill="#516575" font-weight="400" text-anchor="start">Elapsed combat time</text>
+<text x="82.00" y="670.00" font-size="14" fill="#516575" font-weight="400" text-anchor="end">0s</text>
+<path d="M98.00 665.00L892.00 665.00" stroke="#516575" stroke-width="1" />
+<text x="82.00" y="626.25" font-size="14" fill="#516575" font-weight="400" text-anchor="end">100s</text>
+<path d="M98.00 621.25L892.00 621.25" stroke="#d8dfdf" stroke-width="1" />
+<text x="82.00" y="582.50" font-size="14" fill="#516575" font-weight="400" text-anchor="end">200s</text>
+<path d="M98.00 577.50L892.00 577.50" stroke="#d8dfdf" stroke-width="1" />
+<text x="82.00" y="538.75" font-size="14" fill="#516575" font-weight="400" text-anchor="end">300s</text>
+<path d="M98.00 533.75L892.00 533.75" stroke="#d8dfdf" stroke-width="1" />
+<text x="82.00" y="495.00" font-size="14" fill="#516575" font-weight="400" text-anchor="end">400s</text>
+<path d="M98.00 490.00L892.00 490.00" stroke="#d8dfdf" stroke-width="1" />
+<text x="98.00" y="690.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W100</text>
+<text x="186.22" y="690.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W200</text>
+<text x="274.44" y="690.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W300</text>
+<text x="362.67" y="690.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W400</text>
+<text x="450.89" y="690.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W500</text>
+<text x="539.11" y="690.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W600</text>
+<text x="627.33" y="690.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W700</text>
+<text x="715.56" y="690.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W800</text>
+<text x="803.78" y="690.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W900</text>
+<text x="892.00" y="690.00" font-size="14" fill="#516575" font-weight="400" text-anchor="middle">W1000</text>
+<polyline points="98.00,652.90 142.11,648.40 186.22,619.64 230.33,607.33 274.44,596.92 318.56,588.70 362.67,581.51 406.78,572.87 450.89,568.56 495.00,559.74 539.11,555.51 583.22,548.02 627.33,540.89 671.44,535.22 715.56,529.15 759.67,520.27 803.78,515.26 847.89,507.65 892.00,500.18" fill="none" stroke="#142f40" stroke-width="3.1" />
+<circle cx="98.00" cy="652.90" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="142.11" cy="648.40" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="186.22" cy="619.64" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="230.33" cy="607.33" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="274.44" cy="596.92" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="318.56" cy="588.70" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="362.67" cy="581.51" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="406.78" cy="572.87" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="450.89" cy="568.56" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="495.00" cy="559.74" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="539.11" cy="555.51" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="583.22" cy="548.02" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="627.33" cy="540.89" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="671.44" cy="535.22" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="715.56" cy="529.15" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="759.67" cy="520.27" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="803.78" cy="515.26" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="847.89" cy="507.65" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<circle cx="892.00" cy="500.18" r="3.6" fill="#142f40" stroke="#142f40" stroke-width="2"/>
+<polyline points="98.00,664.51 142.11,664.05 186.22,662.03 230.33,661.17 274.44,660.31 318.56,660.03 362.67,659.22 406.78,659.38 450.89,658.95 495.00,658.72 539.11,657.44 583.22,657.01 627.33,656.47 671.44,656.07 715.56,655.55 759.67,654.05 803.78,655.76 847.89,655.17 892.00,655.54" fill="none" stroke="#b34b2d" stroke-width="3.1" />
+<circle cx="98.00" cy="664.51" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="142.11" cy="664.05" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="186.22" cy="662.03" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="230.33" cy="661.17" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="274.44" cy="660.31" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="318.56" cy="660.03" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="362.67" cy="659.22" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="406.78" cy="659.38" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="450.89" cy="658.95" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="495.00" cy="658.72" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="539.11" cy="657.44" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="583.22" cy="657.01" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="627.33" cy="656.47" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="671.44" cy="656.07" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="715.56" cy="655.55" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="759.67" cy="654.05" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="803.78" cy="655.76" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="847.89" cy="655.17" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<circle cx="892.00" cy="655.54" r="3.6" fill="#b34b2d" stroke="#b34b2d" stroke-width="2"/>
+<text x="932.00" y="504.00" font-size="15" fill="#516575" font-weight="700" text-anchor="start">W1000</text>
+<text x="932.00" y="542.00" font-size="23" fill="#142f40" font-weight="700" text-anchor="start">376.7 s</text>
+<text x="932.00" y="563.00" font-size="15" fill="#516575" font-weight="400" text-anchor="start">battle clock</text>
+<text x="932.00" y="610.00" font-size="23" fill="#b34b2d" font-weight="700" text-anchor="start">21.6 s</text>
+<text x="932.00" y="631.00" font-size="15" fill="#516575" font-weight="400" text-anchor="start">elapsed</text>
+<path d="M52.00 727.00L1068.00 727.00" stroke="#d8dfdf" stroke-width="1" />
+<text x="52.00" y="757.00" font-size="15" fill="#516575" font-weight="400" text-anchor="start">Damage is capped at remaining HP for each logged hit. Unrecorded HP changes are left unattributed.</text>
+<text x="52.00" y="782.00" font-size="15" fill="#516575" font-weight="400" text-anchor="start">The private simulation uses 1/60-second battle steps. Elapsed combat time excludes preparation and settlement.</text>
+</g>
+</svg>

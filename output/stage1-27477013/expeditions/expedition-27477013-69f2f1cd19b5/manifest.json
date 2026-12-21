@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "inputs": {
+    "files.json": {
+      "gzip": "343cce82aac0f76aaf9452b25c4e3cf6e1a72e1b08031e4c5b05f454bbf8446e",
+      "sha256": "b0d1b3ca5158a7418d79537bff1e8d712f083c60c194a0476a83bf28ed5a2d08"
+    },
+    "mods/results.jsonl": {
+      "gzip": "f6560b9dd59fd15aa948bde5f58486f12fe339c730f4fc5aa16a650cfd4426e7",
+      "sha256": "b7825b71f1e44a19d7c6abb412178b594927c85fa5eaf36ba7fa62795c4b264d"
+    },
+    "mods/Catalog/observe.lua": {
+      "gzip": "e49ea5f0d25d624998472908adeb654eb67b59c9ccabb9a86e256c0400168cc9",
+      "sha256": "48359d0f1347bb8027b8485466d4934dd78dc64aeefd546ca8e23e11da379f9e"
+    },
+    "mods/tables.tsv": {
+      "gzip": "53e4e831387845b672d95e870dfb2c5114055a62622750df90124617df407b1a",
+      "sha256": "d6501d827beb83c2a3ca4c1f67283776770c2c54c3682f314b510d097df6dd50"
+    },
+    "mods/waves.jsonl": {
+      "gzip": "44430c5e510907c0c0e0b08b07eab1a1b780db260c402deba3015b13eb668963",
+      "sha256": "69f2f1cd19b5cf6b3f36804c11b62a2a1aef60c4e2201912cd5b8497f14ff91f"
+    }
+  },
+  "tables": {
+    "waves.csv": "d3b14d8faffeb8a1825090f8bba036d6595e007ec3555fdd81e733508b66909f",
+    "report.json": "f65559c004698f2dfee24f87c6761e42e226292ea7424ecdbc6f26cf21d08ff6"
+  },
+  "analyzer": {
+    "expedition.py": "c13195e7d1833c4a3c8818ee8dcf86547127e46ef5db5cae39db0537cc310ffb",
+    "expedition_ledger.py": "f045b39b35d014fcb0321a8ec77b89121e66186b8c6255b3b555d75f06ead3bf",
+    "expedition_store.py": "21fe2e2344f20500bf6da24467caf686957bca82e309faba19b037c1d7854d09",
+    "analyze.py": "4140b7bff31e34f0cb27b90764132fc718c5ce35200cfea015951db41437926f",
+    "measure.py": "e44a50891ae849daad54331bfe644c5ba3704d9f6e8d000889c8c640b762d007",
+    "road.py": "e4295faa2ec4fdad4b93218a0c640f26547eef177bab3a3973a81c8a9a951135",
+    "rules.py": "f2faff21a7b1ca3b78f62a0a0037bdd20779f0b55464b84cc75050d1a56fc2b3",
+    "journey.py": "32e91e9211590e29e857a1ec62f5d92c0d33dcc945519c2ef6792046247d050c",
+    "budget.py": "46e2edcf0049f46d0f89590cab58a9006ac34920d95af889295462084214d815",
+    "draws.py": "c7064926fb2429fe8a2b6bff17b9ebc4e1765d5fff3aad1b4f4fb9f93f18dcd0",
+    "formations.py": "9e20d184ab3c81739c6faf858858a486ca0e4c01509b3ea8163fe94ea541bd16",
+    "offers.py": "ff7adb51f513d2232648726a8105df3c9d3ace75cd81c0e7aa91e3524d16dd85",
+    "comeback.py": "dbc5615ad40dd677827fe84830e0933b008fc40d4fa9baf068e609c78d2320e5",
+    "transactions.py": "6363b33cc1c8dd7574be8af9281ba5115f4c949361602add251bd7e85ffbdc7e",
+    "settlement.py": "c995f8cdb416236c2ff00dad4ee3a21c9b0700b50e6b72e789ad7f81099eaaea"
+  },
+  "stream": "69f2f1cd19b5cf6b3f36804c11b62a2a1aef60c4e2201912cd5b8497f14ff91f",
+  "build": "27477013"
+}
