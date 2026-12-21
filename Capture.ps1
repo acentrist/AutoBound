@@ -77,6 +77,32 @@ if ($collectLab) {
     $lab=Join-Path $PSScriptRoot 'Lab'
     $parts=@(Get-ChildItem -LiteralPath $lab -File -Filter '*.lua' | Sort-Object Name)
     if ($parts[0].Name -ne '00_setup.lua' -or $parts[-1].Name -ne '99_run.lua') {throw 'Incomplete Lab sources'}
+    # Keep the Lab byte-identical for earlier replays. Apply expedition hooks
+    # only in this new capture, including when OutDir is inside a Git checkout.
+    if ($Study -eq 'expedition') {
+        $overlay=Join-Path $stage 'driver'
+        $overlayLab=Join-Path $overlay 'Lab'
+        [void][IO.Directory]::CreateDirectory($overlayLab)
+        $changed='98_journey.lua','98_series.lua'
+        foreach ($name in $changed) {
+            [IO.File]::Copy((Join-Path $lab $name),(Join-Path $overlayLab $name),$false)
+        }
+        $patch=Join-Path $PSScriptRoot 'Expedition\journey.patch'
+        $files['Expedition/journey.patch']=(Get-FileHash -LiteralPath $patch).Hash.ToLowerInvariant()
+        $ceiling=$env:GIT_CEILING_DIRECTORIES
+        try {
+            $env:GIT_CEILING_DIRECTORIES=$stage
+            & git -c core.autocrlf=false -C $overlay apply --no-index --whitespace=error --include=Lab/98_journey.lua --include=Lab/98_series.lua $patch
+            if ($LASTEXITCODE) {throw 'Expedition hooks do not match this Lab. Inspect the changed source.'}
+        } finally { $env:GIT_CEILING_DIRECTORIES=$ceiling }
+        $parts=@(foreach ($part in $parts) {
+            if ($changed -contains $part.Name) {
+                $new=Get-Item -LiteralPath (Join-Path $overlayLab $part.Name)
+                if ((Get-FileHash $new.FullName).Hash -eq (Get-FileHash $part.FullName).Hash) {throw 'Expedition hooks were not applied'}
+                $new
+            } else { $part }
+        })
+    }
     $source=Join-Path $catalog 'observe.lua'
     $observer=[IO.File]::ReadAllText($source)
     $marker='pcall(collect)'

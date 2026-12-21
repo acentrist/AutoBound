@@ -474,11 +474,6 @@ local function identity(s,u)
  return s.identities[u]
 end
 local function describe(s,u)
- if u.isShadowMinion then
-    return {id=identity(s,u),follower=true,kind=u.kind,tier=u.shadowTier,
-            boss=u.isBossFollower,leaves=u.followerLeavesAtWave,
-            stats=take(u.stats,"atk hp aspd distance"),base=take(u.shadowBaseStats or {},"atk hp aspd")}
- end
  local row={id=identity(s,u),symbol=u.sym,grade=u.grade,rank=u.rank,level=u.absorbLV,traits={},imprints={},
     owner=A.identity(u),awakened=A.stage(u),chosen=copy((u.awakening or {}).selected or {})}
  for i,imp in ipairs(u.imprints or {})do row.imprints[i]={id=imp.id,level=imp.level}end
@@ -493,7 +488,6 @@ function Journey.roster(s)
  return result
 end
 local function chooseClass(s,m,opts)
- if s.promoteChoice then return s.promoteChoice(m)end
  if m.targetRank==2 then
     local first=opts.branch or 1
     if not m.options[first].locked then return first end
@@ -533,15 +527,14 @@ local function choices(s,opts,steps)
        local wait,unit
        for _,u in ipairs(b.rosterUnits)do
           if u.needsClassSelect then wait=true;break end
-          if not u.isShadowMinion and A.available(b,u)and not unit then unit=u end
+          if A.available(b,u)and not unit then unit=u end
        end
        if wait then s.tick(1/60)
        elseif unit then
           local hand=assert(A.offer(unit,love.math.random))
           local row={kind="awakening",before=describe(s,unit),choices=copy(hand),pos=1,
              blocked=s.env.BattleStartGuard.awakeningWaits(b)}
-          if s.awakenChoice then row.pos=s.awakenChoice(unit,hand)end
-          assert(A.choose(unit,hand[row.pos]),"Failed awakening")
+          assert(A.choose(unit,hand[1]),"Failed awakening")
           row.after=describe(s,unit)
           steps[#steps+1]=row
        else return end

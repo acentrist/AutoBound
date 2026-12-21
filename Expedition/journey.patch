@@ -1,0 +1,154 @@
+diff --git a/Lab/98_journey.lua b/Lab/98_journey.lua
+index be049f6..32c349a 100644
+--- a/Lab/98_journey.lua
++++ b/Lab/98_journey.lua
+@@ -475,4 +475,9 @@ local function identity(s,u)
+ end
+ local function describe(s,u)
++ if u.isShadowMinion then
++    return {id=identity(s,u),follower=true,kind=u.kind,tier=u.shadowTier,
++            boss=u.isBossFollower,leaves=u.followerLeavesAtWave,
++            stats=take(u.stats,"atk hp aspd distance"),base=take(u.shadowBaseStats or {},"atk hp aspd")}
++ end
+  local row={id=identity(s,u),symbol=u.sym,grade=u.grade,rank=u.rank,level=u.absorbLV,traits={},imprints={},
+     owner=A.identity(u),awakened=A.stage(u),chosen=copy((u.awakening or {}).selected or {})}
+@@ -489,4 +494,5 @@ function Journey.roster(s)
+ end
+ local function chooseClass(s,m,opts)
++ if s.promoteChoice then return s.promoteChoice(m)end
+  if m.targetRank==2 then
+     local first=opts.branch or 1
+@@ -528,5 +534,5 @@ local function choices(s,opts,steps)
+        for _,u in ipairs(b.rosterUnits)do
+           if u.needsClassSelect then wait=true;break end
+-          if A.available(b,u)and not unit then unit=u end
++          if not u.isShadowMinion and A.available(b,u)and not unit then unit=u end
+        end
+        if wait then s.tick(1/60)
+@@ -535,5 +541,6 @@ local function choices(s,opts,steps)
+           local row={kind="awakening",before=describe(s,unit),choices=copy(hand),pos=1,
+              blocked=s.env.BattleStartGuard.awakeningWaits(b)}
+-          assert(A.choose(unit,hand[1]),"Failed awakening")
++          if s.awakenChoice then row.pos=s.awakenChoice(unit,hand)end
++          assert(A.choose(unit,hand[row.pos]),"Failed awakening")
+           row.after=describe(s,unit)
+           steps[#steps+1]=row
+diff --git a/Lab/98_series.lua b/Lab/98_series.lua
+index 68e2a46..2725bb7 100644
+--- a/Lab/98_series.lua
++++ b/Lab/98_series.lua
+@@ -223,6 +223,6 @@ function Journey.arm(s,row,w,opts)
+    row.crown=K.selectOldCrownSymbol(target,ctx)
+  end
+- if allowed(s,"04")then
+-    for _,key in ipairs(ordinary)do
++ if allowed(s,"04")and (not opts.banAt or n>=opts.banAt)then
++    for _,key in ipairs(opts.banOrder or ordinary)do
+        if key~=target and row.grid:find(key)and K.selectBanStampSymbol(key,ctx)then
+           row.ban=key;break
+@@ -473,4 +473,5 @@ function Journey.spin(s,opts,rec)
+  rec.spins[#rec.spins+1]=q
+  Journey.arm(s,q,w,opts)
++ if s.armHammer then s.armHammer(s,q,w,opts)end
+  q.mirror=K.isOwned(K.getById("08"))
+  q.bloodline=K.isOwned(K.getById("15"))
+@@ -506,4 +507,5 @@ function Journey.spin(s,opts,rec)
+  q.mods=modifierSummary(slot._coreSpinMods)
+  q.spore=slot._coreSpinMods.sporeSymbol
++ if q.armedHammer then s.stopHammer(slot,q,opts.target)end
+  local function settle(key)
+    for i=1,35 do slot:update(.1)end
+@@ -559,8 +561,9 @@ function Journey.battle(s,opts,rec)
+  rec.fighters={}
+  for _,u in ipairs(b.allies)do
+-    if u.rosterIndex and not actors[u.rosterIndex]then
++    if u.rosterIndex and rec.field[u.rosterIndex] and not actors[u.rosterIndex]then
+        actors[u.rosterIndex]=u
+        local d=take(u,"sym grade rank hp maxhp dmg atkPeriod absorbLV x y")
+        d.id=rec.field[u.rosterIndex].id
++       if u.isShadowMinion then d.follower=true end
+        rec.fighters[u.rosterIndex]=d
+     else
+@@ -585,5 +588,5 @@ function Journey.battle(s,opts,rec)
+    finish(evt)
+  end
+- for tick=1,10800 do
++ for tick=1,opts.battleLimit or 10800 do
+     s.tick(1/60)
+     if b.gameOver or b.mode~="battle"then rec.ticks=tick;break end
+@@ -600,5 +603,5 @@ function Journey.battle(s,opts,rec)
+  assert(rec.ticks,"Battle timeout")
+ end
+-function Journey.series(data,build,opts)
++function Journey.series(data,build,opts,driver)
+  local s=build(opts)
+  local b,env=s.b,s.env
+@@ -611,8 +614,10 @@ function Journey.series(data,build,opts)
+  data.cores=Journey.owned()
+  data.choices=copy(K.favoriteSet())
++ if driver then driver:begin(s,data)end
+  for k=1,opts.waves do
+     local w=b.wave.id+1
+     local r={wave=w,spins={},steps={},hands={},open=state(s)}
+     data.rows[k]=r
++    if driver then driver:open(s,r)end
+     r.calls={open=drawCountNow()}
+     s.phase="open"
+@@ -628,4 +633,5 @@ function Journey.series(data,build,opts)
+     -- which a pending Comeback Lever would overlap Bloodline Seal.
+     local plan=opts
++    if driver then plan=driver:plan(s,r,opts)end
+     if opts.train=="rotate"then
+        plan=copy(opts);plan.target=s.target or opts.target;r.target=plan.target
+@@ -636,25 +642,35 @@ function Journey.series(data,build,opts)
+     for n=1,plan.draws do
+        s.phase="draw"..n
+-       if n==plan.consumeAt then Journey.redeem(s,plan,r)end
+-       Journey.trim(s,opts,r,data.limit)
++       if driver and driver.prepare then driver:prepare(s,r,plan,n,data.limit)
++       else
++          if n==plan.consumeAt then Journey.redeem(s,plan,r)end
++          Journey.trim(s,opts,r,data.limit)
++       end
+        if not Journey.spin(s,plan,r)then break end
+     end
+     r.calls.spins=drawCountNow()
+     s.phase="field"
+-    if s.hold then r.expired=Journey.identity(s,s.hold);s.hold=nil end
+-    Journey.reserve(s,opts,r)
+-    if opts.trim then Journey.trim(s,opts,r,opts.trim)end
+-    if s.hold then
+-       assert(Journey.identity(s,s.hold)==r.reserve,"Unknown reserved donor")
+-    else r.reserve=nil end
++    if driver and driver.deploy then driver:deploy(s,r,opts,data.limit)
++    else
++       if s.hold then r.expired=Journey.identity(s,s.hold);s.hold=nil end
++       Journey.reserve(s,opts,r)
++       if opts.trim then Journey.trim(s,opts,r,opts.trim)end
++       if s.hold then
++          assert(Journey.identity(s,s.hold)==r.reserve,"Unknown reserved donor")
++       else r.reserve=nil end
++    end
+     r.held=Journey.owned()
+     r.sealPre=Journey.seal()
+     r.stock=Journey.marketState(s.ui)
+     r.calls.ready=drawCountNow()
+-    Journey.battle(s,opts,r)
++    if driver then driver:battle(s,opts,r)
++    else Journey.battle(s,opts,r)end
+     r.calls.battle=drawCountNow()
+     r.sealClose=Journey.seal()
+     if s.stone then r.closing=Journey.cards(s)end
+-    if b.gameOver then break end
++    if b.gameOver then
++       if driver then driver:finish(s,r,data)end
++       break
++    end
+     r.refresh=Journey.transition(s.up,s.ui,true,w,nil,I.offer)
+     r.calls.refresh=drawCountNow()
+@@ -665,4 +681,5 @@ function Journey.series(data,build,opts)
+     r.sealNext=Journey.seal()
+     r.calls.close=drawCountNow()
++    if driver then driver:finish(s,r,data)end
+  end
+  return data

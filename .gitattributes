@@ -4,5 +4,6 @@
 output/**/raw/tables.tsv whitespace=-blank-at-eol
 *.gz binary
 *.lua -text
+*.patch -text whitespace=-blank-at-eol
 *.toml -text
 analyze.py -text

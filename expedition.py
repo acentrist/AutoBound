@@ -5,12 +5,15 @@ import json
 import math
 import sys
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 import budget
 import journey
 import measure
 import road
+import rules
+from settlement import shift
 from journey import arr
 from transactions import interest
 
@@ -66,6 +69,37 @@ def encounter(w):
 
 def crest(u, name):
     return next((x["level"] for x in u.get("imprints", []) if x["id"] == name), 0)
+
+
+@lru_cache(maxsize=2048)
+def reel_position(tick, speed, acceleration, period):
+    return shift(tick, speed, acceleration, period)
+
+
+def audit_hammer(c, key, spin):
+    h = spin["hammer"]
+    c.fields("hammer", key, spin, dict(armedHammer=True, ok=True))
+    c.check("hammer", key + "/active", spin["mods"]["hammerFate"], True)
+    for k in ("stops", "strips", "actual"):
+        require(len(h[k]) == 3, f"Expected three reels in {key}/{k}")
+    intended = [""] * 9
+    for i, (stop, strip, actual) in enumerate(zip(h["stops"], h["strips"], h["actual"])):
+        col = f"{key}/reel{i+1}"
+        require(len(strip) == actual["period"] == 64 and set(strip) <= set("WASMDHJ"), "Invalid strip " + col)
+        require(type(actual["tick"]) is int and 0 <= actual["tick"] <= 600, "Invalid stop tick " + col)
+        p = reel_position(actual["tick"], actual["speed"], actual["accel"], actual["period"])
+        c.fields("hammer", col, actual, dict(pos=p["position"], stop=p["stop"], shift=p["shift"]))
+        c.check("hammer", col + "/requested", stop, actual["stop"])
+        intended[i::3] = (strip * 2)[stop - 1:stop + 2]
+    c.check("hammer", key + "/intent", h["intent"], "".join(intended))
+    wins, _ = rules.evaluate(h["intent"])
+    c.check("hammer", key + "/lines", h["lines"], sum(x == h["symbol"] for x in wins.values()))
+    # The raw strips can change while rotating. Actual receipts must match
+    # the settled board regardless of whether the plan's prediction held.
+    stage = spin["stages"][0]
+    paid, _ = rules.evaluate(stage["code"])
+    for j, call in enumerate(stage["calls"]):
+        c.check("hammer", f"{key}/receipt{j}", call["sym"], paid.get(call["line"]))
 
 
 def bet_details(r, default=1):
@@ -188,6 +222,7 @@ class Review:
         self.signal = None
         self.sources = set()
         self.windows = Counter()
+        self.stops = Counter()
         self.c.fields("setup", "initial", self.last, dict(coins=550, jungsu=2, hp=7, slots=0, count=0,
                       finished=0, spinCount=0, terminal=False, mode="spin", coreFreeRerollsRemaining=2))
         self.c.fields("setup", "profile", begin, dict(map=44, mode="full", difficulty=3, cores=["10"], limit=8))
@@ -262,6 +297,20 @@ class Review:
         c.check("inventory", key, self.balance[0], arr(r["held"]))
         self.stock, self.items = road.validate_shop(c, key, r, self.catalog, self.stock, self.items)
         pending = road.validate_draws(c, key, r, d, self.catalog, held)
+        stopped = 0
+        for i, spin in enumerate(r["spins"], 1):
+            if not spin["ok"]:
+                continue
+            c.check("hammer", f"{key}/{i}/action", "hammer" in spin, bool(spin["mods"].get("hammerFate")))
+            if "hammer" in spin:
+                stopped += 1
+                c.check("hammer", f"{key}/{i}/owned", "26" in r["held"], True)
+                audit_hammer(c, f"{key}/{i}", spin)
+                actual = spin["stages"][0]["code"]
+                ordinary = set(actual) - {"J"}
+                self.stops.update(plays=1, matched=int(actual == spin["hammer"]["intent"]),
+                                  jackpot=int(len(ordinary) <= 1), target=int(ordinary == {r["target"]}))
+        c.check("hammer", key + "/limit", stopped <= 1, True)
         follow_roster(c, key, r, self.known, self.catalog)
         money(c, key, r, pending)
         if "door" in r:
@@ -314,6 +363,7 @@ class Review:
                          exposed=sum(f.get("exposed", 0) for f in log.get("foes", [])),
                          paid_hits=log.get("taken", {}).get("paid", {}).get("count", 0),
                          seraph_kills=log.get("kills", {}).get(str(seraph.get("id")), 0),
+                         hammer=next((x["stages"][0]["code"] for x in r["spins"] if "hammer" in x), None),
                          elves=sum(u.get("owner") == "A03" for u in fighters),
                          followers=sum(bool(u.get("follower")) for u in self.roster),
                          recruited=recruits, follower_share=share, ticks=r["ticks"], duration=e["duration"],
@@ -339,7 +389,7 @@ class Review:
         outcome = ("unresolved" if unresolved else "invalid" if review["failed"] else "defeat" if final["terminal"]
                    else "clear" if clear else "horizon")
         return dict(**final, outcome=outcome, continuous_clear=clear, clean_clear=clear and self.first_hit is None,
-                    windows=dict(self.windows), all_waves_won=clear and self.totals["wins"] == w,
+                    windows=dict(self.windows), hammer=dict(self.stops), all_waves_won=clear and self.totals["wins"] == w,
                     first=self.first, materials=dict(self.materials), timing=dict(self.time), totals=dict(self.totals),
                     comparison=(self.divergence or "matched") if self.ref else None, audit=review)
 
