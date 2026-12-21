@@ -159,6 +159,12 @@ At W1200 the Ash + Royal boss began with 3.301 × 10²² HP after Majesty. At 41
 
 The projections integrate overtime through its ceiling. They assume stationary pre-overtime damage, the same boss and hosts, uninterrupted survival and contact, and four ordinary followers. No W1300 or W1500 victory is asserted. Keep a separate branch for mechanics that scale with **enemy HP** or multiply damage more than once against a lone target. A fixed attack bonus can only delay this bottleneck.
 
+### Test the model on a team earned from W1
+
+The [registered inputs](gate900.json) fix a timing forecast for W950 and W1000 from the first four-follower W900 path. They contain only gatekeepers at W750, 800, 850 and 900. Label 947, attempt 3, used Hammer and kept Phantom. For each input, integrate the damage multiplier through its observed duration. Multiply by `(1.036 / 1.018) ^ (target − observed wave)`. Take the median adjusted area, then invert the continuous curve. The [estimator](gate_forecast.py) gives 357.06 and 372.10 battle seconds respectively. Do not refit the W1000 forecast after seeing W950.
+
+On W700–900, a retrospective check using the previous four gates each time had a median absolute error of about 1.6 battle seconds. Reaching a gate, winning it, surviving its opening and timing the win are different questions. A failure to win remains a failure and has no observed winning duration. The [campaign report](output/stage1-27477013/expeditions/Results.md) records the comparison once the panel has closed.
+
 [Measured ceiling](output/stage1-27477013/gatekeeper-27477013-0551450716b7/ceiling.json) · [Forecast and stronger upgrades](output/stage1-27477013/outlook-27477013-de8b9ce659d5/forecast.csv)
 
 ## Questions from the supplied studies

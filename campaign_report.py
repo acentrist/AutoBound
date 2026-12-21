@@ -14,6 +14,7 @@ import handoff
 import evaluation
 import procurement
 import gate_plot
+import gate_forecast
 import opening_audit
 from policy_replay import observations
 
@@ -253,6 +254,8 @@ def render(data, best):
                               "The [gatekeeper records](gates.csv) include their IDs, recruitment ages, "
                               "attack at entry, the first disable and subsequent gaps. Control gap counts "
                               "begin only after a first Blind, stun or time stop. They exclude the opening.", ""])
+    if data.get("gate_timing"):
+        lines.extend(gate_forecast.present(data["gate_timing"],table))
     lines.extend(["## Elapsed time", "",
                   f"Total time inside this attempt was **{elapsed(best['elapsed'])}**. The game reported "
                   f"{elapsed(t['duration'])} of combat. The ratio including preparation and output was "
@@ -365,6 +368,10 @@ def build(root, *, verify=True):
                 unresolved=sum(g["unresolved"] for g in groups), cohorts=groups, evaluation=evaluation.evaluate(root,paths),
                 comparisons=compare(paths), attempts=[p.summary() for p in paths])
     data["plot"] = bool(len(selected.gate_log) >= 4 and selected.gate_log[-1]["fraction"] is not None)
+    outlook=gate_forecast.for_panel(paths)
+    if outlook:
+        data["gate_timing"]=outlook
+        write_csv(root/"gate_timing.csv",outlook["rows"])
     if data["plot"]:
         (root / "gatekeepers.svg").write_text(gate_plot.svg(selected.gate_log),encoding="utf-8",newline="\n")
     store.write(root / "campaigns.json", data)
