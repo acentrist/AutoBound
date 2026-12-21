@@ -161,12 +161,19 @@ class Decisions(unittest.TestCase):
               a=F.shop(p.input,p.field.units,ctx)
            end
            for _,k in ipairs({"kind","id","pos","discard"})do
-              if a[k]~=p.action[k]then return "false"end
+              if a[k]~=p.action[k]then
+                 if e.kind:match("^core_")then
+                    assert(a.kind=="skip"and p.action.kind=="reroll"and #p.input.held==8)
+                    for _,id in ipairs(p.input.held)do assert(M.cores[id]=="target")end
+                 end
+                 return "false"
+              end
            end
            return "true"
         end
         """)
         results = Counter()
+        saved, windows = 0, set()
         folder = OUTPUT / "stage1-27477013/experiments/practice-27477013-abf136dc33c5"
         with gzip.open(folder / "raw/mods/practice.jsonl.gz", "rt", encoding="utf8") as stream:
             for line in stream:
@@ -179,8 +186,14 @@ class Decisions(unittest.TestCase):
                         # Old journal did not save the full door context. Check early rewards only.
                         if x["wave"] > 150:
                             continue
-                    results[x["kind"].split("_")[0], self.vm.read_json("checkAction", x)] += 1
-        self.assertEqual(results, {("core", True): 166, ("shop", True): 78, ("shop", False): 75,
+                    same = self.vm.read_json("checkAction", x)
+                    results[x["kind"].split("_")[0], same] += 1
+                    if not same and x["kind"] == "core_reroll":
+                        saved += x["proposal"]["input"]["price"]
+                        windows.add(x["wave"])
+        self.assertEqual((saved, len(windows)), (280, 21))
+        self.assertEqual(results, {("core", True): 54, ("core", False): 112,
+                                   ("shop", True): 78, ("shop", False): 75,
                                    ("door", True): 11})
 
     def test_all_possible_first_core_hands(self):
@@ -218,6 +231,8 @@ class Decisions(unittest.TestCase):
         assert(F.core(v).kind=="skip")
         v.cards[1]="41"
         assert(not pcall(F.core,v))
+        v.held=M.offers.targets;v.cards={"01","02","03"};v.price=0;v.free=1;v.spent=0
+        assert(F.core(v).kind=="skip")
         """)
 
     def test_all_gear_pairs_with_capacity(self):

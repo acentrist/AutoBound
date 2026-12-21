@@ -16,10 +16,12 @@ function F.core(v)
           and integer(v.spent)and integer(v.free)and integer(v.order)and v.order>0
           and integer(v.attempt)and v.attempt>0,"Incomplete core offer")
    local copy,seen=T.copy(v),{}
+   local complete=0
    copy.held={}
    for i,k in ipairs(v.held)do
       known(k);assert(not seen[k],"Duplicate equipped core")
       copy.held[i],seen[k]=k,true
+      if M.cores[k]=="target"then complete=complete+1 end
    end
    -- Break ties between expendable cores by ID. Never reorder the visible hand.
    table.sort(copy.held)
@@ -27,6 +29,7 @@ function F.core(v)
       known(k);assert(not seen[k],"Duplicate or already equipped offer")
       seen[k]=true
    end
+   if complete==#M.offers.targets then return {kind="skip"}end
    local a=C.core(M.offers,copy)
    if a.kind=="reroll"then assert(v.price>0 or v.free>0,"Missing free reroll")end
    return a
