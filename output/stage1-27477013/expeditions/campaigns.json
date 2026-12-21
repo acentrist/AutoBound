@@ -569,6 +569,24 @@
           "unresolved_before": 0
         },
         {
+          "wave": 15,
+          "starts": 1,
+          "reached": 1,
+          "won": 1,
+          "undamaged": 1,
+          "perfect": 1,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
+          "starts": 1,
+          "reached": 1,
+          "won": 1,
+          "undamaged": 1,
+          "perfect": 1,
+          "unresolved_before": 0
+        },
+        {
           "wave": 25,
           "starts": 1,
           "reached": 1,
@@ -627,6 +645,24 @@
       "milestones": [
         {
           "wave": 10,
+          "starts": 2,
+          "reached": 2,
+          "won": 2,
+          "undamaged": 2,
+          "perfect": 2,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 15,
+          "starts": 2,
+          "reached": 2,
+          "won": 2,
+          "undamaged": 2,
+          "perfect": 2,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
           "starts": 2,
           "reached": 2,
           "won": 2,
@@ -701,6 +737,24 @@
           "unresolved_before": 0
         },
         {
+          "wave": 15,
+          "starts": 1,
+          "reached": 1,
+          "won": 1,
+          "undamaged": 1,
+          "perfect": 1,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
+          "starts": 1,
+          "reached": 1,
+          "won": 1,
+          "undamaged": 1,
+          "perfect": 1,
+          "unresolved_before": 0
+        },
+        {
           "wave": 25,
           "starts": 1,
           "reached": 1,
@@ -732,6 +786,24 @@
       "milestones": [
         {
           "wave": 10,
+          "starts": 1,
+          "reached": 1,
+          "won": 1,
+          "undamaged": 1,
+          "perfect": 1,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 15,
+          "starts": 1,
+          "reached": 1,
+          "won": 1,
+          "undamaged": 1,
+          "perfect": 1,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
           "starts": 1,
           "reached": 1,
           "won": 1,
@@ -803,6 +875,24 @@
           "won": 2,
           "undamaged": 2,
           "perfect": 2,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 15,
+          "starts": 2,
+          "reached": 2,
+          "won": 2,
+          "undamaged": 1,
+          "perfect": 1,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
+          "starts": 2,
+          "reached": 1,
+          "won": 1,
+          "undamaged": 1,
+          "perfect": 1,
           "unresolved_before": 0
         },
         {
@@ -908,6 +998,24 @@
           "unresolved_before": 0
         },
         {
+          "wave": 15,
+          "starts": 2,
+          "reached": 2,
+          "won": 2,
+          "undamaged": 2,
+          "perfect": 2,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
+          "starts": 2,
+          "reached": 0,
+          "won": 0,
+          "undamaged": 0,
+          "perfect": 0,
+          "unresolved_before": 0
+        },
+        {
           "wave": 25,
           "starts": 2,
           "reached": 0,
@@ -1007,6 +1115,24 @@
           "won": 4,
           "undamaged": 4,
           "perfect": 4,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 15,
+          "starts": 6,
+          "reached": 4,
+          "won": 4,
+          "undamaged": 4,
+          "perfect": 4,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
+          "starts": 6,
+          "reached": 3,
+          "won": 2,
+          "undamaged": 2,
+          "perfect": 2,
           "unresolved_before": 0
         },
         {
@@ -1112,6 +1238,24 @@
           "unresolved_before": 0
         },
         {
+          "wave": 15,
+          "starts": 4,
+          "reached": 2,
+          "won": 1,
+          "undamaged": 1,
+          "perfect": 1,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
+          "starts": 4,
+          "reached": 1,
+          "won": 0,
+          "undamaged": 0,
+          "perfect": 0,
+          "unresolved_before": 0
+        },
+        {
           "wave": 25,
           "starts": 4,
           "reached": 0,
@@ -1214,6 +1358,24 @@
           "unresolved_before": 0
         },
         {
+          "wave": 15,
+          "starts": 2,
+          "reached": 2,
+          "won": 2,
+          "undamaged": 2,
+          "perfect": 2,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
+          "starts": 2,
+          "reached": 2,
+          "won": 2,
+          "undamaged": 1,
+          "perfect": 1,
+          "unresolved_before": 0
+        },
+        {
           "wave": 25,
           "starts": 2,
           "reached": 2,
@@ -1283,6 +1445,24 @@
           "wave": 10,
           "starts": 2,
           "reached": 2,
+          "won": 0,
+          "undamaged": 0,
+          "perfect": 0,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 15,
+          "starts": 2,
+          "reached": 0,
+          "won": 0,
+          "undamaged": 0,
+          "perfect": 0,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
+          "starts": 2,
+          "reached": 0,
           "won": 0,
           "undamaged": 0,
           "perfect": 0,
@@ -1391,6 +1571,24 @@
           "unresolved_before": 0
         },
         {
+          "wave": 15,
+          "starts": 8,
+          "reached": 7,
+          "won": 4,
+          "undamaged": 4,
+          "perfect": 4,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
+          "starts": 8,
+          "reached": 3,
+          "won": 2,
+          "undamaged": 2,
+          "perfect": 2,
+          "unresolved_before": 0
+        },
+        {
           "wave": 25,
           "starts": 8,
           "reached": 2,
@@ -1493,6 +1691,24 @@
           "unresolved_before": 0
         },
         {
+          "wave": 15,
+          "starts": 1,
+          "reached": 1,
+          "won": 1,
+          "undamaged": 1,
+          "perfect": 1,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
+          "starts": 1,
+          "reached": 1,
+          "won": 1,
+          "undamaged": 1,
+          "perfect": 1,
+          "unresolved_before": 0
+        },
+        {
           "wave": 25,
           "starts": 1,
           "reached": 1,
@@ -1561,6 +1777,24 @@
           "unresolved_before": 0
         },
         {
+          "wave": 15,
+          "starts": 1,
+          "reached": 0,
+          "won": 0,
+          "undamaged": 0,
+          "perfect": 0,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
+          "starts": 1,
+          "reached": 0,
+          "won": 0,
+          "undamaged": 0,
+          "perfect": 0,
+          "unresolved_before": 0
+        },
+        {
           "wave": 25,
           "starts": 1,
           "reached": 0,
@@ -1597,6 +1831,24 @@
           "won": 2,
           "undamaged": 2,
           "perfect": 2,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 15,
+          "starts": 2,
+          "reached": 2,
+          "won": 0,
+          "undamaged": 0,
+          "perfect": 0,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
+          "starts": 2,
+          "reached": 0,
+          "won": 0,
+          "undamaged": 0,
+          "perfect": 0,
           "unresolved_before": 0
         },
         {
@@ -1648,6 +1900,24 @@
           "unresolved_before": 0
         },
         {
+          "wave": 15,
+          "starts": 1,
+          "reached": 1,
+          "won": 1,
+          "undamaged": 1,
+          "perfect": 1,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
+          "starts": 1,
+          "reached": 1,
+          "won": 1,
+          "undamaged": 1,
+          "perfect": 1,
+          "unresolved_before": 0
+        },
+        {
           "wave": 25,
           "starts": 1,
           "reached": 1,
@@ -1687,6 +1957,24 @@
           "unresolved_before": 0
         },
         {
+          "wave": 15,
+          "starts": 2,
+          "reached": 2,
+          "won": 1,
+          "undamaged": 1,
+          "perfect": 1,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
+          "starts": 2,
+          "reached": 1,
+          "won": 0,
+          "undamaged": 0,
+          "perfect": 0,
+          "unresolved_before": 0
+        },
+        {
           "wave": 25,
           "starts": 2,
           "reached": 0,
@@ -1723,6 +2011,24 @@
           "won": 10,
           "undamaged": 10,
           "perfect": 10,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 15,
+          "starts": 10,
+          "reached": 10,
+          "won": 10,
+          "undamaged": 9,
+          "perfect": 9,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
+          "starts": 10,
+          "reached": 6,
+          "won": 5,
+          "undamaged": 5,
+          "perfect": 5,
           "unresolved_before": 0
         },
         {
@@ -1789,6 +2095,24 @@
           "won": 9,
           "undamaged": 9,
           "perfect": 9,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 15,
+          "starts": 10,
+          "reached": 9,
+          "won": 8,
+          "undamaged": 8,
+          "perfect": 8,
+          "unresolved_before": 0
+        },
+        {
+          "wave": 20,
+          "starts": 10,
+          "reached": 7,
+          "won": 7,
+          "undamaged": 6,
+          "perfect": 6,
           "unresolved_before": 0
         },
         {
@@ -1894,7 +2218,11 @@
               "end_followers": 0,
               "end_dual_archers": 3,
               "wait_for_earthquake": 122,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": false,
+              "first_gap": "Overlord",
+              "battle_seconds": 2830.905,
+              "combat_wall_seconds": 127.298
             },
             {
               "attempt": "expedition-27477013-f825321976b8/4",
@@ -1919,7 +2247,11 @@
               "end_followers": 0,
               "end_dual_archers": 0,
               "wait_for_earthquake": 0,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": false,
+              "first_gap": "loss or damage",
+              "battle_seconds": 287.438,
+              "combat_wall_seconds": 7.492
             },
             {
               "attempt": "expedition-27477013-f825321976b8/5",
@@ -1944,7 +2276,11 @@
               "end_followers": 4,
               "end_dual_archers": 4,
               "wait_for_earthquake": 72,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": true,
+              "first_gap": null,
+              "battle_seconds": 2409.152,
+              "combat_wall_seconds": 132.106
             },
             {
               "attempt": "expedition-27477013-f825321976b8/8",
@@ -1969,7 +2305,11 @@
               "end_followers": 0,
               "end_dual_archers": 0,
               "wait_for_earthquake": 0,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": false,
+              "first_gap": "loss or damage",
+              "battle_seconds": 267.235,
+              "combat_wall_seconds": 7.144
             },
             {
               "attempt": "expedition-27477013-f825321976b8/9",
@@ -1994,7 +2334,11 @@
               "end_followers": 0,
               "end_dual_archers": 0,
               "wait_for_earthquake": 0,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": false,
+              "first_gap": "loss or damage",
+              "battle_seconds": 301.277,
+              "combat_wall_seconds": 7.82
             },
             {
               "attempt": "expedition-27477013-f825321976b8/12",
@@ -2019,7 +2363,11 @@
               "end_followers": 0,
               "end_dual_archers": 0,
               "wait_for_earthquake": 123,
-              "stun_capped": 6
+              "stun_capped": 6,
+              "joint_151": false,
+              "first_gap": "Overlord",
+              "battle_seconds": 2899.796,
+              "combat_wall_seconds": 126.155
             },
             {
               "attempt": "expedition-27477013-f825321976b8/13",
@@ -2044,7 +2392,11 @@
               "end_followers": 0,
               "end_dual_archers": 0,
               "wait_for_earthquake": 60,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": false,
+              "first_gap": "Overlord",
+              "battle_seconds": 2178.762,
+              "combat_wall_seconds": 90.17
             },
             {
               "attempt": "expedition-27477013-f825321976b8/16",
@@ -2069,7 +2421,11 @@
               "end_followers": 4,
               "end_dual_archers": 5,
               "wait_for_earthquake": 37,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": true,
+              "first_gap": null,
+              "battle_seconds": 2199.313,
+              "combat_wall_seconds": 118.525
             },
             {
               "attempt": "expedition-27477013-f825321976b8/17",
@@ -2094,7 +2450,11 @@
               "end_followers": 0,
               "end_dual_archers": 0,
               "wait_for_earthquake": 0,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": false,
+              "first_gap": "loss or damage",
+              "battle_seconds": 251.718,
+              "combat_wall_seconds": 6.658
             },
             {
               "attempt": "expedition-27477013-f825321976b8/20",
@@ -2119,9 +2479,14 @@
               "end_followers": 0,
               "end_dual_archers": 0,
               "wait_for_earthquake": 0,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": false,
+              "first_gap": "loss or damage",
+              "battle_seconds": 232.433,
+              "combat_wall_seconds": 6.455
             }
-          ]
+          ],
+          "joint_151": 2
         },
         {
           "policy": "seek",
@@ -2182,7 +2547,11 @@
               "end_followers": 4,
               "end_dual_archers": 4,
               "wait_for_earthquake": 78,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": true,
+              "first_gap": null,
+              "battle_seconds": 2644.863,
+              "combat_wall_seconds": 143.536
             },
             {
               "attempt": "expedition-27477013-f825321976b8/3",
@@ -2207,7 +2576,11 @@
               "end_followers": 4,
               "end_dual_archers": 5,
               "wait_for_earthquake": 89,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": true,
+              "first_gap": null,
+              "battle_seconds": 2662.66,
+              "combat_wall_seconds": 143.125
             },
             {
               "attempt": "expedition-27477013-f825321976b8/6",
@@ -2232,7 +2605,11 @@
               "end_followers": 4,
               "end_dual_archers": 4,
               "wait_for_earthquake": 72,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": true,
+              "first_gap": null,
+              "battle_seconds": 2409.152,
+              "combat_wall_seconds": 131.735
             },
             {
               "attempt": "expedition-27477013-f825321976b8/7",
@@ -2257,7 +2634,11 @@
               "end_followers": 0,
               "end_dual_archers": 3,
               "wait_for_earthquake": 115,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": false,
+              "first_gap": "Overlord",
+              "battle_seconds": 3040.76,
+              "combat_wall_seconds": 138.603
             },
             {
               "attempt": "expedition-27477013-f825321976b8/10",
@@ -2282,7 +2663,11 @@
               "end_followers": 0,
               "end_dual_archers": 0,
               "wait_for_earthquake": 0,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": false,
+              "first_gap": "loss or damage",
+              "battle_seconds": 277.717,
+              "combat_wall_seconds": 6.751
             },
             {
               "attempt": "expedition-27477013-f825321976b8/11",
@@ -2307,7 +2692,11 @@
               "end_followers": 0,
               "end_dual_archers": 0,
               "wait_for_earthquake": 0,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": false,
+              "first_gap": "loss or damage",
+              "battle_seconds": 215.777,
+              "combat_wall_seconds": 5.679
             },
             {
               "attempt": "expedition-27477013-f825321976b8/14",
@@ -2332,7 +2721,11 @@
               "end_followers": 0,
               "end_dual_archers": 0,
               "wait_for_earthquake": 108,
-              "stun_capped": 2
+              "stun_capped": 2,
+              "joint_151": false,
+              "first_gap": "loss or damage",
+              "battle_seconds": 1906.634,
+              "combat_wall_seconds": 83.875
             },
             {
               "attempt": "expedition-27477013-f825321976b8/15",
@@ -2357,7 +2750,11 @@
               "end_followers": 0,
               "end_dual_archers": 0,
               "wait_for_earthquake": 0,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": false,
+              "first_gap": "loss or damage",
+              "battle_seconds": 161.025,
+              "combat_wall_seconds": 2.875
             },
             {
               "attempt": "expedition-27477013-f825321976b8/18",
@@ -2382,7 +2779,11 @@
               "end_followers": 0,
               "end_dual_archers": 0,
               "wait_for_earthquake": 116,
-              "stun_capped": 4
+              "stun_capped": 4,
+              "joint_151": false,
+              "first_gap": "loss or damage",
+              "battle_seconds": 2198.078,
+              "combat_wall_seconds": 103.5
             },
             {
               "attempt": "expedition-27477013-f825321976b8/19",
@@ -2407,9 +2808,14 @@
               "end_followers": 4,
               "end_dual_archers": 5,
               "wait_for_earthquake": 76,
-              "stun_capped": 0
+              "stun_capped": 0,
+              "joint_151": true,
+              "first_gap": null,
+              "battle_seconds": 2780.761,
+              "combat_wall_seconds": 158.031
             }
-          ]
+          ],
+          "joint_151": 4
         }
       ]
     }

@@ -22,10 +22,13 @@ def control(files):
 
     marked = SOURCE in files
     policies = {s.split(":", 1)[0] for s in files.get("spec", "").split(",")}
-    require(marked == ("vanguardpivot" in policies), "unexpected timing source")
+    require(marked == bool(policies & {"vanguardpivot", "endurance"}), "unexpected timing source")
     if marked:
-        require(policies == {"vanguardpivot"} and files.get("study") == "expedition",
+        require(len(policies) == 1 and files.get("study") == "expedition",
                 "mixed policies")
+        if "endurance" in policies:
+            for name in ("Endurance/10_policy.lua", "Endurance/20_adapter.lua"):
+                require(files.get(name) == digest(HERE / name), "changed long-run adapter")
         require(files[SOURCE] == digest(HERE / SOURCE), "changed fixed-step observer")
         require("clock" not in files and not any(k.startswith(("Sprint/", "Tempo/")) for k in files),
                 "experimental clock")

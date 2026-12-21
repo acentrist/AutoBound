@@ -448,7 +448,7 @@ def validate_door(c, key, event, balance, d, cores):
     c.check("run_door", key+"/selection", event["cards"][event["pos"]-1]["reward"], reward)
     choices = {t["reward"] for t in event["cards"]}
     c.check("run_door", key+"/size", len(choices), 3)
-    c.check("run_door", key+"/choice", reward, "core" if "core" in choices else "gold")
+    c.check("run_door", key+"/choice", reward, d.get("expected_reward", "core" if "core" in choices else "gold"))
     n = (ref["picks"] if reward == "core" else 0) + int(before["wait"] == 0)
     c.check("run_door", key+"/hands", len(event["hands"]), n)
     c.fields("run_door", key, after, dict(door=None, coins=before["coins"]+(ref["gold"] if reward=="gold" else 0),

@@ -96,7 +96,7 @@ function verifyWave(log)
    end
    for _,h in ipairs(log.hands)do hand(h)end
    if log.door then
-      equal(C.door(log.door.cards),log.door.pos,"door")
+      equal(C.door(log.door.cards,wave,log.finalRoster),log.door.pos,"door")
       for _,h in ipairs(log.door.hands)do hand(h)end
    end
    local units=log.units

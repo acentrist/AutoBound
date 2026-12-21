@@ -47,6 +47,17 @@ def row(path, limit=151):
 
     # Count through recruitment, since preparation precedes that battle.
     w = first(lambda x: x["recruits"])
+    perfect = len(waves) == 151 and all(x["win"] and not x["lost"] for x in waves)
+    end = waves[-1] if waves else {}
+    gap = next((name for name, met in (
+        ("loss or damage", not any(not x["win"] or x["lost"] for x in waves)),
+        ("incomplete", len(waves) == 151),
+        ("Seraph", end.get("seraph")),
+        ("Overlord", end.get("overlord")),
+        ("recruit", w),
+        ("four followers", end.get("followers") == 4),
+        ("four dual archers", end.get("control_archers", 0) >= 4),
+    ) if not met), None)
     before = waves[:w]
     groups = [
         (task, len(list(seq))) for task, seq in groupby(before, key=lambda x: x["task"])
@@ -65,8 +76,13 @@ def row(path, limit=151):
         "label": path.cfg["label"],
         "goal": path.cfg["waves"],
         "through": len(waves),
-        "perfect_151": len(waves) == 151
-        and all(x["win"] and not x["lost"] for x in waves),
+        "perfect_151": perfect,
+        "joint_151": perfect and end["followers"] == 4 and end["control_archers"] >= 4,
+        "first_gap": gap,
+        "battle_seconds": round(sum(x.get("duration", 0) for x in waves), 3),
+        "combat_wall_seconds": round(sum(x.get("combat", 0) for x in waves), 3),
+        "first_four_followers": first(lambda x: x["followers"] == 4),
+        "first_joint_formation": first(lambda x: x["followers"] == 4 and x["control_archers"] >= 4),
         "first_problem": first(lambda x: not x["win"] or x["lost"]),
         "seraph": first(lambda x: x["seraph"]),
         "first_D_order": first(lambda x: x["target"] == "D"),
@@ -102,6 +118,7 @@ def panel(groups, table):
                     len(recruits),
                     sum(x["end_followers"] == 4 for x in recruits),
                     sum(x["end_dual_archers"] >= 4 for x in recruits),
+                    sum(x["joint_151"] for x in clean),
                     sum(
                         x["wait_for_earthquake"]
                         for x in clean
@@ -118,7 +135,8 @@ def panel(groups, table):
         (
             "Read across from clean W151 starts to those with at least one recruit. The two formation columns "
             "are separate counts within those recruiting starts at W151. Count Advanced or Rare archers who hold Blind and "
-            "Earthquake. The last two columns cover only the clean starts with **no recruit**. They total waves "
+            "Earthquake. **Both at W151** requires both targets on the same clean start. "
+            "The last two columns cover only the clean starts with **no recruit**. They total waves "
             "targeting Earthquake and Legendary W intakes to any holder who already had Earthquake 5."
         ),
         "",
@@ -130,6 +148,7 @@ def panel(groups, table):
                 "Clean + recruit",
                 "Four followers",
                 "4+ archers with both",
+                "Both at W151",
                 "Waiting waves",
                 "Capped intakes",
             ],

@@ -30,7 +30,7 @@ function practiceCheck(row)
    local v=p.input
    if kind=="start"then
       opts=assert(p.options)
-      assert((V~=nil)==(p.policy=="vanguard"or p.policy=="vanguardpivot"),"Wrong live policy")
+      assert((V~=nil)==(p.policy=="vanguard"or p.policy=="vanguardpivot"or p.policy=="endurance"),"Wrong live policy")
    elseif kind=="plan"then
       assert(same(strategy.spin(v,roster(v)),p.choice),"Plan differs")
    elseif kind=="promote"then
@@ -48,7 +48,8 @@ function practiceCheck(row)
       local pos=V and V.hire(p.cards,p.field.units,context(p.field))or C.hire(p.cards,"W")
       assert(pos==p.pos,"Mercenary differs")
    elseif kind=="omen"then assert(C.omen(p.cards)==p.pos,"Omen differs")
-   elseif kind=="door"then assert(C.door(p.cards)==p.pos,"Door differs")
+   elseif kind=="door"then
+      assert(C.door(p.cards,p.field and p.field.wave-1,p.field and p.field.units)==p.pos,"Door differs")
    elseif kind=="intake"then
       local reserve=p.reason=="reserve"and p.victim.id or nil
       local a=assert(strategy.absorb(v,roster(v),reserve,p.reason=="train"),"Missing donor")

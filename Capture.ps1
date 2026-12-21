@@ -8,9 +8,9 @@ param(
     [string]$Previous,
     [switch]$WithMechanics,
     [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo','sprint','openingcase','relaycase','atlas','effects','counterplay','practice','synergy','pauses','pulses')][string]$Study,
-    [ValidateRange(0,1000)][int]$PracticeWaves=0,
+    [ValidateRange(0,9999)][int]$PracticeWaves=0,
     [ValidateRange(1,120)][int]$PracticeSteps=1,
-    [ValidateSet('pivot','vanguard','vanguardpivot')][string]$PracticePolicy='pivot',
+    [ValidateSet('pivot','vanguard','vanguardpivot','endurance')][string]$PracticePolicy='pivot',
     [ValidatePattern('^(?:get|step|native|jit):[0-9]+(?:\.[0-9]+)?$')][string]$BattleClock,
     [ValidatePattern('^(?:(?:get|step|native|profile|jit):[0-9]+(?:\.[0-9]+)?)(?:,(?:get|step|native|profile|jit):[0-9]+(?:\.[0-9]+)?)*$')]
     [string]$TempoSpec = 'get:1,get:1,native:2,native:3,get:3,get:8,step:3,step:8,step:12,profile:1',
@@ -44,6 +44,11 @@ $instrumented = $Study -in 'expedition','sprint','openingcase','relaycase','coun
 $vanguard = $RunSpec -cmatch '(^|,)vanguard:'
 $pivot = $RunSpec -cmatch '(^|,)pivot:'
 $combined = $RunSpec -cmatch '(^|,)vanguardpivot:'
+$extended = $RunSpec -cmatch '(^|,)endurance:'
+if ($extended -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^endurance:\d+:\d+(,endurance:\d+:\d+)*$')) {
+    throw 'Use a separate fixed-clock expedition for Endurance.'
+}
+if ($extended -and !$PSBoundParameters.ContainsKey('BattleLimit')) { $BattleLimit=600000 }
 if ($combined -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^vanguardpivot:\d+:\d+(,vanguardpivot:\d+:\d+)*$')) {
     throw 'Use a separate fixed-clock expedition for Vanguard with Pivot.'
 }
@@ -178,7 +183,8 @@ if ($collectLab) {
             if ($LASTEXITCODE) {throw 'Invalid roster book.'}
             $sources+='roster.lua','Roster/10_transfer.lua','Roster/20_field.lua','Roster/30_plan.lua','Roster/35_choices.lua'
         }
-        if ($PracticePolicy -eq 'vanguardpivot') { $sources+='Pivot/25_priorities.lua' }
+        if ($PracticePolicy -in 'vanguardpivot','endurance') { $sources+='Pivot/25_priorities.lua' }
+        if ($PracticePolicy -eq 'endurance') { $sources+='Endurance/10_policy.lua' }
         $sources+=@($practice | ForEach-Object { 'Practice/'+$_.Name })
         foreach ($relative in $sources) {
             $path=Join-Path $PSScriptRoot $relative
@@ -206,9 +212,17 @@ if ($collectLab) {
             if (!$expedition -or $expedition[-1].Name -ne '99_expedition.lua') {throw 'Incomplete expedition'}
             foreach ($src in $expedition) {
                 $files["Expedition/"+$src.Name]=(Get-FileHash -LiteralPath $src.FullName).Hash.ToLowerInvariant()
-                [IO.File]::ReadAllText($src.FullName)
+                $snippet=[IO.File]::ReadAllText($src.FullName)
+                if ($extended -and $src.Name -eq '99_expedition.lua') {
+                    $limit='cfg.waves<=1000'
+                    if ($snippet.Split($limit,[StringSplitOptions]::None).Count -ne 2) {
+                        throw 'Expedition horizon guard changed.'
+                    }
+                    $snippet=$snippet.Replace($limit,'cfg.waves<=Expedition.horizon')
+                }
+                $snippet
             }
-            if ($pivot -or $combined) {
+            if ($pivot -or $combined -or $extended) {
                 $routing=@('Pivot/10_route.lua')
                 if ($pivot) { $routing+='Pivot/20_adapter.lua' }
                 foreach ($relative in $routing) {
@@ -217,7 +231,7 @@ if ($collectLab) {
                     [IO.File]::ReadAllText($path)
                 }
             }
-            if ($vanguard -or $combined) {
+            if ($vanguard -or $combined -or $extended) {
                 $roster=Join-Path $stage 'roster.lua'
                 $null=& $python -B -X utf8 (Join-Path $PSScriptRoot 'roster_index.py') --lua $roster
                 if ($LASTEXITCODE) {throw 'Invalid roster book.'}
@@ -230,8 +244,10 @@ if ($collectLab) {
                     [IO.File]::ReadAllText($path)
                 }
             }
-            if ($combined) {
-                foreach ($relative in 'Pivot/25_priorities.lua','Pivot/30_vanguard.lua','Clock/10_receipts.lua') {
+            if ($combined -or $extended) {
+                $adapters=@('Pivot/25_priorities.lua','Pivot/30_vanguard.lua','Clock/10_receipts.lua')
+                if ($extended) { $adapters+='Endurance/10_policy.lua','Endurance/20_adapter.lua' }
+                foreach ($relative in $adapters) {
                     $path=Join-Path $PSScriptRoot $relative
                     $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
                     [IO.File]::ReadAllText($path)

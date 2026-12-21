@@ -20,6 +20,59 @@ def review(records, catalog):
 
 
 class FirstTrip(unittest.TestCase):
+    def test_stone_promotion_affects_slots_before_the_next_grant(self):
+        from unittest.mock import patch
+        import expedition_ledger
+        def snapshot(n, slots):
+            return dict(coins=500, jungsu=2, count=n, slots=slots)
+
+        a, b = (dict(id=i, symbol="S", grade="advanced", traits=[]) for i in (1, 2))
+        heavy = dict(a, traits=[dict(id="32")])
+        free = dict(b, traits=[dict(id="14")])
+        row = dict(openRoster=[], open=snapshot(0,0), calls=dict(battle=0), stones=[
+            dict(before=snapshot(0,0), after=snapshot(1,2), used=True, joined=[a], draw=dict(members=[a])),
+            dict(before=snapshot(1,2), after=snapshot(2,2), used=True, joined=[b], draw=dict(members=[b]))],
+            steps=[dict(kind="promotion", before=a, after=heavy),
+                   dict(kind="promotion", before=b, after=free)],
+            spins=[], pre=snapshot(2,2), field=[heavy,free])
+        with patch.object(expedition_ledger, "validate_ledger"):
+            c = ex.measure.Checks()
+            expedition_ledger.preparation(c, "stone", row, 8, [])
+            self.assertFalse(c.failures)
+            row["stones"][0]["after"]["slots"] = 1
+            expedition_ledger.preparation(c, "stone", row, 8, [])
+            self.assertEqual(c.failures["availability"], 1)
+
+    def test_w1000_depends_only_on_the_verified_prefix(self):
+        rows = [dict(victory=True, hp=7, clean=True) for _ in range(1000)]
+        later = dict(victory=False, hp=0, clean=False)
+        self.assertEqual(ex.milestone(rows + [later], 0), (True, True, True))
+        self.assertEqual(ex.milestone(rows[:999], 0), (False, False, False))
+        self.assertEqual(ex.milestone(rows + [later], 1), (False, False, False))
+        rows[8]["victory"] = False
+        rows[-1]["clean"] = False
+        self.assertEqual(ex.milestone(rows, 0), (True, False, False))
+        rows[-1] = later
+        self.assertEqual(ex.milestone(rows, 0), (False, False, False))
+
+    def test_defeat_or_operator_stop_after_goal(self):
+        for aborted in (True, False):
+            r = self.prefix(1)
+            r.config = dict(r.config, policy="endurance", waves=1600)
+            r.rows *= 1000
+            r.last = dict(r.last, terminal=not aborted, hp=7 if aborted else 0)
+            result = dict(config=r.config, waves=1000, terminal=not aborted, hp=r.last["hp"],
+                          victory=aborted, randomCalls=r.rng)
+            if aborted:
+                result["error"] = "Cancelled by operator"
+            else:
+                r.rows.append(dict(victory=False, hp=0, clean=False))
+                result["waves"] += 1
+            summary = r.result(result)
+            self.assertEqual(summary["audit"]["failed"], 0)
+            self.assertEqual(summary["outcome"], "unresolved" if aborted else "defeat")
+            self.assertTrue(summary["continuous_clear"] and summary["clean_clear"] and summary["all_waves_won"])
+
     def test_clock_budget_accounts_for_noncombat_work(self):
         row = {"ticks": 60000, "duration": 950, "combat": 75, "spin": 2}
         stats = store.throughput(row, 80)

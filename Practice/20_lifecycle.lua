@@ -162,7 +162,7 @@ local function advance(dt)
    if b.mode=="battle"then
       assert(Run.admitted==Run.wave,"Unrequested battle")
       Run.battleSteps=(Run.battleSteps or 0)+1
-      assert(Run.battleSteps<=108000,"Battle time limit")
+      assert(Run.battleSteps<=(Run.waves>1000 and 600000 or 108000),"Battle time limit")
    elseif b.mode=="spin" and not Run.landed and (not Run.waitDraw or Run.frame>Run.waitDraw)then
       Run.battleSteps=0
       Run.drive()

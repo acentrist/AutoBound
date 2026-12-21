@@ -21,7 +21,7 @@ import status_index
 from policy_replay import observations
 
 ROOT = HERE / "output" / "stage1-27477013" / "expeditions"
-GOALS = (10, 25, 50, 100, 150, 300, 500, 750, 1000)
+GOALS = (10, 15, 20, 25, 50, 100, 150, 300, 500, 750, *range(1000, 10000, 50))
 
 
 def stages(paths):
@@ -158,9 +158,9 @@ def render(data, best):
     full, clean = data["clears"], data["perfect"]
     lines = ["# Stage 1 Endless expedition results", "",
              f"**{full} continuous W1000 {'clear' if full==1 else 'clears'}. "
-             f"{clean} won every wave without losing base HP.**", "",
+             f"{clean} won each of the first 1,000 waves without losing base HP.**", "",
              f"The archives contain {n} starts and {data['waves']:,} completed battles on Steam build {data['build']}. "
-             f"{data['long_starts']} starts had a W1000 horizon. {data['unresolved']} attempts ended unresolved. "
+             f"{data['long_starts']} starts targeted W1000 or later. {data['unresolved']} attempts ended unresolved. "
              "Short reference checks, exploratory changes and repeated draw labels are included. These counts "
              "describe the archive and do not estimate a new player's odds.", "",
              "Each attempt starts at W1 with an empty Stage 1 roster, map seed 44, full synthetic research, "
@@ -376,7 +376,7 @@ def build(root, *, verify=True):
     with gzip.open(root/archive/store.packed("files.json"),"rt",encoding="utf-8") as f:
         data_tables = procurement.names(store.parse_line(f.read()))
     data = dict(schema=2, build=builds.pop(), starts=len(paths), waves=sum(len(p.rows) for p in paths),
-                long_starts=sum(p.cfg["waves"]==1000 for p in paths), selected=selected.id, orders=orders,
+                long_starts=sum(p.cfg["waves"]>=1000 for p in paths), selected=selected.id, orders=orders,
                 formation=formation.summary(data_tables),
                 clears=sum(g["clears"] for g in groups), perfect=sum(g["perfect"] for g in groups),
                 unresolved=sum(g["unresolved"] for g in groups), cohorts=groups, evaluation=evaluation.evaluate(root,paths),
@@ -386,8 +386,10 @@ def build(root, *, verify=True):
     for panel in data["evaluation"]:
         for group in panel["groups"]:
             for attempt in group["attempts"]:
-                for key in ("first_recruit", "end_followers", "end_dual_archers", "wait_for_earthquake", "stun_capped"):
+                for key in ("first_recruit", "end_followers", "end_dual_archers", "wait_for_earthquake", "stun_capped",
+                            "joint_151", "first_gap", "battle_seconds", "combat_wall_seconds"):
                     attempt[key] = receipts[attempt["attempt"]][key]
+            group["joint_151"] = sum(x["clean"] and x["joint_151"] for x in group["attempts"])
     data["plot"] = bool(len(selected.gate_log) >= 4 and selected.gate_log[-1]["fraction"] is not None)
     outlook=gate_forecast.for_panel(paths)
     if outlook:

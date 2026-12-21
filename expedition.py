@@ -45,7 +45,7 @@ def catalog_for(files, source=None):
                 return {k: v for k, v in live.items() if k != "module_tables"}
             return {k: parse_line((path / (k + ".json")).read_text(encoding="utf-8"))
                     for k in ("cores", "items_stage1", "constants", "signature_queries", "stones",
-                              "quests", "awakening_owners")}
+                              "quests", "awakening_owners", "hosts")}
     raise ValueError("No matching game catalog. Run Capture.ps1 to refresh the build first.")
 
 
@@ -251,6 +251,41 @@ def money(c, key, r, pending):
              spinsLeft=6, paidSpinsInWave=0, spinsInWave=0))
 
 
+def endurance_door(wave, units, cards, hosts):
+    """Recompute the offer with the catalog's distinct host bonuses."""
+    from fractions import Fraction
+    dual = sum(u.get("symbol") == "A" and u["grade"] in {"advanced", "rare"}
+               and min(crest(u, "earthquake"), crest(u, "blind")) > 0 for u in units)
+    followers = sum(bool(u.get("follower")) for u in units)
+    level = max((crest(u, "overlord") for u in units if u.get("owner") == "A09"), default=0)
+    if wave < 150 or dual < 4 or followers < 4 or level < 3:
+        return 1 + min(range(len(cards)), key=lambda i: ("core", "gold", "essence", "fate").index(cards[i]["reward"]))
+
+    def factor(card, attr):
+        return 1 + sum(Fraction(str(hosts[k]["parameters"].get(attr, 0))) for k in {card["body"], card["gear"]})
+
+    valid = [(i, factor(c, "hp"), factor(c, "atk")) for i, c in enumerate(cards, 1) if c["reward"] != "fate"]
+    baseline = min(a for _, _, a in valid)
+    return min(valid, key=lambda item: item[1] / (baseline + item[2]))[0]
+
+
+def horizon(policy):
+    """Earlier policy schedules keep their original limits and assembly."""
+    if policy == "endurance":
+        return 9999
+    return 90 if policy == "verify" else 1000
+
+
+def milestone(rows, failed, goal=1000):
+    """Evaluate the closed prefix only, independent of any later battle."""
+    if failed or len(rows) < goal:
+        return False, False, False
+    boundary = rows[goal - 1]
+    if not boundary["victory"] or boundary["hp"] <= 0:
+        return False, False, False
+    return True, boundary["clean"], all(x["victory"] for x in rows[:goal])
+
+
 class Review:
     def __init__(self, index, begin, catalog, reference=None):
         self.index = index
@@ -287,7 +322,7 @@ class Review:
                       geometry=formations.FIELD))
         self.c.fields("setup", "options", begin["options"], {"from": None, "control": None,
                       "firstHand": None, "waves": self.config["waves"]})
-        self.c.check("setup", "bounds", 1 <= self.config["waves"] <= 1000, True)
+        self.c.check("setup", "bounds", 1 <= self.config["waves"] <= horizon(self.config["policy"]), True)
         self.c.check("setup", "machine", begin["machine"], begin["options"].get("machine", "nudge"))
         self.c.check("setup", "favorites", begin["choices"],
                      {catalog["cores"][k]["key"]: True for k in begin["options"]["boost"]})
@@ -308,7 +343,7 @@ class Review:
         c = self.c
         w = len(self.rows) + 1
         key = f"{self.index}/W{w}"
-        require(r["wave"] == w and not self.last["terminal"], "Invalid wave order " + key)
+        require(r["wave"] == w <= self.config["waves"] and not self.last["terminal"], "Invalid wave order " + key)
         if self.ref is not None and self.divergence is None:
             fields = first_difference(self.ref["rows"], r)
             if fields:
@@ -393,6 +428,10 @@ class Review:
         if "door" in r:
             door = r["door"]
             c.check("door", key + "/before", door["before"], r["close"])
+            if self.config["policy"] == "endurance":
+                pos = endurance_door(w, r["finalRoster"], door["cards"], self.catalog["hosts"])
+                c.check("door", key + "/host", door["pos"], pos)
+                d["expected_reward"] = door["cards"][pos-1]["reward"]
             road.validate_door(c, key, door, self.balance, d, self.catalog["cores"])
             self.balance = arr(door["held"]), door["final"]["coreSelectionsMade"], door["final"]["coreFreeRerollsRemaining"]
         self.last, self.roster = r["final"], r["finalRoster"]
@@ -480,11 +519,13 @@ class Review:
             self.c.fields("end", "result", final, dict(randomCalls=self.rng))
             self.c.check("end", "horizon", w == self.config["waves"] or self.last["terminal"], True)
         review = self.c.report()
-        clear = not unresolved and w == 1000 and final["victory"] and not final["terminal"] and not review["failed"]
+        clear, clean, won = milestone(self.rows, review["failed"])
+        if self.config["waves"] <= 1000 and (unresolved or final.get("terminal")):
+            clear = clean = won = False
         outcome = ("unresolved" if unresolved else "invalid" if review["failed"] else "defeat" if final["terminal"]
                    else "clear" if clear else "horizon")
-        return dict(**final, outcome=outcome, continuous_clear=clear, clean_clear=clear and self.first_hit is None,
-                    windows=dict(self.windows), hammer=dict(self.stops), all_waves_won=clear and self.totals["wins"] == w,
+        return dict(**final, outcome=outcome, continuous_clear=clear, clean_clear=clean,
+                    windows=dict(self.windows), hammer=dict(self.stops), all_waves_won=won,
                     first=self.first, materials=dict(self.materials), timing=dict(self.time), totals=dict(self.totals),
                     comparison=(self.divergence or "matched") if self.ref else None, audit=review)
 

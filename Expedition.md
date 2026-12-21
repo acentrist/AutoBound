@@ -4,6 +4,14 @@ Read the [run report](output/stage1-27477013/expeditions/Results.md) for outcome
 
 ## What the simulation does
 
+The [Endurance policy](Endurance/10_policy.lua) uses the combined Vanguard and Pivot decisions with three changes motivated by the opening traces and [damage tests](Effects.md).
+
+* After obtaining Overlord, pursue Lv3 when two archers already have both control marks or W90 has arrived. Lv2 caps the team at three followers. Lv3 allows four. The first D still follows the original Pivot prerequisites.
+* Reserve space for Sturdy Fist, Archer Manual, Decoy Dummy and Burning Heart. Leave the other four slots flexible. Only buy Burning Heart after W100 with four followers, four archers with both marks, Overlord 3 or better and no recent warning from the paid formation. It gives up 20% of paid HP. The timing rule is a hypothesis to test in a continuous run.
+* From the W150 door with that complete formation, rank Core, Gold and Essence doors by enemy HP divided by the sum of the offered ATK and the smallest ATK among those doors. This models half the output coming from fresh followers. Count each host once. Retain the original reward priorities before that point. The Python audit recomputes the choice from the catalog.
+
+Only `endurance` accepts horizons through 9999. The default battle budget for that policy is 600,000 fixed updates. Use a new path, for example `./Capture.ps1 -Study expedition -RunSpec endurance:6101:1500 -OutDir $fresh -TimeoutSeconds 72000`. A requested horizon is a limit. Report the final settled wave and reason separately. A later loss or operator stop leaves a fully audited W1000 milestone intact. The three milestone fields refer only to W1–1000. A truncated file has no certified result.
+
 See the [speed tests](Speed.md) for the difference between the in-game multiplier, time per update and wall time. Only the normal expedition clock is eligible for a clear.
 
 The installed game supplies the rewards, changes to units, offers, combat and settlement. A temporary Lovely 0.10.0 collector enters through the LÖVE boot script. It constructs a detached Stage 1 run at the title screen. The experiment uses full research, difficulty 3, map seed 44, 550 Gold, 2 Essence, 7 base HP, eight paid slots, Merc Contract and two free core redraws. The first wave starts without units or gear. This setup does not measure the player's current unlocks.

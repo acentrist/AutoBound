@@ -1,8 +1,8 @@
 # Stage 1 Endless expedition results
 
-**1 continuous W1000 clear. 1 won every wave without losing base HP.**
+**1 continuous W1000 clear. 1 won each of the first 1,000 waves without losing base HP.**
 
-The archives contain 59 starts and 4,588 completed battles on Steam build 27477013. 24 starts had a W1000 horizon. 0 attempts ended unresolved. Short reference checks, exploratory changes and repeated draw labels are included. These counts describe the archive and do not estimate a new player's odds.
+The archives contain 59 starts and 4,588 completed battles on Steam build 27477013. 24 starts targeted W1000 or later. 0 attempts ended unresolved. Short reference checks, exploratory changes and repeated draw labels are included. These counts describe the archive and do not estimate a new player's odds.
 
 Each attempt starts at W1 with an empty Stage 1 roster, map seed 44, full synthetic research, 550 Gold, 2 Essence, 7 base HP, Merc Contract and two free core redraws. A private fixed-step driver calls the installed game’s handlers. Saves, achievements and score reporting stay outside the experiment. The simulator does not establish a Steam score.
 
@@ -207,12 +207,12 @@ The conditional column counts perfect W151 runs among starts that reached the tr
 
 ## Was the transition under way by W151?
 
-Read across from clean W151 starts to those with at least one recruit. The two formation columns are separate counts within those recruiting starts at W151. Count Advanced or Rare archers who hold Blind and Earthquake. The last two columns cover only the clean starts with **no recruit**. They total waves targeting Earthquake and Legendary W intakes to any holder who already had Earthquake 5.
+Read across from clean W151 starts to those with at least one recruit. The two formation columns are separate counts within those recruiting starts at W151. Count Advanced or Rare archers who hold Blind and Earthquake. **Both at W151** requires both targets on the same clean start. The last two columns cover only the clean starts with **no recruit**. They total waves targeting Earthquake and Legendary W intakes to any holder who already had Earthquake 5.
 
-| Policy | Started | Clean | Clean + recruit | Four followers | 4+ archers with both | Waiting waves | Capped intakes |
-|---|---|---|---|---|---|---|---|
-| hammer | 10 | 5 | 2 | 2 | 2 | 305 | 6 |
-| seek | 10 | 5 | 4 | 4 | 4 | 115 | 0 |
+| Policy | Started | Clean | Clean + recruit | Four followers | 4+ archers with both | Both at W151 | Waiting waves | Capped intakes |
+|---|---|---|---|---|---|---|---|---|
+| hammer | 10 | 5 | 2 | 2 | 2 | 2 | 305 | 6 |
+| seek | 10 | 5 | 4 | 4 | 4 | 4 | 115 | 0 |
 
 A capped transfer still adds levels. Waiting for a mark is different from spending a scarce donor on an already capped fighter. See [the allocation audit](recruitment.csv) for the first D order, Overlord, actual recruitment, recipients and remaining followers in each attempt. W151 cannot determine long-term survival.
 

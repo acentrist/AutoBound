@@ -5,9 +5,9 @@ from collections import Counter
 from pathlib import Path
 
 import private_study as study
-from expedition import HERE, admit_units, arr, digest, read_lines, require
+from expedition import HERE, admit_units, arr, digest, horizon, read_lines, require
 from expedition_store import write
-from policy_replay import PRIORITIES, VANGUARD
+from policy_replay import ENDURANCE, PRIORITIES, VANGUARD
 
 OUTPUTS = ("practice.json",)
 PARTS = (
@@ -21,15 +21,17 @@ PARTS = (
 
 
 def decisions(policy):
-    require(policy in ("pivot", "vanguard", "vanguardpivot"), "Unknown decision rules")
+    require(policy in ("pivot", "vanguard", "vanguardpivot", "endurance"), "Unknown decision rules")
     parts = set(PARTS)
     if policy == "vanguard":
         parts.remove("Pivot/10_route.lua")
     if policy != "pivot":
         parts.update(VANGUARD)
         parts.add("roster.lua")
-    if policy == "vanguardpivot":
+    if policy in ("vanguardpivot", "endurance"):
         parts.add(PRIORITIES)
+    if policy == "endurance":
+        parts.add(ENDURANCE)
     return parts
 
 
@@ -43,7 +45,7 @@ def config(files, *, launch=True):
         "Separate practice from simulations",
     )
     require(
-        type(files["waves"]) is int and 0 <= files["waves"] <= 1000, "Invalid target"
+        type(files["waves"]) is int and 0 <= files["waves"] <= horizon(files.get("policy")), "Invalid target"
     )
     require(
         type(files["steps"]) is int and 1 <= files["steps"] <= 120,
@@ -544,6 +546,8 @@ def replay_archive(folder, library):
             vm.vanguard()
         if PRIORITIES in rules:
             vm.priorities()
+        if ENDURANCE in rules:
+            vm.endurance()
         vm.execute((HERE / "Replay/practice.lua").read_text(encoding="utf8"))
         result = audit(info["record"], map(parse_line, stream), vm)
         require(result == info["verification"], "Practice decisions changed")

@@ -168,8 +168,9 @@ function Run.door()
    if not menu or not menu.doors then return true end
    local offers={}
    for i,d in ipairs(menu.doors)do offers[i]=take(d,"body gear reward")end
-   local pos=choice.door(offers)
-   Run.issue("door",{cards=offers,pos=pos,depth=b.endless.doorDepth},function()
+   local field=Run.policy=="endurance" and Run.formation()or nil
+   local pos=choice.door(offers,Run.closed,field and field.units)
+   Run.issue("door",{cards=offers,pos=pos,depth=b.endless.doorDepth,field=field},function()
       local selected=assert(E.chooseDoor(b,pos))
       assert(selected.reward==offers[pos].reward)
       assert(__slotEndlessDoorReward(selected),"Door award refused")

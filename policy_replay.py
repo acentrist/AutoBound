@@ -16,8 +16,9 @@ LIBRARY = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Slotbound\lua51.d
 POLICY = ("Expedition/20_policy.lua", "Expedition/22_choices.lua", "Expedition/24_hammer.lua")
 AUDITOR = "Replay/verify.lua"
 PRIORITIES = "Pivot/25_priorities.lua"
+ENDURANCE = "Endurance/10_policy.lua"
 VANGUARD = ("Roster/10_transfer.lua", "Roster/20_field.lua", "Roster/30_plan.lua", "Roster/35_choices.lua")
-POLICIES = {"hammer", "seek", "keep", "absorb", "seekkeep", "seekabsorb", "vanguard", "pivot", "vanguardpivot"}
+POLICIES = {"hammer", "seek", "keep", "absorb", "seekkeep", "seekabsorb", "vanguard", "pivot", "vanguardpivot", "endurance"}
 
 
 class Lua:
@@ -129,6 +130,9 @@ class Lua:
     def priorities(self):
         self.execute((HERE / PRIORITIES).read_text(encoding="utf-8"), b"@" + PRIORITIES.encode("ascii"))
 
+    def endurance(self):
+        self.execute((HERE / ENDURANCE).read_text(encoding="utf-8"), b"@" + ENDURANCE.encode("ascii"))
+
 
 def core_path(row, held):
     """Core offers may resolve on a stone and between any two spins."""
@@ -175,6 +179,7 @@ def compact(row, previous_cores, vanguard=False):
                     stones=[[unit(u) for u in stone["joined"]] for stone in row["stones"] if stone["used"]],
                     member=unit(hire["member"]) if "member" in hire else None,
                     wave=row["wave"], gear=row["equipment"], pressure=row["pressure"],
+                    finalRoster=row["finalRoster"] if "door" in row else None,
                     settlement=dict(event=row["event"], fighters=row["fighters"], hpChanges=row["hpChanges"]))
         for receipt, step in zip(row["steps"], steps):
             step["before"] = unit(receipt["before"])
@@ -232,13 +237,18 @@ def verify(path, library=LIBRARY, run=None):
             r = record["value"]
             if record["kind"] == "begin":
                 policy = r["config"]["policy"]
-                ex.require((policy in {"pivot","vanguardpivot"}) == pivot, "Mismatched Pivot overlay")
+                ex.require((policy in {"pivot","vanguardpivot","endurance"}) == pivot, "Mismatched Pivot overlay")
+                ex.require((policy=="endurance") == (ENDURANCE in defs), "Mismatched Endurance overlay")
                 eligible = policy in POLICIES
                 if eligible:
-                    vanguard = policy in {"vanguard","vanguardpivot"}
+                    vanguard = policy in {"vanguard","vanguardpivot","endurance"}
                     ex.require(vanguard == ("roster.lua" in defs), "Mismatched Vanguard roster")
                     if vanguard and not loaded:
                         lua.vanguard()
+                        if policy == "endurance":
+                            ex.require(PRIORITIES in defs and defs[ENDURANCE] == ex.digest(HERE / ENDURANCE),
+                                       "Changed Endurance policy")
+                            lua.endurance()
                         loaded = True
                     held = r["cores"]
                     lua.call("setOptions", dict(r["options"], vanguard=vanguard, arm=(policy.removeprefix("seek")

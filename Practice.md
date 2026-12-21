@@ -9,6 +9,7 @@ Practice runs the installed game's own update loop in a dedicated process. It op
 | `pivot` (default) | Hammer | [Pivot](Pivot/10_route.lua) |
 | `vanguard` | [Vanguard](Vanguard.md), including the Nudge core order | Original Hammer routing |
 | `vanguardpivot` | Vanguard | Pivot |
+| `endurance` | Vanguard with reserved gear slots | Pivot with earlier Overlord 3 and host selection |
 
 The two Vanguard modes load only the checked roster data and pure decisions. They keep a record of the current wave, available gear, the rank-two class chosen for each body, and the previous encounter's paid fighters at settlement. A loss, any base HP drop or the death of at least half the paid actors increases the priority of immediate survival on the next wave. Recruits and temporary summons do not enter this calculation.
 

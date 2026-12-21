@@ -5,26 +5,30 @@ import argparse
 from pathlib import Path
 import tomllib
 
-from expedition import HERE, catalog_for, digest, require
+from expedition import HERE, catalog_for, digest, horizon, require
 from expedition_store import load
-from policy_replay import Lua, PRIORITIES
+from policy_replay import ENDURANCE, Lua, PRIORITIES
 
 SUPPORTED = frozenset(("verify","focus","bridge","harvest","guard","relay","bastion","knight",
-                       "hammer","seek","keep","absorb","seekkeep","seekabsorb","vanguard","pivot","vanguardpivot"))
+                       "hammer","seek","keep","absorb","seekkeep","seekabsorb","vanguard","pivot","vanguardpivot","endurance"))
 
 
 def validate(files, plan):
     require(files["study"] == "expedition" and "clock" not in files, "Not a fixed-clock expedition")
     arms = {x.split(":")[0] for x in files["spec"].split(",")}
     overlays = {k for k in files if k.startswith("Pivot/")}
-    combined = "vanguardpivot" in arms
+    extended = "endurance" in arms
+    extra = {k for k in files if k.startswith("Endurance/")}
+    require(extra == ({ENDURANCE, "Endurance/20_adapter.lua"} if extended else set()),
+            "Unexpected Endurance overlay")
+    combined = "vanguardpivot" in arms or extended
     clock = {k for k in files if k.startswith("Clock/")}
     require(clock == ({"Clock/10_receipts.lua"} if combined else set()), "Unexpected timing instrumentation")
     if combined:
         require(len(arms) == 1 and overlays == {"Pivot/10_route.lua", PRIORITIES, "Pivot/30_vanguard.lua"},
                 "Isolate the combined policy")
         require("roster.lua" in files, "Missing combined roster")
-        for k in (*overlays, *clock):
+        for k in (*overlays, *clock, *extra):
             require(files[k] == digest(HERE / k), "Combined source changed at " + k)
         original = load(HERE / "vanguard.json")
         for k, v in original["files"].items():
@@ -48,7 +52,7 @@ def validate(files, plan):
         policy,label,wave = start.split(":")
         require(policy in SUPPORTED, "Unknown policy " + policy)
         require(label == str(int(label)) and 0 <= int(label) < 10**9, "Use a canonical draw label")
-        require(wave == str(int(wave)) and 1 <= int(wave) <= (90 if policy=="verify" else 1000),
+        require(wave == str(int(wave)) and 1 <= int(wave) <= horizon(policy),
                 "Invalid wave horizon for " + policy)
     if files["spec"] in (plan.get("comparison"),plan["opening"]):
         require(files["build"] == plan["build"] and files["battle_limit"] == plan["battle_limit"],
@@ -121,6 +125,9 @@ def check(stage, library):
     boot = boot_guard(files,stage/"mods/Catalog/lovely.toml")
     require(digest(library) == files["lua51.dll"], "Runtime changed")
     code = source.read_bytes()
+    if "Endurance/20_adapter.lua" in files:
+        require(code.count(b"cfg.waves<=Expedition.horizon") == 1 and b"cfg.waves<=1000" not in code,
+                "Unexpected expedition horizon")
     # The validator compiles only. No game modules or entry points are executed.
     with Lua(library) as runtime:
         runtime.status(runtime.dll.luaL_loadbuffer(runtime.state,boot,len(boot),b"@boot.lua"))

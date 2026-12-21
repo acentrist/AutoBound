@@ -18,9 +18,10 @@ class PracticeConfig(unittest.TestCase):
         from roster_index import load_book, lua_value
 
         digest_book = hashlib.sha256(("Expedition.book=" + lua_value(load_book()) + "\n").encode()).hexdigest()
-        for policy in ("vanguard", "vanguardpivot"):
+        for policy in ("vanguard", "vanguardpivot", "endurance"):
             parts = practice.decisions(policy)
-            self.assertEqual("Pivot/10_route.lua" in parts, policy == "vanguardpivot")
+            self.assertEqual("Pivot/10_route.lua" in parts, policy != "vanguard")
+            self.assertEqual("Endurance/10_policy.lua" in parts, policy == "endurance")
             self.assertNotIn("Roster/40_adapter.lua", parts)
             files = {"study": "practice", "waves": 12, "steps": 60,
                      "build": "27477013", "policy": policy, "roster.lua": digest_book}

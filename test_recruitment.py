@@ -102,6 +102,17 @@ class Allocation(unittest.TestCase):
         )
         self.assertTrue(x["perfect_151"])
         self.assertIsNone(x["first_problem"])
+        self.assertFalse(x["joint_151"])
+        self.assertEqual(x["first_gap"], "four followers")
+        observations[149].update(followers=4)
+        observations[150].update(control_archers=5)
+        self.assertFalse(recruitment.row(path)["joint_151"])
+        observations[150].update(followers=4)
+        self.assertTrue(recruitment.row(path)["joint_151"])
+        self.assertEqual(recruitment.row(path)["first_joint_formation"], 151)
+        observations[2]["lost"] = 1
+        self.assertFalse(recruitment.row(path)["joint_151"])
+        observations[2]["lost"] = 0
         path.rows = observations[:4]
         x = recruitment.row(path)
         self.assertIsNone(x["first_recruit"])

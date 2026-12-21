@@ -1,60 +1,60 @@
-attempt,policy,label,goal,through,perfect_151,first_problem,seraph,first_D_order,overlord,first_recruit,four_archers_with_earthquake,four_archers_with_both,end_dual_archers,end_followers,wait_for_earthquake,longest_wait,switches_before_recruit,stun_spent,stun_to_archer,stun_new_archer,stun_to_seraph,stun_capped
-expedition-27477013-318c59e4265e/1,seekkeep,3109,151,151,True,,12,118,76,76,117,117,5,4,50,50,2,2,1,1,0,0
-expedition-27477013-318c59e4265e/2,seekkeep,3109,151,147,False,146,25,,,,,,0,0,121,121,2,7,0,0,7,2
-expedition-27477013-318c59e4265e/3,seekabsorb,3109,151,147,False,146,25,,,,,,0,0,121,121,2,7,0,0,7,2
-expedition-27477013-5d68d7cc09b9/1,vanguardpivot,137,25,25,False,,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-5d68d7cc09b9/2,vanguardpivot,3221,151,151,True,,27,31,44,44,73,73,5,4,0,0,2,1,0,0,0,0
-expedition-27477013-5df1ebb50d72/1,guard,137,1000,17,False,12,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-5df1ebb50d72/2,guard,563,1000,119,False,99,73,73,,,,,1,0,0,0,0,2,1,1,0,0
-expedition-27477013-5df1ebb50d72/3,relay,137,1000,18,False,17,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-5df1ebb50d72/4,relay,563,1000,19,False,17,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-69f2f1cd19b5/1,hammer,137,1000,20,False,19,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-69f2f1cd19b5/2,hammer,563,1000,10,False,9,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-69f2f1cd19b5/3,hammer,947,1000,151,True,,31,114,114,114,113,113,5,4,78,78,3,5,4,4,0,0
-expedition-27477013-69f2f1cd19b5/4,hammer,1103,1000,10,False,10,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-69f2f1cd19b5/5,hammer,1193,1000,151,True,,18,,,,,,0,0,116,116,2,9,0,0,8,3
-expedition-27477013-69f2f1cd19b5/6,hammer,1327,1000,18,False,16,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-6e05f35168bb/1,bastion,563,1000,15,False,13,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-6e05f35168bb/2,bastion,719,1000,10,False,10,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-6e05f35168bb/3,bastion,821,1000,10,False,7,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-6e05f35168bb/4,bastion,947,1000,20,False,20,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-8c2c2d07efa2/1,bridge,137,300,151,False,18,88,65,,,122,122,4,0,0,0,0,9,4,4,0,0
-expedition-27477013-8c2c2d07efa2/2,bridge,563,300,25,False,25,,,,,,,0,0,0,0,0,1,0,0,0,0
-expedition-27477013-98baf3ad96bd/1,harvest,137,1000,10,False,8,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-98baf3ad96bd/2,harvest,563,1000,10,False,10,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-a8c08ddf23ed/1,knight,137,1000,28,False,26,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-a8c08ddf23ed/2,knight,563,1000,25,False,25,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-a8c08ddf23ed/3,knight,719,1000,20,False,20,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-a8c08ddf23ed/4,knight,821,1000,14,False,7,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-a8c08ddf23ed/5,knight,947,1000,18,False,17,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-a8c08ddf23ed/6,knight,1103,1000,15,False,15,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-a8c08ddf23ed/7,knight,1193,1000,15,False,15,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-a8c08ddf23ed/8,knight,1327,1000,15,False,15,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-bbd650561362/1,verify,137,2,2,False,,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-bbd650561362/2,verify,563,35,10,False,10,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-bbd650561362/3,focus,137,90,90,False,,,,,,,,0,0,0,0,0,6,0,0,0,0
-expedition-27477013-d87da84679c6/1,focus,137,90,15,False,15,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-d87da84679c6/2,focus,563,90,15,False,14,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-ef6462a29368/1,verify,137,25,20,False,20,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-ef6462a29368/2,focus,137,25,25,False,,,,,,,,0,0,0,0,0,1,0,0,0,0
-expedition-27477013-ef6462a29368/3,verify,563,25,15,False,15,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-f825321976b8/1,hammer,3109,151,151,True,,25,,,,,,3,0,122,122,2,4,3,3,0,0
-expedition-27477013-f825321976b8/2,seek,3109,151,151,True,,17,113,113,113,112,112,4,4,78,78,3,8,6,6,0,0
-expedition-27477013-f825321976b8/3,seek,3221,151,151,True,,17,118,119,119,117,117,5,4,89,89,3,5,4,4,0,0
-expedition-27477013-f825321976b8/4,hammer,3221,151,19,False,17,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-f825321976b8/5,hammer,3343,151,151,True,,33,109,111,111,108,108,4,4,72,72,3,5,4,4,0,0
-expedition-27477013-f825321976b8/6,seek,3343,151,151,True,,33,109,111,111,108,108,4,4,72,72,3,5,4,4,0,0
-expedition-27477013-f825321976b8/7,seek,3467,151,151,True,,21,,,,,,3,0,115,115,2,4,3,3,0,0
-expedition-27477013-f825321976b8/8,hammer,3467,151,19,False,12,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-f825321976b8/9,hammer,3581,151,20,False,19,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-f825321976b8/10,seek,3581,151,18,False,16,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-f825321976b8/11,seek,3709,151,15,False,15,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-f825321976b8/12,hammer,3709,151,151,True,,25,,,,,,0,0,123,123,2,11,0,0,11,6
-expedition-27477013-f825321976b8/13,hammer,3833,151,151,True,,16,,,,,,0,0,60,3,105,3,0,0,3,0
-expedition-27477013-f825321976b8/14,seek,3833,151,138,False,126,12,,,,,,0,0,108,108,2,7,0,0,7,2
-expedition-27477013-f825321976b8/15,seek,3967,151,10,False,7,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-f825321976b8/16,hammer,3967,151,151,True,,41,84,85,85,83,83,5,4,37,37,3,6,5,5,0,0
-expedition-27477013-f825321976b8/17,hammer,4079,151,19,False,17,,,,,,,0,0,0,0,0,0,0,0,0,0
-expedition-27477013-f825321976b8/18,seek,4079,151,151,False,16,30,,,,,,0,0,116,116,2,10,0,0,9,4
-expedition-27477013-f825321976b8/19,seek,4201,151,151,True,,13,107,107,107,106,106,5,4,76,76,3,5,4,4,0,0
-expedition-27477013-f825321976b8/20,hammer,4201,151,18,False,17,,,,,,,0,0,0,0,0,0,0,0,0,0
+attempt,policy,label,goal,through,perfect_151,joint_151,first_gap,battle_seconds,combat_wall_seconds,first_four_followers,first_joint_formation,first_problem,seraph,first_D_order,overlord,first_recruit,four_archers_with_earthquake,four_archers_with_both,end_dual_archers,end_followers,wait_for_earthquake,longest_wait,switches_before_recruit,stun_spent,stun_to_archer,stun_new_archer,stun_to_seraph,stun_capped
+expedition-27477013-318c59e4265e/1,seekkeep,3109,151,151,True,True,,2350.49,133.318,118,118,,12,118,76,76,117,117,5,4,50,50,2,2,1,1,0,0
+expedition-27477013-318c59e4265e/2,seekkeep,3109,151,147,False,False,loss or damage,2103.442,93.173,,,146,25,,,,,,0,0,121,121,2,7,0,0,7,2
+expedition-27477013-318c59e4265e/3,seekabsorb,3109,151,147,False,False,loss or damage,2103.442,92.592,,,146,25,,,,,,0,0,121,121,2,7,0,0,7,2
+expedition-27477013-5d68d7cc09b9/1,vanguardpivot,137,25,25,False,False,incomplete,213.607,8.157,,,,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-5d68d7cc09b9/2,vanguardpivot,3221,151,151,True,True,,2247.858,125.177,86,86,,27,31,44,44,73,73,5,4,0,0,2,1,0,0,0,0
+expedition-27477013-5df1ebb50d72/1,guard,137,1000,17,False,False,loss or damage,234.302,4.881,,,12,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-5df1ebb50d72/2,guard,563,1000,119,False,False,loss or damage,2936.561,123.464,,,99,73,73,,,,,1,0,0,0,0,2,1,1,0,0
+expedition-27477013-5df1ebb50d72/3,relay,137,1000,18,False,False,loss or damage,267.678,6.033,,,17,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-5df1ebb50d72/4,relay,563,1000,19,False,False,loss or damage,246.557,4.769,,,17,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-69f2f1cd19b5/1,hammer,137,1000,20,False,False,loss or damage,257.577,6.916,,,19,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-69f2f1cd19b5/2,hammer,563,1000,10,False,False,loss or damage,140.172,2.768,,,9,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-69f2f1cd19b5/3,hammer,947,1000,151,True,True,,2294.883,115.36,117,117,,31,114,114,114,113,113,5,4,78,78,3,5,4,4,0,0
+expedition-27477013-69f2f1cd19b5/4,hammer,1103,1000,10,False,False,loss or damage,141.803,5.474,,,10,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-69f2f1cd19b5/5,hammer,1193,1000,151,True,False,Overlord,2553.774,117.092,,,,18,,,,,,0,0,116,116,2,9,0,0,8,3
+expedition-27477013-69f2f1cd19b5/6,hammer,1327,1000,18,False,False,loss or damage,251.987,6.878,,,16,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-6e05f35168bb/1,bastion,563,1000,15,False,False,loss or damage,229.837,4.755,,,13,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-6e05f35168bb/2,bastion,719,1000,10,False,False,loss or damage,129.675,2.876,,,10,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-6e05f35168bb/3,bastion,821,1000,10,False,False,loss or damage,164.16,3.014,,,7,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-6e05f35168bb/4,bastion,947,1000,20,False,False,loss or damage,270.402,5.402,,,20,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-8c2c2d07efa2/1,bridge,137,300,151,False,False,loss or damage,5040.51,213.41,,,18,88,65,,,122,122,4,0,0,0,0,9,4,4,0,0
+expedition-27477013-8c2c2d07efa2/2,bridge,563,300,25,False,False,loss or damage,383.246,9.312,,,25,,,,,,,0,0,0,0,0,1,0,0,0,0
+expedition-27477013-98baf3ad96bd/1,harvest,137,1000,10,False,False,loss or damage,118.243,1.706,,,8,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-98baf3ad96bd/2,harvest,563,1000,10,False,False,loss or damage,105.909,1.585,,,10,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-a8c08ddf23ed/1,knight,137,1000,28,False,False,loss or damage,376.168,11.364,,,26,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-a8c08ddf23ed/2,knight,563,1000,25,False,False,loss or damage,382.312,10.234,,,25,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-a8c08ddf23ed/3,knight,719,1000,20,False,False,loss or damage,286.647,8.066,,,20,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-a8c08ddf23ed/4,knight,821,1000,14,False,False,loss or damage,217.977,5.099,,,7,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-a8c08ddf23ed/5,knight,947,1000,18,False,False,loss or damage,242.202,6.498,,,17,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-a8c08ddf23ed/6,knight,1103,1000,15,False,False,loss or damage,195.858,5.781,,,15,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-a8c08ddf23ed/7,knight,1193,1000,15,False,False,loss or damage,191.726,4.721,,,15,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-a8c08ddf23ed/8,knight,1327,1000,15,False,False,loss or damage,218.278,5.202,,,15,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-bbd650561362/1,verify,137,2,2,False,False,incomplete,12.334,0.182,,,,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-bbd650561362/2,verify,563,35,10,False,False,loss or damage,121.315,2.415,,,10,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-bbd650561362/3,focus,137,90,90,False,False,incomplete,1299.046,26.749,,,,,,,,,,0,0,0,0,0,6,0,0,0,0
+expedition-27477013-d87da84679c6/1,focus,137,90,15,False,False,loss or damage,156.639,3.561,,,15,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-d87da84679c6/2,focus,563,90,15,False,False,loss or damage,191.156,3.928,,,14,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-ef6462a29368/1,verify,137,25,20,False,False,loss or damage,304.839,6.832,,,20,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-ef6462a29368/2,focus,137,25,25,False,False,incomplete,307.642,7.391,,,,,,,,,,0,0,0,0,0,1,0,0,0,0
+expedition-27477013-ef6462a29368/3,verify,563,25,15,False,False,loss or damage,177.65,3.865,,,15,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-f825321976b8/1,hammer,3109,151,151,True,False,Overlord,2830.905,127.298,,,,25,,,,,,3,0,122,122,2,4,3,3,0,0
+expedition-27477013-f825321976b8/2,seek,3109,151,151,True,True,,2644.863,143.536,114,114,,17,113,113,113,112,112,4,4,78,78,3,8,6,6,0,0
+expedition-27477013-f825321976b8/3,seek,3221,151,151,True,True,,2662.66,143.125,122,122,,17,118,119,119,117,117,5,4,89,89,3,5,4,4,0,0
+expedition-27477013-f825321976b8/4,hammer,3221,151,19,False,False,loss or damage,287.438,7.492,,,17,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-f825321976b8/5,hammer,3343,151,151,True,True,,2409.152,132.106,112,112,,33,109,111,111,108,108,4,4,72,72,3,5,4,4,0,0
+expedition-27477013-f825321976b8/6,seek,3343,151,151,True,True,,2409.152,131.735,112,112,,33,109,111,111,108,108,4,4,72,72,3,5,4,4,0,0
+expedition-27477013-f825321976b8/7,seek,3467,151,151,True,False,Overlord,3040.76,138.603,,,,21,,,,,,3,0,115,115,2,4,3,3,0,0
+expedition-27477013-f825321976b8/8,hammer,3467,151,19,False,False,loss or damage,267.235,7.144,,,12,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-f825321976b8/9,hammer,3581,151,20,False,False,loss or damage,301.277,7.82,,,19,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-f825321976b8/10,seek,3581,151,18,False,False,loss or damage,277.717,6.751,,,16,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-f825321976b8/11,seek,3709,151,15,False,False,loss or damage,215.777,5.679,,,15,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-f825321976b8/12,hammer,3709,151,151,True,False,Overlord,2899.796,126.155,,,,25,,,,,,0,0,123,123,2,11,0,0,11,6
+expedition-27477013-f825321976b8/13,hammer,3833,151,151,True,False,Overlord,2178.762,90.17,,,,16,,,,,,0,0,60,3,105,3,0,0,3,0
+expedition-27477013-f825321976b8/14,seek,3833,151,138,False,False,loss or damage,1906.634,83.875,,,126,12,,,,,,0,0,108,108,2,7,0,0,7,2
+expedition-27477013-f825321976b8/15,seek,3967,151,10,False,False,loss or damage,161.025,2.875,,,7,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-f825321976b8/16,hammer,3967,151,151,True,True,,2199.313,118.525,88,88,,41,84,85,85,83,83,5,4,37,37,3,6,5,5,0,0
+expedition-27477013-f825321976b8/17,hammer,4079,151,19,False,False,loss or damage,251.718,6.658,,,17,,,,,,,0,0,0,0,0,0,0,0,0,0
+expedition-27477013-f825321976b8/18,seek,4079,151,151,False,False,loss or damage,2198.078,103.5,,,16,30,,,,,,0,0,116,116,2,10,0,0,9,4
+expedition-27477013-f825321976b8/19,seek,4201,151,151,True,True,,2780.761,158.031,111,111,,13,107,107,107,106,106,5,4,76,76,3,5,4,4,0,0
+expedition-27477013-f825321976b8/20,hammer,4201,151,18,False,False,loss or damage,232.433,6.455,,,17,,,,,,,0,0,0,0,0,0,0,0,0,0

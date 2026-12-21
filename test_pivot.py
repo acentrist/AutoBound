@@ -93,6 +93,28 @@ class Routing(unittest.TestCase):
         assert(P.absorb(v,P.roster(v),d.id,false).receiver==1)
         """)
 
+    def test_endurance_lifts_the_three_follower_limit(self):
+        self.vm.pivot()
+        self.vm.vanguard()
+        self.vm.priorities()
+        self.vm.endurance()
+        self.vm.execute("""
+        local V=Expedition.vanguard
+        v.context=V.context(70,{})
+        for i=3,7 do v.units[i].owner="A03" end
+        b.imprints[3]={id="overlord",level=2}
+        v.units[10]=make(10,"D","normal",1,"relentless")
+        local t=V.roster(v)
+        assert(t.task=="earthquake" and t.target=="W")
+        for i=3,4 do v.units[i].imprints[2]={id="earthquake",level=1} end
+        t=V.roster(v)
+        assert(t.task=="recruits" and t.saved.D.id==10 and not t.saved.W and t.free==0)
+        assert(t.target=="D" and V.spin(v,t).donor==10)
+        b.imprints[3].level=3
+        t=V.roster(v)
+        assert(t.task=="earthquake" and t.saved.W and t.target=="W")
+        """)
+
     def test_reserve_budget_and_majestic_backup(self):
         self.vm.pivot()
         self.vm.execute("""
