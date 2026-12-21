@@ -67,17 +67,28 @@ function Run.spin(t,stone)
       assert(coins==v.gold-cost-extra,"Spin charge changed")
       if v.credit then assert(freeSpinCredits==v.credits-1,"No credit spent")
       else assert(lastSpinWasPaid and lastPaidSpinCost==cost,"Unexpected paid spin")end
-      if a.hammer then
-         receipt.hammer=stripPlan(plan.target)
-         stop(receipt.hammer,0)
+      -- A core prompt may charge first and start the reels later.
+      -- The previous slot.result.checked can stay true in that interval.
+      if slot.spin.active then
+         receipt.started=0
+         if a.hammer then
+            receipt.hammer=stripPlan(plan.target)
+            stop(receipt.hammer,0)
+         end
       end
       return receipt
    end,function(r,age)
+      if not r.started then
+         if not slot.spin.active then return end
+         r.started=age
+         if r.armed.hammer then r.hammer=stripPlan(plan.target)end
+      end
       if r.hammer and not stop(r.hammer,age)then
          assert(slot.spin.active,"Hammer expired before planned stop")
          return
       end
       if slot.spin.active or not(slot.result and slot.result.checked)then return end
+      if not stone and not v.credit and (spinCount~=v.total+1 or spinsInWave~=v.n)then return end
       assert((not not slot.result.isStoneSpin)==(not not stone),"Spin source changed")
       r.grid=Run.grid();r.total=spinCount;r.left=spinsLeft;r.index=spinsInWave
       if not stone then

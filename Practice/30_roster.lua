@@ -96,17 +96,31 @@ function Run.classes()
       return true
    end
    local unit
+   local modal=b.awakeningModal
    for _,u in ipairs(b.rosterUnits)do
       if u.needsClassSelect then return true end
-      if not u.isShadowMinion and not unit and A.available(b,u)then unit=u end
+      if not u.isShadowMinion and A.available(b,u) and not unit then
+         if not modal then unit=u
+         else
+            for _,v in pairs(modal)do if rawequal(v,u)then unit=u;break end end
+         end
+      end
    end
+   if modal and not unit then error("Unknown awakening target at "..table.concat(sortedKeys(modal),","))end
    if unit then
+      -- Wait for the game's own offer. Calling A.offer here could reroll an
+      -- already open modal and leave it blocking battlefield preparation.
+      if not modal then return true end
       local before=member(unit)
-      local hand=assert(A.offer(unit,love.math.random))
+      local hand=modal.choices or modal.options or modal.offer or modal.ids
+      assert(type(hand)=="table" and #hand>0 and type(hand[1])=="string",
+         "Unknown awakening hand at "..table.concat(sortedKeys(modal),","))
       local pos=policy.awaken(hand)
       local key=assert(hand[pos])
       Run.issue("awaken",{before=before,cards=copy(hand),pos=pos},function()
+         assert(rawequal(b.awakeningModal,modal) and hand[pos]==key,"Awakening hand changed")
          assert(A.available(b,unit) and A.choose(unit,key),"Awakening refused")
+         if rawequal(b.awakeningModal,modal)then b.awakeningModal=nil end
       end,function()
          if A.stage(unit)>before.awakened then return "accepted",{member=member(unit),chosen=key}end
       end)

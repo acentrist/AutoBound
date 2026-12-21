@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "study": "practice",
+  "build": "27477013",
+  "revision": "08ee15261bb887c40503da8d9cb633b0da2cbe7d",
+  "game": {
+    "catalog_sha256": "b60964b76943c8dbeb2adbd0cdd4fbf0142e63208a01c9d4f7231d08457ccba8",
+    "hotfix": 0,
+    "love": "11.5",
+    "luajit": "LuaJIT 2.1.1700008891",
+    "schema": 2,
+    "stage": 1,
+    "version": "1.0.5"
+  },
+  "program": "c14ce54ca9669a1502e237b8892eeb2a9afb4b45df27e95e6f68699f2fe7e457",
+  "stream": "df39039199fe907e753ff2bb987a507dfe1c76612fa9f4f1534339a317c466f2",
+  "eligible_for_clear": false,
+  "record": {
+    "actions": 33,
+    "elapsed": 3.3026393,
+    "entries": 92,
+    "frames": 280,
+    "isolated": true,
+    "journal": "5f6b93724282afd5fc332b5fa9b570af6204ec1eec3f694b7df505344519e5c3",
+    "profile": {
+      "difficulty": 3,
+      "essence": 2,
+      "gold": 550,
+      "hp": 7,
+      "items": 8,
+      "machine": "nudge",
+      "map": 245258924,
+      "prism": true,
+      "redraws": 2,
+      "slots": 8,
+      "stage": 1
+    },
+    "reason": "horizon",
+    "steps": 60,
+    "suppressed": {
+      "achievement": 2098,
+      "checkpoint": 10,
+      "checkpointTick": 2035,
+      "filesystem": 2,
+      "report": 4123
+    },
+    "updates": 2066,
+    "waves": 3
+  },
+  "verification": {
+    "accepted": {
+      "hire_open": 3,
+      "hire_pick": 3,
+      "shop_open": 2,
+      "shop_buy": 1,
+      "shop_close": 2,
+      "spin": 7,
+      "nudge": 3,
+      "battle": 3,
+      "core_reroll": 2,
+      "core_select": 1,
+      "intake": 5,
+      "promote": 1
+    },
+    "stale": 0,
+    "unresolved": 0,
+    "completed": 3,
+    "wins": 3,
+    "hp_lost": 0,
+    "shield_used": false,
+    "waves": [
+      {
+        "coins": 637,
+        "essence": 1,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 1,
+        "duration": 7.837499999999933,
+        "deaths": 0
+      },
+      {
+        "coins": 565,
+        "essence": 3,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 2,
+        "duration": 6.507499999999949,
+        "deaths": 0
+      },
+      {
+        "coins": 654,
+        "essence": 4,
+        "hp": 7,
+        "terminal": false,
+        "victory": true,
+        "wave": 3,
+        "duration": 6.4758333333332825,
+        "deaths": 0
+      }
+    ]
+  }
+}

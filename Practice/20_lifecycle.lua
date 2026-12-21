@@ -52,6 +52,8 @@ end
 function Run.quick()
    local b=Run.b or battlefield
    return {phase=phase,mode=b.mode,wave=b.wave and b.wave.id,hp=b.baseHP,terminal=b.gameOver or false,
+     awakening=not not BattleStartGuard.awakeningWaits(b),awakeningModal=not not b.awakeningModal,coinPopups=#(coinPopups or {}),
+     corePending=not not module("ui.flow").core_select.hasPending(ui),introCount=side(scrollIntroAnim,"spinCountdown"),
      coins=coins,essence=jungsu,left=spinsLeft,index=spinsInWave,free=freeSpinCredits,
      paid=paidSpinsInWave,count=#(b.rosterUnits or {}),queued=#(b.rosterSymbols or {}),
      board=side(slot,"state"),spinning=side(slot.spin,"active"),checked=side(slot.result,"checked"),
@@ -75,24 +77,34 @@ local function guarded(frame)
       Run.finish("paused",msg:sub(1,1100))
    end
 end
+local function observeHP()
+   local hp=Run.b.baseHP
+   if Run.hp~=hp then
+      Run.record("hp",{before=Run.hp,after=hp,wave=Run.closed+1})
+      Run.hp=hp
+   end
+end
 local function observeBattle()
    local b=Run.b
    local old=assert(b.onWaveEnd)
    b.onWaveEnd=function(event,...)
       assert(not Run.landed and event.waveId==Run.closed+1,"Out of order settlement")
       local result=take(event,"duration waveId allyDeaths victory")
+      observeHP()
       result.hp=b.baseHP
       result.shield=not not b._earlyBaseShieldUsed
       Run.record("settlement",result)
       Run.landed=result
-      return old(event,...)
+      local reply=old(event,...)
+      observeHP()
+      return reply
    end
 end
 local function start()
    assert(phase=="menu" and not E.isActive(battlefield),"Need a fresh title")
    assert(type(restartGameSession)=="function" and type(__slotRequestManualBattleStart)=="function")
    assert(not next(K.exportState()),"Title has an active core loadout")
-   assert(type(E.isUnlocked)=="function" and E.isUnlocked(1),"Stage 1 Endless unavailable")
+   assert(type(E.isUnlocked)=="function" and E.isUnlocked(),"Stage 1 Endless unavailable")
    assert(type(Run.drive)=="function","Missing action driver")
    protect()
    local up=module("ui.upgrade")
@@ -104,7 +116,10 @@ local function start()
    restartGameSession({targetPhase="spin",skipIntro=true,endless=true})
    local b=assert(battlefield)
    assert(phase=="spin" and b.wave.id==0 and #b.rosterUnits==0,"Unexpected initial field")
-   assert(E.isActive(b) and b.endless.stage==1 and b.stage==1 and not b.sandboxMode,"Expected Stage 1 Endless")
+   assert(E.isActive(b) and b.endless,"Expected active Endless")
+   assert(b.stage==1 and stage==1 and (b.endless.stage or b.stage)==1,
+      "Stage mismatch "..tostring(b.stage).."/"..tostring(stage).."/"..tostring(b.endless.stage))
+   assert(not b.sandboxMode,"Unexpected sandbox")
    Run.b=b
    Run.start=dependencyOf(slot.onSpinEnd,"startSpin prepareSpin paidSpinsInWave")
    Run.price=dependencyOf(Run.start,"getLastSpinDiscount getSpinPriceFlatReduction")
@@ -127,10 +142,7 @@ local function advance(dt)
    local b=Run.b
    assert(love.filesystem.getIdentity()=="AutoBoundPractice","Practice identity changed")
    assert(rawequal(battlefield,b) and not b.sandboxMode,"Practice field replaced")
-   if Run.hp~=b.baseHP then
-      Run.record("hp",{before=Run.hp,after=b.baseHP,wave=Run.closed+1})
-      Run.hp=b.baseHP
-   end
+   observeHP()
    if Run.step==2 or Run.step==60 or Run.step==240 or Run.step%1800==0 or
       Run.pending and Run.step-Run.pending.start==120 then Run.record("state",Run.quick())end
    if Run.poll()then return end
@@ -144,7 +156,7 @@ local function advance(dt)
       if Run.closed>=Run.waves then Run.finish("horizon");return end
    end
    if b.gameOver then error("Unobserved defeat")end
-   assert(E.isActive(b) and b.stage==1 and b.endless.stage==1,"Stage changed")
+   assert(E.isActive(b) and b.stage==1 and stage==1 and (b.endless.stage or b.stage)==1,"Stage changed")
    if b.mode=="battle"then
       assert(Run.admitted==Run.wave,"Unrequested battle")
       Run.battleSteps=(Run.battleSteps or 0)+1

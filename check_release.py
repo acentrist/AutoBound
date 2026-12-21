@@ -19,13 +19,16 @@ import policy_replay
 import roster_replay
 import openingcase
 import relaycase
+import synergy
+import practice
 import private_study
 import sprint
 import tempo
 
 HISTORICAL = {"test_database.OfflineIndex", "test_mechanics.Evidence"}
 REQUIRED = ("campaigns.json", "Results.md", "attempts.csv", "milestones.csv", "longest.csv", "formation.json",
-            "opening_starts.csv", "opening_waves.csv", "status_catalog.csv", "status_support.csv")
+            "opening_starts.csv", "opening_waves.csv", "status_catalog.csv", "status_support.csv",
+            "recruitment.csv")
 CONDITIONAL = ("gates.csv", "evaluation.csv", "orders.csv", "donor_path.csv", "gatekeepers.svg", "gate_timing.csv",
                "poison_pulses.csv", "replacement_sources.csv")
 POLICIES = policy_replay.POLICIES
@@ -95,11 +98,15 @@ def audit(root, library=None):
     totals.update({k:data[k] for k in ("waves","starts","clears","perfect","unresolved")})
     require(not library or totals["eligible_waves"] == decisions["waves"], "Missed a policy replay")
     experiments = []
-    for module in (tempo, sprint, openingcase, relaycase, atlas, effects, counterplay):
+    for module in (tempo, sprint, openingcase, relaycase, atlas, effects, counterplay, synergy, practice):
         for folder in sorted((root.parent / "experiments").glob(module.__name__ + "-*-*")):
             extra = private_study.replay(folder, module.analyze, module.OUTPUTS)
             require(extra["build"] == data["build"], "Different experiment build")
             experiments.append(dict(study=extra["study"], stream=extra["stream"]))
+            if module is practice and library:
+                verified = practice.replay_archive(folder, library)
+                require(verified == extra["verification"]["completed"], "Missing practice replay")
+                experiments[-1]["verified_waves"] = verified
     return dict(build=data["build"], totals=dict(totals), selected=data["selected"], outputs=outputs,
                 experiments=experiments, roster=roster,
                 lua=digest(library) if library else None, decisions=dict(decisions), archives=reports)

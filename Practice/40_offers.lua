@@ -188,16 +188,27 @@ local function offers()
 end
 local function toggle(open)
    Run.issue(open and "shop_open"or"shop_close",{open=open},function()
+      if not open then
+         -- This flag chooses the displayed section. Escape would open the
+         -- pause menu. Prices, offers and payments stay with the shop.
+         assert(ui._shopMode and not ui._stoneMode)
+         ui._shopMode=false
+         return 0
+      end
       return press({hitTestBattlefieldSectionIcons=function()return "shop"end})
    end,function(hits)
       if (not not ui._shopMode)==open and (not open or ui._itemOffers and #ui._itemOffers>0)then
+         Run.turn.shopReady=Run.step+42
+         Run.turn.shopFrame=Run.frame
          return "accepted",{open=open,hits=hits}
       end
+      return nil,{hits=hits,open=not not ui._shopMode}
    end)
 end
 function Run.shop(t)
    if t.shopped or (not ui._shopMode and jungsu<2)then return false end
    if not ui._shopMode then toggle(true);return true end
+   if t.shopReady and (Run.step<t.shopReady or Run.frame<=t.shopFrame)then return true end
    if ui._shopRefreshAnim and ui._shopRefreshAnim.phase and ui._shopRefreshAnim.phase~="idle"then return true end
    if not ui._itemOffers or #ui._itemOffers==0 then return true end
    local v={cards=offers(),step=t.shopStep or 1,essence=jungsu,price=ui._itemRerollCost,

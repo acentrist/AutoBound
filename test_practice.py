@@ -90,6 +90,44 @@ class Journal(unittest.TestCase):
         self.assertEqual(result["accepted"], {"battle": 1})
         self.assertEqual(result["hp_lost"], 0)
 
+    def test_settlement_damage_before_a_same_frame_heal(self):
+        events = copy.deepcopy(self.events)
+        meta = {**self.data, "entries": 11, "profile": {"stage": 1, "hp": 7}}
+
+        def change(before, after):
+            return {
+                "frame": 7,
+                "step": 14,
+                "kind": "hp",
+                "data": {"wave": 1, "before": before, "after": after},
+            }
+
+        events[7]["data"]["hp"] = 5
+        events[8]["data"]["hp"] = 7
+        events[7:8] = [change(7, 5), events[7], change(5, 7)]
+        self.assertEqual(practice.audit(meta, events)["hp_lost"], 2)
+        for i in (7, 9):
+            with self.assertRaises(ValueError):
+                practice.audit({**meta, "entries": 10}, events[:i] + events[i + 1 :])
+
+    def test_first_real_practice_receipts(self):
+        folder = (
+            HERE / "output/stage1-27477013/experiments/practice-27477013-df39039199fe"
+        )
+        import private_study
+
+        info = private_study.replay(folder, practice.analyze, practice.OUTPUTS)
+        result = info["verification"]
+        self.assertEqual(
+            (result["completed"], result["wins"], result["hp_lost"]), (3, 3, 0)
+        )
+        self.assertEqual((result["unresolved"], result["stale"]), (0, 0))
+        self.assertEqual(sum(result["accepted"].values()), 33)
+        self.assertEqual(info["record"]["profile"]["machine"], "nudge")
+        self.assertFalse(info["eligible_for_clear"])
+        if DLL.is_file():
+            self.assertEqual(practice.replay_archive(folder, DLL), 3)
+
     def test_reject_incomplete_or_reordered_work(self):
         for index, field, replacement in [
             (1, "stage", 2),

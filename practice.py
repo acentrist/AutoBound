@@ -40,7 +40,11 @@ def config(files, *, launch=True):
         for k in files
         if k.endswith(".lua") and k not in ("combined.lua", "observe.lua")
     }
-    required = set(PARTS) | {"Practice/00_before.lua", "Practice/00_session.lua", "Practice/99_boot.lua"}
+    required = set(PARTS) | {
+        "Practice/00_before.lua",
+        "Practice/00_session.lua",
+        "Practice/99_boot.lua",
+    }
     require(
         required <= modules
         and all(n in PARTS or n.startswith("Practice/") for n in modules),
@@ -245,6 +249,7 @@ def audit(data, events, vm=None):
     accepted = Counter()
     stale = rejected = count = steps = frames = loss = won = shield = attempts = 0
     summary = []
+    hp = data.get("profile", {}).get("hp")
 
     def replay(kind, p, r=None):
         if vm is not None:
@@ -353,6 +358,8 @@ def audit(data, events, vm=None):
                 "Unexpected settlement",
             )
             settled = x
+            if hp is not None:
+                require(x["hp"] == hp, "Unobserved loss at settlement")
             shield = max(shield, int(x["shield"]))
         elif kind == "closed":
             require(
@@ -363,6 +370,8 @@ def audit(data, events, vm=None):
                 "Unverified wave",
             )
             terminal = x["terminal"]
+            if hp is not None:
+                require(x["hp"] == hp, "Unobserved HP change before close")
             won += int(x["victory"])
             summary.append(
                 dict(
@@ -374,6 +383,8 @@ def audit(data, events, vm=None):
             settled = None
         elif kind == "hp":
             require(started and x["wave"] == wave, "HP change outside admission")
+            require(hp is None or hp == x["before"], "Broken HP history")
+            hp = x["after"]
             loss += max(0, x["before"] - x["after"])
         elif kind == "paused":
             halted = True

@@ -55,7 +55,8 @@ function Run.drive()
    end
    assert(Run.step-t.start<18000,"Preparation timed out")
    if Run.frame==t.first or phase~="spin"or uiLocked or pauseOverlayState and pauseOverlayState.active then return end
-   if b.classSelect then Run.classes();return end
+   if scrollIntroAnim and scrollIntroAnim.slideState and scrollIntroAnim.slideState~="done"then return end
+   if b.classSelect or b.awakeningModal then Run.classes();return end
    if Run.spinning()then return end
    if Run.door()or Run.cores()then return end
    if #b.rosterSymbols~=#b.rosterUnits then return end
