@@ -145,6 +145,8 @@ def receipt(kind, p, r, stops, wave):
             and r["credits"] == x["credits"] - int(credit),
             "Spin charge changed",
         )
+        if "paid" in r:
+            require(r["paid"] == x["paid"] + int(r["cost"] > 0), "Paid spin counter changed")
         if kind == "stone_spin":
             require(
                 credit and p["stone"] and r["total"] == x["total"],

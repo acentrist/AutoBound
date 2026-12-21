@@ -39,7 +39,7 @@ end
 local function arm(v,plan)
    local w=Run.wave
    local cmd=Expedition.vanguard and Expedition.vanguard.arm(v,plan,v.usableHammer,v.pendingSeal)or choices.arm(v,plan)
-   local ctx={waveId=w,isFirstSpin=v.n==1,isPaidSpin=not v.credit,isStoneSpin=false,
+   local ctx={waveId=w,isFirstSpin=v.n==1,isPaidSpin=not v.credit and v.price>0,isStoneSpin=false,
       isAutomaticCoreRepeat=false,unitGradeProbabilities=copy(C.unitGrades.probabilities),
       grid=slot.grid,ui=ui,slot=slot,spinKey=w..":"..v.n,spinIndexInWave=v.n}
    local ok={}
@@ -71,8 +71,13 @@ function Run.spin(t,stone)
       local extra=a.double and 200 or 0
       local receipt={gold=coins,cost=cost,extra=extra,armed=a,credits=freeSpinCredits}
       assert(coins==v.gold-cost-extra,"Spin charge changed")
+      -- A zero quote (e.g. core 31) spends an ordinary slot without
+      -- consuming a credit or increasing the paid-spin counter.
       if v.credit then assert(freeSpinCredits==v.credits-1,"No credit spent")
-      else assert(lastSpinWasPaid and lastPaidSpinCost==cost,"Unexpected paid spin")end
+      elseif cost>0 then assert(lastSpinWasPaid and lastPaidSpinCost==cost,"Unexpected paid spin")
+      else assert(not lastSpinWasPaid and freeSpinCredits==v.credits,"Unexpected zero quote")end
+      receipt.paid=paidSpinsInWave
+      assert(receipt.paid==v.paid+(cost>0 and 1 or 0),"Paid spin counter changed")
       -- A core prompt may charge first and start the reels later.
       -- The previous slot.result.checked can stay true in that interval.
       if slot.spin.active then

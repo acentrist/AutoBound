@@ -243,6 +243,15 @@ class Journal(unittest.TestCase):
         with self.assertRaises(ValueError):
             practice.audit({**data, "reason": "horizon"}, log)
 
+    def test_zero_quote_spends_an_ordinary_slot_without_payment(self):
+        p = {"input": dict(credits=0, credit=False, price=0, gold=78,
+                           n=4, paid=3, total=7, left=3)}
+        r = dict(gold=78, extra=0, credits=0, cost=0, armed={}, index=4, total=8, left=2, paid=3)
+        practice.receipt("spin", p, r, {}, 3)
+        for field, value in (("paid", 4), ("credits", 1), ("gold", 0), ("left", 3), ("total", 7)):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                practice.receipt("spin", p, {**r, field: value}, {}, 3)
+
     def test_double_charges_and_reel_stops(self):
         p = {
             "input": {
