@@ -1,0 +1,58 @@
+# Development and verification
+
+The local repository targets Slotbound Stage 1 Endless on Windows. Run the commands here from the checkout root. The Python tools need Python 3.11 or newer. Integration checks use PowerShell 7.2+, Git, the installed game files and the game's LuaJIT library. A running Steam client is needed only for a real launch.
+
+## Follow one decision
+
+1. [Extract the tables](Catalog.md) into a new build directory. Review changed identities, hooks, costs, eligibility and effects. The [build check](../autobound/catalog/build.py) ties the observations to the four installed binaries.
+2. Compile the [roster](../autobound/policy/roster_index.py) from reviewed class and donor measurements and the [awakening order](../autobound/policy/finite_choices.py) from the reviewed effects. The Lua decisions receive simple values for the observed hand, paid roster, equipment and budget.
+3. Keep shared decisions in [lua/policy](../lua/policy). The [simulator](../lua/simulator) and [practice adapter](../lua/adapters/Practice) supply observations and dispatch requests in their own environments. The accepted outcome determines the next observation.
+4. An expedition records its initial state, ordered action receipts, combat and final envelope. [Campaign validation](../autobound/campaign) reconstructs resource changes, paid occupancy, follower IDs, battle time and the W1000 milestone. [Offline policy replay](../autobound/policy/policy_replay.py) recomputes choices from measured inputs in a new LuaJIT state.
+5. [Reports](../autobound/reports) aggregate validated archives. A supplied battle, a callback diagnostic and a continuous start each have their own evidence. A prefix can be inspected during a live run.
+
+## Where changes belong
+
+| Directory | Responsibility |
+|---|---|
+| [autobound/core](../autobound/core) | Strict JSON parsing, stable files and counters for failed observations |
+| [autobound/catalog](../autobound/catalog) | Table normalization, build matching, data export, SQLite and snapshot replay |
+| [autobound/mechanics](../autobound/mechanics) | Independent battle, roster, economy, reel and cross-wave rule checks |
+| [autobound/policy](../autobound/policy) | Data compilation, decision replay, state inspection and projections |
+| [autobound/campaign](../autobound/campaign) | Continuous expedition accounting, fixed clock and archives |
+| [autobound/studies](../autobound/studies) | Supplied and isolated experiments, including practice |
+| [autobound/strategy](../autobound/strategy) | The five original strategy studies, economic comparisons and forecasts |
+| [autobound/checks](../autobound/checks) | Reject incompatible assemblies, recheck evidence and rebuild reports |
+| [lua/capture](../lua/capture) | Catalog and Lab observers retained for historical builds |
+| [lua/policy](../lua/policy) | Decision functions and generated orders shared across execution modes |
+| [lua/simulator](../lua/simulator) | Detached game objects, controlled inputs and instrumentation |
+| [lua/studies](../lua/studies) | Focused experiments with supplied states |
+| [lua/adapters](../lua/adapters) | Dispatch and observe actions during an installed game session |
+| [lua/verification](../lua/verification) | Decisions checked in a separate LuaJIT process or state |
+| [config](../config) | Fixed study schedules, verified source identities and migration records |
+| [scripts](../scripts), [sql](../sql), [tests](../tests) | Windows integration, example queries and tests grouped by feature |
+| [output](../output) | Pinned observations, compact archives, derived tables and reports |
+
+### Adding a command
+
+Add a module with a normal `if __name__ == "__main__"` entry point. Register the module in [cli.py](../autobound/cli.py). Use `python -m autobound <command>` from the root. PowerShell calls [ab.py](../ab.py) through its absolute path and preserves the caller's working directory for output paths. Both paths use the same dispatcher.
+
+### Adding Lua code
+
+A manifest records stable names such as `Roster/10_transfer.lua`. The [workspace index](../autobound/workspace.py) resolves those keys to the grouped source files and supplies the same map to PowerShell. Duplicate or unknown keys are errors. Group names and file names determine the order within a compiled collection. The simulator patch applies only to a staging copy of the Lab. Preserve the exact bytes and order of any scheduled or archived program. Add a separate overlay when a change should affect future starts only.
+
+### Reproducing source fingerprints
+
+The original [catalog writer](../autobound/catalog/analyze.py) and all recorded Lua sources retain their exact bytes. The package move changed Python imports. Each of the 18 affected strategy analyzers has an [explicit digest pair](../config/analyzer_migration.json) that links the source in commit `345cfbb` with the relocated version. [Replay](../autobound/strategy/provenance.py) permits that exact translation for historical metadata. Any other code change, differing data, changed catalog or output hash still fails. New exports retain the current analyzer hashes. The compressed original observations and published strategy snapshots remain unchanged.
+
+## Local checks
+
+```powershell
+python -B -X utf8 -m autobound --help
+python -B -X utf8 -m unittest -q tests.policy.test_finite_choices tests.campaign.test_battle_clock tests.checks.test_layout
+python -B -X utf8 -m autobound check-release --require-lua --require-perfect
+pwsh -NoProfile -File .\scripts\Test-Assembly.ps1
+```
+
+The last command assembles the four fixed panels plus Endurance, practice and the roster probe in a fresh directory. It checks signatures, syntax and the pinned bytes where available. It never stages the loader or starts Steam. The offline release check names the two integration classes that depend on an additional full mechanics capture. Use `--require-history` with `AUTOBOUND_MECHANICS` pointing to an accepted full snapshot to require them. See the [five-study replay](Catalog.md#reproduce-the-included-strategy-evidence) for the older strategy reports.
+
+Run [a private expedition](Expedition.md#make-another-private-capture) or [a practice check](Practice.md#run-locally) only with Slotbound closed. Give each session a new destination. Keep diagnostic files and the temporary loader outside the published evidence.

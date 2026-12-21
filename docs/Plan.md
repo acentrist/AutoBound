@@ -1,0 +1,74 @@
+# AutoBound delivery plan
+
+The first private Stage 1 Endless expedition through W1000 is [verified](../output/stage1-27477013/expeditions/Results.md). Hammer 947 won all 1,000 waves at 7 base HP without using the shield. This demonstrates one route with synthetic full research. Repeatability on fresh draws and the visible user experience require their own evidence.
+
+## Work in order
+
+1. **Preserve the simulator baseline.** Keep the build, settings, policy, start label, ordered decisions, full costs and receipts. Recompute the choices with LuaJIT and audit every admitted wave. Keep supplied states, continuous simulations, practice sessions and input-driven sessions in separate result sets.
+2. **Stabilize W1–151.** Complete the [fixed schedule](../config/vanguardpivot.json) with all ten labels, including losses and incomplete starts. Report all wins without a base drop and the subset with four followers and four or more archers carrying both Blind and Earthquake at W151. Check W10, W15, W20 and W25 before the late build exists. For each miss, trace the earliest failed condition, including missing Prism draws, equipment, paid units lost and donor choices. Change a decision only when that evidence suggests a useful test.
+3. **Compile the finite decisions and extend the run.** Before launching the long policy, rank every legal awakening for all final classes and account for zero- and two-slot promotions, current roles, locked cards and capacity. Check every catalog candidate and reordered hand offline. Preserve the frozen panel as a control. These rankings express priorities inferred from effects and observations. Test the resulting policy on fresh draws.
+
+   Preserve the 1/60 s simulation step and actual hit-stop observations. Track the W1000 result separately from the eventual stop. Continue from W1 beyond W1000 as far as practical, reporting the last verified victory, any damage, time to kill and stop reason. Compare a small number of evidence-backed changes to gear and host selection. Track follower turnover, attack share and control gaps. A timeout remains unresolved. A supplied W1200 and forecasts cannot certify a continuous run.
+4. **Verify the practice adapter and commit.** Check the actual profile, machine, offers and battle outcomes with writes and score submission suppressed. Match each action to a receipt. Reconcile the roster after expiring boss followers leave. Investigate discrepancies that could change a decision or invalidate a result, retain unresolved traces separately and return to the main task. Commit the strategy, observations and tests in local Git.
+5. **Refactor and verify in a separate commit.** Organize pure Lua decisions, simulator and game adapters, data acquisition, Python validation and reporting, tests, configuration, scripts and English guides. Keep historical source fingerprints and evidence readable. Exercise the development commands, offline replay, fresh assembly and actual launch. Check the packaged copy outside the checkout. Keep the repository local.
+6. **Deliver a visible launcher last.** Start Stage 1 Endless from a single user script. Use the game's ordinary 3× control, natural frame timing and ordinary inputs for screens, core offers, shop purchases, spins, stones, promotions, absorption, placement, doors and battle entry. Show wave, HP, current task and stop reason. Expose a safe stop. Wait for each outcome before spending again. A missing control or ambiguous result must stop with an explanation. The launcher must exclude synthetic research, RNG changes, clock acceleration, direct gameplay calls, forced hit tests and fallback to the callback driver. Verify actual screen changes, purchases, an uninterrupted series of waves and cleanup. State the tested horizon separately from simulation success.
+
+## Strategy and priorities
+
+Keep Phantom alongside Seraph when both fit. In [three supplied transfer cases](Evaluation.md) absorption was slower and cost more lives. Use the [155 measured forms](Vanguard.md) to fill temporary roles. Build Seraph's Overlord and supply Earthquake to the archers missing it first. Preserve Blind and stun coverage. Give late damage over time low priority. A full team of Prisms is unnecessary for the proven route.
+
+Late HP grows by 3.6% per wave and enemy attack by 1.8%. Even renewed followers face roughly twice the work per attack every 40 waves. [Combat](Speed.md) took 99.49% of the baseline run. Check faster damage against the same safety measures. Test equipment availability, purchase cost and door effects before assuming an isolated improvement can be acquired in time. Avoid broad combinations of minor variations.
+
+## Investigation and maintenance
+
+Use the English [field guide](../README.md), [mechanics notes](Mechanics.md), game exports and [SQL queries](../sql/examples.sql). Keep observed IDs and actual outcomes separate from predictions. The following questions and checks apply to each game update.
+
+## Questions in order
+
+1. **What can be acquired?** Index the forms, skills, awakening pools, factions, imprints, traits, items, cores, machines, stones, quests, enemies, hosts and unlocks. Link by category plus ID. Retain the English display name as an attribute.
+2. **What transitions are legal?** For each trigger, record the prior state, request, accepted or rejected result, resource changes, pending callbacks and final state. Distinguish a legal hand, an eligible click, payment, payout, roster addition and battle admission. Force a negative control at each boundary.
+3. **What effects matter in combat?** Compare identical placements, levels, status sources, elapsed time and encounter assignments. Vary one effect or a small set of interactions at a time. Check maximum HP, current HP, defense, shields, damage credit, summons, revival, movement and the breach condition separately.
+4. **Which choices survive the cost of reaching them?** Carry the result of one transition into the next. Charge the setup draw, the donor, the bet, missed or refused actions, redraws and discarded or held alternatives. Check the roster and active inventory before counting a team as available. Keep acquisition assumptions beside each result.
+5. **Which results repeat after an update?** Compare two independent launches of the same build before interpreting build-to-build differences. Rebuild the accepted exports from the archived raw pair. Flag changed rules, changed instrumentation and sampled variation separately.
+
+## Candidate strategies
+
+| Question | Comparison | Measurements that can change the choice |
+|---|---|---|
+| Save a donor for the next wave | Consume now, retain locked, absorb a Joker first, absorb an ordinary donor before the next draw | Slots lost, donor survival, trigger owner, fixed positions, grant and remaining gold |
+| Increase target jackpot frequency | Reconstructed Nudge example, Witch's Torch, reverse or repeat Nudge, Cube, Hot Chili with Spore and timed Torn Note | Target steps and actual Prism grants per attempt and per expenditure, including misses |
+| Insist on eight particular cores | Exact first eight, additional skipped choices, swap after the eighth slot, fewer required components | Eligibility, card probabilities, countdown, remaining redraws, discarded effects and opportunity cost |
+| Develop maximum-rarity units | Direct signature transfers, level conversion, using a lower-rarity donor or keeping a temporary combatant | Body count, absorbed levels, donor grade and symbol, time to each legal promotion and awakening |
+| Stack a team effect | One source, duplicate sources, stronger and weaker applications in both orders, loss and return of the owner | Effect on the target, uptime, stacking, replacement, and change in the cost of the team |
+| Specialize the team for late waves | Boss, Judgement and ordinary waves before and after a scaling threshold | Conditional win, base HP, breaches, duration, overtime, deaths, surviving units and assigned hosts |
+
+No one scalar resolves all of these comparisons. For example, two successful payouts can require different setup costs and different numbers of choices. Preserve each metric and eliminate a candidate only within a scenario where it is no better on any of the relevant measures. Carry both candidates forward when the tradeoff depends on a later decision.
+
+## Evidence and decision rules
+
+* Use table values to nominate rules. Treat a callback reference as a location for a test. Treat controlled changes at a documented boundary as evidence for that boundary. Leave unobserved branches explicit.
+* Prefer enumeration for a finite hand or grid. For a sampled action include the denominator, setup failures, conditions and interval. For matched combat show the same inputs and actual spawn signatures. A repeated seed can still yield another outcome.
+* Select candidates on one set of inputs, then retest the chosen comparisons on a fresh launch. Vary the target symbol, machine, unlocks, starting funds and wave. Never turn a favorable conditional rate into a whole-run forecast.
+* For a continuous path, start at W1 with an empty roster. Carry every payment and receipt across waves and reconcile the roster after each spin and transfer. The two exceptional controls exercise the first door, choice at full capacity and terminal defeat with explicit interventions. Separate these controls from ordinary starts.
+* Follow one intended draw per wave. Divide guaranteed pairs by all scheduled positions and again by positions with the full preparation. Record the earlier draw cost and any missing reserve. For a paired grant, require two sets of donors before attributing a second completed combatant to that spin.
+* Compare a fifth imprint against four on the same Prism with the same absorb-level history. Then test survival on acquired teams. Keep the cost of absorbing another Prism visible in the donor table.
+* Keep simulation evidence separate from live callback checks. No player save, score submission or account operation is required for this work.
+
+## How to interpret the current studies
+
+| Study | Starting conditions | Primary use | Limitation |
+|---|---|---|---|
+| Funded W41 | Eight granted cores, 500 Gold, matching donor, explicit Torn Note counter | Compare target payouts and remaining cash | Excludes the route to W41 and cost of alignment |
+| Continuous W1 | Synthetic full research, fixed map, shared seed labels, no supplied roster | Compare acquisition, use of a reserve, budget, promotions and survival | Short horizon and small sample per policy |
+| Prism lifetime | Reconciled roster and callback history | Separate supply, allocation, replacement and actual deployment | A different choice can change the future stream |
+| Rarity | Supplied rank-three owner, level-matched transfers and the first offered awakening | Compare the marginal fifth slot and the cost in donor bodies | Different classes across grades and no teammates |
+| Combat and interactions | Fixed actor, trigger, enemy and time window | Explain a particular effect and identify exceptions | A missing event is inconclusive outside that setup |
+
+Longer-term candidates must survive acquisition. Favorable W41 likelihood, damage and uptime alone cannot settle which policy survives the longest. Track the longest observed paths, the number that reached each threshold and the number still alive at the horizon. Before selecting a policy for further work, retest its exact choices against newly specified inputs and inspect the first divergence. Report a change in timing, sampled state or action availability before attributing the result to a core.
+
+## Refresh checklist
+
+1. Preserve the previous accepted pair. Run the pinned capture in a new workspace or with an explicit predecessor. Keep the new raw streams even if a category or test fails.
+2. Inspect parser warnings, missing identifiers, changed thresholds, changed callback signatures and failed controls. For new IDs extend the catalog and add representative valid and invalid inputs. For missing methods revisit the smallest affected adapter.
+3. Run the tests, offline replay, SQLite integrity checks and independent-launch comparison. Check sample changes against the recorded setup. When the build or instrumentation changes, describe it before reporting a gameplay change.
+4. Publish the matched inputs, normalized files, guide and database together. Keep diagnostics from interrupted and rejected captures separate. Git records the source and accepted evidence locally.

@@ -192,7 +192,7 @@ The W25 column counts 25 consecutive wins with no base loss. Eligibility require
 
 Ten previously unused labels test a single combined policy on Nudge. The pilot and earlier opening labels are outside this panel. The overlap with the late priority change is only W151. Count all started runs, including unresolved ones. The W columns require an uninterrupted chain of wins with zero base loss through that wave.
 
-Archive expedition-27477013-159ef7c7d772. See the [protocol](../../../Evaluation.md).
+Archive expedition-27477013-159ef7c7d772. See the [protocol](../../../docs/Evaluation.md).
 
 | Policy | Started | Not started | Defeats | Unresolved | Survived | W10 | W25 | W50 | W100 | W150 | W151 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -208,7 +208,7 @@ The conditional column counts perfect W151 runs among starts that reached the tr
 
 Each label appears once under each policy. The starting order alternates by label. The two policies change core selection and shop spending together. A shared label does not guarantee identical offers or combat. Count all started runs, including unresolved ones. The W columns require an uninterrupted chain of wins with zero base loss through that wave.
 
-Archive expedition-27477013-f825321976b8. See the [protocol](../../../Evaluation.md).
+Archive expedition-27477013-f825321976b8. See the [protocol](../../../docs/Evaluation.md).
 
 | Policy | Started | Not started | Defeats | Unresolved | Survived | W10 | W25 | W50 | W100 | W150 | W151 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
