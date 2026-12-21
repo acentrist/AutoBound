@@ -51,6 +51,18 @@ The separate [fixture](Succession/supply.json) records the first eligible W114 p
 
 The setup reconstructs observed admissions and transfers without the earlier battles. Hidden counters such as accumulated kills and later income can differ. This isolates the direct tradeoff of a stronger Seraph against keeping Phantom. The value of spending the open slot belongs to the W1 comparison.
 
+### Result at the observed W114 formation
+
+**Keep Phantom when the slot is otherwise unused.** Every [supplied arm](output/stage1-27477013/experiments/relaycase-27477013-69d0c83a5556/outcomes.csv) won all 38 battles without shield use or a base HP drop. The roster had five High Elves and a Normal D donor alongside the two Prisms. Absorption raised Seraph from LV3911 to LV4182 but removed Phantom's attacks, control and presence at the front. Seraph survived every battle either way.
+
+| Draw label | Keep / absorb seconds | Other paid deaths | New followers | Paid hits |
+|---|---:|---:|---:|---:|
+| 7321 | 1,145 / 1,728 | 5 / 27 | 28 / 26 | 21 / 39 |
+| 7433 | 1,146 / 1,728 | 9 / 27 | 27 / 28 | 44 / 43 |
+| 7507 | 1,150 / 1,707 | 4 / 27 | 27 / 34 | 26 / 42 |
+
+All columns show keep first. The [wave records](output/stage1-27477013/experiments/relaycase-27477013-69d0c83a5556/waves.csv) matched on source and host assignments within each pair. Repeating the first keep arm diverged at W114, winning in 1,150 seconds with four other paid deaths and 28 recruits. Excluding this repeat, the three means were 1,147 versus 1,721 seconds. Other paid deaths totaled 18 versus 81. Recorded recruit counts totaled 82 versus 88. A repeat discrepancy limits causal precision. The consistent costs and limited recruitment gain give no reason to sacrifice Phantom just to transfer levels. A different replacement for the empty slot needs its own evidence.
+
 ```powershell
 .\Capture.ps1 -Study relaycase -LovelyZip $lovely -OutDir $freshDirectory -TimeoutSeconds 3600
 python -B relaycase.py $freshDirectory --archive
