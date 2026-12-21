@@ -7,7 +7,7 @@ import tomllib
 
 from expedition import HERE, catalog_for, digest, require
 from expedition_store import load
-from policy_replay import Lua
+from policy_replay import Lua, PRIORITIES
 
 SUPPORTED = frozenset(("verify","focus","bridge","harvest","guard","relay","bastion","knight",
                        "hammer","seek","keep","absorb","seekkeep","seekabsorb","vanguard","pivot","vanguardpivot"))
@@ -21,7 +21,7 @@ def validate(files, plan):
     clock = {k for k in files if k.startswith("Clock/")}
     require(clock == ({"Clock/10_receipts.lua"} if combined else set()), "Unexpected timing instrumentation")
     if combined:
-        require(len(arms) == 1 and overlays == {"Pivot/10_route.lua", "Pivot/30_vanguard.lua"},
+        require(len(arms) == 1 and overlays == {"Pivot/10_route.lua", PRIORITIES, "Pivot/30_vanguard.lua"},
                 "Isolate the combined policy")
         require("roster.lua" in files, "Missing combined roster")
         for k in (*overlays, *clock):
@@ -30,8 +30,7 @@ def validate(files, plan):
         for k, v in original["files"].items():
             if k != "combined.lua":
                 require(files.get(k) == v, "Changed Vanguard component " + k)
-        if (HERE / "vanguardpivot.json").exists():
-            plan = load(HERE / "vanguardpivot.json")
+        plan = load(HERE / "vanguardpivot.json")
     elif "pivot" in arms:
         require(len(arms) == 1 and overlays == {"Pivot/10_route.lua","Pivot/20_adapter.lua"},
                 "Isolate the Pivot overlay")

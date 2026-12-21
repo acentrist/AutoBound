@@ -86,7 +86,7 @@ class Observer(unittest.TestCase):
         old = store.load(expedition.HERE / "vanguard.json")
         meta = dict(old["files"], study="expedition", spec="vanguard:137:25")
         self.assertFalse(bc.control(meta))
-        for k in ("Pivot/10_route.lua","Pivot/30_vanguard.lua",bc.SOURCE):
+        for k in ("Pivot/10_route.lua","Pivot/25_priorities.lua","Pivot/30_vanguard.lua",bc.SOURCE):
             meta[k] = expedition.digest(expedition.HERE / k)
         with self.assertRaises(ValueError):
             bc.control(meta)

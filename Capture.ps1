@@ -178,6 +178,7 @@ if ($collectLab) {
             if ($LASTEXITCODE) {throw 'Invalid roster book.'}
             $sources+='roster.lua','Roster/10_transfer.lua','Roster/20_field.lua','Roster/30_plan.lua','Roster/35_choices.lua'
         }
+        if ($PracticePolicy -eq 'vanguardpivot') { $sources+='Pivot/25_priorities.lua' }
         $sources+=@($practice | ForEach-Object { 'Practice/'+$_.Name })
         foreach ($relative in $sources) {
             $path=Join-Path $PSScriptRoot $relative
@@ -230,7 +231,7 @@ if ($collectLab) {
                 }
             }
             if ($combined) {
-                foreach ($relative in 'Pivot/30_vanguard.lua','Clock/10_receipts.lua') {
+                foreach ($relative in 'Pivot/25_priorities.lua','Pivot/30_vanguard.lua','Clock/10_receipts.lua') {
                     $path=Join-Path $PSScriptRoot $relative
                     $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
                     [IO.File]::ReadAllText($path)

@@ -52,6 +52,12 @@ The [Vanguard panel](output/stage1-27477013/experiments/clock_review-27477013-d5
 
 The combined [pilot](output/stage1-27477013/expeditions/expedition-27477013-5d68d7cc09b9/report.json) used the earlier labels 137 and 3221. Both reached their respective W25 and W151 horizons with a win at every wave and no base loss. The latter acquired Phantom at W22, Seraph at W27, and the first follower at W44. The pilot is separate from the new evaluation.
 
+## Combined policy on new draws
+
+The [combined schedule](vanguardpivot.json) fixes ten new labels 5201–5210 in that order, each with one Stage 1 start on Nudge. Score uninterrupted wins without a base HP drop through W151 as the primary outcome. Retain defeats, missing starts and unresolved actions. Record the first failed wave and the presence of Hammer, Phantom, Seraph, Overlord, active followers and a working archer line. The secondary formation goal requires four followers and four archers with both Blind and Earthquake on the same clean W151 start.
+
+The policy uses Vanguard during the opening, then Pivot for recruiting and control. From W151 it gives Poison and Ruin no preference on a full imprint hand. A vacancy or duplicate still follows the game's automatic rule. The policy never buys a spin specifically to remove these imprints. The study tests the whole policy. Only one wave uses the late priority change. Any later performance claim requires a longer run.
+
 ## Pivot allocation check
 
 The [Pivot schedule](pivot.json) uses a W165 development pilot on 1193 and 947, followed by the ten previously studied opening labels through W151. The comparison with Hammer is descriptive. The new runs share the old labels, build, Blast and preparation budget. They can diverge before any new rule applies.

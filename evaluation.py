@@ -75,6 +75,7 @@ def evaluate(root, paths):
     baseline = store.load(HERE / "evaluation.json")
     vanguard = store.load(HERE / "vanguard.json")
     pivot = store.load(HERE / "pivot.json")
+    combined = store.load(HERE / "vanguardpivot.json")
     panels = defaultdict(list)
     for p in paths:
         panels[p.id.split("/")[0]].append(p)
@@ -83,7 +84,8 @@ def evaluate(root, paths):
         with gzip.open(root/name/store.packed("files.json"), "rt", encoding="utf-8") as f:
             files = parse_line(f.read())
         for plan,key,study in ((baseline,"opening","opening"),(baseline,"comparison","comparison"),
-                               (vanguard,"opening","vanguard"),(pivot,"opening","pivot")):
+                               (vanguard,"opening","vanguard"),(pivot,"opening","pivot"),
+                               (combined,"opening","validation")):
             if files.get("spec") != plan[key]:
                 continue
             planned = verify_panel(plan,key,files,group)
@@ -95,7 +97,7 @@ def evaluate(root, paths):
 def present(panels, table):
     lines = []
     for panel in panels:
-        if panel["schedule"] not in ("opening","vanguard","pivot"):
+        if panel["schedule"] not in ("opening","vanguard","pivot","validation"):
             continue
         intro = ("Vanguard uses one new start per label, in a separate process on Nudge. The schedule and "
                  "combined collector were fixed before the opening studies. It changes several decisions together. "
@@ -110,6 +112,11 @@ def present(panels, table):
             intro = ("Pivot uses Hammer's opening on Blast. It seeks the first Overlord before four archer "
                      "stuns, and routes Legendary W to unmarked archers. These labels were observed in the "
                      "original opening study. This is a development check without matched histories.")
+        if panel["schedule"] == "validation":
+            title = "Vanguard and Pivot on new draws"
+            intro = ("Ten previously unused labels test a single combined policy on Nudge. "
+                     "The pilot and earlier opening labels are outside this panel. "
+                     "The overlap with the late priority change is only W151.")
         lines += ["## "+title, "", intro+" Count all started runs, including unresolved ones. "
                   "The W columns require an uninterrupted chain of wins with zero base loss through that wave.", "",
                   "Archive " + panel["archive"] + ". See the [protocol](../../../Evaluation.md).", ""]

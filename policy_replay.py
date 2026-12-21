@@ -15,6 +15,7 @@ HERE = ex.HERE
 LIBRARY = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Slotbound\lua51.dll")
 POLICY = ("Expedition/20_policy.lua", "Expedition/22_choices.lua", "Expedition/24_hammer.lua")
 AUDITOR = "Replay/verify.lua"
+PRIORITIES = "Pivot/25_priorities.lua"
 VANGUARD = ("Roster/10_transfer.lua", "Roster/20_field.lua", "Roster/30_plan.lua", "Roster/35_choices.lua")
 POLICIES = {"hammer", "seek", "keep", "absorb", "seekkeep", "seekabsorb", "vanguard", "pivot", "vanguardpivot"}
 
@@ -125,6 +126,9 @@ class Lua:
         path = "Pivot/10_route.lua"
         self.execute((HERE / path).read_text(encoding="utf-8"), b"@" + path.encode("ascii"))
 
+    def priorities(self):
+        self.execute((HERE / PRIORITIES).read_text(encoding="utf-8"), b"@" + PRIORITIES.encode("ascii"))
+
 
 def core_path(row, held):
     """Core offers may resolve on a stone and between any two spins."""
@@ -216,6 +220,10 @@ def verify(path, library=LIBRARY, run=None):
             ex.require(defs["Pivot/10_route.lua"] == ex.digest(HERE / "Pivot/10_route.lua"),
                        "Pivot source differs from this capture")
             lua.pivot()
+        if PRIORITIES in defs:
+            ex.require(pivot and "roster.lua" in defs and defs[PRIORITIES] == ex.digest(HERE / PRIORITIES),
+                       "Unexpected late imprint priorities")
+            lua.priorities()
         lua.call("setSignatures", dict(keys=catalog["signature_queries"], limits=catalog["constants"]["imprint"]["slots"],
                                        prices={k: v["prices"] for k, v in catalog["items_stage1"].items()}))
         for record in observations(path):

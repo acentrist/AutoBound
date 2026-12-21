@@ -50,6 +50,26 @@ class Opening(unittest.TestCase):
         text=evaluation.present([dict(schedule="vanguard",archive="case",groups=panel)],lambda h,r:["table"])
         self.assertIn("## Frozen Vanguard evaluation",text)
 
+    def test_new_labels_and_combined_manifest(self):
+        plan = store.load(HERE / "vanguardpivot.json")
+        draws = evaluation.decode(plan["opening"])
+        self.assertEqual([r["label"] for r in draws], list(range(5201, 5211)))
+        self.assertTrue(all(r["policy"]=="vanguardpivot" and r["waves"]==151 for r in draws))
+        self.assertFalse({r["label"] for r in draws} & {r["label"] for r in self.starts})
+        meta = dict(plan["files"], build=plan["build"], spec=plan["opening"],
+                    study="expedition", battle_limit=108000)
+        self.assertEqual(expedition_preflight.validate(meta, self.plan), 10)
+        for key in ("combined.lua","Clock/10_receipts.lua","Pivot/25_priorities.lua","boot_guard"):
+            with self.subTest(key), self.assertRaises(ValueError):
+                expedition_preflight.validate({**meta,key:"wrong"}, self.plan)
+        ex = test_run(1, 5, outcome="unresolved")
+        ex.cfg = draws[0]
+        planned = evaluation.verify_panel(plan, "opening", meta, [ex])
+        groups = evaluation.score([ex], plan, planned)
+        self.assertEqual((groups[0]["unresolved"],groups[0]["not_started"]), (1,9))
+        text = evaluation.present([dict(schedule="validation",archive="case",groups=groups)],lambda h,r:["table"])
+        self.assertIn("## Vanguard and Pivot on new draws", text)
+
     def test_preflight_before_launch(self):
         f = dict(self.plan["files"],build="27477013",study="expedition",battle_limit=108000,
                  spec=self.plan["opening"])

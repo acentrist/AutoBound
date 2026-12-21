@@ -1,0 +1,47 @@
+{
+  "build": "27477013",
+  "battle_limit": 108000,
+  "milestones": [
+    10,
+    25,
+    50,
+    100,
+    150,
+    151
+  ],
+  "primary": 151,
+  "prerequisites": [
+    "hammer",
+    "W09",
+    "A09",
+    "prism_D",
+    "eligible",
+    "recruit",
+    "replacement_at_cap"
+  ],
+  "revision": "6c14d3f14a889ce3324b800357a25d21b992ea66",
+  "opening": "vanguardpivot:5201:151,vanguardpivot:5202:151,vanguardpivot:5203:151,vanguardpivot:5204:151,vanguardpivot:5205:151,vanguardpivot:5206:151,vanguardpivot:5207:151,vanguardpivot:5208:151,vanguardpivot:5209:151,vanguardpivot:5210:151",
+  "files": {
+    "lovely.toml": "c2b93f577cf40deb046ab4fddf38aa077287755173d5d4e514fb241ce39e7338",
+    "boot_guard": "837dc613b146b4120c8c4e2ededf48791b64e0f2a2087e00b948eb3878fa28f7",
+    "Expedition/journey.patch": "e78aebc74721efbeb329ce5f3195116160d87c6e690d91afa9b4d29ed650976f",
+    "Expedition/00_driver.lua": "bdf636d19e147e215abda82854e84837e73fdc4caf6cba848489dc300a07dd95",
+    "Expedition/10_combat.lua": "2c2044713b62b0b6c8a1d69443a7997eb312b615708deb124b96c6f74eda5faf",
+    "Expedition/20_policy.lua": "2b158a9443b488d40603e865fe5218ba7f5502189a70f99f8fae5a33411b5f5d",
+    "Expedition/22_choices.lua": "85b7d5a8c77fd7885329e3fde95304d36c362e21d6f7eb68391d8111b700ec27",
+    "Expedition/24_hammer.lua": "121283f6c3c2528fc61f15c6fb8c6149b9787428fb31cdfcc858a80ac4b7676d",
+    "Expedition/30_adapter.lua": "53aeedae15a06815a21996cd003ea829a82709c35d93c836d0f351c926cb1d84",
+    "Expedition/99_expedition.lua": "05a9151abf6f16f117279b54af30abd9b3906b24a9a6fc2753e72bd5b2ff5b08",
+    "Pivot/10_route.lua": "cd6819a10a7ce2f47f3b3271b3fb80b414ea731daec94faced4cd0fcdc8f7a2d",
+    "roster.lua": "6a1bb280202e46681018a6c9a402e7d76b438eb27822a823c043c985a41b2ca6",
+    "Roster/10_transfer.lua": "8b3f2c619ec52aa300306eb4939101c0d9ebb4d6c69a040f919493bb7a0a44e3",
+    "Roster/20_field.lua": "9376de1433f5d28a98384a18786279c425c830e436c8477ad2f41a440cb32a44",
+    "Roster/30_plan.lua": "073f7bf42406987e9e2af771e85c10fdb7b04b8d95519f7e50138dac102d201d",
+    "Roster/35_choices.lua": "eb4243fa256d3d975fbe25ea1256d941db560682076a78fca01855a1a1e298ad",
+    "Roster/40_adapter.lua": "4725fa33a2c9ac80e84ee542c500bb223d1aebc4f3184ecbc5d8ceba021e248b",
+    "Pivot/25_priorities.lua": "a2e88ac65f3b68d2ef9695c5f8e7c740b32dcbcfa4d8ae0f5116aec37e120b8d",
+    "Pivot/30_vanguard.lua": "d8e308baf1269a540645ac2044ac4caf96ad7e3ee4a62f2138f47b4dfc1bb1de",
+    "Clock/10_receipts.lua": "9ae73d0c009396563281eb9e75513281785eca48e63cd0c7866d6d03b09598a8",
+    "combined.lua": "36d06775f7bd7c928c19ac89758fa244281fb68b073cf409d957a30213898e26"
+  }
+}

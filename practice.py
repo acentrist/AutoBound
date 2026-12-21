@@ -7,7 +7,7 @@ from pathlib import Path
 import private_study as study
 from expedition import HERE, digest, read_lines, require
 from expedition_store import write
-from policy_replay import VANGUARD
+from policy_replay import PRIORITIES, VANGUARD
 
 OUTPUTS = ("practice.json",)
 PARTS = (
@@ -28,6 +28,8 @@ def decisions(policy):
     if policy != "pivot":
         parts.update(VANGUARD)
         parts.add("roster.lua")
+    if policy == "vanguardpivot":
+        parts.add(PRIORITIES)
     return parts
 
 
@@ -509,6 +511,8 @@ def replay_archive(folder, library):
             vm.pivot()
         if "roster.lua" in rules:
             vm.vanguard()
+        if PRIORITIES in rules:
+            vm.priorities()
         vm.execute((HERE / "Replay/practice.lua").read_text(encoding="utf8"))
         result = audit(info["record"], map(parse_line, stream), vm)
         require(result == info["verification"], "Practice decisions changed")

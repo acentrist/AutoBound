@@ -124,6 +124,37 @@ class Routing(unittest.TestCase):
         assert(P.absorb(v,t,9,false).receiver==1)
         """)
 
+    def test_post_150_priority_keeps_control_and_respects_automatic_intakes(self):
+        self.vm.pivot()
+        self.vm.vanguard()
+        self.vm.priorities()
+        self.vm.execute("""
+        local V,C=Expedition.vanguard,Expedition.choices
+        for i=3,7 do v.units[i].owner="A03" end
+        h.level=490
+        h.imprints={{id="majesty",level=5},{id="lifesteal",level=5},{id="volley",level=5},
+                    {id="poison",level=3},{id="earthquake",level=1}}
+        local function offer(wave,tag)
+           v.context=V.context(wave,{},false,{})
+           local t=V.roster(v)
+           local act=V.absorb(v,t,w.id,false)
+           assert(act.receiver==h.id and act.victim==w.id and t.late)
+           return C.imprint(h,tag,act.imprints,5)
+        end
+        assert(offer(150,"brace")=="convert")
+        local kind,slot=offer(151,"brace")
+        assert(kind=="replace" and slot==4)
+        assert(offer(151,"poison")==nil)
+        h.imprints[4]={id="brace",level=1}
+        assert(offer(1000,"poison")=="convert")
+        assert(offer(150,"poison")=="replace")
+        v.context=V.context(151,{},false,{})
+        local a=V.absorb(v,V.roster(v),d.id,false)
+        assert(a.receiver==3 and a.imprints[1]=="earthquake" and a.imprints[2]=="blind")
+        h.imprints[4]=h.imprints[5];h.imprints[5]=nil
+        assert(offer(151,"poison")==nil)
+        """)
+
     def test_vanguard_handoff_routes_the_first_stun_to_an_archer(self):
         self.vm.pivot()
         self.vm.vanguard()
