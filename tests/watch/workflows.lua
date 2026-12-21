@@ -135,6 +135,32 @@ function checkDiscount()
    freeSpinCredits=1
    assert(W.price()==0)
 end
+function armSpin(stale)
+   local t={plan={target="W",bet=1,ban={"S","M","H","A","D","W"}},spins=0,armed={}}
+   for i,id in ipairs({"12","04","07","26"})do equip(i,id)end
+   local held=ui._equippedCoreRects
+   ui._slotCellRects={rect(510),nil,nil,nil,nil,nil,rect(570)}
+   ui._spinButtonRect=rect(600)
+   local function nextAction(name,point,apply)
+      assert(W.spin(t))
+      act(name,point,apply)
+   end
+   -- Crown was already selected. Pressing it a second time would cancel it.
+   held[1].inst._oldCrownSymbol="W"
+   assert(W.spin(t)and not W.pending)
+   nextAction("arm",110,function()ui._symbolSelect=true end)
+   nextAction("core_symbol",570,function()ui._symbolSelect=nil;held[2].inst._banStampSymbol="A"end)
+   nextAction("arm",120,function()
+      held[3].inst._x2Armed=true
+      if stale then coins=coins-1 end
+   end)
+   nextAction("arm",130,function()held[4].inst._hammerFateArmed=true end)
+   nextAction("spin",600,function()
+      coins=250;paidSpinsInWave=1;slot.spin.active=true
+   end)
+   assert(t.hammered and t.banned and t.active and not next(t.armed))
+   assert(not t.selecting and not t.commands and not t.quote)
+end
 local function unit(x,sym)
    return {x=x,y=200,sym=sym or "W",grade="normal",absorbLV=1,rank=1,imprints={},randomOptions={}}
 end

@@ -5,7 +5,7 @@ from collections import Counter
 
 from autobound.core.records import digest, load, read_lines, require
 from autobound.watch.assemble import BUILD, MOD
-from autobound.watch.input_checks import Replacement, confirm, number, settlement
+from autobound.watch.input_checks import ManualCores, Replacement, confirm, number, settlement
 
 
 def emitted(gesture):
@@ -35,6 +35,7 @@ def emitted(gesture):
 def verify(events, result, options):
     counts = Counter()
     replacement = Replacement()
+    manual = ManualCores()
     started = guarded = done = False
     closed = actions = num = frame = at = 0
     pending = battle = None
@@ -92,6 +93,7 @@ def verify(events, result, options):
             info = pending["info"]
             confirm(name, info, receipt)
             replacement.accept(name, info, receipt)
+            manual.accept(name, info, receipt)
             if name == "battle":
                 require(started and battle is None and receipt["wave"] == closed+1 and not spin
                         and not merge and not stone, "Unexpected battle")
@@ -160,6 +162,8 @@ def verify(events, result, options):
                     "Held input at shutdown")
             require(not replacement.expect or x["reason"] in ("operator", "blocked"),
                     "Incomplete core replacement")
+            require(not (manual.picker or manual.armed) or x["reason"] in ("operator", "blocked"),
+                    "Incomplete manual spin")
             require(x["reason"] in ("operator", "horizon", "defeat", "inspected", "blocked"), "Unknown stop")
             require(terminal == (x["reason"] == "defeat"), "Defeat mismatch")
             if x["reason"] == "horizon":
@@ -167,6 +171,9 @@ def verify(events, result, options):
             if x["reason"] == "inspected":
                 require(options["inspect"] and guarded and not actions, "Inspection sent input")
             done = True
+        elif kind == "state" and "armed" in x:
+            require(started and not pending and not spin and not battle, "Unexpected armed state")
+            manual.arm(x["armed"], x["target"])
         elif kind == "state" and x.get("settled") == "spin":
             settlement(spin, x)
             spin = None

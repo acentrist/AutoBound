@@ -1,10 +1,37 @@
 """Positive and negative transaction controls without a running game."""
 import unittest
 
-from autobound.watch.input_checks import Replacement, confirm, settlement
+from autobound.watch.input_checks import ManualCores, Replacement, confirm, settlement
 
 
 class Receipts(unittest.TestCase):
+    def test_manual_sequence_and_consumption(self):
+        log = ManualCores()
+        log.arm("12", "W")
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            log.arm("12", "W")
+        log.arm("04", "A", opens=True)
+        with self.assertRaisesRegex(ValueError, "Wrong manual symbol"):
+            log.arm("04", "S", selects=True)
+        with self.assertRaisesRegex(ValueError, "Unfinished"):
+            log.arm("07", True)
+        log.arm("04", "A", selects=True)
+        log.arm("26", True)
+        with self.assertRaisesRegex(ValueError, "order"):
+            log.arm("07", True)
+        info = dict(armed={"12": "W", "04": "A", "26": True}, grid="WASMDHJAW")
+        with self.assertRaisesRegex(ValueError, "Unconfirmed"):
+            log.accept("spin", dict(info, armed={}), {})
+        with self.assertRaisesRegex(ValueError, "Missing manual symbol"):
+            log.accept("spin", dict(info, grid="WWSMDHJWW"), {})
+        log.accept("spin", info, {})
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            log.arm("26", True)
+        log.arm("12", "W")
+        log.accept("spin", dict(info, armed={"12": "W"}), {})
+        log.accept("battle", {}, {})
+        log.arm("26", True)
+
     def test_actual_trait_and_awakening_progress(self):
         proposal = dict(cards=[dict(trait="11"), dict(trait="17")], pos=1, rank=2, id=1, traits=1,
                         form="H/normal/2.2")

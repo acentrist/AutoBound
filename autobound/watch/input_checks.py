@@ -46,6 +46,55 @@ def core(name, info, receipt):
             "Core delivery or countdown mismatch")
 
 
+class ManualCores:
+    """Track activation, symbol selection and consumption across consecutive spins."""
+
+    ORDER = ("12", "04", "07", "26")
+
+    def __init__(self):
+        self.picker = None
+        self.armed = {}
+        self.used = set()
+
+    def arm(self, key, target, *, opens=False, selects=False):
+        require(key in self.ORDER and key not in self.armed and key not in self.used,
+                "Duplicate or unknown manual core")
+        if self.armed:
+            require(self.ORDER.index(key) > self.ORDER.index(next(reversed(self.armed))), "Manual core order")
+        if key in ("12", "04"):
+            require(target in tuple("WASMDH"), "Invalid manual symbol")
+        else:
+            require(target is True and not opens and not selects, "Invalid manual toggle")
+        if selects:
+            require(self.picker == (key, target) and not opens, "Wrong manual symbol")
+            self.picker = None
+        else:
+            require(not self.picker, "Unfinished symbol selection")
+        if opens:
+            self.picker = (key, target)
+        else:
+            self.armed[key] = target
+
+    def accept(self, name, info, receipt):
+        if name in ("arm", "core_symbol"):
+            self.arm(info["id"], info["target"], opens=receipt.get("selecting") is True,
+                     selects=name == "core_symbol")
+            return
+        require(not self.picker and (not self.armed or name == "spin"), "Interrupted manual spin")
+        if name == "spin":
+            require(self.armed == info["armed"] and grid(info["grid"]), "Unconfirmed manual core")
+            for key in ("12", "04"):
+                if key in self.armed:
+                    require(self.armed[key] in info["grid"], "Missing manual symbol")
+            require("04" not in self.armed or self.armed.get("12") != self.armed["04"], "Banned Crown symbol")
+            self.used.update(self.armed.keys() & {"04", "26"})
+            self.armed = {}
+        elif name == "stone_spin":
+            require(not info["armed"], "Manual core on a Stone spin")
+        elif name == "battle":
+            self.used.clear()
+
+
 class Replacement:
     """Follow the same item and the same hand from deferral through selection."""
     def __init__(self):

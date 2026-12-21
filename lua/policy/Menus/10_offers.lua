@@ -25,6 +25,29 @@ function F.price(v)
    return math.max(0,cost)
 end
 
+-- Compile the ordered controls for a single ordinary spin. Cooldowns and
+-- availability are observed by the adapter. A second click can disarm X2.
+function F.manual(v,plan,ready,pending)
+   assert(integer(v.price)and integer(v.left)and integer(v.gold)and integer(v.n)and v.n>0
+          and type(v.credit)=="boolean"and (not v.credit or v.price==0),"Invalid ordinary spin")
+   assert(M.weights[plan.target]and integer(plan.bet)and plan.bet>0 and type(v.grid)=="string"
+          and #v.grid==9 and not v.grid:find("[^AWSDMHJ]"),"Invalid manual target")
+   for id,enabled in pairs(ready)do
+      assert((id=="12"or id=="04"or id=="07"or id=="26")and type(enabled)=="boolean",
+             "Unknown manual control")
+   end
+   local intent=V.arm(v,plan,ready["26"],pending)
+   local result={}
+   local function add(id,target)
+      if ready[id]and target then result[#result+1]={id=id,target=target}end
+   end
+   add("12",intent.crown and plan.target)
+   add("04",intent.ban and intent.ban[1])
+   add("07",intent.double)
+   add("26",intent.hammer)
+   return result
+end
+
 function F.core(v)
    assert(#v.held<=8 and #v.cards==3 and integer(v.price)and integer(v.essence)
           and integer(v.spent)and integer(v.free)and integer(v.order)and v.order>0

@@ -86,18 +86,32 @@ function W.stone(t)
    end)
    return true
 end
-local function choose(t,cmd)
-   local order={{"12",cmd.crown and t.plan.target},{"04",cmd.ban and cmd.ban[1]},
-                {"07",cmd.double},{"26",cmd.hammer}}
-   for _,item in ipairs(order)do
-      local id,target=item[1],item[2]
-      local rect=W.core(id)
-      if target and rect and not rect.disabled and not t.armed[id]then
-         local used=id=="04"and (t.banned or rect.inst._banStampUsedWave==W.wave)
-                   or id=="26"and rect.inst._hammerFateUsedWave==W.wave
-         if not used then return id,target,rect end
+local function choose(t,v)
+   local _,held=W.inventory()
+   if not t.commands then
+      local ready={}
+      for _,id in ipairs({"12","04","07","26"})do
+         local r=held[id]
+         if r and not r.disabled then
+            local used=id=="04"and (t.banned or r.inst._banStampUsedWave==W.wave)
+                       or id=="26"and (t.hammered or r.inst._hammerFateUsedWave==W.wave)
+            ready[id]=not used
+         end
       end
+      local seal=held["15"]and held["15"].inst._bloodlinePendingSym
+      t.commands=F.manual(v,t.plan,ready,seal)
+      t.quote=W.json(v)
    end
+   assert(t.quote==W.json(v),"Spin changed while arming cores")
+   for _,item in ipairs(t.commands)do
+      local r=assert(held[item.id],"Core disappeared before spin")
+      if not t.armed[item.id]then
+         assert(t.selecting==item.id or not r.disabled,"Manual core no longer available")
+         return item.id,item.target,r
+      end
+      assert(t.armed[item.id]==item.target,"Manual target changed")
+   end
+   assert(not t.selecting,"Unresolved manual symbol")
 end
 local function armed(id,target)
    local r=W.core(id)
@@ -109,13 +123,14 @@ local function armed(id,target)
    if id=="26"then return r.armed or inst._hammerFateArmed end
 end
 local function arm(t,v)
-   local hammer=W.core("26")
-   local blood=W.core("15")
-   local command=V.arm(v,t.plan,hammer and not hammer.disabled and hammer.inst._hammerFateUsedWave~=W.wave,
-                       blood and blood.inst._bloodlinePendingSym)
-   local id,target,r=choose(t,command)
+   local id,target,r=choose(t,v)
    if not id then return false end
-   if armed(id,target)then t.armed[id]=target;return true end
+   if armed(id,target)then
+      assert(not t.selecting,"Unconfirmed symbol selection")
+      t.armed[id]=target
+      W.record("state",{armed=id,target=target})
+      return true
+   end
    W.present("arm "..id)
    local p=W.center(r)
    if not p then return W.wait("core icon "..id)end
@@ -150,7 +165,7 @@ function W.spin(t,stone)
    local p=W.button(ui,"_spinButtonRect _spinRect")
    if not p then return W.wait("Spin button")end
    local credits,total,paid=freeSpinCredits,spinCount,paidSpinsInWave
-   local details={gold=coins,price=v.price,credits=credits,stone=stone,number=v.n,armed=t.armed,
+   local details={gold=coins,price=v.price,credits=credits,stone=stone,number=v.n,armed=t.armed,grid=grid,
                   left=spinsLeft,paid=paid,total=total}
    local extra=t.armed["07"]and 200 or 0
    assert(coins>=v.price+extra and (stone and v.credit or not stone and spinsLeft>0),"Unfunded spin")
@@ -166,6 +181,8 @@ function W.spin(t,stone)
       local current={stone=stone,credits=credits,total=total,before=paid,armed=t.armed,start=W.time(),
                      left=v.left,number=v.n,paid=paidSpinsInWave}
       if t.armed["04"]then t.banned=true end
+      if t.armed["26"]then t.hammered=true end
+      t.commands=nil;t.quote=nil
       t.active=current;t.armed={};t.stone=nil
       return {gold=coins,credits=freeSpinCredits,paid=paidSpinsInWave,active=true,cost=cost,extra=extra}
    end,function()

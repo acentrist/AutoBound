@@ -29,6 +29,12 @@ The [W151 Nudge callback session](Practice.md) recorded 457 ordinary spins. All 
 
 The pure calculator follows the [measured order](Mechanics.md). Halve and floor for Leaf, apply Rewind and Nudge reductions, then the last-slot discount, with a floor of zero. A supplied waiver or credit also gives a zero ordinary quote. The visible driver uses the displayed quote if present, otherwise it applies observed Leaf, Nudge and reviewed final-slot reductions. If an effect cannot be observed it can miss an affordable spin. Check the actual charge and paid counter after pressing. An X2 payment is separate and a zero ordinary charge need not spend a credit.
 
+### Ordering the manual cores
+
+For each ordinary spin, freeze the current grid, quote, wallet, bet and available controls. Select an available Old Crown for the target, Ban Stamp for a different visible symbol, X2 if its 200 Gold surcharge fits and Hammer for the planned spin. X2 requires Hammer availability or a matching pending Bloodline Seal. Reuse a confirmed active control without toggling it. Ban Stamp and Hammer each have one use per wave. The journal checks the symbol selection against its picker, the ordered activations against the charged spin and each use against the previous uses in that wave.
+
+The isolated policy matched all 457 ordinary requests in the W151 practice journal with their original ban priorities. This includes 394 Crown, 107 Ban Stamp, 134 X2 and 134 Hammer activations. A separate 384-case test varies the four available controls, bet position, Seal and exact affordability thresholds. These checks verify how the controls are chosen. They do not test the locations of the game's buttons.
+
 ## Nudge and payout
 
 Use the row-major order W, A, S, M, D, H and J. A downward shift takes an incoming symbol at the top. Upward motion takes it at the bottom. Cycle wraps the displaced cell. A visible Candle column gives J only for the downward noncyclic draw. Resonoscope applies to its revealed column in either direction without Cycle. Conflicting observations stop the calculation. When no incoming symbol is shown, use nominal 20/20/20/15/10/15 weights for the six ordinary symbols. This is a prior for comparing buttons. It does not predict hidden game draws.

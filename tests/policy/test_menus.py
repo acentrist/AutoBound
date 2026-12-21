@@ -198,6 +198,62 @@ class Decisions(unittest.TestCase):
                 checked += 1
         self.assertEqual(checked, 1792)
 
+    def test_manual_eligibility_and_receipts(self):
+        self.vm.execute("""
+        function manualCheck(x)
+           local result=F.manual(x.view,x.plan,x.ready,x.view.pendingSeal)
+           assert(#result==#x.expected,"Wrong action count")
+           for i,a in ipairs(result)do
+              assert(a.id==x.expected[i][1]and a.target==x.expected[i][2],"Wrong manual action")
+           end
+        end
+        """)
+        keys = ["12", "04", "07", "26"]
+        base = dict(credit=False, left=3, price=100, grid="WJAMMSSDW")
+        plan = dict(target="W", bet=2, ban=list("SWMHAD"))
+        cases = 0
+        for flags in itertools.product((False, True), repeat=4):
+            ready = dict(zip(keys, flags))
+            for n, gold, seal in itertools.product((1, 2, 3), (99, 100, 299, 300), ("W", "D")):
+                view = dict(base, n=n, gold=gold, pendingSeal=seal)
+                actions = ("W", "S" if n >= 2 else None, n == 2 and gold >= 300 and (flags[3] or seal == "W"),
+                           n == 2)
+                expected = [[k, v] for k, v in zip(keys, actions) if v and ready[k] and gold >= 100]
+                self.vm.call("manualCheck", dict(view=view, plan=plan, ready=ready, expected=expected))
+                cases += 1
+        self.assertEqual(cases, 384)
+        sample = OUTPUT / "stage1-27477013/experiments/practice-27477013-abf136dc33c5/raw/mods/practice.jsonl.gz"
+        held, used = set(), set()
+        counts = Counter()
+        with gzip.open(sample, "rt", encoding="utf8") as stream:
+            for line in stream:
+                event = json.loads(line)
+                data = event["data"]
+                action = data.get("kind")
+                if event["kind"] == "request" and action == "spin":
+                    before = data["proposal"]
+                if event["kind"] != "accepted":
+                    continue
+                receipt = data["receipt"]
+                if action.startswith("core_") and "held" in receipt:
+                    held = set(receipt["held"])
+                if action == "battle":
+                    used.clear()
+                if action != "spin":
+                    continue
+                plan, view = before["plan"], before["input"]
+                ready = {k: k in held and k not in used for k in keys}
+                self.assertEqual(ready["26"], view["usableHammer"])
+                got = receipt["armed"]
+                actions = (plan["target"] if got.get("crown") else None, got.get("ban"),
+                           got.get("double"), got.get("hammer"))
+                expected = [[k, v] for k, v in zip(keys, actions) if v]
+                self.vm.call("manualCheck", dict(view=view, plan=plan, ready=ready, expected=expected))
+                used.update(k for k, _ in expected if k in ("04", "26"))
+                counts.update(k for k, _ in expected)
+                counts.update(spins=1)
+        self.assertEqual(counts, {"spins": 457, "12": 394, "04": 107, "26": 134, "07": 134})
+
     def test_invariant_under_button_order(self):
         for grid in ("WWAAMWHDW", "WDWWWWWSW", "WJWAWJHJM", "WWJJJAWWJ", "HHHJHHHHD", "JDHASMWWA"):
             for target in nudge.ORDINARY:

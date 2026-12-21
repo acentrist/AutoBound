@@ -60,6 +60,12 @@ class Workflows(unittest.TestCase):
     def test_observed_discounts(self):
         self.assertEqual(self.play("checkDiscount")["actions"], 0)
 
+    def test_already_armed_and_changed_wallet(self):
+        out = self.play("armSpin")
+        self.assertEqual(out["spin_gold"], 300)
+        self.assertEqual(out["transactions"], {"arm": 3, "core_symbol": 1, "spin": 1})
+        self.assertEqual(self.play("armSpin", True, "Spin changed")["actions"], 3)
+
     def test_intake(self):
         self.assertEqual(self.play("mergeByDrag")["actions"], 3)
         self.assertEqual(self.play("mergeByDrag", True, "preview differs")["actions"], 1)
