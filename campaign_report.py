@@ -144,7 +144,10 @@ def render(data, best):
     if t["hammer"]:
         lines.extend([f"Hammer of Fate was used on {t['hammer']} spins. The intended nine cells matched the "
                       f"revealed board on {t['correct']} spins. {t['jackpot']} reveals were jackpot boards, "
-                      f"including {t['target_jackpot']} for the selected target. The planner reads the full "
+                      f"including {t['target_jackpot']} for the selected target. {t['target_pair']} target jackpots "
+                      "paid at least two Prisms of that symbol on the first reveal. "
+                      f"Across all Hammer activations, the game marked {t['guaranteed_prisms']} guaranteed Prism "
+                      f"receipts. X2 was active for {t['double']} spins. The planner reads the full "
                       "three in-memory reel strips and requests a stop on each reel. Some strip cells can "
                       "change during rotation. The reveal and actual payout remain authoritative.", ""])
     lines.extend(table(["Event","First wave"],chronology(best)))

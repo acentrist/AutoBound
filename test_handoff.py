@@ -5,6 +5,7 @@ import unittest
 
 import handoff
 import campaign_report as report
+import hammer_odds
 
 
 def eligible_pair():
@@ -28,6 +29,18 @@ def paired_row(arm):
 
 
 class Transition(unittest.TestCase):
+    def test_rare_card_search(self):
+        self.assertEqual(hammer_odds.opportunities(3, 2), (4, 3))
+        self.assertEqual(hammer_odds.opportunities(2, 2), (3, 0))
+        self.assertEqual(hammer_odds.opportunities(3, 0), (3, 3))
+        self.assertEqual(hammer_odds.opportunities(99, 0), (5, 10))
+        self.assertEqual(hammer_odds.reach(0.5, 2), 0.75)
+        result = hammer_odds.redraw_comparison(.05, .1)
+        s = result["break_even"]
+        p = hammer_odds.reach(.05,2)
+        self.assertAlmostEqual(p+(1-p)*s*.1, result["wait"]*s)
+        self.assertGreater(result["wait"], result["now"])
+
     def test_no_downgrade(self):
         hero, a = eligible_pair()
         self.assertTrue(handoff.eligible([hero, a]))

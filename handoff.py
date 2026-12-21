@@ -108,6 +108,15 @@ def metrics(row):
     board = hammer["stages"][0]["code"] if hammer else ""
     real = set(board) - {"J"}
     target = row.get("target", "W")
+    first = hammer["stages"][0] if hammer else {}
+    awards = [u for u in first.get("members", []) if u.get("forcedStep")]
+    earned = [x for x in first.get("members", []) if x["grade"] == "prism" and x["symbol"] == target]
+    if hammer:
+        require(first["award"] == (len(real) <= 1), "Hammer board and jackpot claim disagree")
+        if first["award"] and real:
+            require(len(awards) == hammer["mods"]["rewardMul"] and
+                    all(u["grade"] == "prism" and u["symbol"] in real for u in awards),
+                    "Wrong number or type of guaranteed Prism receipts")
     candidates = arr(row["steps"]) + [None]
     fork = row.get("transition", {})
     receipt = candidates[fork.get("step", -1)] if fork.get("arm") == "absorb" else None
@@ -136,6 +145,8 @@ def metrics(row):
                 hammer=bool(hammer), target=target, task=row.get("decision", {}).get("task"),
                 correct=bool(hammer and hammer["hammer"]["intent"] == board),
                 jackpot=bool(hammer and len(real) <= 1), target_jackpot=real == {target},
+                target_pair=real == {target} and len(earned) >= 2, target_prisms=len(earned),
+                guaranteed_prisms=len(awards), double=bool(hammer and hammer["mods"]["rewardMul"] == 2),
                 blockage=action_failure(row), spins=sum(spin["ok"] for spin in row["spins"]),
                 duration=row["event"]["duration"], ticks=row["ticks"],
                 prepare=ss["prepare"], spin=ss["spin"], combat=ss["combat"], settle=ss["settle"],
@@ -151,7 +162,7 @@ def block(rows):
             "win", "lost", "shield", "deaths", "hero_kills", "seraph_kills", "recruits", "persistent", "turnover",
             "follower_damage", "damage", "majority", "paid_hits", "before_control", "before_attacker_control",
             "gap", "duration", "ticks", "prepare", "spin", "combat", "settle", "hammer", "correct", "jackpot",
-            "target_jackpot", "spins", "observed")})
+            "target_jackpot", "target_pair", "target_prisms", "guaranteed_prisms", "double", "spins", "observed")})
     total["follower_damage"] = round(total["follower_damage"], 3)
     total["damage"] = round(total["damage"], 3)
     return dict(start=rows[0]["wave"], end=rows[-1]["wave"], count=len(rows), hp=rows[-1]["hp"],

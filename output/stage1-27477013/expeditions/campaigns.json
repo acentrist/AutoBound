@@ -896,6 +896,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 45,
         "observed": 17
       },
@@ -937,6 +941,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 45,
           "observed": 17
         }
@@ -1031,6 +1039,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 342,
         "observed": 119
       },
@@ -1081,6 +1093,10 @@
           "correct": false,
           "jackpot": false,
           "target_jackpot": false,
+          "target_pair": false,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": false,
           "blockage": "no_hammer_on_bet",
           "spins": 3,
           "duration": 38.506666666666234,
@@ -1128,6 +1144,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 155,
           "observed": 50
         },
@@ -1166,6 +1186,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 137,
           "observed": 50
         },
@@ -1204,6 +1228,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 50,
           "observed": 19
         }
@@ -1279,6 +1307,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 59,
         "observed": 18
       },
@@ -1320,6 +1352,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 59,
           "observed": 18
         }
@@ -1394,6 +1430,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 56,
         "observed": 19
       },
@@ -1435,6 +1475,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 56,
           "observed": 19
         }
@@ -1510,6 +1554,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 50,
         "observed": 15
       },
@@ -1551,6 +1599,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 50,
           "observed": 15
         }
@@ -1623,6 +1675,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 32,
         "observed": 10
       },
@@ -1664,6 +1720,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 32,
           "observed": 10
         }
@@ -1734,6 +1794,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 30,
         "observed": 10
       },
@@ -1775,6 +1839,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 30,
           "observed": 10
         }
@@ -1854,6 +1922,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 67,
         "observed": 20
       },
@@ -1895,6 +1967,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 67,
           "observed": 20
         }
@@ -1992,6 +2068,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 599,
         "observed": 192
       },
@@ -2042,6 +2122,10 @@
           "correct": false,
           "jackpot": false,
           "target_jackpot": false,
+          "target_pair": false,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": false,
           "blockage": "no_hammer_on_bet",
           "spins": 2,
           "duration": 29.544999999999675,
@@ -2097,6 +2181,10 @@
           "correct": false,
           "jackpot": false,
           "target_jackpot": false,
+          "target_pair": false,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": false,
           "blockage": "no_hammer_on_bet",
           "spins": 3,
           "duration": 109.26583333333205,
@@ -2144,6 +2232,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 170,
           "observed": 50
         },
@@ -2182,6 +2274,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 148,
           "observed": 50
         },
@@ -2220,6 +2316,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 130,
           "observed": 50
         },
@@ -2258,6 +2358,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 151,
           "observed": 42
         }
@@ -2335,6 +2439,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 77,
         "observed": 25
       },
@@ -2376,6 +2484,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 77,
           "observed": 25
         }
@@ -2448,6 +2560,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 32,
         "observed": 10
       },
@@ -2489,6 +2605,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 32,
           "observed": 10
         }
@@ -2561,6 +2681,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 32,
         "observed": 10
       },
@@ -2602,6 +2726,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 32,
           "observed": 10
         }
@@ -2682,6 +2810,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 82,
         "observed": 28
       },
@@ -2723,6 +2855,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 82,
           "observed": 28
         }
@@ -2798,6 +2934,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 76,
         "observed": 25
       },
@@ -2839,6 +2979,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 76,
           "observed": 25
         }
@@ -2915,6 +3059,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 54,
         "observed": 20
       },
@@ -2956,6 +3104,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 54,
           "observed": 20
         }
@@ -3027,6 +3179,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 40,
         "observed": 14
       },
@@ -3068,6 +3224,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 40,
           "observed": 14
         }
@@ -3145,6 +3305,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 61,
         "observed": 18
       },
@@ -3186,6 +3350,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 61,
           "observed": 18
         }
@@ -3259,6 +3427,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 50,
         "observed": 15
       },
@@ -3300,6 +3472,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 50,
           "observed": 15
         }
@@ -3374,6 +3550,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 36,
         "observed": 15
       },
@@ -3415,6 +3595,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 36,
           "observed": 15
         }
@@ -3487,6 +3671,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 50,
         "observed": 15
       },
@@ -3528,6 +3716,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 50,
           "observed": 15
         }
@@ -3594,6 +3786,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 5,
         "observed": 2
       },
@@ -3635,6 +3831,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 5,
           "observed": 2
         }
@@ -3705,6 +3905,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 30,
         "observed": 10
       },
@@ -3746,6 +3950,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 30,
           "observed": 10
         }
@@ -3831,6 +4039,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 301,
         "observed": 90
       },
@@ -3872,6 +4084,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 178,
           "observed": 50
         },
@@ -3910,6 +4126,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 123,
           "observed": 40
         }
@@ -3986,6 +4206,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 46,
         "observed": 0
       },
@@ -4027,6 +4251,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 46,
           "observed": 0
         }
@@ -4098,6 +4326,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 49,
         "observed": 0
       },
@@ -4139,6 +4371,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 49,
           "observed": 0
         }
@@ -4215,6 +4451,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 59,
         "observed": 0
       },
@@ -4256,6 +4496,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 59,
           "observed": 0
         }
@@ -4336,6 +4580,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 73,
         "observed": 0
       },
@@ -4377,6 +4625,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 73,
           "observed": 0
         }
@@ -4449,6 +4701,10 @@
         "correct": 0,
         "jackpot": 0,
         "target_jackpot": 0,
+        "target_pair": 0,
+        "target_prisms": 0,
+        "guaranteed_prisms": 0,
+        "double": 0,
         "spins": 43,
         "observed": 0
       },
@@ -4490,6 +4746,10 @@
           "correct": 0,
           "jackpot": 0,
           "target_jackpot": 0,
+          "target_pair": 0,
+          "target_prisms": 0,
+          "guaranteed_prisms": 0,
+          "double": 0,
           "spins": 43,
           "observed": 0
         }
