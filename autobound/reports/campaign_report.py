@@ -16,6 +16,7 @@ from autobound.reports import (
     gate_forecast,
     gate_plot,
     handoff,
+    late_training,
     opening_audit,
     procurement,
     recruitment,
@@ -203,6 +204,8 @@ def render(data, best):
                              "ordinary spin in this interval had an active golden modifier. Its effect on "
                              "the run is unknown.")
             lines += ["",sentence]
+    if data.get("training"):
+        lines.extend(late_training.present(data["training"], data["training_tail"], table))
     lines.extend(["", "## The transition", ""])
     a = best["after_recruit"]
     if a:
@@ -363,6 +366,9 @@ def build(root, *, verify=True):
     entries = (ev["value"] for ev in observations(root/archive) if ev["kind"] == "wave" and ev["run"] == int(n))
     formation = procurement.Formation()
     status = status_index.StatusAudit()
+    training = late_training.Training(selected.rows)
+    if selected.cfg["waves"] >= 1000 and any(p.cfg["waves"] > 1000 for p in paths):
+        entries = training.observe(entries)
     orders,donors = procurement.material_stream(formation.observe(status.observe(entries)),selected.run.get("materials",{}))
     write_csv(root/"status_catalog.csv",status_index.catalog(status.book))
     write_csv(root/"status_support.csv",status_index.support(status.book))
@@ -379,6 +385,10 @@ def build(root, *, verify=True):
                 clears=sum(g["clears"] for g in groups), perfect=sum(g["perfect"] for g in groups),
                 unresolved=sum(g["unresolved"] for g in groups), cohorts=groups, evaluation=evaluation.evaluate(root,paths),
                 comparisons=compare(paths), attempts=[p.summary() for p in paths])
+    if training.values:
+        data["training"] = training.windows()
+        data["training_tail"] = training.tail()
+        write_csv(root / "training.csv", data["training"])
     if any(p.cfg["waves"] > 1000 for p in paths):
         data["distance"] = [distance.summary(p) for p in paths
                             if p.run["continuous_clear"] or p.cfg["waves"] > 1000]
