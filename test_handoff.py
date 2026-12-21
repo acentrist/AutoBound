@@ -1,0 +1,105 @@
+import copy
+from pathlib import Path
+from types import SimpleNamespace
+import unittest
+
+import handoff
+import campaign_report as report
+
+
+def eligible_pair():
+    h = dict(id=71, owner="W09", level=737, traits=[], imprints=[dict(id="majesty", level=5)])
+    a = dict(id=201, owner="A09", level=3000, traits=[],
+             imprints=[dict(id="majesty", level=4), dict(id="overlord", level=2)])
+    return h, a
+
+
+def paired_row(arm):
+    hero, a = eligible_pair()
+    roster = [hero, a]
+    d = dict(before=dict(slots=2), arm=arm, victim=71, receiver=201, roster=roster, equipment=[],
+             held=["26"], step=0, calls=4200, grid="AAJAJAAAA")
+    step = dict(reason="handoff", kind="intake", victim=hero, before=a)
+    promoted = copy.deepcopy(a)
+    promoted["imprints"][0]["level"] = 5
+    return dict(wave=99, field=roster if arm == "keep" else [promoted], transition=d,
+                steps=[] if arm=="keep" else [step], equipment=[], held=["26"], timing=dict(combat=2.2),
+                calls=dict(open=3900, shop=3902, spins=4100, ready=4202))
+
+
+class Transition(unittest.TestCase):
+    def test_no_downgrade(self):
+        hero, a = eligible_pair()
+        self.assertTrue(handoff.eligible([hero, a]))
+        a["imprints"][0]["level"] = 3
+        self.assertFalse(handoff.eligible([hero, a]))
+        a["imprints"] = [dict(id="majesty", level=5)]
+        self.assertFalse(handoff.eligible([hero, a]))
+
+    def test_current_decision_does_not_enter_the_key(self):
+        keep, take = paired_row("keep"), paired_row("absorb")
+        handoff.verify_fork(keep, "keep")
+        handoff.verify_fork(take, "absorb")
+        self.assertEqual(handoff.fingerprint(keep, True), handoff.fingerprint(take, True))
+        self.assertNotEqual(handoff.fingerprint(keep), handoff.fingerprint(take))
+        take["calls"]["ready"] += 5
+        self.assertEqual(handoff.fingerprint(keep, True), handoff.fingerprint(take, True))
+        take["transition"]["roster"][1]["traits"].append(dict(id="14"))
+        self.assertNotEqual(handoff.fingerprint(keep, True), handoff.fingerprint(take, True))
+        with self.assertRaisesRegex(ValueError, "displacement"):
+            handoff.verify_fork(take, "absorb")
+
+    def test_unknown_transfer(self):
+        bad = paired_row("absorb")
+        bad["steps"][0]["reason"] = "capacity"
+        with self.assertRaisesRegex(ValueError, "receipt"):
+            handoff.verify_fork(bad, "absorb")
+        bad = paired_row("absorb")
+        bad["field"][0]["imprints"][0]["level"] = 4
+        with self.assertRaisesRegex(ValueError, "Majesty"):
+            handoff.verify_fork(bad, "absorb")
+
+    def test_repeat_required(self):
+        keep = SimpleNamespace(id="keep", arm="keep", cfg={"label": 1}, root="same",
+                               program="1", fork=4, trace=["same","a","b","c"], breakpoint="foo", rows=[{}, {}, {}])
+        absorb = copy.deepcopy(keep)
+        absorb.arm="absorb"
+        absorb.id="take"
+        absorb.trace[2]="trait"
+        result = handoff.contrast(keep, absorb)
+        self.assertEqual((result["matched"], result["first_difference"]), (False, 2))
+        absorb.trace=keep.trace
+        absorb.breakpoint="bar"
+        self.assertEqual(handoff.contrast(keep, absorb)["status"], "decision_mismatch")
+        absorb.fork=None
+        self.assertEqual(handoff.contrast(keep, absorb)["status"], "not_eligible")
+
+    def test_aggregate_identity(self):
+        root = Path(__file__).parent / "output/stage1-27477013/expeditions"
+        paths = list(handoff.attempts(root / "expedition-27477013-8c2c2d07efa2"))
+        a, b = [x.summary() for x in paths]
+        self.assertEqual((a["totals"]["end"],b["totals"]["end"]), (192,25))
+        self.assertEqual(a["totals"]["first_hit"], 18)
+        self.assertEqual(a["totals"]["win"], sum(x["win"] for x in a["blocks"]))
+        self.assertFalse(any(x["continuous"] for x in (a,b)))
+        cohort = report.aggregate(paths)[0]
+        self.assertEqual((cohort["starts"],cohort["defeats"],cohort["last"]), (2,2,192))
+        milestones = {x["wave"]:x for x in cohort["milestones"]}
+        self.assertEqual(milestones[150]["starts"], 2)
+        self.assertEqual(milestones[150]["perfect"], 0)
+        self.assertNotIn(500, milestones)
+
+    def test_shield_and_recovery_are_not_perfect(self):
+        def path(loss, hit):
+            waves=[dict(lost=int(i==hit),win=i!=loss) for i in range(1,11)]
+            return SimpleNamespace(cfg=dict(waves=10),rows=waves,run=dict(outcome="horizon"))
+        checks = [path(3,None),path(4,4),path(None,None),path(9,None)]
+        checks[-1].rows.pop()
+        checks[-1].run["outcome"]="unresolved"
+        result = report.stages(checks)[0]
+        self.assertEqual(result,dict(wave=10,starts=4,reached=3,won=3,undamaged=2,
+                                     perfect=1,unresolved_before=1))
+
+
+if __name__ == "__main__":
+    unittest.main()

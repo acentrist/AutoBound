@@ -1,0 +1,260 @@
+"""Measure the Phantom to Seraph transition using verified earned runs."""
+from __future__ import annotations
+
+from collections import Counter
+import gzip
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from expedition import arr, crest, encounter, parse_line, require, slot_count
+from expedition_store import load, packed, verify_inputs
+
+
+def signature(value):
+    return sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False,
+                             ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def first_event(rows, key):
+    return next((r["wave"] for r in rows if r[key]), None)
+
+
+def fighter(units, owner):
+    return next((x for x in units if x.get("owner") == owner), {})
+
+
+def eligible(units):
+    """The explicit comparison requires both promoted owners, without an aura downgrade."""
+    a, h = fighter(units, "A09"), fighter(units, "W09")
+    if not a or not h or a["level"] < 95 or crest(a, "overlord") == 0:
+        return False
+    m = crest(a, "majesty")
+    return m > 0 and m + 1 >= crest(h, "majesty")
+
+
+def fingerprint(row, fork=False):
+    """Only gameplay before the decision enters the fork key. Wall timing is always excluded."""
+    if not fork:
+        return signature({k: v for k, v in row.items() if k != "timing"})
+    d = row["transition"]
+    prefix = {k: row[k] for k in ("open", "wave", "openRoster", "board", "stones", "contract", "shop",
+              "decision", "target", "redeem", "hands", "spins", "sealOpen", "sealAfterStones") if k in row}
+    prefix["steps"] = arr(row["steps"])[:d["step"]]
+    prefix["calls"] = {k: row["calls"][k] for k in ("open", "shop", "spins")}
+    prefix["before"] = {k: v for k, v in d.items() if k != "arm"}
+    return signature(prefix)
+
+
+def verify_fork(row, arm):
+    d = row["transition"]
+    units = d["roster"]
+    a, h = fighter(units, "A09"), fighter(units, "W09")
+    require(arm and d["arm"] == arm and eligible(units), "Ineligible transfer")
+    require((d["receiver"], d["victim"]) == (a["id"], h["id"]), "Changed transfer identities")
+    require(d["before"]["slots"] == slot_count(units) <= 8, "Forced displacement")
+    require(d["equipment"] == row["equipment"] and d["held"] == row["held"], "Unmatched inventory")
+    steps = arr(row["steps"])
+    require(0 <= d["step"] <= len(steps), "Missing pre-transfer steps")
+    after = steps[d["step"]:]
+    if arm == "keep":
+        require(not after and units == row["field"], "Keep decision changed roster")
+    else:
+        require(after and after[0]["kind"] == "intake" and after[0].get("reason") == "handoff",
+                "No transfer receipt")
+        require(after[0]["before"] == a and after[0]["victim"] == h, "Different transfer")
+        require(all(x["kind"] != "intake" for x in after[1:]), "Unexpected follow-up transfer")
+        remaining = fighter(row["field"], "A09")
+        require(remaining.get("id") == a["id"] and all(x["id"] != h["id"] for x in row["field"]),
+                "Wrong successor")
+        require(crest(remaining, "majesty") >= max(crest(h, "majesty"), crest(a, "majesty")), "Weaker Majesty")
+
+
+def action_failure(row):
+    """Observable bottlenecks only. A rejected extra spin can be intentional."""
+    plan = row.get("decision", {})
+    bet = plan.get("bet", 1)
+    draws = arr(row["spins"])
+    if len(draws) < bet:
+        return "bet_not_reached"
+    spin = draws[bet-1]
+    if not spin["ok"]:
+        return "bet_declined"
+    if not spin.get("hammer"):
+        return "no_hammer_on_bet"
+    if not spin.get("double"):
+        return "no_double_on_bet"
+    if not any(u["grade"] == "prism" and u["symbol"] == plan.get("target") for u in spin["joined"]):
+        return "no_target_prism"
+    return None
+
+
+def metrics(row):
+    units, log = row["field"], row.get("combat", {})
+    hero, a = fighter(units, "W09"), fighter(units, "A09")
+    damage = {k: v["clipped"] for k, v in log.get("damage", {}).items()}
+    paid = log.get("taken", {}).get("paid", {})
+    foes = log.get("foes", [])
+    locks = [x["lock"] for x in foes if "lock" in x]
+    source = [x for x in foes if x.get("kind") == paid.get("source")]
+    first_control = min(locks, default=None)
+    follower_damage = damage.get("follower", 0)
+    total_damage = sum(damage.values())
+    recruits = [u for u in log.get("followers", []) if not u["initial"]]
+    prev = {u["id"] for u in row["field"] if u.get("follower")}
+    final = {u["id"] for u in row["finalRoster"] if u.get("follower")}
+    ss = row["timing"]
+    hammer = next((s for s in row["spins"] if "hammer" in s), None)
+    board = hammer["stages"][0]["code"] if hammer else ""
+    real = set(board) - {"J"}
+    target = row.get("target", "W")
+    candidates = arr(row["steps"]) + [None]
+    fork = row.get("transition", {})
+    receipt = candidates[fork.get("step", -1)] if fork.get("arm") == "absorb" else None
+    return dict(wave=row["wave"], source=row["source"], encounter=encounter(row["wave"]),
+                win=row["event"]["victory"], hp=row["final"]["hp"], decision=bool(fork),
+                eligible=eligible(fork.get("roster", units)), level_gain=(
+                    receipt["after"]["level"] - receipt["before"]["level"] if receipt else 0),
+                lost=sum(max(0, h["before"]-h["after"]) for h in row["hpChanges"]),
+                shield=row["shieldAfter"] and not row["shield"],
+                hero=hero.get("id"), hero_level=hero.get("level"), seraph=a.get("id"),
+                seraph_level=a.get("level"), overlord=crest(a, "overlord"), deaths=row["event"]["allyDeaths"],
+                hero_kills=log.get("kills", {}).get(str(hero.get("id")), 0),
+                seraph_kills=log.get("kills", {}).get(str(a.get("id")), 0),
+                support=sum(u.get("owner") == "A03" for u in units),
+                blind=sum(crest(u, "blind") == 5 for u in units),
+                earthquake=sum(crest(u, "earthquake") > 0 for u in units),
+                followers=len(final), recruits=len(recruits), persistent=len(final - prev),
+                turnover=len(prev) == len(final) == 4 and prev != final,
+                follower_damage=follower_damage, damage=total_damage, fraction=follower_damage / (total_damage or 1),
+                majority=2*follower_damage > total_damage, paid_hits=paid.get("count", 0),
+                first_paid_hit=paid.get("first"), attacker=paid.get("source"), first_control=first_control,
+                before_control=bool(paid and first_control and paid["first"] < first_control),
+                before_attacker_control=bool(paid and source and all(paid["first"] < x.get("lock", row["ticks"]+1)
+                                                                 for x in source)),
+                gap=sum(x["exposed"] for x in foes), casts=log.get("casts"), observed="combat" in row,
+                hammer=bool(hammer), target=target, task=row.get("decision", {}).get("task"),
+                correct=bool(hammer and hammer["hammer"]["intent"] == board),
+                jackpot=bool(hammer and len(real) <= 1), target_jackpot=real == {target},
+                blockage=action_failure(row), spins=sum(spin["ok"] for spin in row["spins"]),
+                duration=row["event"]["duration"], ticks=row["ticks"],
+                prepare=ss["prepare"], spin=ss["spin"], combat=ss["combat"], settle=ss["settle"],
+                memory=ss.get("memoryKB", 0))
+
+
+def block(rows):
+    if not rows:
+        return None
+    total = Counter()
+    for row in rows:
+        total.update({k: row[k] for k in (
+            "win", "lost", "shield", "deaths", "hero_kills", "seraph_kills", "recruits", "persistent", "turnover",
+            "follower_damage", "damage", "majority", "paid_hits", "before_control", "before_attacker_control",
+            "gap", "duration", "ticks", "prepare", "spin", "combat", "settle", "hammer", "correct", "jackpot",
+            "target_jackpot", "spins", "observed")})
+    total["follower_damage"] = round(total["follower_damage"], 3)
+    total["damage"] = round(total["damage"], 3)
+    return dict(start=rows[0]["wave"], end=rows[-1]["wave"], count=len(rows), hp=rows[-1]["hp"],
+                first_hit=first_event(rows, "lost"), last_recruit=first_event(reversed(rows), "recruits"),
+                fraction=total["follower_damage"] / (total["damage"] or 1), peak_kb=max(r["memory"] for r in rows),
+                **total)
+
+
+class PathAudit:
+    """Accumulate small summaries. Raw waves stay in the original compressed log."""
+
+    def __init__(self, archive, report, index, begin):
+        self.id = archive + "/" + str(index)
+        self.run = report["runs"][index-1]
+        self.program = report["program"]
+        self.cfg = self.run["config"]
+        self.arm = {"keep": "keep", "absorb": "absorb", "seekkeep": "keep",
+                    "seekabsorb": "absorb"}.get(self.cfg["policy"])
+        self.root = signature(dict(build=report["build"], profile={k: v for k, v in begin.items() if k != "config"},
+                                   label=self.cfg["label"], waves=self.cfg["waves"]))
+        self.rows, self.trace = [], [self.root]
+        self.fork = None
+        self.breakpoint = None
+        self.owner = None
+
+    def append(self, r):
+        w = r["wave"]
+        require(w == len(self.rows)+1, "Noncontiguous history")
+        if "transition" in r:
+            require(self.fork is None, "Duplicate fork")
+            verify_fork(r, self.arm)
+            self.fork = w
+            self.breakpoint = fingerprint(r, True)
+            if self.arm == "absorb":
+                self.owner = r["transition"]["receiver"]
+        elif self.arm and self.fork is None:
+            require(not eligible(r["field"]), "Skipped eligible decision")
+        if self.owner:
+            require(fighter(r["field"], "A09").get("id") == self.owner, "Lost the designated successor")
+        if self.arm:
+            self.trace.append(fingerprint(r))
+        self.rows.append(metrics(r))
+
+    def summary(self):
+        require(len(self.rows) == self.run["waves"], "Missing waves")
+        first = dict(self.run.get("first", {}))
+        for tag, key in (("eligible", "eligible"), ("decision", "decision"), ("majority", "majority")):
+            first[tag] = first_event(self.rows, key)
+        gates = [r for r in self.rows if r["encounter"] == "gatekeeper"]
+        if "follower_gate" in first:
+            after = next((r for r in self.rows if r["wave"] == first["follower_gate"]+1), {})
+            first["following_wave_won"] = after.get("win")
+        return dict(id=self.id, program=self.program, config=self.cfg, status=self.run["outcome"],
+                    continuous=self.run["continuous_clear"], clean=self.run["clean_clear"],
+                    all_won=self.run["all_waves_won"], elapsed=self.run["elapsed"],
+                    write=self.run.get("writeTime"), first=first, totals=block(self.rows),
+                    after_recruit=block(self.rows[first["recruit"]-1:]) if first.get("recruit") else None,
+                    gates=gates, blocks=[block(self.rows[i:i+50]) for i in range(0,len(self.rows),50)],
+                    bottlenecks={k:next(r["wave"] for r in self.rows if r["blockage"]==k)
+                                 for k in sorted({r["blockage"] for r in self.rows if r["blockage"]})})
+
+
+def contrast(a, b):
+    """Compare histories through preparation. Matching labels alone are insufficient."""
+    require(a.arm and b.arm and a.cfg["label"] == b.cfg["label"], "Unrelated arms")
+    pair = dict(left=a.id, right=b.id, policy=[a.arm, b.arm], label=a.cfg["label"], matched=False)
+    if a.root != b.root or a.program != b.program:
+        return dict(pair, status="configuration")
+    end = min(a.fork or len(a.rows)+1, b.fork or len(b.rows)+1)
+    mismatch = next((w for w in range(1,end) if a.trace[w] != b.trace[w]), None)
+    if mismatch:
+        return dict(pair, status="prefix_mismatch", first_difference=mismatch)
+    if not a.fork or not b.fork:
+        return dict(pair, status="not_eligible", reached=[a.fork,b.fork])
+    if a.fork != b.fork or a.breakpoint != b.breakpoint:
+        return dict(pair, status="decision_mismatch", first_difference=end)
+    through = max(100, ((end+49)//50)*50) + 1
+    follow = [block(x.rows[end-1:through]) for x in (a,b)]
+    repeated = a.arm == b.arm
+    same = a.trace == b.trace if repeated else None
+    return dict(pair, matched=True, status="repeat" if repeated else "matched", wave=end,
+                observation_end=through, through_gate=[len(x.rows)>=through for x in (a,b)],
+                same_outcome=same, outcome=follow)
+
+
+def attempts(archive):
+    archive = Path(archive)
+    meta = load(archive / "manifest.json")
+    verify_inputs(archive, meta)
+    report = load(archive / "report.json")
+    active = None
+    with gzip.open(archive / packed("mods/waves.jsonl"), "rt", encoding="utf-8") as stream:
+        for line in stream:
+            require(line.endswith("\n"), "Incomplete record")
+            event = parse_line(line)
+            if event["kind"] == "begin":
+                active = PathAudit(archive.name, report, event["run"], event["value"])
+            elif event["kind"] == "wave":
+                active.append(event["value"])
+            elif event["kind"] == "end":
+                if active is None:
+                    require("error" in event["value"], "Missing begin")
+                    active = PathAudit(archive.name, report, event["run"], {})
+                yield active
+                active = None
+        require(active is None, "Unresolved stream")

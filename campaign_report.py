@@ -1,0 +1,253 @@
+"""Recheck expedition archives and publish an English Stage 1 report."""
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+import csv
+from itertools import combinations
+from pathlib import Path
+
+from expedition import HERE, require
+import expedition_store as store
+import handoff
+
+ROOT = HERE / "output" / "stage1-27477013" / "expeditions"
+GOALS = (10, 25, 50, 100, 150, 300, 500, 750, 1000)
+
+
+def stages(paths):
+    """A start counts once at each declared horizon, including failures and timeouts."""
+    result = []
+    for wave in GOALS:
+        participants = [p for p in paths if p.cfg["waves"] >= wave]
+        if not participants:
+            continue
+        alive = [p for p in participants if len(p.rows) >= wave]
+        won = [p for p in alive if p.rows[wave-1]["win"]]
+        pristine = [p for p in won if not any(x["lost"] for x in p.rows[:wave])]
+        perfect = [p for p in pristine if all(x["win"] for x in p.rows[:wave])]
+        result.append(dict(wave=wave, starts=len(participants), reached=len(alive), won=len(won),
+                           undamaged=len(pristine), perfect=len(perfect),
+                           unresolved_before=sum(p.run["outcome"] == "unresolved" and len(p.rows) < wave
+                                                 for p in participants)))
+    return result
+
+
+def aggregate(paths):
+    """Keep each capture and policy separate. These are descriptive cohorts."""
+    by_cohort = defaultdict(list)
+    for p in paths:
+        key = (p.id.split("/")[0], p.cfg["policy"], p.cfg["waves"])
+        by_cohort[key].append(p)
+    result = []
+    for (name, policy, horizon), group in sorted(by_cohort.items()):
+        def seen(field):
+            return sum(bool(p.run.get("first", {}).get(field)) for p in group)
+        result.append(dict(archive=name, policy=policy, horizon=horizon, starts=len(group),
+                      unhurt_first_25=sum(len(p.rows)>=25 and all(r["win"] and not r["lost"] for r in p.rows[:25])
+                                          for p in group),
+                      got_hammer=seen("hammer"), phantom=seen("W09"), seraph=seen("A09"), prism_d=seen("prism_D"),
+                      eligible=sum(any(w["eligible"] for w in p.rows) for p in group),
+                      recruiting=seen("recruit"), majority_gate=seen("follower_gate"),
+                      clears=sum(p.run["continuous_clear"] for p in group),
+                      perfect=sum(p.run["clean_clear"] and p.run["all_waves_won"] for p in group),
+                      defeats=sum(p.run["outcome"] == "defeat" for p in group),
+                      unresolved=sum(p.run["outcome"] == "unresolved" for p in group),
+                      last=max(len(p.rows) for p in group), milestones=stages(group)))
+    return result
+
+
+def compare(paths):
+    """Label direct comparisons explicitly when no identical repeat is available."""
+    grouped = defaultdict(list)
+    for p in paths:
+        if p.arm:
+            grouped[(p.id.split("/")[0],p.cfg["label"])].append(p)
+    pairs = []
+    for candidates in grouped.values():
+        contrasts = [handoff.contrast(a,b) for a,b in combinations(candidates,2)]
+        for item in contrasts:
+            if item["status"] == "matched":
+                repeats = [x for x in contrasts if x["status"] == "repeat" and x["policy"][0]=="keep"
+                           and ({x["left"], x["right"]} & {item["left"], item["right"]})]
+                item["control_repeats"] = len(repeats)
+                item["repeated_exactly"] = bool(repeats and all(x["same_outcome"] for x in repeats))
+        pairs.extend(contrasts)
+    return pairs
+
+
+def table(header, rows):
+    return ["| " + " | ".join(map(str, header)) + " |", "|" + "---|"*len(header),
+            *["| " + " | ".join("—" if x is None else str(x) for x in row) + " |" for row in rows]]
+
+
+def elapsed(seconds):
+    h, n = divmod(round(seconds), 3600)
+    m, s = divmod(n, 60)
+    return f"{h}h {m:02d}m {s:02d}s"
+
+
+def pct(n, d=1):
+    return f"{100*n/d:.1f}%" if d else "—"
+
+
+def quotient(n, d):
+    return f"{n/d:.1f}×" if d else "—"
+
+
+def write_csv(path, rows):
+    require(rows, "Empty output " + str(path))
+    with path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def keypath(paths):
+    def rank(p):
+        t = p.run
+        return (t["clean_clear"] and t["all_waves_won"], t["continuous_clear"],
+                sum(x["win"] for x in p.rows), -sum(x["lost"] for x in p.rows))
+    return max(paths, key=rank)
+
+
+def chronology(r):
+    first = r["first"]
+    return [(name, first.get(event)) for name, event in (
+        ("Hammer acquired", "hammer"), ("First Prism W", "prism_W"), ("Phantom deployed", "W09"),
+        ("First Prism A", "prism_A"), ("Seraph deployed", "A09"), ("First Prism D", "prism_D"),
+        ("Can compare retention and absorption", "eligible"), ("First recruit", "recruit"),
+        ("Four followers before and after, with changed IDs", "replacement_at_cap"),
+        ("Followers above half of effective damage", "majority"),
+        ("First gatekeeper above half", "follower_gate"), ("First battle lost", "loss"))]
+
+
+def render(data, best):
+    t, n = best["totals"], data["starts"]
+    full, clean = data["clears"], data["perfect"]
+    lines = ["# Stage 1 Endless expedition results", "",
+             f"**{full} continuous W1000 clears. {clean} won every wave without losing base HP.**", "",
+             f"The archives contain {n} starts and {data['waves']:,} completed battles on Steam build {data['build']}. "
+             f"{data['long_starts']} starts had a W1000 horizon. {data['unresolved']} attempts ended unresolved. "
+             "Short reference checks, exploratory changes and repeated draw labels are included. These counts "
+             "describe the archive and do not estimate a new player's odds.", "",
+             "Each attempt starts at W1 with an empty Stage 1 roster, map seed 44, full synthetic research, "
+             "550 Gold, 2 Essence, 7 base HP, Merc Contract and two free core redraws. A private fixed-step "
+             "driver calls the installed game’s handlers. Saves, achievements and score reporting stay outside "
+             "the experiment. The simulator does not establish a Steam score.", "",
+             "## Longest verified path", "",
+             f"Archive **{best['id']}** used **{best['config']['policy']}** with draw label "
+             f"**{best['config']['label']}**. W1–W{t['end']} recorded {t['win']} victories, "
+             f"{t['lost']} base HP lost before healing, {t['shield']} shield activations and {t['deaths']} "
+             f"ally deaths. Final base HP was {t['hp']}. The first base loss was "
+             + (f"W{t['first_hit']}." if t["first_hit"] else "never observed."), ""]
+    if t["hammer"]:
+        lines.extend([f"Hammer of Fate was used on {t['hammer']} spins. The intended nine cells matched the "
+                      f"revealed board on {t['correct']} spins. {t['jackpot']} reveals were jackpot boards, "
+                      f"including {t['target_jackpot']} for the selected target. The planner reads the full "
+                      "three in-memory reel strips and requests a stop on each reel. Some strip cells can "
+                      "change during rotation. The reveal and actual payout remain authoritative.", ""])
+    lines.extend(table(["Event","First wave"],chronology(best)))
+    lines.extend(["", "## The transition", ""])
+    a = best["after_recruit"]
+    if a:
+        lines.extend([f"From W{a['start']} through W{a['end']}, Seraph and Phantom received credit for "
+                      f"{a['seraph_kills']:,} and {a['hero_kills']:,} kills respectively. "
+                      f"The driver observed {a['recruits']} new follower IDs. On {a['turnover']} waves, "
+                      "entry and exit both had four followers and the IDs changed. "
+                      f"Followers accounted for {pct(a['fraction'])} of effective damage in this interval. "
+                      f"They exceeded half in {a['majority']} of {a['count']} fights.", "",
+                      "Effective damage caps each recorded hit at the target’s remaining HP. The denominator "
+                      "includes damage of uncertain origin. A high gatekeeper share can coexist with a lower "
+                      "share in ordinary fights. Damage credit, kills and recruitment are counted separately.", ""])
+    else:
+        lines.extend(["This path reached no new follower.", ""])
+    gates = best["gates"]
+    if gates:
+        lines.extend(table(["Gate","HP","Phantom LV","Seraph LV","Elves","Followers","Share","Paid hits",
+                            "Battle seconds","Wall seconds"],
+                           [[r["wave"],r["hp"],r["hero_level"],r["seraph_level"],r["support"],r["followers"],
+                             pct(r["fraction"]) if r["observed"] else None,r["paid_hits"] if r["observed"] else None,
+                             round(r["duration"],2),round(r["combat"],2)] for r in gates]))
+        lines.append("")
+    lines.extend(["## Elapsed time", "",
+                  f"Total time inside this attempt was **{elapsed(best['elapsed'])}**. The game reported "
+                  f"{elapsed(t['duration'])} of combat. The ratio including preparation and output was "
+                  f"{quotient(t['duration'], best['elapsed'])}. Launch, shutdown and Python verification are excluded. "
+                  "A battle update is 1/60 s of input time. The game's encounter duration can advance at a different rate.", "",
+                  f"{t['spins']:,} accepted spins took {t['spin']:.2f} s. Other preparation took "
+                  f"{t['prepare']:.2f} s, combat {t['combat']:.2f} s for {t['ticks']:,} updates, settlement "
+                  f"{t['settle']:.2f} s and wave output {(best['write'] or 0):.2f} s. "
+                  "Lua memory is sampled at the end of each wave.", ""])
+    lines.extend(table(["Waves","Wins","Base loss","Recruits","Follower share","Majority fights","Combat speed",
+                        "Peak Lua MiB"],
+                       [[f"{b['start']}–{b['end']}",b["win"],b["lost"],b["recruits"],
+                         pct(b["fraction"]) if b["observed"] else None,b["majority"] if b["observed"] else None,
+                         quotient(b["duration"], b["combat"]), round(b["peak_kb"]/1024,1)] for b in best["blocks"]]))
+    lines.extend(["","## All starts by capture and policy", "",
+                  "The W25 column counts 25 consecutive wins with no base loss. Eligibility requires a deployed "
+                  "Phantom, Seraph at LV95 or higher, Overlord and enough Majesty to preserve the strongest aura "
+                  "after absorption. A perfect result requires all 1,000 victories and zero recorded base loss.", ""])
+    lines.extend(table(["Archive","Policy","Goal","Starts","W25","Hammer","Seraph","Prism D","Eligible",
+                        "Recruit","Gate >50%","Best wave","Clears","Perfect"],
+                       [[x["archive"][-12:],x["policy"],x["horizon"],x["starts"],x["unhurt_first_25"],
+                         x["got_hammer"],x["seraph"],x["prism_d"],x["eligible"],x["recruiting"],x["majority_gate"],
+                         x["last"],x["clears"],x["perfect"]] for x in data["cohorts"]]))
+    lines.extend(["", "## Retain or absorb", ""])
+    if data["comparisons"]:
+        lines.extend(table(["Draw label","Actions","History","First difference","Decision wave","Keep repeated"],
+                           [[x["label"]," / ".join(x["policy"]),x["status"],x.get("first_difference"),x.get("wave"),
+                             x.get("repeated_exactly")] for x in data["comparisons"]]))
+    else:
+        lines.append("No controlled comparison is archived. Coexistence on a winning path cannot establish the "
+                     "effect of absorbing Phantom.")
+    lines.extend(["", "The comparison checks all recorded play before the decision, excluding wall time. "
+                  "Different draws, traits or prices invalidate a pair. A repeated label alone gives no guarantee of a match.",
+                  "", "## Evidence", "",
+                  "See [the start index](attempts.csv), [milestones](milestones.csv), "
+                  "[the selected path](longest.csv) and [machine-readable results](campaigns.json). "
+                  "Each archive contains the raw stream, collector, build hashes, per-wave table and independent "
+                  "accounting checks. No interrupted attempt is resumed or joined to another.", ""])
+    return "\n".join(lines)
+
+
+def build(root, *, verify=True):
+    paths = []
+    folders = sorted(p for p in root.glob("expedition-*-*") if p.is_dir())
+    require(folders, "No expeditions")
+    builds = set()
+    for archive in folders:
+        if verify:
+            store.replay(archive)
+        report = store.load(archive / "report.json")
+        builds.add(report["build"])
+        trials = list(handoff.attempts(archive))
+        require(len(trials)==len(report["runs"]), "Unreconciled starts")
+        paths.extend(trials)
+    require(len(builds) == 1, "Do not pool different builds")
+    require(store.index(root) == len(paths), "Index count changed")
+    groups = aggregate(paths)
+    selected = keypath(paths)
+    data = dict(schema=1, build=builds.pop(), starts=len(paths), waves=sum(len(p.rows) for p in paths),
+                long_starts=sum(p.cfg["waves"]==1000 for p in paths), selected=selected.id,
+                clears=sum(g["clears"] for g in groups), perfect=sum(g["perfect"] for g in groups),
+                unresolved=sum(g["unresolved"] for g in groups), cohorts=groups,
+                comparisons=compare(paths), attempts=[p.summary() for p in paths])
+    store.write(root / "campaigns.json", data)
+    write_csv(root / "milestones.csv", [dict(archive=x["archive"],policy=x["policy"],horizon=x["horizon"],**m)
+                                        for x in groups for m in x["milestones"]])
+    write_csv(root / "longest.csv", selected.rows)
+    (root / "Results.md").write_text(render(data, selected.summary()), encoding="utf-8", newline="\n")
+    return data
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--root", type=Path, default=ROOT)
+    args = cli.parse_args()
+    data = build(args.root)
+    print(data["starts"], "starts,", data["waves"], "waves,", data["clears"], "clears,", data["perfect"], "perfect")
+
+
+if __name__ == "__main__":
+    main()
