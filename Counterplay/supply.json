@@ -1,0 +1,463 @@
+{
+  "build": "27477013",
+  "map": 44,
+  "label": 947,
+  "source": 950,
+  "measured": 1000,
+  "arms": [
+    "keep",
+    "repeat",
+    "timeless",
+    "block",
+    "deadeye"
+  ],
+  "bodies": [
+    {
+      "awakened": 1,
+      "chosen": [
+        "A04"
+      ],
+      "grade": "advanced",
+      "id": 47,
+      "imprints": [
+        {
+          "id": "earthquake",
+          "level": 1
+        },
+        {
+          "id": "blind",
+          "level": 5
+        }
+      ],
+      "level": 56,
+      "owner": "A03",
+      "rank": 3,
+      "symbol": "A",
+      "traits": [
+        {
+          "id": "13",
+          "value": "+1"
+        },
+        {
+          "id": "07",
+          "value": "1회"
+        },
+        {
+          "id": "19",
+          "value": "+25%"
+        }
+      ]
+    },
+    {
+      "awakened": 3,
+      "chosen": [
+        "W12",
+        "W27",
+        "W01"
+      ],
+      "grade": "prism",
+      "id": 71,
+      "imprints": [
+        {
+          "id": "majesty",
+          "level": 5
+        },
+        {
+          "id": "poison",
+          "level": 3
+        },
+        {
+          "id": "volley",
+          "level": 5
+        },
+        {
+          "id": "lifesteal",
+          "level": 5
+        },
+        {
+          "id": "earthquake",
+          "level": 1
+        }
+      ],
+      "level": 1274,
+      "owner": "W09",
+      "rank": 3,
+      "symbol": "W",
+      "traits": [
+        {
+          "id": "24"
+        },
+        {
+          "id": "04",
+          "value": "+60%"
+        },
+        {
+          "id": "15",
+          "value": "+20%"
+        }
+      ]
+    },
+    {
+      "awakened": 0,
+      "chosen": {},
+      "grade": "advanced",
+      "id": 169,
+      "imprints": [
+        {
+          "id": "blind",
+          "level": 5
+        },
+        {
+          "id": "earthquake",
+          "level": 1
+        }
+      ],
+      "level": 20,
+      "owner": "A03",
+      "rank": 3,
+      "symbol": "A",
+      "traits": [
+        {
+          "id": "18",
+          "value": "+100"
+        },
+        {
+          "id": "10",
+          "value": "+7%"
+        },
+        {
+          "id": "07",
+          "value": "1회"
+        }
+      ]
+    },
+    {
+      "awakened": 0,
+      "chosen": {},
+      "grade": "advanced",
+      "id": 170,
+      "imprints": [
+        {
+          "id": "blind",
+          "level": 5
+        },
+        {
+          "id": "earthquake",
+          "level": 1
+        }
+      ],
+      "level": 19,
+      "owner": "A03",
+      "rank": 3,
+      "symbol": "A",
+      "traits": [
+        {
+          "id": "11",
+          "value": "+5%"
+        },
+        {
+          "id": "31",
+          "value": "+6"
+        },
+        {
+          "id": "07",
+          "value": "1회"
+        }
+      ]
+    },
+    {
+      "awakened": 0,
+      "chosen": {},
+      "grade": "advanced",
+      "id": 188,
+      "imprints": [
+        {
+          "id": "blind",
+          "level": 5
+        },
+        {
+          "id": "earthquake",
+          "level": 1
+        }
+      ],
+      "level": 23,
+      "owner": "A03",
+      "rank": 3,
+      "symbol": "A",
+      "traits": [
+        {
+          "id": "07",
+          "value": "1회"
+        },
+        {
+          "id": "31",
+          "value": "+5"
+        },
+        {
+          "id": "28"
+        }
+      ]
+    },
+    {
+      "awakened": 3,
+      "chosen": [
+        "A04",
+        "A01",
+        "A24"
+      ],
+      "grade": "prism",
+      "id": 201,
+      "imprints": [
+        {
+          "id": "execute",
+          "level": 5
+        },
+        {
+          "id": "overlord",
+          "level": 5
+        },
+        {
+          "id": "relentless",
+          "level": 5
+        },
+        {
+          "id": "transfer",
+          "level": 4
+        },
+        {
+          "id": "majesty",
+          "level": 5
+        }
+      ],
+      "level": 50832,
+      "owner": "A09",
+      "rank": 3,
+      "symbol": "A",
+      "traits": [
+        {
+          "id": "11",
+          "value": "+5%"
+        },
+        {
+          "id": "25"
+        },
+        {
+          "id": "09",
+          "value": "+25%"
+        }
+      ]
+    },
+    {
+      "awakened": 0,
+      "chosen": {},
+      "grade": "advanced",
+      "id": 242,
+      "imprints": [
+        {
+          "id": "blind",
+          "level": 5
+        },
+        {
+          "id": "earthquake",
+          "level": 1
+        }
+      ],
+      "level": 23,
+      "owner": "A03",
+      "rank": 3,
+      "symbol": "A",
+      "traits": [
+        {
+          "id": "07",
+          "value": "1회"
+        },
+        {
+          "id": "09",
+          "value": "+30%"
+        },
+        {
+          "id": "30",
+          "value": "-30%"
+        }
+      ]
+    },
+    {
+      "awakened": 0,
+      "chosen": {},
+      "grade": "advanced",
+      "id": 2096,
+      "imprints": [
+        {
+          "id": "blind",
+          "level": 5
+        },
+        {
+          "id": "earthquake",
+          "level": 1
+        }
+      ],
+      "level": 18,
+      "owner": "A03",
+      "rank": 3,
+      "symbol": "A",
+      "traits": [
+        {
+          "id": "03",
+          "value": "+5%"
+        },
+        {
+          "id": "04",
+          "value": "+90%"
+        },
+        {
+          "id": "06",
+          "value": "+25%"
+        }
+      ]
+    }
+  ],
+  "positions": [
+    [
+      357,
+      176
+    ],
+    [
+      380,
+      209
+    ],
+    [
+      357,
+      209
+    ],
+    [
+      357,
+      242
+    ],
+    [
+      317,
+      176
+    ],
+    [
+      362,
+      209
+    ],
+    [
+      317,
+      209
+    ],
+    [
+      317,
+      242
+    ]
+  ],
+  "stats": [
+    {
+      "hp": 275,
+      "maxhp": 275,
+      "dmg": 36.92,
+      "atkPeriod": 0.37823628420674393,
+      "x": 357,
+      "y": 176
+    },
+    {
+      "hp": 5723,
+      "maxhp": 5723,
+      "dmg": 1038.182399999998,
+      "atkPeriod": 0.18254171078091375,
+      "x": 380,
+      "y": 209
+    },
+    {
+      "hp": 220,
+      "maxhp": 220,
+      "dmg": 30.939999999999994,
+      "atkPeriod": 0.4179597295800551,
+      "x": 357,
+      "y": 209
+    },
+    {
+      "hp": 218,
+      "maxhp": 218,
+      "dmg": 30.679999999999993,
+      "atkPeriod": 0.41987697604601865,
+      "x": 357,
+      "y": 242
+    },
+    {
+      "hp": 227,
+      "maxhp": 227,
+      "dmg": 22.203999999999997,
+      "atkPeriod": 0.2945083036616218,
+      "x": 317,
+      "y": 176
+    },
+    {
+      "hp": 102047,
+      "maxhp": 102047,
+      "dmg": 21445.200000000084,
+      "atkPeriod": 0.021561784755171193,
+      "x": 362,
+      "y": 209
+    },
+    {
+      "hp": 228,
+      "maxhp": 228,
+      "dmg": 31.719999999999988,
+      "atkPeriod": 0.41231162512627056,
+      "x": 317,
+      "y": 209
+    },
+    {
+      "hp": 215,
+      "maxhp": 215,
+      "dmg": 57.79799999999999,
+      "atkPeriod": 0.4017256123679264,
+      "x": 317,
+      "y": 242
+    }
+  ],
+  "gear": [
+    {
+      "id": "51",
+      "level": 2
+    },
+    {
+      "id": "03",
+      "level": 3
+    },
+    {
+      "id": "02",
+      "level": 3
+    },
+    {
+      "id": "07",
+      "level": 3
+    },
+    {
+      "id": "32",
+      "level": 3
+    },
+    {
+      "id": "25",
+      "level": 1
+    },
+    {
+      "id": "11",
+      "level": 2
+    },
+    {
+      "id": "38",
+      "level": 2
+    }
+  ],
+  "held": [
+    "15",
+    "27",
+    "04",
+    "26",
+    "07",
+    "45",
+    "12",
+    "22"
+  ]
+}

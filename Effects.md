@@ -36,3 +36,16 @@ python -B -X utf8 effects.py $path --archive
 ```
 
 The [68 conditions](Effects/90_study.lua) include contacts at W1 and W1000, one-factor contrasts for enemy HP and owner ATK, an actual W999 recruit after a supplied last hit, and Cursed Mushroom transfers with a supplied stack. These isolated interventions do not contribute to the continuous-clear count.
+
+## Test a proposed exchange at W1000
+
+The [gatekeeper comparison](Counterplay/90_cases.lua) supplies the eight paid actors from [W950](Counterplay/supply.json), including recorded positions, levels, choices, traits, equipment and cores. One large intake per actor compresses the original training. Rounding of HP and kill history can differ. The report lists entry attributes that differ from the source. IDs are labels from the original field. Setup forces close contact and last hits against weakened W999 enemies so that four in-game recruits enter W1000. No last hit, position, clock or HP is forced during the measured W1000 battle.
+
+| Condition | Single intervention after W999 |
+|---|---|
+| Keep and repeat | Leave Phantom's Poison 3 and all six High Elves in place |
+| Timeless | Give Phantom Timeless 5 in place of Poison 3 |
+| Block | Give Phantom Block 5 in place of Poison 3 |
+| Deadeye | Use Deadeye in the slot of High Elf #169, which has no awakening. Keep Blind 5 and Earthquake 1. This class choice is made at setup. |
+
+Use a new destination with `-Study counterplay` and run `python -B -X utf8 counterplay.py $path --archive`. Check `controls_repeat`, the source differences and each arm's `matched_entrants` before comparing durations. The latter compares the boss and host assignments, recruits including their gifts, and their initial combat attributes. The adapter checks the paid positions and rejects cross-arm stat changes outside the intended archer swap. The observed stop ticks, successful follower hits, first contact, gaps in Blind/stun/time stop, casts, deaths and base damage help distinguish protection from slower kills. Each treatment has one draw stream. A matched result measures that fight only. None of these trials proves that the changed roster can reach W1000.
