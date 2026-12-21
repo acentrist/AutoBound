@@ -149,6 +149,10 @@ if ($collectLab) {
 }
 $meta=Join-Path $stage 'files.json'
 $files | ConvertTo-Json | Set-Content -LiteralPath $meta -Encoding utf8
+if ($Study -eq 'expedition') {
+    & $python -B -X utf8 (Join-Path $PSScriptRoot 'expedition_preflight.py') $stage (Join-Path $GameDir 'lua51.dll')
+    if ($LASTEXITCODE) {throw 'Expedition preflight failed. The game folder has not been changed.'}
+}
 if ($AssembleOnly) {return}
 if (!$LovelyZip) {
     $LovelyZip=Join-Path $stage 'lovely-0.10.0.zip'

@@ -2,6 +2,7 @@ from types import SimpleNamespace
 import unittest
 
 import evaluation
+import expedition_preflight
 import expedition_store as store
 from expedition import HERE
 
@@ -29,6 +30,18 @@ class Opening(unittest.TestCase):
             self.assertEqual({x["policy"],y["policy"]},{"seek","hammer"})
             self.assertTrue(x["waves"]==y["waves"]==151)
         self.assertEqual(len(evaluation.decode(self.plan["comparison"])),3)
+
+    def test_preflight_before_launch(self):
+        f = dict(self.plan["files"],build="27477013",study="expedition",battle_limit=108000,
+                 spec=self.plan["opening"])
+        self.assertEqual(expedition_preflight.validate(f,self.plan),20)
+        for spec in ("missing:2:1","verify:3:91","hammer:1:1001","seek:2:0","keep:01:50"):
+            with self.assertRaises(ValueError):
+                expedition_preflight.validate(dict(f,spec=spec),self.plan)
+        with self.assertRaisesRegex(ValueError,"differs"):
+            expedition_preflight.validate({**f,"Expedition/journey.patch":"bad"},self.plan)
+        with self.assertRaisesRegex(ValueError,"build"):
+            expedition_preflight.validate(dict(f,build="changed"),self.plan)
 
     def test_eligibility_and_shield_denominators(self):
         paths = [test_run(1,151,eligible=94),test_run(2,151,broken=61,eligible=91),

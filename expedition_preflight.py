@@ -1,0 +1,51 @@
+"""Reject incompatible builds, broken collectors and invalid horizons before staging Lovely."""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from expedition import HERE, catalog_for, digest, require
+from expedition_store import load
+from policy_replay import Lua
+
+SUPPORTED = frozenset(("verify","focus","bridge","harvest","guard","relay","bastion","knight",
+                       "hammer","seek","keep","absorb","seekkeep","seekabsorb"))
+
+
+def validate(files, plan):
+    require(files["study"] == "expedition", "Not an expedition")
+    for start in files["spec"].split(","):
+        policy,label,wave = start.split(":")
+        require(policy in SUPPORTED, "Unknown policy " + policy)
+        require(label == str(int(label)) and 0 <= int(label) < 10**9, "Use a canonical draw label")
+        require(wave == str(int(wave)) and 1 <= int(wave) <= (90 if policy=="verify" else 1000),
+                "Invalid wave horizon for " + policy)
+    if files["spec"] in (plan["comparison"],plan["opening"]):
+        require(files["build"] == plan["build"] and files["battle_limit"] == plan["battle_limit"],
+                "Frozen experiment build or timeout changed")
+        for name,value in plan["files"].items():
+            require(files.get(name) == value, "Frozen experiment differs at " + name)
+    return len(files["spec"].split(","))
+
+
+def check(stage, library):
+    files = load(stage / "files.json")
+    count = validate(files,load(HERE / "evaluation.json"))
+    catalog_for(files)
+    source = stage / "mods/Catalog/observe.lua"
+    require(digest(source) == files["combined.lua"], "Collector changed")
+    require(digest(stage/"mods/Catalog/lovely.toml") == files["lovely.toml"], "Manifest changed")
+    require(digest(library) == files["lua51.dll"], "Runtime changed")
+    code = source.read_bytes()
+    # The validator compiles only. No game modules or entry points are executed.
+    with Lua(library) as runtime:
+        runtime.status(runtime.dll.luaL_loadbuffer(runtime.state,code,len(code),b"@observe.lua"))
+    print(f"Verified build {files['build']} and collector syntax for {count} scheduled starts.")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("stage",type=Path)
+    p.add_argument("library",type=Path)
+    args = p.parse_args()
+    check(args.stage,args.library)

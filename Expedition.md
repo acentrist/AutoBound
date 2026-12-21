@@ -89,7 +89,7 @@ $dest = Join-Path $env:TEMP ("autobound-" + [guid]::NewGuid().ToString("N"))
 .\Capture.ps1 -Study expedition -RunSpec 'hammer:947:1000' -OutDir $dest -TimeoutSeconds 86400
 ```
 
-Use `-AssembleOnly` with a different fresh destination to build the Lua collector without launching or staging the loader. Use `verify:137:25` for an early comparison against the reference Nudge path. Use `(Get-Content -Raw .\evaluation.json | ConvertFrom-Json).opening` as the RunSpec for the fixed W151 comparison. The reference and paired schedules are separate studies.
+Use `-AssembleOnly` with a different fresh destination to build the Lua collector without launching or staging the loader. The preflight checks the policy, horizon, game fingerprints, known catalog and syntax using the installed LuaJIT. It checks the frozen schedule against its file hashes. Use `verify:137:25` for an early comparison against the reference Nudge path. Use `(Get-Content -Raw .\evaluation.json | ConvertFrom-Json).opening` as the RunSpec for the fixed W151 comparison. The reference and paired schedules are separate studies.
 
 While a study is active, run `python -B expedition_store.py --progress $dest` from another shell. The last incomplete line is ignored. A prefix cannot certify a clear. A deliberate cancellation can be requested with an empty `capture\mods\stop.txt` in that capture. It records the incomplete trial as unresolved. A partial run cannot be resumed. After exit, confirm that Slotbound closed and the verified temporary loader was removed.
 
