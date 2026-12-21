@@ -14,6 +14,7 @@ import handoff
 import evaluation
 import procurement
 import gate_plot
+import opening_audit
 from policy_replay import observations
 
 ROOT = HERE / "output" / "stage1-27477013" / "expeditions"
@@ -326,6 +327,7 @@ def render(data, best):
                   "Different draws, traits or prices invalidate a pair. A repeated label alone gives no guarantee of a match.",
                   "", "## Evidence", "",
                   "See [the start index](attempts.csv), [milestones](milestones.csv), "
+                  "[opening summaries](opening_starts.csv), [the first 25 waves](opening_waves.csv), "
                   "[the selected path](longest.csv) and [machine-readable results](campaigns.json). "
                   "Each archive contains the raw stream, collector, build hashes, per-wave table and independent "
                   "accounting checks. No interrupted attempt is resumed or joined to another.", ""])
@@ -347,6 +349,7 @@ def build(root, *, verify=True):
         paths.extend(trials)
     require(len(builds) == 1, "Do not pool different builds")
     require(store.index(root) == len(paths), "Index count changed")
+    require(len(opening_audit.build(root, folders, write_csv)) == len(paths), "Opening counts changed")
     groups = aggregate(paths)
     selected = keypath(paths)
     archive, n = selected.id.split("/")

@@ -132,4 +132,4 @@ The comparison checks all recorded play before the decision, excluding wall time
 
 ## Evidence
 
-See [the start index](attempts.csv), [milestones](milestones.csv), [the selected path](longest.csv) and [machine-readable results](campaigns.json). Each archive contains the raw stream, collector, build hashes, per-wave table and independent accounting checks. No interrupted attempt is resumed or joined to another.
+See [the start index](attempts.csv), [milestones](milestones.csv), [opening summaries](opening_starts.csv), [the first 25 waves](opening_waves.csv), [the selected path](longest.csv) and [machine-readable results](campaigns.json). Each archive contains the raw stream, collector, build hashes, per-wave table and independent accounting checks. No interrupted attempt is resumed or joined to another.
