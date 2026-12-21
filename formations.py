@@ -40,6 +40,20 @@ def signature(row):
         for v in row["events"]))
 
 
+def verify_base(test, row):
+    """HP can be negative before all breaching enemies have left the field."""
+    test("hp", row["final"] <= row["initial"], True)
+    lost = row["final"] <= 0
+    test("over", row["over"], lost)
+    test("depleted_frame", "depleted" in row, lost)
+    test("depleted_value", "firstHP" in row, lost)
+    if lost:
+        test("depleted", 0 < row.get("depleted", 0) <= row["ticks"], True)
+        test("after_depletion", row["final"] <= row.get("firstHP", 1) <= 0, True)
+        test("breach", row["leaked"], True)
+        test("base_loss", row.get("ended", {}).get("victory"), False)
+
+
 def overview(cases):
     out = {}
     for k, rows in cases.items():
@@ -167,7 +181,7 @@ def validate(c, data, catalog):
                                              slotCost=size, bodies=size, capacity=8, inventory=8,
                                              poison=data["waves"][w-1]["poison"], nextWave=w))
             test("clock", 0 < row["ticks"] <= 12000 and row["elapsed"] >= 0, True)
-            test("hp", 0 <= row["final"] <= row["initial"], True)
+            verify_base(test, row)
             test("terminal", result(row) != "interrupted", True)
             test("stock", set(row["itemReads"]) <= set(team["gear"]), True)
             test("actors", len(row["allies"]), size)

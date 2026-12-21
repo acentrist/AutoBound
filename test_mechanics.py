@@ -191,6 +191,37 @@ class Rules(unittest.TestCase):
             self.assertEqual(meta["lab"]["unknown"], ["new_suite"])
             self.assertFalse(list(out.glob("mechanics-*")))
 
+    def test_recover_flushed_suites(self):
+        lines = [{"name":"meta", "data":{"schema":2}}, {"name":"wave_income", "data":[1]},
+                 {"name":"road", "data":{"mixed/11":{"error":"No batch"}}}]
+        raw = b"".join(json.dumps(row).encode()+b"\n" for row in lines) + b'{"name":"partial"'
+        with tempfile.TemporaryDirectory() as root:
+            mods = Path(root)/"mods"
+            mods.mkdir()
+            (mods/"results.jsonl.tmp").write_bytes(raw)
+            result = review.retain(mods, "4459590", Path(root)/"out", "incomplete")
+            review_data = analyze.read(result/"review.json")
+            self.assertEqual(review_data["incomplete_streams"], ["results.jsonl"])
+            self.assertEqual(review_data["lab"]["readable"], ["meta", "wave_income"])
+            self.assertFalse(review_data["lab"]["footer_present"])
+            self.assertIn("line 4", review_data["lab"]["errors"])
+            self.assertEqual(review_data["lab"]["errors"]["road/mixed/11"], "No batch")
+            self.assertEqual(measure.load_raw(result/"results.jsonl.gz"), raw)
+            with self.assertRaises(ValueError):
+                measure.parse(raw)
+
+    def test_sequence_interruption(self):
+        data = (b'{"name":"road","data":{"left/11":{"rows":[{"a":"{}"}]},'
+                b'"right/22":{"error":"unexpected state"},"right/33":{"rows":[{"id":')
+        note = review.inspect(data)
+        self.assertEqual(note["partial_sequences"]["line 1"]["readable"], ["left/11"])
+        self.assertEqual(note["partial_sequences"]["line 1"]["errors"], {"right/22":"unexpected state"})
+        self.assertIn("road", note["missing"])
+        self.assertNotIn("road", note["readable"])
+        self.assertFalse(note["footer_present"])
+        with self.assertRaises(ValueError):
+            measure.parse(data)
+
     def test_parser_rejects_invalid_input(self):
         for bad in (b"", b"{}", b"[]", b'{"name":1,"data":[]}', b'{"name":"x","name":"x","data":0}',
                     b'{"name":"x","data":NaN}', b'{"name":"x","data":1e400}',

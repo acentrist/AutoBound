@@ -11,12 +11,17 @@ decision=function(reset,env,cfg,driver)
  local function bind(v,has)
     if has then
       if has("prices level") or has("coreSelectionsMade") or has("Tutorial isUnderway math floor")
+        or has("getShopFirstRerollDiscount")
+        or (has("math max floor tonumber") and debug.getinfo(v,"u").nups==1 and
+           type(select(2,debug.getupvalue(v,1)))=="function" and
+           identifiers(select(2,debug.getupvalue(v,1)))("getShopFirstRerollDiscount"))
         or has("clearDeferred coreBonus") or has("getStartingMercContractCount")
         or has("battlefield wave")and debug.getinfo(v,"u").nups==0 then
          return privateHandler(v,env,bind)
       end
       return never
     end
+    if v==Q and cfg.quests then return Q end
     if v==up then return setmetatable({getItemInventoryAdd=function()return cfg.plus or 0 end,
               getShopDiscountEnabled=function()return cfg.discount or false end,
               getItemRefundRate=function()return cfg.rate or .5 end,
@@ -40,7 +45,7 @@ decision=function(reset,env,cfg,driver)
     return I.offer(n,j,inventory,d,e,f)
  end
  local modules={
-   ["src.ui.screen"]=idle,["src.ui.effects"]=idle,["src.game.quest"]=idle,["src.ui.tutorial"]=idle,
+   ["src.ui.screen"]=idle,["src.ui.effects"]=idle,["src.game.quest"]=cfg.quests and Q or idle,["src.ui.tutorial"]=idle,
    ["src.game.item"]=it,["src.game.cores"]=co,["src.game.machines"]=M,["src.game.stone"]=T,
    ["src.ui.flow"]=setmetatable({merc_later=idle,copycap=idle},{__index=function()return idle end}),
    ["src.ui.widgets"]=setmetatable({},{__index=function()return idle end})

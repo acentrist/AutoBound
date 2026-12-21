@@ -467,6 +467,22 @@ def team_effects(db, lab):
                len(events), t["maxhp"], t["dmg"], *fields, query.pointer("lab", "revival_chains", i))
 
 
+def skill_cases(db, lab):
+    for key, record in lab("skill_observations").items():
+        for i, t in enumerate(record["encounters"]):
+            v = t["runtime"]
+            insert(db, "skill_runtime", key, t["code"], t["mode"], t["ticks"], t["stop"],
+                   v["kind"], v["cd"], v["dur"], v.get("maxTargets"), v.get("releaseFrame"),
+                   v.get("range"), encode(v.get("dmgMul")), len(t["entered"]), len(t["cooldown_drops"]),
+                   t["first_meter_tick"], t["skill"], t["heal"], t["peak_allies"], encode(t["entered"]),
+                   encode(t["cooldown_drops"]), query.pointer("lab", "skill_observations", key, "encounters", i))
+        if "conditional" in record:
+            t = record["conditional"]
+            insert(db, "skill_condition", key, t["mode"], t["ticks"], t["peaks"], t["skill"], t["heal"],
+                   t["rising_hp_events"], t["cooldown_gains"], encode(t["calls"]),
+                   query.pointer("lab", "conditional_samples", key))
+
+
 def battles(db, lab):
     for code, data in lab("combat_samples").items():
         x = data["finish"]
@@ -714,6 +730,215 @@ def stone_rows(db, lab):
                query.pointer("lab", "card_cycle", tag))
 
 
+def comeback_draws(db, lab):
+    import rules
+    for i, row in enumerate(lab("lever_test")):
+        initial = len(rules.evaluate(row["generated"])[0]) if row["allowed"] else None
+        insert(db, "comeback_draw", row["mode"], row["wave"], row["kind"], row["pending"],
+               row["seed"], row["allowed"], row.get("paid"), row["remaining"], row.get("generated"),
+               encode(list(row.get("fixed", []))), initial, row.get("prepared"), row.get("code"),
+               row.get("lines"), row.get("count"), query.pointer("lab", "lever_test", i))
+    for i, row in enumerate(lab("draw_income")):
+        for j, t in enumerate(row["steps"]):
+            insert(db, "reveal_credit", row["mode"], row["free"], row["echo"], row["code"], j+1,
+                   t["lines"], t["jackpot"], t["revealed"]-t["before"], t["settled"]-t["revealed"],
+                   query.pointer("lab", "draw_income", i, "steps", j))
+
+
+def journey_controls(db, lab):
+    from journey import arr
+    for k, x in lab("carry").items():
+        forced = [v["forcedStep"] for v in x["line"]["members"] if v.get("forcedStep")]
+        insert(db, "donor_carry", k, x["line"]["code"], 550-x["paid"], len(x["units"]), forced[0],
+               len(forced), x["battleSlots"], x["team"], x.get("nextAttempt") is False, x["donor"],
+               x.get("joker"), x["price"], encode(arr(x["mods"].get("forced"))), query.pointer("lab", "carry", k))
+    evidence = lab("carry_value")
+    def inherit(family, key, i, r, path):
+        insert(db, "inherit_test", family, key, i+1, r["signature"], r["donor"]["absorbLV"],
+               encode(r["held"]), r["level"], r["bonus"], r["final"]-r["before"],
+               query.pointer("lab", "carry_value", family, *path))
+    for key, rows in evidence["chains"].items():
+        for i, r in enumerate(rows):
+            inherit("chains", key, i, r, (key, i))
+    for family in ("swaps", "sets"):
+        for i, r in enumerate(evidence[family]):
+            inherit(family, r["held"][0]["id"], i, r, (i,))
+    for profile, suites in lab("market_cycle").items():
+        for group, rows in suites.items():
+            for i, r in enumerate(rows):
+                insert(db, "shop_refresh", profile, group, i+1, r["id"], r["before"].get("cycle"),
+                       r["before"]["pending"], r.get("prev"), r.get("shown"), r["after"].get("cycle"),
+                       bool(r.get("call")), r.get("call", {}).get("j"), r["after"]["price"],
+                       query.pointer("lab", "market_cycle", profile, group, i))
+    for i, r in enumerate(lab("bounty")):
+        x = r["config"]
+        end = r["attempts"][-1]
+        insert(db, "bounty_receipt", i+1, x["wave"], x.get("flag") or None, x.get("hp", 0),
+               x["meter"], x["bounty"], sum(a["amount"] for a in r["receipts"]), sum(end["meter"]),
+               end["counted"], query.pointer("lab", "bounty", i))
+    for i, r in enumerate(lab("bounty_hits")):
+        x = r["config"]
+        insert(db, "bounty_hit", i+1, x.get("flag") or None, x.get("parent") or None, x.get("effect"),
+               encode(x), r["owner"], r["scorer"], r["bounty"], r["kill"], sum(r["payout"]),
+               query.pointer("lab", "bounty_hits", i))
+
+
+def rarity_cases(db, lab):
+    import formations
+    for k, v in lab("grade_inputs").items():
+        insert(db, "grade_plan", k, v["branch"], v["arm"], v["owner"], v["form"], v["level"], v["grade"],
+               v["contacts"], v["bodies"], v["stats"]["hp"], v["stats"]["atk"], v["fifth"], v["copies"],
+               encode(v["imprints"]), encode(v["levels"]), query.pointer("lab", "grade_trials", "plans", k))
+        for sig, n in v["donors"].items():
+            insert(db, "grade_donor", k, sig, n)
+    pairs = lab("grade_pairs")
+    for k, rows in lab("grade_trials")["cases"].items():
+        plan = k.rsplit("/", 1)[0]
+        for i, v in enumerate(rows):
+            u = v["allies"][0]
+            ref = pairs[k]["trials"][i]
+            insert(db, "grade_battle", plan, v["wave"], v["seed"], formations.result(v),
+                   v.get("ended", {}).get("duration", v["elapsed"]), v["leaked"], v["final"], v.get("depleted"),
+                   v["ticks"], v["kills"], v["damage"], v["deaths"], u["final"].get("alive", False),
+                   encode(u["chosen"]), v["total"], ref["same_spawns"], ref["delta"],
+                   query.pointer("lab", "grade_trials", "cases", k, i))
+
+
+def echo_cases(db, lab):
+    for i, r in enumerate(lab("echo_late")):
+        s = r["first"]
+        t = r.get("second", {})
+        insert(db, "echo_test", r["col"], r["kind"], r["free"], r["ending"], r["code"], r["last"],
+               r.get("used", False), r.get("reel", {}).get("code"), s["after"]-s["before"],
+               t["admit"]-t["before"] if t else None, t["after"]-t["admit"] if t.get("start") else None,
+               r["battle"]-r["final"] if "battle" in r else None, query.pointer("lab", "echo_late", i))
+
+
+def journeys(db, lab):
+    import road
+    from journey import arr
+    rates = lab("road_rates")
+    for k, x in lab("road_config").items():
+        opts = x["opts"]
+        g = rates[k]
+        insert(db, "journey_policy", k, g["fixture"], x["profile"], x["machine"], opts["target"],
+               x["map"], encode(opts), g["n"], g["survived_mean"], g["survived_median"], g["terminal"],
+               query.pointer("lab", "road_config", k))
+        for i, target in enumerate(opts["targets"], 1):
+            insert(db, "journey_target", k, i, target, target in opts["boost"])
+    samples = lab("road_samples")
+    for key, data in lab("road").items():
+        v = samples[key]
+        insert(db, "journey_run", key, v["policy"], v["seed"], v["fixture"], v["first"], v["last"],
+               v["horizon"], v["terminal"], v["waves"], v["survived"], v["wins"], v["doors"],
+               v["gold"], v["essence"], v["hp"], v["paid_gold"], v["spins"], v["jackpots"],
+               v["guaranteed"], v["new_prism"], v["reached"]["new_prism"], v["reached"]["guaranteed"],
+               v["reached"]["developed"], v["peak"]["prism"], v["peak"]["level"], v["peak"]["targets"],
+               query.pointer("lab", "road", key))
+        for index, row in enumerate(data["rows"]):
+            def where(*path):
+                return query.pointer("lab", "road", key, "rows", index, *path)
+            t = road.wave_view(row, data["opts"])
+            w = t["wave"]
+            insert(db, "journey_wave", key, w, t["outcome"]=="win", t["terminal"], t["hp"], t["hp_left"],
+                   t["elapsed"], t["deaths"], t["gold"], t["before_battle"], t["interest"], t["battle_income"],
+                   t["gold_left"], t["essence"], t["essence_left"], t["shop_cost"], t["spins"], t["paid"],
+                   t["declined"], t["jackpots"], t["guaranteed"], t["new_prism"], t["stone_prism"],
+                   t["ready"], t["slots"], t["prism"], t["developed"], t["level"], t["reserved"], t["redeemed"],
+                   t["door"], t["hands"], t["swaps"], t["rerolls"], encode(t["held"]),
+                   encode(arr(row["equipment"])), where())
+
+            def incoming(kind, member, *path):
+                insert(db, "journey_source", key, w, member["id"], kind, member["symbol"], member["grade"],
+                       member["rank"], member["level"], encode(arr(member["traits"])), where(*path))
+            for i, stone in enumerate(row.get("stones", [])):
+                for j, u in enumerate(stone.get("joined", [])):
+                    incoming("stone", u, "stones", i, "joined", j)
+            if "member" in row.get("contract", {}):
+                incoming("hire", row["contract"]["member"], "contract", "member")
+            for i, spin in enumerate(row["spins"]):
+                mods = spin.get("mods", {})
+                b = spin["before"]
+                sequence = arr(spin["stages"])
+                received = arr(spin.get("joined"))
+                insert(db, "journey_draw", key, w, i+1, spin["ok"], spin.get("paid"),
+                       b["coins"]-spin["balance"], mods.get("rewardMul")==2, b["slots"], b["pending"],
+                       encode(arr(mods.get("forced"))), mods.get("jokers"),
+                       "blast" if "blast" in spin else "nudge" if "reel" in spin else None,
+                       spin["grid"], sequence[-1]["code"] if sequence else None,
+                       sum(t["award"] for t in sequence), len(received), sum(u["grade"]=="prism" for u in received),
+                       sum(bool(u.get("forcedStep")) for t in sequence for u in t["members"]), where("spins", i))
+                if spin["ok"]:
+                    v = road.draw_view(spin)
+                    insert(db, "journey_board", key, w, i+1, v["generated"], encode(arr(spin["forced"])),
+                           v["overlaid"], v["pending"], v["visible"], v["preparation"], v["reveal"],
+                           v["source_lines"], v["fixed_lines"], v["pending_lines"], v["initial_lines"],
+                           v["delayed"], v["initial"], where("spins", i))
+                    for j, t0 in enumerate(sequence):
+                        insert(db, "journey_stage", key, w, i+1, j+1, t0["phase"], t0["code"], len(t0["calls"]),
+                               t0["award"], t0["essence"]-t0["initial"], len(t0["members"]),
+                               sum(u["grade"] == "prism" for u in t0["members"]),
+                               sum(bool(u.get("forcedStep")) for u in t0["members"]),
+                               where("spins", i, "stages", j))
+                for j, u in enumerate(received):
+                    incoming("slot", u, "spins", i, "joined", j)
+            for origin, path, batch in (("countdown", ("hands",), row["hands"]),
+                                       ("door", ("door", "hands"), row.get("door", {}).get("hands", []))):
+                for i, h in enumerate(batch):
+                    insert(db, "journey_choice", key, w, h["order"], origin, encode(h["tries"]), h["initial"],
+                           len(h["tries"])-1, h["cost"], h.get("grant"), h.get("replaced"), h["next"],
+                           encode(arr(h["after"])), where(*path, i))
+            for i, actor in enumerate(row["field"]):
+                insert(db, "journey_body", key, w, actor["id"], i+1, actor["symbol"], actor["grade"],
+                       actor["rank"], actor["level"], actor.get("owner"), actor["awakened"],
+                       encode(arr(actor["traits"])), encode(arr(actor["imprints"])), encode(arr(actor["chosen"])),
+                       road.completed(actor), encode(row["fighters"][i]), where("field", i))
+            for i, step in enumerate(row["steps"]):
+                if step["kind"] != "intake":
+                    continue
+                victim = step["victim"]
+                net = step["after"]["level"] - step["before"]["level"]
+                insert(db, "journey_transfer", key, w, i+1, step["phase"], step["before"]["id"], victim["id"],
+                       victim["symbol"], victim["grade"], victim["level"], step["tag"], step["action"],
+                       step.get("request"), step["fromDonorImprints"], net-step["preview"], net, step["gold"],
+                       step["gain"], where("steps", i))
+
+
+def target_rows(db, lab):
+    for key, xs in lab("target_windows").items():
+        for i, t in enumerate(xs):
+            insert(db, "journey_window", key, t["wave"], t["position"], t["target"], t["status"],
+                   encode(t["held"]), t["target_cores"], t["reserve"], t["consumed"], t["carried"],
+                   t["seal"], t["bet_owned"], t["fixed"], t["doubled"], t["ready"], t["paid"],
+                   t["jokers"], t["joker_chance"], t["named_ban"], t["assisted"], t["awarded"],
+                   t["guaranteed"], t["aimed"], t["incidental"], query.pointer("lab", "target_windows", key, i))
+
+
+def prism_growth(db, lab):
+    for key, records in lab("prism_growth").items():
+        for uid, p in records.items():
+            ref = query.pointer("lab", "prism_growth", key, uid)
+            insert(db, "prism_growth", key, p["actor"], p["wave"], p["origin"], p["symbol"], p["retired"],
+                   p["deployments"], p["transfers"], p["excess"], p["displaced"], p["supply_bound"],
+                   p["fed_bound"], p["peak"], p["last"]["total"], p["best_capped"], p["first_supply"],
+                   p["first_fed"], p["first_complete"], p["first_field"], p["outcome"], ref)
+            for sig, count in p["supply"].items():
+                insert(db, "prism_material", key, p["actor"], sig, count, p["fed"].get(sig, 0))
+            for t in p["fields"]:
+                insert(db, "prism_deployment", key, p["actor"], t["wave"], t["level"], t["total"],
+                       t["capped"], t["fed_bound"], t["supply_bound"])
+            v = p.get("payout")
+            if v:
+                insert(db, "prism_payout", key, p["actor"], v["wave"], v["draw"], v["phase"], v["code"],
+                       v["jackpot"], v["doubled"], v["guaranteed"],
+                       query.pointer("lab", "prism_growth", key, uid, "payout"))
+    for key, records in lab("prism_groups").items():
+        for label, g in records.items():
+            insert(db, "prism_group", key, g["wave"], g["draw"], g["size"], g["guaranteed"], encode(g["actors"]),
+                   g["first_retirement"], len(g["fields"]), g["shared_bound"], g["peak_deployed"],
+                   g["first_possible"], g["first_complete"], query.pointer("lab", "prism_groups", key, label))
+
+
 def build(db, lib):
     db.executescript((HERE/"schema.sql").read_text(encoding="utf-8"))
     with db:
@@ -723,6 +948,8 @@ def build(db, lib):
         def cat(name):
             return lib.load("catalog", name)
         roster(db, lab, cat)
+        if "skill_observations" in lib.meta["files"]:
+            skill_cases(db, lab)
         if "trait_pools" in lib.meta["files"]:
             trait_rows(db, lab, cat)
         if "awakening_orders" in lib.meta["files"]:
@@ -735,6 +962,19 @@ def build(db, lib):
             response_rows(db, lab)
         economy(db, lab, cat)
         waves(db, lab)
+        if "lever_test" in lib.meta["files"]:
+            comeback_draws(db, lab)
+        if "grade_trials" in lib.meta["files"]:
+            rarity_cases(db, lab)
+        if "echo_late" in lib.meta["files"]:
+            echo_cases(db, lab)
+        if "road" in lib.meta["files"]:
+            journey_controls(db, lab)
+            journeys(db, lab)
+        if "prism_growth" in lib.meta["files"]:
+            prism_growth(db, lab)
+        if "target_windows" in lib.meta["files"]:
+            target_rows(db, lab)
         if "stone_receipts" in lib.meta["files"]:
             stone_rows(db, lab)
         if "research_profiles" in lib.meta["files"]:

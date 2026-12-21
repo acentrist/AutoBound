@@ -8,7 +8,7 @@ param(
     [string]$Previous,
     [switch]$WithMechanics,
     [string]$PreviousMechanics,
-    [ValidateRange(30,21600)][int]$TimeoutSeconds=14400
+    [ValidateRange(30,21600)][int]$TimeoutSeconds=21600
 )
 # Only a fresh launch can use this mod directory. Never stop an existing run.
 $ErrorActionPreference='Stop'
@@ -82,6 +82,7 @@ $raw=Join-Path $mods 'tables.tsv'
 $complete=if ($WithMechanics) { Join-Path $mods 'results.jsonl' } else { $raw }
 $added=$false
 $launched=$null
+$failure=$null
 try {
     if (Get-CatalogProcess) {throw 'Slotbound is running'}
     [IO.File]::Copy($srcDll,$loader,$false)
@@ -101,6 +102,8 @@ try {
     } while ((Get-Date) -lt $since.AddSeconds($TimeoutSeconds))
     if (!(Test-Path -LiteralPath $complete -PathType Leaf)) {throw "No complete data. Check $mods\lovely\log"}
     if ((Get-CatalogBuild) -ne $build) {throw 'Steam updated the game during capture. Retry on that build.'}
+} catch {
+    $failure=$_
 } finally {
     if ($launched -and !$launched.HasExited -and (Test-Path -LiteralPath "$mods\lovely\log")) {
         $launched.Refresh()
@@ -115,6 +118,15 @@ try {
 function Save-CatalogReview([string]$Reason) {
     & $python -B -X utf8 (Join-Path $PSScriptRoot 'review.py') --mods $mods --build $build --out $OutDir --reason $Reason
     if ($LASTEXITCODE) {Write-Warning "Could not copy diagnostics. Inspect $stage"}
+}
+if ($failure) {
+    # The Lab flushes each suite. Preserve readable completed records
+    # and truncated streams separately from validated snapshots.
+    if ((Test-Path -LiteralPath $raw) -or (Test-Path -LiteralPath "$raw.tmp")) {
+        try { Save-CatalogReview incomplete }
+        catch { Write-Warning "Could not retain incomplete capture. Inspect $stage" }
+    }
+    throw $failure
 }
 $arguments=@('-B','-X','utf8',(Join-Path $PSScriptRoot 'analyze.py'),$raw,'--build',$build,'--out',$OutDir,'--fingerprint',$meta)
 if ($Previous) {$arguments+=@('--previous',$Previous)}

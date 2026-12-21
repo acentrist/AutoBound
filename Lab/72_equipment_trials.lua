@@ -2,7 +2,7 @@
 -- Gear above its purchase cap is a synthetic level input. Recruitment and
 -- trait eligibility are separate from this controlled combat screen.
 do
-local function loadoutBattle(owner,kind,id,level,trait)
+local function runLoadout(owner,kind,id,level,trait)
   local def=assert(module("data.awakening").units[owner])
   local choice={id=def.key,name=def.name}
   local gear=id and {{id,level}} or nil
@@ -40,6 +40,11 @@ local function loadoutBattle(owner,kind,id,level,trait)
   return row
 end
 
+-- Start every comparison arm with the same public RNG. Effects that
+-- consume their own draws can still move the subsequent stream.
+local function loadoutBattle(...)
+  return seeded(993,runLoadout,...)
+end
 local function equipmentOwners()
   return {"W09","A10","M09","S10","H09","D09"}
 end
@@ -48,6 +53,17 @@ suites.combat_controls=function()
   for _,owner in ipairs(equipmentOwners())do
     out[owner]=map({"single","pressure","crowd","death"},function(kind)
       return loadoutBattle(owner,kind)
+    end)
+  end
+  return out
+end
+
+-- Repeated controls bound visible variation even with the public seed fixed.
+suites.equipment_repeats=function()
+  local out={}
+  for _,owner in ipairs(equipmentOwners())do
+    out[owner]=map({"single","pressure","crowd","death"},function(kind)
+      return {repeatSeed=loadoutBattle(owner,kind),otherSeed=seeded(997,runLoadout,owner,kind)}
     end)
   end
   return out

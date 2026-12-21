@@ -89,13 +89,14 @@ def contrast_openers(old, new, same_lab, source="setup_trials"):
                 flags=[k for k, row in comparisons.items() if row["outside_interval"]])
 
 
-def compare_fields(first, second):
+def compare_fields(first, second, plans=False):
     """Descriptive paired outcomes only. A seed is an input, not an IID sample."""
     a, b = first["cases"], second["cases"]
-    changed_teams = distinct(first["teams"], second["teams"])
+    label = "plans" if plans else "teams"
+    changed_teams = distinct(first[label], second[label])
     groups, totals, changed = {}, Counter(), []
     for key in sorted(a.keys() & b.keys()):
-        if key.split("/")[0] in changed_teams:
+        if (key.rsplit("/", 1)[0] if plans else key.split("/")[0]) in changed_teams:
             continue
         left, right = ({row["seed"]:row for row in cases[key]} for cases in (a, b))
         common = sorted(left.keys() & right.keys())
@@ -122,6 +123,37 @@ def compare_fields(first, second):
                        "stats, identities, hosts, elites and spawn clocks. Equal seeds may diverge.",
                 teams_changed=changed_teams, added=sorted(b.keys()-a.keys()), removed=sorted(a.keys()-b.keys()),
                 changed_seeds=changed, totals=dict(totals), results=groups)
+
+
+def compare_journeys(old, new):
+    """Same nominal seeds identify repeated inputs, with no independence assumption."""
+    a, b = [lib.load("lab", "road_samples") for lib in (old, new)]
+    ca, cb = [lib.load("lab", "road_config") for lib in (old, new)]
+    totals, scenarios = Counter(), {}
+    for key in sorted(set(a) & set(b)):
+        x, y = a[key], b[key]
+        name = x["policy"]
+        if ca.get(name) != cb.get(name) or any(x[k] != y[k] for k in (
+                "first", "horizon", "profile", "map", "policy", "fixture", "seed")):
+            totals["different_config"] += 1
+            continue
+        counts = dict(matched=1, identical_summary=int(x==y), terminal_changed=int(x["terminal"]!=y["terminal"]),
+                      duration_changed=int(x["survived"]!=y["survived"]),
+                      unobserved_end_first=int(not x["terminal"]), unobserved_end_second=int(not y["terminal"]),
+                      through_40_first=int(x["first"]==1 and x["survived"]>=40),
+                      through_40_second=int(y["first"]==1 and y["survived"]>=40),
+                      prism_first=int(bool(x["new_prism"])), prism_second=int(bool(y["new_prism"])),
+                      prism_changed=int(x["new_prism"]!=y["new_prism"]))
+        if x["fixture"]=="from_start":
+            totals.update(counts)
+        g = scenarios.setdefault(name, dict(fixture=x["fixture"], totals=Counter(), seeds={}))
+        g["totals"].update(counts)
+        g["seeds"][str(x["seed"])] = {k:[x[k], y[k]] for k in (
+            "survived", "terminal", "new_prism", "guaranteed", "paid_gold", "doors")}
+    return dict(method="Nominal seeds, identical declared settings. Durations count waves survived up to the horizon. "
+                       "Totals exclude the two artificial controls. Matched labels can still yield different draws.",
+                totals=dict(totals), added=sorted(b.keys()-a.keys()), removed=sorted(a.keys()-b.keys()),
+                policies=scenarios)
 
 
 def audit_contract(report):
@@ -181,6 +213,10 @@ def compare(old, new):
                 inputs_same=old.meta["raw_sha256"] == new.meta["raw_sha256"],
                 definitions=definitions, rule_outputs=rules,
                 runtime_lookup_variations=variances, sampled_outputs=samples, byte_only=byte_only,
+                journeys=compare_journeys(old, new)
+                if eligible and all("road_samples" in lib.meta["files"] for lib in (old, new)) else None,
+                rarity=compare_fields(old.load("lab", "grade_trials"), new.load("lab", "grade_trials"), plans=True)
+                if eligible and all("grade_trials" in lib.meta["files"] for lib in (old, new)) else None,
                 formations=compare_fields(old.load("lab","formations"), new.load("lab","formations"))
                 if eligible and all("formations" in lib.meta["files"] for lib in (old, new)) else None,
                 funded=contrast_openers(old, new, eligible, "funded_trials")
@@ -209,6 +245,10 @@ def publish(old, new, destination):
         print("Funded flags", result["funded"]["flags"])
     if result["sessions"]:
         print("Session flags", result["sessions"]["flags"])
+    if result["journeys"]:
+        print("Journey outcomes", result["journeys"]["totals"])
+    if result["rarity"]:
+        print("Rarity outcomes", result["rarity"]["totals"])
     if result["formations"]:
         print("Field outcomes", result["formations"]["totals"])
     return result

@@ -39,6 +39,20 @@ The shape enumeration in `slot_patterns` uses 115,179 canonical boards. Assignin
 
 Evidence includes [Lab/30](Lab/30_slots.lua), [Lab/31](Lab/31_jackpot.lua), `jackpot_payout`, `jackpot_x2`, `jackpot_nudge` and [rules.py](rules.py). The checks include six targets × 512 Joker masks and four boards × 256 line subsets in both orders.
 
+### Reveal, delivery and delayed Essence
+
+The same spin can have multiple deposits. For the 304 draw observations in [the reveal panel](Lab/98_lever.lua), the initial display added 2 Essence for at least five lines. A paid jackpot claim added 2 more at settlement. With Echo Mirror (08) equipped, a blank with four or more of one ordinary symbol yielded 1 Essence once per wave. Counting a Joker as an extra copy would misclassify some controls. The grant on a blank is distinct from the two credits on a winning draw.
+
+[Late selection](Lab/98_late_echo.lua) varies ownership before or immediately after a draw, payment, assistance, a second draw and admission to combat. In the 576 controls, choosing Echo Mirror immediately after a qualifying **paid** blank left the first receipt unchanged. Starting another accepted spin paid the outstanding 1 Essence, including on a free spin. If no spin intervened, entering combat paid it. A refused attempt left it available for admission. A free first draw or a Nudge or Blast actually applied before selection precluded that delayed payment. Merely considering an unavailable assist did not have the same effect. Inspect `echo_late`, `journey_board` and `journey_stage` to separate the deposits.
+
+### What the Comeback Lever guarantees
+
+A pending Comeback Lever first affects the generated board. Bloodline Seal and a guaranteed Joker can subsequently overwrite cells. [The controlled matrix](Lab/98_lever.lua) records the generator, explicit coordinates, pending board, initial reveal and number of delivered units. The pending flag is explicitly supplied at W1, W5 and W41 on two synthetic profiles. The connected tests also record actual pending flags after base damage.
+
+* On W41 with all research the control contains 512 seeds per condition. The generated boards won on all admitted pending draws. Ordinary paid, free and guaranteed-Joker-only results retained at least one win. The application of the three Bloodline cells could erase every line. A rejected attempt retained the pending flag.
+* One example is `HWSMMSSAS`, a vertical S win. Fixing cells 8, 9 and 1 to W gives `WWSMMSSWW`, a blank. For this one generated board, 49 of the 84 possible placements leave no win. With one additional Joker, 161 of the 504 layouts are blank. Each layout is counted once. This enumeration makes no assumption about the game's placement probabilities.
+* Run `python -B -X utf8 query.py lever HWSMMSSAS/W` for the layout counts or `python -B -X utf8 query.py lever bloodline --details` for observed draws. `deferLever` defers the planned absorption and X2 to spin two in this overlap. The second draw may become unaffordable.
+
 ### Preparing the next wave
 
 The tested core capacity is eight. Either machine can use the 32 shared cores. Each has eight more machine-specific cores. Filtering and having enough slots do not guarantee a future offer. Core IDs are strings, including their leading zero.
@@ -132,9 +146,32 @@ The displayed thresholds are absorption levels. `promotion_gate` tests each bran
 
 * The dropped unit is the donor. A signature lookup describes the imprint it offers. A recipient starts with its own inventory of acquired imprints. Those are different fields.
 * `imprint_paths` contains 31 six-transfer paths. A new entry occupies one slot. Matching transfers increase its level through 5. The next copy encounters the maximum. The two missing direct donor signatures are Fortify and Amplify. No alternative acquisition path is assumed.
-* Ordinary level gain equals `1 + floor(donor_level/3) + sum(held_imprint_levels) + Lunchbox_bonus`. The measured conversion bonus is separate from the preview's `totalAbsorbLvGain`. Cross-check `absorb_inputs`, `imprint_choices` and `absorb_conversion` for insertion, replacement, cancellation and conversion.
+* Preview level gain includes the grade of each held imprint. The measured conversion bonus is separate from the preview's `totalAbsorbLvGain`. Cross-check `absorb_inputs`, `imprint_choices` and `absorb_conversion` for insertion, replacement, cancellation and conversion.
 * A full recipient can still receive a matching upgrade. The bulk operation requires full slots and skips locked victims. The 1,248 test orders put Normal, Advanced, Special, Rare, Legendary, Prism in that order, then lower rank, then the selection flag, then squared distance from the recipient, then roster index. Special and Rare share a conversion value but differ in this priority. Selection did not protect a valuable donor. Explicit locking did.
 * In the hold-clock fixture the first delay is 0.45 s. After an accepted victim the next delay starts at 0.5 s and scales by 0.92 down to 0.28 s. The model carries fractional time across updates. See `mass_sequence` for the observed chain including an unprotected Prism.
+
+### What survives a transfer
+
+The level preview and the net increase have different inputs. [The inheritance fixtures](Lab/56_inheritance.lua) use 155 single-signature chains, 20 mixed chains and 108 controls crossing a stored rarity with a potentially different signature. The last group isolates a field and can include combinations unavailable in play.
+
+```text
+inherited = sum(imprint.level + held_extra[imprint.rarity] for imprint in donor.imprints)
+preview   = 1 + floor(donor.absorbLV / 3) + inherited + Lunchbox
+net       = preview + conversion_if_taken
+```
+
+| Rarity | Extra for each held imprint | Conversion of the offered signature |
+|---|---:|---:|
+| Normal | 0 | 1 |
+| Advanced | 1 | 2 |
+| Rare | 2 | 3 |
+| Special | 2 | 3 |
+| Legendary | 3 | 5 |
+| Prism | 4 | 8 |
+
+For example, a level-10 donor carrying a level-1 Normal imprint and a level-5 Prism imprint contributes `1 + 3 + 1 + 9 = 14` before Lunchbox and conversion. A +2 Lunchbox and conversion of a Prism signature make 24. The two held imprints supply **levels**. Only the donor's own signature can raise an imprint on the recipient. A new signature can be inserted, replaced or converted according to available space. Matching at level 5 gives the conversion automatically. A replacement can discard several previously invested levels.
+
+Golden Egg (13) and Growth Acceleration (18) on a donor add their displayed Essence and Gold on intake. Lunchbox (12) increases the preview. Cross-check the `victim`, `before`, `after`, `gain`, `gold`, `fromDonorLevel` and `fromDonorImprints` fields in `road`. The `journey_transfer` table distinguishes the preview action, explicit request, realized conversion and total level increase. Use `query.py carry majesty`, `query.py carry sets` or `query.py carry swaps` to check the input cases.
 
 ### Growth and rounding
 
@@ -281,6 +318,16 @@ These are rarity weights. Unlocks, remaining candidates, inventory and caps stil
 * A battle or training gear bonus uses the matching item category, clamped to purchase cap plus one. Peddler's Pack has its own exception and can supply temporary stock. The 820 pairs of the other 41 items cover both acquisition orders at the opening boundary. The 41 pairs containing Peddler and its six symbol openings are separate samples.
 * `trait_rolls`, `trait_opening` and `trait_combat` separate a forced variant from whether a given spawn is offered that trait. An unavailable variant is recorded explicitly. `upgrade_tree` and the 69 upgrade labels include prerequisites and effect descriptions. They do not describe the player's purchases.
 
+### Stock lifetime and Bounty
+
+The shop has two ways to create an offer. [The market panel](Lab/98_market.lua) tests 25 stored wave IDs, including 0 and 1,000, with each free-redraw state under both research profiles.
+
+* When the shop display is active and a positive even wave ID `w` has not already been shown, the scheduled transition requests three items at wave `w+1` and stores cycle `w//2`. The transition clears sold positions, sets the initial price and preserves a pending free redraw.
+* A manual opening uses the stored wave ID itself. It requests fresh stock when no cards are stored or the previous cycle is outside `{c, c+1}`, where `c=max(0,(w-1)//2)`. Thus repeatedly opening the panel does not imply repeated rolls. The initial redraw price in the two profiles is 2 or 1 Essence.
+* In connected tests each purchase, upgrade, refresh, price, available inventory slot and sold position is reconciled with the next panel state. A list of affordable items alone would miss the effect of carrying a page forward.
+
+Trait 31 Bounty has a payment owner separate from the kill meter. [The attribution controls](Lab/69_bounty.lua) vary the lethal hit, an earlier decision, stored damage, direct and item hits, structures, summoned units and the presence of a registered wave enemy. An ordinary credited kill can award 5 to 9 Gold. A duplicate death notification pays no further Gold. An item effect can credit the damage or kill to an actor and still yield no Bounty. Some summons and clones route credit to the master. The tests record an undecided owner separately from an explicitly ineligible owner. The `bounty_hits` inputs are artificial contacts. The connected sequences also check each observed Gold receipt against the deployed trait.
+
 ### Trait rolls and promotion hands
 
 [The promotion experiment](Lab/89_traits.lua) observes the class handler and the native trait selector separately. `trait_pools` contains 155 forms under each of two research profiles. It records the active skill, attack skill, basic attack, ranged basic attack, bounty and healing tests before held traits are removed. Spawn used basic attack and bounty with no active, attack skill or ranged flag in all tested families. Check the actual class at promotion. For example, Skill Acceleration (22) was unavailable throughout the Seraph and Phantom routes. The last form alone does not establish eligibility at the earlier promotion.
@@ -337,6 +384,20 @@ The 155 form screens run fixed 1/60 s updates against one target. `conditional_s
 The imprint screen uses rank 3, level 29 actors and actual level-5 imprint records obtained by repeated transfers. Single and crowd use one and four enemies, respectively, set to 8,000 HP. A kill trigger scene starts enemies at 35/200. A death scene starts the actor at 1 HP. Runs last up to 480 ticks after warmup. For each treatment `imprint_observations` records absolute and control-relative results. Record net HP, maximum HP, team size, kills, healing, shields, time and revival separately from credited damage.
 
 The arena used by `awakening_combat`, `item_combat` and `trait_combat` has a 40-tick warmup and up to 720 measured ticks. The pressure case uses a low-HP actor, a wounded ally, three 18/180 enemies and one 18,000-HP target. The equipment suite includes 24 controls, 439 gear samples and 249 trait samples. They do not all use the same classes or trigger states. A callback query alone cannot establish that an effect was applied. Check `arena.source_path` for inputs and effects.
+
+### Runtime skills and repeated controls
+
+The 155 forms include 30 with no linked skill, 121 with one and four promoted Joker forms with two. The runtime index covers 125 distinct primary skills, 115 active and 10 passive. Follow `skill_runtime`, `skill_condition` and `skill_evidence` from the owner to the first observed transition, cooldown drop, credited skill damage or healing. A passive can act without any of these signals. In particular, damage credits and shared callbacks do not identify the exact cast. The screen retains the first 12 state transitions and the first 24 damage changes. It does not separately attribute a second skill on a Joker.
+
+Equipment controls use public seed 993, a repeat with 993 and an alternative with 997 on six owners and four scenes each. `equipment_observations` records which summarized measurements changed in the repeats. A treatment may consume extra random draws even with an identical seed. Use the first changed event and a targeted trigger control before attributing a difference. Imprint combat uses public seed 983.
+
+### Legendary, Prism and the marginal fifth slot
+
+[The rarity trials](Lab/98_rarity.lua) cross twelve branch indices, twelve treatments, eight wave and level pairs and four seed labels. Each trial grants a single rank-three class, uses position (280, 170), excludes gear and random traits, and takes the first awakening choice at each eligible stage. Legendary and Prism classes sharing a branch index have different skills. The four-imprint Prism of the same class provides the comparison for its fifth slot.
+
+* Poison, Lifesteal, Block and Relentless each reach level 5. The four-slot controls stop there. Other treatments add Volley, Pierce, Chill, Revival, Majesty, Ruin, Timeless or Undying Soul. Two arms use only a single copy.
+* The LV31 receiver takes 20 one-level transfers and five two-level transfers. Each fifth-slot transfer replaces a capped Normal conversion and requires one additional Normal Archer fed into the donor. The LV100 recipe adds 33 two-level and one three-level transfer. Each gain passes through the installed transfer handler. The class itself and all donors are supplied. The recipe values are costs in bodies, independent of the odds of acquiring them.
+* Compare the same level, wave, seed and class. `grade_pairs` distinguishes identical observed spawn sequences. An earlier defeat can truncate the list of arrivals. Check the full set as well as that subset. Unfinished fights are outside the resolved denominator. A difference across these single-unit battles does not establish a ranking for a team collected from W1.
 
 ### Paired imprints and revival timing
 
@@ -428,11 +489,55 @@ The strength query also includes attack speed. Boss weight, enemy base definitio
 
 1. `wave_entry` records spawn calls before decoration. Selected Judgement samples entered at tick 340, other sampled entries at tick 1. Timings use the fixture clock. The progress ledger uses registered spawns, caps at 99 before completion and resets on a fresh wave. The gold collection query returned a nonnegative floored amount once.
 2. In active Endless battles after W30 and strictly beyond 60 in-game seconds, the overtime multiplier is `min(1e9, 1.06^(time-60))` and healing is halved. `overtime_hits` separates a pre-ramp damage meter from rounded HP changes. Overtime is inactive in the tested spin and pause states.
-3. The starting base HP query was 5 plus the supplied upgrade bonus. Novice Shield protected one breach on W1–4 in the enabled fixture. Comeback Lever produced a one-use pending flag on actual base HP loss. A flag does not by itself demonstrate the next live spin.
+3. The starting base HP query was 5 plus the supplied upgrade bonus. Novice Shield protected one breach on W1–4 in the enabled fixture. Comeback Lever produced a one-use pending flag on actual base HP loss. See the generator and fixed-cell controls in section 1 for the next draw. The formation and rarity trials also retain the first tick with depleted HP and the actual callback outcome. Several enemies can breach in that interval and leave final base HP below zero.
 4. In the empty-roster tests a multiple of five led to zero base HP after 158 updates. Other tested breaches cost one HP each after shield accounting. The test stops at the battlefield transition. The current runner substitutes a no-op for the Endless defeat recorder before entering battle.
 
-## 6. Remaining boundaries
+## 6. Following a roster from the first wave
 
-The probes intentionally specify some inputs that a complete run would have to acquire. Progression-dependent unlock state, costs across consecutive waves, conditional target selection and ordering of simultaneous effects still need direct evidence before a full policy is reliable. A single outcome does not settle an effect's probability. A definition without a matching activation stays unresolved.
+### What the sequence measures
+
+[The startup experiment](Lab/98_journey.lua) executes a private restart through its initial economy, core and stone requests. Factory calls and persistence are substituted. [The series](Lab/98_series.lua) uses the recorded starting fields, a fresh private roster and a Stage 1 Endless object. Each sample has a nominal RNG seed, a fixed Endless map seed of 44 and a synthetic research profile with all flags enabled. The starting budget is 550 Gold, 2 Essence, 7 HP and two free core rerolls. Actual unlock progression is outside this design.
+
+The default participant tries to claim completed stones, hire on W1–3, buy from a priority list and attempt up to six ordinary spins. Before each draw it consumes surplus units. It keeps a level-one non-Prism of the requested symbol for the following wave if possible. A held body costs its ordinary field space. The next draw can still be refused. Actors receive stable integer IDs within the sequence so a donor, a summoned Prism, a promoted unit and a deployment can be followed separately. Slot generation, ordered fixed cells, the prepared grid, revealed result and follow-up deliveries have separate records.
+
+Class, awakening, item, core, hiring and aiming decisions are scripted experimental inputs. Choice hit tests return an abstract option on a private panel. The Nudge estimate scores both accessible directions on the visible grid against six equally weighted ordinary incoming symbols. The actual incoming draw has its own modifiers. A pending bonus offer can interrupt the countdown. At capacity a preferred incoming card can replace the lowest priority core. The applied change, currency debit, reroll usage and restored countdown are checked together. The buyer retains stock between visits. Each battle carries HP, income, cores, items and roster into the next preparation.
+
+Read `road_config` for the policy, `road_samples` for a sequence, `road_rates` for aggregate counts and `road_pairs` for comparisons against mixed on the same labels. The W54 endpoint censors surviving paths. A nonterminal loss still contributes to survival. An earlier terminal defeat contributes its observed actions up to defeat. Totals per spin, per opportunity, per starting sequence and per surviving wave have different denominators. Later events are selected towards surviving rosters. The paired labels do not ensure common subsequent random choices.
+
+Two controls sit outside the W1 comparison. `empty` tests the loss path. `control` starts at W39 with three granted LV100 Prisms and a supplied selection to force a core replacement. It exercises the W40 transition without estimating the probability of reaching it. A successful control proves that particular boundary was reached under the stated intervention.
+
+### Turning a reserve into a payout
+
+Use `journey_window` for one planned position per wave and `journey_opportunity` for its aggregate counts. Keep the waves in which spin two was never reached. A hand received at settlement cannot have affected the draw just taken. Recover the inventory before that draw from the next hand's prior inventory or from the final held list if no further hand appeared. The measured sequence is
+
+1. The designated spin starts.
+2. Bloodline Seal is already held.
+3. The unit reserved on the prior wave is consumed at that position.
+4. At least three requested ordinary cells are fixed.
+5. The X2 modifier is applied.
+6. The payouts for the draw deliver at least two guaranteed Prisms of that symbol.
+
+A guaranteed Joker and possession of the full desired set are two overlapping subsets of step 5. Other draws can receive Prisms, including incidental grade rolls, separate stone grants and follow-up payouts. Inspect `journey_stage` and `prism_payout` before attributing a receipt to one line. A reserve and three fixed cells can coincide even when a different earlier transfer armed the effect. Do not infer which transfer was causal from the aggregate count.
+
+### Five slots at level five
+
+The receiver's absorb level and its imprint levels are separate. A donor's own held levels can improve the former, but its signature offers at most one increment to one slot. [The growth ledger](growth.py) records the following for each acquired Prism from arrival to consumption or the last observed preparation.
+
+| Measure | Interpretation |
+|---|---|
+| Supply bound | Count the other bodies present on arrival and each later arrival once by signature. Cap each count at 5 and sum the largest five. Other team members can be included even if needed for survival. |
+| Fed bound | Repeat the calculation using only units directly consumed by this receiver. |
+| Peak | Maximum sum retained after a transfer. A replacement can remove several earlier gains. |
+| First field | First observed battle deployment with five distinct signatures, each at level 5. Completion between battles may be lost before deployment. |
+
+Each retained level reconciles against one transfer, less an uncredited transfer or a displaced level. These bounds use hindsight on the observed arrivals. Sacrificing a teammate can change the next fight and all subsequent draws.
+
+For k Prisms paid together, exclude all k from the donor pool. Follow the group only until the first retirement or the observation limit. For a signature with n copies, split min(n, 5k) into blocks of five and one possible remainder. Sum the largest 5k blocks over all signatures. Each receiver can use at most one block per signature and at most five blocks overall. Group the selected blocks by signature and deal them round-robin. Each group has at most k blocks, so no receiver gets that signature twice. This attains the bound under free assignment. Actual donor timing, prior choices, roster space and survival can make it unattainable in play.
+
+For example, with two recipients and 10, 10, 10, 10 and 7 donors of five signatures, either alone could attain 25. Together they have at most 47 of 50. Use `prism_group`, `prism_material`, `prism_growth` and `prism_deployment` to locate the shortfall. A zero group count means the path never delivered multiple Prisms in one ordinary draw.
+
+## 7. Remaining boundaries
+
+The probes intentionally specify some inputs that a complete run would have to acquire. Actual progression-dependent unlocks, untested simultaneous triggers, later doors on acquired teams and the gap between detached and live field timing remain open. The sequence tests carry costs forward on the sampled paths. They do not enumerate all legal policies. A single outcome does not settle an effect's probability. A definition without a matching activation stays unresolved.
 
 For a suspected synergy use four matched treatments, neither, A, B and both. Record acquisition order, trigger time, remaining resources, base HP, casualties, kills and elapsed game time. Estimate the interaction as `Y(AB) − Y(A) − Y(B) + Y(neither)`. Check the reverse order and combinations with shared cooldowns. A high isolated step rate, a high power score and a high survival rate answer different questions.

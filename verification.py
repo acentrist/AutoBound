@@ -470,7 +470,7 @@ def imprint_combat(c, d, catalog):
             for mode, sample in group.items():
                 prefix = f"{owner}/{key}/{mode}"
                 slots = sequence(sample["imprints"])
-                c.fields("screen", prefix, sample, dict(actor=owner, rank=3, lv=29))
+                c.fields("screen", prefix, sample, dict(actor=owner, rank=3, lv=29, seed=983))
                 c.check("screen", prefix+"/count", len(slots), 0 if key == "none" else 5 if key in extras else 1)
                 c.check("screen", prefix+"/sources", sorted(set(slots)-set(d["imprint_paths"])), [])
                 if key not in extras:

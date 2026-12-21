@@ -2,6 +2,30 @@ local function collectLab()
   local f=assert(io.open(base.."results.jsonl.tmp","wb"))
   local function emit(k,val)
     assert(f:write(json({name=k,data=val}),"\n"))
+    assert(f:flush())
+  end
+  -- Emit one finished sequence at a time. The result is still a single
+  -- JSONL record. The stream stays temporary until all suites finish.
+  local function stream(k,suite)
+    assert(f:write('{"name":',quote(k),',"data":{'))
+    local sep=""
+    local function save(key,value)
+      local ok,chunk=pcall(json,value)
+      if not ok then
+        status("record error "..key.." "..tostring(chunk):sub(1,240))
+        chunk=json({error=tostring(chunk)})
+      end
+      assert(f:write(sep,quote(key),":",chunk))
+      assert(f:flush())
+      sep=","
+    end
+    local ok,err=pcall(suite,save)
+    if not ok then
+      status("suite error "..k.." "..tostring(err):sub(1,240))
+      save("error",tostring(err))
+    end
+    assert(f:write("}}\n"))
+    assert(f:flush())
   end
   local catalog=assert(io.open(base.."tables.tsv","rb"))
   local digest=love.data.hash("sha256",assert(catalog:read("*a")))
@@ -13,8 +37,15 @@ local function collectLab()
   table.sort(keys)
   for _,k in ipairs(keys) do
     status("lab "..k)
-    local ok,reason=pcall(function() emit(k,suites[k]()) end)
-    if not ok then emit(k,{error=tostring(reason)}) end
+    if k=="road" then
+       stream(k,suites[k])
+    else
+       local ok,reason=pcall(function() emit(k,suites[k]()) end)
+       if not ok then
+          status("suite error "..k.." "..tostring(reason):sub(1,240))
+          emit(k,{error=tostring(reason)})
+       end
+    end
   end
   emit("done",{count=#keys})
   assert(f:close())

@@ -1,7 +1,7 @@
 -- AutoBound offline index. Text IDs retain leading zeros and a category.
 -- source_path is relative to the catalog or mechanics snapshot, then a JSON pointer.
 PRAGMA foreign_keys=ON;
-PRAGMA user_version=8;
+PRAGMA user_version=9;
 
 CREATE TABLE metadata (
     key TEXT PRIMARY KEY,
@@ -271,6 +271,28 @@ CREATE TABLE form_screen (
     damage REAL, skill_damage REAL, hp REAL, healing REAL, shield REAL,
     deaths INTEGER, peak_allies INTEGER, cast_ticks TEXT, damage_events TEXT
 );
+CREATE TABLE skill_runtime (
+    skill TEXT, code TEXT, mode TEXT CHECK(mode IN ('single','group')), ticks INTEGER, stop_reason TEXT,
+    kind TEXT, cooldown REAL, duration REAL, max_targets INTEGER, release_frame INTEGER, range REAL,
+    damage_multiplier TEXT, entries INTEGER, cooldown_drops INTEGER, first_meter_tick INTEGER,
+    skill_damage REAL, healing REAL, peak_allies INTEGER, entry_ticks TEXT, cooldown_ticks TEXT, source_path TEXT,
+    PRIMARY KEY(skill,code,mode),
+    FOREIGN KEY(code,skill) REFERENCES form_skill,
+    CHECK(json_array_length(entry_ticks)=entries AND json_array_length(cooldown_ticks)=cooldown_drops)
+);
+CREATE TABLE skill_condition (
+    skill TEXT PRIMARY KEY REFERENCES skill, mode TEXT, ticks INTEGER, peak_allies INTEGER,
+    skill_damage REAL, healing REAL, hp_gains INTEGER, cooldown_gains INTEGER, calls TEXT, source_path TEXT
+);
+CREATE VIEW skill_evidence AS
+    SELECT r.skill, s.name, s.activation, r.code, r.kind, r.cooldown, r.duration,
+           r.entries, r.cooldown_drops, r.skill_damage, r.healing, r.first_meter_tick,
+           g.ticks AS group_ticks, c.mode AS condition, c.skill_damage AS condition_damage,
+           c.healing AS condition_healing, c.peak_allies, c.hp_gains, c.cooldown_gains, r.source_path
+    FROM skill_runtime r JOIN skill s ON r.skill=s.id
+    LEFT JOIN skill_runtime g ON g.skill=r.skill AND g.code=r.code AND g.mode='group'
+    LEFT JOIN skill_condition c ON c.skill=r.skill
+    WHERE r.mode='single';
 CREATE TABLE imprint_screen (
     owner TEXT REFERENCES form(owner), treatment TEXT, mode TEXT,
     ticks INTEGER, full_window INTEGER, damage REAL, skill_damage REAL,
@@ -692,3 +714,234 @@ CREATE TABLE door_fate (
 CREATE TABLE local_score (
     wave INTEGER REFERENCES wave, progress REAL, value REAL, medal TEXT, PRIMARY KEY(wave,progress)
 );
+
+-- Controlled inputs have no acquisition costs. The three kinds of run are
+-- explicitly separated in journey_run and in all aggregate views.
+CREATE TABLE inherit_test (
+    family TEXT, case_id TEXT, position INTEGER, signature TEXT REFERENCES imprint,
+    donor_level INTEGER, held_json TEXT NOT NULL CHECK(json_valid(held_json)),
+    from_donor INTEGER, from_held INTEGER, net_gain INTEGER, source_path TEXT UNIQUE,
+    PRIMARY KEY(family,case_id,position)
+);
+CREATE TABLE donor_carry (
+    scenario TEXT PRIMARY KEY, grid TEXT, paid INTEGER, bodies INTEGER, forced_step INTEGER,
+    forced_prism INTEGER, entry_slots INTEGER, actors INTEGER, blocked_next INTEGER,
+    donor INTEGER, joker INTEGER, next_price INTEGER, fixed_json TEXT, source_path TEXT UNIQUE
+);
+CREATE TABLE shop_refresh (
+    profile TEXT, handler TEXT, sample INTEGER, stored_wave INTEGER, prior_cycle INTEGER,
+    pending INTEGER, active INTEGER, shown INTEGER, new_cycle INTEGER, refresh INTEGER,
+    wave_argument INTEGER, cost INTEGER, source_path TEXT UNIQUE,
+    PRIMARY KEY(profile,handler,sample)
+);
+CREATE TABLE bounty_receipt (
+    sample INTEGER PRIMARY KEY, wave_spawn INTEGER, flag TEXT, hp REAL, meter INTEGER,
+    recipient INTEGER, amount INTEGER, credited INTEGER, counted INTEGER, source_path TEXT UNIQUE
+);
+CREATE TABLE bounty_hit (
+    sample INTEGER PRIMARY KEY, attacker TEXT, relation TEXT, effect TEXT, context_json TEXT,
+    owner INTEGER, scorer INTEGER, bounty INTEGER, kill_credit INTEGER, paid INTEGER, source_path TEXT UNIQUE
+);
+CREATE TABLE journey_policy (
+    policy TEXT PRIMARY KEY, fixture TEXT, profile TEXT, machine TEXT, target TEXT,
+    map INTEGER, config_json TEXT NOT NULL CHECK(json_valid(config_json)),
+    sample_size INTEGER, mean_survived REAL, median_survived REAL, stopped INTEGER,
+    source_path TEXT UNIQUE
+);
+CREATE TABLE journey_target (
+    policy TEXT REFERENCES journey_policy, priority INTEGER, core TEXT REFERENCES core, boosted INTEGER,
+    PRIMARY KEY(policy,priority), UNIQUE(policy,core)
+);
+CREATE TABLE journey_run (
+    run TEXT PRIMARY KEY, policy TEXT NOT NULL REFERENCES journey_policy, seed INTEGER, fixture TEXT,
+    first_wave INTEGER, last_wave INTEGER, horizon INTEGER, terminal INTEGER, waves INTEGER,
+    survived INTEGER, wins INTEGER, doors INTEGER, gold INTEGER, essence INTEGER, hp INTEGER,
+    paid_gold INTEGER, draws INTEGER, jackpots INTEGER, guaranteed INTEGER, new_prism INTEGER,
+    first_prism INTEGER, first_guarantee INTEGER, first_maxed INTEGER,
+    max_prism INTEGER, max_level INTEGER, best_set INTEGER, source_path TEXT UNIQUE,
+    UNIQUE(policy,seed), CHECK(terminal IN (0,1)), CHECK(survived=waves-terminal),
+    CHECK(fixture IN ('from_start','granted','empty')), CHECK(terminal=1 OR last_wave=horizon)
+);
+CREATE TABLE journey_wave (
+    run TEXT REFERENCES journey_run, wave INTEGER REFERENCES wave, victory INTEGER, terminal INTEGER,
+    hp INTEGER, hp_left INTEGER, duration REAL, deaths INTEGER,
+    gold INTEGER, entry_gold INTEGER, interest INTEGER, battle_income INTEGER, gold_left INTEGER,
+    essence INTEGER, essence_left INTEGER, shop_cost INTEGER, draws INTEGER, paid INTEGER, refused INTEGER,
+    jackpots INTEGER, guaranteed INTEGER, new_prism INTEGER, stone_prism INTEGER, bodies INTEGER, slots INTEGER,
+    prism INTEGER, maxed INTEGER, level INTEGER, reserved INTEGER, redeemed INTEGER, door TEXT,
+    hands INTEGER, replacements INTEGER, rerolls INTEGER, held_json TEXT, equipment_json TEXT, source_path TEXT UNIQUE,
+    PRIMARY KEY(run,wave)
+);
+CREATE TABLE journey_draw (
+    run TEXT, wave INTEGER, position INTEGER, allowed INTEGER, paid INTEGER, charge INTEGER, doubled INTEGER,
+    slots INTEGER, pending INTEGER, fixed_json TEXT, guaranteed_joker INTEGER, assist TEXT,
+    grid_before TEXT, grid_after TEXT, jackpots INTEGER, joined INTEGER, prism INTEGER, guaranteed INTEGER,
+    source_path TEXT UNIQUE, PRIMARY KEY(run,wave,position),
+    FOREIGN KEY(run,wave) REFERENCES journey_wave
+);
+CREATE TABLE journey_choice (
+    run TEXT, wave INTEGER, selection INTEGER, origin TEXT, deals_json TEXT,
+    initial_essence INTEGER, rerolls INTEGER, cost INTEGER, grant_id TEXT REFERENCES core,
+    replaced TEXT REFERENCES core, next_countdown INTEGER, held_json TEXT, source_path TEXT UNIQUE,
+    PRIMARY KEY(run,selection), FOREIGN KEY(run,wave) REFERENCES journey_wave
+);
+CREATE TABLE journey_body (
+    run TEXT, wave INTEGER, actor INTEGER, pos INTEGER, symbol TEXT, grade TEXT, rank INTEGER,
+    level INTEGER, owner TEXT REFERENCES form(owner), awakened INTEGER, traits_json TEXT, imprints_json TEXT,
+    chosen_json TEXT, maxed INTEGER, battle_json TEXT, source_path TEXT UNIQUE,
+    PRIMARY KEY(run,wave,actor), FOREIGN KEY(run,wave) REFERENCES journey_wave
+);
+CREATE TABLE journey_transfer (
+    run TEXT, wave INTEGER, step INTEGER, phase TEXT, receiver INTEGER, donor INTEGER, symbol TEXT,
+    grade TEXT, donor_level INTEGER, signature TEXT REFERENCES imprint,
+    action TEXT, request TEXT, from_held INTEGER, converted INTEGER, net_gain INTEGER, gold INTEGER,
+    essence INTEGER, source_path TEXT UNIQUE, PRIMARY KEY(run,wave,step), UNIQUE(run,donor),
+    FOREIGN KEY(run,wave) REFERENCES journey_wave
+);
+CREATE TABLE journey_source (
+    run TEXT, wave INTEGER, actor INTEGER, origin TEXT, symbol TEXT, grade TEXT,
+    rank INTEGER, level INTEGER, traits_json TEXT, source_path TEXT UNIQUE,
+    PRIMARY KEY(run,actor), FOREIGN KEY(run,wave) REFERENCES journey_wave
+);
+CREATE INDEX journey_wave_depth ON journey_wave(wave,terminal);
+CREATE INDEX journey_member ON journey_body(run,actor,wave);
+CREATE INDEX journey_inheritance ON journey_transfer(signature,grade);
+CREATE INDEX journey_found ON journey_source(origin,grade);
+CREATE VIEW journey_summary AS
+    SELECT policy, count(*) AS runs, sum(terminal) AS lost, avg(survived) AS mean_survived,
+           sum(survived>=30) AS through_30, sum(survived>=40) AS through_40,
+           sum(survived>=54) AS through_54, count(first_prism) AS with_prism,
+           count(first_guarantee) AS with_guarantee, count(first_maxed) AS with_maxed,
+           sum(guaranteed) AS guarantees, sum(new_prism) AS prism_total,
+           sum(jackpots) AS jackpots, sum(draws) AS draws, sum(paid_gold) AS paid_gold
+    FROM journey_run WHERE fixture='from_start' GROUP BY policy;
+
+-- The pre-overlay board and the actual payout have separate columns.
+CREATE TABLE comeback_draw (
+    profile TEXT, wave INTEGER REFERENCES wave, scenario TEXT, pending INTEGER, seed INTEGER,
+    allowed INTEGER, paid INTEGER, retained INTEGER, generated TEXT, rule_cells TEXT,
+    initial_lines INTEGER, prepared TEXT, revealed TEXT, final_lines INTEGER, joined INTEGER,
+    source_path TEXT UNIQUE, PRIMARY KEY(profile,wave,scenario,pending,seed)
+);
+CREATE VIEW comeback_summary AS
+    SELECT scenario,pending,count(*) AS attempts,sum(allowed) AS accepted,
+           sum(retained) AS still_pending,sum(initial_lines>0) AS initial_wins,
+           sum(final_lines>0) AS final_wins,sum(initial_lines>0 AND final_lines=0) AS erased,
+           sum(joined) AS members
+    FROM comeback_draw WHERE profile='full' AND wave=41 GROUP BY scenario,pending;
+CREATE TABLE reveal_credit (
+    profile TEXT, free INTEGER, mirror INTEGER, code TEXT, turn INTEGER, lines INTEGER,
+    jackpot INTEGER, at_reveal INTEGER, at_delivery INTEGER, source_path TEXT UNIQUE,
+    PRIMARY KEY(profile,free,mirror,code,turn)
+);
+
+-- One board per accepted draw, plus its ordered payout phases.
+CREATE TABLE journey_board (
+    run TEXT, wave INTEGER, position INTEGER, generated TEXT, forced_cells_json TEXT, overlaid TEXT,
+    pending TEXT, visible TEXT, preparation_edit TEXT, reveal_edit TEXT,
+    generated_lines INTEGER, overlay_lines INTEGER, pending_lines INTEGER, initial_lines INTEGER,
+    delayed_echo INTEGER, initial_credit INTEGER, source_path TEXT UNIQUE,
+    PRIMARY KEY(run,wave,position), FOREIGN KEY(run,wave,position) REFERENCES journey_draw
+);
+CREATE TABLE journey_stage (
+    run TEXT, wave INTEGER, position INTEGER, seq INTEGER, phase TEXT, board TEXT, deliveries INTEGER,
+    jackpot INTEGER, credit INTEGER, units INTEGER, prism INTEGER, guaranteed INTEGER, source_path TEXT UNIQUE,
+    PRIMARY KEY(run,wave,position,seq), FOREIGN KEY(run,wave,position) REFERENCES journey_board
+);
+CREATE INDEX journey_payout ON journey_stage(jackpot,guaranteed);
+CREATE TABLE echo_test (
+    column_id INTEGER, ownership TEXT, first_free INTEGER, ending TEXT, grid TEXT, second TEXT,
+    assisted INTEGER, visible TEXT, on_first INTEGER, on_next INTEGER, on_reveal INTEGER,
+    on_entry INTEGER, source_path TEXT UNIQUE, PRIMARY KEY(column_id,ownership,first_free,ending,grid,second)
+);
+
+-- Paired rarity controls. Each case uses a granted final class and real donor transfers.
+CREATE TABLE grade_plan (
+    plan TEXT PRIMARY KEY, branch TEXT, arm TEXT, owner TEXT REFERENCES form(owner),
+    form TEXT REFERENCES form(code), level INTEGER, grade TEXT, contacts INTEGER, bodies INTEGER,
+    hp INTEGER, atk REAL, fifth TEXT REFERENCES imprint, copies INTEGER, slot_ids_json TEXT,
+    slot_levels_json TEXT, source_path TEXT UNIQUE
+);
+CREATE TABLE grade_donor (
+    plan TEXT REFERENCES grade_plan, signature TEXT REFERENCES imprint, bodies INTEGER,
+    PRIMARY KEY(plan,signature)
+);
+CREATE TABLE grade_battle (
+    plan TEXT, wave INTEGER REFERENCES wave, seed INTEGER, result TEXT, elapsed REAL, leaked INTEGER,
+    base INTEGER, first_depletion INTEGER, ticks INTEGER, kills INTEGER, damage REAL, fallen INTEGER,
+    alive INTEGER, choices_json TEXT, observed_enemies INTEGER, same_spawns INTEGER,
+    relative_win INTEGER, source_path TEXT UNIQUE,
+    PRIMARY KEY(plan,wave,seed), FOREIGN KEY(plan) REFERENCES grade_plan
+);
+CREATE INDEX grade_owner ON grade_plan(owner,arm,level);
+CREATE INDEX grade_frame ON grade_battle(wave,result);
+CREATE VIEW grade_summary AS
+    SELECT p.branch, p.owner,p.arm,p.level,b.wave,p.contacts,p.bodies,p.fifth,p.copies,
+           count(*) AS tests,sum(result='victory') AS wins,sum(result='limit') AS censored,
+           sum(result='base_lost') AS lost_bases,avg(b.base) AS mean_base,
+           sum(same_spawns) AS matched,
+           sum(relative_win>0) AS better,sum(relative_win<0) AS worse
+    FROM grade_battle b JOIN grade_plan p USING(plan)
+    GROUP BY p.plan,b.wave;
+
+-- Hindsight donor budgets on one fixed recorded path. The same donor
+-- can occur in two recipients' supply, but can only be fed to one.
+CREATE TABLE prism_growth (
+    run TEXT, actor INTEGER, received INTEGER, origin TEXT, symbol TEXT, retired INTEGER,
+    deployments INTEGER, transfers INTEGER, excess INTEGER, displaced INTEGER,
+    supply_bound INTEGER, fed_bound INTEGER, peak INTEGER, ending INTEGER, best_capped INTEGER,
+    first_supply INTEGER, first_fed INTEGER, first_complete INTEGER, first_field INTEGER,
+    outcome TEXT, source_path TEXT UNIQUE, PRIMARY KEY(run,actor),
+    CHECK(0<=ending AND ending<=peak AND peak<=fed_bound AND fed_bound<=supply_bound AND supply_bound<=25),
+    CHECK(ending=transfers-excess-displaced), FOREIGN KEY(run,actor) REFERENCES journey_source
+);
+CREATE TABLE prism_material (
+    run TEXT, actor INTEGER, signature TEXT REFERENCES imprint, available INTEGER, transferred INTEGER,
+    CHECK(available>=transferred AND transferred>=0), PRIMARY KEY(run,actor,signature),
+    FOREIGN KEY(run,actor) REFERENCES prism_growth
+);
+CREATE TABLE prism_deployment (
+    run TEXT, actor INTEGER, wave INTEGER, level INTEGER, total INTEGER, capped INTEGER,
+    fed_bound INTEGER, supply_bound INTEGER, PRIMARY KEY(run,actor,wave),
+    FOREIGN KEY(run,actor) REFERENCES prism_growth, FOREIGN KEY(run,wave,actor) REFERENCES journey_body
+);
+
+-- A spin can grant several Prisms, sometimes across different reward stages.
+CREATE TABLE prism_payout (
+    run TEXT, actor INTEGER, wave INTEGER, position INTEGER, phase TEXT, board TEXT,
+    jackpot INTEGER, doubled INTEGER, guaranteed INTEGER, source_path TEXT UNIQUE,
+    PRIMARY KEY(run,actor), FOREIGN KEY(run,actor) REFERENCES prism_growth,
+    FOREIGN KEY(run,wave,position) REFERENCES journey_draw, CHECK(guaranteed<=jackpot)
+);
+CREATE TABLE prism_group (
+    run TEXT, wave INTEGER, position INTEGER, size INTEGER, guaranteed INTEGER, actors TEXT,
+    retire_wave INTEGER, fields INTEGER, shared_bound INTEGER, best_field INTEGER,
+    supply_wave INTEGER, completed_wave INTEGER, source_path TEXT UNIQUE,
+    PRIMARY KEY(run,wave,position), FOREIGN KEY(run,wave,position) REFERENCES journey_draw,
+    CHECK(size>=2 AND json_array_length(actors)=size AND guaranteed<=size),
+    CHECK(0<=best_field AND best_field<=shared_bound AND shared_bound<=25*size)
+);
+
+-- A designated position exists even if the run could not pay for that spin.
+CREATE TABLE journey_window (
+    run TEXT, wave INTEGER, position INTEGER, symbol TEXT, status TEXT, held_json TEXT,
+    desired INTEGER, reserved INTEGER, consumed INTEGER, carried INTEGER, seal INTEGER,
+    bet_owned INTEGER, fixed INTEGER, doubled INTEGER, ready INTEGER, paid INTEGER, jokers INTEGER,
+    joker_chance REAL, banned TEXT, assisted INTEGER, awarded INTEGER, guaranteed INTEGER,
+    targeted INTEGER, incidental INTEGER, source_path TEXT UNIQUE,
+    PRIMARY KEY(run,wave), FOREIGN KEY(run,wave) REFERENCES journey_wave,
+    CHECK(status IN ('accepted','refused','not_reached')), CHECK(ready<=fixed AND ready<=carried AND ready<=seal),
+    CHECK(targeted<=guaranteed AND incidental>=0), CHECK(carried=0 OR consumed=reserved)
+);
+CREATE VIEW journey_opportunity AS
+    SELECT r.policy, count(*) AS waves, sum(w.status='accepted') AS accepted,
+           sum(w.status='refused') AS refused, sum(w.status='not_reached') AS not_reached,
+           sum(w.seal AND w.status='accepted') AS seal, sum(w.fixed) AS fixed, sum(w.carried) AS consumed,
+           sum(w.ready) AS ready, sum(w.ready AND w.doubled) AS bet,
+           sum(w.ready AND w.doubled AND w.desired=8) AS bet_set,
+           sum(w.ready AND w.doubled AND w.jokers>=1) AS note,
+           sum(w.ready AND w.doubled AND w.targeted>=2) AS pairs, sum(w.targeted>=2) AS all_pairs,
+           sum(w.guaranteed) AS guaranteed, sum(w.targeted) AS targeted,
+           sum(w.incidental) AS incidental, sum(w.paid) AS gold
+    FROM journey_window w JOIN journey_run r USING(run)
+    GROUP BY r.policy;

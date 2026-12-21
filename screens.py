@@ -79,7 +79,13 @@ def validate_awakenings(c, d, catalog):
 def summarize_loadouts(d):
     """The difference is against a separate battle with the same initial settings."""
     controls = {k: {mode: summarize(x) for mode, x in rows.items()} for k, rows in d["combat_controls"].items()}
-    report = {"baseline": controls}
+    report = {"baseline": controls, "repeats": {}}
+    for owner, cases in d["equipment_repeats"].items():
+        pairs = report["repeats"][owner] = {}
+        for mode, records in cases.items():
+            baseline = controls[owner][mode]
+            pairs[mode] = {arm: [k for k, v in summarize(sample).items() if baseline[k] != v]
+                           for arm, sample in records.items()}
     for kind in ["item", "trait"]:
         results = {}
         report[kind] = results
@@ -97,7 +103,10 @@ def summarize_loadouts(d):
                     base = controls[owner][mode]
                     s = summarize(row)
                     changes = {k: round(x-base[k], 8) for k, x in s.items() if k != "effects" and x != base[k]}
-                    result = dict(delta=changes, effects=s["effects"], ticks=s["ticks"])
+                    result = dict(delta=changes, effects=s["effects"], ticks=s["ticks"],
+                                  seed=row["seed"], draws=row["randomCalls"],
+                                  draw_difference=row["randomCalls"]-d["combat_controls"][owner][mode]["randomCalls"],
+                                  repeat_changes=report["repeats"][owner][mode]["repeatSeed"])
                     if kind == "item":
                         result["requests"] = sum(row["requests"].values())
                         if len(row["stock"]) > 1:
@@ -109,11 +118,22 @@ def summarize_loadouts(d):
 
 
 def validate_loadouts(c, d, catalog):
+    repeats = d["equipment_repeats"]
+    owners = ["W09", "A10", "M09", "S10", "H09", "D09"]
+    c.check("control", "owners", sorted(d["combat_controls"]), sorted(owners))
+    c.check("control", "repeats", sorted(repeats), sorted(owners))
     for owner, cases in d["combat_controls"].items():
+        c.check("control", owner+"/modes", sorted(cases), ["crowd", "death", "pressure", "single"])
+        c.check("control", owner+"/repeats", sorted(repeats[owner]), sorted(cases))
         for kind, sample in cases.items():
             key = owner+"/"+kind
-            c.fields("control", key, sample, dict(actor=owner, rank=3))
+            c.fields("control", key, sample, dict(actor=owner, rank=3, seed=993))
             arena_check(c, key, sample, kind)
+            for arm, seed in (("repeatSeed", 993), ("otherSeed", 997)):
+                repeat = repeats[owner][kind][arm]
+                c.fields("control", key+"/"+arm, repeat, dict(actor=owner, rank=3, seed=seed))
+                c.check("control", key+"/"+arm+"/calls", repeat["randomCalls"] > 0, True)
+                arena_check(c, key+"/"+arm, repeat, kind)
 
     for name, entries in (("item", catalog["items_stage1"]), ("trait", catalog["traits"])):
         samples = d[name+"_combat"]
@@ -132,10 +152,76 @@ def validate_loadouts(c, d, catalog):
                 for identity, sample in cases.items():
                     owner, mode = identity.split("/")
                     key = tag+"/"+identity
-                    c.fields("equipment", key, sample, dict(actor=owner, rank=3))
+                    c.fields("equipment", key, sample, dict(actor=owner, rank=3, seed=993))
                     arena_check(c, key, sample, mode)
                     if name == "item":
                         c.fields("equipment", key+"/item", sample["stock"][0], dict(id=id_, lv=i))
                         c.check("equipment", key+"/options", list(sample["options"]), [])
                     else:
                         c.check("equipment", key+"/option", [x["id"] for x in sample["options"]], [id_])
+
+
+def skill_observations(data, catalog):
+    """Separate owner mapping and active-state transitions from the unit's meters."""
+    table = {key: dict(owners=[], primary=[], encounters=[]) for key in catalog["skills"]}
+    for form, entry in sorted(data["forms"].items()):
+        for key in entry["skills"]:
+            table[key]["owners"].append(form)
+        t = data["combat_samples"][form]
+        if not t.get("primary"):
+            continue
+        key = t["primary"]
+        report = table[key]
+        report["primary"].append(form)
+        for mode, sample in (("single", t), ("group", t.get("group"))):
+            if not sample:
+                continue
+            casts = sample["casts"]
+            transitions = [v["tick"] for v in casts if v["entered"]]
+            drops = [v["tick"] for v in casts if v["cooldownDrop"]]
+            hits = [v["tick"] for v in sample["damageEvents"] if v.get("skill", 0) > 0]
+            x = dict(code=form, mode=mode, ticks=sample["ticks"], stop=sample["stop"],
+                     entered=transitions, cooldown_drops=drops, first_meter_tick=min(hits, default=None),
+                     skill=sample["finish"].get("_battleSkillDamageDealt", 0),
+                     heal=sample["finish"].get("_battleHealed", 0),
+                     peak_allies=sample["peakAllies"], runtime=sample["skill"])
+            report["encounters"].append(x)
+    for key, x in table.items():
+        if key in data["conditional_samples"]:
+            r = data["conditional_samples"][key]
+            x["conditional"] = dict(mode=r["mode"], ticks=r["ticks"], peaks=r["peakAllies"],
+                                    skill=r["finish"]["_battleSkillDamageDealt"], heal=r["finish"]["_battleHealed"],
+                                    rising_hp_events=sum(t["hp"] > t["prior"] for t in r["rises"]),
+                                    cooldown_gains=len(r["credits"]),
+                                    calls=r["counts"])
+    return table
+
+
+def validate_skills(c, data, catalog):
+    """Cross-check the runtime constructed by every primary form against its catalog."""
+    c.check("skill", "coverage", sorted(data["skill_observations"]), sorted(catalog["skills"]))
+    c.check("skill", "conditions", sorted(set(data["conditional_samples"])-set(catalog["skills"])), [])
+    for key, row in data["skill_observations"].items():
+        c.check("skill", key+"/primary", bool(row["primary"]) and set(row["primary"]) <= set(row["owners"]), True)
+        expected = catalog["skills"][key]["runtime"]
+        # A numeric top-level value is the default when runtime.duration is absent.
+        # The symbolic "shield_animation" value in this build produces zero.
+        duration = expected.get("duration", catalog["skills"][key].get("duration"))
+        attrs = dict(_skillDataId=key, kind=expected["kind"], cd=expected["cooldown"],
+                     dur=duration if isinstance(duration, (int, float)) else 0)
+        c.check("skill", key+"/owners", {v["code"] for v in row["encounters"] if v["mode"] == "single"}
+                == set(row["primary"]), True)
+        attrs.update({k: expected.get(k) for k in ("maxTargets", "releaseFrame", "range", "dmgMul")})
+        for test in row["encounters"]:
+            name = "/".join([key, test["code"], test["mode"]])
+            c.fields("skill_runtime", name, test["runtime"], attrs)
+            c.check("skill_runtime", name+"/reference", test["code"] in row["primary"], True)
+            for event in ("entered", "cooldown_drops"):
+                times = test[event]
+                c.check("skill_runtime", name+"/"+event, times == sorted(set(times)) and
+                        all(1 <= tick <= test["ticks"] for tick in times), True)
+            c.check("skill_runtime", name+"/damage", test["skill"] >= 0 and test["heal"] >= 0, True)
+            if test["first_meter_tick"] is not None:
+                c.check("skill_runtime", name+"/first", 1 <= test["first_meter_tick"] <= test["ticks"], True)
+        if "conditional" in row:
+            c.check("skill", key+"/conditional", data["conditional_samples"][key]["id"], key)

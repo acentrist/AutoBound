@@ -1,19 +1,37 @@
 -- Play the installed reward update on a fresh environment. All display,
 -- account, storage, UI and audio dependencies are inert substitutes.
 do
-payoutDriver=function(env,s,b,ui,stone)
+payoutDriver=function(env,s,b,ui,stone,profile)
   local main=dependencyOf(love.update,"spawnWinningLineUnits jackpotPrismStep winSeq")
   local unit=dependencyOf(env.spawnWinningLineUnits,"battlefield spawn specialJackpot5th")
   assert(getfenv(unit)==env,"Unstaged summon dependency")
   local up=module("ui.upgrade")
+  -- The ordinary start callback reads the same internal warning flag
+  -- that the frame update sets after counting occupied roster slots.
+  -- withSession restores this transient table between independent cases.
+  local blink
+  if profile then
+    local start=dependencyOf(s.onSpinEnd,"startSpin prepareSpin paidSpinsInWave")
+    for i=1,debug.getinfo(start,"u").nups do
+      local _,v=debug.getupvalue(start,i)
+      if type(v)=="table"and v.speedHz and v.minAlpha and v.maxAlpha then
+        assert(not blink,"Ambiguous slot warning")
+        blink=v
+      end
+    end
+    assert(blink,"Missing slot warning")
+    ui.slotBlink=copy(assert(_G.ui.slotBlink))
+  end
+  local linked=false
   local function replace(v,has)
+    if blink and v==blink then linked=true;return blink end
     if has then
       if v==unit then return v end
       if has("battlefield wave")and debug.getinfo(v,"u").nups==0 then return privateHandler(v,env,replace)end
       return never
     end
     if v==Q then return Q end
-    if v==up then return {getMaxUnitBonus=zeroCost}end
+    if v==up then return profile or {getMaxUnitBonus=zeroCost}end
     if v==C then return copy(C)end
     if type(v)=="table"then
       local t={active=false,t=0,alpha=0,dur=.3,fadeIn=.3,state="done",ampPx=0,pulseT=0}
@@ -29,6 +47,7 @@ payoutDriver=function(env,s,b,ui,stone)
     if type(v)=="boolean"then return false end
   end
   local update=privateHandler(main,env,replace)
+  assert(not profile or linked,"Detached update lost its roster warning")
   local blank=setmetatable({},{__index=function()return never end})
   local allowed={["src.game.cores"]=K,["src.game.item"]=I,["src.game.quest"]=Q,
     ["src.game.machines"]=M,["src.game.luck"]=L,["src.game.stone"]=stone or T,["src.game.endless"]=E,["src.data.constants"]=C,
@@ -68,7 +87,7 @@ payoutDriver=function(env,s,b,ui,stone)
   ui.phase="spin";ui.mode="spin";ui.screen="game";ui.update=nothing;ui.virtual=env.virtual
   ui.coreBackground={};ui.scrollIntroAnim=idle();ui.loadedAssets={}
   ui.prepareClassSelectionModalAssets=nothing;ui.addCoinPopup=nothing
-  ui.getOwnedUnitCount=function()return #b.rosterSymbols end
+  ui.getOwnedUnitCount=function()return profile and b:getOwnedUnitCount()or #b.rosterSymbols end
   ui._itemPanelCooldown=0;ui._itemPanelClickPop={};ui._itemPanelShapeRipple={};ui._itemPanelRipple={}
   ui.countupAnim=env.countupAnim;ui.menuSettingsOverlayState=env.menuSettingsOverlayState
   local current
@@ -124,7 +143,7 @@ payoutDriver=function(env,s,b,ui,stone)
     current.guaranteed=nil
     return current
   end
-  return drain,update
+  return drain,update,blink
 end
 local function paidExample(reset,env,start,nudge,args)
  local s,b,ui=reset(args.ids or {"07"},200)

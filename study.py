@@ -237,5 +237,7 @@ def imprint_observations(data):
                 group[mode] = dict(absolute=observed, delta={k: v-base[k] for k, v in observed.items()},
                                    alive=observed["actor_hp"] > 0, revived=row["revived"],
                                    full_window=row["ticks"] == control["ticks"] == 480,
-                                   imprints=list(row["imprints"]), effects=row["effects"])
+                                   imprints=list(row["imprints"]), effects=row["effects"],
+                                   seed=row["seed"], draws=row["randomCalls"],
+                                   draw_difference=row["randomCalls"]-control["randomCalls"])
     return results

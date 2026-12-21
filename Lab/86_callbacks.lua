@@ -63,7 +63,7 @@ local function withSession(machine,task)
      for k,v in pairs(old)do t[k]=v end
    end
  end
- local function reset(set,ids,gold,w)
+ local function reset(set,ids,gold,w,initialGrid)
    restoreLocalState()
    for k in pairs(env)do env[k]=nil end
    Q.bind(nil,nil);Q.importState({});L.hidden.reset();L.pity.importState({})
@@ -72,7 +72,7 @@ local function withSession(machine,task)
    ui.slot=copy(C.slot);ui.slot.cols=3;ui.slot.rows=3;ui.slot.columns=3
    local s=S.new(ui)
    s.ui=ui;s:initGrid()
-   s.grid=board("WASMDHAWM")
+   if not initialGrid then s.grid=board("WASMDHAWM")end
    b.wave.id=(w or 41)-1
    b.endless.wave=w or 41
    Q.bind(ui,b)
@@ -120,7 +120,7 @@ local function withSession(machine,task)
        getMercContractExtraUses=zero,getNudgeEnabled=function()return true end})do
      getters[k]=assert(up[k]);up[k]=f
    end
-   return task(function(ids,gold,w)return reset(set,ids,gold,w)end,env,start,price,nudge,flags)
+   return task(function(ids,gold,w,initialGrid)return reset(set,ids,gold,w,initialGrid)end,env,start,price,nudge,flags)
  end
  local ok,result=pcall(function()
    return withLuck(function()return withQuests(function()return inMachine(machine,run)end)end)

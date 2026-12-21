@@ -258,3 +258,112 @@ JOIN entity e ON e.kind='trait' AND e.id=c.trait
 LEFT JOIN trait_sample s ON s.profile=c.profile AND s.trait=c.trait AND s.owner=c.owner
 WHERE c.profile='full' AND f.grade='prism' AND c.trait IN ('22','32')
 ORDER BY f.owner,c.trait;
+
+-- Each sequence starts once with synthetic full research and map 44.
+-- A terminal loss on W40 is not survival through W40. Never count the
+-- granted W39 or empty team controls as a strategy trial.
+SELECT * FROM journey_summary ORDER BY policy;
+
+-- A seed points to one sequence and may give different draws across launches.
+SELECT wave, hp, hp_left, gold, entry_gold, interest, battle_income, gold_left,
+       essence, shop_cost, essence_left, draws, paid, refused, slots, bodies,
+       reserved, redeemed, new_prism, prism, level, door
+FROM journey_wave WHERE run='mixed/137' ORDER BY wave;
+
+-- Watch one body from its grant through combat and a possible transfer.
+SELECT s.run,s.actor,s.origin,s.grade,s.wave AS received,
+       count(b.wave) AS battles,max(b.level) AS peak_level,max(b.maxed) AS fully_imprinted,
+       t.wave AS given_up,t.receiver,t.from_held,t.converted,t.net_gain
+FROM journey_source s
+LEFT JOIN journey_body b USING(run,actor)
+LEFT JOIN journey_transfer t ON t.run=s.run AND t.donor=s.actor
+WHERE s.run='mixed/137' GROUP BY s.run,s.actor ORDER BY s.actor;
+
+-- Distinguish an occupied-slot warning, a price refusal and a paid blank.
+SELECT w.wave,d.position,d.slots,d.allowed,d.charge,d.assist,d.grid_before,
+       d.grid_after,d.fixed_json,d.joined,d.guaranteed
+FROM journey_wave w JOIN journey_draw d USING(run,wave)
+WHERE w.run='mixed/137' AND (d.allowed=0 OR d.joined=0 OR d.guaranteed>0)
+ORDER BY w.wave,d.position;
+
+-- How much of the planned eight was reachable before a terminal loss?
+SELECT policy,best_set,count(*) AS sequences,round(avg(survived),2) AS survived
+FROM journey_run WHERE fixture='from_start' GROUP BY policy,best_set ORDER BY policy,best_set;
+
+-- The guaranteed W39 hand is supplied, the W40 door uses the native grant.
+SELECT wave,selection,origin,initial_essence,cost,grant_id,replaced,next_countdown,held_json
+FROM journey_choice WHERE run='control/611' ORDER BY selection;
+SELECT scenario,grid,paid,bodies,forced_prism,entry_slots,actors,blocked_next,fixed_json
+FROM donor_carry ORDER BY scenario;
+
+-- Inheriting the value of a held imprint does not copy it to the recipient.
+SELECT case_id,position AS held_level,signature AS received,from_donor,from_held,net_gain
+FROM inherit_test WHERE family='chains' AND case_id IN ('brace','shrink','earthquake','majesty')
+ORDER BY case_id,position;
+
+SELECT profile,handler,stored_wave,prior_cycle,new_cycle,pending,refresh,wave_argument,cost
+FROM shop_refresh WHERE stored_wave IN (0,2,3,4) AND pending=1 ORDER BY profile,handler,sample;
+SELECT flag,wave_spawn,count(*) AS cases,sum(credited) AS meter_kills,sum(amount) AS coins
+FROM bounty_receipt WHERE hp<=0 GROUP BY flag,wave_spawn ORDER BY flag,wave_spawn;
+
+-- The Comeback Lever wins at generation. Three fixed cells can erase the win.
+SELECT * FROM comeback_summary ORDER BY pending,scenario;
+SELECT generated,rule_cells,revealed,initial_lines,final_lines,source_path
+FROM comeback_draw WHERE profile='full' AND wave=41 AND scenario='bloodline'
+  AND pending AND initial_lines>0 AND final_lines=0 ORDER BY seed LIMIT 10;
+SELECT code,turn,lines,at_reveal,at_delivery FROM reveal_credit WHERE profile='full'
+  AND mirror AND NOT free AND code IN ('WWAAMWHDW','WWWWWWWWA','WWWWWWWWW')
+ORDER BY code,turn;
+
+-- Show the exact payout phase when one draw supplied multiple Prisms.
+SELECT d.run,d.wave,d.position,d.prism,d.guaranteed,b.generated,b.overlaid,b.pending,b.visible,
+       s.phase,s.board,s.units,s.guaranteed AS forced_in_phase
+FROM journey_draw d JOIN journey_board b USING(run,wave,position)
+JOIN journey_stage s USING(run,wave,position)
+WHERE d.prism>=2 AND s.prism>0 ORDER BY d.run,d.wave,d.position,s.seq;
+
+-- Loss settlement if Echo Mirror is acquired after the first spin.
+SELECT column_id, first_free,ending,assisted,count(*) AS setups,
+       sum(on_next) AS prior_at_next, sum(on_reveal) AS new_on_second, sum(on_entry) AS prior_at_entry
+FROM echo_test WHERE ownership='late' AND grid='DSWSDWSHS'
+GROUP BY column_id,first_free,ending,assisted;
+
+-- Compare one branch and wave. Relative outcomes refer to four-slot Prism.
+SELECT owner,arm,tests,wins,censored,lost_bases,contacts,bodies,matched,better,worse
+FROM grade_summary WHERE branch='W1' AND level=31 AND wave=40
+ORDER BY arm;
+SELECT plan,grade,bodies,contacts,hp,atk,slot_levels_json FROM grade_plan WHERE arm='majesty1';
+
+-- The supply ceiling may include allies that carried the fight. The
+-- transfer ceiling only counts bodies actually directed to this recipient.
+SELECT run, actor, symbol, received, deployments, transfers, supply_bound,
+       fed_bound, peak, ending, displaced, first_field, outcome
+FROM prism_growth ORDER BY peak DESC, received, run, actor;
+
+-- Follow the signatures available to a particular recipient.
+SELECT run, actor, signature, available, transferred,
+       min(available,5) - min(transferred,5) AS unallocated
+FROM prism_material WHERE available >= 5 ORDER BY run, actor, available DESC, signature;
+
+-- Primary skills with no ordinary transition or positive actor meter in this scene.
+-- The follow-up tests can reveal conditional behavior.
+SELECT skill, code, activation, group_ticks, condition, condition_damage,
+       condition_healing, peak_allies, hp_gains, cooldown_gains
+FROM skill_evidence
+WHERE entries=0 AND cooldown_drops=0 AND skill_damage=0 AND healing=0
+ORDER BY skill;
+
+-- All recipients of a spin compete for the same candidates. Compare
+-- shared supply while all are retained to actual joint deployment.
+SELECT run, wave, position, size, guaranteed, actors, retire_wave, fields,
+       shared_bound, 25*size-shared_bound AS deficit, best_field, completed_wave
+FROM prism_group ORDER BY deficit, fields DESC, run;
+
+SELECT phase, jackpot, doubled, guaranteed, count(*) AS bodies
+FROM prism_payout GROUP BY phase, jackpot, doubled, guaranteed;
+
+-- Opportunity to repeat the saved-donor plan, with actual card timing.
+SELECT * FROM journey_opportunity ORDER BY policy;
+SELECT run, wave, position, symbol, held_json, consumed, paid, jokers, targeted
+FROM journey_window WHERE ready AND doubled
+ORDER BY targeted DESC, run, wave LIMIT 20;

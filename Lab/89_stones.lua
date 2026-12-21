@@ -1,4 +1,5 @@
 -- Detached Stage 1 card market, stock and quest redemption tests.
+local stoneFixture={}
 do
 -- Use fresh stand, purchase and upgrade objects. The profile has no reference
 -- to the original carry, purchase or credit state.
@@ -66,6 +67,9 @@ local function inPanel(env,task)
  local ctx=privateHandler(Q.context,env,link)
  return substituted(function(set)set(Q,"context",ctx)end,task)
 end
+
+stoneFixture.setup=privateStones
+stoneFixture.context=inPanel
 
 suites.quest_pairs=function()
  local out={}

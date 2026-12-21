@@ -1,6 +1,7 @@
 -- Detached Stage 1 formations with fixed placement and a real wave.
+local formationTrial
 do
-local function squad(config,w,level,cache,seed)
+local function squad(config,w,level,cache,seed,provider)
  local owners,sets=config.owners,config.sets
  local defs=module("data.awakening").units
  local spec={}
@@ -9,17 +10,25 @@ local function squad(config,w,level,cache,seed)
     local d=assert(defs[key])
     spec[i]={d.sym,d.grade,3,d.key}
  end
- for i=1,n do spec[n+i]={"A","normal"}end
- local b,ui=lineup(spec)
+ local b,ui
+ if provider then
+    b,ui=provider(spec)
+ else
+    for i=1,n do spec[n+i]={"A","normal"}end
+    b,ui=lineup(spec)
+ end
  for i,owner in ipairs(owners)do
-    for j,u in ipairs(b.rosterUnits)do u.x=680+8*j;u.y=300 end
-    local a,v=b.rosterUnits[i],b.rosterUnits[n+1]
-    a.x=102;a.y=225
-    v.absorbLV=3*(level-2)
-    resolveVictim(b,a,v)
+    local a=b.rosterUnits[i]
+    if not provider then
+       for j,u in ipairs(b.rosterUnits)do u.x=680+8*j;u.y=300 end
+       local v=b.rosterUnits[n+1]
+       a.x=102;a.y=225
+       v.absorbLV=3*(level-2)
+       resolveVictim(b,a,v)
+       a.imprints={}
+       for _,id in ipairs(sets[i])do a.imprints[#a.imprints+1]=copy(assert(cache[id]))end
+    end
     assert(a.absorbLV==level and A.identity(a)==owner,"Bad leveling")
-    a.imprints={}
-    for _,id in ipairs(sets[i])do a.imprints[#a.imprints+1]=copy(assert(cache[id]))end
     while A.eligible(a)do
        local offer=assert(A.offer(a,firstDraw))
        assert(A.choose(a,offer[1]))
@@ -61,7 +70,12 @@ local function squad(config,w,level,cache,seed)
      local a=take(u,"sym grade rank x y absorbLV dmg hp maxhp")
      a.stage=A.stage(u);a.id=A.identity(u);a.chosen=copy((u.awakening or {}).selected or {})
      a.imprints={}
-     for _,imp in ipairs(u.imprints or {})do assert(imp.level==5);a.imprints[#a.imprints+1]=imp.id end
+     if provider then a.levels={};a.traits=#(u.randomOptions or {})end
+     for j,imp in ipairs(u.imprints or {})do
+        assert(imp.level==(config.levels and config.levels[j] or 5))
+        a.imprints[j]=imp.id
+        if provider then a.levels[j]=imp.level end
+     end
      r.allies[u.rosterIndex]=a
    end
  end
@@ -96,7 +110,10 @@ local function squad(config,w,level,cache,seed)
       end
    end
    r.peak=math.max(r.peak,#b.allies)
-   if r.ended or b.mode~="battle" or b.gameOver or b.baseHP<=0 then break end
+   -- Several units can breach before the end event. Keep the first
+   -- depleted frame and the actual result, including negative base HP.
+   if b.baseHP<=0 and not r.depleted then r.depleted=tick;r.firstHP=b.baseHP end
+   if r.ended or b.mode~="battle" or b.gameOver then break end
   end
  end)
  for j,u in ipairs(actors)do
@@ -108,6 +125,7 @@ local function squad(config,w,level,cache,seed)
  r.gold=b._endlessGold;r.final=b.baseHP;r.mode=b.mode;r.live=#b.enemies;r.nextWave=b.wave.id
  return r
 end
+formationTrial=squad
 -- Keep a full 2x2 among the trios. The treatments replace Brace with
 -- Majesty and Overdrive with Poison, with all other slots unchanged.
 local function plans()

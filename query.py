@@ -75,6 +75,29 @@ def reference(data, catalog):
                         (kind == "imprint" and key in cost["donors"]) or
                         (kind == "item" and key in cost["gear"])):
                         attach("team_"+name, "formation_costs", name)
+            if kind == "imprint" and key in data["carry_value"]["chains"]:
+                attach("inherited", "carry_value", "chains", key)
+            if kind == "core":
+                for name, policy in data["road_config"].items():
+                    if key in policy["opts"]["targets"]:
+                        attach("target_"+name, "road_config", name)
+                if key in ("07", "15"):
+                    for name in data["carry"]:
+                        attach("donor_"+name, "carry", name)
+                if key == "10":
+                    attach("merc_contract", "hire")
+            if (kind=="core" and key in ("15", "19")) or (kind=="upgrade" and key=="comebackspin"):
+                attach("comeback", "lever_rates")
+            if kind=="core" and key=="08":
+                attach("essence_credit", "draw_income")
+                attach("after_acquisition", "echo_late")
+            if kind == "trait" and key == "31":
+                attach("bounty_payments", "bounty")
+                attach("bounty_sources", "bounty_hits")
+            if kind == "form" and entry.get("owner"):
+                for grade, case in data["chain"].items():
+                    if case["last"].get("owner") == entry["owner"]:
+                        attach("training", "chain", grade)
             if kind+":"+key in data["identifier_index"]:
                 attach("identifier_uses", "identifier_index", kind+":"+key)
             if key in catalog["unlock_links"].get(kind, {}):
@@ -106,6 +129,9 @@ def reference(data, catalog):
                 if owner:
                     alias.append(owner)
                     link("owner", owner)
+                    for plan, case in data["grade_inputs"].items():
+                        if case["owner"] == owner:
+                            attach("rarity_"+plan, "grade_inputs", plan)
                     for datafile in ("prism_five", "imprint_observations", "awakening_observations"):
                         if owner in data[datafile]:
                             attach(datafile, datafile, owner)
@@ -168,8 +194,10 @@ def reference(data, catalog):
                         (kind == "imprint" and key in ("undying_soul", "revival"))):
                     attach("return", "aura_rules", "revival")
                     attach("allies", "aura_rules", "distinct")
-                if kind == "skill" and key in data["conditional_samples"]:
-                    attach("condition", "conditional_samples", key)
+                if kind == "skill":
+                    attach("runtime", "skill_observations", key)
+                    if key in data["conditional_samples"]:
+                        attach("condition", "conditional_samples", key)
                 if kind == "faction":
                     attach("thresholds", "factions", key)
             elif kind == "trait":
@@ -389,8 +417,8 @@ class Library:
                 if not re.fullmatch(r"[a-z0-9_]+", key) or analyze.digest(root/(key+".json")) != digest:
                     raise ValueError(f"Input changed {src}/{key}")
         with gzip.open(self.folder/"raw"/"results.jsonl.gz", "rb") as stream:
-            raw = stream.read(160_000_000)
-        if not 0 < len(raw) < 160_000_000 or sha256(raw).hexdigest() != self.meta["raw_sha256"]:
+            raw = stream.read(256_000_000)
+        if not 0 < len(raw) < 256_000_000 or sha256(raw).hexdigest() != self.meta["raw_sha256"]:
             raise ValueError("Measurement stream changed")
         if analyze.digest(self.catalog/"raw"/"tables.tsv") != self.meta["catalog_sha256"]:
             raise ValueError("Catalog stream changed")
@@ -485,9 +513,180 @@ def trait_request(lib, args):
     return out
 
 
+def lever_request(lib, term="", details=False):
+    """W41 pending vs ordinary, or placement sensitivity for a specified 3 by 3 grid."""
+    import comeback
+    rates = lib.load("lab", "lever_rates")
+    if not term:
+        return rates
+    key = term.split("/")[0].lower()
+    if key in comeback.ACTIONS:
+        options = [key+"/"+status for status in ("pending", "ordinary")] if "/" not in term else [term.lower()]
+        chosen = {k: rates[k] for k in options}
+        out = dict(condition="W41 full research, assigned pending flag, seeds 1 to 512, no assist.", scenarios=chosen)
+        if details:
+            rows = lib.load("lab", "lever_test")
+            out["first_erased"] = {k: rows[r["first_erased"]] for k, r in chosen.items()
+                                   if r["first_erased"] is not None}
+        return out
+    code, _, target = term.upper().partition("/")
+    return dict(generated=code, target=target or "W",
+                condition="Each distinct placement counted once, independent of its probability in play.",
+                bloodline=comeback.survival(code, target or "W"),
+                with_black_note=comeback.survival(code, target or "W", True))
+
+
+def rarity_request(lib, term="", details=False):
+    """Find a counterfactual fifth slot at fixed branch, receiver history and wave."""
+    plans, rates = [lib.load("lab", k) for k in ("grade_inputs", "grade_rates")]
+    if not term:
+        return dict(branches=sorted(set(v["branch"] for v in plans.values())),
+                    arms=sorted(set(v["arm"] for v in plans.values())),
+                    conditions=sorted({(plans[t["plan"]]["level"], t["wave"]) for t in rates.values()}),
+                    example="W1/majesty/31/40")
+    parts = term.split("/")
+    if len(parts)>4 or any(not part for part in parts):
+        raise ValueError("Use branch/arm/level/wave or owner, for example W1/majesty/31/40 or W09")
+    chosen, *rest = parts
+    def matches(k):
+        plan = plans[rates[k]["plan"]]
+        return (chosen.upper() in (plan["owner"], plan["branch"]) and
+                all(s.lower()==v for s, v in zip(rest, k.split("/")[1:])))
+    found = {k: v for k, v in rates.items() if matches(k)}
+    if not found:
+        raise ValueError("No such rarity comparison. Use rarity for the list of branches, arms and levels.")
+    result = dict(inputs={v["plan"]: plans[v["plan"]] for v in found.values()}, outcomes=found,
+                  baseline="Prism with four imprints on the same branch and level")
+    if details:
+        trials = lib.load("lab", "grade_trials")
+        pairs = lib.load("lab", "grade_pairs")
+        result["pairs"] = {k: pairs[k] for k in found}
+        result["battles"] = {k: trials["cases"][k] for k in found}
+        result["transfers"] = {k: trials["plans"][k]["path"] for k in result["inputs"]}
+    return result
+
+
+def group_request(lib, term="", details=False):
+    """Inspect shared signature budgets for all Prisms received in the same slot action."""
+    options = lib.load("lab", "prism_groups")
+    selected = {}
+    for run, rows in options.items():
+        for label, row in rows.items():
+            key = run+"/"+label
+            if term and not (key.casefold()+"/").startswith(term.casefold()+"/"):
+                continue
+            selected[key] = row if details else {k:v for k,v in row.items() if k not in ("supply", "fields")}
+    if term and not selected and not any((k.casefold()+"/").startswith(term.casefold()+"/") for k in options):
+        raise ValueError("Use groups with an optional policy/seed/wave/draw.")
+    return dict(condition="All recipients must remain in the roster. Their shared donor budget stops at "
+                "the first retirement or end of observation. It can include bodies needed for survival.",
+                draws=len(selected), groups=selected)
+
+
+def growth_request(lib, term="", details=False):
+    """Track a recruited Prism by policy, seed and local body number."""
+    options = lib.load("lab", "prism_growth")
+    found = {}
+    for run, records in options.items():
+        for actor, v in records.items():
+            key = run+"/"+actor
+            if term and not (key.casefold()+"/").startswith(term.casefold()+"/"):
+                continue
+            found[key] = v if details else {k: x for k, x in v.items() if k not in (
+                "trail", "fields", "supply", "fed")}
+    if not found and term and not any((k.casefold()+"/").startswith(term.casefold()+"/") for k in options):
+        raise ValueError("No such path. Use growth, optionally followed by policy/seed/actor.")
+    return dict(condition="Individual supply and transfer ceilings on a recorded path. A ceiling of 25 "
+                "allows five copies of five signatures but can require sacrificing other actors.",
+                recruited=len(found), actors=found)
+
+
+def journey_request(lib, term="", details=False):
+    """Index by policy, optional nominal seed and actual wave (not relative row)."""
+    import road
+    load = lambda k: lib.load("lab", k)
+    rates = load("road_rates")
+    if not term:
+        return {k: {field: v[field] for field in (
+            "fixture", "machine", "n", "horizon", "terminal", "survived_mean", "survived_median")}
+            for k, v in rates.items()}
+    policy, _, rest = term.partition("/")
+    seed, _, wave = rest.partition("/")
+    names = [k for k in rates if k.casefold() == policy.casefold()]
+    if len(names) != 1 or wave and not seed or term.endswith("/"):
+        raise ValueError("Use a policy name with an optional seed and wave, such as mixed/137/4")
+    policy = names[0]
+    config = load("road_config")[policy]
+    samples = load("road_samples")
+    condition = ("Detached Stage 1, synthetic research, fixed map, declared purchases and choices. "
+                 "A seed labels one sequence. Survival at the horizon is right-censored.")
+    if not seed:
+        result = dict(policy=policy, condition=condition, configuration=config, summary=rates[policy],
+                      seeds=sorted(v["seed"] for v in samples.values() if v["policy"]==policy))
+        if "target_counts" in lib.meta["files"]:
+            result["target_draws"] = load("target_counts").get(policy)
+        if details:
+            result["sequences"] = [samples[f"{policy}/{s}"] for s in result["seeds"]]
+            result["vs_mixed"] = load("road_pairs").get(policy)
+        return result
+    key = policy+"/"+str(int(seed))
+    s = samples[key]
+    result = dict(condition=condition, summary=s, source=pointer("lab", "road", key))
+    raw = load("road")[key]
+    windows = load("target_windows")[key] if "target_windows" in lib.meta["files"] else []
+    if windows:
+        result["target_draws"] = road.target_counts(windows)
+    if wave:
+        n = int(wave.upper().removeprefix("W"))
+        if not s["first"] <= n <= s["last"]:
+            raise ValueError(f'{key} has observations from W{s["first"]} through W{s["last"]}')
+        i = n-s["first"]
+        datum = raw["rows"][i]
+        result["wave"] = road.wave_view(datum, raw["opts"])
+        if windows:
+            result["planned"] = windows[i]
+        result["source"] = pointer("lab", "road", key, "rows", i)
+        if details:
+            result["record"] = datum
+    else:
+        result["timeline"] = [road.wave_view(r, raw["opts"]) for r in raw["rows"]]
+        if details:
+            result["record"] = raw
+    return result
+
+
+def carry_request(lib, term="", details=False):
+    """Wave-to-wave donor controls and previously absorbed imprint value."""
+    rows = lib.load("lab", "carry")
+    values = lib.load("lab", "carry_value")
+    if not term:
+        return dict(controls=sorted(rows), imprints=sorted(values["chains"]),
+                    series=["sets", "swaps"])
+    key = term.lower()
+    if key in ("swaps", "sets"):
+        return values[key]
+    if key in values["chains"]:
+        rows = values["chains"][key]
+        return rows if details else [dict(held=r["held"][0], bonus=r["bonus"],
+                donor_level=r["donor"]["absorbLV"], preview=r["preview"], received=r["received"])
+                for r in rows]
+    label = next((k for k in rows if k.lower()==key), None)
+    if not label:
+        raise ValueError("Choose a carry scenario or a directly obtainable imprint ID")
+    row = rows[label]
+    if details:
+        return row
+    return dict(condition="Granted X2 and Bloodline Seal. Fixed W1 jackpot. W2 draw is unforced except for modifiers.",
+                grid=row["line"]["code"], paid=550-row["paid"], actors=row["team"], slots=row["battleSlots"],
+                joined=len(row["units"]), blocked_next=row.get("nextAttempt") is False,
+                forced_prism=sum(bool(u.get("forcedStep")) for u in row["line"]["members"]),
+                held=row["donor"], joker=row.get("joker"), fixed=row["mods"].get("forced", []),
+                follow_price=row["price"], follow_grid=row["result"]["code"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=["search", "counts", "traits", "panel", "redeem", "response", "rain", "door", "route", "research", "formation", "poison", "session", "funded", "scenario", "recovery", "offer", "shop", "bundle",
+    parser.add_argument("kind", choices=["search", "counts", "rarity", "growth", "groups", "journey", "carry", "lever", "traits", "panel", "redeem", "response", "rain", "door", "route", "research", "formation", "poison", "session", "funded", "scenario", "recovery", "offer", "shop", "bundle",
                                          *CATEGORIES], nargs="?", default="counts")
     parser.add_argument("term", nargs="?", default="")
     parser.add_argument("--snapshot", type=Path, help="Path to a mechanics-* folder")
@@ -525,6 +724,18 @@ def main():
             result = [{k: card[k] for k in ("kind", "id", "name", "aliases")} for card in lib.search(args.term)]
         elif args.kind == "counts":
             result = dict(Counter(r["kind"] for r in lib.index.values()))
+        elif args.kind == "groups":
+            result = group_request(lib, args.term, args.details)
+        elif args.kind == "growth":
+            result = growth_request(lib, args.term, args.details)
+        elif args.kind == "rarity":
+            result = rarity_request(lib, args.term, args.details)
+        elif args.kind == "lever":
+            result = lever_request(lib, args.term, args.details)
+        elif args.kind == "journey":
+            result = journey_request(lib, args.term, args.details)
+        elif args.kind == "carry":
+            result = carry_request(lib, args.term, args.details)
         elif args.kind == "traits":
             result = trait_request(lib, args)
         elif args.kind == "panel":

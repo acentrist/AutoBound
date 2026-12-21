@@ -259,11 +259,28 @@ def bulk_schedule(n, dt=1/60):
         yield dict(tick=tick, hold=dict(taken=i, wait=wait, step=step))
 
 
-def absorb_gain(level, held_levels=(), lunchbox=0, converted_grade=None):
-    """Include a conversion once, outside the preview's totalAbsorbLvGain."""
-    if level < 1 or any(n < 1 or n > 5 for n in held_levels):
+# Fixed extra levels for imprints the donor already holds. Conversion
+# of the offered signature is a separate event with a different table.
+INHERITED = dict(normal=0, advanced=1, rare=2, special=2, legendary=3, prism=4)
+
+
+def inherit_value(held_levels=(), held_grades=None):
+    levels = tuple(held_levels)
+    grades = ("normal",)*len(levels) if held_grades is None else tuple(held_grades)
+    if (len(grades) != len(levels) or len(levels) > 5 or
+            any(type(n) is not int or not 1 <= n <= 5 for n in levels) or
+            any(g not in INHERITED for g in grades)):
+        raise ValueError("Invalid held imprints")
+    return sum(levels) + sum(INHERITED[g] for g in grades)
+
+
+def absorb_gain(level, held_levels=(), lunchbox=0, converted_grade=None, *, held_grades=None):
+    """Net LV gain. Unspecified prior imprints are Normal. Include a conversion only once."""
+    if (type(level) is not int or level < 1 or type(lunchbox) is not int or not 0 <= lunchbox <= 5
+            or converted_grade is not None and converted_grade not in CONVERT):
         raise ValueError("Out-of-domain donor")
-    return 1 + level // 3 + sum(held_levels) + lunchbox + (CONVERT[converted_grade] if converted_grade else 0)
+    inherited = inherit_value(held_levels, held_grades)
+    return 1 + level // 3 + inherited + lunchbox + (CONVERT[converted_grade] if converted_grade else 0)
 
 
 def payout(grid, line_mask=255, reverse=False):

@@ -28,8 +28,22 @@ No one scalar resolves all of these comparisons. For example, two successful pay
 * Use table values to nominate rules. Treat a callback reference as a location for a test. Treat controlled changes at a documented boundary as evidence for that boundary. Leave unobserved branches explicit.
 * Prefer enumeration for a finite hand or grid. For a sampled action include the denominator, setup failures, conditions and interval. For matched combat show the same inputs and actual spawn signatures. A repeated seed can still yield another outcome.
 * Select candidates on one set of inputs, then retest the chosen comparisons on a fresh launch. Vary the target symbol, machine, unlocks, starting funds and wave. Never turn a favorable conditional rate into a whole-run forecast.
-* For whole-run decisions, first reconcile a detached sequence from initial resources through multiple waves, including at least one door, choice at full capacity, failed spin, promotion, pending awakening, loss and terminal state. A synthetic grant or forced class choice must stay visible in the record. The present probes can also be used independently while these transitions are being studied.
+* For a continuous path, start at W1 with an empty roster. Carry every payment and receipt across waves and reconcile the roster after each spin and transfer. The two exceptional controls exercise the first door, choice at full capacity and terminal defeat with explicit interventions. Separate these controls from ordinary starts.
+* Follow one intended draw per wave. Divide guaranteed pairs by all scheduled positions and again by positions with the full preparation. Record the earlier draw cost and any missing reserve. For a paired grant, require two sets of donors before attributing a second completed combatant to that spin.
+* Compare a fifth imprint against four on the same Prism with the same absorb-level history. Then test survival on acquired teams. Keep the cost of absorbing another Prism visible in the donor table.
 * Keep the analysis separate from any future player controller. No player save, score submission or account operation is required for this work.
+
+## How to interpret the current studies
+
+| Study | Starting conditions | Primary use | Limitation |
+|---|---|---|---|
+| Funded W41 | Eight granted cores, 500 Gold, matching donor, explicit Torn Note counter | Compare target payouts and remaining cash | Excludes the route to W41 and cost of alignment |
+| Continuous W1 | Synthetic full research, fixed map, shared seed labels, no supplied roster | Compare acquisition, use of a reserve, budget, promotions and survival | Short horizon and small sample per policy |
+| Prism lifetime | Reconciled roster and callback history | Separate supply, allocation, replacement and actual deployment | A different choice can change the future stream |
+| Rarity | Supplied rank-three owner, level-matched transfers and the first offered awakening | Compare the marginal fifth slot and the cost in donor bodies | Different classes across grades and no teammates |
+| Combat and interactions | Fixed actor, trigger, enemy and time window | Explain a particular effect and identify exceptions | A missing event is inconclusive outside that setup |
+
+Longer-term candidates must survive acquisition. Favorable W41 likelihood, damage and uptime alone cannot settle which policy survives the longest. Track the longest observed paths, the number that reached each threshold and the number still alive at the horizon. Before selecting a policy for further work, retest its exact choices against newly specified inputs and inspect the first divergence. Report a change in timing, sampled state or action availability before attributing the result to a core.
 
 ## Refresh checklist
 

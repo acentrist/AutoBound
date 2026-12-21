@@ -34,14 +34,21 @@ import assembled
 import core_path
 import transactions
 import formations
+import rarity
 import poison
 import progression
 import responses
 import stones
 import traits
+import journey
+import road
+import growth
+import comeback
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = set("""
+    run_initial entry_guard overflow hire carry chain reveal market_cycle bounty bounty_hits carry_value road
+    lever_test draw_income echo_late grade_trials
     trait_weights trait_controls trait_deals trait_trials
     stand_catalog stand_receipts stone_receipts quest_hands quest_pairs card_cycle quest_history
     research_profiles unlock_effects prism_routes door_rewards door_fate door_seeds wave_scores
@@ -65,7 +72,7 @@ REQUIRED = set("""
     faction_teams miracle boss_combat tribe_effects door_choices elite_effects shade_trials
     blast_actions setup_trials correction_patterns correction_weights luck_state
     quest_events quest_roster quest_battles quest_boards quest_windows quest_balance stone_locks stone_spins
-    combat_controls item_combat trait_combat
+    combat_controls equipment_repeats item_combat trait_combat
     torch_geometry forced_layouts hot_rows mirror_fill nudge_preview
     upgrade_tree quest_room mass_order mass_sequence breach_upgrades
     breach_counts breach_flags empty_roster consecutive_breaches
@@ -75,16 +82,19 @@ REQUIRED = set("""
     respin_actions loss_order hammer_stops nudge_effects
     grade_pity note_alignment selection_rules spin_trials spore_trials torch_trials
 """.split())
-OBSERVATIONS = {"trait_deals", "trait_trials", "card_cycle", "stone_receipts", "formations", "formation_rates", "formation_pairs", "poison_pulses", "poison_rules",
+OBSERVATIONS = {"echo_late", "grade_trials", "grade_rates", "grade_pairs",
+                "lever_test", "lever_rates", "draw_income", "hire", "carry", "chain", "reveal", "road", "road_samples", "road_rates", "road_pairs", "prism_growth", "prism_groups",
+                "target_windows", "target_counts",
+                "trait_deals", "trait_trials", "card_cycle", "stone_receipts", "formations", "formation_rates", "formation_pairs", "poison_pulses", "poison_rules",
                 "awakening_responses", "awakening_deltas", "arrow_rain", "awakening_delivery", "arrow_conditions",
                 "core_counts", "core_windows", "awakening_effects", "awakening_ranges", "payout_delivery", "payout_followups", "delivery_totals",
                 "identifier_index", "aura_falls", "revival_chains", "seraph_teams",
                 "funded_rates", "funded_trials", "session_rates", "session_trials", "breach_counts", "breach_flags", "empty_roster", "consecutive_breaches",
-                "wave_entry", "sudden_death", "overtime_hits", "wave_samples", "endless_samples", "door_samples", "combat_samples",
+                "wave_entry", "sudden_death", "overtime_hits", "wave_samples", "endless_samples", "door_samples", "combat_samples", "skill_observations",
                 "conditional_samples", "jackpot_nudge", "peddler_samples", "core_positions", "hit_traces",
                 "spin_trials", "spore_trials", "torch_trials", "trial_rates",
                 "shop_draws", "core_draws", "imprint_combat", "boss_combat", "miracle",
-                "combat_controls", "item_combat", "trait_combat", "equipment_observations",
+                "combat_controls", "equipment_repeats", "item_combat", "trait_combat", "equipment_observations",
                 "forced_layouts", "layout_diagnostics", "mirror_fill", "nudge_preview",
                 "awakening_combat", "awakening_observations", "torch_comparison",
                 "imprint_observations", "shade_trials", "blast_actions", "setup_trials", "shade_hits", "quest_deals",
@@ -114,7 +124,7 @@ def reject(value):
 
 
 def parse(raw: bytes) -> tuple[dict, dict]:
-    require(0 < len(raw) < 160_000_000, "Invalid input size")
+    require(0 < len(raw) < 256_000_000, "Invalid input size")
     records = {}
     for line in raw.decode("utf-8").split("\n"):
         if not line:
@@ -140,7 +150,13 @@ def parse(raw: bytes) -> tuple[dict, dict]:
 
 def write(path, value):
     # Stable UTF-8 and LF even when invoked on Windows.
-    text = json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False)
+    if path.name == "road.json":
+        # One compact line per sequence keeps a complete panel tractable.
+        def dump(v):
+            return json.dumps(v, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        text = "{\n" + ",\n".join("  "+dump(k)+":"+dump(value[k]) for k in sorted(value)) + "\n}"
+    else:
+        text = json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False)
     path.write_bytes((text + "\n").encode("utf-8"))
 
 
@@ -355,6 +371,7 @@ def audit(data, catalog):
     transactions.validate(c, data, catalog)
     poison.validate(c, data, catalog)
     formations.validate(c, data, catalog)
+    rarity.validate(c, data, catalog)
     progression.validate(c, data, catalog)
     auras.validate(c, data, catalog)
     awakening.validate(c, data, catalog)
@@ -362,8 +379,14 @@ def audit(data, catalog):
     responses.validate(c, data, catalog)
     stones.validate(c, data, catalog)
     traits.validate(c, data, catalog)
+    journey.validate(c, data, catalog)
+    comeback.validate(c, data)
+    comeback.validate_echo(c, data["echo_late"])
+    road.validate(c, data, catalog)
+    growth.validate(c, data)
     screens.validate_awakenings(c, data, catalog)
     screens.validate_loadouts(c, data, catalog)
+    screens.validate_skills(c, data, catalog)
     query.check(c, data["reference"], data, catalog)
     return c.report()
 
@@ -427,6 +450,7 @@ def normalize(records, catalog):
     data["recovery_profiles"] = study.recovery_profiles(data, catalog)
     data["imprint_observations"] = study.imprint_observations(data)
     data["equipment_observations"] = screens.summarize_loadouts(data)
+    data["skill_observations"] = screens.skill_observations(data, catalog)
     data["awakening_observations"] = screens.summary_of_awakening(data)
     data["torch_comparison"] = wheel.compare(data, catalog)
     data["layout_diagnostics"] = wheel.layout_stats(data)
@@ -440,10 +464,14 @@ def normalize(records, catalog):
     transactions.normalize(data, catalog)
     poison.normalize(data)
     formations.normalize(data)
+    rarity.normalize(data)
     progression.normalize(data)
     data["stone_summary"] = stones.summary(data, catalog)
     data["panel_counts"] = stones.hand_sizes(data, catalog)
     traits.normalize(data, catalog)
+    road.normalize(data)
+    growth.normalize(data, catalog)
+    data["lever_rates"] = comeback.summary(data["lever_test"])
     data["reference"] = query.reference(data, catalog)
     data["audit"] = audit(data, catalog)
     return data
@@ -507,10 +535,10 @@ def differences(previous, data):
 
 
 def load_raw(path):
-    require(0 < path.stat().st_size < 160_000_000, "Invalid stream size")
+    require(0 < path.stat().st_size < 256_000_000, "Invalid stream size")
     if path.suffix == ".gz":
         with gzip.open(path, "rb") as f:
-            return f.read(160_000_000)
+            return f.read(256_000_000)
     return path.read_bytes()
 
 
@@ -539,7 +567,8 @@ def publish(raw_path, catalog_dir, out, previous=None):
                     "measure.py", "rules.py", "analyze.py", "verification.py", "study.py", "encounters.py",
                     "interactions.py", "query.py", "screens.py", "wheel.py", "wave_events.py", "sessions.py",
                     "auras.py", "lookup.py", "awakening.py", "delivery.py", "budget.py", "offers.py", "assembled.py", "transactions.py",
-                    "formations.py", "poison.py", "core_path.py", "progression.py", "responses.py", "stones.py", "traits.py"]},
+                    "formations.py", "poison.py", "core_path.py", "progression.py", "responses.py", "stones.py", "traits.py",
+                    "journey.py", "road.py", "comeback.py", "rarity.py", "growth.py"]},
                 catalog_outputs={k: analyze.digest(catalog_dir/(k+".json")) for k in catalog},
                 observations=sorted(OBSERVATIONS))
     if previous is None:

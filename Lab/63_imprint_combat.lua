@@ -93,7 +93,7 @@ suites.imprint_combat=function()
         local imps={}
         for _,id in ipairs(ids) do imps[#imps+1]=assert(seeds[id]) end
         local group={};row[name]=group
-        for _,mode in ipairs(modes)do group[mode]=measureCombat(key,imps,mode,480) end
+        for _,mode in ipairs(modes)do group[mode]=seeded(983,measureCombat,key,imps,mode,480) end
       end
       test("none",{},{"single","crowd","kill","death"})
       for _,id in ipairs(sortedKeys(seeds))do

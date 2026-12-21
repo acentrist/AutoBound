@@ -10,6 +10,17 @@ From the repository root use Python 3.11 or later. The analysis uses only the st
 
 ```powershell
 python -B -X utf8 query.py counts
+python -B -X utf8 query.py journey
+python -B -X utf8 query.py journey reference --details
+python -B -X utf8 query.py journey mixed/137
+python -B -X utf8 query.py journey control/611/40 --details
+python -B -X utf8 query.py growth mixed
+python -B -X utf8 query.py groups --details
+python -B -X utf8 query.py rarity W1/majesty/31/40 --details
+python -B -X utf8 query.py lever HWSMMSSAS/W
+python -B -X utf8 query.py lever bloodline --details
+python -B -X utf8 query.py carry prepare
+python -B -X utf8 query.py carry volley --details
 python -B -X utf8 query.py search "Bloodline"
 python -B -X utf8 query.py core 15
 python -B -X utf8 query.py offer 15,27 --rate-up 15 27 --guarantees 2 --free 2
@@ -44,6 +55,9 @@ python -B -X utf8 report.py
 
 Use [the SQL examples](examples.sql) with the generated database. `query.py` checks the hash of every file it opens. `database.py`, `report.py`, `compare.py` and `replay.py` also verify the pair of streams and all normalized data files. Use `--snapshot .\output\mechanics-…` to select an explicit snapshot with the query, database, report and replay programs. Without it they use the newest accepted pair.
 
+* Start with `journey_summary` for the Stage 1 sample from W1, then `journey_opportunity` for one planned target position per wave. Look up the underlying transfer, actual board and each delivery phase in `journey_transfer`, `journey_board` and `journey_stage`. The `reference` priorities reconstruct one possible eight-core example. The policies carry missing cards, shop costs, refused actions and HP losses forward. Survivors are observed through W54. The granted team and empty team have their own controls.
+* Use `growth policy/seed/actor` to inspect a Prism from receipt to the end of observation. `groups policy/seed/wave/draw` budgets the available donors jointly when several Prisms arrive together. Both commands accept shorter prefixes or no argument. Read `prism_payout`, `prism_material`, `prism_deployment` and `prism_group` for the underlying accounting. A supply ceiling is an optimistic limit given the observed stream.
+* Use `grade_summary`, `grade_battle` and `grade_donor` to compare a fifth imprint on a supplied Prism at fixed branch, wave and level. The Legendary treatment changes the class and abilities too. Use `skill_evidence` to distinguish runtime skill fields from combat signals. The separate `carry` and `lever` commands test the next draw and the effects of overwriting a generated win.
 * Use `trait_pool`, `trait_chance`, `trait_sample` and `trait_path` for promotion draws. `traits W10/22,32` requires both traits on one body in `target.can_finish`. The individual columns refer to one target at a time. The grade and class branch are fixed and both promotions are assumed. `--highest` requires the last variant of every requested trait. `--base-pool` disables research and `--no-room` excludes Heavyweight.
 * Use `core_window`, `core_offer`, `offer_sample`, `bundle_odds` and `shop_offer` for availability. `offer` and `shop` compute the chance of seeing one or more of the requested IDs in a deal. They assume all upgrades unlocked unless `--locked` or `--base-pool` restricts core eligibility. Supply already capped item IDs with `shop --held`. `bundle` instead requires a specified set from the first selections, starting empty. Its redraw tokens are shared across those selections.
 * Use `funded_session`, `funded_charge`, `funded_price` and `funded_grant` for the 500-gold W41 setups. Each detected target jackpot completes the payout to a test roster. The charges include X2. Prior setup costs in W40 are recorded separately.
@@ -82,7 +96,7 @@ pwsh -NoProfile -File .\Capture.ps1 -WithMechanics
 pwsh -NoProfile -File .\Capture.ps1
 ```
 
-The full command can take tens of minutes. The temporary game instance can stop repainting while it handles a synchronous test. Watch `mods/status.txt` under the printed capture workspace. The catalog finishes before the lab tests. Both streams must be complete for an accepted mechanics snapshot. Full capture requires a title screen without an active run loaded into its Lua modules.
+Allow several hours for a full capture. The default in-game timeout is six hours. The temporary game instance can stop repainting while it handles a synchronous test. Watch `mods/status.txt` under the printed capture workspace. The catalog finishes before the lab tests. Each finished sequence is flushed to the temporary stream. Both streams must be complete for an accepted mechanics snapshot. Interrupted sequences remain diagnostic data under a separate `review-*` folder. Full capture requires a title screen without an active run loaded into its Lua modules.
 
 To explicitly compare against the latest accepted pair in this checkout, save the path before launching the test.
 
@@ -94,7 +108,7 @@ pwsh -NoProfile -File .\Capture.ps1 -WithMechanics -Previous (Join-Path .\output
 
 This command fetches the pinned [Lovely v0.10.0 Windows archive](https://github.com/ethangreen-dev/lovely-injector/releases/tag/v0.10.0) and checks both its SHA-256 and that of the extracted DLL. To use an existing copy, pass `-LovelyZip 'D:\Downloads\lovely-x86_64-pc-windows-msvc.zip'`. The packaged scripts contain no DLL. Alternate Steam libraries can use `-GameDir` and `-SteamExe`.
 
-The mechanics tests run synchronously at the title screen. They use private battlefields, local test callbacks and temporary in-memory substitutions. [The suite runner](Lab/99_run.lua) disables dispatch to the Endless defeat recorder, achievement events and run reporting for the duration of the probes and gives the enemy decorators an empty discovery store. It restores the handlers on return or a caught Lua error. Normal Steam startup and shutdown still take place. The project does not inspect the player's save or verify the behavior of unrelated Steam services.
+The mechanics tests run synchronously at the title screen. Leave the game alone until the process exits. They use private battlefields, local test callbacks and temporary in-memory substitutions. [The suite runner](Lab/99_run.lua) disables dispatch to the Endless defeat recorder, achievement events and run reporting for the duration of the probes and gives the enemy decorators an empty discovery store. It restores the handlers on return or a caught Lua error. Normal Steam startup and shutdown still take place. The project does not inspect the player's save or verify the behavior of unrelated Steam services.
 
 The script refuses to replace an existing `winmm.dll` or interrupt a running game. It needs write access to the installed game's directory. Each run uses a fresh temporary mod directory, launches the game once through Steam, waits for an atomic snapshot, asks that test instance to close, then removes its own verified loader. It writes a new build folder and leaves the game closed. The scratch path printed at launch contains diagnostics. If startup fails, check `mods/status.txt` and `mods/lovely/log` under the printed path. A still-running process or a changed DLL can prevent removal. Follow the warning and check the file hash against the pinned digest in `Capture.ps1` before removing anything.
 
