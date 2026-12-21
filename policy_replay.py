@@ -122,6 +122,16 @@ class Lua:
         attach(self, load_book(), VANGUARD)
 
 
+def core_path(row, held):
+    """Core offers may resolve on a stone and between any two spins."""
+    for draw in row["spins"]:
+        order = draw["before"]["coreSelectionsMade"]
+        for hand in row["hands"]:
+            if hand["order"] == order:
+                held = hand["after"]
+        yield held
+
+
 def compact(row, previous_cores, vanguard=False):
     """Separate inputs seen at call time from later observations used as assertions."""
     def unit(u):
@@ -165,14 +175,8 @@ def compact(row, previous_cores, vanguard=False):
             draw.update(pending=raw.get("sealBefore", {}).get("symbol"),
                         bloodline=raw["bloodline"], armed=raw.get("armedHammer", False))
         if draws:
-            # Core offers are resolved between spins and can arrive on a stone.
-            previous = held
-            for draw in draws:
-                order = draw["before"]["coreSelectionsMade"]
-                for hand in row["hands"]:
-                    if hand["order"] == order:
-                        previous = hand["after"]
-                draw["held"] = previous
+            for draw, cores in zip(draws, core_path(row, held)):
+                draw["held"] = cores
             data["held"] = draws[0]["held"]
             data["order"] = draws[0]["before"]["coreSelectionsMade"] + 1
     return data

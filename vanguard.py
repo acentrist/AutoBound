@@ -10,14 +10,15 @@ from policy_replay import Lua, observations, LIBRARY
 from roster_index import load_book
 
 
-def prepare(vm):
+def prepare(vm, tool="inspect"):
+    require(tool in ("inspect","projection"), "Unknown roster tool")
     vm.prepare()
     vm.vanguard()
     code = (HERE / "Lab/00_setup.lua").read_text(encoding="utf-8")
     start = code.index("local function quote(s)")
     end = code.index("local function module(name)", start)
-    vm.execute(code[start:end] + (HERE / "Roster/inspect.lua").read_text(encoding="utf-8"),
-               b"@Roster/inspect.lua")
+    vm.execute(code[start:end] + (HERE / "Roster" / (tool+".lua")).read_text(encoding="utf-8"),
+               ("@Roster/"+tool+".lua").encode("ascii"))
 
 
 def pressure(row):

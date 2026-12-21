@@ -7,6 +7,7 @@ from pathlib import Path
 import expedition_preflight
 from expedition import HERE
 import roster_index
+import projection
 import vanguard as plan
 
 
@@ -191,3 +192,38 @@ class Planner(unittest.TestCase):
           r.hpChanges={{before=7,after=6},{before=6,after=7}}
           assert(V.pressure(r))
         """)
+
+    def test_apprentice_and_fallback_after_phantom(self):
+        self.vm.execute("""
+          local V,T=Expedition.vanguard,Expedition.transfer
+          local units={{id=1,symbol="D",grade="normal",rank=3,owner="D02",level=31,
+                        traits={},imprints={}},
+                       {id=29,symbol="W",grade="rare",rank=1,level=1,traits={},imprints={}}}
+          for i=3,9 do
+             units[i]={id=i,symbol="H",grade="normal",rank=1,level=1,traits={},imprints={}}
+          end
+          for _,u in ipairs(units)do u.signature=T.signature(u)end
+          local v={context=V.context(11),units=units,used=9,limit=8,harvest=true,
+                   guard=true,bastion=true,knight=true,seal=true}
+          local t=V.roster(v)
+          assert(t.apprentice.id==29 and t.protected[29]and t.keep[29]=="guard")
+          local a=V.absorb(v,t,nil,false)
+          assert(a.receiver==29 and a.victim~=1)
+          v.units={units[1],{id=20,symbol="W",rank=3,grade="prism",level=120,
+                           owner="W09",traits={},imprints={}}}
+          v.used=2;v.context=V.context(25)
+          t=V.roster(v)
+          assert(t.late and t.ready and t.backup.id==1 and not V.absorb(v,t,nil,true))
+        """)
+
+    def test_supply_grants_arrive_at_their_real_levels(self):
+        plan.prepare(self.vm,"projection")
+        flags=projection.flags([])
+        stone=dict(id=1,level=18,rank=1,symbol="M",grade="rare",traits=[],imprints=[])
+        wave=dict(wave=1,gear=[],pressure=False,extra=[[stone]],final=flags,
+                  spins=[dict(join=[],price=100,grid="",gold=0,**flags)])
+        review=projection.project(self.vm,[wave])
+        self.assertEqual(review[0]["line"][0]["rank"],3)
+        self.assertEqual(review[0]["line"][0]["level"],18)
+        with self.assertRaisesRegex(ValueError,"Bad grant"):
+            projection.project(self.vm,[wave,dict(wave,wave=2)])

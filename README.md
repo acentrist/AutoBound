@@ -6,6 +6,8 @@ This local project measures the installed Windows Steam game. Its inputs are Lua
 
 The earlier [strategy guide](Strategy.md) covers supplied formations, control timing, follower recruitment, target jackpots and overtime. The [opening study](Opening.md) traces two W90 starts and a six-archer training budget. The [donor guide](Materials.md) explains Golden Lever. The [English index](output/build-27477013-a7026c71322c/index_en.json) covers game definitions. See [the mechanics notes](Mechanics.md) for experiments and [the manifest](output/build-27477013-a7026c71322c/manifest.json) for provenance.
 
+The [Vanguard guide](Vanguard.md) covers all 155 measured character forms, restricted two-donor promotion search, the fixed-resource calculator and the short roster refresh. Use this to inspect a field or refresh after an update.
+
 ## Reproduce the included strategy evidence
 
 The [five-study package](output/stage1-27477013/outlook-27477013-de8b9ce659d5/guide.md) includes compressed inputs, matching catalogs, JSON, CSV and local reports. Run from the project root with Python 3.11 or newer. No game launch or third-party Python package is needed.

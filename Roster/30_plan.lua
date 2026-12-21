@@ -79,6 +79,37 @@ local function reserve(v,t)
    return best
 end
 
+-- A promotion can take several waves. Keep one affordable future protector
+-- through that interval if its projected front line improves on today's.
+-- A new candidate must compete with already trained defenders as well.
+local function apprentice(t,room)
+   if #t.paid<2 or t.hero and t.hero.symbol=="W"and t.hero.grade=="prism"then return end
+   local c=t.context
+   local function protection(p)
+      if p.ranged then return 0 end
+      return p.wall*(1+math.min(.5,p.sustain)+.25*min(.4,p.control))
+   end
+   local high=0
+   for _,u in ipairs(t.paid)do high=max(high,protection(V.actor(u,c)))end
+   local best,score
+   for _,u in ipairs(t.paid)do
+      if not t.protected[u.id] and u.rank<3 and T.cost(u)<=room then
+         local x=T.copy(u)
+         x.level=max(x.level,B.ranks[u.grade]["3"])
+         local p=V.actor(V.project(x,c,t.paid),c)
+         local wall=protection(p)
+         local gap=x.level-u.level
+         local value=(wall-high)*math.exp(-gap/20)+.15*p.personal
+         if wall>high*1.08 and (not score or value>score)then score=value;best=u end
+      end
+   end
+   if best then
+      t.apprentice=best
+      t.protected[best.id]=true
+      t.keep[best.id]="guard"
+   end
+end
+
 function V.roster(v)
    local c=assert(v.context)
    local t={paid={},followers={},saved={},keep={},archers={},context=c,protected={},target="W",task="foundation"}
@@ -96,6 +127,23 @@ function V.roster(v)
    if anchor then
       local late=P.roster(v)
       late.late=true;late.context=c
+      -- Once Phantom reaches the nominal threshold, the late policy can
+      -- otherwise consume the whole team before a single controller arrives.
+      if late.ready and not late.seraph and #late.archers==0 and late.hero.level<235 then
+         local backup,top
+         for _,u in ipairs(t.paid)do
+            if not late.keep[u.id] and T.cost(u)<=late.free then
+               local p=V.actor(u,c)
+               local value=p.personal*(1+p.sustain)
+               if not top or value>top then backup,top=u,value end
+            end
+         end
+         if backup then
+            late.keep[backup.id]="guard"
+            late.free=late.free-T.cost(backup)
+            late.backup=backup
+         end
+      end
       if not late.ready then late.positions=locations(late)end
       return late
    end
@@ -116,6 +164,7 @@ function V.roster(v)
          if symbol=="A"then t.seraph=key end
       end
    end
+   apprentice(t,v.limit-used)
    if t.hero then t.keep[t.hero.id]="carry"end
    local d=reserve(v,t)
    if d then
@@ -135,6 +184,7 @@ end
 
 function V.position(t,u,n)
    if t.positions and not u.follower then return unpack(assert(t.positions[u.id]))end
+   if u==t.backup then return V.actor(u,t.context).ranged and 309 or 392,209 end
    return P.position(t,u,n)
 end
 
@@ -180,6 +230,7 @@ function V.absorb(v,t,donor,deploy)
    if #t.paid<2 then return end
    local best
    local function record(a,d,x,priority,score,power,depth,nextDonor)
+      if a==t.apprentice then score=score+min(80,t.base*.105)end
       if not must and not donor then
          if #t.paid==2 and (x.rank==a.rank or power<t.base*1.12)then return end
          local costly=d.grade=="rare"or d.grade=="legendary"or d.rank>=2
