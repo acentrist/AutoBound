@@ -13,6 +13,7 @@ import campaign_report as campaign
 from expedition import HERE, digest, require
 import expedition_store as store
 import policy_replay
+import roster_replay
 import private_study
 import sprint
 import tempo
@@ -57,6 +58,8 @@ def audit(root, library=None):
     reports, totals, decisions = [], Counter(), Counter()
     folders = sorted(p for p in root.glob("expedition-*-*") if p.is_dir())
     require(folders, "Missing expedition archives")
+    book = roster_replay.check_tables()
+    roster = roster_replay.verify(folders, library, book) if library else {"forms": len(book["forms"])}
     with tempfile.TemporaryDirectory() as scratch:
         copy = Path(scratch)
         for archive in folders:
@@ -92,7 +95,7 @@ def audit(root, library=None):
             require(extra["build"] == data["build"], "Different experiment build")
             experiments.append(dict(study=extra["study"], stream=extra["stream"]))
     return dict(build=data["build"], totals=dict(totals), selected=data["selected"], outputs=outputs,
-                experiments=experiments,
+                experiments=experiments, roster=roster,
                 lua=digest(library) if library else None, decisions=dict(decisions), archives=reports)
 
 
@@ -115,6 +118,7 @@ def main():
     result = audit(args.root, library)
     result["tests"] = test_result
     print("Verified archives", result["totals"])
+    print("Roster", result["roster"])
     if result["experiments"]:
         print("Separate experiments", len(result["experiments"]))
     if result["decisions"]:
