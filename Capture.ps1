@@ -7,7 +7,9 @@ param(
     [string]$OutDir = (Join-Path $PSScriptRoot 'output'),
     [string]$Previous,
     [switch]$WithMechanics,
-    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo','sprint','openingcase','relaycase','atlas','effects','counterplay')][string]$Study,
+    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo','sprint','openingcase','relaycase','atlas','effects','counterplay','practice')][string]$Study,
+    [ValidateRange(0,1000)][int]$PracticeWaves=0,
+    [ValidateRange(1,120)][int]$PracticeSteps=1,
     [ValidatePattern('^(?:get|step|native|jit):[0-9]+(?:\.[0-9]+)?$')][string]$BattleClock,
     [ValidatePattern('^(?:(?:get|step|native|profile|jit):[0-9]+(?:\.[0-9]+)?)(?:,(?:get|step|native|profile|jit):[0-9]+(?:\.[0-9]+)?)*$')]
     [string]$TempoSpec = 'get:1,get:1,native:2,native:3,get:3,get:8,step:3,step:8,step:12,profile:1',
@@ -24,6 +26,10 @@ param(
 $ErrorActionPreference='Stop'
 if ($Study -and $WithMechanics) {throw 'Choose either -Study or -WithMechanics'}
 if ($PreviousStudy -and !$Study) {throw 'Use -Study with -PreviousStudy'}
+if ($Study -ne 'practice' -and ($PSBoundParameters.ContainsKey('PracticeWaves') -or $PSBoundParameters.ContainsKey('PracticeSteps'))) {
+    throw 'Use -PracticeWaves and -PracticeSteps only with -Study practice.'
+}
+if ($Study -eq 'practice' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Practice uses the running game settings.'}
 if ($Study -ne 'tempo' -and ($PSBoundParameters.ContainsKey('TempoSpec') -or $PSBoundParameters.ContainsKey('TempoWave'))) {
     throw 'Timing experiments require -Study tempo. Expedition clocks are fixed.'
 }
@@ -42,7 +48,7 @@ if ($pivot -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^pivot:\d+:\d+
 if ($vanguard -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^vanguard:\d+:\d+(,vanguard:\d+:\d+)*$')) {
     throw 'Use a separate fixed-clock expedition for Vanguard.'
 }
-$standalone = $instrumented -or $Study -in 'tempo','atlas','effects'
+$standalone = $instrumented -or $Study -in 'tempo','atlas','effects','practice'
 $collectLab = $WithMechanics -or $Study
 $GameDir=(Resolve-Path -LiteralPath $GameDir).Path
 $gameExe=Join-Path $GameDir 'Slotbound.exe'
@@ -84,7 +90,10 @@ if ($standalone) {
     $files['revision']=if ($LASTEXITCODE) {'unversioned'} else {$revision}
     $files['study']=$Study
     $files['build']=$build
-    if ($Study -eq 'tempo') {
+    if ($Study -eq 'practice') {
+        $files['waves']=$PracticeWaves
+        $files['steps']=$PracticeSteps
+    } elseif ($Study -eq 'tempo') {
         $files['spec']=$TempoSpec
         $files['wave']=$TempoWave
     } elseif ($Study -notin 'openingcase','relaycase','atlas','effects','counterplay') { $files['spec']=$RunSpec }
@@ -134,6 +143,27 @@ if ($collectLab) {
     $observer=[IO.File]::ReadAllText($source)
     $marker='pcall(collect)'
     if (($observer.Split($marker,[StringSplitOptions]::None)).Count -ne 2) {throw 'Catalog entry point changed'}
+    if ($Study -eq 'practice') {
+        # Do not stage the simulator, its RNG or its test profile in the visible game.
+        $sections=@("local Run={waves=$PracticeWaves,steps=$PracticeSteps}")
+        $practice=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Practice') -File -Filter '*.lua' | Sort-Object Name)
+        $sources=@('Lab/00_setup.lua','Lab/85_session_helpers.lua','Expedition/20_policy.lua',
+            'Expedition/22_choices.lua','Expedition/24_hammer.lua','Pivot/10_route.lua')
+        $sources+=@($practice | ForEach-Object { 'Practice/'+$_.Name })
+        foreach ($relative in $sources) {
+            $path=Join-Path $PSScriptRoot $relative
+            $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+            $code=[IO.File]::ReadAllText($path)
+            if ($relative -eq 'Lab/00_setup.lua') {
+                $code=$code.Substring(0,$code.IndexOf('local function area()'))+"`nlocal Expedition={}"
+            } elseif ($relative -eq 'Lab/85_session_helpers.lua') {
+                $code=$code.Substring(0,$code.IndexOf('local function privateHandler'))
+            } elseif ($relative -eq 'Expedition/24_hammer.lua') {
+                $code=$code.Substring(0,$code.IndexOf('function H.play('))+"end`n"
+            }
+            $sections+=$code
+        }
+    } else {
     $sections=foreach ($part in $parts) {
         if ($instrumented -and $part.Name -eq '99_run.lua') {
             "local Expedition={spec='$RunSpec',battleLimit=$BattleLimit}"
@@ -219,6 +249,7 @@ if ($collectLab) {
         }
         $files["Lab/"+$part.Name]=(Get-FileHash -LiteralPath $part.FullName).Hash.ToLowerInvariant()
         [IO.File]::ReadAllText($part.FullName)
+    }
     }
     $observer=$observer.Replace($marker,'pcall(function() collect(); runLab() end)')
     $program="local function runLab()`n"+($sections -join "`n")+"`nend`n"+$observer

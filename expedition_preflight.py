@@ -44,7 +44,10 @@ def validate(files, plan):
 
 def check(stage, library):
     files = load(stage / "files.json")
-    if files["study"] == "counterplay":
+    if files["study"] == "practice":
+        from practice import config
+        count = config(files)
+    elif files["study"] == "counterplay":
         from counterplay import config
         count = config(files)
     elif files["study"] == "effects":
