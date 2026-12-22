@@ -1,0 +1,86 @@
+"""Private save envelopes, file integrity and data-only Lua round trips."""
+import hashlib
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+from autobound.core.records import load, read_lines
+from autobound.policy.policy_replay import LIBRARY, Lua
+from autobound.policy.roster_index import lua_value
+from autobound.watch import assemble, checkpoints
+from autobound.workspace import source_file
+
+DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
+
+
+class Checkpoints(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.mods = self.root / "mods"
+        self.mods.mkdir()
+        self.slot = self.mods / "checkpoint-7.json"
+        self.saved = dict(schema=1, build=assemble.BUILD, stage=1, endless=True, machine="nudge",
+                          after=7, hp=7, state={}, slot={"#4": 1, "##2": "text"})
+        self.ref = self.save(self.saved)
+
+    def save(self, record):
+        data = json.dumps(record).encode()
+        self.slot.write_bytes(data)
+        return dict(after=7, hp=7, sha256=hashlib.sha256(data).hexdigest(), bytes=len(data))
+
+    def test_read_only_the_last_committed_file(self):
+        (self.mods / "checkpoint-8.json.tmp").write_bytes(b"{")
+        (self.mods / "checkpoint-8.json").write_bytes(b"{}")
+        self.assertEqual(checkpoints.read_checkpoint(self.root, self.ref, assemble.BUILD), self.saved)
+        self.slot.write_bytes(b"x" * self.ref["bytes"])
+        with self.assertRaisesRegex(ValueError, "digest"):
+            checkpoints.read_checkpoint(self.root, self.ref, assemble.BUILD)
+        self.slot.write_bytes(b"")
+        with self.assertRaisesRegex(ValueError, "truncated"):
+            checkpoints.read_checkpoint(self.root, self.ref, assemble.BUILD)
+
+    def test_reject_wrong_stage_machine_wave_and_malformed_index(self):
+        for key, value in {"schema": 2, "stage": 2, "endless": False, "machine": "blast", "after": 8,
+                           "hp": 5, "slot": {}, "build": "other"}.items():
+            with self.subTest(key), self.assertRaisesRegex(ValueError, "Wrong private checkpoint"):
+                ref = self.save({**self.saved, key: value})
+                checkpoints.read_checkpoint(self.root, ref, assemble.BUILD)
+        for index in ("#-0", "#abc", "#1.5", "#12345678901234567", "#01"):
+            with self.subTest(index), self.assertRaisesRegex(ValueError, "index"):
+                checkpoints.slot_literal({index: 1})
+
+    @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
+    def test_complete_replacement_and_sparse_round_trip(self):
+        path = lua_value(self.mods.as_posix())
+        with Lua(DLL) as vm:
+            vm.execute(f"package.loaded.lovely={{mod_dir={path}}};Watch={{build='{assemble.BUILD}'}}")
+            vm.execute("""
+            love={timer={getTime=function()return 0 end},data={
+               hash=function(k,bytes)assert(k=="sha256");return bytes end,
+               encode=function()return string.rep("0",64)end}}
+            """)
+            vm.execute(source_file("Watch/00_journal.lua").read_text(encoding="utf8") + "\n" +
+                       source_file("Watch/06_checkpoint.lua").read_text(encoding="utf8"))
+            vm.execute("""
+            Watch.isolated=true;Watch.hp=7;Watch.check=function()assert(Watch.isolated)end
+            value={[0]={x=1},[79]="wide",["#79"]="literal",["79"]="string",[-2]=false,empty={}}
+            Watch.closed=5;Watch.storeCheckpoint(value,{})
+            Watch.closed=6;Watch.pending={};assert(not pcall(Watch.storeCheckpoint,value,{}));Watch.pending=nil
+            local cycle={};cycle[1]=cycle;assert(not pcall(Watch.storeCheckpoint,cycle,{}))
+            """)
+            self.assertTrue((self.mods / "checkpoint-5.json").is_file())
+            vm.execute("Watch.storeCheckpoint(value,{})")
+            self.assertFalse((self.mods / "checkpoint-5.json").exists())
+            file = self.mods / "checkpoint-6.json"
+            receipt = list(read_lines(self.mods / "watch.jsonl"))[-1]
+            self.assertEqual(receipt["kind"], "checkpoint")
+            self.assertEqual(receipt["data"]["bytes"], file.stat().st_size)
+            data = load(file)["slot"]
+            data['"] = 0 } rogue = 1 --'] = '"] = 0 } rogue = 2 --'
+            vm.execute("restored=" + checkpoints.slot_literal(data))
+            vm.execute("""
+            assert(rogue==nil and restored[0].x==1 and restored[79]=="wide"and restored["#79"]=="literal"
+                   and restored["79"]=="string"and restored[-2]==false and not next(restored.empty))
+            """)

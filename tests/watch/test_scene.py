@@ -99,6 +99,26 @@ class Scene(unittest.TestCase):
         self.assertEqual(journal(False), with_pointer)
         self.assertNotIn("pointer", self.result)
 
+    def test_only_a_completed_wave_can_supply_a_checkpoint(self):
+        self.session(False)
+        index = next(e["n"] for e in self.events if e["kind"] == "closed")
+        ref = dict(after=1, hp=7, bytes=150, sha256="1" * 64)
+
+        def insert(i, receipt=ref, duplicate=False):
+            event = dict(self.events[i-1], kind="checkpoint", data=receipt)
+            history = self.events[:i] + [event] * (2 if duplicate else 1) + self.events[i:]
+            return [dict(row, n=n) for n, row in enumerate(history, 1)]
+
+        good = insert(index)
+        self.assertEqual(receipts.verify(good, self.result, self.options)["checkpoint"], ref)
+        open_run = receipts.verify(good[:-1], None, self.options, progress=True)
+        self.assertEqual(open_run["checkpoint"], ref)
+        after_action = next(e["n"] for e in self.events[index:] if e["kind"] == "accepted")
+        for bad in [insert(index-1), insert(index, dict(ref, after=2)), insert(index, dict(ref, hp=5)),
+                    insert(index, dict(ref, sha256="invalid")), insert(index, duplicate=True), insert(after_action)]:
+            with self.assertRaisesRegex(ValueError, "checkpoint"):
+                receipts.verify(bad, self.result, self.options)
+
     def test_focus_hover_and_accidental_clicks_leave_the_same_journal(self):
         self.session(False)
         baseline = self.events[1:-1]

@@ -7,6 +7,7 @@ from time import time
 from autobound.core.records import digest, load, read_lines, require
 from autobound.watch import lineup
 from autobound.watch.assemble import BUILD, MOD
+from autobound.watch.checkpoints import check_reference
 from autobound.watch.controls import Screens
 from autobound.watch.hold_checks import Transfers
 from autobound.watch.input_checks import ManualCores, Replacement, confirm, number, settlement
@@ -22,7 +23,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
     manual = ManualCores()
     started = guarded = done = False
     closed = actions = num = frame = at = 0
-    pending = battle = last_door = None
+    pending = battle = last_door = checkpoint = None
     minimum = None
     speeds, observed = [], set()
     spin = stone = hp = fighters = None
@@ -42,7 +43,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                     "Unknown startup settings")
             continue
         require(kind == "end" or not terminal, "Play after defeat")
-        if started and kind != "end":
+        if started and kind not in ("end", "checkpoint"):
             require(ev["wave"] == closed+1, "Action assigned to wrong wave")
         if kind == "guard":
             require(not guarded and not pending and x["identity"] == "AutoBoundWatch", "Unexpected isolation")
@@ -164,6 +165,12 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             minimum = min(minimum, x["hp"])
             closed = battle
             battle = None
+        elif kind == "checkpoint":
+            require(started and closed and not (pending or battle or spin or transfers.preview or actions_this_wave)
+                    and ev["wave"] in (closed, closed + 1) and (not checkpoint or checkpoint["after"] < closed),
+                    "Private checkpoint outside a completed wave")
+            check_reference(x, closed, hp)
+            checkpoint = x
         elif kind == "end":
             require((x == result or progress and result is None) and guarded == x["isolated"] and closed == x["closed"]
                     and x["accepted"] == actions and x.get("pending") == (pending and pending["name"]),
@@ -202,6 +209,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
     timing = dict(opening_s=round(opening, 3) if started else None, closed_s=round(completed, 3),
                   preparation_s=round(completed-battle_seconds, 3), combat_s=round(battle_seconds, 3))
     absorption = transfers.report(pending)
+    extra = {"checkpoint": checkpoint} if checkpoint else {}
     if progress and result is None:
         require(num > 0, "No complete startup event yet")
         return dict(reason="unsealed", waves=closed, observed_wins=wins, observed_losses=losses,
@@ -210,13 +218,13 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                     pending=pending and pending["name"],
                     next_step=pending and (pending["expected"][0] if pending["expected"] else "receipt"),
                     last_lineup=deployed, current_speed=speeds[-1] if speeds else None,
-                    target=options["waves"], timing=timing, absorption=absorption)
+                    target=options["waves"], timing=timing, absorption=absorption, **extra)
     require(done and result is not None, "Session has no final receipt")
     report = dict(reason=result["reason"], waves=closed, actions=actions, transactions=dict(counts),
                   observed_wins=wins, observed_losses=losses, without_result=closed-wins-losses,
                   frames=frame, events=num, minimum_hp=minimum, native_speeds=sorted(observed), elapsed_s=round(at, 3),
                   damage_waves=damage, spin_gold=total_spent, shop_essence=shop_spent,
-                  detail=result.get("detail"), timing=timing)
+                  detail=result.get("detail"), timing=timing, **extra)
     if "bulk" in options and not options["inspect"]:
         report["absorption"] = absorption
     return report
