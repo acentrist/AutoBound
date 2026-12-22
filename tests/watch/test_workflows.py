@@ -139,6 +139,34 @@ class Workflows(unittest.TestCase):
         self.assertEqual(first["grid"], last["grid"])
         self.assertFalse(after["active"])
 
+    def test_unused_nudge_needs_continuous_availability_and_never_repeats(self):
+        self.assertEqual(self.play("unusedNudge")["transactions"], {"nudge_unused": 1})
+        events, result, options = self.journal
+        self.assertEqual(sum(e["kind"] == "delivery" for e in events), 1)
+        self.assertIn("Skipping for this wave", self.progress)
+        clock = Performance()
+        receipts.verify(clock.track(events), result, options)
+        self.assertEqual(set(clock.report()["actions"]), {"nudge_unused"})
+        for key, value in (("elapsed", .1), ("frames", 42), ("before", {}), ("after", {})):
+            altered = deepcopy(events)
+            proof = next(e["data"]["receipt"]["unused"] for e in altered if e["kind"] == "accepted")
+            proof[key] = value
+            with self.assertRaisesRegex(ValueError, "Nudge"):
+                receipts.verify(altered, result, options)
+        again = deepcopy(next(e for e in events if e["kind"] == "request"))
+        again.update(n=events[-1]["n"], frame=events[-1]["frame"]+1, t=events[-1]["t"]+.1)
+        again["data"]["action"] = 2
+        with self.assertRaisesRegex(ValueError, "Repeated unused Nudge"):
+            receipts.verify(events[:-1] + [again], None, options, progress=True)
+
+    def test_nudge_can_settle_late_but_any_transient_change_prevents_an_unused_receipt(self):
+        self.assertEqual(self.play("unusedNudge", "delayed")["transactions"], {"nudge": 1})
+        self.assertEqual(self.play("unusedNudge", "late", "Unexpected late Nudge")["actions"], 1)
+        self.assertEqual(self.play("unusedNudge", "roster", "Field changed")["actions"], 0)
+        for variant in ("animation", "board", "column", "money"):
+            with self.subTest(variant=variant):
+                self.assertEqual(self.play("unusedNudge", variant, "No receipt for nudge")["actions"], 0)
+
     def test_observed_discounts(self):
         self.assertEqual(self.play("checkDiscount")["actions"], 0)
 

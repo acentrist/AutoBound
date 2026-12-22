@@ -61,6 +61,8 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             require(started != x["name"].startswith("menu_"), "Action outside the expected screen")
             require(battle is None and x["name"] != "speed", "Combat or speed input is disabled")
             steps = screens.request(x)
+            require(x["name"] != "nudge" or not actions_this_wave["nudge_unused"],
+                    "Repeated unused Nudge")
             pending = dict(name=x["name"], expected=steps, control=x["control"], last=frame, info=x["info"], at=at)
             transfers.request(pending)
         elif kind == "delivery":
@@ -78,6 +80,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             require(x["control"] == pending["control"] and x["step"] == pending["expected"].pop(0),
                     "Delivery differs from visible intent")
             pending["last"] = frame
+            pending["delivered_at"] = at
         elif kind == "accepted":
             require(pending and not pending["expected"]
                     and frame > pending["last"] and x["action"] == actions+1 and pending["name"] == x["name"],
@@ -117,6 +120,13 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                 spin[2].add(receipt["col"])
             elif name == "nudge":
                 require(not spin and receipt["wave"] == closed+1, "Unsettled Nudge")
+                if "unused" in receipt:
+                    proof = receipt["unused"]
+                    require(options.get("controls") == 2 and pending["control"]["via"] == "target"
+                            and frame - pending["last"] == proof["frames"]
+                            and abs(at - pending["delivered_at"] - proof["elapsed"]) < .1,
+                            "Unused Nudge interval mismatch")
+                    name = "nudge_unused"
             counts[name] += 1
             if started:
                 actions_this_wave[name] += 1

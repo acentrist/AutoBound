@@ -279,6 +279,20 @@ def confirm(name, info, receipt):
         if "index" in info:
             require(all(number(info[k]) and info[k] == receipt[k] for k in ("index", "total", "paid")),
                     "Nudge spin changed")
+        if "unused" in receipt:
+            proof = receipt["unused"]
+            require(isinstance(proof, dict) and "torch" not in receipt and after == layout
+                    and number(proof.get("frames")) and proof["frames"] >= 12
+                    and type(proof.get("elapsed")) in (int, float) and proof["elapsed"] >= 1.5,
+                    "Incomplete unused Nudge observation")
+            before = proof.get("before")
+            require(isinstance(before, dict) and proof.get("after") == before
+                    and before.get("enabled") is True and before.get("used") is False
+                    and before.get("active") is False and before.get("col") == col
+                    and all(before.get(k) == receipt[k] for k in ("index", "total", "paid", "grid", "wave"))
+                    and all(number(before.get(k)) for k in ("gold", "essence", "credits", "left", "roster")),
+                    "Changed state after unused Nudge")
+            return
         if "torch" in receipt:
             torch = receipt["torch"]
             mask, shift = torch["mask"], torch["shift"]

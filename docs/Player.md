@@ -31,6 +31,8 @@ You can hover over the team during a transfer. A click or drag from your mouse c
 
 The player also checks the current shop stock, sold slots, budget, discounts and redraws before opening the store. It stays on the field when a known current offer needs no action. It opens the store to check uncertain stock and for every purchase or redraw.
 
+If the game leaves a Nudge button enabled and unused after a click, AutoBound can skip that optional assist for the rest of the wave. It verifies the control, board, counters, team and balances first. The report counts this as `nudge_unused`. It never tries a second click to force a shift.
+
 ## Options
 
 From PowerShell in the extracted AutoBound folder, combine these options as needed.

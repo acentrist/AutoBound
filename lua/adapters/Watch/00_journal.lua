@@ -116,6 +116,7 @@ function W.progress(p,r)
    elseif name=="promote"then line="Promoted to "..Expedition.book.forms[r.form].name
    elseif name=="awaken"then line="Awakening "..r.stage.." | "..label("awakening",r.choice)
    elseif name=="door"then line="Door "..info.depth.." | "..r.reward
+   elseif name=="nudge"and r.unused then line="Nudge still available | Skipping for this wave"
    elseif name=="absorb_lock"then
       line="Released saved donor #"..r.id
    elseif name=="absorb_drag"and r.returned then

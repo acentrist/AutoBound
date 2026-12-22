@@ -8,7 +8,7 @@ Open [AutoBound.cmd](../AutoBound.cmd) for a fresh session or [Resume.cmd](../Re
 2. Open [AutoBound.cmd](../AutoBound.cmd) in the extracted folder. Keep the console open while the game runs. The first launch needs an internet connection to obtain the pinned Lovely 0.10.0 archive. PowerShell 7.2+ and Python 3.11+ must be on PATH.
 3. Watch the normal game window. The console displays wave, HP, confirmed action count, elapsed time and current task. It also reports rate-ups, purchases, promotions, awakenings and door rewards. You can switch between 1×, 2× and 3× during battle. Press **F8** in the game to stop. Leave the console open until cleanup finishes.
 
-The default continues until a defeat, a stop request or an unrecognized state. To stop after a short session instead, use PowerShell from the project directory.
+The default plays one run until a defeat, a stop request or an unrecognized state. Game over records `defeat`, closes Slotbound and ends the launcher after cleanup and a final key press. It cannot start a second run. To stop after a short session instead, use PowerShell from the project directory.
 
 ```powershell
 .\AutoBound.cmd -Waves 3
@@ -73,7 +73,11 @@ The [shop check](../lua/adapters/Watch/30_menus.lua) uses the settled battlefiel
 
 The ordinary field delay and initial guide movement are now 80 ms. A drag uses 60 ms for each subsequent step. The imprint control has 95 ms from its first visible frame. Every command still resolves the current control before activation. A slow draw advances at most 40 ms of an input wait. The driver leaves the game's own reveal, settlement and combat timers alone.
 
-Nudge uses the enabled on-screen column button. A previous shortcut passed the eligibility check at W78 without starting a shift. The driver still requires the game's used-wave marker and unchanged spin counters. A toolbar can slide in after a private save loads. An equipped core must be on screen and in its original slot at delivery.
+Nudge uses the enabled on-screen column button. A previous shortcut passed the eligibility check at W78 without starting a shift. A successful shift requires the game's used-wave marker and unchanged spin counters. A toolbar can slide in after a private save loads. An equipped core must be on screen and in its original slot at delivery.
+
+At W58 the first column showed three matching symbols. The click left Nudge available, without the used-wave marker or an observed shift. A still picture alone cannot distinguish a refusal from a shift that drew the same symbol. Watch checks that the game continues to offer the same column, with no use marker, animation, pending payout or change to the board, balances, credits, roster count or spin counters. These conditions must hold from delivery through at least 12 frames and 1.5 seconds. It compares the members and equipment again before skipping the assist for this wave. A transient change rules out skipping. Any later use marker or unexpected Nudge animation stops play.
+
+The session and timing reports distinguish `nudge_unused` from a completed shift. The wave table counts successful shifts only. The driver sends no second Nudge for that wave. This exception applies only to an optional assist. Purchases and transfers still require their exact receipts.
 
 A Nudge can trigger Witch's Torch. The driver observes the shifted board and the protected cells before the reroll, then checks the final board. The selected reel must shift in the requested direction, the other reels must initially stay in place and all protected cells must survive the reroll. The wave spin index, total spins and paid spins must stay unchanged. A second Nudge is never sent to recover a lost receipt.
 

@@ -412,6 +412,41 @@ end
 local function unit(x,sym)
    return {x=x,y=200,sym=sym or "W",grade="normal",absorbLV=1,rank=1,imprints={},randomOptions={}}
 end
+function unusedNudge(change)
+   -- The W58 board. The first column stays S/S/S even for some real shifts.
+   local t={assist=true,plan={target="W"}}
+   W.turn=t;b.stage=1;b.endless={};b.baseHP=7;b.absorbMode=true
+   for i=1,15 do b.rosterUnits[i]=unit(241+i*7);b.rosterSymbols[i]="W"end
+   slot.grid={{"S","A","M"},{"S","S","S"},{"S","W","S"}}
+   slot.result.checked=true
+   coins=109;jungsu=68;spinCost=150;spinsLeft=4;spinsInWave=2;spinCount=169;paidSpinsInWave=2
+   ui._nudgeEnabled=true;ui._nudgeEnabledByIndex={true,true,true}
+   ui.unitSpawnBannerState={active=true}
+   equip(1,"27")
+   local shifting=false
+   function slot:isNudging()return shifting end
+   assert(W.assist(t))
+   for i=1,20 do step();if W.pending.up then break end end
+   assert(W.pending.up and delivered==380 and W.pending.available)
+   for i=1,10 do step()end
+   assert(W.pending and W.pending.available)
+   if change=="animation"then shifting=true
+   elseif change=="column"then ui._nudgeEnabledByIndex[1]=false
+   elseif change=="money"then coins=108
+   elseif change=="roster"then b.rosterUnits[1]=unit(248)
+   elseif change=="delayed"then ui._nudgeUsedWaveId=1
+   elseif change=="board"then slot.grid[1][2]="J"end
+   step()
+   shifting=false;ui._nudgeEnabledByIndex[1]=true;coins=109;slot.grid[1][2]="A"
+   ui.unitSpawnBannerState.active=false
+   for i=1,35 do if not W.pending then break end;step()end
+   if W.pending then seconds=seconds+41;return step()end
+   if change=="delayed"then assert(not t.nudgeSkipped);return end
+   assert(t.nudgeSkipped)
+   t.assist=true
+   assert(not W.assist(t)and not t.assist and not W.pending)
+   if change=="late"then ui._nudgeUsedWaveId=1;W.observe()end
+end
 function placeLastUnit(change)
    local u=unit(255)
    b.rosterUnits={u};b.rosterSymbols={"W"}

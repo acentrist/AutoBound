@@ -41,6 +41,8 @@ class Performance:
         if kind != "accepted":
             return
         name = x["name"]
+        if name == "nudge" and "unused" in x["receipt"]:
+            name = "nudge_unused"
         duration = now - self.start
         self.actions[name].update(count=1, total_s=duration, before_input_s=self.first-self.start,
                                   input_s=self.last-self.first, receipt_s=now-self.last)

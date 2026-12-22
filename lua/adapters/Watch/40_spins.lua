@@ -210,7 +210,7 @@ local function hammerView(t)
       strips[i]=table.concat(symbols)
    end
    local request={strips=strips,target=t.plan.target,actions={}}
-   if ui._nudgeEnabled and ui._nudgeUsedWaveId~=W.wave then
+   if not t.nudgeSkipped and ui._nudgeEnabled and ui._nudgeUsedWaveId~=W.wave then
       for c=1,3 do
          request.actions[#request.actions+1]={col=c,direction=1,cycle=false}
          if W.equipped("36")then request.actions[#request.actions+1]={col=c,direction=-1,cycle=false}end
@@ -331,10 +331,40 @@ local function shifted(start,code,a)
    end
    return true
 end
-local function nudgeResult(view,a)
+-- A click can leave the original column enabled without starting a shift.
+-- Observe the same positive availability continuously. Any interruption
+-- disqualifies this path, even if the original picture later returns.
+local function available(p,col)
+   if type(slot.isNudging)~="function"or slot:isNudging()or W.spinning()
+      or not (slot.result and slot.result.checked)or not ui._nudgeEnabled
+      or (ui._nudgeEnabledByIndex or {})[col]~=true or ui._nudgeUsedWaveId==W.wave
+      or ui._nudgeUsedSpinWaveId==W.wave or uiLocked or ui._coinPopupsActive
+      or slot._preSpinSeq and slot._preSpinSeq.active or W.b.mode~="spin"
+      or W.b.gameOver or not __slotCanPrepareBattlefieldNow()
+      or #W.b.rosterSymbols~=#W.b.rosterUnits or W.surface()~="field"
+      or not W.find(p.control.id)then return end
+   return {grid=W.grid(),wave=W.wave,col=col,index=spinsInWave,total=spinCount,paid=paidSpinsInWave,
+           gold=coins,essence=jungsu,credits=freeSpinCredits,left=spinsLeft,roster=#W.b.rosterUnits,
+           enabled=true,used=false,active=false}
+end
+local function unchanged(p,t,a)
+   local watch=p.available
+   if not watch then return end
+   local now=available(p,a.col)
+   if not now or W.json(now)~=watch.state then p.available=nil;return end
+   local frames=W.frame-p.up
+   local elapsed=W.time()-watch.at
+   if frames<12 or elapsed<1.5 then return end
+   assert(W.json(W.field())==watch.field,"Field changed after unused Nudge")
+   t.nudgeSkipped=true
+   return {grid=now.grid,wave=now.wave,index=now.index,total=now.total,paid=now.paid,
+           unused={before=watch.before,after=now,frames=frames,elapsed=elapsed}}
+end
+local function nudgeResult(view,a,t)
    local p=W.pending
    if not p.nudgeAfter then p.nudgeAfter=W.nudgeState()end
-   if ui._nudgeUsedWaveId~=W.wave then return end
+   if ui._nudgeUsedWaveId~=W.wave then return unchanged(p,t,a)end
+   p.available=nil
    local before=p.nudgeBefore
    assert(spinsInWave==before.index and spinCount==before.total and paidSpinsInWave==before.paid
           and (not ui._nudgeUsedSpinIndex or ui._nudgeUsedSpinIndex==before.index)
@@ -363,6 +393,7 @@ local function nudgeResult(view,a)
 end
 function W.assist(t)
    if not t.assist then return false end
+   if t.nudgeSkipped then t.assist=false;return false end
    local grid=W.grid()
    if not grid then return W.wait("Nudge board")end
    local legal,points={},{}
@@ -404,10 +435,14 @@ function W.assist(t)
       stable=stable or W.time()
       if W.time()-stable<.12 then return false end
       W.pending.nudgeBefore=W.nudgeState()
+      local before=available(W.pending,a.col)
+      if before then
+         W.pending.available={before=before,state=W.json(before),at=W.time(),field=W.json(W.field())}
+      end
       return true
    end
    local info={view=view,choice=a,index=spinsInWave,total=spinCount,paid=paidSpinsInWave}
-   W.issue("nudge",points[a.direction*a.col],info,function()return nudgeResult(view,a)end,function()
+   W.issue("nudge",points[a.direction*a.col],info,function()return nudgeResult(view,a,t)end,function()
       return grid==W.grid()and ui._nudgeUsedWaveId~=W.wave and spinsInWave==info.index
          and spinCount==info.total and paidSpinsInWave==info.paid
    end,40,ready)
