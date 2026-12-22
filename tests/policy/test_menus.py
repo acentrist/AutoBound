@@ -101,6 +101,9 @@ class Decisions(unittest.TestCase):
         end
         """)
 
+    def test_complete_line_and_final_materials(self):
+        self.vm.execute(Path(__file__).with_name("late_supply.lua").read_text(encoding="utf8"))
+
     def check(self, **view):
         wanted = nudge.decide(view)
         self.vm.call("compare", dict(view=view, expected=wanted))
@@ -562,7 +565,7 @@ class Decisions(unittest.TestCase):
               if x~=y then
                  local a,b={id=x,ready=true},{id=y,ready=true}
                  for _,task in ipairs({"foundation","archers","earthquake","seraph","recruits","first_recruit",
-                                       "aura","blind","power","support"})do
+                                       "aura","blind","power","support","execute","transfer","relentless"})do
                     assert(F.stone({a,b},task)~=F.stone({b,a},task))
                     assert(F.stone({a,{id=y,ready=false}},task)==1)
                  end

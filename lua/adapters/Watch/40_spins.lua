@@ -67,7 +67,7 @@ function W.stone(t)
    local objective="foundation"
    if #W.b.rosterUnits>0 and W.grid()then
       local v,team=W.view()
-      objective=V.spin(v,team).task
+      objective=F.supply(v,team).task
    end
    local pos=F.stone(cards,objective)
    if not pos then return false end

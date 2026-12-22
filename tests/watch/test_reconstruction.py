@@ -46,9 +46,15 @@ class Reconstruction(unittest.TestCase):
                     out = v.read_json("comparePlan", data)
                     counts["plan"] += 1
                     if not out["matched"]:
-                        self.assertEqual((data["choice"]["task"], out["task"]), ("earthquake", "recruits"))
-                        self.assertEqual((data["choice"]["target"], out["target"]), ("W", "D"))
-                        differences["plan"] += 1
+                        old = data["choice"]
+                        if data["input"]["wave"] in range(143, 152):
+                            self.assertEqual((old["task"], out["task"]), ("support", "earthquake"))
+                            self.assertEqual((old["target"], out["target"]), ("A", "W"))
+                            differences["last_archer"] += 1
+                        else:
+                            self.assertEqual((old["task"], out["task"]), ("earthquake", "recruits"))
+                            self.assertEqual((old["target"], out["target"]), ("W", "D"))
+                            differences["plan"] += 1
                     continue
                 if event["kind"] not in ("request", "accepted") or data["kind"] not in ("intake", "battle"):
                     continue
@@ -83,4 +89,4 @@ class Reconstruction(unittest.TestCase):
         self.assertEqual(swaps, [(29, "brace", "self_destruct"), (32, "chain", "pierce")])
         self.assertEqual(counts["positions"], 1405)
         self.assertEqual((counts["insert"], counts["upgrade"], counts["convert"]), (44, 117, 2258))
-        self.assertEqual(differences, {"plan": 36, "roles": 32}, (counts, differences))
+        self.assertEqual(differences, {"plan": 36, "roles": 32, "last_archer": 9}, (counts, differences))

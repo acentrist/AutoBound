@@ -93,6 +93,14 @@ Keep candidate stops 6–64 and already accepted stops. Group each column by whi
 
 On the Nudge sample the historical plans projected 482 direct target jackpots and the actual first reveals supplied 447. The restricted windows contain 442 direct target jackpots. With these windows, adding a downward Nudge opportunity to the score raises the sum of nominal target jackpot probabilities from 28.4 to 75.7 across the 1,389 spins. It reduces lines for the chosen symbol from 8,630 to 8,389. Both calculations assume three available downward buttons and no hints. The 47.3 difference is conditional on those assumptions. It does not measure additional recruits or victories. Keep the observed direct result separate from the model.
 
+## After recruitment
+
+The [supply rule](../lua/policy/Menus/16_supply.lua) checks each retained archer after the original planner reaches support. Seek W until every archer has Earthquake, then A until each has Blind 5. Finish Seraph in order with D for Execute 5, M for Transfer 4 and D for Relentless 5. Return to A for support. Recompute after every change. Bloodline can use a spare donor only. These are targets for legal spins within the current budget. The policy never waits indefinitely for a particular draw.
+
+On the W1000 reference formation, the [late intake test](../tests/policy/late_supply.lua) covers 31 spare families with 32 single traits or none. Two zero-cost archers with Concentration stay as a seventh controller. In the other 1,021 cases, Lifesteal and Transfer materials go to Phantom and the rest go to Seraph. All 1,021 become levels and preserve every held mark. This result applies to the tested formation. Earlier promotions and incomplete loadouts still use the role and capacity rules.
+
+The historical callback run reached the aggregate support threshold with one of six archers still missing Earthquake. The new planner targets W on the nine affected W143–151 observations. Those observations are replays of decisions, without drawing replacement rewards or changing the recorded victories.
+
 ## Verify and inspect
 
 ```powershell

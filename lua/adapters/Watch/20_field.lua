@@ -87,7 +87,7 @@ function W.view()
 end
 function W.plan()
    local view,team=W.view()
-   local choice=V.spin(view,team)
+   local choice=Expedition.pilot.supply(view,team)
    W.turn.plan=T.copy(choice)
    local ready
    W.turn.plan.ban,ready=Expedition.pilot.stamp(choice.ban,view.units)
