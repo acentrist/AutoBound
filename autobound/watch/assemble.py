@@ -52,13 +52,18 @@ def installed(game):
     return files
 
 
-def compose(waves=0, trace=False, inspect=False, *, pointer=True, continuation=None):
-    require(type(waves) is int and 0 <= waves <= 9999, "Invalid wave horizon")
-    require(all(type(x) is bool for x in (trace, inspect, pointer)), "Invalid Watch settings")
+def reviewed_tables():
     book, imprints = load_field_guide()
     awakenings = check_orders(book)
     menus = check_menus()
     require(str(book["build"]) == BUILD, "Wrong roster build")
+    return book, labels(menus, awakenings, imprints)
+
+
+def compose(waves=0, trace=False, inspect=False, *, pointer=True, continuation=None):
+    require(type(waves) is int and 0 <= waves <= 9999, "Invalid wave horizon")
+    require(all(type(x) is bool for x in (trace, inspect, pointer)), "Invalid Watch settings")
+    book, names = reviewed_tables()
     options = dict(waves=waves, inspect=inspect, trace=trace or inspect, build=BUILD,
                    pointer=pointer and not inspect, controls=CONTROLS_VERSION, absorption="individual")
     if continuation is not None:
@@ -67,7 +72,7 @@ def compose(waves=0, trace=False, inspect=False, *, pointer=True, continuation=N
     text = ["local Expedition={}", "Expedition.deployment=" + lua_value(asdict(FIELD)),
             "local Watch=" + lua_value(options), "Watch.profile=" + lua_value(adapter_profile()),
             "Watch.routes=" + lua_value(ROUTES),
-            "Watch.labels=" + lua_value(labels(menus, awakenings, imprints))]
+            "Watch.labels=" + lua_value(names)]
     if continuation is not None:
         data = continuation["data"]
         text.extend(("Watch.privateSlot=" + slot_literal(data["slot"]),

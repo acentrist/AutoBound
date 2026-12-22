@@ -1,0 +1,874 @@
+{
+  "app": 4459590,
+  "attach": "Roster/10_transfer.lua",
+  "audit": {
+    "contract": 200,
+    "cores": {
+      "BanStamp": "04",
+      "BlackNote": "19",
+      "BloodlineSeal": "15",
+      "EchoLantern": "18",
+      "FourLeafClover": "30",
+      "GoldTooth": "31",
+      "GoldenLever": "23",
+      "HammerOfFate": "26",
+      "JesterCandle": "39",
+      "JokerSeed": "13",
+      "MercContract": "10",
+      "MultiEchoMirror": "08",
+      "NutrientLeaf": "11",
+      "OldCrown": "12",
+      "ResonantAnvil": "20",
+      "ResonoscopeChain": "33",
+      "ReverseAxis": "36",
+      "RewindClock": "16",
+      "SporeShroom": "45",
+      "Wildcard": "22",
+      "WitchTorch": "27",
+      "X2": "07"
+    },
+    "firstStop": 6,
+    "manual": [
+      "12",
+      "04",
+      "07",
+      "26"
+    ],
+    "slots": 8,
+    "stand": [
+      "17",
+      "15",
+      "14",
+      "08",
+      "09",
+      "02",
+      "01"
+    ],
+    "stripLength": 64,
+    "surcharge": 200,
+    "targets": [
+      "26",
+      "15",
+      "07",
+      "04",
+      "12",
+      "22",
+      "19",
+      "27"
+    ]
+  },
+  "build": "27477013",
+  "controls": 2,
+  "dataHeader": "SBDAT008",
+  "deployment": {
+    "bottom": 244,
+    "inset": 4,
+    "left": 234,
+    "radius": 15,
+    "right": 394,
+    "top": 174
+  },
+  "destinations": {
+    "confirm": [
+      "endless",
+      "stage"
+    ],
+    "difficulty": [
+      "nudge"
+    ],
+    "endless": [
+      "confirm",
+      "stage"
+    ],
+    "nudge": [
+      "field"
+    ],
+    "stage": [
+      "difficulty"
+    ],
+    "title": [
+      "confirm",
+      "endless"
+    ]
+  },
+  "game": {
+    "Slotbound.dat": "b48361dd282c9fc63014f66c35ffdcc8da08a99075e417a1d90021bc32674647",
+    "Slotbound.exe": "2650c2ed3d4ce224d446ef2b6336d239b4421133232154e5e93e568464604cca",
+    "love.dll": "f8d5d7e976ecc0ecf1870b5fcf4d25cdf9bd3621445a8b8fea54cb4ad5d79816",
+    "lua51.dll": "94fb3e3d4b1f6acce0110e46aadf1ecab1fa17c4ed1ab34caef3c5c2121c208e"
+  },
+  "labels": {
+    "awakening": {
+      "A01": "Long Shot",
+      "A02": "Close Shot",
+      "A04": "Focus Fire",
+      "A05": "Solo Shot",
+      "A07": "Range Pressure",
+      "A08": "Long Reach",
+      "A09": "Heavy Shot",
+      "A11": "Extra Volley",
+      "A12": "Spread Out",
+      "A13": "Follow-up Shot",
+      "A14": "Spread Fire",
+      "A15": "Double Blast",
+      "A16": "Cannon Pursuit",
+      "A17": "Piercing Shell",
+      "A18": "Repelling Bomb",
+      "A19": "Scatter Charge",
+      "A20": "Focused Barrage",
+      "A21": "Rapid Descent",
+      "A22": "Devouring Ward",
+      "A23": "Void Pierce",
+      "A24": "Return Ward",
+      "A25": "Hymn of the Living",
+      "A26": "Duel Snipe",
+      "A27": "Loaded Aftershot",
+      "D01": "Focus",
+      "D02": "Exploit Opening",
+      "D03": "Isolation",
+      "D04": "Paired Strike",
+      "D05": "Face-off",
+      "D06": "Impact Guard",
+      "D08": "Blade Focus",
+      "D10": "Isolated Guard",
+      "D11": "Back to Back",
+      "D12": "Ranged Guard",
+      "D13": "Shared Roots",
+      "D14": "Long Arc",
+      "D15": "Seal Assault",
+      "D16": "Weight of Silence",
+      "D17": "Stern Judgment",
+      "D18": "Glacial Armor",
+      "D19": "Instant Shatter",
+      "D20": "Lingering Gaze",
+      "D21": "Gaze Hunt",
+      "D22": "Inner Harvest",
+      "D23": "Soul Draw",
+      "D24": "Opening Verdict",
+      "D25": "Shared Verdict",
+      "D26": "Empowered Descent",
+      "D27": "Ruinous Landing",
+      "H01": "Mobile Vanguard",
+      "H02": "Steady Charge",
+      "H03": "Lead Guard",
+      "H04": "Ranged Hunter",
+      "H05": "Trample",
+      "H07": "Side by Side",
+      "H08": "Pursuit",
+      "H09": "Mobility",
+      "H10": "Pathfinder",
+      "H11": "Restraint",
+      "H12": "Wing Guard",
+      "H13": "Breakthrough",
+      "H14": "Wing Charge",
+      "H15": "Formation Guard",
+      "H16": "Fivefold Stampede",
+      "H17": "Heavy Breakthrough",
+      "H18": "Quick Signal",
+      "H19": "Rallying Signal",
+      "H20": "Relentless Thrust",
+      "H21": "Opening Cataclysm",
+      "H22": "Lunar Veil",
+      "H23": "Cradled Moon",
+      "H24": "Thick Roots",
+      "H25": "Spreading Roots",
+      "H26": "Shared Time",
+      "H27": "Expedition Ward",
+      "J01": "Mischief",
+      "J02": "Weakening Card",
+      "J04": "Support Card",
+      "J05": "Rear Card",
+      "J06": "Return to Sender",
+      "J07": "Trick Cloak",
+      "J08": "Misdirection",
+      "J09": "Betrayal",
+      "J10": "Puppet",
+      "J11": "Spite",
+      "J12": "Parting Trick",
+      "J13": "Express Delivery",
+      "J14": "Extra Delivery",
+      "J15": "Send-off",
+      "J16": "Encourage",
+      "M01": "Clear Mind",
+      "M02": "Shelter",
+      "M03": "Spell Ward",
+      "M04": "Unbind",
+      "M05": "Magic Wall",
+      "M06": "Frontline Aid",
+      "M08": "Wide Spell",
+      "M10": "Mixed Magic",
+      "M11": "Core Burst",
+      "M12": "Spell Weaken",
+      "M13": "Healing Relay",
+      "M14": "Shared Healing",
+      "M15": "Focused Heal",
+      "M16": "Wound Guard",
+      "M17": "Shared Ward",
+      "M18": "Wide Healing",
+      "M19": "Successor",
+      "M20": "Quick Arrival",
+      "M22": "Summoned Guard",
+      "M23": "Pack Defense",
+      "M24": "Close Guard",
+      "M25": "Deep Cleansing",
+      "M26": "Forceful Tide",
+      "M27": "Undying Ember",
+      "M28": "Flaming Arrival",
+      "M29": "Reversed Beam",
+      "M30": "Fourfold Unleashing",
+      "M31": "Soul Armor",
+      "M32": "Lone Feast",
+      "M33": "Single Prophecy",
+      "M34": "Swift Prophecy",
+      "M35": "Relentless Legion",
+      "M36": "Focus Order",
+      "S01": "Spear Tip",
+      "S03": "Second Rank",
+      "S04": "Brace for Impact",
+      "S05": "Slowing Presence",
+      "S06": "Pierce",
+      "S07": "Break the Front",
+      "S08": "Rear Cover",
+      "S09": "Long Thrust",
+      "S10": "Ally Guard",
+      "S11": "Guard Piercer",
+      "S12": "Side Thrust",
+      "S13": "Shield Riposte",
+      "S14": "Rapid Bleeding",
+      "S15": "Spinning Finish",
+      "S16": "Side Shield",
+      "S17": "Focused Counter",
+      "S18": "Guarding Cyclone",
+      "S19": "Drawing Cyclone",
+      "S20": "Barbed Chain",
+      "S21": "Unyielding Chain",
+      "S22": "Returning Essence",
+      "S23": "Anchored Guard",
+      "S24": "Opening Spear",
+      "S25": "Shared Arsenal",
+      "S26": "Focused Spear",
+      "S27": "Unshaken Spear",
+      "W01": "Front Guard",
+      "W02": "Riposte",
+      "W03": "Rear Guard",
+      "W04": "Breakout",
+      "W05": "Single Focus",
+      "W06": "Bodyguard",
+      "W09": "Counterblow",
+      "W10": "Rescue Shield",
+      "W11": "Crowd Guard",
+      "W12": "Finisher",
+      "W13": "Guarding Shield",
+      "W14": "Wide Cleave",
+      "W15": "Wide Strike",
+      "W16": "Spreading Fire",
+      "W17": "Guardbreaker",
+      "W18": "Covering Offense",
+      "W19": "Wider Oath",
+      "W20": "Deep Oath",
+      "W21": "Blazing Blade",
+      "W22": "Fuel Burst",
+      "W23": "Frontline Collapse",
+      "W24": "Core Rupture",
+      "W25": "Shattering Armor",
+      "W26": "Tremor Shelter",
+      "W27": "Twin Flash",
+      "W28": "Gathered Afterimages",
+      "W29": "Stalwart Swords",
+      "W30": "Wider Swordfall"
+    },
+    "core": {
+      "01": "Twisted Bell",
+      "02": "Double Ledger",
+      "03": "Twin Cherries",
+      "04": "Ban Stamp",
+      "05": "Coin Sack",
+      "06": "Lucky Nail",
+      "07": "X2",
+      "08": "Echo Mirror",
+      "09": "Greedy Tail",
+      "10": "Merc Contract",
+      "11": "Nutrient Leaf",
+      "12": "Old Crown",
+      "13": "Joker Seed",
+      "14": "Torn Note",
+      "15": "Bloodline Seal",
+      "16": "Rewind Clock",
+      "17": "Copycap",
+      "18": "Echo Lantern",
+      "19": "Black Note",
+      "20": "Resonant Anvil",
+      "21": "Crooked Fang",
+      "22": "Wildcard",
+      "23": "Golden Lever",
+      "24": "Magic Lamp",
+      "25": "Trickster's Cube",
+      "26": "Hammer of Fate",
+      "27": "Witch's Torch",
+      "28": "Chalice of Greed",
+      "29": "Joker's Grin",
+      "30": "Four-Leaf Clover",
+      "31": "Gold Tooth",
+      "32": "Echo Shell",
+      "33": "Resonoscope",
+      "34": "Spare Battery",
+      "35": "Rebound Axis",
+      "36": "Reverse Axis",
+      "37": "Cycle Bell",
+      "38": "Greedy Pearl",
+      "39": "Jester's Candle",
+      "40": "Golden Crest",
+      "41": "Hot Chili",
+      "42": "Oracle's Mirror",
+      "43": "Blast Cart",
+      "44": "Updraft Feather",
+      "45": "Spore Shroom",
+      "46": "Arsonist's Lighter",
+      "47": "Powder Keg",
+      "48": "Burstberry"
+    },
+    "imprint": {
+      "amplify": "Amplify (Skill)",
+      "bash": "Bash",
+      "blind": "Blind",
+      "block": "Block",
+      "brace": "Buildup",
+      "chain": "Chain",
+      "chill": "Chill",
+      "colossus_descent": "Colossus",
+      "earthquake": "Earthquake",
+      "enlarge": "Enlarge",
+      "execute": "Execute",
+      "fear": "Fear",
+      "fortify": "Fortify",
+      "knockback": "Knockback",
+      "lifesteal": "Lifesteal",
+      "majesty": "Majesty",
+      "meteor": "Meteor",
+      "overdrive": "Overdrive",
+      "overlord": "Overlord",
+      "pierce": "Pierce",
+      "poison": "Poison",
+      "relentless": "Relentless",
+      "revival": "Revival",
+      "ruin": "Ruin",
+      "self_destruct": "Self-Destruct",
+      "shadow_clone": "Shadow Clone",
+      "shrink": "Shrink",
+      "skyward_strike": "Skyward Strike",
+      "soul_split": "Soul Split",
+      "timeless": "Timeless",
+      "transfer": "Transfer",
+      "undying_soul": "Undying Soul",
+      "volley": "Volley"
+    },
+    "item": {
+      "01": "Sturdy Fist",
+      "02": "Sturdy Shield",
+      "03": "First Aid",
+      "04": "Broken Shield",
+      "05": "Hunter’s Lens",
+      "06": "Frontline Armor",
+      "07": "Dust Cloak",
+      "08": "Cursed Mushroom",
+      "09": "Vanguard Drum",
+      "10": "Ankle Trap",
+      "11": "Healing Spring",
+      "14": "Oath Helm",
+      "15": "Scatter Scope",
+      "16": "Solitary Oath",
+      "17": "Ricochet Stone",
+      "18": "Tense String",
+      "20": "Command Banner",
+      "23": "Overflowing Chalice",
+      "24": "Guardian Totem",
+      "25": "Guardian Blades",
+      "27": "Tunnel",
+      "28": "Reaper’s Hourglass",
+      "29": "Wooden Watchtower",
+      "31": "Warrior Manual",
+      "32": "Archer Manual",
+      "33": "Spearman Manual",
+      "34": "Mage Manual",
+      "35": "Cavalry Manual",
+      "36": "Duelist Manual",
+      "37": "Shield Manual",
+      "38": "Rapid Fire Manual",
+      "40": "Magic Circle",
+      "44": "Necklace of Unity",
+      "45": "Peddler’s Pack",
+      "48": "Burning Heart",
+      "49": "Rockfall",
+      "50": "Escape Cloak",
+      "51": "Decoy Dummy",
+      "52": "Branching Bloom",
+      "53": "Hunting Mask",
+      "54": "Guardian Golem",
+      "57": "Crossfire Flare"
+    },
+    "stone": {
+      "01": "Origin Stone",
+      "02": "Breeze Stone",
+      "03": "Twin Stone",
+      "04": "Omen Stone",
+      "08": "Milestone",
+      "09": "Rift Stone",
+      "10": "Special Stone",
+      "11": "Mastery Stone",
+      "14": "Blessing Stone",
+      "15": "Gambit Stone",
+      "16": "Constellation Stone",
+      "17": "Sanctum Stone",
+      "20": "Zenith Stone",
+      "21": "Eclipse Stone",
+      "22": "Galaxy Stone"
+    }
+  },
+  "mod": "AutoBound",
+  "patch": {
+    "path": "lua/adapters/Watch/lovely.toml",
+    "sha256": "611ab7676fbfa6d50528b7e06f8a03cdef0eea56d28876f91d209099c4f7b52c"
+  },
+  "profile": {
+    "essence": 2,
+    "favoritesPerPage": 12,
+    "freeRedraws": 2,
+    "gold": 550,
+    "hp": 7,
+    "lastDiscount": 50,
+    "nudgeMinFrames": 12,
+    "nudgeMinSeconds": 1.5,
+    "paidSlots": 8
+  },
+  "roster": {
+    "path": "output/stage1-27477013/roster/roster.json",
+    "sha256": "6c6b2da4d7a9d327ea2a8f0c3cf7dd32582da0b619612c208bfd3433573f1a21"
+  },
+  "routes": {
+    "absorb_drag": {
+      "screen": "field",
+      "via": "roster"
+    },
+    "absorb_lock": {
+      "screen": "field",
+      "via": "lock"
+    },
+    "absorb_mode": {
+      "command": "absorb",
+      "screen": "field",
+      "via": "action"
+    },
+    "arm": {
+      "screen": "field",
+      "via": "inventory"
+    },
+    "awaken": {
+      "screen": "modal",
+      "via": "target"
+    },
+    "battle": {
+      "command": "battle",
+      "screen": "field",
+      "via": "action"
+    },
+    "core_confirm": {
+      "screen": "core",
+      "via": "target"
+    },
+    "core_defer": {
+      "screen": "core",
+      "via": "target"
+    },
+    "core_discard": {
+      "screen": "core",
+      "via": "target"
+    },
+    "core_park": {
+      "screen": "core",
+      "via": "target"
+    },
+    "core_reroll": {
+      "screen": "core",
+      "via": "target"
+    },
+    "core_resume": {
+      "screen": "field",
+      "via": "target"
+    },
+    "core_select": {
+      "screen": "core",
+      "via": "target"
+    },
+    "core_skip": {
+      "screen": "core",
+      "via": "target"
+    },
+    "core_symbol": {
+      "screen": "field",
+      "via": "symbol"
+    },
+    "door": {
+      "screen": "modal",
+      "via": "target"
+    },
+    "hammer_stop": {
+      "screen": "field",
+      "via": "hammer"
+    },
+    "hire_open": {
+      "screen": "field",
+      "via": "inventory"
+    },
+    "hire_pick": {
+      "screen": "modal",
+      "via": "target"
+    },
+    "intake": {
+      "screen": "modal",
+      "via": "target"
+    },
+    "inventory_open": {
+      "screen": "field",
+      "via": "target"
+    },
+    "menu_confirm": {
+      "screen": "confirm",
+      "via": "target"
+    },
+    "menu_difficulty": {
+      "screen": "stage",
+      "via": "target"
+    },
+    "menu_endless": {
+      "screen": "mode",
+      "via": "target"
+    },
+    "menu_favorite_on": {
+      "screen": "stage",
+      "via": "target"
+    },
+    "menu_favorite_open": {
+      "screen": "stage",
+      "via": "favorite"
+    },
+    "menu_favorite_page": {
+      "screen": "stage",
+      "via": "target"
+    },
+    "menu_favorite_pick": {
+      "screen": "stage",
+      "via": "target"
+    },
+    "menu_nudge": {
+      "screen": "stage",
+      "via": "target"
+    },
+    "menu_resume": {
+      "screen": "stage",
+      "via": "target"
+    },
+    "menu_stage": {
+      "screen": "stage",
+      "via": "target"
+    },
+    "menu_stand": {
+      "screen": "stage",
+      "via": "target"
+    },
+    "menu_title": {
+      "screen": "menu",
+      "via": "target"
+    },
+    "nudge": {
+      "screen": "field",
+      "via": "target"
+    },
+    "omen": {
+      "screen": "modal",
+      "via": "target"
+    },
+    "place": {
+      "screen": "field",
+      "via": "roster"
+    },
+    "promote": {
+      "screen": "modal",
+      "via": "target"
+    },
+    "shop_buy": {
+      "screen": "shop",
+      "via": "target"
+    },
+    "shop_close": {
+      "screen": "shop",
+      "via": "target"
+    },
+    "shop_open": {
+      "command": "shop",
+      "screen": "field",
+      "via": "action"
+    },
+    "shop_reroll": {
+      "screen": "shop",
+      "via": "target"
+    },
+    "spin": {
+      "command": "spin",
+      "screen": "field",
+      "via": "action"
+    },
+    "stone": {
+      "screen": "stones",
+      "via": "target"
+    },
+    "stone_open": {
+      "command": "stone",
+      "screen": "field",
+      "via": "action"
+    },
+    "stone_spin": {
+      "command": "spin",
+      "screen": "field",
+      "via": "action"
+    }
+  },
+  "schema": 1,
+  "sources": [
+    {
+      "name": "Expedition/20_policy.lua",
+      "path": "lua/policy/Expedition/20_policy.lua",
+      "sha256": "2b158a9443b488d40603e865fe5218ba7f5502189a70f99f8fae5a33411b5f5d"
+    },
+    {
+      "name": "Expedition/22_choices.lua",
+      "path": "lua/policy/Expedition/22_choices.lua",
+      "sha256": "85b7d5a8c77fd7885329e3fde95304d36c362e21d6f7eb68391d8111b700ec27"
+    },
+    {
+      "name": "Pivot/10_route.lua",
+      "path": "lua/policy/Pivot/10_route.lua",
+      "sha256": "cd6819a10a7ce2f47f3b3271b3fb80b414ea731daec94faced4cd0fcdc8f7a2d"
+    },
+    {
+      "name": "Roster/10_transfer.lua",
+      "path": "lua/policy/Roster/10_transfer.lua",
+      "sha256": "8b3f2c619ec52aa300306eb4939101c0d9ebb4d6c69a040f919493bb7a0a44e3"
+    },
+    {
+      "name": "Roster/20_field.lua",
+      "path": "lua/policy/Roster/20_field.lua",
+      "sha256": "9376de1433f5d28a98384a18786279c425c830e436c8477ad2f41a440cb32a44"
+    },
+    {
+      "name": "Roster/30_plan.lua",
+      "path": "lua/policy/Roster/30_plan.lua",
+      "sha256": "073f7bf42406987e9e2af771e85c10fdb7b04b8d95519f7e50138dac102d201d"
+    },
+    {
+      "name": "Roster/35_choices.lua",
+      "path": "lua/policy/Roster/35_choices.lua",
+      "sha256": "eb4243fa256d3d975fbe25ea1256d941db560682076a78fca01855a1a1e298ad"
+    },
+    {
+      "name": "Pivot/25_priorities.lua",
+      "path": "lua/policy/Pivot/25_priorities.lua",
+      "sha256": "a2e88ac65f3b68d2ef9695c5f8e7c740b32dcbcfa4d8ae0f5116aec37e120b8d"
+    },
+    {
+      "name": "Endurance/05_orders.lua",
+      "path": "lua/policy/Endurance/05_orders.lua",
+      "sha256": "1e67ad84d5612b04d1883a871887d2010aa8be934ad65173a1aea0200c4e6365"
+    },
+    {
+      "name": "Endurance/10_policy.lua",
+      "path": "lua/policy/Endurance/10_policy.lua",
+      "sha256": "7794106a6804e96d007a30fa33deb3a2456e41eefb9335e20466f232db8e48c1"
+    },
+    {
+      "name": "Endurance/15_prompts.lua",
+      "path": "lua/policy/Endurance/15_prompts.lua",
+      "sha256": "d657199db6431dd08bdb8a28ce8e4a1c83b50938a37585f07da711c9aa5a1f05"
+    },
+    {
+      "name": "Menus/00_catalog.lua",
+      "path": "lua/policy/Menus/00_catalog.lua",
+      "sha256": "a0e1e61755674b8e32ef3adfe8bb6aa3d3bf3636ccb1a435956c4ae808da0e26"
+    },
+    {
+      "name": "Menus/10_offers.lua",
+      "path": "lua/policy/Menus/10_offers.lua",
+      "sha256": "94a8ff86be6528328a6984be5f19f65d35839bb0545dcf6c9b25aaf1ad3da3cc"
+    },
+    {
+      "name": "Menus/12_omen.lua",
+      "path": "lua/policy/Menus/12_omen.lua",
+      "sha256": "dfec0b5779121f2df28e7cfb69b30673497bd2dd2658609f217d1d12fb805626"
+    },
+    {
+      "name": "Menus/14_imprints.lua",
+      "path": "lua/policy/Menus/14_imprints.lua",
+      "sha256": "c5e5482f8f777359ab9392829b5c4063338a719026254d3bedf1547a568cf5d3"
+    },
+    {
+      "name": "Menus/16_supply.lua",
+      "path": "lua/policy/Menus/16_supply.lua",
+      "sha256": "fabc1642d2852c22c7ff26cce762f6fc44685177f7efcb22a201f3d36bd1868a"
+    },
+    {
+      "name": "Menus/20_nudge.lua",
+      "path": "lua/policy/Menus/20_nudge.lua",
+      "sha256": "dd81a7c79bef82d9b0faabf4d24f6170b5387448f3855584aeed59cd07160dad"
+    },
+    {
+      "name": "Menus/30_hammer.lua",
+      "path": "lua/policy/Menus/30_hammer.lua",
+      "sha256": "f7712b56fb876182d37059720049d4d5529f7aa0112209162d03f193c79ae527"
+    },
+    {
+      "name": "Menus/18_opening.lua",
+      "path": "lua/policy/Menus/18_opening.lua",
+      "sha256": "7765961edee807cde2d8587148b050d1d96a54e97b56f3c786d7b9ab59d827b5"
+    },
+    {
+      "name": "Formation/10_spacing.lua",
+      "path": "lua/policy/Formation/10_spacing.lua",
+      "sha256": "3209379547664e84d8e385fea07a09147fae44639530842e1cc4c8b46ea56242"
+    },
+    {
+      "name": "Intake/05_bloodline.lua",
+      "path": "lua/policy/Intake/05_bloodline.lua",
+      "sha256": "7606d04c70d00b1aa6e17250d43dd3f555286bc18ac10ab958b9fb61f876e915"
+    },
+    {
+      "name": "Watch/00_journal.lua",
+      "path": "lua/adapters/Watch/00_journal.lua",
+      "sha256": "34c13b9536a6ca773f64c05129e494b5988165bf918f73e223c8528b1167149d"
+    },
+    {
+      "name": "Watch/01_guard.lua",
+      "path": "lua/adapters/Watch/01_guard.lua",
+      "sha256": "2d34c7f88f3b0c50c30fcad580a6f8bcc7dd63ada12c7528c6c2fc087721fab4"
+    },
+    {
+      "name": "Watch/02_events.lua",
+      "path": "lua/adapters/Watch/02_events.lua",
+      "sha256": "a015b9eafa7670938cd9d2f5d6544a4784350b95b77dc6c1377621e2565c3726"
+    },
+    {
+      "name": "Watch/03_layout.lua",
+      "path": "lua/adapters/Watch/03_layout.lua",
+      "sha256": "33b3b868689f30eeb1f85a2f7df00568fda11025e619c22fff37e1ef62775f72"
+    },
+    {
+      "name": "Watch/04_input.lua",
+      "path": "lua/adapters/Watch/04_input.lua",
+      "sha256": "1a1321d14ba048dd6a5a4807aae3f1e255ef7a490efb8222b43880552f855f4a"
+    },
+    {
+      "name": "Watch/05_pointer.lua",
+      "path": "lua/adapters/Watch/05_pointer.lua",
+      "sha256": "dfa9f32714ff7138c3605c1dbf933a8a0bb958f3ce8a0f9507f6c4e7968880b5"
+    },
+    {
+      "name": "Watch/06_checkpoint.lua",
+      "path": "lua/adapters/Watch/06_checkpoint.lua",
+      "sha256": "2cca7d141a3309bde1b52f76e60d2025321d2b1cbdd41f3e24c33ef161eb6d7a"
+    },
+    {
+      "name": "Watch/07_continuation.lua",
+      "path": "lua/adapters/Watch/07_continuation.lua",
+      "sha256": "5f5c800cfbd5cc37608922eb9d2322eb93009f7d68fd602d0dd5a62a10fd4994"
+    },
+    {
+      "name": "Watch/10_title.lua",
+      "path": "lua/adapters/Watch/10_title.lua",
+      "sha256": "54eae05c8a3815f4a0703a242fe04c2bd2ebac3d4657cb57edd40992caebbc9e"
+    },
+    {
+      "name": "Watch/20_field.lua",
+      "path": "lua/adapters/Watch/20_field.lua",
+      "sha256": "79705f92e8fe902bb0bd73340f3b52ad2bd2efc2c0430e2bd328c20803826a42"
+    },
+    {
+      "name": "Watch/30_menus.lua",
+      "path": "lua/adapters/Watch/30_menus.lua",
+      "sha256": "3d37d6ba5ac56f98c301d3b21aea6fdac1781c2ceb2d7375cc443ee7a11ff60a"
+    },
+    {
+      "name": "Watch/35_preparation.lua",
+      "path": "lua/adapters/Watch/35_preparation.lua",
+      "sha256": "ed5c43ab128afb73698a338e2cfa5ada0700d8081dc238cdef97e4eb2563162f"
+    },
+    {
+      "name": "Watch/40_spins.lua",
+      "path": "lua/adapters/Watch/40_spins.lua",
+      "sha256": "41d04461855dbbca13433a333435539cbc3756bf72df988f65791cbd15c54048"
+    },
+    {
+      "name": "Watch/42_nudge.lua",
+      "path": "lua/adapters/Watch/42_nudge.lua",
+      "sha256": "81d4dae1424353d59ae4bd82c255b8b5d9934dadeafea6f57620359424351523"
+    },
+    {
+      "name": "Watch/45_protection.lua",
+      "path": "lua/adapters/Watch/45_protection.lua",
+      "sha256": "99cc2cd2d5bb5142c69327941b7adb638273e69ac25bebbb93d9fecd83bb8c77"
+    },
+    {
+      "name": "Watch/46_classes.lua",
+      "path": "lua/adapters/Watch/46_classes.lua",
+      "sha256": "aef66a2af2f86aa29be42093ea258f54e3abe1cd360bb79605448284a15e18e6"
+    },
+    {
+      "name": "Watch/47_drag.lua",
+      "path": "lua/adapters/Watch/47_drag.lua",
+      "sha256": "c30c2a1c82cf51e9ff28ffe5a8428f799d41e2ebfcca24745c641256a1e1093e"
+    },
+    {
+      "name": "Watch/48_separate.lua",
+      "path": "lua/adapters/Watch/48_separate.lua",
+      "sha256": "4f08bab5ee07fd87a412169d2f5e8bbbe82f58fa599550b0dc78211fc42d1cf4"
+    },
+    {
+      "name": "Watch/50_roster.lua",
+      "path": "lua/adapters/Watch/50_roster.lua",
+      "sha256": "609457adadde8e1c1269c89c3bc47a89b03a57aac15c928b6b2b6b4aae414ae0"
+    },
+    {
+      "name": "Watch/60_turn.lua",
+      "path": "lua/adapters/Watch/60_turn.lua",
+      "sha256": "9d45b663000138dc8ee39a468b4beebdd2080d993290c932a7fddb99306d2526"
+    },
+    {
+      "name": "Watch/90_loop.lua",
+      "path": "lua/adapters/Watch/90_loop.lua",
+      "sha256": "c893321825e152f269e7634c4ebf7a76c1fb48ed0c1f1ecd2fff7214abf27faa"
+    }
+  ],
+  "targets": {
+    "absorb_drag": "roster",
+    "absorb_lock": "panel_lock",
+    "absorb_mode": "absorb",
+    "battle": "ready",
+    "core_confirm": "core_right",
+    "core_defer": "core_back",
+    "core_discard": "core_right",
+    "core_park": "core_back",
+    "core_reroll": "core_right",
+    "core_resume": "corescroll",
+    "menu_confirm": "yes",
+    "menu_difficulty": "diff2",
+    "menu_endless": "mode2",
+    "menu_nudge": "machine1",
+    "menu_resume": "save",
+    "menu_stage": "stage1",
+    "menu_title": "menu1",
+    "place": "roster",
+    "shop_close": "section_battlefield",
+    "shop_open": "section_shop",
+    "shop_reroll": "shop_reroll1",
+    "spin": "spin",
+    "stone_open": "section_stone",
+    "stone_spin": "spin"
+  }
+}
