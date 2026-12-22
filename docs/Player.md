@@ -37,6 +37,7 @@ Run these commands in PowerShell from the repository root.
 | Command | Result |
 |---|---|
 | `.\AutoBound.cmd -Waves 3` | Start at W1 and return control after W3. |
+| `.\AutoBound.cmd -Waves 1 -SkipStand` | Start a new run and play W1 without buying a Stone with Originite. This can still replace your save. |
 | `.\Resume.cmd -Waves 10` | Continue through W10. The limit is the final wave number across all launches. |
 | `.\AutoBound.cmd -NoPointer` | Hide the moving guide. |
 

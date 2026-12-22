@@ -7,6 +7,7 @@ param(
     [string]$LovelyZip,
     [string]$RunDir,
     [switch]$Resume,
+    [switch]$SkipStand,
     [switch]$NoPointer,
     [switch]$AssembleOnly
 )
@@ -69,7 +70,7 @@ if (!$AssembleOnly) {
     }
     $channel = $id
 }
-$player.Assemble($GameDir, $RunDir, $Waves, !$NoPointer, [bool]$Resume, $channel)
+$player.Assemble($GameDir, $RunDir, $Waves, !$NoPointer, [bool]$Resume, [bool]$SkipStand, $channel)
 if ($player.InstalledBuild -ne $player.Build) {
     Write-Warning (("Slotbound build {0} is newer than catalog {1}. Continuing with runtime checks. " +
                    "An incompatible screen, save or transaction will stop this run.") -f $player.InstalledBuild, $player.Build)
@@ -108,7 +109,11 @@ try {
     $since = Get-Date
     if ($Resume) { Write-Host 'Opening your Stage 1 Endless save.' }
     else { Write-Host 'Starting a new Stage 1 Endless run. This can replace your current save.' }
-    Write-Host 'Slotbound handles saves, achievements and leaderboards. Purchases use your profile balance.'
+    Write-Host 'Slotbound handles saves, achievements and leaderboards.'
+    if (!$Resume) {
+        if ($SkipStand) { Write-Host 'Skipping the opening Stone stand.' }
+        else { Write-Host 'Stone purchases use Originite from your profile.' }
+    }
     Write-Host 'Hover to inspect. You can change battle speed. Press F8 in Slotbound to take control.'
     Write-Host 'Keep this window open until you close Slotbound.'
     Start-Process -FilePath $SteamExe -WindowStyle Hidden -ArgumentList @('-applaunch',[string]$player.SteamId,'--disable-console','--mod-dir',('"'+$mods+'"'))
@@ -183,13 +188,18 @@ try {
         if ($stage.FullName -ne $owned -or $stage.Attributes -band [IO.FileAttributes]::ReparsePoint) {
             throw 'Unexpected temporary directory. Cleanup stopped.'
         }
-        foreach ($child in 'mods','mods\AutoBound','mods\lovely','mods\lovely\log') {
+        # Lovely 0.10.0 writes the original and patched LÖVE boot files.
+        $folders = 'mods','mods\AutoBound','mods\lovely','mods\lovely\log',
+                   'mods\lovely\dump','mods\lovely\dump\love','mods\lovely\game-dump','mods\lovely\game-dump\love'
+        foreach ($child in $folders) {
             $path = Join-Path $owned $child
             if ((Test-Path -LiteralPath $path) -and ((Get-Item -LiteralPath $path).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
                 throw "Unexpected link in staging area. Check $path"
             }
         }
-        foreach ($item in 'winmm.dll','lovely-download.tmp','mods\AutoBound\watch.lua','mods\AutoBound\lovely.toml') {
+        $files = 'winmm.dll','lovely-download.tmp','mods\AutoBound\watch.lua','mods\AutoBound\lovely.toml',
+                 'mods\lovely\dump\love\boot.lua','mods\lovely\dump\love\boot.lua.json','mods\lovely\game-dump\love\boot.lua'
+        foreach ($item in $files) {
             $file = Join-Path $owned $item
             if (Test-Path -LiteralPath $file -PathType Leaf) { Remove-Item -LiteralPath $file }
         }
@@ -199,9 +209,11 @@ try {
                 Remove-Item -LiteralPath $log.FullName
             }
         }
-        foreach ($folder in $logs,"$mods\lovely","$mods\AutoBound",$mods,$owned) {
+        [Array]::Reverse($folders)
+        foreach ($child in ($folders + '.')) {
+            $folder = [IO.Path]::GetFullPath((Join-Path $owned $child))
             if ((Test-Path -LiteralPath $folder -PathType Container) -and !(Get-ChildItem -LiteralPath $folder -Force)) {
-                Remove-Item -LiteralPath $folder
+                [IO.Directory]::Delete($folder, $false)
             }
         }
     }

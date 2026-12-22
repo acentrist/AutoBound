@@ -185,6 +185,10 @@ $watch = Join-Path $env:AUTOBOUND_ROOT 'scripts\Watch.ps1'
                 self.assertTrue(source.is_relative_to(self.work / "AutoBound"))
                 self.assertEqual({p.name for p in source.parents[2].rglob("*") if p.is_file()},
                                  {"watch.lua", "lovely.toml", "winmm.dll"})
+                for name in ("dump/love/boot.lua", "dump/love/boot.lua.json", "game-dump/love/boot.lua", "log/test.log"):
+                    path = source.parents[1] / "lovely" / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text("fixture", encoding="utf8")
                 LiveControls().play(program=source.read_text(encoding="utf8"), reason=None)
                 output, _ = child.communicate(timeout=15)
             finally:
@@ -225,6 +229,20 @@ exit 0
                 self.assertNotIn("Exception", message)
                 self.assertNotIn("Watch.ps1:", message)
                 self.assertFalse(list(self.work.iterdir()))
+
+    @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
+    def test_skip_stand_leaves_originite_alone_and_still_plays(self):
+        self.shell(r"& $watch -AssembleOnly -RunDir smoke -SkipStand -Waves 1")
+        source = self.work / "smoke/mods/AutoBound/watch.lua"
+        program, _, _ = assemble.compose(1, skip_stand=True)
+        self.assertEqual(source.read_bytes(), program.encode())
+        LiveControls().play("""
+        package.loaded["src.ui.flow"].machine_select.showsStones=function()error("Visited the stand")end
+        mainmenu.getOriginiteAmount=function()error("Unexpected Originite access")end
+        function afterStop(calls,actions)
+           assert(calls.wave==1 and spinCount==1 and actions[80]==1)
+        end
+        """, program=program)
 
     @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
     def test_player_resume_flag_selects_native_slot_and_rejects_old_paths(self):

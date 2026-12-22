@@ -120,6 +120,10 @@ local function prepare()
       if key and (not a.pick or a.pick.slot==i)and pick(a,up,i,key)then return true end
    end
    assert(not a.pick,"Unexpected rate-up picker")
+   if W.skipStand then
+      assert(not a.reserved,"A Stone is already reserved")
+      return false
+   end
    if W.standChecked then return false end
    local stone=assert(package.loaded["src.game.stone"])
    local state=machines().showsStones()and stone.standState()or "closed"

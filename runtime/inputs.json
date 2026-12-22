@@ -723,7 +723,7 @@
     {
       "name": "Watch/00_context.lua",
       "path": "lua/adapters/Watch/00_context.lua",
-      "sha256": "10e9e283b8e5feeec1e544121670c783bbf4ea82abce0b331efa0ced458c4cf2"
+      "sha256": "fdf98746adec228d8378e2f8b4ec3fe083861e3a1cf005d86f6aadbf455ad6a7"
     },
     {
       "name": "Watch/01_session.lua",
@@ -753,7 +753,7 @@
     {
       "name": "Watch/10_title.lua",
       "path": "lua/adapters/Watch/10_title.lua",
-      "sha256": "d6e7a9a4f1a74b086ff4cdb69056e99f9fcd41811bf61733011235c6d3e64f25"
+      "sha256": "d3c92578ba19234227d94e7471caa82d2e3a6238da68f5c0e2daa8f9052dbbd1"
     },
     {
       "name": "Watch/20_field.lua",

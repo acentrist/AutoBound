@@ -108,5 +108,6 @@ function W.progress(p,r)
 end
 function W.explain(err)
    local msg=tostring(err):gsub("\\","/"):gsub("[A-Za-z]:/[^\n]-/([^/\n]+%.lua:)","%1")
+   msg=msg:gsub('^%[lovely autobound_watch "watch%.lua"%]:%d+: ', '')
    return (msg:match("^[^\n]+")or "Unknown error"):sub(1,280)
 end

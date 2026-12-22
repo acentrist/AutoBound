@@ -65,11 +65,11 @@ def reviewed_tables():
     return book, labels(menus, awakenings, imprints), final_classes
 
 
-def compose(waves=0, *, pointer=True, resume=False):
+def compose(waves=0, *, pointer=True, resume=False, skip_stand=False):
     require(type(waves) is int and 0 <= waves <= 9999, "Invalid wave horizon")
-    require(type(pointer) is bool and type(resume) is bool, "Invalid player settings")
+    require(all(type(x) is bool for x in (pointer, resume, skip_stand)), "Invalid player settings")
     options = dict(waves=waves, build=BUILD, pointer=pointer, resume=resume,
-                   controls=CONTROLS_VERSION, absorption="individual")
+                   skipStand=skip_stand, controls=CONTROLS_VERSION, absorption="individual")
     sources = ((name, source_file(name)) for name in (*PILOT, *PLATFORM, *CONTROLS))
     return program(options, sources, PLAYER_ROUTES)
 
@@ -91,11 +91,11 @@ def program(options, sources, routes, setup=()):
     return "\n".join(text), options, parts
 
 
-def assemble(game, folder, waves=0, *, pointer=True, resume=False):
+def assemble(game, folder, waves=0, *, pointer=True, resume=False, skip_stand=False):
     """Validate all artifacts and compile the full chunk without running it."""
     game = Path(game).resolve(strict=True)
     files = installed(game)
-    program, settings, pieces = compose(waves, pointer=pointer, resume=resume)
+    program, settings, pieces = compose(waves, pointer=pointer, resume=resume, skip_stand=skip_stand)
     with LuaState(game / "lua51.dll") as vm:
         vm.execute("function checkWatch(s) assert(loadstring(s,'@watch.lua')) end")
         vm.call("checkWatch", program)
