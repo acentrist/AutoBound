@@ -3,7 +3,7 @@
 | Question | Start here |
 |---|---|
 | How do I play or resume? | [Player guide](Player.md) |
-| Why did the driver wait or stop? | [Watch controls, checkpoints and diagnostics](Watch.md) |
+| Why did the driver wait or stop? | [Watch controls and console progress](Watch.md) |
 | What has actually been tested? | [Status and remaining work](Plan.md) · [Visible session history](VisibleRuns.md) · [Continuous simulation results](../output/stage1-27477013/expeditions/Results.md) |
 | Where does a code change belong? | [Architecture, assembly and verification](Architecture.md) |
 | How do I refresh game data? | [Catalog and update procedure](Catalog.md) · [English index](../output/build-27477013-a7026c71322c/index_en.json) · [Build manifest](../output/build-27477013-a7026c71322c/manifest.json) |

@@ -7,14 +7,14 @@ The local repository targets Slotbound Stage 1 Endless on Windows. Run the comma
 [AutoBound.cmd](../AutoBound.cmd) and [Resume.cmd](../Resume.cmd) start [Watch.ps1](../scripts/Watch.ps1). [Player.ps1](../scripts/Player.ps1) loads the C# sources using PowerShell's built-in `Add-Type` compiler. No Python, .NET SDK, package restore or prebuilt AutoBound binary is required for play.
 
 1. [Player](../runtime/Player.cs) reads the tracked [inputs](../runtime/inputs.json), checks the roster, Lua sources and patch, and compiles the program with the installed [LuaJIT library](../runtime/Lua.cs). `-AssembleOnly` ends here.
-2. [Lovely](../scripts/Lovely.ps1) loads the adapter at startup. The launcher checks the archive and DLL, refuses an existing loader and stages the DLL for one session. The adapter needs access to screen controls, roster identities, the in-memory save and input handlers. The policy only receives data.
-3. After exit, the launcher checks ownership and the DLL digest before cleanup. [Journal](../runtime/Journal.cs) validates the recorded actions and [checkpoint](../runtime/Checkpoint.cs). [Reports](../runtime/Reports.cs) writes timing, wave and formation tables and the session summary. See [recovery](Watch.md#start-and-stop) after an interruption.
+2. [Lovely](../scripts/Lovely.ps1) loads the adapter at startup. The launcher checks the archive and DLL, refuses an existing loader and stages the DLL for one session. The [session adapter](../lua/adapters/Watch/01_session.lua) streams progress over a per-launch Windows named pipe. Gameplay decisions stay in memory.
+3. When automation stops, the adapter releases held units, removes its input filters and restores the game's render loop. The launcher waits for a normal game exit, checks the DLL digest and removes its temporary files.
 
 ### Game updates
 
-[Installation](../runtime/Installation.cs) reads the Steam app ID, directory and build. On the catalog build all four game files must match. A newer build can proceed with a warning if `Slotbound.exe`, `love.dll` and `lua51.dll` still match. Changed `Slotbound.dat` requires a completed Steam installation and the known data header. This is an initial compatibility check. The [isolation guard](../lua/adapters/Watch/01_guard.lua) and the control, transaction and restore checks remain active.
+[Installation](../runtime/Installation.cs) reads the Steam app ID, directory and build. On the catalog build all four game files must match. A newer build can proceed with a warning if `Slotbound.exe`, `love.dll` and `lua51.dll` still match. Changed `Slotbound.dat` requires a completed Steam installation and the known data header. The adapters still check controls, transactions and the selected save during play.
 
-The manifest records the installed build and file hashes separately from the catalog version. Each new checkpoint uses the installed build. Resume checks the source checkpoint against its original manifest. A changed data file requires a forward update, then [the restore adapter](../lua/adapters/Watch/07_continuation.lua) must reproduce the saved field before play. Developer captures and reference replay still require a reviewed catalog.
+The offline assembly manifest records the installed build and file hashes separately from the catalog version. Developer captures and reference replay still require a reviewed catalog.
 
 ### Player inputs
 
@@ -42,16 +42,18 @@ For example, [the private session](../lua/capture/Lab/98_journey.lua) creates a 
 |---|---|---|
 | [Expedition](Expedition.md) | A detached run inside Slotbound uses supplied research, a draw label, game handlers, direct placement and controlled selection. | The chosen decisions and the installed combat engine produced that particular path. Animation delays and physical clicks are outside this test. |
 | [Practice](Practice.md) | The game loads the active profile. A driver dispatches callbacks and can set up interactions directly. | The observed transactions and battles settled with those unlocks. A blocked mouse click can still go undetected. |
-| [Watch](Watch.md) | The adapter resolves controls from the current screen and calls the native controller or roster selection methods during preparation. Speed is read-only. | The game displayed the menus and settled the recorded actions and battles at normal render timing. |
+| [Watch](Watch.md) | The adapter resolves controls from the current screen and calls the native controller or roster selection methods during preparation. Speed is read-only. | The game displays the menus and settles actions and battles at normal render timing. |
 | [Replay](../autobound/policy/policy_replay.py) | A separate LuaJIT state recomputes decisions from archived inputs. Python checks the ledger. | Replay checks consistency without running a second battle. It cannot determine whether another draw would win. |
 
-Every live path keeps saves and score reporting isolated. Internal observations can include the current reel strips. The checkout uses the installed game files.
+The visible player leaves saves, achievements and leaderboard processing to Slotbound. The practice and expedition tools retain their isolation. Internal observations can include the current reel strips. The checkout uses the installed game files.
 
 ### Following a visible transaction
 
 The [draw hook](../lua/adapters/Watch/90_loop.lua) observes the current state. It then settles the previous operation or asks the active screen for a new one. Only one operation can be outstanding. The [controller dispatcher](../lua/adapters/Watch/02_events.lua) checks the active section, current control and action-specific preconditions on a later frame. Purchases need a visible shop offer. Roster moves have separate lift, overlap and drop steps. The game's controller bridge can translate a rendered target into its internal press and release handlers. The launcher generates no OS pointer input.
 
-The player checks [delivery frames](../runtime/Actions.cs), [menu outcomes](../runtime/Menus.cs), [reels](../runtime/Reels.cs), [transfers](../runtime/Transfers.cs) and [battle entry](../runtime/Formation.cs). The following Python tools provide a second implementation for comparison. The [screen audit](../autobound/watch/controls.py) checks the observed route and control ID and specifies the expected steps. [PendingAction](../autobound/watch/dispatch.py) matches those steps to one request and requires a later frame for each step and its receipt. [Receipt checks](../autobound/watch/input_checks.py) validate spending, replacements and other effects. [Lineup reconstruction](../autobound/watch/lineup.py) checks the actor IDs at admission and compares placement with actual combat entry. [Journal verification](../autobound/watch/receipts.py) rejects overlapping requests, combat input and mismatched results. Reading an incomplete journal with `--progress` never creates a completed session report.
+The [player tests](../tests/checks/test_player.py) run the assembled Lua against a deterministic screen fixture. They check handler identity, normal and resumed entry, single-run termination and control handoff. The launcher test connects LuaJIT to a real named pipe while simulating Steam and the game process.
+
+The [historical fixtures](../tests/watch/replay.py) exercise receipt checks with the same decision and screen modules. Their file writers, profile isolation and private slot restoration live under `tests/`. The [journal verifier](../autobound/watch/receipts.py) remains available for archived sessions through `python -m autobound watch --progress` and `--verify`. The player does not load any of those modules.
 
 The [turn driver](../lua/adapters/Watch/60_turn.lua) decides which screen can act next. Each adapter waits for the game to confirm its own operation.
 
@@ -64,9 +66,9 @@ The [turn driver](../lua/adapters/Watch/60_turn.lua) decides which screen can ac
 | Lift a unit, check contact with its recipient and release or cancel the drag | [Drag](../lua/adapters/Watch/47_drag.lua) |
 | Verify one absorption at a time and place the final lineup | [Roster](../lua/adapters/Watch/50_roster.lua) |
 
-If a third sprite blocks the selected recipient before release, the [spacing adapter](../lua/adapters/Watch/48_separate.lua) can cancel the drag and move the recipient once. The audit requires the original transfer intent on the next lift. The [lock adapter](../lua/adapters/Watch/45_protection.lua) can release a donor already protected by an older private save. No new locks are created. The [legacy reader](../runtime/LegacyGroup.cs) and [reference verifier](../autobound/watch/hold_checks.py) keep read-only checks for historical groups so old checkpoints remain usable. [Timing](../autobound/watch/performance.py) reports confirmed transactions and transfer times by effect.
+If a third sprite blocks the selected recipient before release, the [spacing adapter](../lua/adapters/Watch/48_separate.lua) can cancel the drag and move the recipient once. The next lift must match the original transfer. The [donor check](../lua/adapters/Watch/45_protection.lua) protects retained team members. Existing locks stay in place.
 
-The [private save guard](../lua/adapters/Watch/01_guard.lua) preserves the native in-memory checkpoint constructor before muting the game's automatic save functions. After settlement the [writer](../lua/adapters/Watch/06_checkpoint.lua) stores the native slot and an independent field observation. It distinguishes numeric and string table indices and commits the file before the receipt. The [reader](../autobound/watch/checkpoints.py) checks the immutable source files, save receipt, native schema and recorded locks in concert with the journal audit. It emits only data literals to a separate launch. The [restore adapter](../lua/adapters/Watch/07_continuation.lua) must match the fresh field observation before reusing IDs and lock permissions. The private slot is never installed as a normal save.
+The [resume adapter](../lua/adapters/Watch/07_resume.lua) observes the Stage 1 Endless slot through the main menu. It selects the game's save control and checks the resulting field before play. [Battle settlement](../lua/adapters/Watch/60_turn.lua) reads the battlefield directly, including HP, shield use, casualties and game over.
 
 The [player input filter](../lua/adapters/Watch/04_input.lua) sits at `love.handlers` after the native loop is initialized. It leaves mouse motion, resize, focus and quit alone. Controller calls from the adapter use the game's own handlers downstream of this boundary. Speed is the only permitted player action in combat. A mouse release requires a matching button press, a matching active wave and the same visible speed control. F8 sets a stop flag even if the key has been released by the next draw. The [event tests](../tests/watch/test_observer.py) cover the speed button, a controller input, stray releases and crossing screens. The [scene fixture](../tests/watch/test_scene.py) adds conflicting player commands to each frame of a two-wave session.
 
@@ -82,7 +84,7 @@ The [player input filter](../lua/adapters/Watch/04_input.lua) sits at `love.hand
 
 | Directory | Responsibility |
 |---|---|
-| [runtime](../runtime) | Player assembly, installation checks, resume, verification and reports |
+| [runtime](../runtime) | Player assembly, installation checks and Lua compilation |
 | [autobound/core](../autobound/core) | Checked LuaJIT states, data literals, strict JSON parsing, stable files and counters for failed observations |
 | [autobound/catalog](../autobound/catalog) | Table normalization, build matching, data export, SQLite and snapshot replay |
 | [autobound/mechanics](../autobound/mechanics) | Independent battle, roster, economy, reel and cross-wave rule checks |
@@ -129,10 +131,10 @@ Run [a private expedition](Expedition.md#make-another-private-capture) or [a pra
 
 ## Checking the launcher from a clone
 
-Clone the repository into a new directory, including the tracked data under `output/`. Keep `runs/` local. The [checkout tests](../tests/checks/test_checkout.py) also exercise the CLI from a different working directory.
+Clone the repository into a new directory, including the tracked data under `output/`. The [checkout tests](../tests/checks/test_checkout.py) also exercise the CLI from a different working directory.
 
 ```powershell
 .\AutoBound.cmd -AssembleOnly -Waves 3
 ```
 
-This checks the installed build and compiles the visible driver without opening Steam, downloading Lovely or installing a loader. The run folder contains the generated Lua and manifest. To test continuation, pass `-Resume` and the full path of a previously verified private run. The launcher writes the new assembly into a separate directory.
+This checks the installed build and compiles the visible driver without opening Steam, downloading Lovely or installing a loader. The output folder contains the generated Lua, Lovely patch and manifest. Add `-Resume` to compile the program that selects the game’s Stage 1 save.

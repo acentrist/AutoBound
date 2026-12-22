@@ -2,7 +2,7 @@
 
 AutoBound automates one Stage 1 Endless run in the Windows Steam version of Slotbound. It picks core rate-ups and Stones, buys and rerolls items, spins the reels, and manages recruitment, promotions, awakenings, imprints and formation.
 
-The strategy builds around Phantom early, then develops Seraph and a team of followers and support archers. AutoBound saves a checkpoint after each cleared wave and records the lineup, purchases, HP and outcome under `runs/`. It leaves your normal save alone and disables achievements and leaderboard submissions.
+The strategy builds around Phantom early, then develops Seraph and a team of followers and support archers.
 
 ## Run
 
@@ -14,9 +14,9 @@ cd AutoBound
 .\AutoBound.cmd
 ```
 
-You can also double-click **AutoBound.cmd**. The first launch downloads [Lovely](https://github.com/ethangreen-dev/lovely-injector). Keep the console open until cleanup finishes.
+**AutoBound.cmd** starts a new run and can replace your Stage 1 Endless save. Double-click **Resume.cmd** to continue that save. The first launch downloads [Lovely](https://github.com/ethangreen-dev/lovely-injector). AutoBound starts Slotbound through Steam.
 
-Press **F8** to stop. Double-click **Resume.cmd** to continue from the latest checkpoint. Defeat ends the run. [Player guide](docs/Player.md)
+Press **F8** to take control. AutoBound stops on defeat. Keep the console open until you close the game. [Player guide](docs/Player.md)
 
 ## Develop
 

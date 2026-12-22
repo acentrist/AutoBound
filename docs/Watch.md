@@ -1,41 +1,24 @@
-# Stage 1 controls and diagnostics
-
-Open [AutoBound.cmd](../AutoBound.cmd) for a fresh session or [Resume.cmd](../Resume.cmd) to continue from a private checkpoint. You can change battle speed during play. The session has no leaderboard submission. The [practice](Practice.md) and [expedition](Expedition.md) results use separate drivers.
+# Stage 1 controls
 
 ## Start and stop
 
-See the [player guide](Player.md) for setup, required unlocks and launch options. The driver stops on defeat, an unconfirmed action or F8. Keep the console open for cleanup.
+See the [player guide](Player.md) for setup and launch options. [AutoBound.cmd](../AutoBound.cmd) starts a new run. [Resume.cmd](../Resume.cmd) opens the game's Stage 1 Endless save. Both use your normal profile. The separate [practice](Practice.md) and [expedition](Expedition.md) drivers run isolated experiments.
 
-The launcher checks [update compatibility](Player.md#updates) and refuses an existing loader or an active game. It stages a temporary `winmm.dll` and removes it after Slotbound exits. It checks the location and content before removal. If the console or machine was forcibly closed, inspect any existing loader before the next launch. Never overwrite an unrelated mod.
+The launcher checks [update compatibility](Player.md#updates) and refuses an existing loader or an active game. It stages a temporary `winmm.dll` and removes it after Slotbound exits. It checks the location and content before removal. If the console or machine was forcibly closed, inspect any existing loader before the next launch.
 
-## Private checkpoints
+## Native saves
 
-After a nonterminal battle returns to preparation, the game constructs a Stage 1 Endless slot in memory. AutoBound writes it under the current run's `mods` directory, renames the completed file and records its size and SHA-256 in the journal. Only then does it remove the previous checkpoint from **this launch**. The source run used by Resume stays intact. A save from W41 opens the preparation for W42. Random draws after resuming can change.
+Resume follows Play, Endless, Stage 1 and the save button. It skips rate-ups and the initial Stone stand. The [resume adapter](../lua/adapters/Watch/07_resume.lua) checks the stage, Nudge machine and wave limit before selecting a slot. It compares the restored wave, map seed, HP, balances and roster with that selection before issuing a field command. Unit IDs are local to the current launch. A missing or incompatible slot stops automation without starting a new game.
 
-| What happened | What can be recovered |
-|---|---|
-| F8 during preparation or battle | The latest confirmed wave boundary. Unfinished actions and combat are discarded. |
-| The game closed before the launcher wrote the final report | A completed checkpoint can still be loaded from the journal. A partial last line and uncommitted temporary files do not count. |
-| A process was killed | Killing does not make a new save. Check loader cleanup and keep the run folder. Only a valid, already committed checkpoint can be used. |
-| Defeat, no first settlement, an older journal without a slot, an incompatible build or corrupt data | The launcher refuses that continuation and will not silently start a different run. |
-
-`Resume.cmd` selects the most recently written checkpoint under this installation's `runs/watch-*`. To choose a particular session, give the directory that contains `manifest.json`. The wave limit is absolute. After W3, the following command plays through W5.
-
-```powershell
-.\AutoBound.cmd -Resume "D:\AutoBound\runs\watch-example" -Waves 5
-```
-
-The visible route is Play, Endless, Stage 1, then the save control. A resume bypasses new-game rate-ups and the initial Stone stand. AutoBound checks the saved slot, roster order, unit levels, classes, marks, awakening choices, carried locks, paid equipment, equipped cores, board, map seed, HP, shield and currency before issuing a field command. Character IDs remain stable. Only locks recorded as owned by the selected checkpoint can be released. Each session gets its own report. `resumed_after` is the earlier boundary, `completed_here` and `observed_wins` cover the new segment, and `waves` is the last closed wave number.
-
-The [continuation tests](VisibleRuns.md#private-continuation) cover a pending door at W40, an interrupted journal and the W57 restore through W65.
+The game controls saving and end-of-run processing. F8, defeat, a configured wave limit or an unconfirmed transaction returns control to the player. Close the game normally to finish cleanup.
 
 ## Inspecting units during play
 
 Move the pointer normally to see the game's tooltips and imprints. During this launch, [the input filter](../lua/adapters/Watch/04_input.lua) intercepts player commands in Slotbound before they reach the menus, reels, shop or roster. An accidental press cannot start a drag. A release over a new screen cannot confirm a choice. Play continues during inspection.
 
 * In battle, use the displayed speed button or the game's assigned keyboard shortcut. The driver never sends a speed command. It checks the game's own button mask before passing a player click.
-* **F8** requests a clean stop. Use this for a final session report. Normal window controls remain available. Closing the game directly may interrupt a transaction.
-* Other gameplay keyboard, mouse button, wheel, touch and controller events are ignored. The filter is local to the game process and has no effect on other applications or later ordinary launches. It keeps aggregate counts only. It does not log physical keys or pointer locations.
+* **F8** stops automation. Normal window controls remain available.
+* Other gameplay keyboard, mouse button, wheel, touch and controller events are ignored. The filter applies only while AutoBound is playing in this game process.
 
 ### Following the pointer
 
@@ -43,7 +26,7 @@ During preparation, the pointer follows the selected controls. It moves from the
 
 Move your mouse to inspect an item or a character. The visual guide yields to you for two seconds after the last movement. Hover and tooltips continue to follow the physical mouse. The guide stays off in battle. Launch with `AutoBound.cmd -NoPointer` to disable it for a session.
 
-The [renderer](../lua/adapters/Watch/05_pointer.lua) maps the current control's focus point into the game viewport. It skips a missing or out-of-bounds point and leaves the controller timing alone. The `pointer` section in `mods/result.json` counts targets, unavailable points by action and rendering errors. Frame counts distinguish a deferred cursor draw (`native`) from a draw when Slotbound omitted the pointer (`sprite`). Both use the same image. The pointer diagnostics store no mouse positions.
+The [renderer](../lua/adapters/Watch/05_pointer.lua) maps the current control's focus point into the game viewport. It skips a missing or out-of-bounds point and leaves the controller timing alone.
 
 ## How the session works
 
@@ -65,15 +48,15 @@ The [shop check](../lua/adapters/Watch/30_menus.lua) uses the settled battlefiel
 
 The ordinary field delay and initial guide movement are now 80 ms. A drag uses 60 ms for each subsequent step. The imprint control has 95 ms from its first visible frame. Every command still resolves the current control before activation. A slow draw advances at most 40 ms of an input wait. The driver leaves the game's own reveal, settlement and combat timers alone.
 
-Nudge uses the enabled on-screen column button. A previous shortcut passed the eligibility check at W78 without starting a shift. A successful shift requires the game's used-wave marker and unchanged spin counters. A toolbar can slide in after a private save loads. An equipped core must be on screen and in its original slot at delivery.
+Nudge uses the enabled on-screen column button. A previous shortcut passed the eligibility check at W78 without starting a shift. A successful shift requires the game's used-wave marker and unchanged spin counters. A toolbar can slide in after a save loads. An equipped core must be on screen and in its original slot at delivery.
 
 At W58 the first column showed three matching symbols. The click left Nudge available, without the used-wave marker or an observed shift. A still picture alone cannot distinguish a refusal from a shift that drew the same symbol. Watch checks that the game continues to offer the same column, with no use marker, animation, pending payout or change to the board, balances, credits, roster count or spin counters. These conditions must hold from delivery through at least 12 frames and 1.5 seconds. It compares the members and equipment again before skipping the assist for this wave. A transient change rules out skipping. Any later use marker or unexpected Nudge animation stops play.
 
-The session and timing reports distinguish `nudge_unused` from a completed shift. The wave table counts successful shifts only. The driver sends no second Nudge for that wave. This exception applies only to an optional assist. Purchases and transfers still require their exact receipts.
+The driver sends no second Nudge for that wave. This exception applies only to an optional assist. Purchases and transfers still require their exact receipts.
 
 A Nudge can trigger Witch's Torch. The driver observes the shifted board and the protected cells before the reroll, then checks the final board. The selected reel must shift in the requested direction, the other reels must initially stay in place and all protected cells must survive the reroll. The wave spin index, total spins and paid spins must stay unchanged. A second Nudge is never sent to recover a lost receipt.
 
-The strategy uses internal observations, including the circular reel strips, with the [current decision rules](Menus.md). It does not depend on OCR. It excludes the callback-based practice and simulation modules. The dedicated process reads the existing profile at startup and isolates subsequent game filesystem activity. Profile writes, automatic saves, achievements and score reporting stay disabled. Watch stores private files in the launcher's run directory.
+The strategy uses internal observations, including the circular reel strips, with the [current decision rules](Menus.md). It does not depend on OCR. It excludes the callback-based practice and simulation modules.
 
 ## Formation and absorption
 
@@ -85,13 +68,11 @@ A lifted unit leaves the controller's selectable list. If the last fighter is be
 
 On a crowded field the game can select a third unit between overlap and release. After five misses, if the sprites touch and the picker identifies a third unit, AutoBound [returns the donor](../lua/adapters/Watch/48_separate.lua) to its original position without dropping it. It verifies the roster, marks, locks and balances, turns absorption off and moves the intended recipient into an open space. After landing, the game must allow the same donor, recipient and imprint choice. The normal formation is applied before battle. A changed field, a second failed selection or an unconfirmed drop stops play.
 
-The journal records the returned drag with a `return` delivery and `returned=true`. The temporary placement has `role=separate`. The return adds no transfer or level. Only the final confirmed pair contributes to individual absorption time. All work, including any repositioning, counts toward preparation time.
+The driver selects exactly one donor on every transfer, even when the game offers a group action. The [donor check](../lua/adapters/Watch/45_protection.lua) runs after ranking and before enabling absorption or lifting a unit. It rejects the opening's protected Prism candidates and apprentice, the main Phantom and Seraph, and retained late defenders and support. A retained Seal donor needs an explicit request for its own ID. A temporary opening carry can still be traded for a stronger team. Protection follows current assignments, so spare copies of the same class remain usable.
 
-The driver selects exactly one donor on every transfer, even when the game offers a group action. The [donor check](../lua/adapters/Watch/45_protection.lua) runs after ranking and before enabling absorption, releasing an old lock or lifting a unit. It rejects the opening's protected Prism candidates and apprentice, the main Phantom and Seraph, and retained late defenders and support. A retained Seal donor needs an explicit request for its own ID. A temporary opening carry can still be traded for a stronger team. Protection follows current assignments, so spare copies of the same class remain usable.
+The driver validates both live objects, IDs, roster count and donor lock before each drag step. It checks the same pair, signature and slot capacity again at confirmation. A stale or reversed preview stops play. A locked donor stops the transfer. AutoBound never changes a lock.
 
-The driver validates both live objects, IDs, roster count and donor lock before each drag step. It checks the same pair, signature and slot capacity again at confirmation. A stale or reversed preview stops play. A new launch never locks a unit. When an older checkpoint owns the lock on the chosen donor, the adapter opens its panel and confirms the badge, release and unchanged roster. A missing badge or an external lock stops the action.
-
-See [the paired timing study](Absorption.md) for the measured cost of both approaches. In a current session, the absorption section of the session report counts individual transfers and their duration. The timing report separates conversion, insertion, replacement and upgrade.
+See [the paired timing study](Absorption.md) for the measured cost of both approaches.
 
 ### Placement spacing
 
@@ -99,42 +80,14 @@ In the original simulation Seraph and a support archer can stand five virtual pi
 
 The offline check included W1–1000 from Hammer 947 and Endurance 6101, W1–151 from ten VanguardPivot starts and W1–151 from the callback practice journal. Of those 3,661 formations, 3,332 had a pair closer than 18 pixels, including 21 with identical positions. All 39,198 proposed positions stayed within 12.17 pixels of their references, each pair was at least 18 pixels apart and reversing the input kept the target for each ID. The [fixture](../tests/watch/test_spacing.py) includes an exact overlap and the full late formation. This spacing helps distinguish individual units. It cannot prove sprite visibility or predict victory.
 
-## Local diagnostics
+## Console progress
 
-The run folder is printed at launch and defaults to `runs/watch-*`. `mods/progress.txt` contains progress, `mods/watch.jsonl` records requests and receipts, `mods/result.json` records the stop and `session.json` contains the verified outcome. Create `mods/stop.txt` in that run's folder for a second stop method. A five-minute display stall triggers a stop request. The launcher leaves unrelated processes alone.
+Status lines travel over a local named pipe. The launcher keeps the generated Lua and Lovely files in a temporary directory. Ordinary play writes no AutoBound journal, checkpoint or session report.
 
-If a menu appears stuck, check the latest console line. A `blocked` result means the driver deliberately stopped. When available, `mods/blocked.json` lists the last screen, enabled controls and pending action. **Not ready for** means the driver was still waiting to deliver a control. **No receipt for** means the game has already received the action. An exit without a result is an interruption. The read-only `-Progress` command checks the last complete journal events after an interruption or during play. An `unsealed` report cannot certify a completed session.
+If a menu appears stuck, check the latest console line. **Not ready for** means AutoBound was waiting to deliver a control. **No receipt for** means the game has already received the action. AutoBound stops on a timeout and leaves the screen available for inspection. A five-minute display stall disconnects the launcher.
 
-The game keeps `watch.jsonl` and `progress.txt` open and flushes every entry. Read them with `-Progress` or a reader that allows concurrent writes. In PowerShell use `[IO.File]::Open($path, 'Open', 'Read', 'ReadWrite')` and dispose the stream after reading. A viewer that requests exclusive access may have to wait until the run ends. If a write fails, Watch exits without repeating the last action and tries to leave `mods/interrupted.json`. Check available disk space before resuming. The journal selects the last committed checkpoint even if a newer file was renamed just before the interruption.
-
-```powershell
-pwsh -NoProfile -File .\scripts\Watch.ps1 -AssembleOnly -Waves 3
-$runFolder = (Get-ChildItem .\runs -Directory -Filter 'watch-*' |
-    Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'mods\watch.jsonl') } |
-    Sort-Object CreationTime -Descending | Select-Object -First 1).FullName
-pwsh -NoProfile -File .\scripts\Watch.ps1 -Progress $runFolder
-# After the game has written mods/result.json
-pwsh -NoProfile -File .\scripts\Watch.ps1 -Verify $runFolder
-```
-
-Use `-LovelyZip` to provide a local copy of the pinned archive. The launcher looks up Steam and its library folders automatically. Use `-GameDir` or `-SteamExe` to override those paths. `-RunDir` must name a new directory. Developer switches `-InspectTitle` and `-TraceLayout` record private rendered frames and layout information locally. Inspection exits at the title without game input. The normal launcher does not collect these images. Keep local diagnostics out of shared packages.
+Use `-LovelyZip` for a local copy of the pinned archive. Use `-GameDir` or `-SteamExe` to override library discovery. For offline checks, `-AssembleOnly` compiles the player without launching Steam or installing a DLL. Pass `-RunDir` with that switch to choose a fresh output directory.
 
 During battle, the console shows paid slots, Phantom and Seraph levels, Overlord level, followers and archers with both Blind and Earthquake. The admission count excludes any retiring boss follower. If several Seraphs are present, Overlord refers to the highest-level Seraph, with roster order breaking ties. A zero level indicates that the final class is absent.
 
-Special waves have a label in the console and an `encounter` field in the report. Waves ending in 5 are Judgement. Waves ending in 0 have a boss. Gatekeepers start at W100 and recur every 50 waves. In the [breach tests](Mechanics.md#entry-progress-and-defeat), a breach on a multiple of five took the base to zero HP.
-
-After the session, `waves.csv` contains one row per closed battle, with the formation at admission, remaining currency at entry, counts of purchases, spins and transfers, native speed and observed results. Actions on the title screen and in an unfinished wave are excluded from these rows. The journal keeps those actions.
-
-### Reading a long run
-
-The `-Progress` command shows the target wave (zero means no limit), the last admitted lineup, the current battle and speed when known, and any pending action. A pending action can be waiting for delivery or for the game to acknowledge it. The separate `display` entry gives the latest complete console line and how recently the file changed. It can refresh during a long fight with no new transactions. A fresh line indicates that frames are being drawn. A win still requires a matching result packet.
-
-Both `-Progress` and `session.json` report wall time under `timing`. The opening ends when the empty or restored field is confirmed. Only completed waves contribute to the totals for preparation, combat and their sum (`closed_s`). The next wave starts at the previous settlement. Selection screens, spins, payouts and transitions are included in preparation.
-
-In `waves.csv`, `preparation_seconds` plus battle time (`seconds`) gives `total_seconds`, within rounding. The game's internal encounter duration appears separately in `game_seconds` if the wave result contains it. `lost_fighters` counts admitted player units observed dead at settlement. Followers are excluded.
-
-`formation.csv` contains one row per admitted unit, including an unfinished battle. Filter by `wave` or `unit_id` to inspect the English character name, level, rank, awakening count, role, symbol, grade and final class ID. The `slots` column gives imprint capacity. The `imprints` column lists the equipped marks and their levels in slot order. A donor signature only appears if actually equipped. Followers have their own kind and leave player-only fields blank.
-
-The `target` columns give the proposed position after spacing, `placed` gives the settled position before battle and `entry` gives the first observed combat position. `displacement` and `entry_shift` are distances between those successive readings. Expired followers are absent.
-
-A closed battle records the observed base HP and shield use. The disabled achievement handler can receive a wave result from the game. The audit counts only a packet with the matching wave number and a Boolean victory field in `observed_wins` or `observed_losses`. `without_result` counts closures without that evidence, even at full HP. The driver never requests a settlement. The `native_speeds` column records observations in order, such as `3x > 2x > 1x`. A missing indicator leaves the speed unknown. The session continues at the speed chosen in the game.
+The console labels special waves. Waves ending in 5 are Judgement. Waves ending in 0 have a boss. Gatekeepers start at W100 and recur every 50 waves. In the [breach tests](Mechanics.md#entry-progress-and-defeat), a breach on a multiple of five took the base to zero HP.

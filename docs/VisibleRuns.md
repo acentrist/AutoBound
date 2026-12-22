@@ -1,6 +1,6 @@
 # Visible session history
 
-These development sessions used several revisions. [Project status](Plan.md) distinguishes them from the simulation records. [Watch](Watch.md) describes the current control and checkpoint behavior.
+These development sessions used several revisions. [Project status](Plan.md) distinguishes them from the simulation records. [Watch](Watch.md) describes the current controls and native save behavior.
 
 ## Visible play checks
 
@@ -30,15 +30,11 @@ The driver checks protected IDs after the decision. In a separate offline replay
 
 ## Private continuation
 
-1. Earlier journals, including the original W151 baseline, describe decisions and observed outcomes. They lack the complete game state needed to continue.
-2. Watch takes a private copy of the game's Endless slot at a completed, nonterminal wave boundary with no outstanding choice or delivered transaction. The normal profile, publishing, achievement and filesystem guards stay active.
-3. A journal entry commits the private checkpoint after the completed file is in place. Validation rejects a wrong build, mode, stage, wave or incomplete save. The loader reads checkpoint fields as data.
-4. A separate process enters through the title and checks the restored roster, imprints, paid capacity, locks, inventory, balances and wave before allowing any new input. Each resumed segment has its own report.
-5. [Stop and resume](Player.md#stop-and-resume) covers F8 and interrupted writes. Killing a process cannot create a checkpoint. A game over ends the run without restarting it.
+These measurements used the former private checkpoint system. It saved a separate Stage 1 slot at completed wave boundaries and verified each restore against its journal. The current [player](Player.md#stop-and-resume) uses Slotbound's own save.
 
 During preparation for W41, a diagnostic reader denied write sharing while the game reopened its journal. The log ends at the third spin request. No delivery receipt or final session result could be recorded. The interrupted segment has 40 confirmed wins. A second process loaded the W40 checkpoint through the Stage 1 save control. It recovered seven units, eight cores, currency and the first door choice. It chose the core reward, won five more waves at 7 HP and saved after W45. The new segment has 243 confirmed actions. Neither the unconfirmed spin nor a second copy of W1–40 counts toward that result.
 
-The current writer holds its two live files open and flushes every entry. The Windows test reproduces the conflicting reader with a temporary fixture. Other tests interrupt a spin receipt, a checkpoint file, a rename, a checkpoint journal entry and the final report. A failure before the journal commit must leave the preceding save usable.
+The later private writer kept both files open and flushed each entry. The Windows test reproduces the conflicting reader with a temporary fixture. Other tests interrupt a spin receipt, a checkpoint file, a rename, a checkpoint journal entry and the final report. A failure before the journal commit must leave the preceding save usable.
 
 The shorter-wait run won W1–57 before the W58 Nudge stop. The [timing comparison](Absorption.md#timings-on-the-same-wave-range) includes only those 57 closed waves. The updated player launched through Resume.cmd with a copy of the W57 checkpoint. It restored the original twelve roster IDs, four followers, eight cores and seven equipment entries. It won W58–65 with 7 HP, no shield use and no paid fighters lost. All 158 individual transfers went to the intended receiver. Phantom #23 and Seraph #47 remained on the field. All eight shop checks skipped entry. The session verified 475 actions, 96 placements and the W61 door. The eight new saves and 57 earlier saves loaded in separate offline reader checks.
 

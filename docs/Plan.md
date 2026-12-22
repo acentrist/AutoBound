@@ -13,13 +13,13 @@ Two private Stage 1 Endless expeditions through W1000 are [verified](../output/s
 | 5. Organization | The package separates pure decisions, game adapters, reports and tests. Launchers and tools now run from a single checkout. | [Full export validation](Catalog.md#working-with-a-full-mechanics-capture) runs separately after a new collection. |
 | 6. Visible play | The earlier [watch driver](Watch.md) won W1–151 in one visible session at 7 HP with 8,511 confirmed actions, 12 doors, 1,474 placements and no shield use. | The shorter waits and private checkpoints were checked separately. The W1000 results come from simulation. |
 | 7. Individual absorption | [42 paired measurements](Absorption.md) on a protected roster compared individual and held actions. Individual conversions took about half a second. | The player uses single transfers. Group actions and new locks were retired. |
-| 8. Private continuation | Separate processes restored W3 and W6 saves, including a protected unit. A W40 save retained a pending door. The packaged player restored W57 with four followers and won W58–65 at 7 HP. | Report the two segments separately. The last test ended at its configured limit. A game over never launches a second attempt. |
+| 8. Historical private continuation | Separate processes restored W3 and W6 saves, including a protected unit. A W40 save retained a pending door. The packaged player restored W57 with four followers and won W58–65 at 7 HP. | Report the two segments separately. The last test ended at its configured limit. A game over never launches a second attempt. |
 
 ## Remaining verification
 
-The next live milestone is a single uninterrupted W1–1000 session on the current checkout. The player will run this separately. Record the commit, Steam build, starting profile, limits, stop reason and last confirmed wave. Read [the long-run report](Watch.md#reading-a-long-run) for observed wins, shield use and HP losses. A resume counts as a separate segment. Never add wins from different launches to certify a continuous run.
+The next live milestone is a single uninterrupted W1–1000 session on the current checkout. The player will run this separately. Use the [console](Watch.md#console-progress) and the game screen to observe the wave, HP and stop reason. A resume starts a separate segment. Never add wins from different launches to certify a continuous run.
 
-See [visible session history](VisibleRuns.md) for past control failures, timing comparisons and checkpoint recovery. Keep the journals and private slots outside Git.
+See [visible session history](VisibleRuns.md) for earlier tests and [the player checks](../tests/checks/test_player.py) for offline coverage of native resume and control handoff. Current play leaves saving and end-of-run processing to Slotbound.
 
 ## Strategy and priorities
 
