@@ -1,16 +1,16 @@
--- Project a run of equivalent conversions using the ordinary individual policy.
--- The native queue may change the order of equal donors by distance.
+-- Project a run of conversions using the ordinary individual policy. The
+-- game can reorder one family by distance, then proceed to the next grade.
 do
 local V,T,F=Expedition.vanguard,Expedition.transfer,Expedition.pilot
 local H={}
 Expedition.hold=H
 
+local grades={normal=1,advanced=2,rare=3}
 local function plain(u)
-   -- Fresh units normally have one trait. Exclude effects that change the
-   -- level award or slot cost. Account for Gold and Essence by donor.
+   -- Keep the same paid capacity at every step. Charge each Lunchbox,
+   -- Golden Egg and Growth Acceleration to the body that actually leaves.
    return u and not u.follower and u.rank==1 and u.level==1 and #u.imprints==0
-      and (u.grade=="normal"or u.grade=="advanced"or u.grade=="rare")
-      and T.cost(u)==1 and T.trait(u,"12")==0
+      and grades[u.grade]and T.cost(u)==1 and T.trait(u,"12")<=5
 end
 
 function H.plan(view,team,first,deploy)
@@ -26,19 +26,22 @@ function H.plan(view,team,first,deploy)
    v.context=team.context
    local data={receiver=host.id,level=host.level,marks=host.imprints,first=first.victim,
                signature=T.signature(seed),grade=seed.grade,victims={},protect={},followers={},rewards={}}
-   local a,seen=first,{}
+   local a,seen,previous=first,{},seed
    while a and a.receiver==host.id and a.reason==first.reason do
       local u=rows[a.victim]
-      if not plain(u)or u.grade~=seed.grade or u.symbol~=seed.symbol
-         or seen[u.id]or team.keep[u.id]then break end
+      if not plain(u)or seen[u.id]or team.keep[u.id]or grades[u.grade]<grades[previous.grade]
+         or u.grade==previous.grade and u.symbol~=previous.symbol then break end
       local request,index=F.imprint(host,u,a.imprints,team.context)
       local after,effect=T.apply(host,u,request,index)
-      if effect.kind~="convert"or data.gain and data.gain~=effect.net then break end
-      data.gain=effect.net
+      if effect.kind~="convert"then break end
+      -- Different Lunchbox values may cross a policy threshold on different
+      -- steps. Rebuild on the other side with a single ordinary transfer.
+      if host.owner=="W09"and (host.level<235 and after.level>=235
+         or host.level<=680 and after.level>680)then break end
+      previous=u
+      data.gain=data.gain or effect.net
       data.victims[#data.victims+1]=u.id
-      if effect.gold~=0 or effect.essence~=0 then
-         data.rewards[#data.rewards+1]={id=u.id,gold=effect.gold,essence=effect.essence}
-      end
+      data.rewards[#data.rewards+1]={id=u.id,gain=effect.net,gold=effect.gold,essence=effect.essence}
       seen[u.id]=true
       local remaining={}
       for _,x in ipairs(v.units)do
@@ -71,6 +74,15 @@ function H.sameVictims(plan,ids)
       left[id]=nil
    end
    return next(left)==nil
+end
+
+function H.sameOrder(plan,ids,rows)
+   if not H.sameVictims(plan,ids)then return false end
+   for i,id in ipairs(ids)do
+      local actual,wanted=rows[id],rows[plan.victims[i]]
+      if not actual or not wanted or actual.grade~=wanted.grade or actual.symbol~=wanted.symbol then return false end
+   end
+   return true
 end
 
 function H.seconds(n)

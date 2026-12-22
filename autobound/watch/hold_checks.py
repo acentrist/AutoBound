@@ -21,14 +21,21 @@ def identities(values):
 
 def reward(unit):
     result = dict(id=unit["id"], gold=0, essence=0)
+    lunch = 0
+    seen = set()
     for trait in unit["traits"]:
         key = trait["id"]
-        require(key not in {"12", "14", "32"}, "Incompatible bulk donor trait")
-        if key in {"13", "18"}:
+        require(key not in {"14", "32"} and key not in seen, "Incompatible bulk donor trait")
+        seen.add(key)
+        if key in {"12", "13", "18"}:
             amount = int(trait["value"])
-            allowed = (1, 2, 3, 4, 5) if key == "13" else (50, 75, 100, 150, 250)
+            allowed = (50, 75, 100, 150, 250) if key == "18" else (1, 2, 3, 4, 5)
             require(amount in allowed, "Unknown bulk reward")
-            result["essence" if key == "13" else "gold"] = amount
+            if key == "12":
+                lunch = amount
+            else:
+                result["essence" if key == "13" else "gold"] = amount
+    result["gain"] = absorb_gain(1, lunchbox=lunch, converted_grade=unit["grade"])
     return result
 
 
@@ -57,27 +64,40 @@ class BulkIntake:
                 and len(marks) == len(self.marks) == 5 and all(number(v) and 1 <= v <= 5 for v in marks.values())
                 and marks.get(p["signature"], 5) == 5 and p["marks"] == self.marks and p["level"] == self.level,
                 "Bulk changes an imprint or recipient")
-        require(p["grade"] in ("normal", "advanced", "rare"), "Ineligible bulk grade")
-        self.gain = absorb_gain(1, converted_grade=p["grade"])
+        grades = {"normal": 1, "advanced": 2, "rare": 3}
+        seed = by_id[self.first]
+        require(seed["grade"] == p["grade"] and p["grade"] in grades and seed["signature"] == p["signature"],
+                "Ineligible bulk grade or signature")
+        self.gain = reward(seed)["gain"]
         self.count = len(live)
         require(preview["count"] == self.count and preview["reason"] in ("train", "capacity")
                 and preview["effect"] == "convert" and preview["marks"] == self.marks
                 and preview["receiver"] == self.receiver and preview["victim"] == self.first
                 and preview["signature"] == p["signature"] and p["gain"] == self.gain
                 and preview["expected"] == self.level + self.gain, "Bulk preview mismatch")
-        seed = by_id[self.first]
         book = _book()
-        form = book["families"].get(f"{seed['symbol']}/{p['grade']}")
-        require(form and book["forms"][form]["signature"] == p["signature"], "Unknown bulk donor family")
         self.rewards = {}
+        self.order = []
+        self.grades = {}
+        family = {}
         for uid in p["victims"]:
             u = by_id[uid]
-            require(u["symbol"] == seed["symbol"] and u["grade"] == p["grade"]
-                    and u["signature"] == p["signature"] and u["rank"] == u["level"] == 1
-                    and not u["imprints"], "Bulk donors are not interchangeable")
+            grade = grades.get(u["grade"])
+            require(grade and u["rank"] == u["level"] == 1 and not u["imprints"]
+                    and family.setdefault(grade, u["symbol"]) == u["symbol"]
+                    and marks.get(u["signature"], 5) == 5, "Incompatible bulk donor")
+            form = book["families"].get(f"{u['symbol']}/{u['grade']}")
+            require(form and book["forms"][form]["signature"] == u["signature"], "Unknown bulk donor family")
+            self.grades[uid] = grade
+            self.order.append(grade)
             self.rewards[uid] = reward(u)
-        awards = [r for r in self.rewards.values() if r["gold"] or r["essence"]]
-        require((p["rewards"] or []) == awards, "Unexpected bulk rewards")
+        require(self.order == sorted(self.order) == [self.grades[i] for i in info["queue"]],
+                "Unexpected bulk grade order")
+        require(p["rewards"] == list(self.rewards.values()), "Unexpected bulk rewards")
+        if host["owner"] == "W09":
+            final = self.level + sum(r["gain"] for r in self.rewards.values())
+            require(not (self.level < 235 <= final or self.level <= 680 < final),
+                    "Bulk crosses a Phantom decision threshold")
         self.gold, self.essence = info["gold"], info["essence"]
         require(number(self.gold) and number(self.essence), "Unexpected starting wallet")
         self.taken = 0
@@ -91,12 +111,13 @@ class BulkIntake:
     def step(self, row, frame):
         victim = row["victim"]
         require(frame > self.frame and number(victim) and victim in self.remaining
+                and self.grades[victim] == self.order[self.taken]
                 and (self.taken or victim == self.first), "Unexpected bulk removal")
         self.frame = frame
         self.remaining.remove(victim)
         self.count -= 1
         self.taken += 1
-        self.level += self.gain
+        self.level += self.rewards[victim]["gain"]
         self.gold += self.rewards[victim]["gold"]
         self.essence += self.rewards[victim]["essence"]
         self._check(row)

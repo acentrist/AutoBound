@@ -47,7 +47,7 @@ function W.holdEvidence(q)
          if not donors[id]or objects[id]~=u then return end
          queue[i]=id
       end
-      if queue[1]~=plan.first or not H.sameVictims(plan,queue)then return end
+      if queue[1]~=plan.first or not H.sameOrder(plan,queue,before)then return end
       return {locked=locked,queue=queue}
    end
    local proof=ready()
@@ -90,9 +90,11 @@ function W.holdEvidence(q)
       end
       if missing then
          assert(taken>0 or missing==plan.first,"Different first donor")
-         local reward=bonus[missing]
-         if reward then gold=gold+reward.gold;essence=essence+reward.essence end
-         count,level,taken=count-1,level+plan.gain,taken+1
+         local expected,actual=before[plan.victims[taken+1]],before[missing]
+         assert(expected.grade==actual.grade and expected.symbol==actual.symbol,"Changed bulk order")
+         local reward=assert(bonus[missing],"Missing bulk yield")
+         gold=gold+reward.gold;essence=essence+reward.essence
+         count,level,taken=count-1,level+reward.gain,taken+1
          donors[missing]=nil;objects[missing]=nil
       end
       assert(n==count and q.host.absorbLV==level,"Bulk level or count changed")

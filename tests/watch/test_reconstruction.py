@@ -70,6 +70,8 @@ class Reconstruction(unittest.TestCase):
                         counts["groups"] += 1
                         counts["changed_reserve"] += int(group["changed"])
                         counts["sixth_archer"] += int(group["reserved"])
+                        counts["mixed"] += int(group["mixed"])
+                        counts["lunch"] += int(group["lunch"])
                         counts["projected"] += group["count"]
                     if out["changed"]:
                         swaps.append((data["wave"], out["old"], out["removed"]))
@@ -91,9 +93,10 @@ class Reconstruction(unittest.TestCase):
         self.assertEqual(counts["intake"], 2433)
         # Candidate starts overlap. These counts measure equivalence checks,
         # not the number of holds that can run in a single session.
-        self.assertEqual((counts["groups"], counts["projected"]), (877, 6718))
-        self.assertEqual(counts["sixth_archer"], 71)
-        self.assertEqual(counts["changed_reserve"] - counts["sixth_archer"], 254)
+        self.assertEqual((counts["groups"], counts["projected"]), (1313, 12878))
+        self.assertEqual((counts["mixed"], counts["lunch"]), (994, 608))
+        self.assertEqual(counts["sixth_archer"], 88)
+        self.assertEqual(counts["changed_reserve"] - counts["sixth_archer"], 422)
         self.assertEqual(counts["retired"], 0)
         self.assertEqual(counts["replace"], 14)
         self.assertEqual(swaps, [(29, "brace", "self_destruct"), (32, "chain", "pierce")])

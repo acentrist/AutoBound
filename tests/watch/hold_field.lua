@@ -2,7 +2,7 @@
 -- five support archers, a follower, and six equivalent conversions.
 local W,E=TestWatch,TestExpedition
 local function mark(id,level)return {id=id,level=level or 5}end
-function holdField(n)
+function holdField(n,mixed)
    local b=W.b
    b.rosterUnits={};b.rosterSymbols={}
    local function add(sym,grade,level,owner,marks)
@@ -27,6 +27,13 @@ function holdField(n)
       donors[i]=u
    end
    local extra=add("D","prism")
+   if mixed then
+      donors[4].grade="advanced";donors[4].sym="M"
+      donors[5].grade="advanced";donors[5].sym="M"
+      donors[6].grade="rare"
+      donors[4].randomOptions={{id="12",variant={value="+5"}}}
+      for i,u in ipairs(b.rosterUnits)do b.rosterSymbols[i]=u.sym end
+   end
    local shadow=add("ENEMY_Goblin")
    shadow.isShadowMinion=true;shadow.kind="Goblin"
    local mass={}
@@ -42,13 +49,22 @@ function holdField(n)
          local u=field.rosterUnits[i]
          if u~=d and mass.eligible(field,a,u)then queue[#queue+1]=u end
       end
+      if mixed then
+         local grades={normal=1,advanced=2,rare=3,prism=4}
+         table.sort(queue,function(x,y)
+            if x==y then return false end
+            if x.grade~=y.grade then return grades[x.grade]<grades[y.grade]end
+            return x==d or y~=d and x.index>y.index
+         end)
+      end
       return queue
    end
    local function remove(donor)
       for i,u in ipairs(b.rosterUnits)do
          if u==donor then
             table.remove(b.rosterUnits,i);table.remove(b.rosterSymbols,i)
-            host.absorbLV=host.absorbLV+2
+            local award=mixed and (donor==donors[4]and 8 or donor==donors[5]and 3 or donor==donors[6]and 4)
+            host.absorbLV=host.absorbLV+(award or 2)
             if u==donors[2]then jungsu=jungsu+2 elseif u==donors[3]then coins=coins+75 end
             return
          end
@@ -65,7 +81,7 @@ function testHoldEvidence(fault)
    ui={_spinPrice=100,_itemPurchased={},_equippedCoreRects={}}
    slot={grid={{"W","W","W"},{"D","D","S"},{"A","A","A"}}}
    local b=W.b
-   local f=holdField(6)
+   local f=holdField(6,fault=="mixed"or fault=="earlyrare")
    local v,t,raw=W.view()
    local a=assert(E.vanguard.absorb(v,t,nil,false))
    local p=assert(E.hold.plan(v,t,a,false))
@@ -86,6 +102,11 @@ function testHoldEvidence(fault)
       local old=f.mass.victims
       f.mass.victims=function(...)
          local list=old(...); list[2]=f.extra;return list
+      end
+   elseif fault=="earlyrare"then
+      local old=f.mass.victims
+      f.mass.victims=function(...)
+         local list=old(...);list[4],list[6]=list[6],list[4];return list
       end
    elseif fault=="stale"then q.modal.pending.id="blind"
    end

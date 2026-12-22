@@ -76,7 +76,7 @@ class HoldPlan(unittest.TestCase):
         field(7);seraph.imprints[5]=mark("brace");assert(not plan(false))
         field(7);seraph.imprints[5]=nil;assert(not plan(false))
         field(7);seraph.awakened=2;assert(not plan(false))
-        for _,id in ipairs({"12","14","32"})do
+        for _,id in ipairs({"14","32"})do
            field(7);v.units[11].traits={{id=id,value=3}};assert(not plan(false))
         end
         field(3);assert(not plan(false))
@@ -88,11 +88,30 @@ class HoldPlan(unittest.TestCase):
         v.units[10].traits={{id="13",value="+2"}}
         v.units[13].traits={{id="18",value="+150"}}
         local q=assert(plan(false))
-        assert(#q.victims==8 and #q.rewards==2)
-        assert(q.rewards[1].id==10 and q.rewards[1].essence==2 and q.rewards[1].gold==0)
-        assert(q.rewards[2].id==13 and q.rewards[2].gold==150 and q.rewards[2].essence==0)
+        assert(#q.victims==8 and #q.rewards==8)
+        assert(q.rewards[2].id==10 and q.rewards[2].essence==2 and q.rewards[2].gold==0)
+        assert(q.rewards[5].id==13 and q.rewards[5].gold==150 and q.rewards[5].essence==0)
         assert(not H.savesTime(q,7,.6))
         assert(H.savesTime(q,1,.6))
+        """)
+
+    def test_grade_changes_lunchbox_and_a_distinct_required_upgrade(self):
+        self.vm.execute("""
+        field(6)
+        v.units[9].traits={{id="12",value="+3"}}
+        local a=add(unit("M","advanced"))
+        local d=add(unit("D","rare"))
+        local q=assert(plan(false))
+        assert(#q.victims==8 and q.gain==5 and q.rewards[1].gain==5)
+        assert(q.rewards[7].id==a.id and q.rewards[7].gain==3)
+        assert(q.rewards[8].id==d.id and q.rewards[8].gain==4)
+        local order=T.copy(q.victims)
+        order[2],order[3]=order[3],order[2]
+        assert(H.sameOrder(q,order,v.units))
+        order[6],order[7]=order[7],order[6]
+        assert(not H.sameOrder(q,order,v.units))
+        seraph.imprints[3].level=4
+        assert(#plan(false).victims==7)
         """)
 
     def test_boundary_before_different_donor_or_recipient(self):

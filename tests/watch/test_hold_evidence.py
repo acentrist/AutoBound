@@ -114,9 +114,26 @@ class HoldEvidence(unittest.TestCase):
             receipts.verify(*journal(case, toggles=toggles, enabled=False))
 
     def test_changed_preview_or_protection_blocks_delivery(self):
-        for fault in ("unlock", "donor", "changed", "swapped", "queue", "stale"):
+        for fault in ("unlock", "donor", "changed", "swapped", "queue", "stale", "earlyrare"):
             with self.subTest(fault=fault):
                 self.assertEqual(self.run_case(fault), {"refused": True})
+
+    def test_grade_order_and_a_lunchbox_paid_at_actual_removal(self):
+        case = self.run_case("mixed")
+        self.assertEqual(replay(case), 6)
+        self.assertEqual([s["victim"] for s in case["steps"]], [9, 11, 10, 13, 12, 14])
+        self.assertEqual([s["level"] for s in case["steps"]], [312, 314, 316, 319, 327, 331])
+        for edit, reason in [
+            (lambda c: c["info"]["queue"].__setitem__(slice(-3, None), [14, 13, 12]), "grade order"),
+            (lambda c: c["steps"][3].update(victim=14), "Unexpected bulk removal"),
+            (lambda c: c["steps"][3].update(level=324), "outcome"),
+            (lambda c: c["info"]["plan"]["rewards"][3].update(gain=3), "rewards"),
+            (lambda c: c["info"]["roster"][11]["traits"][0].update(value="+6"), "reward"),
+        ]:
+            modified = deepcopy(case)
+            edit(modified)
+            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
+                replay(modified)
 
     def test_one_missing_or_inconsistent_step_cannot_confirm_a_batch(self):
         for fault, error in {"many": "Unobserved", "loss": "Lost absorption lock",
