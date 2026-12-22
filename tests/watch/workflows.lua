@@ -1,5 +1,5 @@
 -- Exercise real offer and roster drivers with a synthetic render loop.
--- A test may change the fixture only after the requested button is released.
+-- A test may change the fixture only after a verified controller delivery.
 local W,E=TestWatch,TestExpedition
 local seconds=0
 love.timer.getTime=function()return seconds end
@@ -7,7 +7,35 @@ W.isolate()
 W.wave=1;W.hp=7;W.limit=8;W.started=true
 W.record("start",{wave=0,stage=1,empty=true,endless=true,hp=7,machine="nudge",slots=W.limit})
 local b={rosterUnits={},mode="spin"}
-W.b=b
+W.b=b;phase="spin";battlefield=b
+function b:setRosterHeld(u,held)u._held=held end
+function b:beginRosterLift(u)assert(u._held)end
+function b:dropRoster(u)
+   assert(u._held and u.x==b.rosterUnits[1].x and u.y==b.rosterUnits[1].y)
+   u._held=false
+end
+local controls={core_back=240,core_right=280,corescroll=250,core_card2=220,
+                section_shop=295,shop_reroll1=300,shop_sell1=310,section_battlefield=320,
+                section_stone=330,stonequest1=340,stonequest2=350,spin=360,
+                nudge1=380,nudge2=390,nudge3=400,absorb=430,imprint_insert_1=440,
+                class2=480,class3=490,awakening2=480}
+for i=1,8 do controls["core"..i]=90+10*i end
+Controller.bridge.detect=function()
+   if ui._coreSelect and ui._coreSelect.active then return "core"end
+   if b.classSelect or b.awakeningModal or b.imprintModal then return "modal"end
+   return "game"
+end
+Controller.bridge.targets=function()
+   local list={{group="unit"}}
+   for id,x in pairs(controls)do list[#list+1]={id=id,x=x-10,y=50,w=20,h=20}end
+   return list
+end
+Controller.clickAt=function(x,y)delivered=x end
+Controller.runAction=function(name)
+   delivered=assert(({shop=295,stone=330,nudge1=380,absorb=430,spin=controls.spin})[name],"Unknown action")
+end
+handleManualCoreInventoryRightClick=function(x,y,button)assert(button==2);delivered=x;return true end
+lastLayout={grid={x=560,y=20,w=60,h=60}}
 ui={_equippedCoreRects={},_itemPurchased={},virtual={W=1280,H=720}}
 coins=550;jungsu=11;spinCost=100;spinsLeft=1;freeSpinCredits=0;spinCount=0;spinsInWave=0;paidSpinsInWave=0
 coreSelectionsMade=9;coreFreeRerollsRemaining=0
@@ -20,12 +48,13 @@ end
 local function act(name,point,apply)
    local p=assert(W.pending,"No pending "..name)
    assert(p.name==name,p.name.." vs "..name)
-   assert(p.gesture.from.x==point,"Wrong button "..name)
-   for i=1,10 do
+   delivered=nil
+   for i=1,25 do
       step()
       if p.up then break end
    end
-   assert(p.up and not p.pressed and W.pending==p)
+   assert(p.up and W.pending==p)
+   assert(delivered==point or name=="absorb_drag"and p.control.via=="roster","Wrong button "..name)
    apply()
    step()
    assert(not W.pending,"Missing receipt for "..name)
@@ -39,7 +68,7 @@ end
 function replaceCore(stale)
    for i,id in ipairs({"10","26","04","07","15","19","22","27"})do equip(i,id)end
    local hand={offers={{id="01"},{id="12"},{id="23"}},active=true,rerollCost=2,
-               choiceRects={rect(210),rect(220),rect(230)},backRect=rect(240)}
+               _btnRects={back=rect(240)}}
    ui._coreSelect=hand
    ui._coreScrollRect=rect(250)
    assert(W.cores())
@@ -67,16 +96,18 @@ function replaceCore(stale)
       equip(8,"12");coreSelectionsMade=10;hand.active=false
    end)
    assert(not W.cores()and W.hand==nil and W.replace==nil)
-   hand.active=true;hand.offers[2].id="24";hand.skipRect=rect(290)
+   hand.active=true;hand.offers[2].id="24";hand._btnRects.skip=rect(290);controls.core_right=290
    assert(W.cores())
    act("core_skip",290,function()coreSelectionsMade=11;hand.active=false end)
 end
 function rerollShop()
    local t={}
-   ui._shopMode=true;ui._itemShopPurchased={};ui._itemRerollCost=2
+   ui._shopMode=false;ui._itemShopPurchased={};ui._itemRerollCost=2
    ui._itemOffers={{id="24",maxLevel=1,prices={5}}}
    ui._itemShopRerollRect=rect(300);ui._itemShopSlotRects={rect(310)}
    ui._shopSectionRect=rect(320)
+   assert(W.shop(t))
+   act("shop_open",295,function()ui._shopMode=true end)
    assert(W.shop(t))
    act("shop_reroll",300,function()
       jungsu=9;ui._itemOffers={{id="51",maxLevel=2,prices={4,6}}}
@@ -96,8 +127,12 @@ function spinStone()
    a.stoneDef={id="01"};z.stoneDef={id="20"}
    a.canClaim=true;z.canClaim=true
    ui._stoneQuestCardHitAreas={a,z};ui._ownedStones={0,0};ui._spinButtonRect=rect(360)
+   package.loaded["src.game.stone"]={readyCount=function()return 2 end,canActivate=function()return true end}
+   assert(W.stone(t))
+   act("stone_open",330,function()ui._stoneMode=true end)
    assert(W.stone(t))
    act("stone",350,function()
+      ui._stoneMode=false
       freeSpinCredits=1;ui._stoneActivated={phase="active"}
    end)
    assert(W.stone(t))
@@ -116,6 +151,7 @@ function tryNudge()
    act("nudge",380,function()
       ui._nudgeUsedWaveId=1
       slot.grid[3][1]="W"
+      slot.result.checked=true
    end)
    assert(not W.assist(t))
 end
@@ -140,7 +176,7 @@ function armSpin(stale)
    for i,id in ipairs({"12","04","07","26"})do equip(i,id)end
    local held=ui._equippedCoreRects
    ui._slotCellRects={rect(510),nil,nil,nil,nil,nil,rect(570)}
-   ui._spinButtonRect=rect(600)
+   controls.spin=600
    local function nextAction(name,point,apply)
       assert(W.spin(t))
       act(name,point,apply)
@@ -180,7 +216,7 @@ function mergeByDrag(wrong)
    assert(W.train(t,false))
    act("absorb_drag",400,function()
       local m={absorber=host,victim=victim,pending={id=W.member(victim).signature},
-               preview={maxSlots=5},confirmRect=rect(440)}
+               preview={maxSlots=5,action={kind="insert",slot=1}},confirmRect=rect(440)}
       if wrong then m.victim=host end
       b.imprintModal=m
    end)

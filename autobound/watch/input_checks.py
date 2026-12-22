@@ -156,7 +156,27 @@ class Replacement:
 
 def confirm(name, info, receipt):
     require(isinstance(receipt, dict) and receipt, "Empty receipt")
-    if name.startswith("menu_"):
+    if name.startswith("menu_favorite_"):
+        require(info["slot"] == receipt["slot"] in (1, 2), "Different favorite slot")
+        if name == "menu_favorite_page":
+            require(receipt["page"] == info["next"] and abs(info["next"]-info["page"]) == 1,
+                    "Wrong favorite page")
+        else:
+            require(receipt["key"] == info["key"], "Wrong favorite chosen")
+            if name == "menu_favorite_pick":
+                require(1 <= info["cell"] <= 12, "Unknown favorite cell")
+    elif name == "menu_stand":
+        stock = info["stock"]
+        priority = ["17", "15", "14", "08", "09", "02", "01"]
+        available = [x for x in stock if 0 < x["cost"] <= info["balance"]]
+        require(1 <= info["pos"] <= len(stock) and available, "Unaffordable Stone")
+        choice = stock[info["pos"]-1]
+        require(choice == min(available, key=lambda x: priority.index(x["id"]))
+                and all(receipt[k] == choice[k] for k in ("pos", "id", "key"))
+                and receipt["reserved"] == choice["cost"]
+                and receipt["balance"] in (info["balance"], info["balance"] - choice["cost"]),
+                "Wrong Stone reservation")
+    elif name.startswith("menu_"):
         require(info["screen"] != receipt["screen"], "Unchanged title selection")
     elif name in ("core_select", "core_defer", "core_skip", "core_reroll"):
         core(name, info, receipt)
@@ -168,8 +188,8 @@ def confirm(name, info, receipt):
             require(receipt["held"] == 7, "Core not discarded")
     elif name == "core_resume":
         require(receipt["cards"] == info["cards"], "Replaced deferred hand")
-    elif name in ("shop_open", "shop_close"):
-        require(receipt["open"] is info["open"] is (name == "shop_open"), "Unexpected shop mode")
+    elif name in ("shop_open", "shop_close", "stone_open"):
+        require(receipt["open"] is info["open"] is name.endswith("_open"), "Unexpected section")
     elif name in ("shop_buy", "shop_reroll"):
         require(number(info["cost"]) and info["essence"] >= info["cost"]
                 and receipt["essence"] == info["essence"]-info["cost"], "Unconfirmed purchase cost")
@@ -232,7 +252,14 @@ def confirm(name, info, receipt):
                 and 6 <= receipt["actual"] <= 64 and 6 <= receipt["at"] <= info["requested"] <= 64,
                 "Wrong Hammer stop")
     elif name == "nudge":
-        require(info["choice"]["kind"] == "nudge" and grid(receipt["grid"]), "Missing Nudge reveal")
+        choice = info["choice"]
+        layout, after = info["view"]["grid"], receipt["grid"]
+        col, direction = choice["col"], choice["direction"]
+        require(choice["kind"] == "nudge" and grid(after) and grid(layout) and col in (1, 2, 3)
+                and direction in (1, -1), "Missing Nudge reveal")
+        start = col-1 if direction == 1 else col+5
+        step = 3*direction
+        require(all(layout[start+i*step] == after[start+(i+1)*step] for i in range(2)), "Unsettled Nudge")
     elif name == "battle":
         require(receipt["wave"] == info["wave"] and len(set(receipt["ids"])) == len(receipt["ids"])
                 and 0 < len(receipt["ids"]) <= info["units"] and 0 <= receipt["fighters"] <= len(receipt["ids"]),

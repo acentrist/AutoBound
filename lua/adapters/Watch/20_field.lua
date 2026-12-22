@@ -59,12 +59,19 @@ function W.inventory()
    for _,r in ipairs(ui._equippedCoreRects or {})do
       local inst=r.inst
       if inst then
-         assert(Expedition.menus.cores[inst.id]and not byId[inst.id],"Unrecognized core inventory")
-         list[#list+1]=inst.id
-         byId[inst.id]=r
+         local id=inst.id or (inst.def or {}).id
+         assert(Expedition.menus.cores[id]and not byId[id],"Unrecognized core inventory")
+         list[#list+1]=id
+         byId[id]=r
       end
    end
    return list,byId
+end
+function W.coreButton(id)
+   for i,r in ipairs(ui._equippedCoreRects or {})do
+      local x=r.inst
+      if x and (x.id or (x.def or {}).id)==id then return "core"..i end
+   end
 end
 function W.core(id)
    local _,byId=W.inventory()
@@ -97,18 +104,20 @@ function W.plan()
 end
 function W.startProfile()
    local b=assert(battlefield)
-   assert(stage==1 and b.stage==1 and b.endless and (b.endless.stage or 1)==1
+   assert((CurrentStage or stage)==1 and b.stage==1 and b.endless and (b.endless.stage or 1)==1
           and b.endless.seed and not b.sandboxMode,"Stage 1 Endless required")
    assert(b.wave and b.wave.id==0 and b.mode=="spin"and not b.gameOver and #b.rosterUnits==0,
           "Expected an empty field at W1")
-   assert(ui._nudgeEnabled and not ui._blastEnabled,"Nudge machine required")
+   -- _nudgeEnabled is false until a settled board offers a shift.
+   assert(W.nudgeChosen and not ui._blastEnabled,"Nudge machine required")
    assert(b.baseHP==7 and coins==550 and jungsu==2 and coreFreeRerollsRemaining==2,
           "This strategy requires the reviewed starting profile")
    W.b=b;W.limit=8;W.hp=b.baseHP;W.started=true;W.wave=1
    -- All six observed final slots charged 300 against a 350 base cost.
    W.lastDiscount=50
    W.waitSince=W.time()
-   W.record("start",{wave=0,stage=1,empty=true,endless=true,hp=W.hp,machine="nudge",slots=W.limit})
+   W.record("start",{wave=0,stage=1,empty=true,endless=true,hp=W.hp,machine="nudge",slots=W.limit,
+                     favorites=ui._pickupCores,stone=(ui._boughtStone or {}).key,balance=W.paidBalance})
    W.status("Stage 1 Endless",true)
 end
 -- Only a boss follower due to retire may disappear on admission. Match

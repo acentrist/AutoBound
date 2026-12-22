@@ -1,4 +1,4 @@
-"""Audit the event stream from a private, input-only session."""
+"""Audit the event stream from a private, screen-driven session."""
 from __future__ import annotations
 
 from collections import Counter
@@ -6,37 +6,15 @@ from collections import Counter
 from autobound.core.records import digest, load, read_lines, require
 from autobound.watch import lineup
 from autobound.watch.assemble import BUILD, MOD
+from autobound.watch.controls import Screens
 from autobound.watch.input_checks import ManualCores, Replacement, confirm, number, settlement
-
-
-def emitted(gesture):
-    if "key" in gesture:
-        k = gesture["key"]
-        require(k in ("return", "space", "escape", *"123456789") and len(gesture) == 1, "Invalid key")
-        yield "keypressed", [k, k, False]
-        yield "keyreleased", [k, k]
-        return
-    x, y = gesture["from"]["x"], gesture["from"]["y"]
-    b = gesture["button"]
-    require(number(x) and number(y) and b in (1, 2) and number(b), "Invalid click")
-    yield "mousemoved", [x, y, 0, 0, False]
-    yield "mousepressed", [x, y, b, False, 1]
-    if "to" in gesture:
-        require(all(number(gesture["to"][k]) for k in ("x", "y")), "Invalid drag")
-        dx, dy = gesture["to"]["x"] - x, gesture["to"]["y"] - y
-        ox, oy = x, y
-        for step in range(1, 5):
-            xx, yy = (4*x + step*dx+2)//4, (4*y + step*dy+2)//4
-            yield "mousemoved", [xx, yy, xx-ox, yy-oy, False]
-            ox, oy = xx, yy
-        x, y = ox, oy
-    yield "mousereleased", [x, y, b, False, 1]
 
 
 def verify(events, result, options, waves=None):
     counts = Counter()
     actions_this_wave = Counter()
     deployed = {}
+    screens = Screens()
     replacement = Replacement()
     manual = ManualCores()
     started = guarded = done = False
@@ -68,34 +46,22 @@ def verify(events, result, options, waves=None):
                     "Unprotected or overlapping action")
             require(started != x["name"].startswith("menu_"), "Action outside the expected screen")
             require(battle is None and x["name"] != "speed", "Combat or speed input is disabled")
-            pending = dict(name=x["name"], expected=list(emitted(x["gesture"])), last=frame-1,
-                           info=x.get("info", {}))
-        elif kind == "input":
+            steps = screens.request(x)
+            pending = dict(name=x["name"], expected=steps, control=x["control"], last=frame, info=x["info"])
+        elif kind == "delivery":
             require(pending and pending["expected"] and x["action"] == actions + 1 and frame > pending["last"],
-                    "Unexpected input or same-frame action")
-            pair = pending["expected"].pop(0)
-            if pair != (x["event"], x["args"]):
-                # A stop during a drag releases the current point without finishing the drag.
-                require(result["reason"] in ("blocked", "operator") and x["event"] == "mousereleased"
-                        and pair[0] == "mousemoved" and pending.get("down"), "Input differs from intent")
-                require(x["args"] == [*pending["last_point"], pending["button"], False, 1], "Wrong drag release")
-                pending["expected"] = []
-                pending["cancelled"] = True
-            if x["event"] == "mousemoved":
-                pending["last_point"] = x["args"][:2]
-            if x["event"] in ("mousepressed", "keypressed"):
-                pending["down"] = True
-                pending["button"] = x["args"][2]
-            if x["event"] in ("mousereleased", "keyreleased"):
-                pending["down"] = False
+                    "Unexpected delivery or same-frame action")
+            require(x["control"] == pending["control"] and x["step"] == pending["expected"].pop(0),
+                    "Delivery differs from visible intent")
             pending["last"] = frame
         elif kind == "accepted":
-            require(pending and not pending["expected"] and not pending.get("cancelled")
+            require(pending and not pending["expected"]
                     and frame > pending["last"] and x["action"] == actions+1 and pending["name"] == x["name"],
                     "Unconfirmed or reordered receipt")
             name, receipt = x["name"], x["receipt"]
             info = pending["info"]
             confirm(name, info, receipt)
+            screens.accept(name, info, receipt)
             replacement.accept(name, info, receipt)
             manual.accept(name, info, receipt)
             if name == "battle":
@@ -138,6 +104,7 @@ def verify(events, result, options, waves=None):
         elif kind == "start":
             require(guarded and not started and not pending and not options["inspect"] and x["wave"] == 0 and x["empty"]
                     and x["stage"] == 1 and x["endless"] and x["machine"] == "nudge", "Wrong stage or profile")
+            screens.start(x)
             started = True
             minimum = hp = x["hp"]
         elif kind == "speed":
@@ -183,8 +150,7 @@ def verify(events, result, options, waves=None):
             require(x == result and guarded == result["isolated"] and closed == x["closed"]
                     and x["accepted"] == actions and x.get("pending") == (pending and pending["name"]),
                     "End envelope mismatch")
-            require(not pending or (not pending.get("down") and x["reason"] in ("operator", "blocked")),
-                    "Held input at shutdown")
+            require(not pending or x["reason"] in ("operator", "blocked"), "Pending command at shutdown")
             require(not replacement.expect or x["reason"] in ("operator", "blocked"),
                     "Incomplete core replacement")
             require(not (manual.picker or manual.armed) or x["reason"] in ("operator", "blocked"),

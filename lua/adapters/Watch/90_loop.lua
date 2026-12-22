@@ -18,7 +18,7 @@ local function drive()
    if not W.isolated then
       if phase~="menu"then return W.wait("fresh title",30)end
       W.isolate()
-      W.readyAt=W.time()+1.8
+      W.readyAt=W.time()+6.5
    end
    W.check()
    if W.time()<W.readyAt then return end

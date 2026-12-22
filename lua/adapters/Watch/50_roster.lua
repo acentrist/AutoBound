@@ -1,11 +1,11 @@
--- Decisions operate on copied units. Only the queued drag or click reaches the game.
+-- Use the roster's selected object throughout lift, overlap and release.
 do
 local F,T,V,P=Expedition.pilot,Expedition.transfer,Expedition.vanguard,Expedition.policy
 local function selectUnit(m)
    local cards={}
    for i,o in ipairs(m.options)do
       local u=assert(o.mercCandidate)
-      cards[i]={sym=u.sym,grade=u.grade,trait=(u.randomOption or {}).id,locked=not not o.locked}
+      cards[i]={sym=u.sym,grade=u.grade,trait=(u.randomOption or o.randomOption or {}).id,locked=not not o.locked}
    end
    local f,c=W.field()
    local pos,reason
@@ -13,11 +13,10 @@ local function selectUnit(m)
    else pos=V.hire(cards,f.units,c)end
    local name=m.stonePick and "omen"or "hire_pick"
    W.present(name)
-   local p=W.button(m,"rects cardRects optionRects options",pos)or W.button(W.b,"_classSelectRects",pos)
-   if not p then return W.wait(name.." cards")end
+   local p="class"..pos
    local n=#W.b.rosterUnits
    local selected=m.options[pos].mercCandidate
-   W.click(name,p,{cards=cards,pos=pos,reason=reason},function()
+   W.issue(name,p,{cards=cards,pos=pos,reason=reason},function()
       local list=W.b.rosterUnits
       if #list==n+1 and W.b.classSelect~=m then
          local member=W.member(list[#list])
@@ -43,10 +42,9 @@ local function promote(m)
    local branch=assert(c.classes[before.id],"Unknown branch")
    local form=rank==2 and branch or assert(Expedition.book.forms[branch].children[1])
    W.present("promote "..rank)
-   local p=W.button(m,"rects cardRects optionRects options",pos)or W.button(W.b,"_classSelectRects",pos)
-   if not p then return W.wait("class cards")end
+   local p="class"..pos
    local card=m.options[pos]
-   W.click("promote",p,{id=before.id,rank=rank,cards=cards,pos=pos,form=form,traits=#before.traits},function()
+   W.issue("promote",p,{id=before.id,rank=rank,cards=cards,pos=pos,form=form,traits=#before.traits},function()
       if u.rank==rank and W.b.classSelect~=m then
          if rank==2 then
             local actual=u.subclassKey or u.subclass
@@ -68,6 +66,7 @@ function W.classes()
    local m=b.classSelect
    if m then
       if not m.options or #m.options==0 then return W.wait("class offer")end
+      if m.t and m.t<2.2 then return W.wait("class reveal")end
       if m.onMercContractSelect then return selectUnit(m)end
       return promote(m)
    end
@@ -92,10 +91,9 @@ function W.classes()
    local before=W.member(assert(unit,"Missing awakening recipient"))
    local cards=assert(m.choices or m.options or m.offer or m.ids)
    local pos=P.awaken(cards,before)
-   local p=W.button(m,"rects cardRects optionRects",pos)or W.button(b,"_awakeningRects",pos)
-   if not p then return W.wait("awakening cards")end
+   local p="awakening"..pos
    local chosen=cards[pos]
-   W.click("awaken",p,{id=before.id,owner=before.owner,cards=cards,pos=pos,stage=before.awakened},function()
+   W.issue("awaken",p,{id=before.id,owner=before.owner,cards=cards,pos=pos,stage=before.awakened},function()
       if b.awakeningModal~=m then
          local applied=(unit.awakening or {}).selected or {}
          assert(#applied==before.awakened+1 and applied[#applied]==chosen,"Wrong awakening granted")
@@ -108,20 +106,57 @@ local function mode(enabled)
    local b=W.b
    if (not not b.absorbMode)==enabled then return false end
    W.present(enabled and "absorb on"or "absorb off")
-   local p=W.button(b,"absorbButtonRect _absorbRect")or W.button(ui,"_absorbButtonRect")
-   if not p then return W.wait("absorb switch")end
-   W.click("absorb_mode",p,{enabled=enabled},function()
+   W.issue("absorb_mode","absorb",{enabled=enabled},function()
       if (not not b.absorbMode)==enabled then return {enabled=enabled}end
    end,function()return not b.imprintModal and (not not b.absorbMode)~=enabled end)
    return true
 end
-local function unitPoint(u)
-   assert(type(u.x)=="number"and type(u.y)=="number","Roster position missing")
-   return W.screen(u.x,u.y-10)
-end
 local function contains(u)
    for _,x in ipairs(W.b.rosterUnits)do if rawequal(x,u)then return true end end
    return false
+end
+local function resolve(id)
+   for _,u in ipairs(W.b.rosterUnits)do if W.id(u)==id then return u end end
+   error("Missing selected unit")
+end
+local function move(u,x,y)
+   -- The native drop handler reads the selected object's world position.
+   -- Never route via sprite hit boxes or move a bystander to force a match.
+   u.x,u.y=x,y
+end
+function W.release()
+   local p=W.pending
+   if p and p.held then
+      move(p.held,p.originX,p.originY)
+      W.b:setRosterHeld(p.held,false)
+      p.held=nil
+   end
+end
+function W.moveUnit(p)
+   local b,v=W.b,p.info
+   local u=resolve(v.victim or v.id)
+   if not p.held then
+      assert(not u._held,"Already holding a unit")
+      p.held,p.originX,p.originY=u,u.x,u.y
+      b:setRosterHeld(u,true)
+      b:beginRosterLift(u)
+      p.move="lift";p.delay=.12
+      return "lift",false
+   end
+   assert(p.held==u,"Held unit changed")
+   local x,y
+   if v.receiver then
+      local host=resolve(v.receiver)
+      x,y=host.x,host.y
+   else x,y=b:clampToRosterArea(v.x,v.y)end
+   move(u,x,y)
+   if p.move=="lift"then
+      p.move="overlap";p.delay=.12
+      return "move",false
+   end
+   b:dropRoster(u)
+   p.held=nil
+   return "drop",true
 end
 local function intake(t,a,raw,context)
    if mode(true)then return true end
@@ -129,13 +164,13 @@ local function intake(t,a,raw,context)
    local before,victim=W.member(host),W.member(donor)
    assert(host~=donor and not before.follower and not victim.follower,"Invalid intake")
    local action,index=F.imprint(before,victim,a.imprints,context)
-   local expected=T.apply(before,victim,action,index)
+   local expected,effect=T.apply(before,victim,action,index)
    local count=#W.b.rosterUnits
-   W.present("absorb drag")
+   W.present("absorb pair")
    local intent={receiver=before.id,victim=victim.id,signature=victim.signature,reason=a.reason,
-                 action=action,index=index,removed=index and before.imprints[index].id,
+                 action=action,effect=effect.kind,index=index,removed=index and before.imprints[index].id,
                  expected=expected.level,count=count,marks=expected.imprints}
-   W.issue("absorb_drag",{from=unitPoint(donor),to=unitPoint(host)},intent,function()
+   W.issue("absorb_drag","roster",intent,function()
       local m=W.b.imprintModal
       if not m then return end
       assert(m.victim==donor and m.absorber==host and m.pending.id==victim.signature,
@@ -155,18 +190,24 @@ function W.imprint(t)
    if not m then return W.wait("imprint panel")end
    assert(m==q.modal and m.victim==q.donor and m.absorber==q.host,"Imprint pair changed")
    W.present("imprint "..(q.action or "normal"))
-   if q.action=="replace"and m.chosenSlot~=q.index then
-      local cell=W.button(m,"slotRects slots",q.index)
-      if not cell then return W.wait("imprint slot")end
-      W.click("imprint_select",cell,{slot=q.index},function()
-         if m.chosenSlot==q.index then return {slot=q.index}end
-      end,function()return W.b.imprintModal==m end)
-      return true
+   local effect=q.info.effect
+   local slot=q.index or (m.preview.action or {}).slot
+   local targets=W.targets()
+   local prefix="imprint_"..effect
+   local id=slot and prefix.."_"..slot or prefix
+   -- Convert is numbered by its position in the button list. It is not
+   -- attached to an occupied slot. Never use the neighboring bulk action.
+   if effect=="convert"then
+      id=nil
+      for _,v in ipairs(targets)do
+         if type(v.id)=="string"and v.id:match("^imprint_convert_%d+$")then
+            assert(not id,"Ambiguous conversion")
+            id=v.id
+         end
+      end
    end
-   local key=q.action=="convert"and "convertRect"or "confirmRect acceptRect"
-   local p=W.button(m,key)
-   if not p then return W.wait("imprint confirmation")end
-   W.click("intake",p,q.info,function()
+   if not id or not W.find(id,targets)then return W.wait("imprint button "..(id or prefix))end
+   W.issue("intake",id,q.info,function()
       if W.b.imprintModal or #W.b.rosterUnits~=q.count-1 then return end
       assert(contains(q.host)and not contains(q.donor),"Wrong roster removal")
       local after=W.member(q.host)
@@ -177,7 +218,7 @@ function W.imprint(t)
       return {id=after.id,level=after.level,count=q.count-1,marks=after.imprints}
    end,function()
       return W.b.imprintModal==m and m.victim==q.donor and m.absorber==q.host
-             and (q.action~="replace"or m.chosenSlot==q.index)
+             and m.pending.id==q.info.signature
    end)
    return true
 end
@@ -216,7 +257,7 @@ function W.place(t)
          W.present("placement")
          local ox,oy=u.x,u.y
          local info={id=row.id,role=row.role,x=x,y=y,nominal=nominal[i]}
-         W.issue("place",{from=unitPoint(u),to=W.screen(x,y-10)},info,function()
+         W.issue("place","roster",info,function()
             if u.x==ox and u.y==oy then return end
             assert(contains(u)and not W.b.imprintModal and (u.x-x)^2+(u.y-y)^2<=225,"Placement missed")
             t.placed[row.id]=true

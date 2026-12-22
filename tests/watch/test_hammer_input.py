@@ -1,4 +1,4 @@
-"""Check a normal move, press and release per Hammer stop on recorded strips."""
+"""Check one native request and receipt per Hammer stop on recorded strips."""
 import gzip
 import json
 import os

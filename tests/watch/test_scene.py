@@ -14,20 +14,25 @@ DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 
 
 class WatchBoundary(unittest.TestCase):
-    def test_only_the_event_path(self):
+    def test_only_screen_scoped_controller_calls(self):
         program, cfg, files = assemble.compose()
         self.assertEqual(cfg["waves"], 0)
         self.assertFalse(cfg["trace"])
         self.assertFalse(cfg["inspect"])
         self.assertNotIn("Expedition/24_hammer.lua", files)
         self.assertTrue(all(not k.startswith(("Practice/", "Lab/", "Clock/", "Sprint/")) for k in files))
-        for pattern in (r"slot:", r"\bb:", r"\blove\.(mousepressed|update|mousemoved|keypressed|mousereleased)\b",
+        for pattern in (r"\blove\.(mousepressed|update|mousemoved|keypressed|mousereleased)\b",
                         r"love\.timer\.(?!getTime)", r"math\.random", r"\bdebug\.", r"hitTest",
-                        r"requestHammerFateStop", r"__slotRequest", r"battleFastForward(?:Level)?\s*=[^=]",
+                        r"__slotRequest", r"battleFastForward(?:Level)?\s*=[^=]",
                         r"(?i)fastforward(?:button)?rect", r'W\.(?:click|issue)\("speed"',
-                        r"(?:u|donor|host)\.[xy]\s*=[^=]", r"love\.mouse\.", r"setPosition\("):
+                        r"love\.event\.push", r"_imprintModalResolve", r"(?m)^\s*(?:coins|jungsu)\s*=[^=]", r"love\.mouse\.", r"setPosition\("):
             self.assertIsNone(re.search(pattern, program), pattern)
-        self.assertEqual(program.count("love.event.push("), 1)
+        self.assertEqual(program.count("Controller.runAction("), 1)
+        self.assertEqual(set(re.findall(r"\b(?:b|slot):([a-zA-Z]+)\(", program)), {
+            "requestHammerFateStop", "canHammerFateStop", "setRosterHeld", "beginRosterLift",
+            "clampToRosterArea", "dropRoster", "isNudging",
+        })
+        self.assertEqual(program.count("u.x,u.y=x,y"), 1)
 
     def test_invalid_horizon(self):
         for n in (-1, 10000, 3.5, True):

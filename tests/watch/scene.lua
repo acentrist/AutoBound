@@ -1,6 +1,6 @@
--- This isolated LÖVE queue has no game library, no state methods and no hit-test injection.
--- The test observes the delivered events, including the order of frames and button releases.
-local time,queue,tick=0,{},0
+-- Render a controller surface with separate title, mode, stage, machine,
+-- battlefield, merchant and modal scopes. No dependency on the game.
+local time,tick=0,0
 local identity="Slotbound"
 local function refuse()error("Unexpected game call")end
 local function rect(x,y)return {x=x-10,y=(y or 60)-10,w=20,h=20}end
@@ -14,10 +14,19 @@ love={
    graphics={getDimensions=function()return 1280,720 end},
    filesystem={setIdentity=function(t)identity=t end,getIdentity=function()return identity end},
    run=function()return function()end end,draw=function()end,
-   event={push=function(...)queue[#queue+1]={...}end,quit=function()quit=true end}}
+   event={push=refuse,quit=function()quit=true end}}
 phase="menu"
 ui={virtual={W=1280,H=720}}
-mainmenu={playRect=rect(20)}
+mainmenu={buttons={{id="play"}}}
+local mode={active=false,entries={{id="standard"},{id="endless"}}}
+local machine={active=false,entries={{id="nudge"},{id="blast"}},stage=1,endless=true,difficulty=3,t=2}
+package.loaded["src.ui.flow"]={mode_select={state=mode},machine_select={state=machine,showsStones=function()return false end}}
+package.loaded["src.ui.upgrade"]={getCoreFavoriteSlots=function()return 0 end,getCoreFavorites=function()return {}end}
+package.loaded["src.game.cores"]={favoriteCandidates=function()return {}end}
+package.loaded["src.game.stone"]={readyCount=function()return 0 end}
+isManualCoreUsable=function()return true end
+__slotCanPrepareBattlefieldNow=function()return true end
+__slotShopDiscountFor=function(n)return n-1 end
 package.loaded["src.ui.mainmenu"]=mainmenu
 local card=rect(100)
 card.inst={id="10"}
@@ -36,11 +45,13 @@ local rotation,battle
 local function press(x,y,button)
    local b=battlefield
    if x==20 then
-      mainmenu.modeSelect={open=true,endlessRect=rect(40)}
+      mode.active=true
    elseif x==40 then
-      mainmenu.modeSelect=nil;mainmenu.stageSelect={open=true,stageRects={rect(60)}}
+      mode.active=false;mainmenu.stageSelect={open=true,endless=true}
    elseif x==60 then
-      mainmenu.stageSelect=nil;mainmenu.machineSelect={open=true,nudgeRect=rect(80)}
+      mainmenu.stageSelect.diffActive=true;mainmenu.stageSelect.selectedStage=1
+   elseif x==70 then
+      mainmenu.stageSelect=nil;machine.active=true
    elseif x==80 then enter()
    elseif x==100 then
       assert(button==2 and b.wave.id==0)
@@ -70,16 +81,42 @@ local function press(x,y,button)
       error("Unexpected speed click")
    else error("Unmapped input "..x.."/"..y)end
 end
+local function detect()
+   if phase=="menu"then
+      if mode.active then return "mode"end
+      if machine.active or mainmenu.stageSelect then return "stage"end
+      return "menu"
+   end
+   if battlefield and battlefield.classSelect then return "modal"end
+   return "game"
+end
+local function targets(context)
+   local out={}
+   local function add(id,x)
+      local r=rect(x);r.id=id;out[#out+1]=r
+   end
+   if context=="menu"then add("menu1",20)
+   elseif context=="mode"then add("mode2",40)
+   elseif context=="stage"then
+      if machine.active then add("machine1",80)
+      elseif mainmenu.stageSelect.diffActive then add("diff2",70)
+      else add("stage1",60)end
+   elseif context=="modal"then add("class1",200)
+   elseif ui._shopMode then add("section_battlefield",300);add("shop_sell1",400)
+   else
+      add("section_shop",300);add("spin",500);add("ready",800);add("fastforward",900)
+      if ui._equippedCoreRects[1]then add("core1",100)end
+   end
+   return out
+end
+Controller={bridge={detect=detect,targets=targets},clickAt=press,
+   runAction=function(name)press(assert(({shop=300,spin=500,battle=800})[name]))end}
+handleManualCoreInventoryRightClick=function(x,y,b)press(x,y,b);return true end
 function testFrames()
    local loop=love.run()
    for frame=1,1200 do
       tick=frame
       time=time+1/60
-      local batch=queue
-      queue={}
-      for _,event in ipairs(batch)do
-         if event[1]=="mousepressed"then press(event[2],event[3],event[4])end
-      end
       if rotation and tick-rotation==14 then
          slot.spin.active=false;slot.result.checked=true;rotation=nil
       end

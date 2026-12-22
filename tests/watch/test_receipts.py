@@ -6,6 +6,14 @@ from autobound.watch.input_checks import ManualCores, Replacement, confirm, sett
 
 
 class Receipts(unittest.TestCase):
+    def test_nudge_waits_for_shift_and_handles_reverse(self):
+        v = dict(view=dict(grid="WASMDHJAW"), choice=dict(kind="nudge", col=2, direction=1))
+        confirm("nudge", v, dict(grid="WHSMAHJDW"))
+        with self.assertRaisesRegex(ValueError, "Unsettled Nudge"):
+            confirm("nudge", v, v["view"])
+        v["choice"]["direction"] = -1
+        confirm("nudge", v, dict(grid="WDSMAHJHW"))
+
     def test_formation_on_expiry_and_free_unit(self):
         units = [dict(id=7, boss=True, tier="boss", follower=True, leaves=80),
                  dict(id=9, owner="W09", traits=[dict(id="32")], level=250, imprints=[]),

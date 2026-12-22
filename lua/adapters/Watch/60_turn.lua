@@ -20,12 +20,10 @@ local function admit()
    if #v.units==0 then return W.wait("a deployed fighter")end
    assert(v.used<=W.limit and b.wave.id==W.closed and not b.imprintModal and not b.classSelect
           and not b.awakeningModal and not ui._shopMode and not W.spinning(),"Unsafe battle entry")
-   local p=W.button(ui,"_battleStartRect _startBattleButtonRect")or W.button(b,"battleStartRect")
-   if not p then return W.wait("battle start button")end
    local shield=not not b._earlyBaseShieldUsed
    local offer={wave=W.wave,units=#v.units,paid=v.used,gear=v.gear,cores=W.inventory(),
                 roster=v.units,gold=coins,essence=jungsu}
-   W.click("battle",p,offer,function()
+   W.issue("battle","ready",offer,function()
       if b.mode~="battle"then return end
       assert(b.wave.id==W.wave,"Battle number changed")
       W.inBattle=W.wave
@@ -112,6 +110,9 @@ function W.drive()
    if W.spinning()then return W.wait("reel payout",60)end
    if W.cores()then return end
    if intro and intro.countdownModalPending then return W.wait("core countdown")end
+   if not ui._shopMode and not ui._stoneMode and not t.stone and not __slotCanPrepareBattlefieldNow()then
+      return W.wait("field controls")
+   end
    if #b.rosterSymbols~=#b.rosterUnits then return W.wait("unit arrival")end
    if W.classes()then return end
    if t.phase=="stones"then

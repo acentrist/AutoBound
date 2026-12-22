@@ -1,53 +1,163 @@
--- Use rectangles recorded by the normal draw code. A missing control is a wait,
--- never a reason to call a game handler or to pick a nearby button.
+-- Follow the game's title, Endless selection and Stage 1 machine screen.
 do
-local function point(t,index)
-   if type(t)~="table"then return end
-   if index then t=t[index]end
-   if type(t)~="table"or t.disabled or t.locked or t.visible==false or t.enabled==false then return end
-   return W.center(t.rect or t)
-end
-function W.button(t,keys,index)
-   if type(t)~="table"then return end
-   for k in keys:gmatch("%S+")do
-      local p=point(t[k],index)
-      if p then return p end
+local F=Expedition.pilot
+local function menu()return assert(package.loaded["src.ui.mainmenu"])end
+local function machines()return assert(package.loaded["src.ui.flow"]).machine_select end
+local function upgrades()return assert(package.loaded["src.ui.upgrade"])end
+local function shown(s)return s==true or type(s)=="table"and (s.open or s.active or s.visible)end
+local function idle(s)return not s.phase or s.phase=="idle"end
+local function entry(state,id)
+   for i,v in ipairs(state.entries or {})do
+      if v.id==id and not v.locked and not v.disabled then return i end
    end
-end
-local function menu()
-   return mainmenu or package.loaded["src.ui.mainmenu"]
-end
-local function shown(s)
-   return s==true or type(s)=="table"and (s.open or s.active or s.visible)
 end
 local function screen()
    if phase=="spin"then return "field"end
    if phase~="menu"then return "fade"end
-   local m=assert(menu(),"Missing title menu")
-   if shown(m.confirm)then
-      assert(type(m.confirm)=="table"and m.confirm.kind=="newRun","Unknown title confirmation")
-      return "confirm",W.button(m.confirm,"yesRect acceptRect")
+   local m,flow=menu(),package.loaded["src.ui.flow"]
+   local a,e=flow.machine_select.state,flow.mode_select.state
+   if shown(a)then
+      if not idle(a)or (a.t or 0)<1.75 then return "nudge"end
+      assert(a.stage==1 and a.endless and a.difficulty==3,"Expected Stage 1 Endless")
+      return "nudge","machine"..assert(entry(a,"nudge"),"Nudge unavailable")
    end
-   if shown(m.machineSelect)then return "nudge",W.button(m.machineSelect,"nudgeRect")end
-   if shown(m.stageSelect)then return "stage",W.button(m.stageSelect,"cardRects stageRects",1)end
-   if shown(m.modeSelect)then return "endless",W.button(m.modeSelect,"endlessRect")end
-   return "title",W.button(m,"playRect newRunRect")
+   if shown(e)and e.phase~="parked"then
+      if not idle(e)or e.panel and e.panel.offY~=0 then return "endless"end
+      return "endless","mode"..assert(entry(e,"endless"),"Endless unavailable")
+   end
+   if shown(m.confirm)then
+      assert(m.confirm.kind=="newRun","Unknown title confirmation")
+      return "confirm","yes"
+   end
+   local s=m.stageSelect
+   if shown(s)then
+      if s.diffActive then
+         if s.diffClosing or not idle(s)or math.abs(s.diffY or 0)>.5 or
+            s.diffAppearProg and (s.diffAppearProg[2]or 0)<1 then return "difficulty"end
+         assert(s.selectedStage==1 and s.endless,"Expected Stage 1 Endless confirmation")
+         return "difficulty","diff2"
+      end
+      if not idle(s)or (s.pageSlideT or 0)>0 or math.abs(s.y or 0)>.5 then return "stage"end
+      assert(s.endless and (s.stagePage or 1)==1,"Expected the first Endless stage page")
+      assert(not s.unlockedStages or s.unlockedStages[1],"Stage 1 is locked")
+      return "stage","stage1"
+   end
+   for i,v in ipairs(m.buttons or {})do
+      if v.id=="play"and not v.disabled then return "title","menu"..i end
+   end
+   return "title"
+end
+local function onMachine()
+   local name,id=screen()
+   return name=="nudge"and id~=nil
+end
+local function pick(a,up,i,key)
+   local info={slot=i,key=key}
+   if not a.pick then
+      if up.getCoreFavorites()[i]==key then
+         if up.isCoreFavoriteOn(i)then return false end
+         return W.issue("menu_favorite_on","fav"..i,info,function()
+            if up.isCoreFavoriteOn(i)and up.getCoreFavorites()[i]==key then return info end
+         end,function()return onMachine()and not a.pick and not up.isCoreFavoriteOn(i)end)
+      end
+      return W.issue("menu_favorite_open","fav"..i,info,function()
+         if a.pick and a.pick.slot==i and a.cands then return {slot=i,page=a.pick.page,key=key}end
+      end,function()return onMachine()and not a.pick end)
+   end
+   local p=a.pick
+   assert(p.slot==i,"Different favorite slot opened")
+   local index
+   for j,d in ipairs(a.cands)do if d.key==key then index=j;break end end
+   assert(index,"Favorite unavailable in picker")
+   local page=math.ceil(index/12)
+   if page~=p.page then
+      local step=page>p.page and 1 or -1
+      info.page=p.page;info.next=p.page+step
+      return W.issue("menu_favorite_page",step>0 and "favpage2"or "favpage1",info,function()
+         if a.pick==p and p.page==info.next then return {slot=i,page=p.page}end
+      end,function()return onMachine()and a.pick==p and p.page==info.page end)
+   end
+   info.page=page;info.cell=(index-1)%12+1
+   return W.issue("menu_favorite_pick","favcell"..info.cell,info,function()
+      if not a.pick and up.getCoreFavorites()[i]==key then return {slot=i,key=key}end
+   end,function()return onMachine()and a.pick==p and p.page==page and a.cands[index].key==key end)
+end
+local function prepare()
+   local a,up=machines().state,upgrades()
+   if not W.favorites then
+      local cores=assert(package.loaded["src.game.cores"])
+      W.favoriteSlots=up.getCoreFavoriteSlots()
+      W.favorites=F.favorites(cores.favoriteCandidates(),up.getCoreFavorites(),W.favoriteSlots)
+   end
+   for i=1,W.favoriteSlots do
+      local key=W.favorites[i]
+      if key and (not a.pick or a.pick.slot==i)and pick(a,up,i,key)then return true end
+   end
+   assert(not a.pick,"Unexpected rate-up picker")
+   if W.standChecked then return false end
+   local stone=assert(package.loaded["src.game.stone"])
+   local state=machines().showsStones()and stone.standState()or "closed"
+   if state~="open"or a.reserved or stone.purchase()then
+      W.standChecked=true
+      W.record("state",{stand=state,reserved=not not a.reserved})
+      return false
+   end
+   local stock={}
+   for i=1,up.getStoneStandSlots()do
+      local d=a.offer and a.offer[i]
+      if d and W.find("stone"..i)then
+         stock[#stock+1]={id=d.id,key=d.key,pos=i,cost=stone.standPrice(d,battlefield,ui)}
+      end
+   end
+   if #stock==0 then return W.wait("Stone stand inventory")end
+   local amount=menu().getOriginiteAmount()
+   local pos=F.stand(stock,amount,state)
+   if not pos then
+      W.standChecked=true;W.record("state",{stand="unaffordable"})
+      return false
+   end
+   local v=stock[pos]
+   return W.issue("menu_stand","stone"..v.pos,{stock=stock,pos=pos,balance=amount},function()
+      if a.reserved==v.pos then
+         local balance=menu().getOriginiteAmount()
+         assert(balance==amount or balance==amount-v.cost,"Unexpected reservation balance")
+         W.standChecked=true;W.reserved=v.key;W.expectedBalance=amount-v.cost
+         return {id=v.id,key=v.key,pos=v.pos,balance=balance,reserved=v.cost}
+      end
+   end,function()
+      return onMachine()and not a.reserved and stone.standState()=="open"and a.offer[v.pos].key==v.key
+         and menu().getOriginiteAmount()==amount and stone.standPrice(a.offer[v.pos],battlefield,ui)==v.cost
+   end)
 end
 function W.title()
-   local label,p=screen()
+   local label,id=screen()
    if label=="field"then
-      if not battlefield or not battlefield.endless or not ui or not ui._nudgeEnabled then
+      if not battlefield or not battlefield.endless or not ui or menuPlayTransition and menuPlayTransition.active then
          return W.wait("Nudge Stage 1 field")
+      end
+      local got={}
+      for _,key in ipairs(ui._pickupCores or {})do got[key]=true end
+      for _,key in pairs(W.favorites or {})do assert(got[key],"Missing rate-up "..key)end
+      if W.reserved then
+         assert((ui._boughtStone or {}).key==W.reserved,"Missing reserved Stone")
+         W.paidBalance=menu().getOriginiteAmount()
+         assert(W.paidBalance==W.expectedBalance,"Stone balance after entry "..tostring(W.paidBalance))
       end
       W.startProfile()
       return
    end
    if label=="fade"then return W.wait("title transition")end
+   if W.titleChosen==label then return W.wait("leaving "..label)end
    W.present(label)
-   if not p then return W.wait(label.." button")end
-   W.click("menu_"..label,p,{screen=label},function()
+   if not id then return W.wait(label.." transition")end
+   if label=="nudge"and prepare()then return end
+   return W.issue("menu_"..label,id,{screen=label},function()
       local after=screen()
-      if after~=label then return {screen=after}end
-   end,function()return screen()==label end,15)
+      if after~=label then
+         W.titleChosen=label
+         if label=="nudge"then W.nudgeChosen=true end
+         return {screen=after}
+      end
+   end,function()local current,control=screen();return current==label and control==id end,15)
 end
 end

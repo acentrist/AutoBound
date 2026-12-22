@@ -1,4 +1,4 @@
-"""Drive the real event transport in a private LuaJIT VM with a simulated LÖVE queue."""
+"""Drive the screen adapter in LuaJIT. Recheck context and delivery before validating any receipt."""
 import os
 import tempfile
 import unittest
@@ -34,7 +34,12 @@ class Input(unittest.TestCase):
         love={
            timer={getTime=function()return clock end},graphics={getDimensions=function()return 1920,1200 end},
            filesystem={write=forbidden,setIdentity=function(x)identity=x end,getIdentity=function()return identity end},
-           event={push=function(...)events[#events+1]={...}end,quit=function()done=true end}}
+           event={push=forbidden,quit=function()done=true end}}
+        ui={virtual={W=640,H=360}}
+        context="game"
+        icons={{id="section_shop",x=600,y=218,w=40,h=32},{id="fastforward",x=60,y=160,w=20,h=20}}
+        Controller={bridge={detect=function()return context end,targets=function()return icons end},
+           runAction=function(id)events[#events+1]=id end,clickAt=function(x,y)events[#events+1]={x,y}end}
         """
         files = [source_file(k).read_text(encoding="utf8") for k in assemble.PLATFORM]
         self.vm.execute(pre + "\n".join(files))
@@ -55,78 +60,79 @@ class Input(unittest.TestCase):
     def journal(self):
         return list(read_lines(self.path / "watch.jsonl")), load(self.path / "result.json"), self.options
 
-    def test_move_drag_key_and_delayed_purchase(self):
+    def test_open_then_delayed_purchase(self):
         self.vm.execute("""
-        local c=assert(W.center({x=300,y=160,w=40,h=40}))
-        assert(c.x==960 and c.y==600)
-        W.click("shop_buy",c,{id="01",level=1,cost=3,essence=8},function()
-           if W.frame>=20 then return {id="01",level=2,essence=5}end
+        W.issue("shop_open","section_shop",{open=true},function()
+           if ui._shopMode then return {open=true}end
         end)
-        for i=1,19 do step()end
-        assert(#events==3 and W.pending)
-        assert(not pcall(W.click,"duplicate",c,{},function()end))
+        for i=1,14 do step()end
+        assert(events[1]=="shop"and #events==1 and W.pending)
+        ui._shopMode=true;step()
+        icons={{id="shop_sell1",x=160,y=180,w=40,h=80}}
+        W.issue("shop_buy","shop_sell1",{id="01",pos=1,level=1,cost=3,essence=8},function()
+           if W.frame>=40 then return {id="01",level=2,essence=5}end
+        end)
+        icons[1].x=220
+        for i=1,24 do step()end
+        assert(#events==2 and events[2][1]==240 and events[2][2]==220 and W.pending)
+        assert(not pcall(W.issue,"shop_buy","shop_sell1",{},function()end))
         step()
-        W.issue("place",{from=c,to={x=71,y=319}},{id=2,x=24,y=100},
-            function()return {id=2,x=24,y=100}end)
-        for i=1,7 do step()end
-        W.issue("key",{key="space"},{},function()return {ready=true}end)
-        for i=1,3 do step()end
-        assert(W.accepted==3 and not W.pending and #events==12)
+        assert(W.accepted==2 and not W.pending)
         W.finish("operator")
         """)
         events, result, options = self.journal()
         checks = receipts.verify(events, result, options)
-        self.assertEqual(checks["actions"], 3)
-        event = next(e for e in events if e["kind"] == "accepted")
+        self.assertEqual(checks["shop_essence"], 3)
+        event = next(e for e in events if e["kind"] == "accepted" and e["data"]["name"] == "shop_buy")
         event["data"]["receipt"]["essence"] = 4
         with self.assertRaisesRegex(ValueError, "purchase"):
             receipts.verify(events, result, options)
 
     def test_no_button_requests_in_combat(self):
         self.vm.execute("""
-        local p={x=420,y=340}
-        assert(not pcall(W.click,"speed",p,{},function()end))
+        assert(not pcall(W.issue,"speed","fastforward",{},function()end))
+        assert(not pcall(W.issue,"shop_open","fastforward",{},function()end))
         W.inBattle=1
-        assert(not pcall(W.click,"shop_open",p,{},function()end))
+        assert(not pcall(W.issue,"shop_open","section_shop",{},function()end))
         W.inBattle=nil
         W.b={mode="battle"}
-        assert(not pcall(W.click,"shop_open",p,{},function()end))
+        assert(not pcall(W.issue,"shop_open","section_shop",{},function()end))
         assert(not W.pending and #events==0)
         W.finish("operator")
         """)
-        result = receipts.verify(*self.journal())
-        self.assertEqual(result["actions"], 0)
+        self.assertEqual(receipts.verify(*self.journal())["actions"], 0)
 
     def test_timeout_does_not_repeat(self):
         self.vm.execute("""
-        W.issue("core_reroll",{from={x=1,y=1},button=2},{},function()end,nil,.2)
+        W.issue("shop_open","section_shop",{open=true},function()end,nil,.3)
         for i=1,30 do local ok,why=pcall(step);if not ok then W.failed(why);break end end
-        assert(done and #events==3)
+        assert(done and #events==1)
         """)
         result = receipts.verify(*self.journal())
         self.assertEqual((result["actions"], result["reason"]), (0, "blocked"))
 
-    def test_operator_stop_during_drag(self):
+    def test_operator_stop_before_delivery(self):
         self.vm.execute("""
-        W.issue("place",{from={x=10,y=10},to={x=120,y=180}},{},function()end)
+        W.issue("shop_open","section_shop",{open=true},function()end)
         step();step();W.frame=W.frame+1;W.finish("operator")
-        assert(events[4][1]=="mousereleased"and #events==4)
+        assert(#events==0)
         """)
         result = receipts.verify(*self.journal())
         self.assertEqual((result["actions"], result["reason"]), (0, "operator"))
 
     def test_stale_state_and_invalid_inputs(self):
         self.vm.execute("""
-        local function attempt(p)return W.click("offer",p,{},function()end,function()return false end)end
-        assert(not pcall(attempt,{x=-1,y=2}))
-        assert(not pcall(attempt,{x=1920,y=100}))
+        local function attempt()return W.issue("shop_open","section_shop",{open=true},function()end)end
+        assert(not pcall(W.issue,"unrecognized","shop_sell1",{},function()end))
         W.inspect=true
-        assert(not pcall(attempt,{x=10,y=10}))
+        assert(not pcall(attempt))
         W.inspect=false
-        attempt({x=10,y=10})
-        local ok,why=pcall(step)
-        assert(not ok and #events==1 and events[1][1]=="mousemoved")
-        W.failed(why)
+        W.issue("shop_buy","shop_sell1",{},function()end)
+        assert(not W.pending)
+        attempt()
+        context="modal"
+        for i=1,20 do local ok,why=pcall(step);if not ok then W.failed(why);break end end
+        assert(done and #events==0)
         """)
         self.assertEqual(receipts.verify(*self.journal())["reason"], "blocked")
 
@@ -137,13 +143,14 @@ class Input(unittest.TestCase):
         assert(not pcall(W.check))
         """)
 
-    def test_breaks_on_missing_release(self):
+    def test_breaks_on_different_delivery(self):
         self.vm.execute("""
-        W.click("shop_open",{x=80,y=100},{open=true},function()return {open=true}end)
-        step();step();step();W.finish("operator")
+        W.issue("shop_open","section_shop",{open=true},function()return {open=true}end)
+        for i=1,20 do step()end
+        W.finish("operator")
         """)
         events, result, options = self.journal()
-        event = next(e for e in events if e["data"].get("event") == "mousereleased")
-        event["data"]["event"] = "mousepressed"
-        with self.assertRaisesRegex(ValueError, "Input differs"):
+        event = next(e for e in events if e["kind"] == "delivery")
+        event["data"]["control"]["id"] = "fastforward"
+        with self.assertRaisesRegex(ValueError, "Delivery differs"):
             receipts.verify(events, result, options)

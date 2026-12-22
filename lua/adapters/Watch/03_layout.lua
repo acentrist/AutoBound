@@ -1,20 +1,5 @@
--- Coordinates are in the game's virtual display, then mapped to the current window.
+-- Local, opt-in diagnostics for controls supplied by the preceding draw.
 do
-function W.screen(x,y)
-   local sw,sh=love.graphics.getDimensions()
-   local v=(ui and ui.virtual)or rawget(_G,"virtual")or {}
-   local w,h=v.W or v.w or 640,v.H or v.h or 360
-   assert(w>0 and h>0 and sw>0 and sh>0,"Invalid window")
-   local scale=math.min(sw/w,sh/h)
-   return {x=(sw-w*scale)/2+x*scale,y=(sh-h*scale)/2+y*scale}
-end
-function W.center(r,dx,dy)
-   if type(r)~="table"then return end
-   local x,y,w,h=r.x,r.y,r.w or r.width,r.h or r.height
-   if type(x)=="number"and type(y)=="number"and type(w)=="number"and type(h)=="number"and w>0 and h>0 then
-      return W.screen(x+w*(dx or .5),y+h*(dy or .5))
-   end
-end
 function W.wait(label,deadline)
    if not W.waitSince then W.waitSince=W.time()end
    if W.trace then W.inspectLayout("wait "..label)end
@@ -50,6 +35,9 @@ for k in ("x y w h width height left top right bottom cx cy sx sy scale scaleX s
           .."stage stageIndex timer time t col row x1 y1 x2 y2 amount rank level count targetRank "
           .."rect hit hitbox slots cards choice buttons cost value speed direction action name_en slot offerIdx "
           .."canClaim pressed completed failed _manualCoreTargetingKey _oldCrownTargetSym _banStampPendingSym "
+          .."group order done inst def pick cands favs reserved endless _pickupCores _uiManualReady _itemPurchased "
+          .."_coinPopupsActive resolving applied mode options hoveredIndex pressedIndex _manualCoreTargetingKey "
+          .."preview pending victim absorber chosenSlot _discardConfirm rerollCost _btnRects _cardPos "
           .."_bloodlinePendingSym _armed _x2Armed _held _absorbAim sym grade rank stateKey"):gmatch("%S+")do
    allowed[k]=true
 end
@@ -89,17 +77,23 @@ local function view(t,depth,seen)
 end
 local seen,shots={},0
 function W.inspectLayout(label,force)
-   if not W.trace or (not force and (shots>=80 or seen[label]))then return end
+   if not W.trace or (not force and (shots>=95 or seen[label]))then return end
    shots=shots+1;seen[label]=true
    local w,h=love.graphics.getDimensions()
    local main=package.loaded["src.ui.mainmenu"]
    local snap={id=shots,width=w,height=h,phase=phase,stage=stage,difficulty=difficulty,
                uiKeys=keys(ui),battleKeys=keys(battlefield),menuKeys=keys(main),slotKeys=keys(slot)}
    local function add(k,t,depth)snap[k]=view(t,depth or 4,{})end
+   if Controller and Controller.bridge then
+      snap.context=W.surface()
+      local ok,targets=pcall(W.targets)
+      if ok then add("targets",targets,2)end
+   end
    add("virtual",(ui and ui.virtual)or virtual,2)
    add("menu",main);add("ui",ui);add("battle",battlefield);add("slot",slot)
    local flow=package.loaded["src.ui.flow"]
    if type(flow)=="table"then
+      add("modes",flow.mode_select)
       add("machines",flow.machine_select)
       add("doors",flow.abyss_doors)
    end
@@ -113,15 +107,18 @@ function W.inspectLayout(label,force)
    add("drag",drag,2)
    if W.pending then
       local p=W.pending
-      snap.pending={id=p.id,name=p.name,from=p.gesture.from,to=p.gesture.to,pressed=p.pressed,up=p.up}
+      snap.pending={id=p.id,name=p.name,control=p.control,move=p.move,up=p.up}
    end
    if ui then
       add("section",ui.battlefieldSections,2)
       add("control",ui._coreSelect,3)
       add("stones",ui._stoneQuestCardHitAreas,3)
-      add("equipped",ui._equippedCoreRects,3)
+      add("equipped",ui._equippedCoreRects,4)
+      snap.favorites=ui._pickupCores;add("purchased",ui._boughtStone,2)
+      snap.money={gold=coins,essence=jungsu,credits=freeSpinCredits,left=spinsLeft,paid=paidSpinsInWave,spins=spinsInWave,total=spinCount,locked=uiLocked}
    end
    if battlefield then
+      add("units",battlefield.rosterUnits,3)
       add("class",battlefield.classSelect,3)
       add("awakening",battlefield.awakeningModal,3)
       add("intake",battlefield.imprintModal,3)

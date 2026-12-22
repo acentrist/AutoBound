@@ -120,12 +120,20 @@ try {
     # Only stop the process created for this run, after the unique mod folder has been observed.
     if ($launched -and !$launched.HasExited -and ((Test-Path -LiteralPath $journal) -or (Test-Path -LiteralPath "$mods\lovely\log"))) {
         if (!(Test-Path -LiteralPath $result)) { [IO.File]::WriteAllText($stopFile,'stop') }
-        if (!$launched.WaitForExit(5000)) {
+        if (!$launched.WaitForExit(10000)) {
             $launched.Refresh()
-            if (!$launched.HasExited -and $launched.CloseMainWindow()) { [void]$launched.WaitForExit(15000) }
+            if (!$launched.HasExited) {
+                [void]$launched.CloseMainWindow()
+                [void]$launched.WaitForExit(20000)
+            }
         }
     }
     if ($added -and (Test-Path -LiteralPath $loader)) {
+        # Windows may still enumerate the previous process while it releases the library.
+        for ($retry = 0; $retry -lt 40; $retry++) {
+            if (!(Get-Process -Name Slotbound -ErrorAction SilentlyContinue)) { break }
+            Start-Sleep -Milliseconds 250
+        }
         if ((Get-Process -Name Slotbound -ErrorAction SilentlyContinue) -or (Get-FileHash -LiteralPath $loader).Hash -ne $dllDigest) {
             throw "Could not remove the temporary loader safely. Close Slotbound and inspect $loader before the next launch."
         }

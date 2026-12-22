@@ -27,12 +27,13 @@ function W.canSpin()
 end
 function W.hire(t)
    local core=W.core("10")
-   if t.hired or W.wave>3 or not core or coins<200 or core.disabled or core.inst._mercContractUsedWave==W.wave then return false end
+   if t.hired or W.wave>3 or not core or coins<200 or core.disabled or core.inst._mercContractUsedWave==W.wave
+      or not isManualCoreUsable(core.inst,package.loaded["src.game.cores"])then return false end
    W.present("contract")
-   local p=W.center(core)
+   local p=W.coreButton("10")
    if not p then return W.wait("Merc Contract icon")end
    local gold=coins
-   W.issue("hire_open",{from=p,button=2},{gold=gold},function()
+   W.issue("hire_open",p,{gold=gold},function()
       local m=W.b.classSelect
       if m and m.onMercContractSelect and not m.stonePick then
          assert(coins==gold-200,"Unexpected contract cost")
@@ -62,30 +63,40 @@ function W.stone(t)
       if ui._stoneActivated and ui._stoneActivated.phase=="active"then return W.spin(t,t.stone)end
       return W.wait("Stone activation")
    end
+   local stone=assert(package.loaded["src.game.stone"])
+   if not ui._stoneMode then
+      if stone.readyCount(ui)==0 then return false end
+      if not stone.canActivate(ui,W.b,slot)then return W.wait("Stone available")end
+      W.present("Stone entry")
+      return W.issue("stone_open","section_stone",{open=true},function()
+         if ui._stoneMode and ui._stoneQuestCardHitAreas then
+            t.stoneReady=W.time()+.4
+            return {open=true}
+         end
+      end,function()return not ui._stoneMode and stone.readyCount(ui)>0 end)
+   end
+   if t.stoneReady and W.time()<t.stoneReady then return true end
    local cards,keys=stoneCards(t)
-   if #cards==0 then return false end
+   if #cards==0 then return W.wait("Stone cards")end
    local objective="foundation"
    if #W.b.rosterUnits>0 and W.grid()then
       local v,team=W.view()
       objective=F.supply(v,team).task
    end
    local pos=F.stone(cards,objective)
-   if not pos then return false end
+   if not pos then return W.wait("claimable Stone")end
    W.present("stone")
    local index=keys[pos]
    local credits=freeSpinCredits
-   local p=W.button(ui,"_stoneQuestCardHitAreas _stoneCardRects",index)
-   if not p then return W.wait("Stone card")end
-   W.click("stone",p,{id=cards[pos].id,pos=index,credits=credits,task=objective},function()
-      if freeSpinCredits==credits+1 then
+   return W.issue("stone","stonequest"..index,{id=cards[pos].id,pos=index,credits=credits,task=objective},function()
+      if not ui._stoneMode and freeSpinCredits==credits+1 then
          t.stones[index]=true;t.stone=cards[pos].id
          return {id=t.stone,credits=freeSpinCredits}
       end
    end,function()
       local now=stoneCards(t)
-      return W.json(cards)==W.json(now)and freeSpinCredits==credits
+      return ui._stoneMode and W.json(cards)==W.json(now)and freeSpinCredits==credits
    end)
-   return true
 end
 local function choose(t,v)
    local _,held=W.inventory()
@@ -96,7 +107,7 @@ local function choose(t,v)
          if r and not r.disabled then
             local used=id=="04"and (t.banned or r.inst._banStampUsedWave==W.wave)
                        or id=="26"and (t.hammered or r.inst._hammerFateUsedWave==W.wave)
-            ready[id]=not used
+            ready[id]=not used and not not isManualCoreUsable(r.inst,package.loaded["src.game.cores"])
          end
       end
       local seal=held["15"]and held["15"].inst._bloodlinePendingSym
@@ -133,14 +144,13 @@ local function arm(t,v)
       return true
    end
    W.present("arm "..id)
-   local p=W.center(r)
+   local p=W.coreButton(id)
    if not p then return W.wait("core icon "..id)end
    local picking=type(target)=="string"
    if t.selecting then
       local cell=v.grid:find(target,1,true)
       assert(t.selecting==id and cell,"Core symbol disappeared")
-      p=W.button(ui,"_slotCellRects",cell)
-      if not p then return W.wait("symbol picker")end
+      p="symbol_"..target
    end
    local key=t.selecting and "core_symbol"or "arm"
    local function receipt()
@@ -154,7 +164,7 @@ local function arm(t,v)
          return {id=id,selecting=true}
       end
    end
-   W.issue(key,{from=p,button=t.selecting and 1 or 2},{id=id,target=target},receipt,
+   W.issue(key,p,{id=id,target=target},receipt,
            function()return W.grid()==v.grid and W.equipped(id)end)
    return true
 end
@@ -164,14 +174,12 @@ function W.spin(t,stone)
    local v={grid=grid,price=W.price(),gold=coins,n=spinsInWave+1,left=spinsLeft,credit=freeSpinCredits>0}
    if not stone and arm(t,v)then return true end
    W.present(stone and "stone spin"or "spin")
-   local p=W.button(ui,"_spinButtonRect _spinRect")
-   if not p then return W.wait("Spin button")end
    local credits,total,paid=freeSpinCredits,spinCount,paidSpinsInWave
    local details={gold=coins,price=v.price,credits=credits,stone=stone,number=v.n,armed=t.armed,grid=grid,
                   left=spinsLeft,paid=paid,total=total}
    local extra=t.armed["07"]and 200 or 0
    assert(coins>=v.price+extra and (stone and v.credit or not stone and spinsLeft>0),"Unfunded spin")
-   W.click(stone and "stone_spin"or "spin",p,details,function()
+   W.issue(stone and "stone_spin"or "spin","spin",details,function()
       if not active()then return end
       local cost=v.gold-coins-extra
       assert(cost>=0 and cost<=v.price and (not v.credit or cost==0),"Unexpected spin charge")
@@ -218,7 +226,7 @@ local function position(r)
    return (-math.floor(r.pos)-1)%64+1
 end
 -- Select again after each receipt. Another column can pass its first
--- preferred stop during the move, press, release and receipt frames.
+-- preferred stop while the previous request is being acknowledged.
 local function stopHammer(t,s)
    W.present("hammer")
    if not s.hammer then s.hammer=hammerView(t)end
@@ -241,11 +249,9 @@ local function stopHammer(t,s)
    end
    local i=assert(nextCol)
    local r,goal=slot.reels[i],plan.stops[i]
-   local p=W.button(ui,"_hammerStopRects _reelRects",i)
-   if not p then return W.wait("Hammer reel")end
    local before,at=r.stopIndex
    W.record("state",{hammer=plan,target=view.target,col=i,fixed=view.fixed,latest=view.latest})
-   W.click("hammer_stop",p,{col=i,requested=goal},function()
+   W.issue("hammer_stop","reel"..i,{col=i,requested=goal},function()
       if r.stopIndex~=before or r.hammerStopRequested or r.stopping or r.stopped or not active()then
          local actual=r.stopIndex
          assert(type(actual)=="number"and actual>=6 and actual<=64,"Missing accepted Hammer stop")
@@ -255,7 +261,7 @@ local function stopHammer(t,s)
    end,function()return active()and slot.reels[i]==r and not r.stopped end,15,function()
       at=position(r)
       assert(at>=6,"No stable Hammer stop remaining")
-      return at<=goal
+      return at<=goal and slot:canHammerFateStop(i)
    end)
 end
 function W.finishSpin(t)
@@ -285,18 +291,19 @@ function W.assist(t)
    local grid=W.grid()
    if not grid then return W.wait("Nudge board")end
    local legal,points={},{}
-   local function add(rects,direction)
+   local controls=W.targets()
+   local function add(prefix,direction)
       for i=1,3 do
-         local p=W.button(ui,rects,i)
-         if p then
+         local id=prefix..i
+         if W.find(id,controls)and (ui._nudgeEnabledByIndex or {})[i]~=false then
             legal[#legal+1]={col=i,direction=direction,cycle=false}
-            points[i*direction]=p
+            points[i*direction]=id
          end
       end
    end
    if ui._nudgeEnabled and ui._nudgeUsedWaveId~=W.wave then
-      add("_nudgeRects",1)
-      if W.equipped("36")then add("_reverseNudgeRects",-1)end
+      add("nudge",1)
+      if W.equipped("36")then add("reverse_nudge",-1)end
    end
    local view={grid=grid,last=not W.canSpin(),target=t.plan.target,actions=legal}
    if W.equipped("39")then view.candle=ui._jesterCandleCol end
@@ -308,10 +315,18 @@ function W.assist(t)
    t.assist=false
    if a.kind=="skip"then return false end
    W.present("nudge")
-   W.click("nudge",points[a.direction*a.col],{view=view,choice=a},function()
-      if ui._nudgeUsedWaveId==W.wave and not W.spinning()then
-         return {grid=W.grid(),wave=W.wave}
+   W.issue("nudge",points[a.direction*a.col],{view=view,choice=a},function()
+      if ui._nudgeUsedWaveId~=W.wave or W.spinning()or
+         type(slot.isNudging)=="function"and slot:isNudging()then return end
+      local after=W.grid()
+      if not after then return end
+      local first=a.direction==1 and a.col or a.col+6
+      local step=3*a.direction
+      for j=0,1 do
+         local i=first+step*j
+         if after:sub(i+step,i+step)~=grid:sub(i,i)then return end
       end
+      return {grid=after,wave=W.wave}
    end,function()return grid==W.grid() and ui._nudgeUsedWaveId~=W.wave end,40)
    return true
 end

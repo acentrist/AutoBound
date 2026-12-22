@@ -1,4 +1,4 @@
-"""Replay multi-step choices through the input queue, including deliberate mismatches."""
+"""Replay multi-step choices through the native controller, including deliberate mismatches."""
 import os
 import tempfile
 import unittest
@@ -47,12 +47,12 @@ class Workflows(unittest.TestCase):
     def test_reroll_discount_then_exit(self):
         out = self.play("rerollShop")
         self.assertEqual(out["shop_essence"], 5)
-        self.assertEqual(out["actions"], 3)
+        self.assertEqual(out["actions"], 4)
 
     def test_stone_precedence_and_free_spin(self):
         out = self.play("spinStone")
         self.assertEqual(out["spin_gold"], 0)
-        self.assertEqual(list(out["transactions"]), ["stone", "stone_spin"])
+        self.assertEqual(list(out["transactions"]), ["stone_open", "stone", "stone_spin"])
 
     def test_nudge(self):
         self.assertEqual(self.play("tryNudge")["transactions"], {"nudge": 1})

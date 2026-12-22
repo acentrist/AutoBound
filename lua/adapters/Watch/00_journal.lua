@@ -1,4 +1,4 @@
--- The journal contains only decisions, input coordinates and public play state.
+-- The journal contains decisions, visible control IDs and play receipts.
 local W=Watch
 W.root=assert(require("lovely").mod_dir).."/"
 W.frame,W.serial,W.closed,W.wave,W.accepted=0,0,0,0,0

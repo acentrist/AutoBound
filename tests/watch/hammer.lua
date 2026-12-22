@@ -1,9 +1,8 @@
--- Advance the fixture by independent frame durations. A press enters on the
--- next frame before motion, matching the ordering of the native event pump.
+-- Test timed reel stops with independent frame durations.
 local W=TestWatch
-local elapsed,queue=0,{}
+local elapsed=0
 love.timer.getTime=function()return elapsed end
-love.event.push=function(...)queue[#queue+1]={...}end
+Controller.bridge.detect=function()return "game"end
 W.isolate()
 -- Keep the bulk timing fixture in memory. Transport tests audit the on-disk queue.
 W.file=function()end
@@ -24,25 +23,21 @@ function testHammer(x)
       end
       slot.reels[i]=reel
    end
-   local age,held,actual,last=0,nil,{},nil
+   local age,actual,last=0,{},nil
+   function slot:canHammerFateStop(col)
+      return not self.reels[col].stopped
+   end
+   function slot:requestHammerFateStop(col)
+      local r=assert(self.reels[col])
+      assert(not r.stopped,"Repeated stop")
+      local stop=64-math.floor(r.pos)
+      assert(stop>=6 and stop<=64,"Unstable window")
+      actual[col]=stop
+      r.stopped=true;r.stopIndex=stop
+      return true
+   end
    local begin=W.accepted
    for j=1,4000 do
-      for _,e in ipairs(queue)do
-         local col=e[2]/100
-         local r=assert(slot.reels[col])
-         if e[1]=="mousepressed"then
-            assert(not held and not r.stopped and e[4]==1,"Repeated or overlapping stop")
-            local stop=64-math.floor(r.pos)
-            assert(stop>=6 and stop<=64,"Fixture reached an unstable window")
-            actual[col]=stop
-            r.stopped=true;r.stopIndex=stop
-            held=col
-         elseif e[1]=="mousereleased"then
-            assert(held==col,"Wrong release")
-            held=nil
-         else assert(e[1]=="mousemoved")end
-      end
-      queue={}
       local dt=x.dt
       if x.jitter and j%11==0 then dt=dt*2.3 end
       age=age+dt;elapsed=elapsed+dt
@@ -56,7 +51,7 @@ function testHammer(x)
       end
       if not W.poll()then W.finishSpin(t)end
       if not t.active then
-         assert(not held and #queue==0 and not W.pending and W.accepted==begin+3)
+         assert(not W.pending and W.accepted==begin+3)
          for i,k in ipairs(actual)do assert(s.hammer.fixed[i]==k,"Stop not reconciled")end
          return W.json({seconds=last,stops=actual})
       end

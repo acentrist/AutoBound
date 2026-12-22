@@ -15,11 +15,6 @@ local function held(expected)
    for _,id in ipairs(expected)do if not current[id]then return false end end
    return true
 end
-local function button(label,where,name,details,after,guard)
-   if not where then return W.wait(label.." control")end
-   W.click(name,where,details,after,guard)
-   return true
-end
 function W.door()
    W.present("door")
    local b=W.b
@@ -42,8 +37,7 @@ function W.door()
    local pos,complete,late=F.door(cards,W.closed,f.units,inventory)
    local reward=cards[pos].reward
    local details={cards=cards,pos=pos,held=inventory,complete=complete,late=late,depth=depth,gold=gold,essence=essence}
-   local p=W.button(m,"rects cardRects doorRects",pos)
-   return button("door",p,"door",details,function()
+   return W.issue("door","awakening"..pos,details,function()
       if b.endless.doorDepth then return end
       if reward=="gold"and coins~=gold+900+300*depth then return end
       if reward=="essence"and jungsu~=essence+6+2*depth then return end
@@ -58,10 +52,9 @@ local function swap(r,h,active)
    local old=r.old
    W.present("replacement_"..r.phase)
    if r.phase=="open"then
-      local rect=W.core(old)
-      local p=rect and W.center(rect)
+      local p=W.coreButton(old)
       if not p then return W.wait("equipped core")end
-      W.click("inventory_open",p,{id=old},function()
+      W.issue("inventory_open",p,{id=old},function()
          local now=ui._coreSelect
          if now and now.active and now.mode=="detail"then
             assert(now.offers[2].id==old,"Wrong equipped core")
@@ -75,7 +68,7 @@ local function swap(r,h,active)
          W.replace=nil
          return true
       end
-      return button("resume offer",W.button(ui,"_coreScrollRect"),"core_resume",{cards=r.cards},function()
+      return W.issue("core_resume","corescroll",{cards=r.cards},function()
          local now=ui._coreSelect
          if now and now.active and now.mode~="detail"then
             assert(same(now.offers,r.cards)and held(r.remaining),"Deferred offer changed")
@@ -87,8 +80,7 @@ local function swap(r,h,active)
       assert(active and h.mode=="detail"and h.offers[2].id==old,"Lost core detail")
       local first=r.phase=="confirm"
       assert(first~=not not h._discardConfirm,"Unexpected discard step")
-      local p=W.button(h,"discardRect")
-      return button("discard",p,first and "core_confirm"or "core_discard",{id=old},function()
+      return W.issue(first and "core_confirm"or "core_discard","core_right",{id=old},function()
          if first then
             if h._discardConfirm then r.phase="discard";return {id=old,confirm=true}end
          elseif not W.equipped(old)and #W.inventory()==7 then
@@ -118,10 +110,18 @@ function W.cores()
       assert(kind=="select"and hand.replacement==a.id,"Different replacement after discard")
    end
    local p
-   if kind=="select"then p=W.button(h,"_padCardRects choiceRects cardRects",a.pos)or W.button(ui,"_coreSelectChoiceRects",a.pos)
-   elseif kind=="defer"then p=W.button(h,"backRect")
-   else p=W.button(h,kind.."Rect")end
-   return button("core "..kind,p,"core_"..kind,{input=v,choice=a},function()
+   if h._cardPos then
+      for _,k in ipairs({"left","mid","right"})do
+         if not h._cardPos[k]or not h._cardPos[k].done then return W.wait("core reveal")end
+      end
+   end
+   if kind=="select"then p="core_card"..a.pos
+   else
+      local key=kind=="defer"and "back"or kind
+      if not (h._btnRects and h._btnRects[key])then return W.wait("core "..key)end
+      p=key=="back"and "core_back"or "core_right"
+   end
+   return W.issue("core_"..kind,p,{input=v,choice=a},function()
       if kind=="defer"then
          if not ui._deferredCoreSelect then return end
          assert(held(v.held)and #v.held==8,"Inventory changed on defer")
@@ -155,16 +155,15 @@ local function shopCards()
       local rank=W.level(x.id)
       local ok=not (ui._itemShopPurchased or {})[i]and rank<x.maxLevel and
                (rank>0 or #(ui._itemPurchased or {})<8)
-      local discount=W.b._shopDiscountUsed and 0 or 1
-      local cost=ok and math.max(0,x.prices[rank+1]-discount)or nil
+      local cost=ok and __slotShopDiscountFor(x.prices[rank+1])or nil
       cards[i]={id=x.id,level=rank,available=ok,cost=cost}
    end
    return cards
 end
 local function toggle(open,t)
    W.present(open and "shop entry"or "shop exit")
-   local p=W.button(ui,"_shopSectionRect _shopButtonRect")
-   return button("shop",p,open and "shop_open"or "shop_close",{open=open},function()
+   local p=open and "section_shop"or "section_battlefield"
+   return W.issue(open and "shop_open"or "shop_close",p,{open=open},function()
       if (not not ui._shopMode)==open and (not open or (ui._itemOffers and #ui._itemOffers>0))then
          t.shopReady=W.time()+.7
          if not open then t.shopped=true end
@@ -195,10 +194,9 @@ function W.shop(t)
    if a.kind=="leave"then return toggle(false,t)end
    local it=a.pos and v.cards[a.pos]
    local cost=it and it.cost or (v.free and 0 or v.price)
-   local p=it and W.button(ui,"_itemShopSlotRects _itemShopRects",a.pos)
-   if not it then p=W.button(ui,"_itemShopRerollRect")end
+   local p=it and "shop_sell"..a.pos or "shop_reroll1"
    assert(cost<=jungsu and cost>=0,"Unpayable purchase")
-   return button("shop "..a.kind,p,"shop_"..a.kind,{essence=v.essence,cost=cost,id=a.id,level=it and it.level,
+   return W.issue("shop_"..a.kind,p,{essence=v.essence,cost=cost,id=a.id,level=it and it.level,
           pos=a.pos},function()
       if jungsu~=v.essence-cost then return end
       if it then
