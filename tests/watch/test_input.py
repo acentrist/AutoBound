@@ -9,6 +9,7 @@ from pathlib import Path
 from autobound.core.records import load, read_lines
 from autobound.core.luajit import LIBRARY, LuaState, lua_value
 from autobound.watch import assemble, receipts
+from autobound.watch.controls import ROUTES
 from autobound.workspace import source_file
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
@@ -21,6 +22,7 @@ class Input(unittest.TestCase):
         self.vm = self.enterContext(LuaState(DLL))
         self.options = dict(waves=1, build=assemble.BUILD, inspect=False, trace=False)
         pre = "Watch=" + lua_value(self.options) + "\n"
+        pre += "Watch.routes=" + lua_value(ROUTES) + "\n"
         pre += "package.loaded.lovely={mod_dir=" + lua_value(self.path.as_posix()) + "}\n"
         pre += """
         clock=0;events={};phase="menu"

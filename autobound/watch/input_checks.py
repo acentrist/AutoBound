@@ -239,8 +239,6 @@ def confirm(name, info, receipt):
     elif name == "absorb_drag":
         require(info["victim"] != info["receiver"]
                 and all(info[k] == receipt[k] for k in ("victim", "receiver", "signature")), "Wrong intake preview")
-    elif name == "imprint_select":
-        require(receipt["slot"] == info["slot"], "Imprint slot changed")
     elif name == "intake":
         require(receipt["id"] == info["receiver"] != info["victim"] and receipt["level"] == info["expected"]
                 and receipt["marks"] == info["marks"] and receipt["count"] == info["count"]-1, "Intake mismatch")
@@ -314,8 +312,6 @@ def confirm(name, info, receipt):
         require(receipt["wave"] == info["wave"] and len(set(receipt["ids"])) == len(receipt["ids"])
                 and 0 < len(receipt["ids"]) <= info["units"] and 0 <= receipt["fighters"] <= len(receipt["ids"]),
                 "Invalid battlefield entry")
-    elif name == "key":
-        require(receipt.get("ready") is True, "Missing key acknowledgment")
     else:
         raise ValueError("Unknown transaction " + name)
 

@@ -19,7 +19,7 @@ function W.door()
    W.present("door")
    local b=W.b
    local m=b.awakeningModal
-   if not m or not m.doors or m.t and m.t<2.2 then return W.wait("door reveal")end
+   if not m or not m.doors or m.t and m.t<W.pacing.reveal then return W.wait("door reveal")end
    local function read()
       local offer=b.endless.doorOffer
       local cards={}

@@ -154,7 +154,7 @@ class Transfers:
         else:
             require(name != "place" or info.get("role") != "separate", "Unrequested receiver placement")
         if self.preview:
-            require(name in ("intake", "bulk_intake", "imprint_select"), "Outstanding absorption preview")
+            require(name in ("intake", "bulk_intake"), "Outstanding absorption preview")
         if name == "absorb_lock":
             require((self.enabled or info["enabled"] is False) and info["id"] not in self.removed
                     and info["enabled"] is (info["id"] not in self.owned), "Unexpected lock ownership")
@@ -208,8 +208,6 @@ class Transfers:
                 ]
                 return
             self.preview, self.opened = info, pending.at
-        elif name == "imprint_select":
-            require(self.preview and self.preview["index"] == info["slot"], "No requested imprint replacement")
         elif name == "intake":
             require(self.preview == info, "Intake differs from preview")
             # A drawn button is not authorization to consume every eligible body.

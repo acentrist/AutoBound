@@ -66,7 +66,7 @@ function W.classes()
    local m=b.classSelect
    if m then
       if not m.options or #m.options==0 then return W.wait("class offer")end
-      if m.t and m.t<2.2 then return W.wait("class reveal")end
+      if m.t and m.t<W.pacing.reveal then return W.wait("class reveal")end
       if m.onMercContractSelect then return selectUnit(m)end
       return promote(m)
    end
@@ -86,7 +86,7 @@ function W.classes()
    assert(not m.doors,"Unexpected door")
    -- Like class cards, the game's controller lists these targets from
    -- t=0. The reveal still ignores selection at that point.
-   if m.t and m.t<2.2 then return W.wait("awakening reveal")end
+   if m.t and m.t<W.pacing.reveal then return W.wait("awakening reveal")end
    W.present("awakening")
    local unit
    for _,u in ipairs(b.rosterUnits)do

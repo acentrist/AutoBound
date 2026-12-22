@@ -4,10 +4,29 @@ import unittest
 from pathlib import Path
 
 from autobound.watch import lineup, receipts
+from autobound.watch.controls import ROUTES, Screens, controller_routes
 from autobound.watch.input_checks import ManualCores, Replacement, confirm, settlement
 
 
 class Receipts(unittest.TestCase):
+    def test_route_table_rejects_ambiguous_and_unassigned_commands(self):
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            controller_routes({"shop": "spin", "field": "spin"}, {}, {})
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            controller_routes({"field": "spin"}, {"spin": "spin"}, {"spin": "target"})
+        with self.assertRaisesRegex(ValueError, "Unassigned"):
+            controller_routes({"field": "spin"}, {"battle": "battle"}, {})
+
+    def test_retired_and_unknown_controls_are_unavailable_to_new_sessions(self):
+        hold = dict(name="bulk_intake", control=dict(id="imprint_absorbAll_1", screen="modal", via="hold"), info={})
+        for name in ("bulk_intake", "stone_close", "key", "imprint_select", "speed"):
+            self.assertNotIn(name, ROUTES)
+            with self.assertRaisesRegex(ValueError, "Wrong screen"):
+                Screens().request(dict(hold, name=name))
+        self.assertEqual(Screens(legacy=True).request(hold), ["activate"])
+        with self.assertRaisesRegex(ValueError, "hold control"):
+            Screens(legacy=True).request(dict(hold, control=dict(hold["control"], id="imprint_absorbAll_9")))
+
     def test_display_ignores_partial_tail_and_missing_files(self):
         path = Path(self.enterContext(tempfile.TemporaryDirectory())) / "progress.txt"
         self.assertIsNone(receipts.display_status(path))

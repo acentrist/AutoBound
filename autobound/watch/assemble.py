@@ -12,6 +12,7 @@ from autobound.policy.menus import MENU_FILES, check_menus
 from autobound.policy.program import BASE_POLICY, LONG_POLICY, PRIORITIES, VANGUARD
 from autobound.policy.roster_index import load_field_guide
 from autobound.watch.checkpoints import slot_literal
+from autobound.watch.controls import ROUTES
 from autobound.workspace import source_file
 
 STEAM_ID = 4459590
@@ -64,6 +65,7 @@ def compose(waves=0, trace=False, inspect=False, *, pointer=True, continuation=N
         require(not inspect, "Cannot inspect and resume together")
         options["resume"] = continuation["ref"]
     text = ["local Expedition={}", "local Watch=" + lua_value(options),
+            "Watch.routes=" + lua_value(ROUTES),
             "Watch.labels=" + lua_value(labels(menus, awakenings, imprints))]
     if continuation is not None:
         data = continuation["data"]

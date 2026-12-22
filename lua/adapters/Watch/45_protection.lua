@@ -71,7 +71,7 @@ function W.unlockDonor(u)
       local target=api.button(u)
       if not target then p.focus=nil;return false end
       if not p.focus then
-         p.focus=true;p.delay=.06
+         p.focus=true;p.delay=W.pacing.dragStep
          if W.pointer then W.pointAt(p,target,"focus")end
          return false
       end

@@ -1,4 +1,4 @@
-"""Independent validation of controller dispatch and visible section transitions."""
+"""Shared controller routes and independent checks for visible targets and transitions."""
 from __future__ import annotations
 
 import re
@@ -12,18 +12,34 @@ SCREENS = {
               "menu_favorite_pick menu_favorite_page menu_stand"),
     "confirm": "menu_confirm",
     "core": "core_select core_skip core_park core_defer core_reroll core_confirm core_discard",
-    "modal": "hire_pick omen promote awaken intake bulk_intake door",
+    "modal": "hire_pick omen promote awaken intake door",
     "field": ("inventory_open core_resume arm core_symbol shop_open stone_open hire_open spin stone_spin "
               "nudge hammer_stop absorb_mode absorb_lock absorb_drag place battle"),
     "shop": "shop_buy shop_reroll shop_close",
     "stones": "stone",
 }
-SCREEN = {name: screen for screen, choices in SCREENS.items() for name in choices.split()}
 SHORTCUTS = dict(absorb_mode="absorb", battle="battle", shop_open="shop", stone_open="stone",
                  spin="spin", stone_spin="spin")
 METHODS = dict(menu_favorite_open="favorite", arm="inventory", hire_open="inventory", hammer_stop="hammer",
-               bulk_intake="hold", absorb_lock="lock",
-               absorb_drag="roster", place="roster", core_symbol="symbol")
+               absorb_lock="lock", absorb_drag="roster", place="roster", core_symbol="symbol")
+
+
+def controller_routes(screens, shortcuts, methods):
+    """Only declared controls can dispatch. Ignore incidental gamepad hints on icons."""
+    routes = {}
+    for screen, names in screens.items():
+        for name in names.split():
+            require(name not in routes, "Duplicate screen assignment for " + name)
+            if name in shortcuts:
+                routes[name] = dict(screen=screen, via="action", command=shortcuts[name])
+            else:
+                routes[name] = dict(screen=screen, via=methods.get(name, "target"))
+    require(shortcuts.keys().isdisjoint(methods), "Ambiguous controller dispatch")
+    require(shortcuts.keys() | methods.keys() <= routes.keys(), "Unassigned controller dispatch")
+    return routes
+
+
+ROUTES = controller_routes(SCREENS, SHORTCUTS, METHODS)
 TARGET = dict(menu_title="menu1", menu_endless="mode2", menu_stage="stage1", menu_confirm="yes",
               menu_difficulty="diff2", menu_resume="save", menu_nudge="machine1", shop_open="section_shop",
               shop_reroll="shop_reroll1", shop_close="section_battlefield", stone_open="section_stone",
@@ -99,8 +115,11 @@ class Screens:
 
     def request(self, data):
         name, c, info = data["name"], data["control"], data["info"]
-        scope = SCREEN.get(name)
-        require(scope and scope == c["screen"], "Wrong screen for command")
+        route = ROUTES.get(name)
+        if self.legacy and name == "bulk_intake":
+            route = dict(screen="modal", via="hold")
+        require(route and route["screen"] == c["screen"], "Wrong screen for command")
+        scope = route["screen"]
         if name.startswith("menu_"):
             origin = name.removeprefix("menu_")
             if origin in ("resume", "difficulty"):
@@ -115,10 +134,9 @@ class Screens:
             require(scope == self.active, "Section not opened")
         key = c["id"]
         require(key == target(name, info, key), "Wrong displayed target")
-        command = SHORTCUTS.get(name)
+        command, via = route.get("command"), route["via"]
         if self.legacy and name == "nudge" and key.startswith("nudge") and c["via"] == "action":
-            command = key
-        via = "action" if command else METHODS.get(name, "target")
+            command, via = key, "action"
         require(c["via"] == via and c.get("command") == command, "Wrong controller method")
         if via == "lock":
             return ["preview", "activate"]

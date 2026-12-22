@@ -1,27 +1,15 @@
 -- Each command is tied to one screen and one native interaction. Resolve
 -- controls again on a later draw. A late receipt never resends a purchase.
 do
-local scopes={
-   menu_title="menu",menu_endless="mode",menu_confirm="confirm",menu_stage="stage",
-   menu_difficulty="stage",menu_resume="stage",menu_nudge="stage",menu_favorite_open="stage",
-   menu_favorite_page="stage",menu_favorite_pick="stage",menu_favorite_on="stage",menu_stand="stage",
-   stone_open="field",stone="stones",stone_spin="field",stone_close="stones",
-   shop_open="field",shop_buy="shop",shop_reroll="shop",shop_close="shop",
-   hire_open="field",hire_pick="modal",omen="modal",promote="modal",awaken="modal",
-   core_select="core",core_defer="core",core_reroll="core",core_skip="core",core_park="core",
-   core_confirm="core",core_discard="core",inventory_open="field",core_resume="field",
-   arm="field",core_symbol="field",spin="field",hammer_stop="field",nudge="field",
-   absorb_mode="field",absorb_drag="field",absorb_lock="field",intake="modal",
-   place="field",battle="field",door="modal"
-}
--- Labels on some section icons describe an unrelated gamepad binding.
--- Dispatch only this explicit list, never a target's action property.
-local shortcuts={
-   absorb_mode="absorb",battle="battle",shop_open="shop",stone_open="stone",
-   spin="spin",stone_spin="spin"
-}
-local methods={menu_favorite_open="favorite",arm="inventory",hire_open="inventory",absorb_lock="lock",
-               hammer_stop="hammer",place="roster",absorb_drag="roster",core_symbol="symbol"}
+-- Wall time in seconds. Always recheck on a later draw, even for a Hammer stop.
+local pacing={field=.08,shop=.08,stones=.08,modal=.12,intake=.095,menu=.18,
+              frameCap=.04,timeout=12,traceAfter=1.2,dragStep=.06,reveal=2.2}
+W.pacing=pacing
+local function inputDelay(name,control)
+   if control.via=="hammer"then return 0 end
+   if name=="intake"then return pacing.intake end
+   return pacing[control.screen]or pacing.menu
+end
 function W.surface()
    local ctx=Controller.bridge.detect()
    if ctx~="game"then return ctx,ctx end
@@ -125,11 +113,9 @@ function W.issue(name,id,details,ack,guard,timeout,ready)
    assert(not W.done and not W.inspect and not W.pending and type(ack)=="function","Input not permitted")
    if W.turn and W.turn.separate then W.checkSeparation(W.turn.separate,name,details)end
    assert(type(id)=="string"and id:match("^[%w_]+$")and not id:lower():find("fastforward"),"Invalid control")
-   local screen=assert(scopes[name],"Unknown action "..name)
-   local command=shortcuts[name]
-   -- Activate the visible Nudge button in either direction. A named
-   -- shortcut can be consumed before the game admits the shift.
-   local c={id=id,screen=screen,via=command and "action"or methods[name]or "target",command=command}
+   local route=assert(W.routes[name],"Unknown action "..name)
+   local screen=route.screen
+   local c={id=id,screen=screen,via=route.via,command=route.command}
    local target=locate(c,{info=details,name=name})
    if not target then return W.wait(screen.." / "..id)end
    -- A resumed field can list all eight cores while their toolbar is
@@ -138,11 +124,10 @@ function W.issue(name,id,details,ack,guard,timeout,ready)
    if icon and not visible(target)then return W.wait("equipped core in view")end
    local now=W.time()
    local imprint=name=="intake"
-   local delay=c.via=="hammer"and 0 or imprint and .095 or screen=="modal"and .12
-               or (screen=="field"or screen=="shop"or screen=="stones")and .08 or .18
+   local delay=inputDelay(name,c)
    local p={id=W.accepted+1,name=name,control=c,info=details,start=W.frame,issued=now,delay=delay,
             last=now,imprint=imprint,icon=icon,sliding=imprint and not visible(target),
-            deadline=now+(timeout or 12),guard=guard,ready=ready,ack=ack}
+            deadline=now+(timeout or pacing.timeout),guard=guard,ready=ready,ack=ack}
    W.pending=p
    if W.pointer then W.pointAt(p,target)end
    W.record("request",{action=p.id,name=name,control=c,info=details})
@@ -164,21 +149,21 @@ function W.poll()
          W.accepted=p.id;W.pending=nil
          W.waitSince=W.time()
          W.progress(p,result)
-      elseif W.trace and W.time()-p.issued>1.2 then
+      elseif W.trace and W.time()-p.issued>pacing.traceAfter then
          W.inspectLayout("await "..p.name)
       end
    elseif W.frame>p.start then
       -- A single slow draw (including an optional screenshot) cannot stand
       -- in for the native animation. Observe several consecutive frames.
       local now=W.time()
-      p.delay=p.delay-math.min(.04,now-p.last)
+      p.delay=p.delay-math.min(pacing.frameCap,now-p.last)
       p.last=now
       -- Sliding controls can still be listed outside the viewport.
       -- Give the pointer its travel time from the first visible frame.
       if p.sliding then
          local button=locate(p.control,p)
          if not button or not visible(button)then return true end
-         p.sliding=nil;p.delay=p.imprint and .095 or .08
+         p.sliding=nil;p.delay=inputDelay(p.name,p.control)
          if W.pointer then W.pointAt(p,button)end
       end
       if p.delay>0 then return true end
