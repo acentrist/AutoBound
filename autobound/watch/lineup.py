@@ -4,16 +4,14 @@ from __future__ import annotations
 import math
 from functools import cache
 
-from autobound.core.records import load, require
+from autobound.core.records import require
 from autobound.policy import roster_index
 from autobound.watch.input_checks import number
 
 
 @cache
 def _field_guide():
-    book = roster_index.load_book()
-    tables = roster_index.catalog(load(roster_index.DEFAULT / roster_index.SOURCE))
-    return book, {key: mark["name_en"] for key, mark in tables["imprints"].items()}
+    return roster_index.load_book(), roster_index.imprint_names()
 
 
 def unit_details(unit):

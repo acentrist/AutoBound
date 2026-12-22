@@ -40,6 +40,12 @@ def catalog(source):
     return tables
 
 
+def imprint_names():
+    """Use the same checked English labels for live transfers and formation reports."""
+    marks = catalog(load(DEFAULT / SOURCE))["imprints"]
+    return {key: mark["name_en"] for key, mark in marks.items()}
+
+
 def evidence(branches, picker, folder, origin):
     tables = {k: load(folder / f"{k}.json") for k in TABLES}
     m = load(folder / "manifest.json")

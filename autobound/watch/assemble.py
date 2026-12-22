@@ -15,7 +15,7 @@ from autobound.policy.policy_replay import (
     VANGUARD,
     Lua,
 )
-from autobound.policy.roster_index import load_book, lua_value
+from autobound.policy.roster_index import imprint_names, load_book, lua_value
 from autobound.workspace import source_file
 
 STEAM_ID = 4459590
@@ -38,6 +38,7 @@ def labels():
     result = {group: {key: d["name_en"] for key, d in data[source].items()}
               for group, source in (("core", "cores"), ("item", "items_stage1"), ("stone", "stones"))}
     result["awakening"] = {key: d["english"] for key, d in awakening_sources()["awakenings"].items()}
+    result["imprint"] = imprint_names()
     return result
 
 

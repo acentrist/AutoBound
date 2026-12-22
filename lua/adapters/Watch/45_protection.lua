@@ -40,14 +40,17 @@ end
 function W.protectGroup(t,v,team,raw,a,deploy,lockSeconds)
    if not W.bulk then return end
    local donor=assert(raw[a.victim])
-   local p
-   if (not v.seal or t.absorbed)and not t.individual then p=H.plan(v,team,a,deploy)end
+   local p,why
+   if t.individual then why="individual fallback"
+   elseif v.seal and not t.absorbed then why="first Bloodline"
+   else p,why=H.plan(v,team,a,deploy)end
    if p then
       local locked,ours={},{}
       for id,u in pairs(raw)do
          if u.absorbLocked==true then locked[id]=true;ours[id]=owned[u]end
       end
-      local changes=H.protection(p,locked,ours,lockSeconds)
+      local changes
+      changes,why=H.protection(p,locked,ours,lockSeconds)
       if changes then
          if #changes==0 then return {plan=p,roster=v.units}end
          return nil,changes[1]
@@ -57,6 +60,7 @@ function W.protectGroup(t,v,team,raw,a,deploy,lockSeconds)
       assert(owned[donor],"Selected donor has an external lock")
       return nil,{id=a.victim,enabled=false}
    end
+   return nil,nil,why
 end
 
 -- The lock is on the selected unit's panel. Wait for that panel to slide
@@ -98,8 +102,8 @@ end
 -- A missing control before delivery can only fall back to the same pair.
 function W.prepareGroup(t,v,team,raw,a,deploy)
    local bridge=W.bulkInput
-   if not W.bulk or not bridge then return false end
-   local group,change=W.protectGroup(t,v,team,raw,a,deploy,bridge.lockSeconds)
+   if not W.bulk or not bridge then return false,nil,W.bulk and "unavailable"or "disabled"end
+   local group,change,why=W.protectGroup(t,v,team,raw,a,deploy,bridge.lockSeconds)
    if change then
       local u=raw[change.id]
       local proof=W.lockProof(u,change.enabled)
@@ -111,11 +115,10 @@ function W.prepareGroup(t,v,team,raw,a,deploy)
       assert(change.enabled or change.id~=a.victim,"Cannot release selected donor")
       return true
    end
-   return false,group
+   return false,group,why
 end
 
 function W.tryGroup(t,q,targets)
-   if not q.group then return false end
    local button
    for _,c in ipairs(targets)do
       if type(c.id)=="string"and c.id:match("^imprint_absorbAll_[1-7]$")and W.find(c.id,targets)then
@@ -123,12 +126,15 @@ function W.tryGroup(t,q,targets)
          button=c.id
       end
    end
+   q.holdControl=button
+   if not q.group then return false end
    local proof=button and W.holdEvidence(q)
    if not proof then
       -- A new modal can be visible one frame before it lists its buttons.
       q.opened=q.opened or W.time()
       if not button and W.time()-q.opened<.45 then return W.wait("hold control")end
-      W.record("state",{holdSkipped=button and "eligibility"or "button",victim=q.info.victim})
+      q.singleReason=button and "eligibility"or "button"
+      W.record("state",{holdSkipped=q.singleReason,victim=q.info.victim})
       q.group=nil;t.individual=true
       return false
    end

@@ -116,7 +116,11 @@ class Workflows(unittest.TestCase):
                 self.assertEqual(self.play("placeLastUnit", step, error)["actions"], 0)
 
     def test_intake(self):
-        self.assertEqual(self.play("mergeByDrag")["actions"], 3)
+        result = self.play("mergeByDrag")
+        self.assertEqual(result["actions"], 3)
+        self.assertIn("Slayer #1 | Relentless Lv1 | insert", self.progress)
+        self.assertEqual(result["absorption"]["individual_reasons"], {"insert": 1})
+        self.assertEqual(result["absorption"]["individual_with_hold_control"], {})
         self.assertEqual(self.play("mergeByDrag", True, "preview differs")["actions"], 1)
         self.assertEqual(self.play("mergeByDrag", "hidden", "unit unavailable")["actions"], 1)
         self.assertEqual(self.play("mergeByDrag", "stop")["actions"], 1)
@@ -151,6 +155,10 @@ class Workflows(unittest.TestCase):
                 self.assertEqual(out["absorption"]["mode"], "individual" if fault == "off" else "hold")
                 reason = "button" if fault == "hidden" else "eligibility"
                 self.assertEqual(out["absorption"]["skipped"], {} if fault == "off" else {reason: 1})
+                reason = "disabled" if fault == "off" else reason
+                self.assertEqual(out["absorption"]["individual_reasons"], {reason: 1})
+                self.assertEqual(out["absorption"]["individual_with_hold_control"],
+                                 {} if fault == "hidden" else {reason: 1})
 
     def test_stale_hold_partial_and_wrong_donor_cannot_retry(self):
         for fault, why in [("stale", "Stale control"), ("interrupted", "Incomplete bulk"),
@@ -159,6 +167,16 @@ class Workflows(unittest.TestCase):
                 out = self.play("heldTransfers", fault, why)
                 self.assertEqual(out["transactions"], {"absorb_drag": 1})
                 self.assertEqual(out["absorption"]["grouped"], 0)
+
+    def test_visible_hold_does_not_override_first_donor_group_size_or_cost(self):
+        for fault, reason in (("first", "first Bloodline"), ("few", "fewer than 4 compatible"),
+                              ("cost", "lock cost")):
+            with self.subTest(fault=fault):
+                out = self.play("heldTransfers", fault)
+                self.assertEqual(out["transactions"], {"absorb_drag": 1, "intake": 1})
+                self.assertEqual(out["absorption"]["individual_with_hold_control"], {reason: 1})
+                self.assertEqual(out["absorption"]["skipped"], {})
+                self.assertIn(f"Single | Seraph #2 Lv312 | {reason}", self.progress)
 
     def test_offset_and_delayed_contact_use_one_lift_and_one_confirmed_intake(self):
         for variant in ("offset", "arrival"):

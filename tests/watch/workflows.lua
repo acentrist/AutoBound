@@ -471,12 +471,15 @@ function protectTransfers(fault)
    error("No group after locking")
 end
 function heldTransfers(fault)
-   local f=holdField(6)
+   local f=holdField(fault=="few"and 3 or 6)
    local d,h=f.donors[1],f.host
    local t={spins=1,plan={bet=1}}
    b.absorbMode=true
-   for i=1,8 do b.rosterUnits[i].absorbLocked=true end
-   f.extra.absorbLocked=true
+   if fault=="first"then equip(1,"15")end
+   if fault~="cost"then
+      for i=1,8 do b.rosterUnits[i].absorbLocked=true end
+      f.extra.absorbLocked=true
+   end
    local function pickTarget()return {ref=h}end
    package.loaded["src.game.combat"].absorb_target={pick=pickTarget,aim=pickTarget}
    function b:dropRoster(u)
@@ -513,7 +516,8 @@ function heldTransfers(fault)
       controls.imprint_absorbAll_2=460
       assert(W.imprint(t))
    end
-   if fault=="hidden"or fault=="unlocked"or fault=="changed"or not W.bulk then
+   if fault=="hidden"or fault=="unlocked"or fault=="changed"or not W.bulk
+      or fault=="cost"or fault=="first"or fault=="few"then
       act("intake",450,function()f.remove(d);b.imprintModal=nil end)
       assert(t.absorbed and not t.intake and pressed==0)
       return

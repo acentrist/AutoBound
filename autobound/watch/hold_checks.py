@@ -1,6 +1,7 @@
 """Replay one native hold using the recorded field and the measured transfer rules."""
 from __future__ import annotations
 
+import re
 from collections import Counter
 from functools import cache
 
@@ -140,6 +141,7 @@ class Transfers:
         self.removed = set()
         self.preview = self.opened = None
         self.skipped = Counter()
+        self.singles, self.with_button = Counter(), Counter()
         self.total, self.wave = Counter(), Counter()
 
     def request(self, pending):
@@ -186,6 +188,17 @@ class Transfers:
             require(self.preview and self.preview["index"] == info["slot"], "No requested imprint replacement")
         elif name == "intake":
             require(self.preview == info, "Intake differs from preview")
+            # A drawn button is not authorization to consume every eligible body.
+            # Older journals lack this observation.
+            if "singleReason" in receipt or "holdControl" in receipt:
+                reason = receipt.get("singleReason")
+                require(isinstance(reason, str) and reason and
+                        (info["effect"] == "convert" or reason == info["effect"]), "Unexpected single reason")
+                self.singles[reason] += 1
+                if "holdControl" in receipt:
+                    require(re.fullmatch(r"imprint_absorbAll_[1-7]", receipt["holdControl"]) and reason != "button",
+                            "Invalid hold button observation")
+                    self.with_button[reason] += 1
             self.add("individual", 1)
             self.add("individual_s", at - self.opened)
             self.removed.add(info["victim"])
@@ -219,6 +232,9 @@ class Transfers:
         values = self.metrics(self.total)
         require(len(self.removed) == values["grouped"] + values["individual"], "Duplicate donor receipt")
         values.update(mode="hold" if self.enabled else "individual", skipped=dict(self.skipped))
+        if self.singles:
+            require(sum(self.singles.values()) == values["individual"], "Incomplete individual decisions")
+            values.update(individual_reasons=dict(self.singles), individual_with_hold_control=dict(self.with_button))
         if pending and "hold" in pending:
             proof = pending["hold"]
             values["unfinished"] = dict(observed=proof.taken, remaining=len(proof.remaining))

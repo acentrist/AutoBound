@@ -63,6 +63,7 @@ function W.status(task,force)
         W.wave,encounter,tostring(W.hp or "-"),task,W.accepted,now,W.line and " | "..W.line or ""))
 end
 -- Only name a purchase or promotion once the game has confirmed it.
+local lastSingle
 function W.progress(p,r)
    local name,info=p.name,p.info
    local function label(kind,id)
@@ -83,7 +84,23 @@ function W.progress(p,r)
    elseif name=="door"then line="Door "..info.depth.." | "..r.reward
    elseif name=="absorb_lock"then
       line=(r.skipped and "No lock control for unit "or r.locked and "Protected unit "or "Released unit ")..r.id
-   elseif name=="bulk_intake"then line=("Held absorb | %d conversions | Lv%d"):format(r.taken,r.level)
+   elseif name=="intake"then
+      local who=info.receiverName.." #"..r.id
+      if info.effect=="convert"then
+         local now=W.time()
+         if lastSingle and lastSingle.id==r.id and lastSingle.why==r.singleReason
+            and now-lastSingle.at<3 then return end
+         lastSingle={id=r.id,why=r.singleReason,at=now}
+         return W.status(("Single | %s Lv%d | %s"):format(who,r.level,r.singleReason),true)
+      end
+      for _,m in ipairs(r.marks)do
+         if m.id==info.signature then
+            local change=info.removed and "replaced "..label("imprint",info.removed)or info.effect
+            line=("%s | %s Lv%d | %s"):format(who,label("imprint",m.id),m.level,change)
+         end
+      end
+   elseif name=="bulk_intake"then
+      line=("Held absorb | %d conversions | Lv%d | %s #%d"):format(r.taken,r.level,info.preview.receiverName,r.id)
    end
    if line then W.status(line,true)end
 end

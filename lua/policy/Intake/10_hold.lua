@@ -14,12 +14,16 @@ local function plain(u)
 end
 
 function H.plan(view,team,first,deploy)
-   if not first or first.reason~=(deploy and "train"or "capacity")or not team.late or not team.ready then return end
+   if not first or first.reason~=(deploy and "train"or "capacity")then return nil,"special choice"end
+   if not team.late or not team.ready then return nil,"building team"end
    local rows={}
    for _,u in ipairs(view.units)do rows[u.id]=u end
    local host,seed=rows[first.receiver],rows[first.victim]
-   if not plain(seed)or not host or (host.owner~="A09"and host.owner~="W09")
-      or host.rank~=3 or host.awakened~=3 or host.grade~="prism"or #host.imprints~=5 then return end
+   if not plain(seed)then return nil,"special donor"end
+   if not host or (host.owner~="A09"and host.owner~="W09")
+      or host.rank~=3 or host.awakened~=3 or host.grade~="prism"or #host.imprints~=5 then
+      return nil,"recipient"
+   end
    -- Never redirect a Bloodline reserve, a new mark, a matching upgrade,
    -- a rank or an awakening to make a batch.
    local v=T.copy(view)
@@ -55,7 +59,7 @@ function H.plan(view,team,first,deploy)
       if not team.late or not team.ready then break end
       a=V.absorb(v,team,nil,deploy)
    end
-   if #data.victims<4 then return end
+   if #data.victims<4 then return nil,"fewer than 4 compatible"end
    for _,u in ipairs(v.units)do
       if u.follower then data.followers[#data.followers+1]=u.id
       elseif u.id~=host.id then data.protect[#data.protect+1]=u.id end
@@ -107,10 +111,10 @@ function H.protection(plan,locked,owned,lockSeconds)
    for _,id in ipairs(plan.protect)do
       if not locked[id]then changes[#changes+1]={id=id,enabled=true}end
    end
-   if not H.savesTime(plan,#changes,lockSeconds)then return end
+   if not H.savesTime(plan,#changes,lockSeconds)then return nil,"lock cost"end
    for _,id in ipairs(plan.victims)do
       if locked[id]then
-         if not owned[id]then return end
+         if not owned[id]then return nil,"external lock"end
          changes[#changes+1]={id=id,enabled=false}
       end
    end
