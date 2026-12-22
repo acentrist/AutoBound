@@ -1,10 +1,14 @@
 -- A visual trace of one controller request. The pointer never supplies input.
 do
 local current
-local stats={targets=0,missing=0,native=0,overlay=0,errors=0}
+local stats={targets=0,missing=0,native=0,sprite=0,overlay=0,errors=0}
 if W.pointer then W.pointerStats=stats end
 
 local function center(r)
+   -- The spin control includes the entire vertical lever. Aim at its knob.
+   if r.id=="spin"and not r.fy and r.h>2*r.w then
+      return r.fx or r.x+r.w*.5,r.y+r.w/3
+   end
    return r.fx or r.x+r.w*.5,r.fy or r.y+r.h*.5
 end
 local function unit(list,id)
@@ -106,12 +110,17 @@ end
 
 -- Reposition only the native cursor image in the window pass. A canvas,
 -- missing asset or unfamiliar draw signature leaves the original call intact.
-local function nativeXY(g,x,y)
-   if g.getCanvas and g.getCanvas()then return end
-   if g.inverseTransformPoint then return g.inverseTransformPoint(x,y)end
-   return x,y
+local function hotspot()
+   local c=ui.cursor or {}
+   return cursorHotspotX or c.hotspotX or 0,cursorHotspotY or c.hotspotY or 0
 end
-local function decorate(g,x,y,scale,t,native)
+local function nativeXY(g,x,y,angle,sx,sy,ox,oy)
+   if (g.getCanvas and g.getCanvas())or (angle or 0)~=0 then return end
+   if g.inverseTransformPoint then x,y=g.inverseTransformPoint(x,y)end
+   local hx,hy=hotspot()
+   return x+((ox or 0)-hx)*(sx or 1),y+((oy or 0)-hy)*(sy or sx or 1)
+end
+local function decorate(g,x,y,scale,t,native,image)
    g.origin()
    g.setScissor()
    g.translate(x,y)
@@ -124,6 +133,13 @@ local function decorate(g,x,y,scale,t,native)
       g.circle("line",0,0,2+7*q)
    end
    if not native then
+      -- Slotbound can omit its own draw, e.g. when the physical mouse
+      -- leaves the game. Use its loaded image and the same hotspot.
+      if image and g.draw then
+         local hx,hy=hotspot()
+         g.setColor(1,1,1,1)
+         if pcall(g.draw,image,-hx,-hy)then return "sprite"end
+      end
       -- A small outlined arrow remains legible on both dark and light cards.
       g.setColor(.12,.08,.14,1)
       g.polygon("fill",0,0,1,11,5,7.6,11,7)
@@ -131,6 +147,7 @@ local function decorate(g,x,y,scale,t,native)
       g.setColor(1,current.dragging and .65 or .88,.39,1)
       g.polygon("fill",1,1.9,1.8,8.8,4.3,6.6,8,6.1)
       g.polygon("fill",3.5,5,6.5,10.6,7.5,10,5,5)
+      return "overlay"
    end
 end
 function W.drawWithPointer(draw,...)
@@ -141,12 +158,14 @@ function W.drawWithPointer(draw,...)
    if not ok or not x then return draw(...)end
    local g=love.graphics
    local original,image=g.draw,cursorImage
-   local native=false
+   local native,drawn=false,false
    if original and image then
       g.draw=function(texture,...)
+         if not rawequal(texture,image)then return original(texture,...)end
+         drawn=true
          local a,b=...
-         if rawequal(texture,image)and type(a)=="number"and type(b)=="number"then
-            local mapped,px,py=pcall(nativeXY,g,x,y)
+         if type(a)=="number"and type(b)=="number"then
+            local mapped,px,py=pcall(nativeXY,g,x,y,select(3,...))
             if mapped and px and py then
                native=true
                return original(texture,px,py,select(3,...))
@@ -161,9 +180,9 @@ function W.drawWithPointer(draw,...)
    if native then stats.native=stats.native+1 end
    if not g.push or not g.pop or (native and (not current.click or t-current.click>=.22))then return end
    if not pcall(g.push,"all")then return end
-   local success=pcall(decorate,g,x,y,scale,t,native)
+   local success,mode=pcall(decorate,g,x,y,scale,t,native,not drawn and image)
    g.pop()
    if not success then stats.errors=stats.errors+1;current=nil
-   elseif not native then stats.overlay=stats.overlay+1 end
+   elseif mode then stats[mode]=stats[mode]+1 end
 end
 end

@@ -26,11 +26,11 @@ Move the pointer normally to see the game's tooltips and imprints. During this l
 
 ### Following the pointer
 
-During preparation, the pointer follows the controls AutoBound selects. It moves from the donor to the recipient for an absorption. A short gold ring marks activation. The effect uses the game's cursor image when the window draws it directly. On other render paths a small gold arrow marks the target and the original pointer can remain visible. No Windows cursor movement or simulated mouse input is involved.
+During preparation, the pointer follows the controls AutoBound selects. It moves from the donor to the recipient for an absorption. A short gold ring marks activation. AutoBound aligns the game's loaded cursor image with each target using its hotspot. If the game omits its cursor pass, AutoBound draws the same image over the finished frame. When that image is unavailable or drawn to an unfamiliar surface, a small gold arrow marks the target and the original pointer can remain visible. No Windows cursor movement or simulated mouse input is involved.
 
 Move your mouse to inspect an item or a character. The visual guide yields to you for two seconds after the last movement. Hover and tooltips continue to follow the physical mouse. The guide stays off in battle. Launch with `AutoBound.cmd -NoPointer` to disable it for a session.
 
-The [renderer](../lua/adapters/Watch/05_pointer.lua) maps the current control's focus point into the game viewport. It skips a missing or out-of-bounds point and leaves the controller timing alone. The `pointer` section in `mods/result.json` counts targets, unavailable points, native cursor frames, fallback frames and rendering errors. It stores no pointer positions.
+The [renderer](../lua/adapters/Watch/05_pointer.lua) maps the current control's focus point into the game viewport. It skips a missing or out-of-bounds point and leaves the controller timing alone. The `pointer` section in `mods/result.json` counts targets, unavailable points and rendering errors. Frame counts distinguish a redirected cursor draw (`native`), a separate draw of the same image (`sprite`) and the fallback arrow (`overlay`). It stores no pointer positions.
 
 ## How the session works
 
@@ -46,7 +46,7 @@ The [driver](../lua/adapters/Watch) runs after a normal game draw. It reads the 
 | Roster | Select a donor, lift it, overlap the recipient, drop it and use the imprint dialog. Place the retained fighters. | The preview must match both units, signature and slot capacity. The receipt must match the donor removal, level and every resulting mark. |
 | Battle | The native battle runs with the player's chosen speed. | The driver observes the admitted actors, HP, shield and wave result. It sends no battle controls and never sets or restores speed. |
 
-Each operation requires a receipt before the next one. An unexpected screen, changed hand or unverified payment stops play. The driver does not repeat a purchase on timeout. Stopping while holding a unit returns it to its original position and clears the hold.
+Each operation requires a receipt before the next one. If a single absorption grants several awakenings, the driver waits for each available hand, even when the field briefly reappears between them. An unexpected screen, changed hand or unverified payment stops play. The driver does not repeat a purchase on timeout. Stopping while holding a unit returns it to its original position and clears the hold.
 
 The strategy uses internal observations, including the circular reel strips, with the [current decision rules](Menus.md). It does not depend on OCR. It excludes the callback-based practice and simulation modules. The dedicated process reads the existing profile at startup, isolates subsequent filesystem activity and suppresses persistent saves, checkpoints, achievements and score reporting. This is an unranked test session. There is no continuation save.
 

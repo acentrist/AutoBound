@@ -20,6 +20,7 @@ The first long test target is W151. It covers two Gatekeepers, the W150 host dec
 * Previous Nudge requests lacked a receipt at W8 and W17. Capture the board and counters before delivery, after delivery and at timeout. Never repeat a shift on an unknown result.
 * In the W23 run the only remaining fighter disappeared from the selectable list during placement at W24. A regression fixture now verifies that the same held fighter can complete the drop. A changed screen or replaced actor still cancels the action.
 * Another start stopped at W6 after the spin charge and a checked board with inconsistent counters. Wait for the counter changes and log intermediate states. Reject duplicate charges or excess increments.
+* A fresh start won W1–26 at 7 HP and stopped in W27 when an awakening appeared during placement. An archer had reached level 67 in one transfer. Check for another available awakening before issuing a field action. A fixture covers the gap between hands and a missing second offer.
 * Compare real time spent in preparation and combat at the same milestone. Keep manual speed changes and unobserved victory packets visible in the report.
 
 ## Work in order

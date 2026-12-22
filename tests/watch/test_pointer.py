@@ -58,16 +58,16 @@ class Pointer(unittest.TestCase):
 
     def test_ultrawide_spin_target_click_and_resize(self):
         self.lua.execute("""
-        local spin={x=156,y=119,w=42,h=98}
+        local spin={id="spin",x=156,y=119,w=42,h=98}
         local p=request("action")
         W.pointAt(p,spin)
         render(0);at(320,180)
-        render(.07);at(248.5,174)
-        render(.15);at(177,168);assert(arrow)
+        render(.07);at(248.5,156.5)
+        render(.15);at(177,133);assert(arrow)
         W.pointAt(p,spin,"activate")
-        render(.19);at(177,168);assert(radius>2)
+        render(.19);at(177,133);assert(radius>2)
         width,height,zoom,ox,oy=1280,1024,2,0,152
-        render(.23);at(177,168)
+        render(.23);at(177,133)
         render(.62);assert(not arrow and W.pointerStats.errors==0)
         """)
 
@@ -83,6 +83,33 @@ class Pointer(unittest.TestCase):
         local original=g.draw
         local ok,why=pcall(W.drawWithPointer,function()error("scene error")end)
         assert(not ok and why:find("scene error")and g.draw==original)
+        """)
+
+    def test_uses_loaded_image_when_slotbound_omits_the_cursor_pass(self):
+        self.lua.execute("""
+        cursorImage={}
+        ui.cursor={hotspotX=4,hotspotY=0}
+        draw=function()g.draw("scene")end
+        local p=request("target")
+        W.pointAt(p,{fx=206,fy=219})
+        render(.2);at(206,219)
+        assert(native[1]==-4 and native[2]==0 and not arrow and W.pointerStats.sprite==1)
+        W.inspectUntil=1;render(.3);assert(not native and not arrow)
+        W.inspectUntil=nil
+        g.draw=function(t)if t==cursorImage then error("Image released")end end
+        render(.4);assert(arrow and W.pointerStats.overlay==1)
+        """)
+
+    def test_native_hotspot_accounts_for_scale_and_existing_origin(self):
+        self.lua.execute("""
+        cursorImage={};cursorHotspotX=4;cursorHotspotY=1
+        W.pointAt(request("target"),{fx=235,fy=219})
+        render(.2)
+        assert(native[1]==1362 and native[2]==854 and not arrow)
+        draw=function()g.draw(cursorImage,0,0,0,2,2,4,1)end
+        render(.3)
+        assert(native[1]==1370 and native[2]==856 and native[6]==4 and native[7]==1)
+        assert(W.pointerStats.sprite==0 and W.pointerStats.native==2)
         """)
 
     def test_roster_lift_and_drop_follow_unit_focus(self):
