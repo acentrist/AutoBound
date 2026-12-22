@@ -37,7 +37,11 @@ love.run=function(...)
    local loop=original(...)
    W.protectInput()
    local draw=assert(love.draw)
-   W.status("loading the native title",true)
+   -- Quit through the initialized event loop if recording was unavailable
+   -- before the first draw. No title control may be sent in this case.
+   if W.bootError then W.failed(W.bootError);return loop end
+   local ready,why=pcall(W.status,"loading the native title",true)
+   if not ready then W.failed(why);return loop end
    love.draw=function(...)
       if W.pointer then W.drawWithPointer(draw,...)else draw(...)end
       if not W.done then

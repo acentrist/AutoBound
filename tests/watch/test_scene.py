@@ -208,6 +208,72 @@ class Scene(unittest.TestCase):
         self.assertNotIn("menu_nudge", report["transactions"])
         self.assertEqual(report["waves"], 0)
 
+    def test_failed_boot_recording_stops_before_any_input(self):
+        program, _, _ = assemble.compose(2)
+        fixture = Path(__file__).with_name("scene.lua").read_text(encoding="utf8")
+        for name in ("watch.jsonl", "progress.txt"):
+            with self.subTest(name):
+                root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+                (root / name).mkdir()
+                with Lua(DLL) as vm:
+                    vm.execute("package.loaded.lovely={mod_dir=" + lua_value(root.as_posix()) + "}")
+                    vm.execute(fixture)
+                    vm.execute('Controller.clickAt=function()error("Unexpected title action")end')
+                    vm.execute(program)
+                    vm.execute('testFrames();assert(quit and phase=="menu"and not battlefield)')
+                self.assertFalse((root / "result.json").exists())
+                self.assertIn(name, load(root / "interrupted.json")["detail"])
+
+    def test_recording_failures_stop_without_resending_game_input(self):
+        program, options, _ = assemble.compose(2)
+        fixture = Path(__file__).with_name("scene.lua").read_text(encoding="utf8")
+        for failure in ("delivery", "flush", "result", "all"):
+            with self.subTest(failure):
+                root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+                with Lua(DLL) as vm:
+                    vm.execute("package.loaded.lovely={mod_dir=" + lua_value(root.as_posix()) + "}")
+                    vm.execute(fixture)
+                    vm.execute("initialSpeed=3;failure=" + lua_value(failure))
+                    vm.execute("""
+                    local open=io.open
+                    io.open=function(path,mode)
+                       if (failure=="result"and path:match("/result.tmp$"))or
+                          (failure=="all"and spinCount==2 and mode=="wb")then return nil,"disk full"end
+                       local f,why=open(path,mode)
+                       if not f or not path:match("/watch.jsonl$") then return f,why end
+                       return {
+                          write=function(_,s,...)
+                             if spinCount==2 and (failure=="delivery"or failure=="all")then
+                                return nil,"disk full"
+                             end
+                             return f:write(s,...)
+                          end,
+                          flush=function()
+                             if spinCount==2 and failure=="flush"then return nil,"disk full"end
+                             return f:flush()
+                          end,
+                          close=function()return f:close()end
+                       }
+                    end
+                    """)
+                    vm.execute(program)
+                    vm.execute("testFrames();assert(quit and spinCount==2)")
+                self.assertFalse((root / "result.json").exists())
+                message = root / "interrupted.json"
+                if failure == "all":
+                    self.assertFalse(message.exists())
+                else:
+                    self.assertIn("disk full", load(message)["detail"])
+                events = list(read_lines(root / "watch.jsonl"))
+                report = receipts.verify(events, None, options, progress=True)
+                self.assertEqual(report["reason"], "unsealed")
+                wave = 2 if failure == "result" else 1
+                self.assertEqual(report["checkpoint"]["after"], wave)
+                self.assertTrue((root / f"checkpoint-{wave}.json").is_file())
+                if failure != "result":
+                    self.assertEqual(report["pending"], "spin")
+                    self.assertEqual(report["next_step"], "receipt" if failure == "flush" else "activate")
+
     def test_focus_hover_and_accidental_clicks_leave_the_same_journal(self):
         self.session(False)
         baseline = self.events[1:-1]

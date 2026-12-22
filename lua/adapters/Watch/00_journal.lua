@@ -41,14 +41,48 @@ local function encode(x,seen)
    return "{"..table.concat(out,",").."}"
 end
 function W.json(x)return encode(x,{})end
+-- Keep the writer open for the whole session. On Windows a reader
+-- denying write sharing must never slip between two journal entries.
+do
+local streams={}
+local fault
+local function append(name,text)
+   local f=streams[name]
+   if not f then
+      f=assert(io.open(W.root..name,"ab"))
+      streams[name]=f
+   end
+   assert(f:write(text,"\n"))
+   assert(f:flush())
+end
 function W.file(name,data,mode)
+   if not mode and (name=="watch.jsonl"or name=="progress.txt")then
+      assert(not fault,"Recording stopped for "..tostring(fault))
+      local ok,err=pcall(append,name,data)
+      if not ok then
+         fault=name
+         error("Cannot record "..name.." / "..tostring(err))
+      end
+      return
+   end
    local f=assert(io.open(W.root..name,mode or "ab"))
-   assert(f:write(data,"\n"));assert(f:close())
+   local written,why=f:write(data,"\n")
+   local closed,err=f:close()
+   assert(written,why);assert(closed,err)
+end
+function W.closeStreams()
+   for name,f in pairs(streams)do
+      local ok,closed=pcall(f.close,f)
+      if not ok or not closed then fault=fault or name end
+      streams[name]=nil
+   end
+   assert(not fault,"Recording stopped for "..tostring(fault))
+end
 end
 function W.record(kind,data)
-   W.serial=W.serial+1
-   W.file("watch.jsonl",W.json({n=W.serial,t=W.time(),frame=W.frame,wave=W.wave,
+   W.file("watch.jsonl",W.json({n=W.serial+1,t=W.time(),frame=W.frame,wave=W.wave,
                                 kind=kind,hp=W.hp,data=data or {}}))
+   W.serial=W.serial+1
 end
 function W.status(task,force)
    local now=W.time()
@@ -104,25 +138,45 @@ function W.progress(p,r)
    end
    if line then W.status(line,true)end
 end
-function W.finish(reason,message)
-   if W.done then return end
-   W.done=true
+local function finish(reason,message)
    if W.release then W.release()end
    local result={reason=reason,detail=message,closed=W.closed,accepted=W.accepted,
                  pending=W.pending and W.pending.name,muted=W.muted,isolated=W.isolated or false,
                  pointer=W.pointerStats}
    W.record("end",result)
    W.status(reason..(message and " - "..message or ""),true)
+   W.closeStreams()
    W.file("result.tmp",W.json(result),"wb")
    assert(os.rename(W.root.."result.tmp",W.root.."result.json"))
+end
+local function explain(err)
+   local msg=tostring(err):gsub("\\","/"):gsub("[A-Za-z]:/[^\n]-/([^/\n]+%.lua:)","%1")
+   return (msg:match("^[^\n]+")or "Unknown error"):sub(1,280)
+end
+function W.finish(reason,message)
+   if W.done then return end
+   W.done=true
+   local ok,err=pcall(finish,reason,message)
+   if not ok then
+      -- Never resend the pending action or certify a damaged journal.
+      -- Quit even if the disk cannot accept a diagnostic file.
+      pcall(W.closeStreams)
+      pcall(function()
+         W.file("interrupted.json",W.json({reason=reason,wave=W.wave,pending=W.pending and W.pending.name,
+                detail=explain(message or err),closing=explain(err)}),"wb")
+      end)
+   end
    love.event.quit()
 end
 function W.failed(err)
-   local msg=tostring(err):gsub("\\","/"):gsub("[A-Za-z]:/[^\n]-/([^/\n]+%.lua:)","%1")
    if W.blocked then pcall(W.blocked)end
-   W.finish("blocked",(msg:match("^[^\n]+")or "Unknown error"):sub(1,280))
+   W.finish("blocked",explain(err))
 end
 function W.traceState(label,info)
    if W.trace then W.file("trace.jsonl",W.json({frame=W.frame,wave=W.wave,label=label,info=info}))end
 end
-W.record("boot",{build=W.build,waves=W.waves,inspect=W.inspect,trace=W.trace,pointer=W.pointer,bulk=W.bulk,resume=W.resume})
+do
+local ok,err=pcall(W.record,"boot",{build=W.build,waves=W.waves,inspect=W.inspect,trace=W.trace,
+                                     pointer=W.pointer,bulk=W.bulk,resume=W.resume})
+if not ok then W.bootError=err end
+end

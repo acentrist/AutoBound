@@ -135,7 +135,13 @@ try {
             }
         }
         if (Test-Path -LiteralPath $result -PathType Leaf) { break }
-        if ($launched -and $launched.HasExited) { throw 'Game closed before the session finished.' }
+        if ($launched -and $launched.HasExited) {
+            $interruption = Join-Path $mods 'interrupted.json'
+            if (Test-Path -LiteralPath $interruption -PathType Leaf) {
+                throw "The session could not finish recording. Check $interruption"
+            }
+            throw 'Game closed before the session finished.'
+        }
         if ((Get-Date) -gt $since.AddSeconds(90) -and !(Test-Path -LiteralPath $progress)) {
             throw 'Timed out before the title loaded. Check the Lovely log under the run folder.'
         }

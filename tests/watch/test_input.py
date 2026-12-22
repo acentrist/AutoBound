@@ -1,5 +1,7 @@
 """Drive the screen adapter in LuaJIT. Recheck context and delivery before validating any receipt."""
 import os
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -59,6 +61,50 @@ class Input(unittest.TestCase):
 
     def journal(self):
         return list(read_lines(self.path / "watch.jsonl")), load(self.path / "result.json"), self.options
+
+    def test_live_readers_do_not_require_reopening_streams(self):
+        self.vm.execute("""
+        W.status("live",true)
+        local open=io.open
+        io.open=function(path,...)
+           if path==W.root.."watch.jsonl"or path==W.root.."progress.txt"then
+              return nil,"reader denied a new writer"
+           end
+           return open(path,...)
+        end
+        W.record("state",{ready=true})
+        W.status("ready",true)
+        """)
+        events = list(read_lines(self.path / "watch.jsonl"))
+        self.assertEqual(events[-1]["data"], {"ready": True})
+        self.assertIn(" | ready | ", (self.path / "progress.txt").read_text().splitlines()[-1])
+        self.vm.execute('W.finish("operator");assert(done)')
+        self.assertEqual(receipts.verify(*self.journal())["reason"], "operator")
+
+    @unittest.skipUnless(os.name == "nt" and shutil.which("pwsh"), "Windows sharing semantics")
+    def test_windows_exclusive_reader_cannot_block_the_active_writer(self):
+        self.vm.execute('W.status("ready",true)')
+        script = """
+        $ErrorActionPreference = 'Stop'
+        foreach ($name in 'watch.jsonl', 'progress.txt') {
+            $path = Join-Path (Get-Location) $name
+            try {
+                [IO.File]::OpenText($path).Dispose()
+                throw 'The active writer was not held'
+            } catch [IO.IOException] {
+                if (($_.Exception.HResult -band 65535) -ne 32) { throw }
+            }
+            $reader = [IO.File]::Open($path, 'Open', 'Read', 'ReadWrite')
+            try { if ($reader.Length -le 0) { throw 'Empty live file' } }
+            finally { $reader.Dispose() }
+        }
+        """
+        subprocess.run(["pwsh", "-NoProfile", "-NonInteractive", "-Command", script], cwd=self.path,
+                       creationflags=subprocess.CREATE_NO_WINDOW, timeout=20, check=True)
+        self.vm.execute('W.record("state",{ready=true});W.status("live",true);W.finish("operator")')
+        self.assertEqual(receipts.verify(*self.journal())["reason"], "operator")
+        for name in ("watch.jsonl", "progress.txt"):
+            (self.path / name).rename(self.path / (name + ".closed"))
 
     def test_open_then_delayed_purchase(self):
         self.vm.execute("""
