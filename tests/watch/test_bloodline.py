@@ -13,7 +13,7 @@ DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 class Bloodline(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.policy = compose()[0].split("-- Watch/00_journal.lua")[0] + "E=Expedition"
+        cls.policy = compose()[0].split("-- Watch/00_context.lua")[0] + "E=Expedition"
 
     def setUp(self):
         self.vm = self.enterContext(LuaState(DLL))

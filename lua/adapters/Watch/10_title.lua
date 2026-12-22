@@ -26,7 +26,7 @@ local function screen()
       return "endless","mode"..assert(entry(e,"endless"),"Endless unavailable")
    end
    if shown(m.confirm)then
-      assert(m.confirm.kind=="newRun","Unknown title confirmation")
+      assert(not W.resume and m.confirm.kind=="newRun","Unexpected new run confirmation")
       return "confirm","yes"
    end
    local s=m.stageSelect
@@ -38,7 +38,7 @@ local function screen()
          if W.resume then
             W.resumeShown=W.resumeShown or W.time()
             if W.time()<W.resumeShown+.6 then return "difficulty"end
-            assert(m.isEndlessWindow()and m.getRunSave(1)==W.privateSlot,"Wrong Endless save")
+            W.validateResume(m)
             return "difficulty","save"
          end
          return "difficulty","diff2"

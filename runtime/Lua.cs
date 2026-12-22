@@ -1,11 +1,10 @@
-// Encode JSON values as Lua literals. Never evaluate code from a save or a journal.
+// Encode JSON values as Lua literals.
 using System;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 using J = System.Text.Json.JsonElement;
 using static AutoBound.Data;
 
@@ -24,17 +23,7 @@ namespace AutoBound
             return text.Append('"').ToString();
         }
 
-        static string Key(string key, bool slot)
-        {
-            if (!slot || !key.StartsWith("#", StringComparison.Ordinal)) return Quote(key);
-            if (key.StartsWith("##", StringComparison.Ordinal)) return Quote(key.Substring(1));
-            string index = key.Substring(1);
-            Check(Regex.IsMatch(index, @"\A(?:0|-?[1-9][0-9]{0,15})\z") &&
-                  Math.Abs(long.Parse(index, CultureInfo.InvariantCulture)) < (1L << 53), "Invalid private slot index");
-            return index;
-        }
-
-        internal static string Literal(J x, bool slot = false)
+        internal static string Literal(J x)
         {
             switch (x.ValueKind)
             {
@@ -46,11 +35,11 @@ namespace AutoBound
                 case JsonValueKind.False: return x.GetRawText();
                 case JsonValueKind.Object:
                     var fields = x.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal)
-                        .Select(p => "[" + Key(p.Name, slot) + "]=" + Literal(p.Value, slot));
+                        .Select(p => "[" + Quote(p.Name) + "]=" + Literal(p.Value));
                     return "{" + string.Join(",", fields) + "}";
-                case JsonValueKind.Array when !slot:
+                case JsonValueKind.Array:
                     return "{" + string.Join(",", x.EnumerateArray().Select(v => Literal(v))) + "}";
-                case JsonValueKind.Null when !slot: return "nil";
+                case JsonValueKind.Null: return "nil";
                 default: throw new FormatException("Invalid Lua input");
             }
         }

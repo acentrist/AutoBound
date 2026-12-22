@@ -1,62 +1,6 @@
 {
   "app": 4459590,
   "attach": "Roster/10_transfer.lua",
-  "audit": {
-    "contract": 200,
-    "cores": {
-      "BanStamp": "04",
-      "BlackNote": "19",
-      "BloodlineSeal": "15",
-      "EchoLantern": "18",
-      "FourLeafClover": "30",
-      "GoldTooth": "31",
-      "GoldenLever": "23",
-      "HammerOfFate": "26",
-      "JesterCandle": "39",
-      "JokerSeed": "13",
-      "MercContract": "10",
-      "MultiEchoMirror": "08",
-      "NutrientLeaf": "11",
-      "OldCrown": "12",
-      "ResonantAnvil": "20",
-      "ResonoscopeChain": "33",
-      "ReverseAxis": "36",
-      "RewindClock": "16",
-      "SporeShroom": "45",
-      "Wildcard": "22",
-      "WitchTorch": "27",
-      "X2": "07"
-    },
-    "firstStop": 6,
-    "manual": [
-      "12",
-      "04",
-      "07",
-      "26"
-    ],
-    "slots": 8,
-    "stand": [
-      "17",
-      "15",
-      "14",
-      "08",
-      "09",
-      "02",
-      "01"
-    ],
-    "stripLength": 64,
-    "surcharge": 200,
-    "targets": [
-      "26",
-      "15",
-      "07",
-      "04",
-      "12",
-      "22",
-      "19",
-      "27"
-    ]
-  },
   "build": "27477013",
   "controls": 2,
   "dataHeader": "SBDAT008",
@@ -68,28 +12,69 @@
     "right": 394,
     "top": 174
   },
-  "destinations": {
-    "confirm": [
-      "endless",
-      "stage"
-    ],
-    "difficulty": [
-      "nudge"
-    ],
-    "endless": [
-      "confirm",
-      "stage"
-    ],
-    "nudge": [
-      "field"
-    ],
-    "stage": [
-      "difficulty"
-    ],
-    "title": [
-      "confirm",
-      "endless"
-    ]
+  "finalClasses": {
+    "CrownRevenant": "D07",
+    "Illusionist": "J01",
+    "MiniArcherMan03": "A01",
+    "MiniHorseMan03": "H01",
+    "MiniSpearMan03": "S01",
+    "MiniSwordMan03": "W01",
+    "Ringmaster": "J02",
+    "SpearRevenant": "S08",
+    "검황": "D01",
+    "게이즈": "W07",
+    "광폭 기병": "H04",
+    "글래디에이터": "S06",
+    "대사제": "M02",
+    "대주술사": "M01",
+    "데드아이": "A04",
+    "도미니온": "D09",
+    "랜스마스터": "S10",
+    "레이븐": "A07",
+    "리치로드": "M10",
+    "마그누스": "W08",
+    "명사수": "A02",
+    "무법 기병": "H02",
+    "무법자": "S02",
+    "미라지": "A08",
+    "바그": "W04",
+    "바바리안": "S04",
+    "발키리": "S09",
+    "빙결여제": "D06",
+    "샐러맨더": "M06",
+    "성배기사": "W10",
+    "세라프": "A09",
+    "소울리퍼": "D08",
+    "숲의 심장": "H09",
+    "스파르타": "S05",
+    "심판관": "D05",
+    "아크메이지": "M07",
+    "아포칼립스": "H07",
+    "엔트로드": "D03",
+    "엘프 현자": "M03",
+    "엘프기사": "W03",
+    "예언자": "M09",
+    "운디네": "M05",
+    "워록": "M08",
+    "원시법사": "M04",
+    "윙드 후사르": "H06",
+    "이클립스": "A10",
+    "장군": "D02",
+    "처형자": "S07",
+    "초승달 여왕": "H08",
+    "캐노니어": "A05",
+    "켄타로우스": "H05",
+    "크로노워커": "H10",
+    "템플러": "W05",
+    "파멸의 천사": "D10",
+    "팬텀": "W09",
+    "폭파대장": "A06",
+    "프랑켄슈타인": "D04",
+    "플레어": "W06",
+    "하이 엘프": "A03",
+    "하이 엘프 기병": "H03",
+    "하이 엘프 보병": "S03",
+    "해적왕": "W02"
   },
   "game": {
     "Slotbound.dat": "b48361dd282c9fc63014f66c35ffdcc8da08a99075e417a1d90021bc32674647",
@@ -449,10 +434,6 @@
       "screen": "field",
       "via": "roster"
     },
-    "absorb_lock": {
-      "screen": "field",
-      "via": "lock"
-    },
     "absorb_mode": {
       "command": "absorb",
       "screen": "field",
@@ -632,7 +613,7 @@
       "via": "action"
     }
   },
-  "schema": 1,
+  "schema": 2,
   "sources": [
     {
       "name": "Expedition/20_policy.lua",
@@ -740,24 +721,19 @@
       "sha256": "7606d04c70d00b1aa6e17250d43dd3f555286bc18ac10ab958b9fb61f876e915"
     },
     {
-      "name": "Watch/00_journal.lua",
-      "path": "lua/adapters/Watch/00_journal.lua",
-      "sha256": "34c13b9536a6ca773f64c05129e494b5988165bf918f73e223c8528b1167149d"
+      "name": "Watch/00_context.lua",
+      "path": "lua/adapters/Watch/00_context.lua",
+      "sha256": "10e9e283b8e5feeec1e544121670c783bbf4ea82abce0b331efa0ced458c4cf2"
     },
     {
-      "name": "Watch/01_guard.lua",
-      "path": "lua/adapters/Watch/01_guard.lua",
-      "sha256": "2d34c7f88f3b0c50c30fcad580a6f8bcc7dd63ada12c7528c6c2fc087721fab4"
+      "name": "Watch/01_session.lua",
+      "path": "lua/adapters/Watch/01_session.lua",
+      "sha256": "b0a5c6b7ee92d37dc80134850d3182b9086c4dd6afbea0235d0a90f6115bf7bd"
     },
     {
       "name": "Watch/02_events.lua",
       "path": "lua/adapters/Watch/02_events.lua",
-      "sha256": "a015b9eafa7670938cd9d2f5d6544a4784350b95b77dc6c1377621e2565c3726"
-    },
-    {
-      "name": "Watch/03_layout.lua",
-      "path": "lua/adapters/Watch/03_layout.lua",
-      "sha256": "33b3b868689f30eeb1f85a2f7df00568fda11025e619c22fff37e1ef62775f72"
+      "sha256": "179b79fecaf3d3f2d29bbd3d0e08ab49bbb64bbc23c431ff6ccaf90f512e536d"
     },
     {
       "name": "Watch/04_input.lua",
@@ -767,27 +743,22 @@
     {
       "name": "Watch/05_pointer.lua",
       "path": "lua/adapters/Watch/05_pointer.lua",
-      "sha256": "dfa9f32714ff7138c3605c1dbf933a8a0bb958f3ce8a0f9507f6c4e7968880b5"
+      "sha256": "51be0c73930f73d07062794cded39b51c2929f7e54e6cbca684639ef911b246c"
     },
     {
-      "name": "Watch/06_checkpoint.lua",
-      "path": "lua/adapters/Watch/06_checkpoint.lua",
-      "sha256": "2cca7d141a3309bde1b52f76e60d2025321d2b1cbdd41f3e24c33ef161eb6d7a"
-    },
-    {
-      "name": "Watch/07_continuation.lua",
-      "path": "lua/adapters/Watch/07_continuation.lua",
-      "sha256": "5f5c800cfbd5cc37608922eb9d2322eb93009f7d68fd602d0dd5a62a10fd4994"
+      "name": "Watch/07_resume.lua",
+      "path": "lua/adapters/Watch/07_resume.lua",
+      "sha256": "6683cf757597ec5456853e3f53f9a07bbecc568db49674cc0c334851db5d16ee"
     },
     {
       "name": "Watch/10_title.lua",
       "path": "lua/adapters/Watch/10_title.lua",
-      "sha256": "54eae05c8a3815f4a0703a242fe04c2bd2ebac3d4657cb57edd40992caebbc9e"
+      "sha256": "d6e7a9a4f1a74b086ff4cdb69056e99f9fcd41811bf61733011235c6d3e64f25"
     },
     {
       "name": "Watch/20_field.lua",
       "path": "lua/adapters/Watch/20_field.lua",
-      "sha256": "79705f92e8fe902bb0bd73340f3b52ad2bd2efc2c0430e2bd328c20803826a42"
+      "sha256": "7eda7ef521b33d411132017ee7237c5aa4fc4f7ad445f9962176d7facdc9ac2e"
     },
     {
       "name": "Watch/30_menus.lua",
@@ -812,7 +783,7 @@
     {
       "name": "Watch/45_protection.lua",
       "path": "lua/adapters/Watch/45_protection.lua",
-      "sha256": "99cc2cd2d5bb5142c69327941b7adb638273e69ac25bebbb93d9fecd83bb8c77"
+      "sha256": "36ead4f455eef1eada736fa0ead429d530ebfd0177e7f7769aedb8477c25750f"
     },
     {
       "name": "Watch/46_classes.lua",
@@ -822,7 +793,7 @@
     {
       "name": "Watch/47_drag.lua",
       "path": "lua/adapters/Watch/47_drag.lua",
-      "sha256": "c30c2a1c82cf51e9ff28ffe5a8428f799d41e2ebfcca24745c641256a1e1093e"
+      "sha256": "82e2e13611be96336a3ec5219dccfaa9bb4abd326285aaac1f45eaf8bd2f66fe"
     },
     {
       "name": "Watch/48_separate.lua",
@@ -832,43 +803,17 @@
     {
       "name": "Watch/50_roster.lua",
       "path": "lua/adapters/Watch/50_roster.lua",
-      "sha256": "609457adadde8e1c1269c89c3bc47a89b03a57aac15c928b6b2b6b4aae414ae0"
+      "sha256": "bd0d1e928cef34170d776d1cb96d2780363c5696a13d82bbdba1c50aa2ff4c0d"
     },
     {
       "name": "Watch/60_turn.lua",
       "path": "lua/adapters/Watch/60_turn.lua",
-      "sha256": "9d45b663000138dc8ee39a468b4beebdd2080d993290c932a7fddb99306d2526"
+      "sha256": "83bdaf9dbabeb9a67b503a95602b2fed27e03c2cd3e005a452359a6c5531008e"
     },
     {
       "name": "Watch/90_loop.lua",
       "path": "lua/adapters/Watch/90_loop.lua",
-      "sha256": "c893321825e152f269e7634c4ebf7a76c1fb48ed0c1f1ecd2fff7214abf27faa"
+      "sha256": "a48b8e50b2c092641fe0f4c7b08bb7e8910e0eeba8192b88555e2617c549271e"
     }
-  ],
-  "targets": {
-    "absorb_drag": "roster",
-    "absorb_lock": "panel_lock",
-    "absorb_mode": "absorb",
-    "battle": "ready",
-    "core_confirm": "core_right",
-    "core_defer": "core_back",
-    "core_discard": "core_right",
-    "core_park": "core_back",
-    "core_reroll": "core_right",
-    "core_resume": "corescroll",
-    "menu_confirm": "yes",
-    "menu_difficulty": "diff2",
-    "menu_endless": "mode2",
-    "menu_nudge": "machine1",
-    "menu_resume": "save",
-    "menu_stage": "stage1",
-    "menu_title": "menu1",
-    "place": "roster",
-    "shop_close": "section_battlefield",
-    "shop_open": "section_shop",
-    "shop_reroll": "shop_reroll1",
-    "spin": "spin",
-    "stone_open": "section_stone",
-    "stone_spin": "spin"
-  }
+  ]
 }

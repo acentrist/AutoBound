@@ -8,8 +8,9 @@ from collections import Counter
 from pathlib import Path
 
 from autobound.core.luajit import LIBRARY, LuaState, lua_value
-from autobound.watch import assemble, lineup
+from autobound.watch import lineup
 from autobound.workspace import OUTPUT
+from tests.watch import replay
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 SAMPLE = OUTPUT / "stage1-27477013/experiments/practice-27477013-abf136dc33c5/raw/mods/practice.jsonl.gz"
@@ -18,7 +19,7 @@ SAMPLE = OUTPUT / "stage1-27477013/experiments/practice-27477013-abf136dc33c5/ra
 @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
 class Reconstruction(unittest.TestCase):
     def test_actual_profile_inputs(self):
-        program, _, _ = assemble.compose()
+        program, _, _ = replay.compose()
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         folder = Path(__file__).parent
         self.assertTrue(program.endswith("return true\n"))

@@ -22,7 +22,7 @@ namespace AutoBound
             byte[] data = File.ReadAllBytes(path + ".json");
             Check(Hash(data) == File.ReadAllText(path + ".sha256").Trim(), "Player input digest mismatch");
             inputs = Parse(data);
-            Check(inputs.Int("schema") == 1 && inputs.Text("mod") == "AutoBound", "Unknown player inputs");
+            Check(inputs.Int("schema") == 2 && inputs.Text("mod") == "AutoBound", "Unknown player inputs");
             book = Parse(Asset(inputs.At("roster")));
             Check(book.Text("build") == Build, "Wrong roster build");
         }
@@ -42,7 +42,7 @@ namespace AutoBound
             return !Path.IsPathRooted(relative) && relative != ".." && !relative.StartsWith(".." + Path.DirectorySeparatorChar);
         }
 
-        public void Assemble(string game, string run, int waves, bool trace, bool inspect, bool pointer, string resume)
+        public void Assemble(string game, string run, int waves, bool pointer, bool resume, string pipe)
         {
             game = Path.GetFullPath(game);
             run = Path.GetFullPath(run);
@@ -52,18 +52,13 @@ namespace AutoBound
             InstalledBuild = build;
             var settings = new Dictionary<string, object>
             {
-                ["waves"] = waves, ["inspect"] = inspect, ["trace"] = trace || inspect, ["build"] = build,
-                ["pointer"] = pointer && !inspect, ["controls"] = inputs.Int("controls"), ["absorption"] = "individual"
+                ["waves"] = waves, ["build"] = build, ["pointer"] = pointer, ["resume"] = resume,
+                ["controls"] = inputs.Int("controls"), ["absorption"] = "individual"
             };
-            J saved = default;
-            if (!string.IsNullOrEmpty(resume))
+            if (!string.IsNullOrEmpty(pipe))
             {
-                Check(!inspect, "Cannot inspect and resume together");
-                string source = resume == "latest" ? Checkpoint.Latest(Path.Combine(root, "runs")) : resume;
-                var earlier = Journal.Read(source, inputs, book, true);
-                saved = earlier.Continue(waves, build, filesOnDisk);
-                settings["resume"] = earlier.Reference;
-                Console.WriteLine($"Continuing after W{earlier.Reference.Int("after")} from {source}");
+                Check(Guid.TryParseExact(pipe, "N", out _), "Invalid progress pipe");
+                settings["pipe"] = pipe;
             }
 
             var lines = new List<string>
@@ -71,13 +66,9 @@ namespace AutoBound
                 "local Expedition={}", "Expedition.deployment=" + Lua.Literal(inputs.At("deployment")),
                 "local Watch=" + Lua.Literal(JsonSerializer.SerializeToElement(settings)),
                 "Watch.profile=" + Lua.Literal(inputs.At("profile")), "Watch.routes=" + Lua.Literal(inputs.At("routes")),
-                "Watch.labels=" + Lua.Literal(inputs.At("labels"))
+                "Watch.labels=" + Lua.Literal(inputs.At("labels")),
+                "Watch.finalClasses=" + Lua.Literal(inputs.At("finalClasses"))
             };
-            if (!saved.Missing())
-            {
-                lines.Add("Watch.privateSlot=" + Lua.Literal(saved.At("slot"), true));
-                lines.Add("Watch.expectedField=" + Lua.Literal(saved.At("state")));
-            }
             var files = new Dictionary<string, string>();
             foreach (var entry in inputs.At("sources").EnumerateArray())
             {
@@ -92,14 +83,18 @@ namespace AutoBound
             byte[] patch = Asset(inputs.At("patch"));
             Lua.Compile(Path.Combine(game, "lua51.dll"), inputs.At("game").Text("lua51.dll"), program);
 
-            var manifest = new { schema = 1, mode = "watch", game = filesOnDisk, catalog = Build, options = settings, files,
-                                 program = Hash(program), patch = Hash(patch) };
             string stage = Path.Combine(Path.GetDirectoryName(run), ".assembling-" + Guid.NewGuid().ToString("N"));
             string target = Path.Combine(stage, "mods", inputs.Text("mod"));
             Directory.CreateDirectory(target);
             Create(Path.Combine(target, "watch.lua"), program);
             Create(Path.Combine(target, "lovely.toml"), patch);
-            Create(Path.Combine(stage, "manifest.json"), Utf8.GetBytes(JsonSerializer.Serialize(manifest, Pretty) + "\n"));
+            // Only an explicit offline assembly needs a manifest.
+            if (string.IsNullOrEmpty(pipe))
+            {
+                var manifest = new { schema = 1, mode = "watch", game = filesOnDisk, catalog = Build, options = settings, files,
+                                     program = Hash(program), patch = Hash(patch) };
+                Create(Path.Combine(stage, "manifest.json"), Utf8.GetBytes(JsonSerializer.Serialize(manifest, Pretty) + "\n"));
+            }
             // Windows may briefly hold a freshly written directory open for indexing.
             for (int attempt = 0; ; attempt++)
             {
@@ -110,12 +105,6 @@ namespace AutoBound
                     System.Threading.Thread.Sleep(40 << attempt);
                 }
             }
-        }
-
-        public string Report(string run, bool progress)
-        {
-            var journal = Journal.Read(Path.GetFullPath(run), inputs, book, progress);
-            return journal.Report(progress);
         }
     }
 }

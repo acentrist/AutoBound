@@ -8,8 +8,9 @@ from pathlib import Path
 from autobound.core.records import load, read_lines
 from autobound.core.luajit import LIBRARY, LuaState, lua_value
 from autobound.policy.menus import sources
-from autobound.watch import assemble, receipts
+from autobound.watch import receipts
 from autobound.watch.performance import Performance
+from tests.watch import replay
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 
@@ -18,7 +19,7 @@ DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 class Workflows(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        program, cls.options, _ = assemble.compose()
+        program, cls.options, _ = replay.compose()
         cls.chunk = program.removesuffix("return true\n") + "TestWatch=Watch;TestExpedition=Expedition"
 
     def play(self, name, variation=False, error=None):
@@ -28,13 +29,6 @@ class Workflows(unittest.TestCase):
             vm.execute("package.loaded.lovely={mod_dir=" + lua_value(root.as_posix()) + "}")
             vm.execute((folder / "scene.lua").read_text(encoding="utf8"))
             chunk, options = self.chunk, self.options
-            if name == "savedLock":
-                ref = dict(after=1, hp=7, bytes=100, sha256="a"*64)
-                slot = dict(stage=1, difficulty=3, wave=2,
-                            state=dict(machine="nudge", battlefield=dict(baseHP=7)))
-                record = dict(ref=ref, data=dict(state={}, slot=slot))
-                program, options, _ = assemble.compose(continuation=record)
-                chunk = program.removesuffix("return true\n") + "TestWatch=Watch;TestExpedition=Expedition"
             vm.execute(chunk)
             vm.execute((folder / "workflows.lua").read_text(encoding="utf8"))
             vm.execute(f"testInteraction({lua_value(name)},{lua_value(variation)})")
@@ -204,18 +198,11 @@ class Workflows(unittest.TestCase):
             self.assertEqual(out["absorption"]["individual"], 1)
             self.assertNotIn("grouped", out["absorption"])
             self.assertIn("Converted | Seraph #2 Lv312", self.progress)
-        self.assertEqual(self.play("mergeByDrag", "locked", "external lock")["actions"], 1)
 
-    def test_previous_save_can_release_only_its_own_donor(self):
-        out = self.play("savedLock")
-        self.assertEqual(out["transactions"]["absorb_lock"], 1)
-        self.assertEqual(out["absorption"]["unlocks"], 1)
-        self.assertGreater(out["absorption"]["lock_s"], 0)
-        self.assertEqual(self.play("savedLock", "stop")["actions"], 4)
-        for fault, reason in (("stale", "Stale control"), ("wrong", "wrong lock"), ("lost", "No receipt"),
-                              ("disabled", "Not ready"), ("other", "Not ready"), ("foreign", "external lock")):
-            with self.subTest(fault=fault):
-                self.assertEqual(self.play("savedLock", fault, reason)["actions"], 4)
+    def test_locked_donor_stops_before_absorption_mode(self):
+        out = self.play("mergeByDrag", "locked", "Selected donor is locked")
+        self.assertEqual(out["actions"], 0)
+        self.assertFalse(any(e["kind"] in ("request", "delivery") for e in self.journal[0]))
 
     def test_offset_and_delayed_contact_use_one_lift_and_one_confirmed_intake(self):
         for variant in ("offset", "arrival"):

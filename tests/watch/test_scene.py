@@ -13,6 +13,7 @@ from autobound.core.records import digest, load, read_lines, write
 from autobound.core.luajit import LIBRARY, LuaState, lua_value
 from autobound.watch import assemble, checkpoints, receipts
 from autobound.workspace import source_file
+from tests.watch import replay
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 
@@ -31,8 +32,7 @@ class WatchBoundary(unittest.TestCase):
         self.assertNotIn("bulk", cfg)
         for key in ("Controller.padHeld", "imprint_absorbAll", "bulk_intake", "_absorbHold", "Expedition.hold"):
             self.assertNotIn(key, program)
-        self.assertFalse(cfg["trace"])
-        self.assertFalse(cfg["inspect"])
+        self.assertFalse(cfg["resume"])
         self.assertNotIn("Expedition/24_hammer.lua", files)
         self.assertTrue(all(not k.startswith(("Practice/", "Lab/", "Clock/", "Sprint/")) for k in files))
         for pattern in (r"\blove\.(mousepressed|update|mousemoved|keypressed|mousereleased)\b",
@@ -57,7 +57,7 @@ class WatchBoundary(unittest.TestCase):
 @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
 class Scene(unittest.TestCase):
     def session(self, inspect, initial=3, change=True, inputs="", *, pointer=True, waves=2, resume=None, error=None):
-        program, options, _ = assemble.compose(waves, inspect=inspect, pointer=pointer, continuation=resume)
+        program, options, _ = replay.compose(waves, inspect=inspect, pointer=pointer, continuation=resume)
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         source = Path(__file__).with_name("scene.lua").read_text(encoding="utf8")
         with LuaState(DLL) as v:
@@ -244,7 +244,7 @@ class Scene(unittest.TestCase):
         self.assertEqual(report["waves"], 0)
 
     def test_failed_boot_recording_stops_before_any_input(self):
-        program, _, _ = assemble.compose(2)
+        program, _, _ = replay.compose(2)
         fixture = Path(__file__).with_name("scene.lua").read_text(encoding="utf8")
         for name in ("watch.jsonl", "progress.txt"):
             with self.subTest(name):
@@ -260,7 +260,7 @@ class Scene(unittest.TestCase):
                 self.assertIn(name, load(root / "interrupted.json")["detail"])
 
     def test_recording_failures_stop_without_resending_game_input(self):
-        program, options, _ = assemble.compose(2)
+        program, options, _ = replay.compose(2)
         fixture = Path(__file__).with_name("scene.lua").read_text(encoding="utf8")
         for failure in ("delivery", "flush", "checkpoint", "result", "all"):
             with self.subTest(failure):

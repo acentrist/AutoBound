@@ -111,3 +111,4 @@ function W.check()
    end
 end
 end
+W.onTitle=W.isolate

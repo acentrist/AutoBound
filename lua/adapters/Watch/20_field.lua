@@ -2,28 +2,14 @@
 do
 local Core=Expedition.menus.coreIds
 local B,T,V=Expedition.book,Expedition.transfer,Expedition.vanguard
-local nextId=0
-local identities=setmetatable({},{__mode="k"})
-function W.knownId(u)return identities[u]end
+W.nextId=0
+W.identities=setmetatable({},{__mode="k"})
+function W.knownId(u)return W.identities[u]end
 W.branches={}
 function W.id(u)
-   local n=identities[u]
-   if not n then nextId=nextId+1;n=nextId;identities[u]=n end
+   local n=W.identities[u]
+   if not n then W.nextId=W.nextId+1;n=W.nextId;W.identities[u]=n end
    return n
-end
-function W.lastId()return nextId end
-function W.bindRoster(rows,detail,last)
-   local list=W.b.rosterUnits
-   assert(not W.started and nextId==0 and #list==#rows and #list==#detail and #list>0
-          and last%1==0 and last<2^53,"Changed saved roster")
-   local used={}
-   for i,u in ipairs(list)do
-      local id=rows[i].id
-      assert(id%1==0 and id>0 and id<=last and not used[id]and not identities[u],"Invalid saved identity")
-      used[id]=true;identities[u]=id
-      W.branches[id]=detail[i].branch
-   end
-   nextId=last
 end
 function W.member(u)
    local id=W.id(u)
@@ -43,7 +29,12 @@ function W.member(u)
       if v.rank==2 then v.form=assert(branch,"Missing subclass")
       else
          local key=branch and B.forms[branch].children[1]
-         v.owner=assert(key and B.forms[key].owner or u.owner,"Unknown rank three class")
+         local promoted=key and B.forms[key].owner
+         local saved=W.finalClasses[u.subclassKey]or W.finalClasses[u.subclass]
+         local awakened=u.awakening and u.awakening.unitId
+         v.owner=assert(saved or promoted or awakened or u.owner,"Unknown rank three class")
+         assert((not promoted or promoted==v.owner)and (not awakened or awakened==v.owner),
+                "Final class differs from the promotion or awakening")
       end
    end
    T.form(v)

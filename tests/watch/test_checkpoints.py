@@ -10,7 +10,7 @@ from pathlib import Path
 from autobound.core.records import load, read_lines
 from autobound.core.luajit import LIBRARY, LuaState, lua_value
 from autobound.watch import assemble, checkpoints
-from autobound.workspace import source_file
+from tests.watch import replay
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 
@@ -66,12 +66,12 @@ class Checkpoints(unittest.TestCase):
         (self.root / "manifest.json").write_text(json.dumps(manifest))
         report = dict(reason="operator", observed_losses=0, checkpoint=self.ref, checkpoint_owned=[14])
         source = checkpoints.continuation(self.root, report, assemble.BUILD, 8)
-        program, options, _ = assemble.compose(8, continuation=source)
+        program, options, _ = replay.compose(8, continuation=source)
         self.assertEqual(options["resume"], self.ref)
         self.assertNotIn("slot", options["resume"])
         self.assertIn('Watch.privateSlot={["#2"]="text",[4]=1,', program)
         with self.assertRaisesRegex(ValueError, "inspect"):
-            assemble.compose(8, inspect=True, continuation=source)
+            replay.compose(8, inspect=True, continuation=source)
         for change, target in (({"reason": "defeat"}, 0), ({"observed_losses": 1}, 8),
                                ({"reason": "unsealed", "terminal": True}, 8),
                                ({"checkpoint": None}, 8), ({"checkpoint_owned": []}, 8), ({}, 7), ({}, 3)):
@@ -116,8 +116,8 @@ class Checkpoints(unittest.TestCase):
                hash=function(k,bytes)assert(k=="sha256");return bytes end,
                encode=function()return string.rep("0",64)end}}
             """)
-            vm.execute(source_file("Watch/00_journal.lua").read_text(encoding="utf8") + "\n" +
-                       source_file("Watch/06_checkpoint.lua").read_text(encoding="utf8"))
+            vm.execute("\n".join(path.read_text(encoding="utf8") for name, path in replay.platform()
+                                 if name in {"Watch/00_context.lua", "00_journal.lua", "06_checkpoint.lua"}))
             vm.execute("""
             Watch.isolated=true;Watch.hp=7;Watch.check=function()assert(Watch.isolated)end
             value={[0]={x=1},[79]="wide",["#79"]="literal",["79"]="string",[-2]=false,empty={}}

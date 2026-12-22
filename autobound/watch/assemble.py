@@ -7,13 +7,12 @@ from pathlib import Path
 
 from autobound.catalog.build import GAME_FILES, STEAM_ID, match_build
 from autobound.core.luajit import LuaState, lua_value
-from autobound.core.records import digest, require, write
+from autobound.core.records import digest, load, require, write
+from autobound.policy import roster_index
 from autobound.policy.finite_choices import check_orders
 from autobound.policy.menus import MENU_FILES, check_menus
 from autobound.policy.program import BASE_POLICY, LONG_POLICY, PRIORITIES, VANGUARD
-from autobound.policy.roster_index import load_field_guide
 from autobound.policy.stage1 import FIELD
-from autobound.watch.checkpoints import slot_literal
 from autobound.watch.controls import ROUTES
 from autobound.watch.profile import BUILD, CONTROLS_VERSION, MOD, adapter_profile
 from autobound.workspace import source_file
@@ -21,8 +20,9 @@ from autobound.workspace import source_file
 TOML = "Watch/lovely.toml"
 PILOT = (*BASE_POLICY, "Pivot/10_route.lua", *VANGUARD, PRIORITIES, *LONG_POLICY, *MENU_FILES,
          "Menus/18_opening.lua", "Formation/10_spacing.lua", "Intake/05_bloodline.lua")
-PLATFORM = ("Watch/00_journal.lua", "Watch/01_guard.lua", "Watch/02_events.lua", "Watch/03_layout.lua",
-            "Watch/04_input.lua", "Watch/05_pointer.lua", "Watch/06_checkpoint.lua", "Watch/07_continuation.lua")
+PLATFORM = ("Watch/00_context.lua", "Watch/01_session.lua", "Watch/02_events.lua", "Watch/04_input.lua",
+            "Watch/05_pointer.lua", "Watch/07_resume.lua")
+PLAYER_ROUTES = {name: route for name, route in ROUTES.items() if name != "absorb_lock"}
 CONTROLS = (
     "Watch/10_title.lua", "Watch/20_field.lua", "Watch/30_menus.lua",
     "Watch/35_preparation.lua", "Watch/40_spins.lua", "Watch/42_nudge.lua",
@@ -53,35 +53,37 @@ def installed(game):
 
 
 def reviewed_tables():
-    book, imprints = load_field_guide()
+    book, imprints = roster_index.load_field_guide()
     awakenings = check_orders(book)
     menus = check_menus()
     require(str(book["build"]) == BUILD, "Wrong roster build")
-    return book, labels(menus, awakenings, imprints)
+    # A saved final form carries its own subclass key, not the earlier promotion choice.
+    source = load(roster_index.DEFAULT / roster_index.SOURCE)
+    owners = roster_index.catalog(source)["awakening_owners"]
+    final_classes = {owners[uid]["key"]: uid for uid in book["owners"]}
+    require(len(final_classes) == len(book["owners"]), "Ambiguous final class key")
+    return book, labels(menus, awakenings, imprints), final_classes
 
 
-def compose(waves=0, trace=False, inspect=False, *, pointer=True, continuation=None):
+def compose(waves=0, *, pointer=True, resume=False):
     require(type(waves) is int and 0 <= waves <= 9999, "Invalid wave horizon")
-    require(all(type(x) is bool for x in (trace, inspect, pointer)), "Invalid Watch settings")
-    book, names = reviewed_tables()
-    options = dict(waves=waves, inspect=inspect, trace=trace or inspect, build=BUILD,
-                   pointer=pointer and not inspect, controls=CONTROLS_VERSION, absorption="individual")
-    if continuation is not None:
-        require(not inspect, "Cannot inspect and resume together")
-        options["resume"] = continuation["ref"]
+    require(type(pointer) is bool and type(resume) is bool, "Invalid player settings")
+    options = dict(waves=waves, build=BUILD, pointer=pointer, resume=resume,
+                   controls=CONTROLS_VERSION, absorption="individual")
+    sources = ((name, source_file(name)) for name in (*PILOT, *PLATFORM, *CONTROLS))
+    return program(options, sources, PLAYER_ROUTES)
+
+
+def program(options, sources, routes, setup=()):
+    book, names, final_classes = reviewed_tables()
     text = ["local Expedition={}", "Expedition.deployment=" + lua_value(asdict(FIELD)),
             "local Watch=" + lua_value(options), "Watch.profile=" + lua_value(adapter_profile()),
-            "Watch.routes=" + lua_value(ROUTES),
-            "Watch.labels=" + lua_value(names)]
-    if continuation is not None:
-        data = continuation["data"]
-        text.extend(("Watch.privateSlot=" + slot_literal(data["slot"]),
-                     "Watch.expectedField=" + lua_value(data["state"])))
+            "Watch.routes=" + lua_value(routes), "Watch.labels=" + lua_value(names),
+            "Watch.finalClasses=" + lua_value(final_classes), *setup]
     parts = {}
-    for name in (*PILOT, *PLATFORM, *CONTROLS):
+    for name, source in sources:
         if name == VANGUARD[0]:
             text.append("Expedition.book=" + lua_value(book))
-        source = source_file(name)
         parts[name] = digest(source)
         body = source.read_text(encoding="utf8")
         text.extend(("-- " + name, body))
@@ -89,12 +91,11 @@ def compose(waves=0, trace=False, inspect=False, *, pointer=True, continuation=N
     return "\n".join(text), options, parts
 
 
-def assemble(game, folder, waves=0, trace=False, inspect=False, *, pointer=True, continuation=None):
+def assemble(game, folder, waves=0, *, pointer=True, resume=False):
     """Validate all artifacts and compile the full chunk without running it."""
     game = Path(game).resolve(strict=True)
     files = installed(game)
-    require(continuation is None or continuation["game"] == files, "Checkpoint uses different game files")
-    program, settings, pieces = compose(waves, trace, inspect, pointer=pointer, continuation=continuation)
+    program, settings, pieces = compose(waves, pointer=pointer, resume=resume)
     with LuaState(game / "lua51.dll") as vm:
         vm.execute("function checkWatch(s) assert(loadstring(s,'@watch.lua')) end")
         vm.call("checkWatch", program)
@@ -107,7 +108,7 @@ def assemble(game, folder, waves=0, trace=False, inspect=False, *, pointer=True,
     patch = target / "lovely.toml"
     source.write_text(program, encoding="utf8", newline="\n")
     patch.write_bytes(source_file(TOML).read_bytes())
-    manifest = dict(schema=1, mode="watch", game=files, options=settings, files=pieces,
+    manifest = dict(schema=1, mode="watch", catalog=BUILD, game=files, options=settings, files=pieces,
                     program=digest(source), patch=digest(patch))
     write(folder / "manifest.json", manifest)
     return manifest

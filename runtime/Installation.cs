@@ -21,25 +21,6 @@ namespace AutoBound
             return long.Parse(build, CultureInfo.InvariantCulture);
         }
 
-        // Validate recorded file provenance even when the game is no longer installed.
-        internal static void Validate(J inputs, string build, J files, string catalog)
-        {
-            string reviewed = inputs.Text("build");
-            bool updated = Number(build) > Number(reviewed);
-            Check((build == reviewed && (catalog == null || catalog == reviewed)) || (updated && catalog == reviewed),
-                  "Unknown player catalog or older Steam build");
-            J expected = inputs.At("game");
-            Check(files.EnumerateObject().Count() == expected.EnumerateObject().Count(), "Incomplete game file list");
-            foreach (var pair in expected.EnumerateObject())
-            {
-                string hash = files.Text(pair.Name);
-                if (updated && pair.Name == Content)
-                    Check(Regex.IsMatch(hash, @"\A[a-f0-9]{64}\z"), "Missing game data digest");
-                else Check(hash == pair.Value.GetString(), "Unexpected " + pair.Name +
-                           ". Verify the Steam installation or update AutoBound.");
-            }
-        }
-
         internal static (string build, J files) Inspect(string game, J inputs)
         {
             int app = inputs.Int("app");
@@ -53,11 +34,17 @@ namespace AutoBound
             Check(Entry("appid") == app.ToString(CultureInfo.InvariantCulture) &&
                   Entry("installdir").Equals("Slotbound", StringComparison.OrdinalIgnoreCase), "Wrong Steam installation");
             string build = Entry("buildid");
+            bool updated = Number(build) > Number(inputs.Text("build"));
+            Check(updated || build == inputs.Text("build"), "Older Steam build");
             var files = new Dictionary<string, string>();
             foreach (var pair in inputs.At("game").EnumerateObject())
-                files.Add(pair.Name, Digest(Path.Combine(game, pair.Name)));
-            J actual = JsonSerializer.SerializeToElement(files);
-            Validate(inputs, build, actual, inputs.Text("build"));
+            {
+                string hash = Digest(Path.Combine(game, pair.Name));
+                if (!updated || pair.Name != Content)
+                    Check(hash == pair.Value.GetString(), "Unexpected " + pair.Name +
+                          ". Verify the Steam installation or update AutoBound.");
+                files.Add(pair.Name, hash);
+            }
             if (files[Content] != inputs.At("game").Text(Content))
             {
                 Check(Entry("StateFlags") == "4", "Wait for Steam to finish updating Slotbound.");
@@ -67,7 +54,7 @@ namespace AutoBound
                 Check(file.Length > header.Length && reader.ReadBytes(header.Length).SequenceEqual(header),
                       "Slotbound data format changed. Update AutoBound before playing.");
             }
-            return (build, actual);
+            return (build, JsonSerializer.SerializeToElement(files));
         }
     }
 }

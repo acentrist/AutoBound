@@ -43,12 +43,14 @@ $digest = (Get-FileHash -LiteralPath $code).Hash.ToLowerInvariant()
 $patchDigest = (Get-FileHash -LiteralPath $patch).Hash.ToLowerInvariant()
 if ($digest -cne $manifest.program -or $patchDigest -cne $manifest.patch -or
     $manifest.mode -cne 'watch' -or $manifest.options.waves -ne 3 -or
-    $manifest.options.trace -or $manifest.options.inspect -or
+    $manifest.options.resume -or $manifest.options.ContainsKey('pipe') -or
+    !$manifest.files.ContainsKey('Watch/01_session.lua') -or
     !$manifest.files.ContainsKey('Watch/02_events.lua') -or
     !$manifest.files.ContainsKey('Watch/04_input.lua') -or
     !$manifest.files.ContainsKey('Watch/05_pointer.lua') -or !$manifest.options.pointer -or
-    !$manifest.files.ContainsKey('Watch/07_continuation.lua') -or
-     !$manifest.files.ContainsKey('Watch/48_separate.lua') -or
+    !$manifest.files.ContainsKey('Watch/07_resume.lua') -or
+    !$manifest.files.ContainsKey('Watch/48_separate.lua') -or
+    ($manifest.files.Keys -match '^Watch/\d+_(journal|guard|checkpoint|continuation|layout)\.lua$|^Replay/') -or
     $manifest.options.absorption -cne 'individual' -or $manifest.options.ContainsKey('bulk') -or
     ($manifest.files.Keys -match 'hold\.lua$|hold_evidence\.lua$') -or
     ($manifest.files.Keys -match '^(Practice|Lab|Clock|Sprint)/|^Expedition/24_hammer\.lua$') -or
@@ -58,9 +60,9 @@ if ($digest -cne $manifest.program -or $patchDigest -cne $manifest.patch -or
 [pscustomobject]@{Name='watch'; Build=$manifest.options.build; SHA256=$digest}
 
 $single = Join-Path $OutDir 'no-pointer'
-& (Join-Path $PSScriptRoot 'Watch.ps1') -GameDir $GameDir -RunDir $single -Waves 3 -AssembleOnly -NoPointer
+& (Join-Path $PSScriptRoot 'Watch.ps1') -GameDir $GameDir -RunDir $single -Waves 3 -AssembleOnly -NoPointer -Resume
 $options = Get-Content -LiteralPath (Join-Path $single 'manifest.json') -Raw | ConvertFrom-Json -AsHashtable
-if ($options.options.pointer -ne $false -or $options.options.absorption -ne 'individual' -or
+if ($options.options.pointer -ne $false -or !$options.options.resume -or $options.options.absorption -ne 'individual' -or
     $options.program -eq $digest -or $options.options.waves -ne 3 -or
     $options.program -ne (Get-FileHash -LiteralPath (Join-Path $single 'mods/AutoBound/watch.lua')).Hash) {
     throw 'Unexpected pointer setting.'

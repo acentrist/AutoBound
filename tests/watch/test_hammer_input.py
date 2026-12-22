@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 from autobound.core.luajit import LIBRARY, LuaState, lua_value
-from autobound.watch import assemble
+from tests.watch import replay
 from tests.watch.test_reconstruction import SAMPLE
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
@@ -30,7 +30,7 @@ def observations():
 @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
 class Timing(unittest.TestCase):
     def setUp(self):
-        program = assemble.compose()[0]
+        program = replay.compose()[0]
         target = Path(self.enterContext(tempfile.TemporaryDirectory()))
         folder = Path(__file__).parent
         self.vm = self.enterContext(LuaState(DLL))

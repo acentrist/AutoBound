@@ -1,23 +1,15 @@
 -- Keep the native loop, timers and update frequency. Observe one completed draw per frame.
 do
-local function stopRequested()
-   if W.stopKey or love.keyboard.isDown("f8")then return true end
-   if W.nextCheck and W.time()<W.nextCheck then return false end
-   W.nextCheck=W.time()+.2
-   local f=io.open(W.root.."stop.txt","rb")
-   if f then f:close();return true end
-   return false
-end
 local function drive()
    W.frame=W.frame+1
    local now=W.time()
    W.frameTime=W.previous and now-W.previous or 1/60
    W.previous=now
-   if stopRequested()then W.finish("operator");return end
+   if W.stopKey or love.keyboard.isDown("f8")then W.finish("operator");return end
    if W.recent and now-W.recent>=5 then W.status(W.task)end
-   if not W.isolated then
+   if not W.readyAt then
       if phase~="menu"then return W.wait("fresh title",30)end
-      W.isolate()
+      if W.onTitle then W.onTitle()end
       W.readyAt=W.time()+6.5
    end
    W.check()
@@ -35,23 +27,27 @@ end
 local original=assert(love.run)
 love.run=function(...)
    local loop=original(...)
-   W.protectInput()
    local draw=assert(love.draw)
-   -- Quit through the initialized event loop if recording was unavailable
-   -- before the first draw. No title control may be sent in this case.
+   local wrapped
+   function W.detach()
+      if love.draw==wrapped then love.draw=draw end
+      love.run=original
+   end
+   local ok,err=pcall(W.protectInput)
+   if not ok then W.failed(err);return loop end
    if W.bootError then W.failed(W.bootError);return loop end
    local ready,why=pcall(W.status,"loading the native title",true)
    if not ready then W.failed(why);return loop end
-   love.draw=function(...)
+   wrapped=function(...)
       if W.pointer then W.drawWithPointer(draw,...)else draw(...)end
       if not W.done then
          local ok,err=pcall(drive)
          if not ok then
-            pcall(W.inspectLayout,"blocked",true)
             W.failed(err)
          end
       end
    end
+   love.draw=wrapped
    return loop
 end
 end

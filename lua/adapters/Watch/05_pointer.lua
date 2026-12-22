@@ -74,10 +74,6 @@ local function cue(p,r,step)
    end
    local s=current
    if not s or p.id~=s.id then return end
-   if W.trace and p.control.via~="hammer"and step~="lift"then
-      -- One opt-in frame per action type. The timed Hammer path stays light.
-      pcall(W.inspectLayout,"pointer "..p.name)
-   end
    if step=="focus"then
       local x,y=center(r)
       if not valid(x,y)then return end

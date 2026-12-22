@@ -8,27 +8,8 @@ love.handlers.mousemoved=function()hovers=hovers+1 end
 love.run() -- Install the same event filters as the player before driving individual frames.
 W.isolate()
 W.wave=1;W.hp=7;W.limit=8
-if W.resume then
-   local function enter(name,id,screen,origin,destination)
-      local c={screen=screen,id=id,via="target"}
-      W.accepted=W.accepted+1
-      W.record("request",{action=W.accepted,name=name,info={screen=origin},control=c})
-      W.frame=W.frame+1
-      W.record("delivery",{action=W.accepted,step="activate",control=c})
-      W.frame=W.frame+1
-      W.record("accepted",{action=W.accepted,name=name,receipt={screen=destination}})
-   end
-   enter("menu_title","menu1","menu","title","endless")
-   enter("menu_endless","mode2","mode","endless","stage")
-   enter("menu_stage","stage1","stage","stage","difficulty")
-   enter("menu_resume","save","stage","difficulty","field")
-   W.wave=2;W.closed=1;W.resumed=true
-   W.record("start",{wave=1,stage=1,empty=false,endless=true,hp=7,machine="nudge",slots=W.limit,
-                      resume=W.resume,owned={1},rosterIds={1,2}})
-else
-   W.record("start",{wave=0,stage=1,empty=true,endless=true,hp=7,machine="nudge",slots=W.limit})
-   W.started=true
-end
+W.record("start",{wave=0,stage=1,empty=true,endless=true,hp=7,machine="nudge",slots=W.limit})
+W.started=true
 local b={rosterUnits={},rosterSymbols={},mode="spin"}
 W.b=b;phase="spin";battlefield=b
 function b:setRosterHeld(u,held)u._held=held end
@@ -690,57 +671,6 @@ function singleConversion(available)
    end)
    assert(not t.intake and #b.rosterUnits==18 and b.rosterUnits[18]==spare)
    for _,u in ipairs(b.rosterUnits)do assert(not u.absorbLocked)end
-end
-function savedLock(fault)
-   local u,other=unit(300,"D"),unit(400,"W")
-   b.rosterUnits={u,other};b.rosterSymbols={"D","W"}
-   assert(W.id(u)==1 and W.id(other)==2 and W.resumed)
-   u.absorbLocked=true;other.absorbLocked=true
-   W.bindLocks({1},b.rosterUnits)
-   W.started=true
-   b.absorbMode=true
-   local imp={}
-   package.loaded["src.ui.imprint"]=imp
-   local opts={unrelated=true}
-   local function draw(scene,actor,view)
-      assert(scene==ui and view.unrelated and view.active and actor==u and view.absorbLockUnit==actor)
-      imp._absorbLockUnit=actor
-      imp._absorbLockDisplayUnit=actor
-      imp._absorbLockRect=rect(460)
-   end
-   imp.draw=draw
-   function imp.panelPadTargets(cb)
-      cb({id="panel_level"})
-      cb({id="panel_lock",disabled=fault=="disabled"})
-   end
-   function imp.absorbLockHitTest(x,y)
-      assert(x==460 and y==60)
-      return fault=="other"and other or u
-   end
-   local calls=0
-   Controller.clickAt=function(x,y)
-      assert(imp.absorbLockHitTest(x,y)==u)
-      calls=calls+1
-      if fault=="wrong"then other.absorbLocked=false
-      elseif fault~="lost"then u.absorbLocked=false end
-   end
-   assert(W.unlockDonor(fault=="foreign"and other or u))
-   for _=1,125 do
-      step()
-      if not W.pending then break end
-      if W.pending.preview then
-         if fault=="stop"then
-            W.finish("operator")
-            assert(imp.draw==draw and calls==0)
-            return
-         end
-         if fault=="stale"then other.absorbLocked=false end
-         imp.draw(ui,nil,opts)
-         assert(not opts.active and not opts.absorbLockUnit)
-      end
-   end
-   assert(not W.pending and imp.draw==draw and calls==1 and not u.absorbLocked and other.absorbLocked)
-   assert(not W.unlockDonor(u)and #W.ownedLocks()==0)
 end
 function rankAndAwaken(wrong)
    local u=unit(400,"A")

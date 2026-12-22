@@ -19,8 +19,8 @@ local function intake(t,a,raw,team,reserve)
    local host,donor=assert(raw[a.receiver]),assert(raw[a.victim])
    assert(host~=donor and W.knownId(donor)==a.victim and W.knownId(host)==a.receiver
           and not donor.isShadowMinion and not host.isShadowMinion,"Invalid intake")
+   assert(not donor.absorbLocked,"Selected donor is locked")
    if mode(true)then return true end
-   if W.unlockDonor(donor)then return true end
    local before,victim=W.member(host),W.member(donor)
    local action,index=F.imprint(before,victim,a.imprints,team.context)
    local expected,effect=T.apply(before,victim,action,index)

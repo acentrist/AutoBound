@@ -10,7 +10,7 @@ from autobound.core.records import load, read_lines
 from autobound.core.luajit import LIBRARY, LuaState, lua_value
 from autobound.watch import assemble, receipts
 from autobound.watch.controls import ROUTES
-from autobound.workspace import source_file
+from tests.watch import replay
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 
@@ -44,7 +44,7 @@ class Input(unittest.TestCase):
         Controller={bridge={detect=function()return context end,targets=function()return icons end},
            runAction=function(id)events[#events+1]=id end,clickAt=function(x,y)events[#events+1]={x,y}end}
         """
-        files = [source_file(k).read_text(encoding="utf8") for k in assemble.PLATFORM]
+        files = [path.read_text(encoding="utf8") for _, path in replay.platform()]
         self.vm.execute(pre + "\n".join(files))
         self.vm.execute("""
         W=Watch;W.isolate()

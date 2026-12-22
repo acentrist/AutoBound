@@ -215,5 +215,5 @@ class Pointer(unittest.TestCase):
         g.translate=function()error("unsupported drawing")end
         render(.6);assert(depth==0 and W.pointerStats.errors==1)
         """)
-        self.assertFalse(assemble.compose(inspect=True)[1]["pointer"])
+        self.assertTrue(assemble.compose(resume=True)[1]["pointer"])
         self.assertFalse(assemble.compose(pointer=False)[1]["pointer"])

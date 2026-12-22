@@ -58,7 +58,8 @@ local function settle()
       assert(not W.repeated and result.wave==W.wave and not (terminal and result.victory),
              "Wave result conflicts with observed battle")
    end
-   W.pressure=W.dropped or shield or result and not result.victory or #W.paid>0 and 2*lost>=#W.paid
+   local loss=result and not result.victory or not result and resolved==false
+   W.pressure=W.dropped or shield or loss or #W.paid>0 and 2*lost>=#W.paid
    local outcome=terminal and "defeat"or (W.dropped or shield)and "damage"or "no base loss"
    W.record("closed",{wave=W.wave,hp=W.hp,outcome=outcome,shield=shield,
                       fighters=#W.paid,lost=lost,pressure=W.pressure,hpDrop=not not W.dropped,
@@ -70,7 +71,7 @@ local function settle()
    W.line=nil
    W.observedSpeed=nil
    if terminal then W.finish("defeat");return end
-   W.checkpoint()
+   if W.afterWave then W.afterWave()end
    if W.waves>0 and W.closed>=W.waves then W.finish("horizon");return end
    W.wave=W.closed+1
    W.waitSince=W.time()

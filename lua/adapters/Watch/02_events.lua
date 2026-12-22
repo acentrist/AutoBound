@@ -3,7 +3,7 @@
 do
 -- Wall time in seconds. Always recheck on a later draw, even for a Hammer stop.
 local pacing={field=.08,shop=.08,stones=.08,modal=.12,intake=.095,menu=.18,
-              frameCap=.04,timeout=12,traceAfter=1.2,dragStep=.06,reveal=2.2}
+              frameCap=.04,timeout=12,dragStep=.06,reveal=2.2}
 W.pacing=pacing
 local function inputDelay(name,control)
    if control.via=="hammer"then return 0 end
@@ -40,13 +40,6 @@ local function locate(c,p)
    if c.via=="hammer"then return slot.spin and slot.spin.active end
    if c.via=="symbol"then return ui._manualCoreTargetingKey and lastLayout and lastLayout.grid end
    local targets=Controller.bridge.targets(ctx)or {}
-   if c.via=="lock"then
-      if p.preview then return W.lockPanel.button(p.preview)end
-      for _,r in ipairs(targets)do
-         if r.group=="unit"and W.knownId(r.id)==p.info.id then return W.find(r.id,targets)end
-      end
-      return
-   end
    if c.via=="roster"then
       -- A lifted unit leaves the controller list. When it was the only
       -- fighter, continue just this drag on the still-visible field.
@@ -81,17 +74,6 @@ local function deliver(p,r)
       Controller.clickAt(r.x+(i%3+.5)*r.w/3,r.y+(math.floor(i/3)+.5)*r.h/3)
    elseif c.via=="roster"then
       return W.moveUnit(p)
-   elseif c.via=="lock"then
-      if not p.preview then
-         assert(W.knownId(r.id)==p.info.id and r.group=="unit","Wrong protection preview")
-         p.preview=r.id
-         W.lockPanel.open(p.preview)
-         return "preview",false
-      end
-      local x,y=point(r)
-      W.lockPanel.activate(p.preview,x,y)
-      W.lockPanel.close()
-      p.preview=nil
    else
       local x,y=point(r)
       if c.via=="favorite"then
@@ -152,11 +134,9 @@ function W.poll()
          W.accepted=p.id;W.pending=nil
          W.waitSince=W.time()
          W.progress(p,result)
-      elseif W.trace and W.time()-p.issued>pacing.traceAfter then
-         W.inspectLayout("await "..p.name)
       end
    elseif W.frame>p.start then
-      -- A single slow draw (including an optional screenshot) cannot stand
+      -- A single slow draw cannot stand
       -- in for the native animation. Observe several consecutive frames.
       local now=W.time()
       p.delay=p.delay-math.min(pacing.frameCap,now-p.last)

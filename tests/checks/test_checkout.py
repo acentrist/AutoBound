@@ -50,7 +50,7 @@ assert not unexpected, unexpected
         (self.outside / "incomplete").mkdir()
         result = self.cli("watch", "--assemble", "new run", "--resume", "incomplete")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("Cannot resume this session", result.stderr)
+        self.assertIn("unrecognized arguments", result.stderr)
         self.assertNotIn("Traceback", result.stderr)
         self.assertFalse((self.outside / "new run").exists())
 

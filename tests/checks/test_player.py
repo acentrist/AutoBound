@@ -1,25 +1,140 @@
 """Run the Windows player with only PowerShell and Windows on PATH."""
-import csv
 import json
 import os
 import shutil
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
 from autobound.core.luajit import LuaState, lua_value
-from autobound.core.records import digest, load, read_lines, write
-from autobound.watch import assemble, checkpoints, player_inputs, receipts
-from autobound.watch.performance import Performance
+from autobound.core.records import load
+from autobound.watch import assemble, player_inputs
 from autobound.workspace import PROJECT
-from tests.watch import test_legacy_transfers, test_scene, test_workflows
+from tests.watch import test_scene
 
 
 class Inputs(unittest.TestCase):
     def test_player_inputs_match_the_reviewed_checkout(self):
         for path, expected in player_inputs.artifacts().items():
             self.assertEqual(path.read_bytes(), expected, "Refresh with python -m autobound player-inputs --write")
+
+
+@unittest.skipUnless(test_scene.DLL.is_file(), "Needs LuaJIT")
+class LiveControls(unittest.TestCase):
+    def play(self, setup="", *, resume=False, waves=2, reason="horizon", detail=None, program=None):
+        if program is None:
+            program, _, _ = assemble.compose(waves=waves, resume=resume)
+        for value in ("watch.jsonl", "checkpoint", "privateSlot", "src.save", "src.game.achievements",
+                      "src.game.run_report", "love.filesystem", "love.event.quit", "os.rename", "W.file(",
+                      "blocked.json", "result.json", "setSlot", "noteDefeat", "absorb_lock"):
+            self.assertNotIn(value, program)
+        with LuaState(test_scene.DLL) as vm:
+            for name in ("scene.lua", "player.lua"):
+                vm.execute(Path(test_scene.__file__).with_name(name).read_text(encoding="utf8"))
+            vm.execute(setup)
+            vm.execute(program)
+            vm.execute("testFrames()")
+            if reason:
+                vm.execute(f"checkStop({lua_value(reason)},{lua_value(detail)})")
+
+    def test_game_receives_both_waves_and_manual_speed_changes(self):
+        self.play("""
+        changeManually=true
+        function afterStop(calls,actions)
+           assert(calls.wave==2 and calls.hover>0 and actions[40]==1 and actions[80]==1 and not actions[75])
+           assert(battlefield.wave.id==2 and battlefield.battleFastForwardLevel==2)
+           assert(spinCount==2 and #ui._itemPurchased==1)
+        end
+        """)
+
+    def test_resume_loads_the_native_save_once(self):
+        self.play("""
+        makeNativeSave()
+        function afterStop(calls,actions)
+           assert(actions[75]==1 and not actions[70]and not actions[80])
+           assert(calls.wave==1 and spinCount==1 and battlefield.wave.id==2)
+        end
+        """, resume=True)
+
+    def test_saved_final_forms_need_no_promotion_history(self):
+        program, _, _ = assemble.compose(resume=True)
+        with LuaState(test_scene.DLL) as vm:
+            vm.execute(Path(test_scene.__file__).with_name("scene.lua").read_text(encoding="utf8"))
+            vm.execute(program.removesuffix("return true\n") + """
+            local count=0
+            local book=Expedition.book
+            for name,expected in pairs(Watch.finalClasses)do
+               local form=book.forms[book.owners[expected]]
+               local unit={rank=3,grade=form.grade,sym=form.symbol,absorbLV=form.minimum,subclassKey=name}
+               assert(Watch.member(unit).owner==expected)
+               unit.awakening={unitId=expected}
+               unit.subclassKey=nil
+               assert(Watch.member(unit).owner==expected)
+               unit.subclassKey=name;unit.awakening.unitId="other"
+               assert(not pcall(Watch.member,unit))
+               count=count+1
+            end
+            assert(count==62)
+            """)
+
+    def test_closed_console_does_not_leave_manual_input_blocked(self):
+        program, _, _ = assemble.compose()
+        program = program.removesuffix("return true\n") + 'Watch.pipe="fixture"'
+        self.play("""
+        io.open=function()return nil,"closed"end
+        function afterStop(calls,actions)assert(not battlefield and not next(actions))end
+        """, program=program, reason=None)
+
+    def test_invalid_save_never_opens_a_fresh_run(self):
+        for change, detail in [
+            ("nativeSave=nil", "No Stage 1"), ("nativeSave.stage=2", "Nudge"),
+            ("nativeSave.state.machine='blast'", "Nudge"), ("nativeSave.difficulty=1", "Nudge"),
+            ("nativeSave.wave=3", "past the requested"), ("nativeSave.state.battlefield.baseHP=0", "Incomplete"),
+            ("mainmenu.confirm={open=true,kind='newRun'}", "new run confirmation"),
+        ]:
+            with self.subTest(change):
+                self.play("makeNativeSave();" + change + """
+                function afterStop(calls,actions)
+                   assert(not battlefield and not actions[70]and not actions[75]and not actions[80])
+                end
+                """, resume=True, reason="blocked", detail=detail)
+
+    def test_resume_checks_the_field_before_spending(self):
+        for change in ("coins=0", "battlefield.wave.id=3", "battlefield.endless.seed=2",
+                       "battlefield.rosterUnits[1].absorbLV=7", "battlefield.baseHP=2"):
+            with self.subTest(change):
+                self.play(f"makeNativeSave();function changeRestored(){change} end" + """
+                function afterStop(calls,actions)
+                   assert(actions[75]==1 and not actions[80]and spinCount==0 and #ui._itemPurchased==0)
+                end
+                """, resume=True, reason="blocked", detail="restored field")
+
+    def test_operator_stop_returns_control_without_quitting(self):
+        self.play("""
+        function duringPlay()
+           if battlefield and battlefield.wave.id==1 and ui._shopMode then love.handlers.keypressed("f8","f8",false)end
+        end
+        function afterStop(calls,actions)
+           assert(calls.wave==1 and spinCount==1 and #ui._itemPurchased==0)
+        end
+        """, waves=0, reason="operator")
+
+    def test_defeat_stops_once_and_leaves_result_screen_open(self):
+        self.play("""
+        local entered
+        function duringPlay(n)
+           local b=battlefield
+           if b and b.mode=="battle"and b.wave.id==2 then
+              entered=entered or n
+              if n-entered==15 then b.baseHP=0;b.gameOver=true end
+           end
+        end
+        function afterStop(calls,actions)
+           assert(battlefield.gameOver and actions[40]==1 and spinCount==2)
+        end
+        """, waves=0, reason="defeat")
 
 
 @unittest.skipUnless(os.name == "nt" and shutil.which("pwsh") and test_scene.DLL.is_file(),
@@ -29,7 +144,7 @@ class Player(unittest.TestCase):
         self.work = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="AutoBound (player) ")))
         self.spec = load(PROJECT / "runtime/inputs.json")
 
-    def shell(self, command):
+    def start_shell(self, command):
         shell = Path(shutil.which("pwsh"))
         system = Path(os.environ["SystemRoot"])
         path = os.pathsep.join(map(str, (shell.parent, system / "System32", system)))
@@ -39,135 +154,96 @@ $ErrorActionPreference = 'Stop'
 if (Get-Command python,python3,py,uv,dotnet -ErrorAction SilentlyContinue) { throw 'Unexpected dependency' }
 $watch = Join-Path $env:AUTOBOUND_ROOT 'scripts\Watch.ps1'
 """
-        result = subprocess.run([str(shell), "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", prelude + command],
-                                cwd=self.work, capture_output=True, encoding="utf8", errors="replace", env=env)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        return result.stdout
+        return subprocess.Popen([str(shell), "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", prelude + command],
+                                cwd=self.work, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf8",
+                                errors="replace", env=env)
 
-    def stage(self, name, events, result, options, saved=None):
-        # The Lua fixture supplies a dummy hash. Substitute the digest of the real test bytes.
-        path = self.work / name
-        mods = path / "mods"
-        code = mods / assemble.MOD
-        code.mkdir(parents=True)
-        for source in ("watch.lua", "lovely.toml"):
-            (code / source).write_text("-- test fixture\n", encoding="utf8")
-        write(path / "manifest.json", dict(schema=1, mode="watch", options=options, game=self.spec["game"],
-                                           program=digest(code / "watch.lua"), patch=digest(code / "lovely.toml")))
-        if saved:
-            slot = mods / saved.name
-            shutil.copyfile(saved, slot)
-            ref = next(e["data"] for e in reversed(events) if e["kind"] == "checkpoint")
-            ref["sha256"] = digest(slot)
-        if result:
-            write(mods / "result.json", result)
-        journal = b"".join(json.dumps(e, allow_nan=False).encode() + b"\n" for e in events)
-        (mods / "watch.jsonl").write_bytes(journal)
-        return path
+    def shell(self, command):
+        with self.start_shell(command) as child:
+            message, _ = child.communicate(timeout=60)
+            self.assertEqual(child.returncode, 0, message)
+            return message
 
-    def scene(self, name, defeat=False):
-        scene = test_scene.Scene()
-        self.addCleanup(scene.doCleanups)
-        if defeat:
-            scene.test_game_over_ends_an_uncapped_run_once_without_restart_or_new_save()
-        else:
-            scene.session(False)
-        ref = next(e["data"] for e in reversed(scene.events) if e["kind"] == "checkpoint")
-        return self.stage(name, scene.events, scene.result, scene.options, scene.root / f"checkpoint-{ref['after']}.json")
-
-    def compare(self, folder):
-        clock, waves, units = Performance(), [], []
-        expected = receipts.audit(folder, waves, units, performance=clock)
-        self.assertEqual(load(folder / "session.json"), expected)
-        self.assertEqual(load(folder / "timing.json"), clock.report())
-        for name, rows in (("waves.csv", waves), ("formation.csv", units)):
-            path = folder / name
-            if not rows:
-                self.assertFalse(path.exists())
-                continue
-            with path.open(encoding="utf8", newline="") as stream:
-                actual = list(csv.DictReader(stream))
-            self.assertEqual(len(rows), len(actual))
-            for row, other in zip(rows, actual):
-                self.assertEqual(list(row), list(other))
-                for key, value in row.items():
-                    if type(value) is float:
-                        self.assertAlmostEqual(float(other[key]), value)
-                    else:
-                        self.assertEqual(other[key], str(value), key)
-
-    def test_replay_actions_and_reports(self):
-        self.scene("victory")
-        self.scene("defeat", defeat=True)
-        old = test_legacy_transfers.HistoricalTransfers.recorded()
-        self.stage("previous-group", *test_legacy_transfers.journal(old, toggles=((9, True), (1, True), (9, False))))
-        self.stage("previous-interrupted", *test_legacy_transfers.journal(old, interrupt=True))
-        test_workflows.Workflows.setUpClass()
-        for case in (("spinStone",), ("tryNudge",), ("torchNudge",), ("unusedNudge",), ("unusedNudge", "delayed"),
-                     ("armSpin",), ("deferredSpin",), ("mergeByDrag",), ("mergeByDrag", "manual"), ("rankAndAwaken",),
-                     ("chainedAwakening",), ("crowdedTransfer", "after_move"), ("savedLock",), ("singleConversion", True),
-                     ("placeLastUnit",), ("replaceCore",), ("rerollShop",), ("previewShop", "unchanged"),
-                     ("replaceCore", True, "Deferred offer changed")):
-            workflow = test_workflows.Workflows()
-            self.addCleanup(workflow.doCleanups)
-            workflow.play(*case)
-            self.stage("-".join(map(str, case)), *workflow.journal)
-        self.shell(r"""
-. (Join-Path $env:AUTOBOUND_ROOT 'scripts\Player.ps1')
-foreach ($case in Get-ChildItem -Directory) {
-    Write-Host $case.Name
-    $null = $player.Report($case.FullName, $false)
-}
-""")
-        for case in self.work.iterdir():
-            with self.subTest(case.name):
-                self.compare(case)
+    def play_in_fixture(self, resume=False):
+        library = self.work / "steamapps"
+        game = library / "common/Slotbound"
+        game.mkdir(parents=True)
+        for name in self.spec["game"]:
+            shutil.copyfile(assemble.DEFAULT_GAME / name, game / name)
+        app = self.spec["app"]
+        shutil.copyfile(assemble.DEFAULT_GAME.parents[1] / f"appmanifest_{app}.acf", library / f"appmanifest_{app}.acf")
+        ready = self.work / "ready"
+        start = "$resume = $" + str(resume).lower() + "\n"
+        with self.start_shell(start + r"& (Join-Path $env:AUTOBOUND_ROOT 'tests\checks\player_process.ps1')") as child:
+            try:
+                deadline = time.monotonic() + 20
+                while not ready.exists() and child.poll() is None and time.monotonic() < deadline:
+                    time.sleep(.05)
+                if not ready.exists():
+                    self.fail(child.communicate(timeout=2)[0])
+                source = Path(ready.read_text(encoding="utf8"))
+                self.assertTrue(source.is_relative_to(self.work / "AutoBound"))
+                self.assertEqual({p.name for p in source.parents[2].rglob("*") if p.is_file()},
+                                 {"watch.lua", "lovely.toml", "winmm.dll"})
+                LiveControls().play(program=source.read_text(encoding="utf8"), reason=None)
+                output, _ = child.communicate(timeout=15)
+            finally:
+                if child.poll() is None:
+                    child.kill()
+            self.assertEqual(child.returncode, 1 if resume else 0, output)
+        self.assertFalse(list((self.work / "AutoBound").iterdir()))
+        self.assertFalse((self.work / "runs").exists())
+        return output
 
     @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
-    def test_resume_and_interruption(self):
-        session = self.scene("original")
-        slot = session / "mods/checkpoint-2.json"
-        original = digest(slot)
-        history = session / "mods/watch.jsonl"
-        log = history.read_bytes()
-        (session / "mods/result.json").unlink()
-        history.write_bytes(b"".join(log.splitlines(keepends=True)[:-1]) + b'{"data":"\xe2\x82')
-        self.shell(r"""
-$status = & $watch -Progress original | ConvertFrom-Json
-if ($status.reason -ne 'unsealed' -or $status.checkpoint.after -ne 2) { throw 'Uncommitted progress' }
-& $watch -AssembleOnly -RunDir 'next run' -Resume original
-""")
-        self.assertFalse((session / "session.json").exists())
-        self.assertEqual(digest(slot), original)
-        source = checkpoints.continuation(session, receipts.audit(session, progress=True), assemble.BUILD, 0)
-        expected, settings, _ = assemble.compose(continuation=source)
-        run = self.work / "next run"
-        self.assertEqual((run / "mods/AutoBound/watch.lua").read_bytes(), expected.encode())
-        self.assertEqual(load(run / "manifest.json")["options"], settings)
+    def test_console_pipe_and_cleanup_in_an_isolated_library(self):
+        output = self.play_in_fixture()
+        for line in ("Stage 1 Endless", "W1 | HP 7", "Bought ", "Stopped (horizon) at W2", "Temporary loader removed."):
+            self.assertIn(line, output)
 
     @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
-    def test_resume_rejects_defeat_corruption_or_wrong_delivery(self):
-        self.scene("defeat", defeat=True)
-        bad = self.scene("damaged") / "mods/checkpoint-2.json"
-        bad.write_bytes(bad.read_bytes()[:-1] + b"?")
-        log = self.scene("mismatch") / "mods/watch.jsonl"
-        data = [json.loads(line) for line in log.read_bytes().splitlines()]
-        next(e for e in data if e["kind"] == "delivery")["data"]["control"]["id"] = "wrong"
-        log.write_bytes(b"".join(json.dumps(e).encode() + b"\n" for e in data))
-        out = self.shell(r"""
-foreach ($case in 'defeat', 'damaged', 'mismatch', '') {
+    def test_missing_save_prints_one_reason_and_cleans_up(self):
+        output = self.play_in_fixture(resume=True)
+        self.assertIn("No Stage 1 Endless save found", output)
+        self.assertEqual(output.count("Stopped (blocked)"), 1)
+        self.assertNotIn("Exception", output)
+        self.assertNotIn("Watch.ps1:", output)
+        self.assertIn("Temporary loader removed.", output)
+
+    def test_game_open_message_has_no_stack_trace(self):
+        for option, script in [("", "AutoBound.cmd"), ("-Resume", "Resume.cmd")]:
+            with self.subTest(script):
+                message = self.shell(r"""
+function Get-Process { param($Name) if ($Name -eq 'Slotbound') { return $true } }
+& $watch -GameDir '.\does-not-exist' """ + option + """
+if ($LASTEXITCODE -ne 1) { throw 'Expected a closed-game check' }
+exit 0
+""")
+                self.assertIn("Slotbound is already running.", message)
+                self.assertIn("Close it, then run " + script + " again.", message)
+                self.assertIn("Lovely can load at startup.", message)
+                self.assertNotIn("Exception", message)
+                self.assertNotIn("Watch.ps1:", message)
+                self.assertFalse(list(self.work.iterdir()))
+
+    @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
+    def test_player_resume_flag_selects_native_slot_and_rejects_old_paths(self):
+        self.shell(r"""
+& $watch -AssembleOnly -RunDir 'next run' -Resume -Waves 2
+foreach ($name in 'latest', 'original') {
     $rejected = $false
-    try { & $watch -AssembleOnly -RunDir output -Resume $case }
-    catch { $rejected = $true; Write-Host $_.Exception.Message }
-    if (!$rejected -or (Test-Path -LiteralPath output)) { throw "Unexpected fallback for $case" }
+    try { & $watch -AssembleOnly -RunDir unused -Resume $name }
+    catch { $rejected = $true }
+    if (!$rejected -or (Test-Path -LiteralPath unused)) { throw 'Unexpected fallback' }
 }
-$rejected = $false
-try { & $watch -Verify mismatch } catch { $rejected = $true }
-if (!$rejected -or (Test-Path -LiteralPath 'mismatch\session.json')) { throw 'Invalid report published' }
 """)
-
-        for reason in ("defeated run", "digest mismatch", "Unexpected delivery"):
-            self.assertIn(reason, out)
+        run = self.work / "next run"
+        expected, settings, _ = assemble.compose(2, resume=True)
+        code = run / "mods/AutoBound/watch.lua"
+        self.assertEqual(code.read_bytes(), expected.encode())
+        self.assertEqual(load(run / "manifest.json")["options"], settings)
+        LiveControls().play("makeNativeSave()", program=expected)
+        self.assertEqual({p.name for p in run.rglob("*") if p.is_file()}, {"manifest.json", "watch.lua", "lovely.toml"})
 
     @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
     def test_update_policy_and_recorded_build(self):
@@ -184,12 +260,11 @@ if (!$rejected -or (Test-Path -LiteralPath 'mismatch\session.json')) { throw 'In
         steam = self.work / "Steam/steamapps"
         steam.mkdir(parents=True)
         (steam / "libraryfolders.vdf").write_text(f'"path" {json.dumps(str(library.parent))}\n', encoding="utf8")
-        self.scene("before")
         out = self.shell(r"""
 $game = '.\example library\steamapps\common\Slotbound'
 & $watch -AssembleOnly -SteamExe "$PWD\Steam\steam.exe" -RunDir metadata -Waves 2
 Add-Content -LiteralPath "$game\Slotbound.dat" -Value 'content update'
-& $watch -AssembleOnly -GameDir $game -RunDir content -Resume before
+& $watch -AssembleOnly -GameDir $game -RunDir content -Resume
 function Assert-RejectedInstallation {
     $rejected = $false
     try { & $watch -AssembleOnly -GameDir $game -RunDir rejected }
@@ -224,21 +299,6 @@ Assert-RejectedInstallation
             self.assertEqual(info["catalog"], self.spec["build"])
             self.assertEqual(info["options"]["build"], updated)
             self.assertEqual(info["game"]["Slotbound.dat"] == self.spec["game"]["Slotbound.dat"], folder == "metadata")
-        self.assertEqual(info["options"]["resume"]["after"], 2)
-        # Exercise a new build ID through the generated program, journal and native checkpoint.
-        run = self.work / "metadata"
-        mods = run / "mods"
-        with LuaState(test_scene.DLL) as vm:
-            vm.execute("package.loaded.lovely={mod_dir=" + lua_value(mods.as_posix()) + "}")
-            vm.execute(Path(test_scene.__file__).with_name("scene.lua").read_text(encoding="utf8"))
-            vm.execute("initialSpeed=3")
-            vm.execute((mods / "AutoBound/watch.lua").read_text(encoding="utf8"))
-            vm.execute("testFrames()")
-        events = list(read_lines(mods / "watch.jsonl"))
-        ref = next(e["data"] for e in reversed(events) if e["kind"] == "checkpoint")
-        slot = mods / "checkpoint-2.json"
-        self.assertEqual(load(slot)["build"], updated)
-        ref["sha256"] = digest(slot)
-        (mods / "watch.jsonl").write_bytes(b"".join(json.dumps(e).encode() + b"\n" for e in events))
-        summary = json.loads(self.shell("& $watch -Verify metadata"))
-        self.assertEqual(summary["checkpoint"], ref)
+        self.assertIs(info["options"]["resume"], True)
+        program = (self.work / "metadata/mods/AutoBound/watch.lua").read_text(encoding="utf8")
+        LiveControls().play(program=program)

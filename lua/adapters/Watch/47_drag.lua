@@ -61,10 +61,6 @@ local function aim(b,donor,host,p)
 end
 function W.release()
    local p=W.pending
-   if p and p.preview then
-      pcall(W.lockPanel.close)
-      p.preview=nil
-   end
    if p and p.held then
       move(p.held,p.originX,p.originY)
       W.b:setRosterHeld(p.held,false)

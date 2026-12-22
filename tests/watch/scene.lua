@@ -184,6 +184,7 @@ function testFrames()
       end
       loop()
       love.draw()
+      if afterTestDraw and afterTestDraw(frame)then return end
       if quit then return end
    end
    error("Session did not stop")

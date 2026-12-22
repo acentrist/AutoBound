@@ -1,6 +1,39 @@
 -- A native save carries the game state. Keep an independent observation
 -- so an incomplete restore cannot issue purchases or alter the roster.
 do
+local owned=setmetatable({},{__mode="k"})
+function W.ownedLocks()
+   local ids={}
+   for _,u in ipairs(W.b.rosterUnits)do
+      if owned[u]then
+         assert(u.absorbLocked==true and not u.isShadowMinion,"Lost owned lock")
+         ids[#ids+1]=W.id(u)
+      end
+   end
+   return ids
+end
+function W.bindLocks(ids,raw)
+   assert(W.resumed and not W.started and not next(owned),"Locks already restored")
+   for _,id in ipairs(ids)do
+      local u=raw[id]
+      assert(u and not u.isShadowMinion and u.absorbLocked==true and not owned[u],"Missing saved lock")
+      owned[u]=true
+   end
+end
+
+function W.bindRoster(rows,detail,last)
+   local list=W.b.rosterUnits
+   assert(not W.started and W.nextId==0 and #list==#rows and #list==#detail and #list>0
+          and last%1==0 and last<2^53,"Changed saved roster")
+   local used={}
+   for i,u in ipairs(list)do
+      local id=rows[i].id
+      assert(id%1==0 and id>0 and id<=last and not used[id]and not W.identities[u],"Invalid saved identity")
+      used[id]=true;W.identities[u]=id
+      W.branches[id]=detail[i].branch
+   end
+   W.nextId=last
+end
 local function observation()
    local f,_,raw=W.field()
    local detail={}
@@ -8,11 +41,11 @@ local function observation()
       detail[i]={branch=W.branches[f.units[i].id],subclass=u.subclassKey or u.subclass,
                  locked=u.absorbLocked==true,choices=(u.awakening or {}).selected or {}}
    end
-   return {field=f,detail=detail,last=W.lastId(),cores=W.inventory(),grid=assert(W.grid(),"Missing saved grid"),
+   return {field=f,detail=detail,last=W.nextId,cores=W.inventory(),grid=assert(W.grid(),"Missing saved grid"),
            credits=freeSpinCredits,spins=spinsLeft,gold=coins,essence=jungsu,seed=W.b.endless.seed,
            shield=not not W.b._earlyBaseShieldUsed,door=W.b.endless.doorDepth},raw
 end
-function W.checkpoint()
+function W.afterWave()
    local save=W.privateCheckpoint()
    local state=observation()
    state.owned=W.ownedLocks()
@@ -22,6 +55,9 @@ function W.checkpoint()
           "Incomplete native checkpoint")
    W.storeCheckpoint(save,state)
    W.status("Private checkpoint saved after W"..W.closed,true)
+end
+function W.validateResume(m)
+   assert(m.isEndlessWindow()and m.getRunSave(1)==W.privateSlot,"Wrong Endless save")
 end
 function W.startContinuation()
    local b,expected=assert(battlefield),assert(W.expectedField)
