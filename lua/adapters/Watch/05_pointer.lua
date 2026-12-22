@@ -80,7 +80,13 @@ local function cue(p,r,step)
       -- One opt-in frame per action type. The timed Hammer path stays light.
       pcall(W.inspectLayout,"pointer "..p.name)
    end
-   if step=="lift"then
+   if step=="focus"then
+      local x,y=center(r)
+      if not valid(x,y)then return end
+      s.x,s.y=sample(t)
+      s.tx,s.ty=x,y
+      s.start=t;s.duration=.12
+   elseif step=="lift"then
       if not valid(s.dropX,s.dropY)then current=nil;return end
       s.x,s.y,s.tx,s.ty=s.tx,s.ty,s.dropX,s.dropY
       s.start=t;s.duration=.14

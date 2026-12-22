@@ -82,7 +82,7 @@ function W.progress(p,r)
    elseif name=="awaken"then line="Awakening "..r.stage.." | "..label("awakening",r.choice)
    elseif name=="door"then line="Door "..info.depth.." | "..r.reward
    elseif name=="absorb_lock"then
-      line=(r.locked and "Protected unit "or "Released unit ")..r.id
+      line=(r.skipped and "No lock control for unit "or r.locked and "Protected unit "or "Released unit ")..r.id
    elseif name=="bulk_intake"then line=("Held absorb | %d conversions | Lv%d"):format(r.taken,r.level)
    end
    if line then W.status(line,true)end

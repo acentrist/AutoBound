@@ -225,10 +225,12 @@ def confirm(name, info, receipt):
     elif name == "absorb_mode":
         require(receipt["enabled"] is info["enabled"], "Wrong merge mode")
     elif name == "absorb_lock":
+        skipped = receipt.get("skipped", False)
         require(number(info["id"]) and number(receipt["id"]) and info["id"] == receipt["id"] > 0
                 and number(info["count"]) and number(receipt["count"]) and info["count"] == receipt["count"] >= 2
                 and type(info["enabled"]) is bool and info["before"] is (not info["enabled"])
-                and receipt["locked"] is info["enabled"], "Wrong lock receipt")
+                and type(skipped) is bool and receipt["locked"] is info["before" if skipped else "enabled"],
+                "Wrong lock receipt")
     elif name == "absorb_drag":
         require(info["victim"] != info["receiver"]
                 and all(info[k] == receipt[k] for k in ("victim", "receiver", "signature")), "Wrong intake preview")

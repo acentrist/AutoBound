@@ -28,7 +28,7 @@ TARGET = dict(menu_title="menu1", menu_endless="mode2", menu_stage="stage1", men
               menu_difficulty="diff2", menu_nudge="machine1", shop_open="section_shop",
               shop_reroll="shop_reroll1", shop_close="section_battlefield", stone_open="section_stone",
               spin="spin", stone_spin="spin", battle="ready", absorb_mode="absorb", absorb_drag="roster",
-              absorb_lock="absorbLock", place="roster", core_resume="corescroll", core_defer="core_back", core_park="core_back",
+              absorb_lock="panel_lock", place="roster", core_resume="corescroll", core_defer="core_back", core_park="core_back",
               core_discard="core_right",
               core_confirm="core_right", core_reroll="core_right")
 DESTINATIONS = {

@@ -121,11 +121,29 @@ class Workflows(unittest.TestCase):
         self.assertEqual(self.play("mergeByDrag", "hidden", "unit unavailable")["actions"], 1)
         self.assertEqual(self.play("mergeByDrag", "stop")["actions"], 1)
 
+    def test_protect_whole_group_then_release_only_the_reserve(self):
+        out = self.play("protectTransfers")
+        self.assertEqual(out["transactions"], {"absorb_lock": 9})
+        metrics = out["absorption"]
+        self.assertEqual((metrics["locks"], metrics["unlocks"]), (8, 1))
+        self.assertGreater(metrics["lock_s"], 0)
+        self.assertEqual(self.play("protectTransfers", "offline")["actions"], 0)
+        out = self.play("protectTransfers", "hidden")
+        self.assertEqual(out["absorption"]["locks"], 0)
+        self.assertEqual(out["absorption"]["skipped"], {"lock": 1})
+        self.assertEqual(self.play("protectTransfers", "stop")["actions"], 0)
+
+    def test_a_changed_or_unconfirmed_lock_cannot_authorize_a_hold(self):
+        for fault, reason in [("stale", "Stale control"), ("wrong", "wrong lock"), ("lost", "No receipt")]:
+            with self.subTest(fault=fault):
+                self.assertEqual(self.play("protectTransfers", fault, reason)["actions"], 0)
+
     def test_hold_commits_once_or_falls_back_before_delivery(self):
         out = self.play("heldTransfers")
         self.assertEqual(out["transactions"], {"absorb_drag": 1, "bulk_intake": 1})
         self.assertEqual(out["absorption"]["grouped"], 6)
         self.assertIn("Held absorb | 6 conversions | Lv322", self.progress)
+        self.assertEqual(self.play("heldTransfers", "late")["absorption"]["grouped"], 6)
         for fault in ("hidden", "changed", "unlocked", "off"):
             with self.subTest(fault=fault):
                 out = self.play("heldTransfers", fault, bulk=fault != "off")

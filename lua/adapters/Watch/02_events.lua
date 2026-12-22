@@ -11,7 +11,8 @@ local scopes={
    core_select="core",core_defer="core",core_reroll="core",core_skip="core",core_park="core",
    core_confirm="core",core_discard="core",inventory_open="field",core_resume="field",
    arm="field",core_symbol="field",spin="field",hammer_stop="field",nudge="field",
-   absorb_mode="field",absorb_drag="field",intake="modal",bulk_intake="modal",place="field",battle="field",door="modal"
+   absorb_mode="field",absorb_drag="field",absorb_lock="field",intake="modal",bulk_intake="modal",
+   place="field",battle="field",door="modal"
 }
 -- Labels on some section icons describe an unrelated gamepad binding.
 -- Dispatch only this explicit list, never a target's action property.
@@ -19,7 +20,7 @@ local shortcuts={
    absorb_mode="absorb",battle="battle",shop_open="shop",stone_open="stone",
    spin="spin",stone_spin="spin"
 }
-local methods={menu_favorite_open="favorite",arm="inventory",hire_open="inventory",bulk_intake="hold",
+local methods={menu_favorite_open="favorite",arm="inventory",hire_open="inventory",bulk_intake="hold",absorb_lock="lock",
                hammer_stop="hammer",place="roster",absorb_drag="roster",core_symbol="symbol"}
 function W.surface()
    local ctx=Controller.bridge.detect()
@@ -51,6 +52,13 @@ local function locate(c,p)
    if c.via=="hammer"then return slot.spin and slot.spin.active end
    if c.via=="symbol"then return ui._manualCoreTargetingKey and lastLayout and lastLayout.grid end
    local targets=Controller.bridge.targets(ctx)or {}
+   if c.via=="lock"then
+      if p.preview then return p.dismiss and true or W.bulkInput.button(p.preview)end
+      for _,r in ipairs(targets)do
+         if r.group=="unit"and W.knownId(r.id)==p.info.id then return W.find(r.id,targets)end
+      end
+      return
+   end
    if c.via=="roster"then
       -- A lifted unit leaves the controller list. When it was the only
       -- fighter, continue just this drag on the still-visible field.
@@ -79,6 +87,20 @@ local function deliver(p,r)
       Controller.clickAt(r.x+(i%3+.5)*r.w/3,r.y+(math.floor(i/3)+.5)*r.h/3)
    elseif c.via=="roster"then
       return W.moveUnit(p)
+   elseif c.via=="lock"then
+      if not p.preview then
+         assert(W.knownId(r.id)==p.info.id and r.group=="unit","Wrong protection preview")
+         p.preview=r.id
+         W.bulkInput.open(p.preview)
+         return "preview",false
+      end
+      if not p.dismiss then
+         local x,y=point(r)
+         W.bulkInput.activate(p.preview,x,y)
+      end
+      W.bulkInput.close()
+      p.preview=nil
+      if p.dismiss then return "dismiss",true end
    else
       local x,y=point(r)
       if c.via=="favorite"then
@@ -106,7 +128,7 @@ function W.issue(name,id,details,ack,guard,timeout,ready)
    local command=shortcuts[name]
    if name=="nudge"and id:match("^nudge[123]$")then command=id end
    local c={id=id,screen=screen,via=command and "action"or methods[name]or "target",command=command}
-   local target=locate(c)
+   local target=locate(c,{info=details,name=name})
    if not target then return W.wait(screen.." / "..id)end
    local now=W.time()
    local delay=c.via=="hammer"and 0 or screen=="modal"and .48 or screen=="core"and .32 or .18

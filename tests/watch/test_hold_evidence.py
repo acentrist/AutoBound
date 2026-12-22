@@ -33,7 +33,7 @@ def journal(case, *, enabled=True, interrupt=False, button="imprint_absorbAll_7"
     emit("guard", identity="AutoBoundWatch")
     emit("start", wave=0, empty=True, stage=1, endless=True, machine="nudge", hp=7)
     preview = case["info"]["preview"]
-    lock = dict(id="absorbLock", screen="field", via="lock")
+    lock = dict(id="panel_lock", screen="field", via="lock")
     for action, (uid, protect) in enumerate(toggles, 1):
         info = dict(id=uid, enabled=protect, before=not protect, count=preview["count"])
         emit("request", action=action, name="absorb_lock", info=info, control=lock)

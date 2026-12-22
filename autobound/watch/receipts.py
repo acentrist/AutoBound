@@ -75,6 +75,10 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
         elif kind == "delivery":
             require(pending and pending["expected"] and x["action"] == actions + 1 and frame > pending["last"],
                     "Unexpected delivery or same-frame action")
+            if pending["name"] == "absorb_lock" and x["step"] == "dismiss":
+                require(pending["expected"] == ["activate"], "Lock dismissed without preview")
+                pending["expected"] = ["dismiss"]
+                pending["dismissed"] = True
             require(x["control"] == pending["control"] and x["step"] == pending["expected"].pop(0),
                     "Delivery differs from visible intent")
             pending["last"] = frame
@@ -117,7 +121,11 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                 require(not spin and receipt["wave"] == closed+1, "Unsettled Nudge")
             elif name == "absorb_lock":
                 lock_seconds += at - pending["at"]
-                if receipt["locked"]:
+                require(receipt.get("skipped", False) is pending.get("dismissed", False),
+                        "Lock receipt differs from delivery")
+                if receipt.get("skipped"):
+                    skipped["lock"] += 1
+                elif receipt["locked"]:
                     owned.add(receipt["id"])
                     locks += 1
                 else:

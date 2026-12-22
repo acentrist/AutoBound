@@ -187,6 +187,10 @@ local function aim(b,donor,host,p)
 end
 function W.release()
    local p=W.pending
+   if p and p.preview then
+      pcall(W.bulkInput.close)
+      p.preview=nil
+   end
    if p and p.holding then
       pcall(W.bulkInput.release)
       p.holding=nil

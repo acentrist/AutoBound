@@ -59,6 +59,41 @@ function W.protectGroup(t,v,team,raw,a,deploy,lockSeconds)
    end
 end
 
+-- The lock is on the selected unit's panel. Wait for that panel to slide
+-- into place. If it never appears, dismiss the preview without clicking.
+function W.requestLock(t,u,proof)
+   local api=W.bulkInput
+   local row=W.find(u)
+   if not row or row.group~="unit"or not api.available()then return false end
+   local info=proof.info
+   W.present(info.enabled and "protect unit"or "unlock donor")
+   local function ready()
+      local p=W.pending
+      if not p.preview then return true end
+      assert(p.preview==u,"Changed protection preview")
+      local target=api.button(u)
+      if not target then
+         p.focus=nil
+         if W.time()-p.issued<1.5 then return false end
+         p.dismiss=true
+      elseif not p.focus then
+         p.focus=true;p.delay=.12
+         if W.pointer then W.pointAt(p,target,"focus")end
+         return false
+      end
+      return true
+   end
+   local function ack()
+      if W.pending.dismiss then
+         assert(proof.guard(),"Dismissed lock changed the roster")
+         t.individual=true;t.unavailable=u
+         return {id=info.id,count=info.count,locked=info.before,skipped=true}
+      end
+      return proof.ack()
+   end
+   return W.issue("absorb_lock","panel_lock",info,ack,proof.guard,5,ready)
+end
+
 -- The previous transaction must finish before reconsidering the roster.
 -- A missing control before delivery can only fall back to the same pair.
 function W.prepareGroup(t,v,team,raw,a,deploy)
@@ -68,7 +103,10 @@ function W.prepareGroup(t,v,team,raw,a,deploy)
    if change then
       local u=raw[change.id]
       local proof=W.lockProof(u,change.enabled)
-      if bridge.toggle(u,proof)then return true end
+      if t.individual and not change.enabled and change.id==a.victim and t.unavailable==u then
+         error("Cannot release selected donor")
+      end
+      if W.requestLock(t,u,proof)then return true end
       t.individual=true
       assert(change.enabled or change.id~=a.victim,"Cannot release selected donor")
       return true
@@ -87,6 +125,9 @@ function W.tryGroup(t,q,targets)
    end
    local proof=button and W.holdEvidence(q)
    if not proof then
+      -- A new modal can be visible one frame before it lists its buttons.
+      q.opened=q.opened or W.time()
+      if not button and W.time()-q.opened<.45 then return W.wait("hold control")end
       W.record("state",{holdSkipped=button and "eligibility"or "button",victim=q.info.victim})
       q.group=nil;t.individual=true
       return false

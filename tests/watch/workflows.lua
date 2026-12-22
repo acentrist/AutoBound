@@ -409,6 +409,67 @@ function mergeByDrag(wrong)
    end)
    assert(not t.intake and not W.train(t,false))
 end
+function protectTransfers(fault)
+   local f=holdField(21)
+   local t={spins=1,plan={bet=1},absorbed=true}
+   b.absorbMode=true
+   local active,calls,draws=nil,0,0
+   W.bulkInput={
+      available=function()return fault~="offline"end,
+      lockSeconds=.45,
+      open=function(u)
+         assert(not active and not u.isShadowMinion)
+         active=u;draws=0
+      end,
+      button=function(u)
+         assert(active==u)
+         draws=draws+1
+         if fault~="hidden"and draws>3 then return rect(460)end
+      end,
+      activate=function(u,x,y)
+         assert(u==active and x==460 and y==60)
+         calls=calls+1
+         if fault=="lost"then return end
+         if fault=="wrong"then u=f.host end
+         u.absorbLocked=not u.absorbLocked
+      end,
+      close=function()assert(active);active=nil end
+   }
+   local v,team,raw=W.view()
+   local a=assert(E.vanguard.absorb(v,team,nil,false))
+   for i=1,12 do
+      local busy,group=W.prepareGroup(t,v,team,raw,a,false)
+      if not busy then
+         assert(group and calls==#group.plan.protect and calls==8)
+         assert(f.phantom.absorbLocked and f.reserve.absorbLocked and f.extra.absorbLocked)
+         assert(not f.host.absorbLocked and not f.follower.absorbLocked)
+         local requested={victim=W.id(f.reserve),reason="reserve"}
+         assert(W.prepareGroup(t,v,team,raw,requested,false))
+         for j=1,20 do step();if not W.pending then break end end
+         assert(not W.pending and calls==9 and not active and not f.reserve.absorbLocked)
+         return
+      end
+      if fault=="offline"then assert(not W.pending and t.individual and calls==0);return end
+      assert(W.pending.name=="absorb_lock")
+      for j=1,110 do
+         step()
+         if active and fault=="stop"then
+            W.finish("operator")
+            assert(not active and calls==0)
+            return
+         end
+         if active and fault=="stale"then f.extra.absorbLocked=true end
+         if not W.pending then break end
+      end
+      assert(not W.pending and not active)
+      if fault=="hidden"then
+         assert(t.individual and calls==0 and not f.phantom.absorbLocked)
+         assert(not W.prepareGroup(t,v,team,raw,a,false))
+         return
+      end
+   end
+   error("No group after locking")
+end
 function heldTransfers(fault)
    local f=holdField(6)
    local d,h=f.donors[1],f.host
@@ -431,10 +492,10 @@ function heldTransfers(fault)
       end,
       finished=function()return finished end,
       release=function()released=released+1 end,
-      toggle=function()error("Already locked")end
+      available=function()error("Already locked")end
    }
    controls.imprint_convert_1=450
-   if fault~="hidden"then controls.imprint_absorbAll_2=460 end
+   if fault~="hidden"and fault~="late"then controls.imprint_absorbAll_2=460 end
    assert(W.train(t,false))
    act("absorb_drag",nil,function()
       b.imprintModal={absorber=h,victim=d,pending={id="relentless"},preview={maxSlots=5,action={kind="convert"}}}
@@ -442,6 +503,16 @@ function heldTransfers(fault)
    if fault=="unlocked"then f.phantom.absorbLocked=false end
    if fault=="changed"then f.mass.victims=function()return {d}end end
    assert(W.imprint(t))
+   if fault=="hidden"then
+      assert(not W.pending and pressed==0)
+      seconds=seconds+.5
+      assert(W.imprint(t))
+   elseif fault=="late"then
+      assert(not W.pending and pressed==0)
+      seconds=seconds+.2
+      controls.imprint_absorbAll_2=460
+      assert(W.imprint(t))
+   end
    if fault=="hidden"or fault=="unlocked"or fault=="changed"or not W.bulk then
       act("intake",450,function()f.remove(d);b.imprintModal=nil end)
       assert(t.absorbed and not t.intake and pressed==0)

@@ -127,6 +127,20 @@ class Pointer(unittest.TestCase):
         cursorImage={};render(.6);verify()
         """)
 
+    def test_lock_follows_the_actor_then_the_rendered_badge(self):
+        self.lua.execute("""
+        local p=request("lock",{id=9})
+        local badge={x=70,y=104,w=18,h=16}
+        W.pointAt(p,{fx=270,fy=188})
+        render(.18);at(270,188)
+        W.pointAt(p,badge,"focus")
+        render(.24);at(174.5,150)
+        render(.33);at(79,112)
+        W.pointAt(p,badge,"activate")
+        render(.34);at(79,112)
+        assert(radius and W.pointerStats.errors==0 and W.pointerStats.targets==1)
+        """)
+
     def test_roster_lift_and_drop_follow_unit_focus(self):
         self.lua.execute("""
         local a,b={id=1,x=282,y=206},{id=2,x=353,y=233}
