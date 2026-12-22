@@ -99,6 +99,48 @@ class Scene(unittest.TestCase):
         self.assertEqual(journal(False), with_pointer)
         self.assertNotIn("pointer", self.result)
 
+    def test_focus_hover_and_accidental_clicks_leave_the_same_journal(self):
+        self.session(False)
+        baseline = self.events[1:-1]
+        self.session(False, inputs="""
+        local g,h=love.graphics,love.handlers
+        local function noop()end
+        for _,key in ipairs({"push","pop","origin","setScissor","setColor","setLineWidth","circle","scale"})do
+           g[key]=noop
+        end
+        cursorImage={}
+        local focused,draws,hovered,placed=true,0,0,false
+        local regain
+        h.mousefocus=function(f)focused=f end
+        h.mousemoved=function()hovered=hovered+1 end
+        g.translate=function()placed=true end
+        g.draw=function(image)
+           assert(rawequal(image,cursorImage))
+           draws=draws+1
+           assert(draws==1,"Two cursor draws in one frame")
+        end
+        love.draw=function()if focused then g.draw(cursorImage,50,60)end end
+        function injectTestInput(n)
+           if n>1 and focused then assert(draws==1)end
+           if not regain and not focused and placed then regain=n end
+           if battlefield then assert(regain and hovered==2)end
+           if regain and n==regain+1 then assert(placed and hovered==1)end
+           if regain and n==regain+2 then assert(not placed and hovered==2)end
+           draws=0;placed=false
+           h.mousefocus(n%4~=0)
+           if regain and n==regain then h.mousemoved(50,60,0,0,false)end
+           if regain and n==regain+1 then h.mousemoved(53,60,3,0,false)end
+           h.mousepressed(500,60,1,false,1)
+           h.mousereleased(500,60,1,false,1)
+        end
+        """)
+        self.assertEqual(self.events[1:-1], baseline)
+        stats = self.result["pointer"]
+        self.assertGreater(stats["native"], 0)
+        self.assertGreater(stats["sprite"], 0)
+        self.assertEqual(stats["errors"], 0)
+        self.assertEqual(self.result["muted"]["input"], self.events[-1]["frame"])
+
     def test_speed_is_always_left_to_the_player(self):
         for initial in (1, 2, 3, None):
             with self.subTest(initial=initial):
