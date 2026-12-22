@@ -137,12 +137,16 @@ function W.issue(name,id,details,ack,guard,timeout,ready)
    local c={id=id,screen=screen,via=command and "action"or methods[name]or "target",command=command}
    local target=locate(c,{info=details,name=name})
    if not target then return W.wait(screen.." / "..id)end
+   -- A resumed field can list all eight cores while their toolbar is
+   -- still below the viewport. Do not aim or dispatch until it arrives.
+   local icon=screen=="field"and id:match("^core[1-8]$")
+   if icon and not visible(target)then return W.wait("equipped core in view")end
    local now=W.time()
    local imprint=name=="intake"or name=="bulk_intake"
    local delay=c.via=="hammer"and 0 or imprint and .095 or screen=="modal"and .12
                or (screen=="field"or screen=="shop"or screen=="stones")and .08 or .18
    local p={id=W.accepted+1,name=name,control=c,info=details,start=W.frame,issued=now,delay=delay,
-            last=now,imprint=imprint,sliding=imprint and not visible(target),
+            last=now,imprint=imprint,icon=icon,sliding=imprint and not visible(target),
             deadline=now+(timeout or 12),guard=guard,ready=ready,ack=ack}
    W.pending=p
    if W.pointer then W.pointAt(p,target)end
@@ -174,12 +178,12 @@ function W.poll()
       local now=W.time()
       p.delay=p.delay-math.min(.04,now-p.last)
       p.last=now
-      -- Imprint buttons may be listed while still outside the viewport.
+      -- Sliding controls can still be listed outside the viewport.
       -- Give the pointer its travel time from the first visible frame.
       if p.sliding then
          local button=locate(p.control,p)
          if not button or not visible(button)then return true end
-         p.sliding=nil;p.delay=.095
+         p.sliding=nil;p.delay=p.imprint and .095 or .08
          if W.pointer then W.pointAt(p,button)end
       end
       if p.delay>0 then return true end
@@ -188,7 +192,8 @@ function W.poll()
       if p.guard then assert(p.guard(),"Stale control for "..p.name)end
       if p.ready and not p.ready()then return true end
       local target=assert(locate(p.control,p),"Lost control "..p.control.id.." for "..p.name)
-      if p.imprint and not visible(target)then p.sliding=true;return true end
+      if p.icon then assert(W.coreButton(p.info.id)==p.control.id,"Equipped core changed")end
+      if (p.imprint or p.icon)and not visible(target)then p.sliding=true;return true end
       local step,done=deliver(p,target)
       if not step then
          assert(p.held and p.unmatched and p.name=="absorb_drag","Missing controller step")

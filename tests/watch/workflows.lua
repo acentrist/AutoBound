@@ -355,7 +355,23 @@ function armSpin(stale)
    held[1].inst._oldCrownTargetSym="W"
    assert(W.spin(t)and not W.pending)
    held[2].inst._banStampPendingSym="A";held[2].inst._banStampPendingWave=0
-   nextAction("arm",110,function()ui._manualCoreTargetingKey="BanStamp"end)
+   if stale=="slide"or stale=="swapped"then
+      controls.core2=1350
+      assert(W.spin(t)and not W.pending and not delivered)
+      controls.core2=110
+      assert(W.spin(t)and W.pending and not delivered)
+      controls.core2=1350
+      for i=1,10 do step()end
+      assert(W.pending.sliding and not delivered)
+      controls.core2=110
+      step()
+      assert(not W.pending.sliding and not delivered)
+      if stale=="swapped"then held[2],held[4]=held[4],held[2]end
+      act("arm",110,function()ui._manualCoreTargetingKey="BanStamp"end)
+      stale=false
+   else
+      nextAction("arm",110,function()ui._manualCoreTargetingKey="BanStamp"end)
+   end
    nextAction("core_symbol",570,function()
       ui._manualCoreTargetingKey=nil;held[2].inst._banStampPendingWave=1
    end)

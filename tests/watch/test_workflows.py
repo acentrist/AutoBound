@@ -132,6 +132,10 @@ class Workflows(unittest.TestCase):
         self.assertEqual(out["transactions"], {"arm": 3, "core_symbol": 1, "spin": 1})
         self.assertEqual(self.play("armSpin", True, "Spin changed")["actions"], 3)
 
+    def test_resumed_inventory_must_be_visible_and_still_in_the_same_slot(self):
+        self.assertEqual(self.play("armSpin", "slide")["transactions"]["arm"], 3)
+        self.assertEqual(self.play("armSpin", "swapped", "Equipped core changed")["actions"], 0)
+
     def test_only_held_unit_disappears_from_controller_targets(self):
         self.assertEqual(self.play("placeLastUnit")["transactions"], {"place": 1})
         self.assertEqual(self.play("placeLastUnit", "hidden")["actions"], 0)
