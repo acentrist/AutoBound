@@ -26,11 +26,11 @@ Move the pointer normally to see the game's tooltips and imprints. During this l
 
 ### Following the pointer
 
-During preparation, the pointer follows the controls AutoBound selects. It moves from the donor to the recipient for an absorption. A short gold ring marks activation. AutoBound aligns the game's loaded cursor image with each target using its hotspot. If the game omits its cursor pass, AutoBound draws the same image over the finished frame. When that image is unavailable or drawn to an unfamiliar surface, a small gold arrow marks the target and the original pointer can remain visible. No Windows cursor movement or simulated mouse input is involved.
+During preparation, the pointer follows the selected controls. It moves from the donor to the recipient for an absorption and stays at the last target between actions. A short gold ring marks activation. AutoBound uses only Slotbound's loaded cursor image, aligned by its hotspot. Some frames have a cursor on a canvas, others draw it directly to the window, and some omit it. While guiding, AutoBound defers draws of that exact image and draws it once over the finished frame. If the image is unavailable the game draws normally. Windows cursor movement and simulated mouse input are never needed.
 
 Move your mouse to inspect an item or a character. The visual guide yields to you for two seconds after the last movement. Hover and tooltips continue to follow the physical mouse. The guide stays off in battle. Launch with `AutoBound.cmd -NoPointer` to disable it for a session.
 
-The [renderer](../lua/adapters/Watch/05_pointer.lua) maps the current control's focus point into the game viewport. It skips a missing or out-of-bounds point and leaves the controller timing alone. The `pointer` section in `mods/result.json` counts targets, unavailable points and rendering errors. Frame counts distinguish a redirected cursor draw (`native`), a separate draw of the same image (`sprite`) and the fallback arrow (`overlay`). It stores no pointer positions.
+The [renderer](../lua/adapters/Watch/05_pointer.lua) maps the current control's focus point into the game viewport. It skips a missing or out-of-bounds point and leaves the controller timing alone. The `pointer` section in `mods/result.json` counts targets, unavailable points by action and rendering errors. Frame counts distinguish a deferred cursor draw (`native`) from a draw when Slotbound omitted the pointer (`sprite`). Both use the same image. The pointer diagnostics store no mouse positions.
 
 ## How the session works
 

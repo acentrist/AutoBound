@@ -22,18 +22,18 @@ class Pointer(unittest.TestCase):
         width,height,zoom,ox,oy=3440,1440,4,440,0
         function toVirtual(x,y)return (x-ox)/zoom,(y-oy)/zoom end
         local function noop()end
-        depth=0
+        depth=0;cursorImage={}
         g={
            getDimensions=function()return width,height end,
-           push=function(which)assert(which=="all");depth=depth+1 end,
-           pop=function()depth=depth-1 end,
-           translate=function(x,y)mx=x;my=y end,scale=noop,setColor=noop,
+           push=function(which)assert(which=="all");depth=depth+1;saved=canvas end,
+           pop=function()depth=depth-1;canvas=saved end,
+           translate=function(x,y)mx=x;my=y end,scale=function(s)size=s end,setColor=noop,
            origin=noop,setScissor=noop,setLineWidth=noop,
            circle=function(_,_,_,r)radius=r end,polygon=function()arrow=true end,
            getCanvas=function()return canvas end,
-           inverseTransformPoint=function(x,y)return x-10,y-20 end,
+           setCanvas=function(value)canvas=value end,
            draw=function(texture,...)
-              if texture==cursorImage then native={...}
+              if texture==cursorImage then native={...};calls=calls+1;onCanvas=canvas
               else assert(texture=="scene"and select("#",...)==0)end
            end
         }
@@ -43,7 +43,7 @@ class Pointer(unittest.TestCase):
            if cursorImage then g.draw(cursorImage,300,400,0,2,2)end
         end
         function render(t)
-           mx=nil;my=nil;arrow=nil;native=nil;radius=nil
+           mx=nil;my=nil;arrow=nil;native=nil;radius=nil;size=nil;calls=0
            now=t
            local original=g.draw
            W.drawWithPointer(draw)
@@ -63,12 +63,12 @@ class Pointer(unittest.TestCase):
         W.pointAt(p,spin)
         render(0);at(320,180)
         render(.07);at(248.5,156.5)
-        render(.15);at(177,133);assert(arrow)
+        render(.15);at(177,133);assert(native and not arrow and size==4)
         W.pointAt(p,spin,"activate")
         render(.19);at(177,133);assert(radius>2)
         width,height,zoom,ox,oy=1280,1024,2,0,152
-        render(.23);at(177,133)
-        render(.62);assert(not arrow and W.pointerStats.errors==0)
+        render(.23);at(177,133);assert(size==2)
+        render(1.62);at(177,133);assert(not radius and W.pointerStats.errors==0)
         """)
 
     def test_renders_only_the_cursor_and_restores_on_native_failure(self):
@@ -76,9 +76,9 @@ class Pointer(unittest.TestCase):
         cursorImage={}
         W.pointAt(request("target"),{fx=235,fy=219})
         render(.2)
-        assert(table.concat(native,",")=="1370,856,0,2,2"and not arrow and W.pointerStats.native==1)
+        at(235,219);assert(calls==1 and not arrow and W.pointerStats.native==1)
         canvas=true;render(.25)
-        assert(native[1]==300 and native[2]==400 and arrow)
+        at(235,219);assert(calls==1 and not onCanvas and canvas and not arrow)
         canvas=nil
         local original=g.draw
         local ok,why=pcall(W.drawWithPointer,function()error("scene error")end)
@@ -97,19 +97,34 @@ class Pointer(unittest.TestCase):
         W.inspectUntil=1;render(.3);assert(not native and not arrow)
         W.inspectUntil=nil
         g.draw=function(t)if t==cursorImage then error("Image released")end end
-        render(.4);assert(arrow and W.pointerStats.overlay==1)
+        render(.4);assert(not native and not arrow and W.pointerStats.errors==1)
         """)
 
-    def test_native_hotspot_accounts_for_scale_and_existing_origin(self):
+    def test_same_image_and_hotspot_across_focus_changes_and_multiple_passes(self):
         self.lua.execute("""
         cursorImage={};cursorHotspotX=4;cursorHotspotY=1
         W.pointAt(request("target"),{fx=235,fy=219})
         render(.2)
-        assert(native[1]==1362 and native[2]==854 and not arrow)
-        draw=function()g.draw(cursorImage,0,0,0,2,2,4,1)end
-        render(.3)
-        assert(native[1]==1370 and native[2]==856 and native[6]==4 and native[7]==1)
-        assert(W.pointerStats.sprite==0 and W.pointerStats.native==2)
+        local function verify()
+           at(235,219)
+           assert(size==4 and calls==1 and not arrow and not onCanvas)
+           assert(native[1]==-4 and native[2]==-1)
+        end
+        verify()
+        draw=function()
+           canvas=true
+           g.draw(cursorImage,0,0,0,2,2,4,1)
+           canvas=nil
+           g.draw("scene")
+           g.draw(cursorImage,{transform=true})
+        end
+        render(.3);verify()
+        draw=function()g.draw("scene")end
+        render(.4);verify()
+        assert(W.pointerStats.sprite==1 and W.pointerStats.native==2)
+        cursorImage=nil;render(.5)
+        assert(not native and not arrow and calls==0)
+        cursorImage={};render(.6);verify()
         """)
 
     def test_roster_lift_and_drop_follow_unit_focus(self):
@@ -170,7 +185,7 @@ class Pointer(unittest.TestCase):
         toVirtual=function()error("resizing")end
         render(.4);assert(not arrow)
         toVirtual=nil
-        g.polygon=function()error("unsupported drawing")end
+        g.translate=function()error("unsupported drawing")end
         render(.6);assert(depth==0 and W.pointerStats.errors==1)
         """)
         self.assertFalse(assemble.compose(inspect=True)[1]["pointer"])

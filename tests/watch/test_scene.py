@@ -84,6 +84,9 @@ class Scene(unittest.TestCase):
         def journal(pointer):
             self.session(False, pointer=pointer, inputs="""
                 cursorImage={}
+                local function noop()end
+                for _,name in ipairs({"push","pop","origin","setScissor","translate","scale",
+                                       "setColor","setLineWidth","circle"})do love.graphics[name]=noop end
                 love.graphics.draw=function()end
                 love.draw=function()love.graphics.draw(cursorImage,1,2)end
             """)

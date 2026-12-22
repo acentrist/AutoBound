@@ -12,7 +12,7 @@ Run a private Stage 1 Endless session in Slotbound on Windows. The game uses its
 
 1. Double-click **AutoBound.cmd**. The first launch downloads the pinned Lovely 0.10.0 release and checks its digest. Keep the console open until cleanup finishes.
 2. Watch the game window and the console. AutoBound chooses the rate-ups, checks the Stone stand, shops, spins and manages the roster. The console shows the current wave, base HP, confirmed actions and elapsed time.
-3. Move the mouse to inspect characters or items. The on-screen guide yields for two seconds after movement. You can use the battle speed button or shortcut to choose 1×, 2× or 3×. Other gameplay commands, including drag, spin and purchase, are ignored.
+3. Move the mouse to inspect characters or items. The guide uses Slotbound's own cursor image and yields for two seconds after movement. You can use the battle speed button or shortcut to choose 1×, 2× or 3×. Other gameplay commands, including drag, spin and purchase, are ignored.
 4. Press **F8** in the game to stop. Wait for the console to confirm removal of the temporary loader and verification of the journal. The next ordinary Steam launch uses normal controls.
 
 ## Options

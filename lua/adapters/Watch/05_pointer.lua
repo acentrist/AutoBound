@@ -1,7 +1,7 @@
 -- A visual trace of one controller request. The pointer never supplies input.
 do
 local current
-local stats={targets=0,missing=0,native=0,sprite=0,overlay=0,errors=0}
+local stats={targets=0,missing=0,native=0,sprite=0,errors=0}
 if W.pointer then W.pointerStats=stats end
 
 local function center(r)
@@ -78,14 +78,14 @@ local function cue(p,r,step)
    if step=="lift"then
       if not valid(s.dropX,s.dropY)then current=nil;return end
       s.x,s.y,s.tx,s.ty=s.tx,s.ty,s.dropX,s.dropY
-      s.start=t;s.duration=.14;s.dragging=true
+      s.start=t;s.duration=.14
    elseif step=="drop"or step=="activate"then
       if step=="activate"and type(r)=="table"and p.control.via~="symbol"then
          local x,y=center(r)
          if valid(x,y)then s.tx,s.ty=x,y end
       end
       s.x,s.y=s.tx,s.ty
-      s.dragging=false;s.click=t
+      s.click=t
    end
 end
 function W.pointAt(...)
@@ -115,23 +115,16 @@ local function project(t)
    if x>=0 and x<w and y>=0 and y<h then return x,y,math.min(sx,sy)end
 end
 
--- Reposition only the native cursor image in the window pass. A canvas,
--- missing asset or unfamiliar draw signature leaves the original call intact.
-local function hotspot()
-   local c=ui.cursor or {}
-   return cursorHotspotX or c.hotspotX or 0,cursorHotspotY or c.hotspotY or 0
-end
-local function nativeXY(g,x,y,angle,sx,sy,ox,oy)
-   if (g.getCanvas and g.getCanvas())or (angle or 0)~=0 then return end
-   if g.inverseTransformPoint then x,y=g.inverseTransformPoint(x,y)end
-   local hx,hy=hotspot()
-   return x+((ox or 0)-hx)*(sx or 1),y+((oy or 0)-hy)*(sy or sx or 1)
-end
-local function decorate(g,x,y,scale,t,native,image)
+-- Slotbound can draw its pointer on a canvas, in the final window pass,
+-- or not at all. During a cue, defer only this exact texture and draw it
+-- once on the finished frame. Focus changes never select a second icon.
+local function decorate(g,image,x,y,scale,t)
+   if g.getCanvas and g.getCanvas()then g.setCanvas()end
    g.origin()
    g.setScissor()
+   if g.setShader then g.setShader()end
    g.translate(x,y)
-   g.scale(math.max(1,math.min(4,scale)))
+   g.scale(scale)
    local click=current.click
    if click and t-click<.22 then
       local q=(t-click)/.22
@@ -139,57 +132,34 @@ local function decorate(g,x,y,scale,t,native,image)
       g.setLineWidth(1.2)
       g.circle("line",0,0,2+7*q)
    end
-   if not native then
-      -- Slotbound can omit its own draw, e.g. when the physical mouse
-      -- leaves the game. Use its loaded image and the same hotspot.
-      if image and g.draw then
-         local hx,hy=hotspot()
-         g.setColor(1,1,1,1)
-         if pcall(g.draw,image,-hx,-hy)then return "sprite"end
-      end
-      -- A small outlined arrow remains legible on both dark and light cards.
-      g.setColor(.12,.08,.14,1)
-      g.polygon("fill",0,0,1,11,5,7.6,11,7)
-      g.polygon("fill",3,6,6,12,9,10.5,6,5)
-      g.setColor(1,current.dragging and .65 or .88,.39,1)
-      g.polygon("fill",1,1.9,1.8,8.8,4.3,6.6,8,6.1)
-      g.polygon("fill",3.5,5,6.5,10.6,7.5,10,5,5)
-      return "overlay"
-   end
+   local c=ui.cursor or {}
+   local hx,hy=cursorHotspotX or c.hotspotX or 0,cursorHotspotY or c.hotspotY or 0
+   g.setColor(1,1,1,1)
+   g.draw(image,-hx,-hy)
 end
 function W.drawWithPointer(draw,...)
    local t=W.time()
-   if not current or W.done or W.inBattle or (W.inspectUntil and W.inspectUntil>t)
-      or (current.click and t-current.click>.45 and not W.pending)then return draw(...)end
-   local ok,x,y,scale=pcall(project,t)
-   if not ok or not x then return draw(...)end
+   if not current or W.done or W.inBattle or (W.inspectUntil and W.inspectUntil>t)then
+      return draw(...)
+   end
    local g=love.graphics
    local original,image=g.draw,cursorImage
-   local native,drawn=false,false
-   if original and image then
-      g.draw=function(texture,...)
-         if not rawequal(texture,image)then return original(texture,...)end
-         drawn=true
-         local a,b=...
-         if type(a)=="number"and type(b)=="number"then
-            local mapped,px,py=pcall(nativeXY,g,x,y,select(3,...))
-            if mapped and px and py then
-               native=true
-               return original(texture,px,py,select(3,...))
-            end
-         end
-         return original(texture,...)
-      end
-      local rendered,why=pcall(draw,...)
-      g.draw=original
-      if not rendered then error(why,0)end
-   else draw(...)end
-   if native then stats.native=stats.native+1 end
-   if not g.push or not g.pop or (native and (not current.click or t-current.click>=.22))then return end
-   if not pcall(g.push,"all")then return end
-   local success,mode=pcall(decorate,g,x,y,scale,t,native,not drawn and image)
-   g.pop()
-   if not success then stats.errors=stats.errors+1;current=nil
-   elseif mode then stats[mode]=stats[mode]+1 end
+   if not image or not original or not g.push or not g.pop then return draw(...)end
+   local ok,x,y,scale=pcall(project,t)
+   if not ok or not x then return draw(...)end
+   local seen=false
+   g.draw=function(texture,...)
+      if not rawequal(texture,image)then return original(texture,...)end
+      seen=true
+   end
+   local rendered,why=pcall(draw,...)
+   g.draw=original
+   if not rendered then error(why,0)end
+   local pushed=pcall(g.push,"all")
+   local shown=pushed and pcall(decorate,g,image,x,y,scale,t)
+   if pushed then g.pop()end
+   if not shown then stats.errors=stats.errors+1;current=nil
+   elseif seen then stats.native=stats.native+1
+   else stats.sprite=stats.sprite+1 end
 end
 end
