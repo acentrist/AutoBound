@@ -1,15 +1,18 @@
 """Assemble the real watch chunk and run it against a tiny deterministic frame fixture."""
+import hashlib
+import json
 import os
 import re
+import shutil
 import tempfile
 import unittest
 from copy import deepcopy
 from pathlib import Path
 
-from autobound.core.records import load, read_lines
+from autobound.core.records import digest, load, read_lines, write
 from autobound.policy.policy_replay import LIBRARY, Lua
 from autobound.policy.roster_index import lua_value
-from autobound.watch import assemble, receipts
+from autobound.watch import assemble, checkpoints, receipts
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 
@@ -154,6 +157,56 @@ class Scene(unittest.TestCase):
                 report = self.session(False, resume=source, inputs=f"function changeRestored() {mutation} end", error=why)
                 self.assertEqual(list(report["transactions"]), ["menu_title", "menu_endless", "menu_stage", "menu_resume"])
                 self.assertEqual(report["waves"], 0)
+
+    def test_interrupted_log_restores_the_committed_slot_only(self):
+        self.session(False, inputs="""
+        function injectTestInput()
+           if battlefield and battlefield.wave.id==1 and ui._shopMode then
+              love.handlers.keypressed("f8","f8",false)
+           end
+        end
+        """)
+        runs = self.root / "runs"
+        folder = runs / "watch-interrupted"
+        mods = folder / "mods"
+        code = mods / assemble.MOD
+        code.mkdir(parents=True)
+        for name in ("watch.lua", "lovely.toml"):
+            (code / name).write_text("-- session test\n")
+        write(folder / "manifest.json", dict(schema=1, mode="watch", options=self.options, game={"test": "fixture"},
+                                             program=digest(code / "watch.lua"), patch=digest(code / "lovely.toml")))
+        slot = mods / "checkpoint-1.json"
+        shutil.copyfile(self.root / slot.name, slot)
+        # The game-free LÖVE test fixture uses a dummy digest. Populate
+        # the fixture journal with the digest of the actual bytes here.
+        events = self.events[:-1]
+        ref = next(e["data"] for e in events if e["kind"] == "checkpoint")
+        ref["sha256"] = hashlib.sha256(slot.read_bytes()).hexdigest()
+        raw = b"".join(json.dumps(e).encode() + b"\n" for e in events)
+        log = mods / "watch.jsonl"
+        log.write_bytes(raw + b'{"data":{"name":"\xe2\x82')
+        (mods / "checkpoint-2.json.tmp").write_bytes(b"{")
+        (mods / "checkpoint-2.json").write_bytes(b"{}")
+        self.assertEqual(checkpoints.latest(runs), folder)
+        report = receipts.audit(folder, progress=True)
+        self.assertEqual(report["reason"], "unsealed")
+        self.assertEqual(report["checkpoint"], ref)
+        source = checkpoints.continuation(folder, report, assemble.BUILD, 2)
+        self.assertEqual(self.session(False, resume=source, change=False)["completed_here"], 1)
+        with self.assertRaises(FileNotFoundError):
+            receipts.audit(folder)
+        log.write_bytes(raw + b'{"data":{"name":"\xe2\x82"}}\n')
+        with self.assertRaises(UnicodeDecodeError):
+            receipts.audit(folder, progress=True)
+
+    def test_resume_refuses_an_unrelated_save_before_leaving_the_stage(self):
+        first = self.session(False, waves=1)
+        source = dict(data=load(self.root / "checkpoint-1.json"), ref=first["checkpoint"])
+        report = self.session(False, resume=source, inputs="mainmenu.getRunSave=function()return {}end",
+                              error="Wrong Endless save")
+        self.assertNotIn("menu_resume", report["transactions"])
+        self.assertNotIn("menu_nudge", report["transactions"])
+        self.assertEqual(report["waves"], 0)
 
     def test_focus_hover_and_accidental_clicks_leave_the_same_journal(self):
         self.session(False)
