@@ -8,7 +8,7 @@ function W.holdEvidence(q)
    if not W.bulk or not g or q.info.effect~="convert"then return end
    local b,plan=W.b,g.plan
    local mass=(package.loaded["src.game.combat"]or {}).mass_absorb
-   if not mass or not mass.victims or not mass.eligible or not mass.slotsFull
+   if not mass or not mass.victims or not mass.eligible or not mass.slotsFull or not mass.count
       or not mass.slotsFull(q.host)or q.info.receiver~=plan.receiver or q.info.victim~=plan.first
       or q.info.expected~=plan.level+plan.gain or q.info.signature~=plan.signature then return end
    local before,objects,donors,protected,bonus={},{},{},{},{}
@@ -30,6 +30,7 @@ function W.holdEvidence(q)
    local function ready()
       local m=b.imprintModal
       if not m or m~=q.modal or m.absorber~=q.host or m.victim~=q.donor or m.pending.id~=plan.signature
+         or b._absorbHold or mass.count(b)~=#plan.victims
          or #b.rosterUnits~=count or coins~=gold or jungsu~=essence then return end
       local locked,queue,seen={},{},{}
       for _,u in ipairs(b.rosterUnits)do

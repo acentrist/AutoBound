@@ -76,10 +76,11 @@ local function point(r)
    assert(x>=0 and x<ui.virtual.W and y>=0 and y<ui.virtual.H,"Control outside game view")
    return x,y
 end
+local function run(command)return Controller.runAction(command)end
 local function deliver(p,r)
    local c=p.control
    if c.via=="action"then
-      Controller.runAction(c.command)
+      run(c.command)
    elseif c.via=="hammer"then
       assert(slot:canHammerFateStop(p.info.col) and slot:requestHammerFateStop(p.info.col),"Hammer stop refused")
    elseif c.via=="symbol"then
@@ -111,7 +112,7 @@ local function deliver(p,r)
          assert(handleManualCoreInventoryRightClick(x,y,2),"Equipped core declined")
       elseif c.via=="hold"then
          p.holding=true
-         W.bulkInput.press(x,y)
+         W.bulkInput.press(x,y,run)
       else
          assert(c.via=="target","Unknown control method")
          Controller.clickAt(x,y)

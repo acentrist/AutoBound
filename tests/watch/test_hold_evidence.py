@@ -132,7 +132,7 @@ class HoldEvidence(unittest.TestCase):
             receipts.verify(*journal(case, toggles=toggles, enabled=False))
 
     def test_changed_preview_or_protection_blocks_delivery(self):
-        for fault in ("unlock", "donor", "changed", "swapped", "queue", "stale", "earlyrare"):
+        for fault in ("unlock", "donor", "changed", "swapped", "queue", "stale", "earlyrare", "count", "busy"):
             with self.subTest(fault=fault):
                 self.assertEqual(self.run_case(fault), {"refused": True})
 

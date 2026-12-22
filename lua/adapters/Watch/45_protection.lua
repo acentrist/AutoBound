@@ -128,7 +128,7 @@ function W.tryGroup(t,q,targets)
    end
    q.holdControl=button
    if not q.group then return false end
-   local proof=button and W.holdEvidence(q)
+   local proof=button and W.bulkInput.canHold()and W.holdEvidence(q)
    if not proof then
       -- A new modal can be visible one frame before it lists its buttons.
       q.opened=q.opened or W.time()

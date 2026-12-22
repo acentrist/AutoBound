@@ -59,6 +59,12 @@ function holdField(n,mixed)
       end
       return queue
    end
+   function mass.count(field)
+      local m=field.imprintModal
+      if not m or not mass.slotsFull(m.absorber)then return 0 end
+      local n=#mass.victims(field,m.absorber,m.victim)
+      return n>1 and n or 0
+   end
    local function remove(donor)
       for i,u in ipairs(b.rosterUnits)do
          if u==donor then
@@ -94,7 +100,9 @@ function testHoldEvidence(fault)
    q.modal=b.imprintModal
    local proof=assert(W.holdEvidence(q))
    assert(proof.guard())
-   if fault=="unlock"then f.reserve.absorbLocked=false
+   if fault=="count"then f.mass.count=function()return 0 end
+   elseif fault=="busy"then b._absorbHold={}
+   elseif fault=="unlock"then f.reserve.absorbLocked=false
    elseif fault=="donor"then f.donors[4].absorbLocked=true
    elseif fault=="changed"then f.donors[3].absorbLV=2
    elseif fault=="swapped"then b.rosterUnits[1]=f.extra

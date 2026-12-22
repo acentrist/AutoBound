@@ -142,6 +142,19 @@ class Workflows(unittest.TestCase):
             with self.subTest(fault=fault):
                 self.assertEqual(self.play("protectTransfers", fault, reason)["actions"], 0)
 
+    def test_native_lock_targets_only_a_visible_matching_badge_and_restores_draw(self):
+        self.assertEqual(self.play("nativeLock")["transactions"], {"absorb_lock": 2})
+        for fault in ("disabled", "other"):
+            self.assertEqual(self.play("nativeLock", fault)["absorption"]["skipped"], {"lock": 1})
+        self.assertEqual(self.play("nativeLock", "stop")["actions"], 0)
+
+    def test_native_hold_only_keeps_absorb_down_until_both_controls_close(self):
+        self.assertEqual(self.play("heldTransfers", "native")["absorption"]["grouped"], 6)
+        self.assertEqual(self.play("heldTransfers", "native-stop")["actions"], 1)
+        self.assertEqual(self.play("heldTransfers", "native-missing")["absorption"]["individual"], 1)
+        for fault, why in (("native-wrong", "Wrong hold badge"), ("native-refused", "Native hold did not start")):
+            self.assertEqual(self.play("heldTransfers", fault, why)["actions"], 1)
+
     def test_hold_commits_once_or_falls_back_before_delivery(self):
         out = self.play("heldTransfers")
         self.assertEqual(out["transactions"], {"absorb_drag": 1, "bulk_intake": 1})

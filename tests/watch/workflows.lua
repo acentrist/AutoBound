@@ -487,16 +487,35 @@ function heldTransfers(fault)
       u._held=false
    end
    local finished,pressed,released=false,0,0
-   W.bulkInput={
-      lockSeconds=.4,
-      press=function(x,y)
-         assert(x==460 and y==60 and pressed==0)
+   local native=type(fault)=="string"and fault:match("^native")
+   local down=function(action)return action=="other"end
+   if native then
+      local imp={}
+      package.loaded["src.ui.imprint"]=imp
+      function imp.modalHitTest(x,y)
+         assert(x==460 and y==60)
+         return {kind=fault=="native-wrong"and "convert"or "absorbAll"}
+      end
+      function imp.boardShortcut(name,field)
+         assert(name=="absorb"and field==b and not b._absorbHold)
          pressed=pressed+1
-      end,
-      finished=function()return finished end,
-      release=function()released=released+1 end,
-      available=function()error("Already locked")end
-   }
+         if fault~="native-refused"then b._absorbHold={byPad=true,absorber=h,taken=0}end
+      end
+      if fault~="native-missing"then Controller.padHeld=down end
+      Controller.runAction=function(action)imp.boardShortcut(action,b)end
+   else
+      W.bulkInput={
+         lockSeconds=.4,
+         canHold=function()return true end,
+         press=function(x,y)
+            assert(x==460 and y==60 and pressed==0)
+            pressed=pressed+1
+         end,
+         finished=function()return finished end,
+         release=function()released=released+1 end,
+         available=function()error("Already locked")end
+      }
+   end
    controls.imprint_convert_1=450
    if fault~="hidden"and fault~="late"then controls.imprint_absorbAll_2=460 end
    assert(W.train(t,false))
@@ -516,7 +535,7 @@ function heldTransfers(fault)
       controls.imprint_absorbAll_2=460
       assert(W.imprint(t))
    end
-   if fault=="hidden"or fault=="unlocked"or fault=="changed"or not W.bulk
+   if fault=="hidden"or fault=="unlocked"or fault=="changed"or fault=="native-missing"or not W.bulk
       or fault=="cost"or fault=="first"or fault=="few"then
       act("intake",450,function()f.remove(d);b.imprintModal=nil end)
       assert(t.absorbed and not t.intake and pressed==0)
@@ -530,11 +549,24 @@ function heldTransfers(fault)
       if p.up then break end
    end
    assert(pressed==1 and p.up and p.holding)
+   if native then
+      assert(Controller.padHeld("absorb")and Controller.padHeld("other")and not Controller.padHeld("battle"))
+      if fault=="native-stop"then
+         W.finish("operator")
+         assert(Controller.padHeld==down and not Controller.padHeld("absorb"))
+         return
+      end
+   end
    local queue=f.mass.victims(b,h,d)
    for i,u in ipairs(queue)do
       for _=1,6 do step();assert(W.pending==p and pressed==1)end
       if fault=="wrong"then f.remove(f.reserve)else f.remove(u)end
       if i==#queue or fault=="interrupted"then finished=true;b.imprintModal=nil end
+      if finished and native then
+         step()
+         assert(W.pending==p and Controller.padHeld("absorb"))
+         b._absorbHold=nil
+      end
       step()
       if fault=="stop"then
          W.finish("operator")
@@ -543,7 +575,57 @@ function heldTransfers(fault)
       end
    end
    assert(not p.holding and not W.pending and t.absorbed and not t.intake)
+   if native then assert(Controller.padHeld==down and not down("absorb"))end
    assert(released==0 and h.absorbLV==322 and f.reserve.absorbLocked and f.extra.absorbLocked)
+end
+function nativeLock(fault)
+   local f=holdField(6)
+   local u=f.phantom
+   local t={}
+   b.absorbMode=true
+   local imp={}
+   package.loaded["src.ui.imprint"]=imp
+   local opts={unrelated=true}
+   local function draw(scene,actor,view)
+      assert(scene==ui and view.unrelated and view.active and actor==u and view.absorbLockUnit==actor)
+      imp._absorbLockUnit=actor
+      imp._absorbLockDisplayUnit=actor
+      imp._absorbLockRect=rect(460)
+   end
+   imp.draw=draw
+   function imp.panelPadTargets(cb)
+      cb({id="panel_level"})
+      cb({id="panel_lock",disabled=fault=="disabled"})
+   end
+   function imp.absorbLockHitTest(x,y)
+      assert(x==460 and y==60)
+      return fault=="other"and f.extra or u
+   end
+   local calls=0
+   Controller.clickAt=function(x,y)
+      assert(imp.absorbLockHitTest(x,y)==u)
+      calls=calls+1;u.absorbLocked=not u.absorbLocked
+   end
+   for _,enable in ipairs({true,false})do
+      assert(W.requestLock(t,u,W.lockProof(u,enable)))
+      for _=1,60 do
+         step()
+         if not W.pending then break end
+         if W.pending.preview then
+            if fault=="stop"then
+               W.finish("operator")
+               assert(imp.draw==draw and calls==0)
+               return
+            end
+            imp.draw(ui,nil,opts)
+            assert(not opts.active and not opts.absorbLockUnit)
+         end
+      end
+      assert(not W.pending and imp.draw==draw)
+      if fault then assert(calls==0 and t.individual);return end
+      assert(u.absorbLocked==enable)
+   end
+   assert(calls==2)
 end
 function rankAndAwaken(wrong)
    local u=unit(400,"A")
