@@ -96,8 +96,12 @@ The last command assembles the four fixed panels plus Endurance, practice, the r
 
 Run [a private expedition](Expedition.md#make-another-private-capture) or [a practice check](Practice.md#run-locally) only with Slotbound closed. Give each session a new destination. Keep diagnostic files and the temporary loader outside the published evidence.
 
-## Building the player ZIP
+## Checking the launcher from a clone
 
-Run `python -B -X utf8 -m autobound package-watch --output AutoBound-Watch.zip` with a new filename in an existing directory. The [packager](../autobound/checks/package_watch.py) includes only the Windows launcher, [player guide](Player.md), Watch dependencies, reviewed policy files and their data. The player command list is limited to Watch. Test suites, experiments, raw captures, personal sessions and binaries stay outside this ZIP.
+Clone the private repository into a new directory, including the tracked data under `output/`. Keep `runs/` local. Both launchers use the same Python package as the development commands. The [checkout tests](../tests/checks/test_checkout.py) also exercise the CLI from a different working directory.
 
-The [archive test](../tests/checks/test_player_package.py) extracts the ZIP in a temporary directory. It checks the included digests, reassembles the visible driver with the guide enabled and disabled, and compares both to the checkout. Run `pwsh -NoProfile -File .\scripts\Watch.ps1 -AssembleOnly -Waves 151` inside the extracted AutoBound folder to check the installed build and compile the program without a launch.
+```powershell
+.\AutoBound.cmd -AssembleOnly -Waves 3
+```
+
+This checks the installed build and compiles the visible driver without opening Steam, downloading Lovely or installing a loader. The run folder contains the generated Lua and manifest. To test continuation, pass `-Resume` and the full path of a previously verified private run. The launcher writes the new assembly into a separate directory.

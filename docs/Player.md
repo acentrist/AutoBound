@@ -6,7 +6,7 @@ Run a private Stage 1 Endless session in Slotbound on Windows. The game uses its
 
 - Use Steam build 27477013, Python 3.11 or newer and PowerShell 7.2 or newer. Make sure `python.exe` and `pwsh.exe` are on PATH.
 - Unlock Stage 1 Endless, Nudge and Prism. The reviewed opening has 550 Gold, 2 Essence, 7 base HP, 8 paid slots and two free core redraws.
-- Extract the entire ZIP to a writable directory. Start Steam and close Slotbound. The launcher leaves an existing game or mod loader alone.
+- Clone the private repository into a writable folder. Keep the tracked `output` directory with the code. Start Steam and close Slotbound. The launcher leaves an existing game or mod loader alone.
 
 ## Play
 
@@ -35,7 +35,7 @@ If the game leaves a Nudge button enabled and unused after a click, AutoBound ca
 
 ## Options
 
-From PowerShell in the extracted AutoBound folder, combine these options as needed.
+Run these commands in PowerShell from the repository root.
 
 | Command | Result |
 |---|---|
@@ -51,4 +51,4 @@ The console prints the local run folder. Read `session.json` for the outcome, `w
 
 `timing.json` shows how long each type of action took, how many shop visits required no purchase or reroll, and how often current stock was skipped. The transfers section separates conversion, insertion, replacement and upgrade. Each duration runs from the drag request to the confirmed result. The median and 95th percentile are in seconds.
 
-If a session is interrupted, check the console for a cleanup warning. Never overwrite a pre-existing loader. A different Steam build needs a fresh catalog review. The full development checkout contains the capture tools and tests.
+If a session is interrupted, check the console for a cleanup warning. Never overwrite a pre-existing loader. A different Steam build needs a fresh catalog review. See the [update guide](Catalog.md) for the capture tools and tests.

@@ -4,17 +4,9 @@ Open [AutoBound.cmd](../AutoBound.cmd) for a fresh session or [Resume.cmd](../Re
 
 ## Start and stop
 
-1. Use the Windows Steam installation of Slotbound build 27477013. Start Steam and close Slotbound. Leave the reviewed Nudge profile active with Stage 1 Endless and Prism unlocked. The opening expects 550 Gold, 2 Essence, 7 base HP, 8 paid slots and two free core redraws.
-2. Open [AutoBound.cmd](../AutoBound.cmd) in the extracted folder. Keep the console open while the game runs. The first launch needs an internet connection to obtain the pinned Lovely 0.10.0 archive. PowerShell 7.2+ and Python 3.11+ must be on PATH.
-3. Watch the normal game window. The console displays wave, HP, confirmed action count, elapsed time and current task. It also reports rate-ups, purchases, promotions, awakenings and door rewards. You can switch between 1×, 2× and 3× during battle. Press **F8** in the game to stop. Leave the console open until cleanup finishes.
+See the [player guide](Player.md) for setup, required unlocks and launch options. The driver stops on defeat, an unconfirmed action or F8. Keep the console open for cleanup.
 
-The default plays one run until a defeat, a stop request or an unrecognized state. Game over records `defeat`, closes Slotbound and ends the launcher after cleanup and a final key press. It cannot start a second run. To stop after a short session instead, use PowerShell from the project directory.
-
-```powershell
-.\AutoBound.cmd -Waves 3
-```
-
-The launcher checks the game files and rejects an unknown build, an existing loader or an active game. It installs its own temporary winmm.dll and removes it after Slotbound exits. It checks the location and content before removal. If the console or machine was forcibly closed, inspect any existing loader before the next launch. Do not overwrite an unrelated mod.
+The launcher rejects an unknown build, an existing loader or an active game. It stages a temporary `winmm.dll` and removes it after Slotbound exits. It checks the location and content before removal. If the console or machine was forcibly closed, inspect any existing loader before the next launch. Never overwrite an unrelated mod.
 
 ## Private checkpoints
 
@@ -35,9 +27,7 @@ After a nonterminal battle returns to preparation, the game constructs a Stage 1
 
 The visible route is Play, Endless, Stage 1, then the save control. A resume bypasses new-game rate-ups and the initial Stone stand. AutoBound checks the saved slot, roster order, unit levels, classes, marks, awakening choices, carried locks, paid equipment, equipped cores, board, map seed, HP, shield and currency before issuing a field command. Character IDs remain stable. Only locks recorded as owned by the selected checkpoint can be released. Each session gets its own report. `resumed_after` is the earlier boundary, `completed_here` and `observed_wins` cover the new segment, and `waves` is the last closed wave number.
 
-In an interrupted run, journal recording failed during the third spin of W41. A separate launch opened the last committed W40 slot with seven characters, eight cores and an unresolved door. It won W41–45 at 7 HP and wrote a W45 checkpoint. Replaying preparation can change the offers and combat sequence.
-
-In a later test the packaged player continued from W57 with four followers, eight cores and seven items. It won W58–65, including a boss and Judgement, at 7 HP. It reached the chosen limit, saved W65 and exited. See the [delivery record](Plan.md#private-continuation) for the original stop, the different draw on resume and the checks on both sessions.
+The [continuation tests](VisibleRuns.md#private-continuation) cover a pending door at W40, an interrupted journal and the W57 restore through W65.
 
 ## Inspecting units during play
 

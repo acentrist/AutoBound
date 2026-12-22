@@ -42,9 +42,8 @@ if (!$RunDir) {
 $RunDir = [IO.Path]::GetFullPath($RunDir, (Get-Location).Path)
 $buildArgs = @('--assemble',$RunDir,'--game',$GameDir,'--waves',$Waves)
 if ($Resume) {
-    if ($Resume -eq 'latest') { $Resume = 'latest' }
-    else { $Resume = (Resolve-Path -LiteralPath $Resume).Path }
-    $buildArgs += '--resume', $Resume
+    $source = if ($Resume -ieq 'latest') { 'latest' } else { (Resolve-Path -LiteralPath $Resume).Path }
+    $buildArgs += '--resume', $source
 }
 if ($TraceLayout) { $buildArgs += '--trace' }
 if ($NoPointer) { $buildArgs += '--no-pointer' }

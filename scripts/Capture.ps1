@@ -81,6 +81,7 @@ if (!$AssembleOnly) {
     if (Test-Path -LiteralPath $loader) {throw 'Existing winmm.dll. Nothing was changed. Use a clean game folder.'}
 }
 . (Join-Path $PSScriptRoot 'Workspace.ps1')
+. (Join-Path $PSScriptRoot 'CaptureSources.ps1')
 $build=Get-CatalogBuild
 $files=[ordered]@{}
 foreach ($name in 'Slotbound.exe','Slotbound.dat','love.dll','lua51.dll') {
