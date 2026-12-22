@@ -59,6 +59,23 @@ class Workflows(unittest.TestCase):
         self.assertEqual(out["actions"], 4)
         self.assertIn("Bought " + assemble.labels()["item"]["51"] + " Lv1 | 6 Essence left", self.progress)
 
+    def test_current_unwanted_or_sold_shop_stock_can_stay_closed(self):
+        for state in ("unchanged", "sold"):
+            with self.subTest(state=state):
+                self.assertEqual(self.play("previewShop", state)["actions"], 0)
+                skips = [e["data"]["shopSkipped"] for e in self.journal[0] if "shopSkipped" in e["data"]]
+                self.assertEqual([s["cycle"] for s in skips], [0])
+
+    def test_redraw_new_balance_or_uncertain_stock_opens_the_shop(self):
+        for state in ("funds", "manual", "free", "paid", "stale", "absent", "incomplete",
+                      "unknown", "transition", "animating"):
+            with self.subTest(state=state):
+                self.assertEqual(self.play("previewShop", state)["transactions"], {"shop_open": 1})
+
+    def test_shop_does_not_buy_a_replaced_preview(self):
+        self.assertEqual(self.play("previewShop", "updated")["transactions"],
+                         {"shop_open": 1, "shop_close": 1})
+
     def test_no_skip_button(self):
         self.assertEqual(self.play("constrainedCore")["transactions"], {"core_select": 1})
         self.assertEqual(self.play("constrainedCore", True)["transactions"], {"core_park": 1})

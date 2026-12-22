@@ -172,12 +172,45 @@ local function shopCards()
    end
    return cards
 end
+local function refreshing()
+   local anim=ui._shopRefreshAnim
+   return anim and anim.phase and anim.phase~="idle"
+end
+local function offer(t)
+   return {cards=shopCards(),order=coreSelectionsMade+1,step=t.shopStep or 1,essence=jungsu,
+           price=ui._itemRerollCost,free=not not ui._freeRerollPending,hammer=W.equipped("26")}
+end
+local function decide(v)
+   local f,c=W.field()
+   return F.shop(v,f.units,c)
+end
+-- The battlefield deals three cards after each even settlement. Opening
+-- the shop may repair missing or stale stock, so only skip a known current
+-- page. Re-evaluate the balance, sold slots, upgrades and redraw every turn.
+local function canStay(t)
+   local w=W.b.wave and W.b.wave.id
+   local list=ui._itemOffers
+   if not w or w~=W.closed or W.wave~=w+1 or refreshing()or ui._itemOfferCycleId~=math.floor(w/2)
+      or type(list)~="table"or #list~=3 or type(ui._itemRerollCost)~="number"
+      or ui._itemRerollCost<0 or ui._stoneMode or W.surface()~="field"then return false end
+   for i=1,3 do
+      local x=list[i]
+      local item=type(x)=="table"and Expedition.menus.items[x.id]
+      if not item or item.max~=x.maxLevel or type(x.prices)~="table"then return false end
+      local level=W.level(x.id)
+      if level<item.max and type(x.prices[level+1])~="number"then return false end
+   end
+   local v=offer(t)
+   if decide(v).kind~="leave"then return false end
+   W.record("state",{shopSkipped={cycle=ui._itemOfferCycleId,offer=v}})
+   return true
+end
 local function toggle(open,t)
    W.present(open and "shop entry"or "shop exit")
    local p=open and "section_shop"or "section_battlefield"
    return W.issue(open and "shop_open"or "shop_close",p,{open=open},function()
       if (not not ui._shopMode)==open and (not open or (ui._itemOffers and #ui._itemOffers>0))then
-         t.shopReady=W.time()+.7
+         t.shopReady=W.time()+.12
          if not open then t.shopped=true end
          return {open=open}
       end
@@ -191,18 +224,18 @@ function W.shop(t)
       if Expedition.menus.items[item.id].max>item.level then maxed=false end
    end
    if not ui._shopMode then
-      if used==8 and maxed or jungsu<2 then t.shopped=true;return false end
+      if used==8 and maxed or jungsu<2 and not ui._freeRerollPending or canStay(t)then
+         t.shopped=true
+         return false
+      end
       return toggle(true,t)
    end
    if t.shopReady and W.time()<t.shopReady then return true end
-   local anim=ui._shopRefreshAnim
-   if anim and anim.phase and anim.phase~="idle"then return W.wait("shop refresh")end
+   if refreshing()then return W.wait("shop refresh")end
    W.present("shop")
-   local v={cards=shopCards(),order=coreSelectionsMade+1,step=t.shopStep or 1,essence=jungsu,
-            price=ui._itemRerollCost,free=not not ui._freeRerollPending,hammer=W.equipped("26")}
+   local v=offer(t)
    if #v.cards==0 or not v.price then return W.wait("shop offers")end
-   local f,c=W.field()
-   local a=F.shop(v,f.units,c)
+   local a=decide(v)
    if a.kind=="leave"then return toggle(false,t)end
    local it=a.pos and v.cards[a.pos]
    local cost=it and it.cost or (v.free and 0 or v.price)
@@ -217,10 +250,10 @@ function W.shop(t)
          if v.free and ui._freeRerollPending then return end
          if W.json(shopCards())==W.json(v.cards) and ui._itemRerollCost==v.price and not v.free then return end
       end
-      t.shopStep=v.step+1;t.shopReady=W.time()+.55
+      t.shopStep=v.step+1;t.shopReady=W.time()+.10
       return {essence=jungsu,id=a.id,level=it and W.level(a.id)}
    end,function()
-      return ui._shopMode and jungsu==v.essence and W.json(shopCards())==W.json(v.cards)
+      return ui._shopMode and not refreshing()and jungsu==v.essence and W.json(shopCards())==W.json(v.cards)
              and v.price==ui._itemRerollCost and v.free==(not not ui._freeRerollPending)
    end)
 end

@@ -174,6 +174,49 @@ function rerollShop()
    act("shop_close",320,function()ui._shopMode=false end)
    assert(t.shopped and not W.shop(t))
 end
+function previewShop(change)
+   -- Re-read the current page before every visit, even when its cycle did
+   -- not change. Only the actual shop can sell an item or roll new stock.
+   local t={}
+   ui._shopMode=false;ui._itemShopPurchased={};ui._itemRerollCost=3
+   ui._itemOfferCycleId=0;b.wave={id=0}
+   ui._itemOffers={{id="24",maxLevel=1,prices={5}},{id="09",maxLevel=3,prices={3,4,5}},
+                   {id="04",maxLevel=3,prices={3,4,5}}}
+   local useful={id="51",maxLevel=2,prices={4,6}}
+   local function stay()
+      local quiet={}
+      assert(not W.shop(quiet)and quiet.shopped and not W.pending)
+      assert(not ui._shopMode and not W.shop(quiet))
+   end
+   if change=="unchanged"then stay();return end
+   if change=="sold"then
+      ui._itemOffers[1]=useful;ui._itemShopPurchased[1]=true;stay();return
+   end
+   if change=="funds"then
+      ui._itemOffers[1]=useful;jungsu=2;stay();jungsu=3
+   elseif change=="manual"then stay();ui._itemOffers[1]=useful
+   elseif change=="free"then jungsu=1;ui._freeRerollPending=true
+   elseif change=="paid"then ui._itemRerollCost=2
+   elseif change=="stale"then ui._itemOfferCycleId=1
+   elseif change=="absent"then ui._itemOffers={}
+   elseif change=="incomplete"then ui._itemOffers[3]=nil
+   elseif change=="unknown"then ui._itemOffers[1]={id="??"}
+   elseif change=="transition"then b.wave.id=2
+   elseif change=="animating"then ui._shopRefreshAnim={phase="refresh"}
+   elseif change=="updated"then ui._itemOffers[1]=useful
+   else error("Unknown preview case")end
+   assert(W.shop(t))
+   act("shop_open",295,function()
+      ui._shopMode=true
+      if change=="absent"then ui._itemOffers[1]=useful end
+      if change=="updated"then ui._itemOffers[1]={id="24",maxLevel=1,prices={5}}end
+   end)
+   if change=="updated"then
+      assert(W.shop(t))
+      act("shop_close",320,function()ui._shopMode=false end)
+      assert(not W.shop(t))
+   end
+end
 function spinStone()
    local t={spins=0,stones={},armed={}}
    local a,z=rect(340),rect(350)
