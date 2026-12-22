@@ -227,7 +227,7 @@ class Scene(unittest.TestCase):
     def test_recording_failures_stop_without_resending_game_input(self):
         program, options, _ = assemble.compose(2)
         fixture = Path(__file__).with_name("scene.lua").read_text(encoding="utf8")
-        for failure in ("delivery", "flush", "result", "all"):
+        for failure in ("delivery", "flush", "checkpoint", "result", "all"):
             with self.subTest(failure):
                 root = Path(self.enterContext(tempfile.TemporaryDirectory()))
                 with Lua(DLL) as vm:
@@ -244,6 +244,9 @@ class Scene(unittest.TestCase):
                        return {
                           write=function(_,s,...)
                              if spinCount==2 and (failure=="delivery"or failure=="all")then
+                                return nil,"disk full"
+                             end
+                             if spinCount==2 and failure=="checkpoint"and s:find('"kind":"checkpoint"',1,true)then
                                 return nil,"disk full"
                              end
                              return f:write(s,...)
@@ -270,9 +273,37 @@ class Scene(unittest.TestCase):
                 wave = 2 if failure == "result" else 1
                 self.assertEqual(report["checkpoint"]["after"], wave)
                 self.assertTrue((root / f"checkpoint-{wave}.json").is_file())
-                if failure != "result":
+                if failure == "checkpoint":
+                    # The file was renamed but the journal never committed it.
+                    self.assertEqual(report["waves"], 2)
+                    self.assertTrue((root / "checkpoint-2.json").is_file())
+                    self.assertFalse(report["pending"])
+                elif failure != "result":
                     self.assertEqual(report["pending"], "spin")
                     self.assertEqual(report["next_step"], "receipt" if failure == "flush" else "activate")
+
+    def test_failed_slot_replacement_keeps_the_last_confirmed_wave(self):
+        for failure, why in (("temporary", "cannot create slot"), ("rename", "Cannot commit private slot")):
+            with self.subTest(failure):
+                report = self.session(False, error=why, inputs="failure=" + lua_value(failure) + """
+                local open,rename=io.open,os.rename
+                io.open=function(path,...)
+                   if failure=="temporary"and path:match("/checkpoint%-2%.json%.tmp$")then
+                      return nil,"cannot create slot"
+                   end
+                   return open(path,...)
+                end
+                os.rename=function(src,dst)
+                   if failure=="rename"and dst:match("/checkpoint%-2%.json$")then return nil end
+                   return rename(src,dst)
+                end
+                """)
+                self.assertEqual((report["waves"], report["checkpoint"]["after"]), (2, 1))
+                self.assertFalse((self.root / "checkpoint-2.json").exists())
+                self.assertEqual((self.root / "checkpoint-2.json.tmp").exists(), failure == "rename")
+                source = dict(data=load(self.root / "checkpoint-1.json"), ref=report["checkpoint"])
+                retry = self.session(False, resume=source, change=False)
+                self.assertEqual((retry["resumed_after"], retry["completed_here"]), (1, 1))
 
     def test_focus_hover_and_accidental_clicks_leave_the_same_journal(self):
         self.session(False)

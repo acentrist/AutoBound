@@ -13,7 +13,7 @@ Two private Stage 1 Endless expeditions through W1000 are [verified](../output/s
 | 5. Organization | The package separates pure decisions, game adapters, reports and tests. An extracted archive started Slotbound with the active profile. | Recheck the release after the live fixes. [Full export validation](Catalog.md#working-with-a-full-mechanics-capture) runs separately after a new collection. |
 | 6. Visible play | The [watch driver](Watch.md) won W1–151 in one visible session at 7 HP with 8,511 confirmed actions, 12 doors, 1,474 placements and no shield use. | Repeat the complete route with the hold and checkpoint adapters. |
 | 7. Hold to absorb | The [mechanics study](Mechanics.md) tested victim order, lock exclusions, actual removal, matching upgrades and release. In a live test, four donors took 1.83 s after activation. The receiver and protected unit remained. | Measure end-to-end groups, including lock cost, on a long run. |
-| 8. Private continuation | A new game saved after W3. A second process restored five units, equipment and currency and won W4–5. A W6 test protected one unit. A separate launch restored that lock and won W7 at 7 HP. | Retest with followers, promoted units and late equipment. |
+| 8. Private continuation | Separate processes restored W3 and W6 saves, including a protected unit, then won W4–5 and W7 respectively. An interruption during W41 left a valid W40 save. A new launch restored the team, pending door and inventory, then won W41–45 with HP7. | Retest with followers and late equipment. |
 
 ### Visible play checks
 
@@ -47,6 +47,10 @@ On 422 starts the Endurance rule preferred Overlord over Earthquake from W90 onw
 3. Prefer a completed wave boundary with no outstanding choice or delivered transaction. Keep the last complete checkpoint if an interruption cuts a write short. Reject a wrong build, mode, stage, wave or incomplete save. Never load executable text from a checkpoint.
 4. Start the next private session through the title. Check the restored roster, imprints, paid capacity, locks, inventory, balances and wave before allowing any new input. Verify a clean stop and a second process. Keep evidence for a resumed segment separate from a continuous W1 result.
 5. Document what F8, closing the game and a forced exit can recover. Do not promise that killing a process will create a checkpoint.
+
+During preparation for W41, a diagnostic reader denied write sharing while the game reopened its journal. The log ends at the third spin request. No delivery receipt or final session result could be recorded. The interrupted segment has 40 confirmed wins. A second process loaded the W40 checkpoint through the Stage 1 save control. It recovered seven units, eight cores, currency and the first door choice. It chose the core reward, won five more waves at 7 HP and saved after W45. The new segment has 243 confirmed actions. Neither the unconfirmed spin nor a second copy of W1–40 counts toward that result.
+
+The current writer holds its two live files open and flushes every entry. The Windows test reproduces the conflicting reader with a temporary fixture. Other tests interrupt a spin receipt, a checkpoint file, a rename, a checkpoint journal entry and the final report. A failure before the journal commit must leave the preceding save usable.
 
 ## Work in order
 

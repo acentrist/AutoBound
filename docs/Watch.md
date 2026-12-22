@@ -35,6 +35,8 @@ After a nonterminal battle returns to preparation, the game constructs a Stage 1
 
 The visible route is Play, Endless, Stage 1, then the save control. A resume bypasses new-game rate-ups and the initial Stone stand. AutoBound checks the saved slot, roster order, unit levels, classes, marks, awakening choices, carried locks, paid equipment, equipped cores, board, map seed, HP, shield and currency before issuing a field command. Character IDs remain stable. Only locks placed by this session or carried from the selected checkpoint can be released. Each session gets its own report. `resumed_after` is the earlier boundary, `completed_here` and `observed_wins` cover the new segment, and `waves` is the last closed wave number.
 
+In an interrupted run, journal recording failed during the third spin of W41. A separate launch opened the last committed W40 slot with seven characters, eight cores and an unresolved door. It won W41–45 at 7 HP and wrote a W45 checkpoint. Replaying preparation can change the offers and combat sequence.
+
 ## Inspecting units during play
 
 Move the pointer normally to see the game's tooltips and imprints. During this launch, [the input filter](../lua/adapters/Watch/04_input.lua) intercepts player commands in Slotbound before they reach the menus, reels, shop or roster. An accidental press cannot start a drag. A release over a new screen cannot confirm a choice. Play continues during inspection.
@@ -98,6 +100,8 @@ The offline check included W1–1000 from Hammer 947 and Endurance 6101, W1–15
 The run folder is printed at launch and defaults to `runs/watch-*`. `mods/progress.txt` contains progress, `mods/watch.jsonl` records requests and receipts, `mods/result.json` records the stop and `session.json` is the separate Python audit. Create `mods/stop.txt` in that run's folder for a second stop method. A five-minute display stall triggers a stop request. The launcher leaves unrelated processes alone.
 
 If a menu appears stuck, check the latest console line. A `blocked` result means the driver deliberately stopped. When available, `mods/blocked.json` lists the last screen, enabled controls and pending action. **Not ready for** means the driver was still waiting to deliver a control. **No receipt for** means the game has already received the action. An exit without a result is an interruption. The read-only `--progress` command checks the last complete journal events after an interruption or during play. An `unsealed` report cannot certify a completed session.
+
+The game keeps `watch.jsonl` and `progress.txt` open and flushes every entry. Read them with `--progress` or a reader that allows concurrent writes. In PowerShell use `[IO.File]::Open($path, 'Open', 'Read', 'ReadWrite')` and dispose the stream after reading. A viewer that requests exclusive access may have to wait until the run ends. If a write fails, Watch exits without repeating the last action and tries to leave `mods/interrupted.json`. Check available disk space before resuming. The journal selects the last committed checkpoint even if a newer file was renamed just before the interruption.
 
 ```powershell
 pwsh -NoProfile -File .\scripts\Watch.ps1 -AssembleOnly -Waves 3
