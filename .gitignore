@@ -12,6 +12,7 @@ Thumbs.db
 .vscode/
 scratch/
 work/
+runs/
 .temporary/
 reprocessed/
 output/.building-*/

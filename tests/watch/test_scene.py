@@ -1,0 +1,98 @@
+"""Assemble the real watch chunk and run it against a tiny deterministic frame fixture."""
+import os
+import re
+import tempfile
+import unittest
+from pathlib import Path
+
+from autobound.core.records import load, read_lines
+from autobound.policy.policy_replay import LIBRARY, Lua
+from autobound.policy.roster_index import lua_value
+from autobound.watch import assemble, receipts
+
+DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
+
+
+class WatchBoundary(unittest.TestCase):
+    def test_only_the_event_path(self):
+        program, cfg, files = assemble.compose()
+        self.assertEqual(cfg["waves"], 0)
+        self.assertFalse(cfg["trace"])
+        self.assertFalse(cfg["inspect"])
+        self.assertNotIn("Expedition/24_hammer.lua", files)
+        self.assertTrue(all(not k.startswith(("Practice/", "Lab/", "Clock/", "Sprint/")) for k in files))
+        for pattern in (r"slot:", r"\bb:", r"\blove\.(mousepressed|update|mousemoved|keypressed|mousereleased)\b",
+                        r"love\.timer\.(?!getTime)", r"math\.random", r"\bdebug\.", r"hitTest",
+                        r"requestHammerFateStop", r"__slotRequest", r"battleFastForward(?:Level)?\s*=[^=]",
+                        r"(?i)fastforward(?:button)?rect", r'W\.(?:click|issue)\("speed"',
+                        r"(?:u|donor|host)\.[xy]\s*=[^=]", r"love\.mouse\.", r"setPosition\("):
+            self.assertIsNone(re.search(pattern, program), pattern)
+        self.assertEqual(program.count("love.event.push("), 1)
+
+    def test_invalid_horizon(self):
+        for n in (-1, 10000, 3.5, True):
+            with self.assertRaisesRegex(ValueError, "horizon"):
+                assemble.compose(n)
+
+
+@unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
+class Scene(unittest.TestCase):
+    def session(self, inspect, initial=3, change=True):
+        program, options, _ = assemble.compose(2, inspect=inspect)
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        source = Path(__file__).with_name("scene.lua").read_text(encoding="utf8")
+        with Lua(DLL) as v:
+            v.execute("package.loaded.lovely={mod_dir=" + lua_value(root.as_posix()) + "}")
+            v.execute(source)
+            v.execute("initialSpeed=" + str(initial or "nil") + ";changeManually=" + lua_value(change))
+            v.execute(program)
+            v.execute("testFrames()")
+        events = list(read_lines(root / "watch.jsonl"))
+        result = load(root / "result.json")
+        self.assertNotEqual(result["reason"], "blocked", (result, events[-4:]))
+        self.waves = []
+        self.events, self.result, self.options = events, result, options
+        return receipts.verify(events, result, options, self.waves)
+
+    def test_full_flow_and_second_wave(self):
+        report = self.session(False)
+        self.assertEqual(report["reason"], "horizon")
+        self.assertEqual(report["waves"], 2)
+        self.assertEqual((report["observed_wins"], report["observed_losses"], report["without_result"]), (1, 0, 1))
+        self.assertEqual(report["native_speeds"], [1, 2, 3])
+        self.assertEqual([r["native_speeds"] for r in self.waves], ["3x > 2x > 1x > 2x", "2x"])
+        self.assertEqual([r["result"] for r in self.waves], ["win", "unknown"])
+        self.assertEqual([r["purchases"] for r in self.waves], [0, 1])
+        self.assertTrue(all(r["spins"] == r["paid"] == 1 for r in self.waves))
+        actions = report["transactions"]
+        self.assertEqual(actions["shop_buy"], 1)
+        self.assertEqual(actions["spin"], 2)
+        self.assertNotIn("speed", actions)
+        self.assertEqual(actions["hire_pick"], 1)
+
+    def test_speed_is_always_left_to_the_player(self):
+        for initial in (1, 2, 3, None):
+            with self.subTest(initial=initial):
+                report = self.session(False, initial, False)
+                self.assertEqual(report["reason"], "horizon")
+                self.assertEqual(report["native_speeds"], [initial] if initial else [])
+                self.assertEqual([r["native_speeds"] for r in self.waves],
+                                 [f"{initial}x" if initial else "unknown"]*2)
+                self.assertNotIn("speed", report["transactions"])
+
+    def test_audit_rejects_a_speed_request_and_impossible_observation(self):
+        self.session(False)
+        event = next(e for e in self.events if e["kind"] == "speed")
+        event["data"]["native"] = 4
+        with self.assertRaisesRegex(ValueError, "speed observation"):
+            receipts.verify(self.events, self.result, self.options)
+        prev = next(e for e in reversed(self.events[:event["n"]-1]) if e["kind"] == "accepted")
+        event.update(kind="request", data=dict(name="speed", action=prev["data"]["action"]+1))
+        with self.assertRaisesRegex(ValueError, "speed input"):
+            receipts.verify(self.events, self.result, self.options)
+
+    def test_inspection_only(self):
+        r = self.session(True)
+        self.assertEqual(r["reason"], "inspected")
+        self.assertEqual(r["actions"], 0)
+        self.assertFalse(self.waves)

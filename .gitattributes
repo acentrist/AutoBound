@@ -6,4 +6,4 @@ output/**/raw/tables.tsv whitespace=-blank-at-eol
 *.lua -text
 *.patch -text whitespace=-blank-at-eol
 *.toml -text
-analyze.py -text
+autobound/catalog/analyze.py -text

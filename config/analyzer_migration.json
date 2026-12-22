@@ -1,0 +1,77 @@
+{
+  "revision": "345cfbb6eb04aa070716f971b9684b80a7a9038d",
+  "files": {
+    "balance.py": {
+      "original": "2c1827e45aa02ba8662ff21414c4ac25f85d9021fb3f16ee11e5625145f386cc",
+      "packaged": "1511735cac4075d1afc953b2d58739226edb1cc0a624463e710c57ec29e9c063"
+    },
+    "bans.py": {
+      "original": "fe2cc418ddf758591e3a9d898666bf6141b5757b6065adbd0622735073ebdec7",
+      "packaged": "b3bdf846ebf5a399c8be1a63604e09d5391fc1802e32f2fcbc28adf613a347b0"
+    },
+    "bridge.py": {
+      "original": "b0f762aee9a5c5a06044db38d0427fb6856d57614e284701ccafdad5f47c05d5",
+      "packaged": "bda3bc2fe473e6a67dcdbf482cf8781f433c9a8e905175f8519e16d3413e37a6"
+    },
+    "draws.py": {
+      "original": "c7064926fb2429fe8a2b6bff17b9ebc4e1765d5fff3aad1b4f4fb9f93f18dcd0",
+      "packaged": "95fe93d7aa83851df57d443d79b582b14909db6be0e6ba9adbf5598f4d69e230"
+    },
+    "gatekeeper.py": {
+      "original": "71b9cb8d72cfc723c45a52bf588e5ef142fdae34a2f0e242f3b6d30b2aa820a4",
+      "packaged": "b434b3a08b9f4d9ee7c69cf5971b670aa27696dd955ea42869bcd1dbf96f7ce2"
+    },
+    "journey.py": {
+      "original": "32e91e9211590e29e857a1ec62f5d92c0d33dcc945519c2ef6792046247d050c",
+      "packaged": "343f783556581cf47c93d032c111f000f02b3c33cbd13eb91b08d6d636e8cc37"
+    },
+    "materials.py": {
+      "original": "7e57902ba5e49a6695338a3c3b55ae846708da81606bf3b148dfc4023a7d3883",
+      "packaged": "1ca59a780149d195d88dfce611967cf52e89d52a81ad471cc18c646ccc10706c"
+    },
+    "measure.py": {
+      "original": "e44a50891ae849daad54331bfe644c5ba3704d9f6e8d000889c8c640b762d007",
+      "packaged": "d9d9d23189201992564e98da544f62d4596b9105dad82bbdad9d14cbfd73646c"
+    },
+    "openings.py": {
+      "original": "d7107029dd4acdca81c8c98a36ee38f78ba993d6a4d2ca5d4a5b3f78d276920c",
+      "packaged": "994b3e647e92fa989a2ce7a13b871eafbca2688fa47a3390377c3aa42ed43d9d"
+    },
+    "outlook.py": {
+      "original": "09ad58c4daba17433fb33d5c7f793dd19abdce438b3b300463aca2619cf8e319",
+      "packaged": "046b94cbc82ebc46f901aff8c62650548d1b39b1383047273e1b76d52c3f306d"
+    },
+    "priorities.py": {
+      "original": "8f684f2c178399be628b77e0f708b1fc419bb3a96c53f42165e5afdd21231400",
+      "packaged": "107680c97fb1ec21bcfdc78c223b553ca3dc200bb0e70e2bf9617a4f1b53a3a5"
+    },
+    "query.py": {
+      "original": "6ae5c10931309776116134c536c9768172bff501eacb3cea107f5de24251b946",
+      "packaged": "3edda9467fdfc94d7fb53083860d02f58916fca1954b5672b837a275c0e966c5"
+    },
+    "road.py": {
+      "original": "a331239fa0ed4704d30e8b8752481e121bdbba51e339fb1ab3fc697ac9ab03f7",
+      "packaged": "93cc721e9096310a12b14e32bd33b3e68a885765bc124043e41509ef4efff88a"
+    },
+    "settlement.py": {
+      "original": "c995f8cdb416236c2ff00dad4ee3a21c9b0700b50e6b72e789ad7f81099eaaea",
+      "packaged": "6431c5c72f0bcf4c9580f9b45adaf7d1c182b09b19443ac3f190825705a3bc44"
+    },
+    "stage_strategy.py": {
+      "original": "9e7902cba66e84c45abc824369ad4e22907110f5c7307469a6d657241b658dbf",
+      "packaged": "7a88dd73bd0b4ff2ef9114a4d3846ee53f37472aa4ca8389e5d284e7306390fa"
+    },
+    "supply.py": {
+      "original": "6c4198b24e80c5dab822bf003d98153862f85756bc36c183d736ac44b1b58d7b",
+      "packaged": "004d432620756049103bab8c23c45a000c3746bf632d8f470273d7119e463e1f"
+    },
+    "tactics.py": {
+      "original": "386d4014732b358226552f3d436fb212a545efe1e52f8551f20defbc9f1535c4",
+      "packaged": "211426609560a71b7adf75fe84aa874d80feddc0854360e946b0781236a8a00f"
+    },
+    "upgrades.py": {
+      "original": "de6d77134ea39c02d0b1b5759910871bfe9a772a860e8a1276a67931ee8b23d9",
+      "packaged": "5bc34869437e0bc487bcffd5185f26a94e0cd5476f7a6d3abc35c7bf9594943b"
+    }
+  }
+}

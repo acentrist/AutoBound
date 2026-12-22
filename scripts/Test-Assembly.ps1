@@ -1,0 +1,52 @@
+#requires -Version 7.2
+# Compile the scheduled programs without launching Slotbound or staging a DLL.
+[CmdletBinding()]
+param(
+    [string]$GameDir = 'C:\Program Files (x86)\Steam\steamapps\common\Slotbound',
+    [string]$OutDir = (Join-Path ([IO.Path]::GetTempPath()) ('AutoBound-Assembly-' + [guid]::NewGuid().ToString('N')))
+)
+$ErrorActionPreference = 'Stop'
+$OutDir = [IO.Path]::GetFullPath($OutDir, (Get-Location).Path)
+if (Test-Path -LiteralPath $OutDir) {throw 'Use a new assembly directory.'}
+$root = Split-Path -Parent $PSScriptRoot
+$runner = Join-Path $PSScriptRoot 'Capture.ps1'
+
+function Test-AutoBoundProgram([string]$Name, [hashtable]$Options, [string]$Digest) {
+    $dest = Join-Path $OutDir $Name
+    & $runner -GameDir $GameDir -OutDir $dest -AssembleOnly @Options
+    $files = Get-Content -LiteralPath (Join-Path $dest 'capture/files.json') -Raw | ConvertFrom-Json -AsHashtable
+    $code = Join-Path $dest 'capture/mods/Catalog/observe.lua'
+    $hash = (Get-FileHash -LiteralPath $code -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($hash -cne $files['combined.lua'] -or ($Digest -and $hash -cne $Digest)) {
+        throw "Assembly fingerprint changed for $Name"
+    }
+    [pscustomobject]@{Name=$Name; Build=$files.build; SHA256=$hash}
+}
+
+foreach ($name in 'evaluation','vanguard','pivot','vanguardpivot') {
+    $config = Get-Content -LiteralPath (Join-Path $root "config/$name.json") -Raw | ConvertFrom-Json -AsHashtable
+    $options = @{ Study='expedition'; RunSpec=$config.opening; BattleLimit=$config.battle_limit }
+    Test-AutoBoundProgram $name $options $config.files['combined.lua']
+}
+Test-AutoBoundProgram 'endurance' @{Study='expedition'; RunSpec='endurance:6101:1700'; BattleLimit=1000000}
+Test-AutoBoundProgram 'practice' @{Study='practice'; PracticeWaves=3; PracticePolicy='endurance'; PracticeSteps=1}
+Test-AutoBoundProgram 'atlas' @{Study='atlas'}
+
+# The ordinary-input version is assembled by its own entry point. Recheck
+# its provenance here so this test also covers execution outside the repo.
+$watch = Join-Path $OutDir 'watch'
+& (Join-Path $PSScriptRoot 'Watch.ps1') -GameDir $GameDir -RunDir $watch -Waves 3 -AssembleOnly
+$manifest = Get-Content -LiteralPath (Join-Path $watch 'manifest.json') -Raw | ConvertFrom-Json -AsHashtable
+$code = Join-Path $watch 'mods/AutoBound/watch.lua'
+$patch = Join-Path $watch 'mods/AutoBound/lovely.toml'
+$digest = (Get-FileHash -LiteralPath $code).Hash.ToLowerInvariant()
+$patchDigest = (Get-FileHash -LiteralPath $patch).Hash.ToLowerInvariant()
+if ($digest -cne $manifest.program -or $patchDigest -cne $manifest.patch -or
+    $manifest.mode -cne 'watch' -or $manifest.options.waves -ne 3 -or
+    $manifest.options.trace -or $manifest.options.inspect -or
+    !$manifest.files.ContainsKey('Watch/02_events.lua') -or
+    ($manifest.files.Keys -match '^(Practice|Lab|Clock|Sprint)/|^Expedition/24_hammer\.lua$') -or
+    (Get-ChildItem -LiteralPath $watch -Filter '*.dll' -Recurse -File)) {
+    throw 'Unexpected watch program or payload.'
+}
+[pscustomobject]@{Name='watch'; Build=$manifest.options.build; SHA256=$digest}
