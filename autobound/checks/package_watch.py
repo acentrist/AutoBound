@@ -14,7 +14,7 @@ from autobound.workspace import OUTPUT, PROJECT, source_file
 
 def inputs():
     """Only the launcher, its dependencies and the reviewed decision data."""
-    for name in ("AutoBound.cmd", "ab.py", "scripts/Watch.ps1", "scripts/Workspace.ps1"):
+    for name in ("AutoBound.cmd", "Resume.cmd", "ab.py", "scripts/Watch.ps1", "scripts/Workspace.ps1"):
         yield PROJECT / name
     code = PROJECT / "autobound"
     for group, modules in {

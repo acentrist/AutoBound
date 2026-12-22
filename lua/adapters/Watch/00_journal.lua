@@ -125,4 +125,4 @@ end
 function W.traceState(label,info)
    if W.trace then W.file("trace.jsonl",W.json({frame=W.frame,wave=W.wave,label=label,info=info}))end
 end
-W.record("boot",{build=W.build,waves=W.waves,inspect=W.inspect,trace=W.trace,pointer=W.pointer,bulk=W.bulk})
+W.record("boot",{build=W.build,waves=W.waves,inspect=W.inspect,trace=W.trace,pointer=W.pointer,bulk=W.bulk,resume=W.resume})

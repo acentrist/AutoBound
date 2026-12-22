@@ -71,6 +71,10 @@ function W.isolate()
    guard(package.loaded,"src.game.run_report",setmetatable({},{__index=function()return drop end}))
    W.isolated=true
    W.record("guard",{identity=tag})
+   if W.resume then
+      W.check()
+      assert(W.prepareContinuation,"No private slot adapter")()
+   end
 end
 function W.check()
    assert(W.isolated and fs.getIdentity()==tag,"Session isolation lost")

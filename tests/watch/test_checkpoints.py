@@ -51,6 +51,33 @@ class Checkpoints(unittest.TestCase):
             with self.subTest(index), self.assertRaisesRegex(ValueError, "index"):
                 checkpoints.slot_literal({index: 1})
 
+    def test_a_private_checkpoint_must_be_linked_to_the_correct_session(self):
+        manifest = dict(options=dict(build=assemble.BUILD), mode="watch", game={"test": "fixture"})
+        (self.root / "manifest.json").write_text(json.dumps(manifest))
+        report = dict(reason="operator", observed_losses=0, checkpoint=self.ref)
+        source = checkpoints.continuation(self.root, report, assemble.BUILD, 8)
+        program, options, _ = assemble.compose(8, continuation=source)
+        self.assertEqual(options["resume"], self.ref)
+        self.assertNotIn("slot", options["resume"])
+        self.assertIn('Watch.privateSlot={["#2"]="text",[4]=1}', program)
+        with self.assertRaisesRegex(ValueError, "inspect"):
+            assemble.compose(8, inspect=True, continuation=source)
+        for change, target in (({"reason": "defeat"}, 0), ({"observed_losses": 1}, 8),
+                               ({"checkpoint": None}, 8), ({}, 7), ({}, 3)):
+            with self.subTest(change=change, target=target), self.assertRaises(ValueError):
+                checkpoints.continuation(self.root, dict(report, **change), assemble.BUILD, target)
+
+    def test_latest_stays_within_the_launchers_private_folder(self):
+        with self.assertRaisesRegex(ValueError, "No private checkpoint"):
+            checkpoints.latest(self.root)
+        for name in ("watch-main", "watch-incomplete", "unrelated"):
+            directory = self.root / name
+            (directory / "mods").mkdir(parents=True)
+            (directory / "manifest.json").write_text("{}")
+            suffix = ".tmp" if name == "watch-incomplete" else ""
+            (directory / "mods" / ("checkpoint-8.json" + suffix)).write_text("{}")
+        self.assertEqual(checkpoints.latest(self.root), self.root / "watch-main")
+
     @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
     def test_complete_replacement_and_sparse_round_trip(self):
         path = lua_value(self.mods.as_posix())

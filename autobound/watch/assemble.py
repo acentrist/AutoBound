@@ -16,6 +16,7 @@ from autobound.policy.policy_replay import (
     Lua,
 )
 from autobound.policy.roster_index import imprint_names, load_book, lua_value
+from autobound.watch.checkpoints import slot_literal
 from autobound.workspace import source_file
 
 STEAM_ID = 4459590
@@ -53,7 +54,7 @@ def installed(game):
     return files
 
 
-def compose(waves=0, trace=False, inspect=False, *, pointer=True, bulk=True):
+def compose(waves=0, trace=False, inspect=False, *, pointer=True, bulk=True, continuation=None):
     require(type(waves) is int and 0 <= waves <= 9999, "Invalid wave horizon")
     require(all(type(x) is bool for x in (trace, inspect, pointer, bulk)), "Invalid Watch settings")
     check_orders()
@@ -62,7 +63,14 @@ def compose(waves=0, trace=False, inspect=False, *, pointer=True, bulk=True):
     require(str(book["build"]) == BUILD, "Wrong roster build")
     options = dict(waves=waves, inspect=inspect, trace=trace or inspect, build=BUILD,
                    pointer=pointer and not inspect, bulk=bulk and not inspect)
+    if continuation is not None:
+        require(not inspect, "Cannot inspect and resume together")
+        options["resume"] = continuation["ref"]
     text = ["local Expedition={}", "local Watch=" + lua_value(options), "Watch.labels=" + lua_value(labels())]
+    if continuation is not None:
+        data = continuation["data"]
+        text.extend(("Watch.privateSlot=" + slot_literal(data["slot"]),
+                     "Watch.expectedField=" + lua_value(data["state"])))
     parts = {}
     for name in (*PILOT, *PLATFORM, *CONTROLS):
         if name == VANGUARD[0]:
@@ -75,11 +83,12 @@ def compose(waves=0, trace=False, inspect=False, *, pointer=True, bulk=True):
     return "\n".join(text), options, parts
 
 
-def assemble(game, folder, waves=0, trace=False, inspect=False, *, pointer=True, bulk=True):
+def assemble(game, folder, waves=0, trace=False, inspect=False, *, pointer=True, bulk=True, continuation=None):
     """Validate all artifacts and compile the full chunk without running it."""
     game = Path(game).resolve(strict=True)
     files = installed(game)
-    program, settings, pieces = compose(waves, trace, inspect, pointer=pointer, bulk=bulk)
+    require(continuation is None or continuation["game"] == files, "Checkpoint uses different game files")
+    program, settings, pieces = compose(waves, trace, inspect, pointer=pointer, bulk=bulk, continuation=continuation)
     with Lua(game / "lua51.dll") as vm:
         vm.execute("function checkWatch(s) assert(loadstring(s,'@watch.lua')) end")
         vm.call("checkWatch", program)

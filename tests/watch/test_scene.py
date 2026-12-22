@@ -3,6 +3,7 @@ import os
 import re
 import tempfile
 import unittest
+from copy import deepcopy
 from pathlib import Path
 
 from autobound.core.records import load, read_lines
@@ -118,6 +119,34 @@ class Scene(unittest.TestCase):
                     insert(index, dict(ref, sha256="invalid")), insert(index, duplicate=True), insert(after_action)]:
             with self.assertRaisesRegex(ValueError, "checkpoint"):
                 receipts.verify(bad, self.result, self.options)
+
+    def test_resume_segment_does_not_claim_earlier_waves(self):
+        self.session(False)
+        first = next(e for e in self.events if e["kind"] == "closed")
+        completed = sum(e["kind"] == "accepted" for e in self.events[:first["n"]])
+        events = deepcopy([self.events[0], self.events[1], next(e for e in self.events if e["kind"] == "start"),
+                           *self.events[first["n"]:]])
+        ref = dict(after=1, hp=7, bytes=150, sha256="2" * 64)
+        options = dict(self.options, resume=ref)
+        events[0]["data"] = options
+        events[2].update(wave=2, frame=first["frame"], t=first["t"])
+        events[2]["data"].update(resume=ref, empty=False, wave=1, owned=[], rosterIds=[1], slots=8)
+        for n, event in enumerate(events, 1):
+            event["n"] = n
+            if "action" in event["data"]:
+                event["data"]["action"] -= completed
+        result = events[-1]["data"]
+        result["accepted"] -= completed
+        rows = []
+        report = receipts.verify(events, result, options, rows)
+        self.assertEqual([row["wave"] for row in rows], [2])
+        self.assertEqual((report["resumed_after"], report["completed_here"], report["waves"]), (1, 1, 2))
+        self.assertEqual((report["observed_wins"], report["without_result"]), (0, 1))
+        for change in [dict(resume={}), dict(hp=3), dict(wave=0), dict(empty=True), dict(owned=[7])]:
+            changed = deepcopy(events)
+            changed[2]["data"].update(change)
+            with self.subTest(change), self.assertRaises(ValueError):
+                receipts.verify(changed, result, options)
 
     def test_focus_hover_and_accidental_clicks_leave_the_same_journal(self):
         self.session(False)

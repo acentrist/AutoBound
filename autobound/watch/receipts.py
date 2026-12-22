@@ -9,7 +9,7 @@ from autobound.watch import lineup
 from autobound.watch.assemble import BUILD, MOD
 from autobound.watch.checkpoints import check_reference
 from autobound.watch.controls import Screens
-from autobound.watch.hold_checks import Transfers
+from autobound.watch.hold_checks import Transfers, identities
 from autobound.watch.input_checks import ManualCores, Replacement, confirm, number, settlement
 
 
@@ -23,6 +23,8 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
     manual = ManualCores()
     started = guarded = done = False
     closed = actions = num = frame = at = 0
+    resumed_after = 0
+    resume = options.get("resume")
     pending = battle = last_door = checkpoint = None
     minimum = None
     speeds, observed = [], set()
@@ -111,8 +113,18 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             actions += 1
             pending = None
         elif kind == "start":
-            require(guarded and not started and not pending and not options["inspect"] and x["wave"] == 0 and x["empty"]
+            require(guarded and not started and not pending and not options["inspect"]
                     and x["stage"] == 1 and x["endless"] and x["machine"] == "nudge", "Wrong stage or profile")
+            if resume is None:
+                require(x["wave"] == 0 and x["empty"] and "resume" not in x, "Expected a fresh field")
+            else:
+                check_reference(resume, x["wave"], x["hp"])
+                require(x.get("resume") == resume and x["empty"] is False and x["slots"] == 8
+                        and (not options["waves"] or options["waves"] > x["wave"]),
+                        "Expected a restored private field")
+                transfers.owned = identities(x["owned"])
+                require(transfers.owned <= identities(x["rosterIds"]), "Missing restored lock owner")
+                closed = resumed_after = x["wave"]
             screens.start(x)
             started = True
             minimum = hp = x["hp"]
@@ -166,7 +178,8 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             closed = battle
             battle = None
         elif kind == "checkpoint":
-            require(started and closed and not (pending or battle or spin or transfers.preview or actions_this_wave)
+            require(started and closed > resumed_after
+                    and not (pending or battle or spin or transfers.preview or actions_this_wave)
                     and ev["wave"] in (closed, closed + 1) and (not checkpoint or checkpoint["after"] < closed),
                     "Private checkpoint outside a completed wave")
             check_reference(x, closed, hp)
@@ -210,6 +223,8 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                   preparation_s=round(completed-battle_seconds, 3), combat_s=round(battle_seconds, 3))
     absorption = transfers.report(pending)
     extra = {"checkpoint": checkpoint} if checkpoint else {}
+    if resumed_after:
+        extra.update(resumed_after=resumed_after, completed_here=closed-resumed_after)
     if progress and result is None:
         require(num > 0, "No complete startup event yet")
         return dict(reason="unsealed", waves=closed, observed_wins=wins, observed_losses=losses,
@@ -221,7 +236,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                     target=options["waves"], timing=timing, absorption=absorption, **extra)
     require(done and result is not None, "Session has no final receipt")
     report = dict(reason=result["reason"], waves=closed, actions=actions, transactions=dict(counts),
-                  observed_wins=wins, observed_losses=losses, without_result=closed-wins-losses,
+                  observed_wins=wins, observed_losses=losses, without_result=closed-resumed_after-wins-losses,
                   frames=frame, events=num, minimum_hp=minimum, native_speeds=sorted(observed), elapsed_s=round(at, 3),
                   damage_waves=damage, spin_gold=total_spent, shop_essence=shop_spent,
                   detail=result.get("detail"), timing=timing, **extra)

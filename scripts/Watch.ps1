@@ -6,6 +6,7 @@ param(
     [string]$SteamExe = 'C:\Program Files (x86)\Steam\steam.exe',
     [string]$LovelyZip,
     [string]$RunDir,
+    [string]$Resume,
     [switch]$NoPointer,
     [switch]$NoBulk,
     [switch]$TraceLayout,
@@ -41,6 +42,11 @@ if (!$RunDir) {
 }
 $RunDir = [IO.Path]::GetFullPath($RunDir, (Get-Location).Path)
 $buildArgs = @('--assemble',$RunDir,'--game',$GameDir,'--waves',$Waves)
+if ($Resume) {
+    if ($Resume -eq 'latest') { $Resume = 'latest' }
+    else { $Resume = (Resolve-Path -LiteralPath $Resume).Path }
+    $buildArgs += '--resume', $Resume
+}
 if ($TraceLayout) { $buildArgs += '--trace' }
 if ($NoPointer) { $buildArgs += '--no-pointer' }
 if ($NoBulk) { $buildArgs += '--no-bulk' }

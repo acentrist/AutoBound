@@ -36,7 +36,7 @@ class PlayerPackage(unittest.TestCase):
             self.assertFalse({"tests", "studies", "runs", "raw", "experiments", "capture", "simulator"}
                              .intersection(Path(name).parts), name)
             self.assertNotIn(Path(name).suffix.lower(), {".exe", ".dll", ".dat", ".png", ".log", ".gz"})
-        for name in ("AutoBound.cmd", "README.md", "scripts/Watch.ps1", "scripts/Workspace.ps1"):
+        for name in ("AutoBound.cmd", "Resume.cmd", "README.md", "scripts/Watch.ps1", "scripts/Workspace.ps1"):
             self.assertIn(name, self.manifest["files"])
 
     def test_extracted_player_assembles_identical_lua(self):
@@ -49,6 +49,7 @@ class PlayerPackage(unittest.TestCase):
         options = python("-m", "autobound", "watch", "--help")
         self.assertIn(b"--no-pointer", options)
         self.assertIn(b"--no-bulk", options)
+        self.assertIn(b"--resume", options)
         index = json.loads(python("ab.py", "lua-sources"))
         self.assertTrue(all(Path(path).is_relative_to(self.player.resolve()) for path in index.values()))
         self.assertIn(assemble.TOML, index)
@@ -63,3 +64,12 @@ print(json.dumps([hashlib.sha256(compose(w, pointer=p, bulk=b)[0].encode()).hexd
         for i, (waves, pointer, bulk) in enumerate([(0, True, True), (151, True, True), (3, False, True), (3, False, False)]):
             program, _, _ = assemble.compose(waves, pointer=pointer, bulk=bulk)
             self.assertEqual(hashlib.sha256(program.encode()).hexdigest(), fingerprints[i])
+
+    def test_missing_checkpoint_does_not_start_a_different_run(self):
+        dest = self.root / "new run"
+        result = subprocess.run([sys.executable, "-B", "-E", "-s", "-m", "autobound", "watch",
+                                 "--assemble", str(dest), "--resume", "latest"], cwd=self.player, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(b"No private checkpoint", result.stderr)
+        self.assertNotIn(b"Traceback", result.stderr)
+        self.assertFalse(dest.exists())
