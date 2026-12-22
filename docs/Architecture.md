@@ -7,8 +7,9 @@ The local repository targets Slotbound Stage 1 Endless on Windows. Run the comma
 [AutoBound.cmd](../AutoBound.cmd) and [Resume.cmd](../Resume.cmd) start [Watch.ps1](../scripts/Watch.ps1). [Player.ps1](../scripts/Player.ps1) loads the C# sources using PowerShell's built-in `Add-Type` compiler. No Python, .NET SDK, package restore or prebuilt AutoBound binary is required for play.
 
 1. [Player](../runtime/Player.cs) reads the tracked [inputs](../runtime/inputs.json), checks the roster, Lua sources and patch, and compiles the program with the installed [LuaJIT library](../runtime/Lua.cs). `-AssembleOnly` ends here.
-2. [Lovely](../scripts/Lovely.ps1) loads the adapter at startup. The launcher checks the archive and DLL, refuses an existing loader and stages the DLL for one session. The [session adapter](../lua/adapters/Watch/01_session.lua) streams progress over a per-launch Windows named pipe. Gameplay decisions stay in memory.
-3. When automation stops, the adapter releases held units, removes its input filters and restores the game's render loop. The launcher waits for a normal game exit, checks the DLL digest and removes its temporary files.
+2. The launcher checks the [Lovely](../scripts/Lovely.ps1) archive and DLL. [Session.ps1](../scripts/Session.ps1) locks the installation across checkouts and records the temporary DLL's [Windows file ID](../runtime/LoaderFile.cs) before renaming it into place.
+3. The [session adapter](../lua/adapters/Watch/01_session.lua) sends progress to the terminal over a named pipe. It checks the connection before each input and while waiting. A disconnect ends automation, releases held units, removes input filters and restores the game's render loop.
+4. The launcher returns immediately when automation ends. A [cleanup process](../scripts/Cleanup.ps1) waits for the installation lock and game exit if the launcher exits first. Both paths verify ownership and the DLL digest before removal. A later launch can finish an interrupted cleanup.
 
 ### Game updates
 

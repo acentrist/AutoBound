@@ -150,7 +150,7 @@ function W.poll()
          if W.pointer then W.pointAt(p,button)end
       end
       if p.delay>0 then return true end
-      W.check()
+      W.check(true)
       assert(not W.inBattle and not (W.b and W.b.mode=="battle"),"Battle already underway")
       if p.guard then assert(p.guard(),"Stale control for "..p.name)end
       if p.ready and not p.ready()then return true end

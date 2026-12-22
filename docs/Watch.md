@@ -4,7 +4,9 @@
 
 See the [player guide](Player.md) for setup and launch options. [AutoBound.cmd](../AutoBound.cmd) starts a new run. [Resume.cmd](../Resume.cmd) opens the game's Stage 1 Endless save. Both use your normal profile. The separate [practice](Practice.md) and [expedition](Expedition.md) drivers run isolated experiments.
 
-The launcher checks [update compatibility](Player.md#updates) and refuses an existing loader or an active game. It stages a temporary `winmm.dll` and removes it after Slotbound exits. It checks the location and content before removal. If the console or machine was forcibly closed, inspect any existing loader before the next launch.
+The launcher checks [update compatibility](Player.md#updates) and allows one session per Slotbound installation. It refuses to start over an active game or another loader. **Ctrl+C** or **Q** in the terminal ends automation without closing Slotbound. Closing the terminal has the same effect.
+
+AutoBound removes its temporary `winmm.dll` after Slotbound exits. If cleanup was interrupted, the next launch can recover the file from either checkout. A missing ownership record, a different Windows file ID or changed contents leave the file untouched.
 
 ## Native saves
 

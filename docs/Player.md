@@ -12,14 +12,17 @@ AutoBound plays one Stage 1 Endless run on Windows. Slotbound handles saves, ach
 
 1. Double-click **AutoBound.cmd** for a new run or **Resume.cmd** to load a save. The first launch downloads and checks Lovely 0.10.0.
    If Slotbound asks to replace your save, click **Yes** to start over or **No** to cancel. AutoBound waits for you to choose. You do not need to press F8.
-2. Keep the console open. It shows the current wave, HP, purchases, formation and elapsed time. AutoBound keeps no separate saves or play reports.
+2. Keep the terminal open while AutoBound plays. It shows the wave, HP, purchases, formation and elapsed time. AutoBound keeps no separate saves or play reports.
 3. Move the mouse to inspect a character or item. The guide yields for two seconds after movement. Use the game's button or shortcut to select 1×, 2× or 3× in battle. Other gameplay commands are ignored during automation.
 
 ## Stop and resume
 
 - **F8** pauses AutoBound. Slotbound keeps running and accepts manual input.
 - **F9** resumes AutoBound in the same game. Finish any drag or selection first. If the console asks you to wait, press F9 again when the field is ready.
-- Defeat, reaching the wave limit or a failed action check ends automation. AutoBound never starts a second run. Close Slotbound normally and let the launcher remove the temporary loader.
+- **Ctrl+C** or **Q** in the terminal ends automation and leaves Slotbound open. Closing the terminal also ends automation. Use F8 if you want to resume with F9.
+- Defeat, reaching the wave limit or a failed action check ends automation. AutoBound never starts a second run.
+
+Close Slotbound when ready. AutoBound removes its temporary loader after the game exits, even if the terminal has already closed. If cleanup was interrupted, the next launch checks and removes its own leftover file. Other loaders are left in place.
 
 Slotbound decides when to save. F8 does not force a save. **Resume.cmd** selects the Stage 1 Endless save in the game menu. It requires a Nudge run. If the slot is missing or incompatible, automation stops. The launcher leaves older AutoBound checkpoints in `runs/` untouched and cannot resume them.
 

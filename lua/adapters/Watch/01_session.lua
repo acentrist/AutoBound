@@ -21,15 +21,20 @@ function W.protectInput()
       t[key]=dispatch
    end)
 end
-function W.check()
+local pipe,nextPulse
+function W.check(sending)
    for _,v in ipairs(filters)do
       assert(v.target[v.key]==v.filter,"Input handler changed")
+   end
+   -- A closed terminal must release the controls before another game action.
+   if pipe and (sending or not nextPulse or W.time()>=nextPulse)then
+      W.output("")
+      nextPulse=W.time()+.25
    end
 end
 
 -- Detailed events are consumed only by the offline replay fixture.
 function W.record()end
-local pipe
 function W.output(line)
    if not W.pipe then return print(line)end
    if not pipe then pipe=assert(io.open([[\\.\pipe\]]..W.pipe,"wb"),"Launcher unavailable")end

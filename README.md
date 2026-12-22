@@ -5,7 +5,7 @@ Plays one Stage 1 Endless run in Slotbound on Windows, from core selection and s
 ## Run
 
 - Install [PowerShell 7.2+](https://aka.ms/powershell) and check the [required unlocks](docs/Player.md#before-you-start).
-- Start Steam, close Slotbound and keep the launcher open until you exit the game.
+- Start Steam and close Slotbound.
 
 ```powershell
 git clone https://github.com/acentrist/AutoBound.git
@@ -20,6 +20,7 @@ cd AutoBound
 
 - **F8** — Pause automation and play manually.
 - **F9** — Resume automation in the same game.
+- **Ctrl+C** or **Q** in the terminal — End automation and leave Slotbound open.
 
 ## Develop
 

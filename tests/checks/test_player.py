@@ -140,6 +140,45 @@ class LiveControls(unittest.TestCase):
         function afterStop(calls,actions)assert(not battlefield and not next(actions))end
         """, program=program, reason=None)
 
+    def test_lost_console_before_a_click_cancels_the_pending_input(self):
+        program, _, _ = assemble.compose()
+        program = program.removesuffix("return true\n") + 'Watch.pipe="fixture"'
+        self.play("""
+        local closed=false
+        local pipe={flush=function()return true end,close=function()closed=true end}
+        function pipe:write(line)
+           if mainmenu.stageSelect and mainmenu.stageSelect.diffActive then return nil,"closed"end
+           return true
+        end
+        io.open=function()return pipe end
+        function afterStop(calls,actions)
+           assert(closed and actions[60]==1 and not actions[70]and not battlefield)
+        end
+        """, program=program, reason=None)
+
+    def test_lost_console_at_save_prompt_leaves_the_decision_to_the_player(self):
+        program, _, _ = assemble.compose()
+        program = program.removesuffix("return true\n") + 'Watch.pipe="fixture"'
+        self.play("""
+        makeNativeSave()
+        local saved=nativeSave
+        local lost,frame
+        local pipe={flush=function()return true end,close=function()end}
+        function pipe:write(line)
+           if lost then return nil,"closed"end
+           if line:find("Click Yes",1,true)then lost=frame end
+           return true
+        end
+        io.open=function()return pipe end
+        function duringPlay(n)frame=n end
+        function afterStop()
+           assert(lost and frame-lost<=17)
+           assert(mainmenu.confirm and not nativeClicks and nativeSave==saved and not battlefield)
+           clickWindow(760)
+           assert(nativeClicks[760]==1 and not mainmenu.confirm and nativeSave==saved)
+        end
+        """, program=program, reason=None)
+
     def test_invalid_save_never_opens_a_fresh_run(self):
         for change, detail in [
             ("nativeSave=nil", "No Stage 1"), ("nativeSave.stage=2", "Nudge"),
@@ -294,7 +333,7 @@ $watch = Join-Path $env:AUTOBOUND_ROOT 'scripts\Watch.ps1'
             self.assertEqual(child.returncode, 0, message)
             return message
 
-    def play_in_fixture(self, resume=False):
+    def play_in_fixture(self, resume=False, close_tab=False):
         library = self.work / "steamapps"
         game = library / "common/Slotbound"
         game.mkdir(parents=True)
@@ -319,12 +358,40 @@ $watch = Join-Path $env:AUTOBOUND_ROOT 'scripts\Watch.ps1'
                     path = source.parents[1] / "lovely" / name
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_text("fixture", encoding="utf8")
-                LiveControls().play(program=source.read_text(encoding="utf8"), reason=None)
+                if close_tab:
+                    # A second launcher sees the installation lock even before
+                    # Steam has reported the running game.
+                    second = self.shell(r"""
+$env:TEMP = $env:TMP = $PWD.Path
+function Get-Process { param($Name) }
+& $watch -GameDir '.\steamapps\common\Slotbound' -SteamExe '.\missing.exe'
+if ($LASTEXITCODE -ne 1) { throw 'Expected the second launcher to stop' }
+exit 0
+""")
+                    self.assertIn("Another AutoBound launcher", second)
+                    name = source.parents[2].name.removeprefix("play-")
+                    with open("\\\\.\\pipe\\" + name, "wb", buffering=0) as pipe:
+                        pipe.write(b"W0 | Replace the save? Click Yes or No\n")
+                        child.kill()
+                        child.wait(timeout=5)
+                        with self.assertRaises(OSError):
+                            pipe.write(b"\n")
+                else:
+                    LiveControls().play(program=source.read_text(encoding="utf8"), reason=None)
                 output, _ = child.communicate(timeout=15)
+                self.assertTrue((game / "winmm.dll").exists(), output)
             finally:
                 if child.poll() is None:
                     child.kill()
-            self.assertEqual(child.returncode, 1 if resume else 0, output)
+                (self.work / "running").unlink(missing_ok=True)
+            if not close_tab:
+                self.assertEqual(child.returncode, 1 if resume else 0, output)
+        self.shell(r"""
+$worker = Get-Process -Id ([int](Get-Content -LiteralPath '.\worker' -Raw)) -ErrorAction SilentlyContinue
+if ($worker -and !$worker.WaitForExit(15000)) { throw 'Cleanup worker did not exit' }
+exit 0
+""")
+        self.assertFalse((game / "winmm.dll").exists(), output)
         self.assertFalse(list((self.work / "AutoBound").iterdir()))
         self.assertFalse((self.work / "runs").exists())
         return output
@@ -332,8 +399,30 @@ $watch = Join-Path $env:AUTOBOUND_ROOT 'scripts\Watch.ps1'
     @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
     def test_console_pipe_and_cleanup_in_an_isolated_library(self):
         output = self.play_in_fixture()
-        for line in ("Stage 1 Endless", "W1 | HP 7", "Bought ", "Stopped (horizon) at W2", "Temporary loader removed."):
+        for line in ("Stage 1 Endless", "W1 | HP 7", "Bought ", "Stopped (horizon) at W2", "Cleanup will run automatically."):
             self.assertIn(line, output)
+
+    @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
+    def test_closing_the_tab_still_cleans_up_after_game_exit(self):
+        self.play_in_fixture(close_tab=True)
+
+    def test_interrupted_session_requires_file_identity_and_matching_contents(self):
+        self.shell(r"& (Join-Path $env:AUTOBOUND_ROOT 'tests\checks\loader_session.ps1')")
+
+    def test_unknown_loader_is_untouched_and_has_a_short_message(self):
+        loader = self.work / "winmm.dll"
+        loader.write_bytes(b"another loader")
+        message = self.shell(r"""
+$env:TEMP = $env:TMP = $PWD.Path
+function Get-Process { param($Name) }
+& $watch -GameDir $PWD.Path -SteamExe '.\missing.exe'
+if ($LASTEXITCODE -ne 1) { throw 'Expected the launcher to stop' }
+exit 0
+""")
+        self.assertIn("AutoBound left it in place", message)
+        self.assertNotIn("Exception", message)
+        self.assertNotIn("Watch.ps1:", message)
+        self.assertEqual(loader.read_bytes(), b"another loader")
 
     @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
     def test_missing_save_prints_one_reason_and_cleans_up(self):
@@ -342,7 +431,7 @@ $watch = Join-Path $env:AUTOBOUND_ROOT 'scripts\Watch.ps1'
         self.assertEqual(output.count("Stopped (blocked)"), 1)
         self.assertNotIn("Exception", output)
         self.assertNotIn("Watch.ps1:", output)
-        self.assertIn("Temporary loader removed.", output)
+        self.assertIn("Cleanup will run automatically.", output)
 
     def test_game_open_message_has_no_stack_trace(self):
         for option, script in [("", "AutoBound.cmd"), ("-Resume", "Resume.cmd")]:

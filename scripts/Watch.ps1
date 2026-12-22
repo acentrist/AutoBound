@@ -60,33 +60,48 @@ $id = [guid]::NewGuid().ToString('N')
 $cache = Join-Path ([IO.Path]::GetTempPath()) 'AutoBound'
 if (!$RunDir) { $RunDir = Join-Path $cache "play-$id" }
 $RunDir = [IO.Path]::GetFullPath($RunDir, (Get-Location).Path)
-$channel = ''
-if (!$AssembleOnly) {
-    if (Test-Path -LiteralPath $loader) {
-        throw "An existing loader is present. Nothing was overwritten. Check $loader"
-    }
-    if (!(Test-Path -LiteralPath $SteamExe -PathType Leaf) -or !(Get-Process -Name steam -ErrorAction SilentlyContinue)) {
-        throw 'Start Steam first.'
-    }
-    $channel = $id
-}
-$player.Assemble($GameDir, $RunDir, $Waves, !$NoPointer, [bool]$Resume, [bool]$SkipStand, $channel)
-if ($player.InstalledBuild -ne $player.Build) {
-    Write-Warning (("Slotbound build {0} is newer than catalog {1}. Continuing with runtime checks. " +
-                   "An incompatible screen, save or transaction will stop this run.") -f $player.InstalledBuild, $player.Build)
-}
-if ($AssembleOnly) {
-    Write-Host "Assembly folder  $RunDir"
-    return
-}
-
-. (Join-Path $PSScriptRoot 'Lovely.ps1')
-$added = $false
-$launched = $null
-$pipe = $reader = $null
-$mods = Join-Path $RunDir 'mods'
-$localLoader = Join-Path $RunDir 'winmm.dll'
+$session = $null
+$locked = $assembled = $installed = $cancelled = $blocked = $false
+$keyboard = $false
+$pipe = $reader = $launched = $null
 try {
+    $channel = ''
+    if (!$AssembleOnly) {
+        . (Join-Path $PSScriptRoot 'Lovely.ps1')
+        . (Join-Path $PSScriptRoot 'Session.ps1')
+        $session = Get-AutoBoundSession $GameDir
+        $locked = Enter-AutoBoundSession $session -Timeout 1000
+        if (!$locked) {
+            [Console]::Error.WriteLine('Another AutoBound launcher is using Slotbound. Wait for it to finish.')
+            exit 1
+        }
+        Assert-SlotboundClosed
+        if (Test-Path -LiteralPath $session.Receipt) {
+            Complete-AutoBoundSession $session
+            Write-Host 'Cleaned up an interrupted AutoBound launch.'
+        }
+        if (Test-Path -LiteralPath $loader) {
+            [Console]::Error.WriteLine("A different loader is already installed. AutoBound left it in place.")
+            [Console]::Error.WriteLine("Check $loader before starting AutoBound.")
+            exit 1
+        }
+        if (!(Test-Path -LiteralPath $SteamExe -PathType Leaf) -or !(Get-Process -Name steam -ErrorAction SilentlyContinue)) {
+            throw 'Start Steam first.'
+        }
+        $channel = $id
+    }
+    $player.Assemble($GameDir, $RunDir, $Waves, !$NoPointer, [bool]$Resume, [bool]$SkipStand, $channel)
+    if ($player.InstalledBuild -ne $player.Build) {
+        Write-Warning (("Slotbound build {0} is newer than catalog {1}. Continuing with runtime checks. " +
+                       "An incompatible screen, save or transaction will stop this run.") -f $player.InstalledBuild, $player.Build)
+    }
+    if ($AssembleOnly) {
+        Write-Host "Assembly folder  $RunDir"
+        return
+    }
+    $assembled = $true
+    $mods = Join-Path $RunDir 'mods'
+    $localLoader = Join-Path $RunDir 'winmm.dll'
     if (!$LovelyZip) {
         $LovelyZip = Join-Path $cache "lovely-$LovelyVersion.zip"
         if (!(Test-Path -LiteralPath $LovelyZip)) {
@@ -104,8 +119,18 @@ try {
     $pipe = [IO.Pipes.NamedPipeServerStream]::new($channel, 'In', 1, 'Byte', $flags, 65536, 0)
     $connected = $pipe.WaitForConnectionAsync()
     Assert-SlotboundClosed
-    [IO.File]::Copy($localLoader,$loader,$false)
-    $added = $true
+    # Start cleanup before publishing the loader. It waits on the launcher's
+    # mutex even if the terminal disappears without running our finally block.
+    $cleanup = Join-Path $PSScriptRoot 'Cleanup.ps1'
+    Start-Process -FilePath (Join-Path $PSHOME 'pwsh.exe') -WorkingDirectory $PSHOME -WindowStyle Hidden -ArgumentList @(
+        '-NoLogo','-NoProfile','-NonInteractive','-File',('"'+$cleanup+'"'),'-GameDir',('"'+$GameDir+'"'),'-SessionId',$id)
+    Install-AutoBoundLoader $session $id
+    $installed = $true
+    if (![Console]::IsInputRedirected) {
+        $originalMode = [Console]::TreatControlCAsInput
+        [Console]::TreatControlCAsInput = $true
+        $keyboard = $true
+    }
     $since = Get-Date
     if ($Resume) { Write-Host 'Opening your Stage 1 Endless save.' }
     else { Write-Host 'Starting Stage 1 Endless. If prompted, click Yes to replace your save or No to cancel.' }
@@ -115,7 +140,7 @@ try {
         else { Write-Host 'Stone purchases use Originite from your profile.' }
     }
     Write-Host 'In Slotbound, press F8 for manual control or F9 to resume AutoBound.'
-    Write-Host 'Keep this window open until you close Slotbound.'
+    Write-Host 'Press Ctrl+C or Q here to stop AutoBound and leave Slotbound open.'
     Start-Process -FilePath $SteamExe -WindowStyle Hidden -ArgumentList @('-applaunch',[string]$player.SteamId,'--disable-console','--mod-dir',('"'+$mods+'"'))
 
     $lastProgress = [Diagnostics.Stopwatch]::StartNew()
@@ -123,9 +148,17 @@ try {
     $titleTimeoutSeconds = 90
     $progressTimeoutSeconds = 300
     $stopped = $false
-    $blocked = $false
     while (!$stopped) {
         Start-Sleep -Milliseconds $pollMs
+        while ($keyboard -and [Console]::KeyAvailable) {
+            $key = [Console]::ReadKey($true)
+            if ($key.Key -eq [ConsoleKey]::Q -or $key.KeyChar -eq [char]3 -or
+                ($key.Key -eq [ConsoleKey]::C -and $key.Modifiers -band [ConsoleModifiers]::Control)) {
+                $cancelled = $true
+                break
+            }
+        }
+        if ($cancelled) { break }
         if (!$launched) {
             $candidates = @(Get-Process -Name Slotbound -ErrorAction SilentlyContinue)
             if ($candidates.Count -gt 1) { throw 'Multiple game processes. No process was selected.' }
@@ -147,8 +180,11 @@ try {
                 $stopped = $true
                 break
             }
-            $lastProgress.Restart()
-            Write-Host $message
+            # An empty line is the adapter's connection check before an input.
+            if ($message.Length) {
+                $lastProgress.Restart()
+                Write-Host $message
+            }
             if ($message.StartsWith('Stopped (')) {
                 $blocked = $message.StartsWith('Stopped (blocked)')
                 $stopped = $true
@@ -167,56 +203,33 @@ try {
             throw 'No progress for five minutes. Disconnecting AutoBound.'
         }
     }
+} catch {
+    if ($AssembleOnly) { throw }
+    [Console]::Error.WriteLine($_.Exception.Message)
+    exit 1
 } finally {
-    if ($reader) { $reader.Dispose() }
-    if ($pipe) { $pipe.Dispose() }
-    # Leave the native result screen, save timing and shutdown to the game.
-    if ($launched -and !$launched.HasExited) {
-        Write-Host 'Close Slotbound normally when ready. AutoBound will then remove the temporary loader.'
-        $launched.WaitForExit()
-    }
-    if ($added -and (Test-Path -LiteralPath $loader)) {
-        if ((Get-Process -Name Slotbound -ErrorAction SilentlyContinue) -or (Get-FileHash -LiteralPath $loader).Hash -ne $LovelyDllDigest) {
-            throw "Could not remove the temporary loader safely. Close Slotbound and inspect $loader before the next launch."
-        }
-        Remove-Item -LiteralPath $loader
-    }
-    # Only this invocation's freshly assembled temporary directory is eligible.
-    $owned = [IO.Path]::GetFullPath((Join-Path $cache "play-$id"))
-    if (Test-Path -LiteralPath $RunDir -PathType Container) {
-        $stage = Get-Item -LiteralPath $RunDir
-        if ($stage.FullName -ne $owned -or $stage.Attributes -band [IO.FileAttributes]::ReparsePoint) {
-            throw 'Unexpected temporary directory. Cleanup stopped.'
-        }
-        # Lovely 0.10.0 writes the original and patched LÖVE boot files.
-        $folders = 'mods','mods\AutoBound','mods\lovely','mods\lovely\log',
-                   'mods\lovely\dump','mods\lovely\dump\love','mods\lovely\game-dump','mods\lovely\game-dump\love'
-        foreach ($child in $folders) {
-            $path = Join-Path $owned $child
-            if ((Test-Path -LiteralPath $path) -and ((Get-Item -LiteralPath $path).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-                throw "Unexpected link in staging area. Check $path"
+    try {
+        if ($keyboard) { [Console]::TreatControlCAsInput = $originalMode }
+        if ($pipe) { $pipe.Dispose() }
+        if ($reader) { $reader.Dispose() }
+        if ($cancelled) { Write-Host 'AutoBound stopped.' }
+        if ($installed) {
+            if (Get-Process -Name Slotbound -ErrorAction SilentlyContinue) {
+                Write-Host 'Close Slotbound when ready. Cleanup will run automatically.'
+            } else {
+                Complete-AutoBoundSession $session $id
+                Write-Host 'Temporary loader removed.'
             }
+        } elseif ($assembled) {
+            Remove-AutoBoundStage $cache $id
         }
-        $files = 'winmm.dll','lovely-download.tmp','mods\AutoBound\watch.lua','mods\AutoBound\lovely.toml',
-                 'mods\lovely\dump\love\boot.lua','mods\lovely\dump\love\boot.lua.json','mods\lovely\game-dump\love\boot.lua'
-        foreach ($item in $files) {
-            $file = Join-Path $owned $item
-            if (Test-Path -LiteralPath $file -PathType Leaf) { Remove-Item -LiteralPath $file }
-        }
-        $logs = Join-Path $owned 'mods\lovely\log'
-        if (Test-Path -LiteralPath $logs -PathType Container) {
-            foreach ($log in Get-ChildItem -LiteralPath $logs -File -Filter '*.log') {
-                Remove-Item -LiteralPath $log.FullName
-            }
-        }
-        [Array]::Reverse($folders)
-        foreach ($child in ($folders + '.')) {
-            $folder = [IO.Path]::GetFullPath((Join-Path $owned $child))
-            if ((Test-Path -LiteralPath $folder -PathType Container) -and !(Get-ChildItem -LiteralPath $folder -Force)) {
-                [IO.Directory]::Delete($folder, $false)
-            }
-        }
+    } catch {
+        [Console]::Error.WriteLine("Cleanup incomplete. $($_.Exception.Message)")
+        $blocked = $true
+    } finally {
+        if ($locked) { $session.Lock.ReleaseMutex() }
+        if ($session) { $session.Lock.Dispose() }
     }
 }
-Write-Host 'Temporary loader removed.'
 if ($blocked) { exit 1 }
+if ($cancelled) { exit 130 }

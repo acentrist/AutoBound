@@ -1,5 +1,4 @@
-# Execute the launcher in the test directory with an inert file in place of
-# Steam and a simulated process. Never pass an installed game folder here.
+# Run the real launcher and cleanup process against an inert library only.
 if (!$watch -or !$PWD.Path.Contains('AutoBound (player) ') -or (Test-Path -LiteralPath '.\Watch.ps1')) {
     throw 'Expected a fresh player fixture'
 }
@@ -8,32 +7,49 @@ $game = (Resolve-Path -LiteralPath '.\steamapps\common\Slotbound').Path
 $steam = Join-Path $PWD.Path 'steam.fixture'
 [IO.File]::WriteAllText($steam,'fixture')
 Copy-Item -LiteralPath $watch -Destination '.\Watch.ps1'
-Set-Content -LiteralPath '.\Player.ps1' -Value '. (Join-Path $env:AUTOBOUND_ROOT "scripts\Player.ps1")'
+Copy-Item -LiteralPath (Join-Path $env:AUTOBOUND_ROOT 'scripts\Cleanup.ps1') -Destination '.\Cleanup.ps1'
+foreach ($script in 'Player','Session') {
+    Set-Content -LiteralPath ".\$script.ps1" -Value ('. (Join-Path $env:AUTOBOUND_ROOT "scripts\' + $script + '.ps1")')
+}
 @'
-$LovelyDllDigest = (Get-FileHash -LiteralPath $steam).Hash
+$LovelyDllDigest = (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'steam.fixture')).Hash
 function Expand-AutoBoundLovely($ZipPath,$Destination) {
     [IO.File]::Copy($ZipPath,$Destination,$false)
 }
-'@ | Set-Content -LiteralPath '.\Lovely.ps1'
-
-$process = [pscustomobject]@{ Path=(Join-Path $game 'Slotbound.exe'); HasExited=$false; StartTime=$null }
-$process | Add-Member -MemberType ScriptMethod -Name WaitForExit -Value { $this.HasExited=$true }
 function Get-Process($Name) {
     if ($Name -eq 'steam') { return $true }
-    if ($Name -eq 'Slotbound' -and $process.StartTime -and !$process.HasExited) { return $process }
+    $signal = Join-Path $PSScriptRoot 'running'
+    if ($Name -eq 'Slotbound' -and (Test-Path -LiteralPath $signal)) {
+        $process = [pscustomobject]@{
+            Path=Join-Path $PSScriptRoot 'steamapps\common\Slotbound\Slotbound.exe'
+            HasExited=$false
+            StartTime=(Get-Item -LiteralPath $signal).CreationTime
+            Signal=$signal
+        }
+        $process | Add-Member -MemberType ScriptMethod -Name WaitForExit -Value {
+            $limit=(Get-Date).AddSeconds(60)
+            while ((Test-Path -LiteralPath $this.Signal) -and (Get-Date) -lt $limit) {
+                Start-Sleep -Milliseconds 50
+            }
+        }
+        return $process
+    }
 }
-function Start-Process($FilePath,$WindowStyle,$ArgumentList) {
-    if ($FilePath -ne $steam -or $process.StartTime) { throw 'Unexpected launch' }
-    $process.StartTime = Get-Date
+'@ | Set-Content -LiteralPath '.\Lovely.ps1'
+
+function Start-Process($FilePath,$WindowStyle,$ArgumentList,$WorkingDirectory) {
+    if ($FilePath -eq (Join-Path $PSHOME 'pwsh.exe') -and $WindowStyle -eq 'Hidden' -and
+        $ArgumentList[4].Trim('"') -eq (Join-Path $PWD.Path 'Cleanup.ps1')) {
+        $worker = Microsoft.PowerShell.Management\Start-Process -FilePath $FilePath -WindowStyle Hidden -WorkingDirectory $WorkingDirectory -ArgumentList $ArgumentList -PassThru
+        [IO.File]::WriteAllText((Join-Path $PWD.Path 'worker'),$worker.Id)
+        return
+    }
+    if ($FilePath -ne $steam -or (Test-Path -LiteralPath '.\running')) { throw 'Unexpected launch' }
     $mods = $ArgumentList[-1].Trim('"')
     $source = Join-Path $mods 'AutoBound\watch.lua'
     if (!(Test-Path -LiteralPath $source)) { throw 'Missing adapter' }
+    [IO.File]::WriteAllText((Join-Path $PWD.Path 'running'),'fixture')
     [IO.File]::WriteAllText((Join-Path $PWD.Path 'ready'),$source)
 }
 & .\Watch.ps1 -GameDir $game -SteamExe $steam -LovelyZip $steam -Waves 2 -Resume:([bool]$resume)
-$code = $LASTEXITCODE
-if (!$process.HasExited -or (Test-Path -LiteralPath (Join-Path $game 'winmm.dll'))) {
-    throw 'Expected normal exit and loader cleanup'
-}
-if ($resume -and $code -ne 1) { throw 'Expected a missing save to stop the player' }
-exit $code
+exit $LASTEXITCODE
