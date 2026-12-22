@@ -51,5 +51,7 @@ function Start-Process($FilePath,$WindowStyle,$ArgumentList,$WorkingDirectory) {
     [IO.File]::WriteAllText((Join-Path $PWD.Path 'running'),'fixture')
     [IO.File]::WriteAllText((Join-Path $PWD.Path 'ready'),$source)
 }
+# The first closed-game check runs before the launcher loads Lovely.
+. .\Lovely.ps1
 & .\Watch.ps1 -GameDir $game -SteamExe $steam -LovelyZip $steam -Waves 2 -Resume:([bool]$resume)
 exit $LASTEXITCODE

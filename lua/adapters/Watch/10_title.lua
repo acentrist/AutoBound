@@ -7,14 +7,19 @@ local function upgrades()return assert(package.loaded["src.ui.upgrade"])end
 local function shown(s)return s==true or type(s)=="table"and (s.open or s.active or s.visible)end
 local function idle(s)return not s.phase or s.phase=="idle"end
 local menuTimeout=25
--- The game owns this decision. Never send a controller action to a save prompt.
+-- Slotbound reuses exitConfirm for quitting and replacing a save. The
+-- newRun payload identifies this particular request, even on the same panel.
 local function confirmation()
    if phase~="menu"then return end
-   local c=menu().confirm
-   if shown(c)or type(c)=="table"and c.kind=="newRun"and W.surface()=="confirm"then
-      assert(not W.resume and type(c)=="table"and c.kind=="newRun","Unexpected new run confirmation")
-      return c
+   local c=menu().exitConfirm
+   if not (c and c.active)then
+      assert(W.surface()~="confirm","Unrecognized menu confirmation")
+      return
    end
+   local run=c.newRun
+   assert(not W.resume and c.action=="newrun"and type(run)=="table"and
+          run.stage==1 and run.difficulty==3 and run.endless,"Unexpected new run confirmation")
+   return run
 end
 function W.answerAt(x,y)
    if not W.prompt or confirmation()~=W.prompt.dialog then return end
@@ -35,7 +40,7 @@ function W.waitForChoice()
    if dialog then
       if not p then
          W.prompt={dialog=dialog}
-         W.status("Replace the save? Click Yes to start a new run or No to stop AutoBound.",true)
+         W.status("Replace the save? Click Yes to start a new run or No to cancel.",true)
       else assert(p.dialog==dialog,"Save confirmation changed")end
       return true
    end

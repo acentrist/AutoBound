@@ -64,15 +64,18 @@ class LiveControls(unittest.TestCase):
                 self.play("clickOnRelease=" + lua_value(on_release) + """
                 makeNativeSave()
                 maxFrames=3900
+                local clock,away=love.timer.getTime,0
+                love.timer.getTime=function()return clock()+away end
                 local waiting,answered
                 function duringPlay(n)
-                   if not mainmenu.confirm then return end
+                   if not mainmenu.exitConfirm.active then return end
                    waiting=waiting or n
                    if n-waiting==20 then
                       clickWindow(810)
                       love.handlers.mousepressed(1480,120,2,false,1)
                       love.handlers.mousereleased(1480,120,1,false,1)
-                      assert(mainmenu.confirm and not nativeClicks)
+                      assert(mainmenu.exitConfirm.active and not nativeClicks)
+                      away=600 -- no draws while minimized
                    elseif n-waiting==1900 then
                       assert(hasStatus("Click Yes")and not nativeClicks)
                       clickWindow(720)
@@ -87,20 +90,47 @@ class LiveControls(unittest.TestCase):
                 end
                 """, waves=1)
 
+    def test_other_confirmations_never_accept_a_save_choice(self):
+        for change in ("c.action='exit'", "c.newRun=nil", "c.newRun.stage=2",
+                       "c.newRun.difficulty=1", "c.newRun.endless=false"):
+            with self.subTest(change=change):
+                self.play("""
+                makeNativeSave()
+                function duringPlay()
+                   local c=mainmenu.exitConfirm
+                   if not c.active then return end
+                   """ + change + """
+                   clickWindow(720)
+                end
+                function afterStop(calls,actions)
+                   assert(actions[70]==1 and not nativeClicks and not battlefield)
+                end
+                """, reason="blocked", detail="Unexpected new run confirmation")
+
+    def test_unanswered_difficulty_without_a_dialog_still_times_out(self):
+        self.play("""
+        maxFrames=2700
+        local click=Controller.clickAt
+        Controller.clickAt=function(x,...)if x~=70 then return click(x,...)end end
+        function afterStop()
+           assert(not mainmenu.exitConfirm.active and not hasStatus("Click Yes")and not battlefield)
+        end
+        """, reason="blocked", detail="No receipt for menu_difficulty / diff2")
+
     def test_no_cancels_without_reopening_or_touching_the_save(self):
         self.play("""
         makeNativeSave()
         local saved=nativeSave
         local cancelled
         function duringPlay(n)
-           if not cancelled and mainmenu.confirm and n>mainmenu.confirm.ready then
+           if not cancelled and mainmenu.exitConfirm.active and n>mainmenu.exitConfirm.ready then
               cancelled=n;manualInput=true;clickWindow(760)
            elseif cancelled and n==cancelled+120 then
               assert(hasStatus("New run cancelled")and hasStatus("Manual control"))
-              assert(nativeSave==saved and not mainmenu.confirm and not battlefield)
+              assert(nativeSave==saved and not mainmenu.exitConfirm.active and not battlefield)
               assert(nativeClicks[760]==1 and not nativeClicks[720])
               tapKey("f9")
-           elseif cancelled and mainmenu.confirm and n>mainmenu.confirm.ready then
+           elseif cancelled and mainmenu.exitConfirm.active and n>mainmenu.exitConfirm.ready then
               assert(hasStatus("AutoBound resumed"))
               manualInput=false;clickWindow(720)
            end
@@ -166,16 +196,19 @@ class LiveControls(unittest.TestCase):
         local pipe={flush=function()return true end,close=function()end}
         function pipe:write(line)
            if lost then return nil,"closed"end
-           if line:find("Click Yes",1,true)then lost=frame end
+           if line:find("Click Yes",1,true)then
+              assert(line:find("[choice] ",1,true)==1)
+              lost=frame
+           end
            return true
         end
         io.open=function()return pipe end
         function duringPlay(n)frame=n end
         function afterStop()
            assert(lost and frame-lost<=17)
-           assert(mainmenu.confirm and not nativeClicks and nativeSave==saved and not battlefield)
+           assert(mainmenu.exitConfirm.active and not nativeClicks and nativeSave==saved and not battlefield)
            clickWindow(760)
-           assert(nativeClicks[760]==1 and not mainmenu.confirm and nativeSave==saved)
+           assert(nativeClicks[760]==1 and not mainmenu.exitConfirm.active and nativeSave==saved)
         end
         """, program=program, reason=None)
 
@@ -184,7 +217,7 @@ class LiveControls(unittest.TestCase):
             ("nativeSave=nil", "No Stage 1"), ("nativeSave.stage=2", "Nudge"),
             ("nativeSave.state.machine='blast'", "Nudge"), ("nativeSave.difficulty=1", "Nudge"),
             ("nativeSave.wave=3", "past the requested"), ("nativeSave.state.battlefield.baseHP=0", "Incomplete"),
-            ("mainmenu.confirm={open=true,kind='newRun'}", "new run confirmation"),
+            ("mainmenu.exitConfirm={active=true,action='newrun',newRun={stage=1,difficulty=3,endless=true}}", "new run confirmation"),
         ]:
             with self.subTest(change):
                 self.play("makeNativeSave();" + change + """
@@ -230,7 +263,7 @@ class LiveControls(unittest.TestCase):
         makeNativeSave()
         local paused
         function duringPlay(n)
-           if not paused and mainmenu.confirm and n>mainmenu.confirm.ready then
+           if not paused and mainmenu.exitConfirm.active and n>mainmenu.exitConfirm.ready then
               paused=n;manualInput=true;tapKey("f8")
            elseif paused and n==paused+2 then clickWindow(720)
            elseif paused and n==paused+3 then tapKey("f9")
@@ -333,7 +366,7 @@ $watch = Join-Path $env:AUTOBOUND_ROOT 'scripts\Watch.ps1'
             self.assertEqual(child.returncode, 0, message)
             return message
 
-    def play_in_fixture(self, resume=False, close_tab=False):
+    def play_in_fixture(self, resume=False, close_tab=False, setup=""):
         library = self.work / "steamapps"
         game = library / "common/Slotbound"
         game.mkdir(parents=True)
@@ -371,13 +404,13 @@ exit 0
                     self.assertIn("Another AutoBound launcher", second)
                     name = source.parents[2].name.removeprefix("play-")
                     with open("\\\\.\\pipe\\" + name, "wb", buffering=0) as pipe:
-                        pipe.write(b"W0 | Replace the save? Click Yes or No\n")
+                        pipe.write(b"[choice] W0 | Replace the save? Click Yes or No\n")
                         child.kill()
                         child.wait(timeout=5)
                         with self.assertRaises(OSError):
                             pipe.write(b"\n")
                 else:
-                    LiveControls().play(program=source.read_text(encoding="utf8"), reason=None)
+                    LiveControls().play(setup, program=source.read_text(encoding="utf8"), reason=None)
                 output, _ = child.communicate(timeout=15)
                 self.assertTrue((game / "winmm.dll").exists(), output)
             finally:
@@ -398,7 +431,16 @@ exit 0
 
     @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
     def test_console_pipe_and_cleanup_in_an_isolated_library(self):
-        output = self.play_in_fixture()
+        output = self.play_in_fixture(setup="""
+        makeNativeSave()
+        function duringPlay(n)
+           local c=mainmenu.exitConfirm
+           if c.active and n>c.ready+30 then clickWindow(720)end
+        end
+        """)
+        self.assertIn("Replace the save? Click Yes", output)
+        self.assertIn("New run confirmed", output)
+        self.assertNotIn("[choice]", output)
         for line in ("Stage 1 Endless", "W1 | HP 7", "Bought ", "Stopped (horizon) at W2", "Cleanup will run automatically."):
             self.assertIn(line, output)
 

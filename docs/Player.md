@@ -11,7 +11,7 @@ AutoBound plays one Stage 1 Endless run on Windows. Slotbound handles saves, ach
 ## Play
 
 1. Double-click **AutoBound.cmd** for a new run or **Resume.cmd** to load a save. The first launch downloads and checks Lovely 0.10.0.
-   If Slotbound asks to replace your save, click **Yes** to start over or **No** to cancel. AutoBound waits for you to choose. You do not need to press F8.
+   If Slotbound asks to replace your save, click **Yes** to start over or **No** to cancel. There is no time limit and no need to press F8.
 2. Keep the terminal open while AutoBound plays. It shows the wave, HP, purchases, formation and elapsed time. AutoBound keeps no separate saves or play reports.
 3. Move the mouse to inspect a character or item. The guide yields for two seconds after movement. Use the game's button or shortcut to select 1×, 2× or 3× in battle. Other gameplay commands are ignored during automation.
 

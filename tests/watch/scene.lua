@@ -29,7 +29,7 @@ love={
    event={push=refuse,quit=function()quit=true end}}
 phase="menu"
 ui={virtual={W=1280,H=720}}
-mainmenu={buttons={{id="play"}}}
+mainmenu={buttons={{id="play"}},exitConfirm={action="exit",active=false}}
 function mainmenu.isEndlessWindow()return mainmenu.stageSelect.endless end
 function mainmenu.getRunSave(stage)
    local e=package.loaded["src.game.endless"]
@@ -74,20 +74,20 @@ local function press(x,y,button)
       assert(not loadingMachine,"Stage repeated during a transition")
       mainmenu.stageSelect.diffActive=true;mainmenu.stageSelect.selectedStage=1
    elseif x==70 then
-      assert(not mainmenu.confirm and not loadingMachine,"Difficulty repeated")
+      local c=mainmenu.exitConfirm
+      assert(not c.active and not loadingMachine,"Difficulty repeated")
       if mainmenu.getRunSave(1)then
-         mainmenu.confirm={open=true,kind="newRun",ready=tick+8}
+         c.active=true;c.action="newrun";c.ready=tick+8
+         c.newRun={stage=mainmenu.stageSelect.selectedStage,difficulty=3,endless=mainmenu.stageSelect.endless}
          return
       end
       mainmenu.stageSelect.diffActive=false;loadingMachine=tick
-   elseif x==720 then
-      local c=assert(mainmenu.confirm,"Missing confirmation")
-      assert(c.kind=="newRun"and tick>=c.ready and not loadingMachine,"Unexpected Yes")
-      mainmenu.confirm=nil
+   elseif x==720 or x==760 then
+      local c=mainmenu.exitConfirm
+      assert(c.active and c.action=="newrun"and c.newRun and tick>=c.ready and not loadingMachine,"Unexpected choice")
+      c.active=false;c.action="exit";c.newRun=nil
+      if x==760 then return end
       mainmenu.stageSelect.diffActive=false;loadingMachine=tick
-   elseif x==760 then
-      assert(mainmenu.confirm,"Missing confirmation")
-      mainmenu.confirm=nil
    elseif x==75 then
       local save=assert(mainmenu.getRunSave(1))
       local data=save.state
@@ -130,7 +130,7 @@ local function press(x,y,button)
 end
 local function detect()
    if phase=="menu"then
-      if mainmenu.confirm and mainmenu.confirm.open then return "confirm"end
+      if mainmenu.exitConfirm.active then return "confirm"end
       if mode.active then return "mode"end
       if machine.active or mainmenu.stageSelect then return "stage"end
       return "menu"
@@ -146,7 +146,7 @@ local function targets(context)
    if context=="menu"then add("menu1",20)
    elseif context=="mode"then add("mode2",40)
    elseif context=="confirm"then
-      if tick>=(mainmenu.confirm.ready or 0)then add("yes",720);add("no",760)end
+      if tick>=(mainmenu.exitConfirm.ready or 0)then add("yes",720);add("no",760)end
    elseif context=="stage"then
       if machine.active then add("machine1",80)
       elseif mainmenu.stageSelect.diffActive then

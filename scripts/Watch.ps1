@@ -147,6 +147,8 @@ try {
     $pollMs = 250
     $titleTimeoutSeconds = 90
     $progressTimeoutSeconds = 300
+    $choicePrefix = '[choice] '
+    $waitingForChoice = $false
     $stopped = $false
     while (!$stopped) {
         Start-Sleep -Milliseconds $pollMs
@@ -183,6 +185,8 @@ try {
             # An empty line is the adapter's connection check before an input.
             if ($message.Length) {
                 $lastProgress.Restart()
+                $waitingForChoice = $message.StartsWith($choicePrefix, [StringComparison]::Ordinal)
+                if ($waitingForChoice) { $message = $message.Substring($choicePrefix.Length) }
                 Write-Host $message
             }
             if ($message.StartsWith('Stopped (')) {
@@ -199,7 +203,7 @@ try {
         if (!$reader -and (Get-Date) -gt $since.AddSeconds($titleTimeoutSeconds)) {
             throw 'Timed out waiting for Slotbound to load AutoBound.'
         }
-        if ($lastProgress.Elapsed.TotalSeconds -gt $progressTimeoutSeconds) {
+        if (!$waitingForChoice -and $lastProgress.Elapsed.TotalSeconds -gt $progressTimeoutSeconds) {
             throw 'No progress for five minutes. Disconnecting AutoBound.'
         }
     }

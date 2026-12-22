@@ -14,6 +14,8 @@ Resume follows Play, Endless, Stage 1 and the save button. It skips rate-ups and
 
 The game controls saving and end-of-run processing. When starting over, the player must click **Yes** or **No** in the game's save confirmation. AutoBound sends neither answer. **Yes** continues to machine selection. **No** cancels the launch and leaves you in manual control until you press **F9** or close the game.
 
+Slotbound shares its confirmation panel between quitting and replacing a save. Only the Stage 1 Endless save prompt suspends the menu and terminal timeouts. You can leave it open indefinitely, even while the game is minimized.
+
 ## Inspecting units during play
 
 Move the pointer normally to see the game's tooltips and imprints. During this launch, [the input filter](../lua/adapters/Watch/04_input.lua) intercepts player commands in Slotbound before they reach the menus, reels, shop or roster. An accidental press cannot start a drag. A release over a new screen cannot confirm a choice. Play continues during inspection.
