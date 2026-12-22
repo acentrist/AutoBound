@@ -14,7 +14,7 @@ cd AutoBound
 
 The last command is an optional offline check. It verifies the installation and compiles the driver without opening the game. There is no packaging step or Python dependency installation. Keep the tracked `output/` data in place.
 
-Start Steam and close Slotbound. The first play session needs internet access for the pinned Lovely download.
+Start Steam and close Slotbound. The first play session downloads a verified copy of Lovely. The launcher stages its loader for one session and removes it after the game exits. [Why the player uses Lovely](docs/Architecture.md#running-from-a-checkout)
 
 | Goal | From the checkout root |
 |---|---|

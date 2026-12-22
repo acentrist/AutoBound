@@ -1,6 +1,26 @@
-# Development and verification
+# Architecture and verification
 
 The local repository targets Slotbound Stage 1 Endless on Windows. Run the commands here from the checkout root. The Python tools need Python 3.11 or newer. Integration checks use PowerShell 7.2+, Git, the installed game files and the game's LuaJIT library. A running Steam client is needed only for a real launch.
+
+## Running from a checkout
+
+[AutoBound.cmd](../AutoBound.cmd) and [Resume.cmd](../Resume.cmd) both start [Watch.ps1](../scripts/Watch.ps1). The checkout contains the Python tools, Lua sources, reviewed data and tests. The only per-session outputs belong under `runs/` by default. Updates use `git pull --ff-only` after the game closes.
+
+1. **Assemble offline.** [Assembly](../autobound/watch/assemble.py) checks the Steam build and four file digests, verifies the roster and menu tables, and compiles the Lua program using the [checked LuaJIT library](../autobound/core/luajit.py). The [policy source list](../autobound/policy/program.py) has no replay dependencies. The player does not load the campaign reader or launch a simulator. `-AssembleOnly` stops here.
+2. **Attach for one session.** [Lovely](../scripts/Lovely.ps1) provides the draw hook. The launcher verifies both the archive and DLL, refuses an existing loader and stages the loader while this session runs. The adapter sees the current screen, roster identities, private save state and input handlers. An external pointer driver would need separate ways to identify overlapping units, isolate saves and distinguish player input. The decision functions only receive data.
+3. **Close and verify.** After exit the launcher checks ownership and the DLL digest before cleanup. Python verifies the local journal and writes reports. If the launcher was forcibly closed, check for a leftover loader before the next launch. See [recovery](Watch.md#start-and-stop).
+
+### Where to change a value
+
+| Change | Source | Check |
+|---|---|---|
+| Core priorities, temporary picks, Stone stand order or item priorities | [Menu compiler](../autobound/policy/menus.py) uses catalog keys and checks their identities. | Run `python -m autobound menus --write` and review the generated Lua and CSV changes. |
+| Field bounds, placement tolerance, reel length, stable stops, core and item capacities or costs | [Stage 1 rules](../autobound/policy/stage1.py) | Regenerate menus for changes to the exported tables. Check the spacing, Hammer and receipt tests. |
+| Starting profile, paid slots, controller version or minimum Nudge observation | [Watch profile](../autobound/watch/profile.py) | Check fresh and resumed sessions. A profile change requires a new review. |
+| Screen and delivery method | [Controller routes](../autobound/watch/controls.py) | The same route is compiled into Lua. The verifier independently checks the target, sequence, balances and effect. Historical hold actions are read-only. |
+| Pointer travel, frame limits or reveal waits | [Dispatcher](../lua/adapters/Watch/02_events.lua) | Check delayed, missing and stale receipts. A timeout must never repeat a purchase. |
+
+Keep a strategy threshold next to the rule it controls. Keep UI pacing in the adapter. A loader version change goes through the shared archive and DLL pins. Historical simulation inputs retain their recorded values.
 
 ## What runs a battle
 
@@ -15,11 +35,11 @@ For example, [the private session](../lua/capture/Lab/98_journey.lua) creates a 
 | [Watch](Watch.md) | The adapter resolves controls from the current screen and calls the native controller or roster selection methods during preparation. Speed is read-only. | The game displayed the menus and settled the recorded actions and battles at normal render timing. |
 | [Replay](../autobound/policy/policy_replay.py) | A separate LuaJIT state recomputes decisions from archived inputs. Python checks the ledger. | Replay checks consistency without running a second battle. It cannot determine whether another draw would win. |
 
-Every live path keeps saves and score reporting isolated. Internal observations can include the current reel strips. No package needs a copy of Slotbound's executable or its artwork.
+Every live path keeps saves and score reporting isolated. Internal observations can include the current reel strips. The checkout uses the installed game files.
 
 ### Following a visible transaction
 
-The [launcher](../scripts/Watch.ps1) assembles a separate mod from [reviewed sources](../autobound/watch/assemble.py). The [draw hook](../lua/adapters/Watch/90_loop.lua) first observes the current state. It then settles the previous operation or asks the active screen for a new one. Only one operation can be outstanding. The [controller dispatcher](../lua/adapters/Watch/02_events.lua) checks the active section, current control and action-specific preconditions on a later frame. Purchases need a visible shop offer. Roster moves have separate lift, overlap and drop steps. The game's controller bridge can translate a rendered target into its internal press and release handlers. The launcher generates no OS pointer input.
+The [draw hook](../lua/adapters/Watch/90_loop.lua) observes the current state. It then settles the previous operation or asks the active screen for a new one. Only one operation can be outstanding. The [controller dispatcher](../lua/adapters/Watch/02_events.lua) checks the active section, current control and action-specific preconditions on a later frame. Purchases need a visible shop offer. Roster moves have separate lift, overlap and drop steps. The game's controller bridge can translate a rendered target into its internal press and release handlers. The launcher generates no OS pointer input.
 
 The [screen audit](../autobound/watch/controls.py) checks the observed route and control ID and specifies the expected steps. [PendingAction](../autobound/watch/dispatch.py) matches those steps to one request and requires a later frame for each step and its receipt. [Receipt checks](../autobound/watch/input_checks.py) validate spending, replacements and other effects. [Lineup reconstruction](../autobound/watch/lineup.py) checks the actor IDs at admission and compares placement with actual combat entry. [Journal verification](../autobound/watch/receipts.py) rejects overlapping requests, combat input and mismatched results. Reading an incomplete journal with `--progress` never creates a completed session report.
 
@@ -52,7 +72,7 @@ The [player input filter](../lua/adapters/Watch/04_input.lua) sits at `love.hand
 
 | Directory | Responsibility |
 |---|---|
-| [autobound/core](../autobound/core) | Strict JSON parsing, stable files and counters for failed observations |
+| [autobound/core](../autobound/core) | Checked LuaJIT states, data literals, strict JSON parsing, stable files and counters for failed observations |
 | [autobound/catalog](../autobound/catalog) | Table normalization, build matching, data export, SQLite and snapshot replay |
 | [autobound/mechanics](../autobound/mechanics) | Independent battle, roster, economy, reel and cross-wave rule checks |
 | [autobound/policy](../autobound/policy) | Data compilation, decision replay, state inspection and projections |
