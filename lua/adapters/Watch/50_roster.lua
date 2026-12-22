@@ -222,7 +222,7 @@ function W.moveUnit(p)
          -- Let a landing or idle animation advance. Never release onto a
          -- different unit or count another lift while waiting for a match.
          p.misses=(p.misses or 0)+1
-         assert(p.misses<5,"No matching absorption target")
+         if p.misses>=5 then return W.returnDonor(p,resolve(v.receiver))end
          p.delay=.12
          return
       end
@@ -251,12 +251,17 @@ local function intake(t,a,raw,team)
    local intent={receiver=before.id,receiverName=T.form(before).name,victim=victim.id,signature=victim.signature,reason=a.reason,
                  action=action,effect=effect.kind,index=index,removed=index and before.imprints[index].id,
                  expected=expected.level,count=count,marks=expected.imprints}
+   if t.separate then W.checkRetry(t.separate,host,donor,intent)end
    W.issue("absorb_drag","roster",intent,function()
+      if W.pending.returned then
+         return W.confirmReturn(t,W.pending.returned,host,donor,intent)
+      end
       local m=W.b.imprintModal
       if not m then return end
       assert(m.victim==donor and m.absorber==host and m.pending.id==victim.signature,
              "Absorption preview differs from selection")
       assert(m.preview and m.preview.maxSlots==T.capacity(before),"Imprint capacity changed")
+      t.separate=nil
       t.intake={host=host,donor=donor,action=action,index=index,expected=expected,count=count,modal=m,
                 info=intent}
       return {receiver=before.id,victim=victim.id,signature=m.pending.id}
@@ -265,6 +270,7 @@ local function intake(t,a,raw,team)
              and donor.absorbLocked~=true
              and #W.b.rosterUnits==count
    end)
+   if W.pending then W.pending.mayReturn=not t.separate end
    return true
 end
 function W.imprint(t)
@@ -306,6 +312,13 @@ function W.imprint(t)
    return true
 end
 function W.train(t,deploy)
+   if t.separate then
+      if not t.separate.readyAt then
+         if mode(false)then return true end
+         return W.separateReceiver(t.separate)
+      end
+      if W.time()<t.separate.readyAt then return W.wait("receiver landing")end
+   end
    local v,team,raw=W.view()
    local a
    if not deploy and not t.redeemed and t.spins+1==t.plan.bet then
@@ -315,6 +328,7 @@ function W.train(t,deploy)
    end
    if not a and (deploy or v.used>v.limit)then a=V.absorb(v,team,nil,deploy)end
    if a then return intake(t,a,raw,team)end
+   assert(not t.separate,"Missing transfer after separating receiver")
    assert(v.used<=v.limit,"No legal intake at slot capacity")
    return false
 end

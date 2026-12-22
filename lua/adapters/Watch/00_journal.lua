@@ -118,6 +118,8 @@ function W.progress(p,r)
    elseif name=="door"then line="Door "..info.depth.." | "..r.reward
    elseif name=="absorb_lock"then
       line="Released saved donor #"..r.id
+   elseif name=="absorb_drag"and r.returned then
+      line="Returned donor #"..r.victim.." | Separating "..info.receiverName.." #"..r.receiver
    elseif name=="intake"then
       local who=info.receiverName.." #"..r.id
       if info.effect=="convert"then

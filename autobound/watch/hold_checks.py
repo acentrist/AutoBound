@@ -1,4 +1,4 @@
-"""Replay one native hold using the recorded field and the measured transfer rules."""
+"""Reconcile individual transfers, recovery steps and older group receipts."""
 from __future__ import annotations
 
 import re
@@ -140,12 +140,19 @@ class Transfers:
         self.owned = set()
         self.removed = set()
         self.preview = self.opened = None
+        self.recovery = []
         self.skipped = Counter()
         self.singles, self.with_button = Counter(), Counter()
         self.total, self.wave = Counter(), Counter()
 
     def request(self, pending):
         name, info = pending["name"], pending["info"]
+        if self.recovery:
+            expected, value = self.recovery[0]
+            require(name == expected and (info == value if name == "absorb_drag"
+                    else all(info.get(k) == v for k, v in value.items())), "Unexpected receiver recovery step")
+        else:
+            require(name != "place" or info.get("role") != "separate", "Unrequested receiver placement")
         if self.preview:
             require(name in ("intake", "bulk_intake", "imprint_select"), "Outstanding absorption preview")
         if name == "absorb_lock":
@@ -169,6 +176,9 @@ class Transfers:
 
     def accept(self, pending, receipt, at):
         name, info = pending["name"], pending["info"]
+        if self.recovery:
+            require(not receipt.get("returned"), "Repeated donor return")
+            self.recovery.pop(0)
         if name == "absorb_lock":
             require(receipt.get("skipped", False) is pending.get("dismissed", False),
                     "Lock receipt differs from delivery")
@@ -183,6 +193,20 @@ class Transfers:
                 self.add("unlocks", 1)
         elif name == "absorb_drag":
             require(not self.preview, "Overlapping intake")
+            require(receipt.get("returned", False) is pending.get("returned", False),
+                    "Donor return differs from delivery")
+            if receipt.get("returned"):
+                other = receipt.get("other")
+                require(number(other) and other > 0 and other not in (info["receiver"], info["victim"])
+                        and other not in self.removed and receipt["count"] == info["count"] >= 3,
+                        "Unconfirmed donor return")
+                self.recovery = [
+                    ("absorb_mode", {"enabled": False}),
+                    ("place", dict(role="separate", id=info["receiver"], donor=info["victim"], other=other)),
+                    ("absorb_mode", {"enabled": True}),
+                    ("absorb_drag", info),
+                ]
+                return
             self.preview, self.opened = info, pending["at"]
         elif name == "imprint_select":
             require(self.preview and self.preview["index"] == info["slot"], "No requested imprint replacement")

@@ -123,6 +123,7 @@ function W.issue(name,id,details,ack,guard,timeout,ready)
    W.check()
    assert(not W.inBattle and not (W.b and W.b.mode=="battle")and name~="speed","Combat input is disabled")
    assert(not W.done and not W.inspect and not W.pending and type(ack)=="function","Input not permitted")
+   if W.turn and W.turn.separate then W.checkSeparation(W.turn.separate,name,details)end
    assert(type(id)=="string"and id:match("^[%w_]+$")and not id:lower():find("fastforward"),"Invalid control")
    local screen=assert(scopes[name],"Unknown action "..name)
    local command=shortcuts[name]

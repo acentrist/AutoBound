@@ -70,6 +70,11 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                 require(pending["expected"] == ["activate"], "Lock dismissed without preview")
                 pending["expected"] = ["dismiss"]
                 pending["dismissed"] = True
+            if pending["name"] == "absorb_drag" and x["step"] == "return":
+                require(single and pending["expected"] in (["move", "drop"], ["drop"]),
+                        "Return requires a lifted, undropped donor")
+                pending["expected"] = ["return"]
+                pending["returned"] = True
             require(x["control"] == pending["control"] and x["step"] == pending["expected"].pop(0),
                     "Delivery differs from visible intent")
             pending["last"] = frame
@@ -197,7 +202,8 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                     and x["accepted"] == actions and x.get("pending") == (pending and pending["name"]),
                     "End envelope mismatch")
             require(not pending or x["reason"] in ("operator", "blocked"), "Pending command at shutdown")
-            require(not transfers.preview or x["reason"] in ("operator", "blocked"), "Unfinished absorption")
+            require(not (transfers.preview or transfers.recovery) or x["reason"] in ("operator", "blocked"),
+                    "Unfinished absorption")
             require(not replacement.expect or x["reason"] in ("operator", "blocked"),
                     "Incomplete core replacement")
             require(not (manual.picker or manual.armed) or x["reason"] in ("operator", "blocked"),

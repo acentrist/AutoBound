@@ -54,7 +54,7 @@ class Performance:
                 self.shop.update(empty=1, empty_s=now-self.page)
             self.page = None
         elif name == "absorb_drag":
-            self.drag = self.start
+            self.drag = None if x["receipt"].get("returned") else self.start
         elif name == "intake":
             elapsed = now - self.drag
             self.singles[self.info["effect"]].append(elapsed)

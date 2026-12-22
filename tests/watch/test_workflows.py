@@ -2,12 +2,14 @@
 import os
 import tempfile
 import unittest
+from copy import deepcopy
 from pathlib import Path
 
 from autobound.core.records import load, read_lines
 from autobound.policy.policy_replay import LIBRARY, Lua
 from autobound.policy.roster_index import lua_value
 from autobound.watch import assemble, receipts
+from autobound.watch.performance import Performance
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 
@@ -199,6 +201,58 @@ class Workflows(unittest.TestCase):
                 out = self.play("mergeByDrag", variant, "No matching absorption target")
                 self.assertEqual(out["transactions"], {"absorb_mode": 1})
                 self.assertEqual(self.diagnostic["unmatched"]["contacts"], contacts)
+
+    def test_return_undropped_donor_then_separate_only_the_original_receiver(self):
+        for variant in ("immediate", "after_move"):
+            with self.subTest(variant=variant):
+                out = self.play("crowdedTransfer", variant)
+                self.assertEqual(out["transactions"], {"absorb_mode": 2, "absorb_drag": 2, "place": 1, "intake": 1})
+                self.assertEqual(out["absorption"]["individual"], 1)
+                self.assertIn("Returned donor", self.progress)
+                data = [e["data"] for e in self.journal[0] if e["kind"] == "delivery"]
+                self.assertEqual(sum(x["step"] == "return" for x in data), 1)
+                self.assertEqual(sum(x["step"] == "drop" for x in data), 2)
+
+    def test_separation_has_one_attempt_and_requires_the_unchanged_roster(self):
+        for variant, why in (("repeat", "No matching absorption target"), ("altered", "Unconfirmed donor return"),
+                             ("unrelated", "Interrupted receiver placement"),
+                             ("moved", "Receiver placement missed"), ("changed", "Absorption changed")):
+            with self.subTest(variant=variant):
+                out = self.play("crowdedTransfer", variant, why)
+                self.assertEqual(out["absorption"]["individual"], 0)
+                self.assertNotIn("intake", out["transactions"])
+
+    def test_return_cannot_replace_a_drop_or_authorize_a_different_transfer(self):
+        self.play("crowdedTransfer", "after_move")
+        events, result, options = self.journal
+        clock = Performance()
+        out = receipts.verify(clock.track(events), result, options)
+        report = clock.report()
+        self.assertEqual(report["actions"]["absorb_drag"]["count"], 2)
+        self.assertEqual(report["transfers"]["insert"]["count"], 1)
+        self.assertEqual(report["transfers"]["insert"]["total_s"], out["absorption"]["individual_s"])
+        for error in ("drop", "third", "moved", "swap", "outside", "count", "second"):
+            with self.subTest(error=error):
+                altered = deepcopy(events)
+                deliveries = [e["data"] for e in altered if e["kind"] == "delivery"]
+                requests = [e["data"]["info"] for e in altered if e["kind"] == "request"]
+                accepted = [e["data"]["receipt"] for e in altered if e["kind"] == "accepted"]
+                if error == "drop":
+                    deliveries[2]["step"] = "drop"
+                elif error == "third":
+                    accepted[0]["other"] = accepted[0]["receiver"]
+                elif error == "moved":
+                    requests[2]["id"] = accepted[0]["victim"]
+                elif error == "swap":
+                    requests[4]["expected"] += 1
+                elif error == "outside":
+                    requests[2]["y"] = accepted[2]["y"] = 777
+                elif error == "count":
+                    accepted[0]["count"] -= 1
+                elif error == "second":
+                    accepted[4]["returned"] = True
+                with self.assertRaises(ValueError):
+                    receipts.verify(altered, result, options)
 
     def test_promotion_and_awakening(self):
         out = self.play("rankAndAwaken")

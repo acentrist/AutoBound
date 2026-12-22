@@ -243,6 +243,8 @@ def confirm(name, info, receipt):
         require(receipt["id"] == info["preview"]["receiver"]
                 and receipt["count"] + receipt["taken"] == info["preview"]["count"], "Bulk intake mismatch")
     elif name == "place":
+        if info.get("role") == "separate":
+            require(238 <= info["x"] <= 390 and 178 <= info["y"] <= 240, "Unsafe receiver placement")
         if "nominal" in info:
             orig = info["nominal"]
             require(info["id"] == orig["id"] and info["role"] == orig["role"]

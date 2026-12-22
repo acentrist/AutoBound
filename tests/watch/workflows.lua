@@ -505,6 +505,67 @@ function mergeByDrag(wrong)
    end)
    assert(not t.intake and not W.train(t,false))
 end
+function crowdedTransfer(variant)
+   -- Like W31, a third sprite can cover a recipient between move and drop.
+   local h=unit(317);h.grade="prism";h.y=174
+   local d=unit(345,"D")
+   local blocker=unit(296,"A");blocker.grade="prism";blocker.y=178
+   b.rosterUnits={h,d,blocker};b.rosterSymbols={"W","D","A"}
+   h.index=1;d.index=2;blocker.index=3
+   W.limit=2;b.absorbMode=true
+   local t={spins=1,plan={bet=1},placed={}}
+   W.turn=t
+   local lifts,drops,spaced=0,0,false
+   local function choose()
+      local valid=spaced and variant~="repeat"or variant~="immediate"and W.pending.move=="lift"
+      return {ref=valid and h or blocker}
+   end
+   package.loaded["src.game.combat"].absorb_target={pick=choose,aim=choose}
+   function b:beginRosterLift(u)
+      if b.absorbMode then assert(u==d);lifts=lifts+1 else assert(u==h)end
+   end
+   function b:dropRoster(u)
+      if b.absorbMode then
+         assert(spaced and u==d and d.x==h.x and d.y==h.y and lifts==2)
+         drops=drops+1
+      else
+         assert(u==h and (h.x-blocker.x)^2+(h.y-blocker.y)^2>=40^2)
+         spaced=true
+      end
+      u._held=false
+   end
+   assert(W.train(t,false))
+   assert(W.pending.info.receiver==W.id(h)and W.pending.info.victim==W.id(d),"Unexpected crowded transfer")
+   act("absorb_drag",nil,function()
+      assert(drops==0 and not d._held and d.x==345 and d.y==200 and W.pending.returned)
+      if variant=="altered"then blocker.absorbLV=2 end
+   end)
+   if variant=="unrelated"then W.issue("spin","spin",{},function()end)end
+   assert(t.separate and not t.intake and W.train(t,false))
+   act("absorb_mode",430,function()b.absorbMode=false end)
+   assert(W.train(t,false))
+   act("place",nil,function()
+      assert(spaced and not h._held and not d._held and not t.placed[W.id(h)])
+      if variant=="moved"then h.x=317;h.y=174 end
+   end)
+   assert(W.train(t,false)and not W.pending and W.task=="receiver landing")
+   seconds=seconds+.25
+   assert(W.train(t,false))
+   act("absorb_mode",430,function()b.absorbMode=true end)
+   if variant=="changed"then d.absorbLV=2 end
+   assert(W.train(t,false))
+   act("absorb_drag",nil,function()
+      assert(drops==1 and not d._held)
+      b.imprintModal={absorber=h,victim=d,pending={id=W.member(d).signature},
+                      preview={maxSlots=5,action={kind="insert",slot=1}}}
+   end)
+   assert(W.imprint(t))
+   act("intake",440,function()
+      h.absorbLV=2;h.imprints={{id=W.member(d).signature,level=1}}
+      table.remove(b.rosterUnits,2);table.remove(b.rosterSymbols,2);b.imprintModal=nil
+   end)
+   assert(not t.intake and not t.separate and #b.rosterUnits==2 and drops==1)
+end
 function singleConversion(available)
    local function mark(id,level)return {id=id,level=level or 5}end
    local function add(sym,grade,level,owner,marks)

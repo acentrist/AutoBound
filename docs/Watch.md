@@ -87,6 +87,10 @@ The roster driver identifies units by their live game objects. The game first ch
 
 A lifted unit leaves the controller's selectable list. If the last fighter is being placed, the list can be empty until the drop. AutoBound requires the original field, its ready control, the same single actor and an active drag to continue. The initial selection still requires a visible target.
 
+On a crowded field the game can select a third unit between overlap and release. After five misses, if the sprites touch and the picker identifies a third unit, AutoBound [returns the donor](../lua/adapters/Watch/48_separate.lua) to its original position without dropping it. It verifies the roster, marks, locks and balances, turns absorption off and moves the intended recipient into an open space. After landing, the game must allow the same donor, recipient and imprint choice. The normal formation is applied before battle. A changed field, a second failed selection or an unconfirmed drop stops play.
+
+The journal records the returned drag with a `return` delivery and `returned=true`. The temporary placement has `role=separate`. The return adds no transfer or level. Only the final confirmed pair contributes to individual absorption time. All work, including any repositioning, counts toward preparation time.
+
 The driver selects exactly one donor on every transfer, even when the game offers a group action. A new launch never locks a unit. When an older checkpoint owns the lock on the chosen donor, the [lock adapter](../lua/adapters/Watch/45_protection.lua) opens its panel and confirms the badge, release and unchanged roster. A missing badge or an external lock stops the action.
 
 See [the paired timing study](Absorption.md) for the measured cost of both approaches. In a current session, the absorption section of the session report counts individual transfers and their duration. The timing report separates conversion, insertion, replacement and upgrade.
