@@ -33,6 +33,25 @@ In total each method processed 420 donors. The individual route took 211.212 s. 
 
 A single conversion took roughly half a second and left a checked receipt for exactly one donor. In the live campaign, upgrade opportunities and changes of recipient break up runs of compatible conversions. Keeping the full team locked across a long sequence is optimistic. The player now selects each imprint individually and never starts a group or creates a lock. It can release a saved lock owned by an earlier version when the selected donor requires it.
 
+## Timings on the same wave range
+
+Two visible runs completed W1–57 at the game's 3× setting with 7 HP. The first used the older waits. The second checked current stock before entry and used shorter waits between individual actions. The comparison ends at W57. It excludes the second session's unfinished preparation for W58 and the later continuation.
+
+| W1–57 observation | Earlier waits | Shorter waits |
+|---|---:|---:|
+| All individual transfers | 745 | 800 |
+| Conversions | 604 | 673 |
+| Median conversion | 1.0919 s | 0.4918 s |
+| 95th percentile conversion | 1.1010 s | 0.5007 s |
+| Shop visits | 57 | 32 |
+| Skipped from the field | 0 | 25 |
+| Visits without a purchase or redraw | 24 | 1 |
+| Time in those empty visits | 26.1561 s | 0.3084 s |
+| Total preparation | 2,587 s | 1,891 s |
+| Total combat | 190 s | 173 s |
+
+The conversion median fell by 55%. The draws differed. Phantom joined at W14 and W7 respectively, and Seraph joined at W23 and W13. These timings describe two observed campaigns. They cannot isolate a speedup for the entire strategy.
+
 ## Reading campaign results
 
 Each verified launch writes `timing.json`. Its action times are totals. `before_input_s` includes time waiting for a legal Hammer window or a visible target. `input_s` measures the remaining steps, such as movement and drop. `receipt_s` includes native game timing after delivery. The shop summary counts completed visits, including both buying and rerolling. A visit with neither action is empty. `skipped` counts current stock that the policy declined before entry.

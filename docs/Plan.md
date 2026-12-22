@@ -11,9 +11,9 @@ Two private Stage 1 Endless expeditions through W1000 are [verified](../output/s
 | 3. Decisions and distance | Endurance 6101 won W1–1400 with HP7. The sealed capture passed 1,514,828 checks and replay of 30,785 intakes. The [late supply rule](Menus.md#after-recruitment) covers 1,023 spare cases on the reference formation. | The operator stopped during W1401. The later rule has separate offline coverage. |
 | 4. Practice | The callback-based Nudge session won W1–151 at 7 HP with 3,908 confirmed actions. | It cannot verify pointer input or manual speed changes. |
 | 5. Organization | The package separates pure decisions, game adapters, reports and tests. An extracted archive started Slotbound with the active profile. | [Full export validation](Catalog.md#working-with-a-full-mechanics-capture) runs separately after a new collection. |
-| 6. Visible play | The [watch driver](Watch.md) won W1–151 in one visible session at 7 HP with 8,511 confirmed actions, 12 doors, 1,474 placements and no shield use. | Repeat the route with shorter waits and private checkpoints. |
+| 6. Visible play | The earlier [watch driver](Watch.md) won W1–151 in one visible session at 7 HP with 8,511 confirmed actions, 12 doors, 1,474 placements and no shield use. | The shorter waits and private checkpoints were checked separately. The W1000 results come from simulation. |
 | 7. Individual absorption | [42 paired measurements](Absorption.md) on a protected roster compared individual and held actions. Individual conversions took about half a second. | The player uses single transfers. Group actions and new locks were retired. |
-| 8. Private continuation | Separate processes restored W3 and W6 saves, including a protected unit, then won W4–5 and W7 respectively. A new launch restored the team, pending door and inventory after an interruption and won W41–45 with HP7. | Retest with followers and late equipment. |
+| 8. Private continuation | Separate processes restored W3 and W6 saves, including a protected unit. A W40 save retained a pending door. The packaged player restored W57 with four followers and won W58–65 at 7 HP. | Report the two segments separately. The last test ended at its configured limit. A game over never launches a second attempt. |
 
 ### Visible play checks
 
@@ -29,7 +29,9 @@ A control failure is separate from a combat loss. Each row below describes one o
 | At W27 an archer reached level 67 in one transfer and an awakening appeared during placement. | Check for pending awakening hands before field actions, including the gap after a choice. |
 | A 12-unit field at W14 lacked a matching contact. An offset of (+8, −8) worked for Volley in a 20-unit roster at W20. | Move the held donor within a bounded area and check the native picker again before release. |
 | At W31 on a 22-unit field the picker changed from Elf Archer to Dominion before release. All 30 earlier waves had ended at HP7. | [Return and separate](Watch.md#formation-and-absorption) only before a drop. On a disposable W30 restore, two induced mismatches on 9- and 32-unit fields each led to exactly one verified transfer. The session won W31 with HP7. |
+| In the shorter-wait run at W14 the picker found Seraph #47 instead of Gunslinger #46 on a 29-unit field. | Donor #89 was returned before release. The same planned pair completed one transfer to #46 after separation. All 800 transfers in the first 57 completed waves matched their recipients. Neither primary became a donor. |
 | One full inventory exchanged Golden Crest for Wildcard at W36. A restored toolbar could still be sliding into view at W78. | Recheck the displayed core slot and viewport before arming. |
+| The shorter-wait session stopped at W58 after 57 wins. The enabled Nudge button produced no usage marker in 40 seconds. | Only skip an [unused Nudge](Watch.md#how-the-session-works) with a continuous observation of the same available button and unchanged field. An ambiguous result still stops the run. Never press the button twice. |
 
 ### Individual absorption
 
@@ -37,17 +39,23 @@ The earlier W151 baseline recorded 2,701 individual transfers including 2,532 co
 
 The [roster replay](../tests/watch/reconstruction.lua) checks the proposals from 2,433 practice transfers. It separates 80 reserve redemptions. In the remaining 2,353 cases the current policy kept the historical donor 1,562 times, reserved D in place of a sixth archer 205 times and changed 586 selections when the Endurance policy requested recruitment ahead of Earthquake. These are independent observations of the original hands. Changing one live decision can change every subsequent hand.
 
+The driver checks protected IDs after the decision. In a separate offline replay, all 60,778 transfers over 3,086 archived waves passed the new check. Two transfers used temporary opening carries when the field exceeded capacity. The [workflow tests](../tests/watch/test_workflows.py) request illegal transfers of protected fighters, reverse the recipient and donor, change a lock after lift and try to confirm with physical input. A separate [game-over test](../tests/watch/test_scene.py) ends an uncapped run at W2, verifies a single Endless entry and rejects continuation even with a W1 save.
+
 ### Private continuation
 
 1. Earlier journals, including the original W151 baseline, describe decisions and observed outcomes. They lack the complete game state needed to continue.
-2. Inspect the game's Endless slot interface and when it makes a checkpoint. Keep the profile, publishing, achievement and default filesystem guards in place. Only the private run may supply a checkpoint.
-3. Prefer a completed wave boundary with no outstanding choice or delivered transaction. Keep the last complete checkpoint if an interruption cuts a write short. Reject a wrong build, mode, stage, wave or incomplete save. Never load executable text from a checkpoint.
-4. Start the next private session through the title. Check the restored roster, imprints, paid capacity, locks, inventory, balances and wave before allowing any new input. Verify a clean stop and a second process. Keep evidence for a resumed segment separate from a continuous W1 result.
-5. Document what F8, closing the game and a forced exit can recover. Do not promise that killing a process will create a checkpoint.
+2. Watch takes a private copy of the game's Endless slot at a completed, nonterminal wave boundary with no outstanding choice or delivered transaction. The normal profile, publishing, achievement and filesystem guards stay active.
+3. A journal entry commits the private checkpoint after the completed file is in place. Validation rejects a wrong build, mode, stage, wave or incomplete save. The loader reads checkpoint fields as data.
+4. A separate process enters through the title and checks the restored roster, imprints, paid capacity, locks, inventory, balances and wave before allowing any new input. Each resumed segment has its own report.
+5. [Stop and resume](Player.md#stop-and-resume) covers F8 and interrupted writes. Killing a process cannot create a checkpoint. A game over ends the run without restarting it.
 
 During preparation for W41, a diagnostic reader denied write sharing while the game reopened its journal. The log ends at the third spin request. No delivery receipt or final session result could be recorded. The interrupted segment has 40 confirmed wins. A second process loaded the W40 checkpoint through the Stage 1 save control. It recovered seven units, eight cores, currency and the first door choice. It chose the core reward, won five more waves at 7 HP and saved after W45. The new segment has 243 confirmed actions. Neither the unconfirmed spin nor a second copy of W1–40 counts toward that result.
 
 The current writer holds its two live files open and flushes every entry. The Windows test reproduces the conflicting reader with a temporary fixture. Other tests interrupt a spin receipt, a checkpoint file, a rename, a checkpoint journal entry and the final report. A failure before the journal commit must leave the preceding save usable.
+
+The shorter-wait run won W1–57 before the W58 Nudge stop. The [timing comparison](Absorption.md#timings-on-the-same-wave-range) includes only those 57 closed waves. The updated player launched through Resume.cmd with a copy of the W57 checkpoint. It restored the original twelve roster IDs, four followers, eight cores and seven equipment entries. It won W58–65 with 7 HP, no shield use and no paid fighters lost. All 158 individual transfers went to the intended receiver. Phantom #23 and Seraph #47 remained on the field. All eight shop checks skipped entry. The session verified 475 actions, 96 placements and the W61 door. The eight new saves and 57 earlier saves loaded in separate offline reader checks.
+
+The W58 draw changed after resuming. All eight Nudge clicks produced normal shifts, two followed by Witch's Torch. The unused path was checked with a reconstructed W58 board and explicit changes during the wait. The packaged test ended at W65 in 345.105 seconds including launch. The temporary loader was removed and four normal fallback save files retained their original digests and modification times across the two runs.
 
 ## Acceptance criteria for a new build
 

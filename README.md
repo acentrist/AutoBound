@@ -10,13 +10,13 @@ Watch the game window and the console. AutoBound uses the game's active controll
 
 The [on-screen pointer](docs/Watch.md#following-the-pointer) follows AutoBound's selections. Move your mouse to inspect a character. Use `AutoBound.cmd -NoPointer` to hide this effect. After play, open `session.json`, `waves.csv` and `formation.csv` in the printed run folder. These show confirmed actions, battle outcomes and where each unit actually entered combat. See [local diagnostics](docs/Watch.md#local-diagnostics) for an interrupted run.
 
-**Private session.** The launcher leaves the ordinary save alone and disables achievements and leaderboard submissions. Keep the whole `runs/watch-*` directory. Each completed wave creates a private checkpoint. F8 keeps the last confirmed one. For a specific folder use `.\AutoBound.cmd -Resume "D:\AutoBound\runs\watch-..."` with its actual path. A fresh launch does not consume a previous session.
+**One private run per launch.** The launcher leaves the ordinary save alone and disables achievements and leaderboard submissions. Game over closes Slotbound and ends the session. There is no automatic retry. Keep the whole `runs/watch-*` directory. Each completed nonterminal wave creates a private checkpoint. F8 keeps the last confirmed one. For a specific folder use `.\AutoBound.cmd -Resume "D:\AutoBound\runs\watch-..."` with its actual path. A defeated session cannot resume.
 
-AutoBound confirms one donor, recipient and imprint choice per transfer. See [the paired measurements](docs/Absorption.md) for timing and lock costs. The player skips known shop stock when the policy wants neither a purchase nor a redraw.
+AutoBound confirms one donor, recipient and imprint choice per transfer. A separate check protects the main Phantom, Seraph and retained teammates from donation. See [the timing measurements](docs/Absorption.md) for absorption and shopping. The player skips known shop stock when the policy wants neither a purchase nor a redraw.
 
 ## Getting started
 
-Use Python 3.11+ from this directory. All Python tools use the standard library. The additional decision replay uses the installed copy of Slotbound's LuaJIT library. Open the [catalog guide](docs/Catalog.md) for the export and update procedure, the [development guide](docs/Architecture.md) for layout and testing, or the [plan](docs/Plan.md) for the remaining work.
+Use Python 3.11+ from this directory. All Python tools use the standard library. The additional decision replay uses the installed copy of Slotbound's LuaJIT library. Open the [catalog guide](docs/Catalog.md) for the export and update procedure, the [development guide](docs/Architecture.md) for layout and testing, or the [plan](docs/Plan.md) for the evidence and limits of each milestone.
 
 ```powershell
 python -B -X utf8 -m autobound --help

@@ -37,6 +37,8 @@ The visible route is Play, Endless, Stage 1, then the save control. A resume byp
 
 In an interrupted run, journal recording failed during the third spin of W41. A separate launch opened the last committed W40 slot with seven characters, eight cores and an unresolved door. It won W41–45 at 7 HP and wrote a W45 checkpoint. Replaying preparation can change the offers and combat sequence.
 
+In a later test the packaged player continued from W57 with four followers, eight cores and seven items. It won W58–65, including a boss and Judgement, at 7 HP. It reached the chosen limit, saved W65 and exited. See the [delivery record](Plan.md#private-continuation) for the original stop, the different draw on resume and the checks on both sessions.
+
 ## Inspecting units during play
 
 Move the pointer normally to see the game's tooltips and imprints. During this launch, [the input filter](../lua/adapters/Watch/04_input.lua) intercepts player commands in Slotbound before they reach the menus, reels, shop or roster. An accidental press cannot start a drag. A release over a new screen cannot confirm a choice. Play continues during inspection.
