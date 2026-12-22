@@ -23,7 +23,18 @@ The [launcher](../scripts/Watch.ps1) assembles a separate mod from [reviewed sou
 
 The [screen audit](../autobound/watch/controls.py) checks the observed route and control ID. [Receipt checks](../autobound/watch/input_checks.py) validate spending, replacements and other effects. [Lineup reconstruction](../autobound/watch/lineup.py) checks the actor IDs at admission and compares placement with actual combat entry. [Journal verification](../autobound/watch/receipts.py) rejects overlapping requests, same-frame delivery, combat input and mismatched results. Reading an incomplete journal with `--progress` never creates a completed session report.
 
-The [roster adapter](../lua/adapters/Watch/50_roster.lua) selects one donor at a time. It checks the recipient and preview, then verifies the exact removal, level and marks. If a third sprite blocks the selected recipient before release, the [spacing adapter](../lua/adapters/Watch/48_separate.lua) can cancel the drag and move the recipient once. The audit requires the original transfer intent on the next lift. The [lock adapter](../lua/adapters/Watch/45_protection.lua) can release a donor already protected by an older private save. No new locks are created. The [journal verifier](../autobound/watch/hold_checks.py) retains read-only checks for historical groups so old checkpoints remain usable. [Timing](../autobound/watch/performance.py) reports confirmed transactions and transfer times by effect.
+The [turn driver](../lua/adapters/Watch/60_turn.lua) decides which screen can act next. Each adapter waits for the game to confirm its own operation.
+
+| Operation | Responsible adapter |
+|---|---|
+| Use Stones or open a Merc Contract before shopping | [Preparation](../lua/adapters/Watch/35_preparation.lua) |
+| Arm cores, check spin costs, stop Hammer reels and wait for counters | [Spins](../lua/adapters/Watch/40_spins.lua) |
+| Resolve a Nudge or Torch reroll and detect late changes after a skipped assist | [Nudge](../lua/adapters/Watch/42_nudge.lua) |
+| Confirm recruitment, promotion and awakening cards | [Classes](../lua/adapters/Watch/46_classes.lua) |
+| Lift a unit, check contact with its recipient and release or cancel the drag | [Drag](../lua/adapters/Watch/47_drag.lua) |
+| Verify one absorption at a time and place the final lineup | [Roster](../lua/adapters/Watch/50_roster.lua) |
+
+If a third sprite blocks the selected recipient before release, the [spacing adapter](../lua/adapters/Watch/48_separate.lua) can cancel the drag and move the recipient once. The audit requires the original transfer intent on the next lift. The [lock adapter](../lua/adapters/Watch/45_protection.lua) can release a donor already protected by an older private save. No new locks are created. The [journal verifier](../autobound/watch/hold_checks.py) retains read-only checks for historical groups so old checkpoints remain usable. [Timing](../autobound/watch/performance.py) reports confirmed transactions and transfer times by effect.
 
 The [private save guard](../lua/adapters/Watch/01_guard.lua) preserves the native in-memory checkpoint constructor before muting the game's automatic save functions. After settlement the [writer](../lua/adapters/Watch/06_checkpoint.lua) stores the native slot and an independent field observation. It distinguishes numeric and string table indices and commits the file before the receipt. The [reader](../autobound/watch/checkpoints.py) checks the immutable source files, save receipt, native schema and recorded locks in concert with the journal audit. It emits only data literals to a separate launch. The [restore adapter](../lua/adapters/Watch/07_continuation.lua) must match the fresh field observation before reusing IDs and lock permissions. The private slot is never installed as a normal save.
 

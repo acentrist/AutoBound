@@ -78,10 +78,7 @@ end
 function W.observe()
    local b=W.b
    assert(rawequal(b,battlefield) and b.stage==1 and b.endless and not b.sandboxMode,"Stage changed")
-   if W.turn and W.turn.nudgeSkipped then
-      assert(ui._nudgeUsedWaveId~=W.wave and ui._nudgeUsedSpinWaveId~=W.wave and not slot:isNudging(),
-             "Unexpected late Nudge")
-   end
+   W.checkSkippedNudge()
    if W.hp~=b.baseHP then
       if W.hp>b.baseHP then W.dropped=true end
       W.record("hp",{before=W.hp,hp=b.baseHP})

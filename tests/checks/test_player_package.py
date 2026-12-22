@@ -52,7 +52,8 @@ class PlayerPackage(unittest.TestCase):
         self.assertIn(b"--resume", options)
         index = json.loads(python("ab.py", "lua-sources"))
         self.assertTrue(all(Path(path).is_relative_to(self.player.resolve()) for path in index.values()))
-        self.assertIn(assemble.TOML, index)
+        self.assertEqual({key for key in index if key.startswith("Watch/")},
+                         {*assemble.PLATFORM, *assemble.CONTROLS, assemble.TOML})
         fingerprints = json.loads(python("-c", """
 import hashlib, json
 from autobound.watch.assemble import compose

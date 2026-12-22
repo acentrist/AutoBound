@@ -13,11 +13,18 @@ from autobound.core.records import digest, load, read_lines, write
 from autobound.policy.policy_replay import LIBRARY, Lua
 from autobound.policy.roster_index import lua_value
 from autobound.watch import assemble, checkpoints, receipts
+from autobound.workspace import source_file
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 
 
 class WatchBoundary(unittest.TestCase):
+    def test_all_watch_modules_are_assembled_once_in_order(self):
+        modules = tuple("Watch/" + path.name for path in sorted(source_file("Watch").glob("*.lua")))
+        self.assertEqual((*assemble.PLATFORM, *assemble.CONTROLS), modules)
+        program, _, _ = assemble.compose()
+        self.assertEqual(tuple(re.findall(r"^-- (Watch/\S+\.lua)$", program, re.M)), modules)
+
     def test_only_screen_scoped_controller_calls(self):
         program, cfg, files = assemble.compose()
         self.assertEqual(cfg["waves"], 0)
