@@ -2,9 +2,39 @@
 from __future__ import annotations
 
 import math
+from functools import cache
 
-from autobound.core.records import require
+from autobound.core.records import load, require
+from autobound.policy import roster_index
 from autobound.watch.input_checks import number
+
+
+@cache
+def _field_guide():
+    book = roster_index.load_book()
+    tables = roster_index.catalog(load(roster_index.DEFAULT / roster_index.SOURCE))
+    return book, {key: mark["name_en"] for key, mark in tables["imprints"].items()}
+
+
+def unit_details(unit):
+    """Use the admitted form and ordered marks. The signature is a separate donor property."""
+    row = dict(character=unit.get("kind", ""), level="", rank="", awakenings="", slots="", imprints="")
+    if unit.get("follower") or "rank" not in unit:
+        return row
+    book, labels = _field_guide()
+    rank = unit["rank"]
+    family = f"{unit['symbol']}/{unit['grade']}"
+    key = (book["families"].get(family) if rank == 1 else unit.get("form") if rank == 2
+           else book["owners"].get(unit.get("owner")))
+    form = book["forms"].get(key)
+    require(form and form["family"] == family and form["rank"] == rank, "Invalid unit form at entry")
+    marks = unit["imprints"]
+    require(len(marks) <= form["slots"] and all(m["id"] in labels for m in marks),
+            "Unrecognized or excess imprint at entry")
+    summary = " | ".join(f"{labels[m['id']]} Lv{m['level']}" for m in marks)
+    row.update(character=form["name"], level=unit["level"], rank=rank, awakenings=unit.get("awakened", ""),
+               slots=form["slots"], imprints=summary)
+    return row
 
 
 def positions(info, receipt):
@@ -26,7 +56,7 @@ def positions(info, receipt):
         require(234 <= x <= 394 and 174 <= y <= 244, "Invalid formation target")
         rows.append(dict(wave=info["wave"], unit_id=p["id"], role=p["role"],
                          symbol=u.get("symbol", u.get("kind")), grade=u.get("grade", u.get("tier")),
-                         owner=u.get("owner", ""), target_x=x, target_y=y, placed_x=px, placed_y=py,
+                         owner=u.get("owner", ""), **unit_details(u), target_x=x, target_y=y, placed_x=px, placed_y=py,
                          entry_x=ax, entry_y=ay, displacement=round(math.hypot(px-x, py-y), 3),
                          entry_shift=round(math.hypot(ax-px, ay-py), 3)))
     return rows

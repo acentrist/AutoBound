@@ -63,6 +63,21 @@ class Receipts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unit position"):
             lineup.positions(info, dict(actual, atEntry=[entries[0], dict(id=2, x=304)]))
 
+    def test_report_distinguishes_an_equipped_mark_from_a_donor_signature(self):
+        unit = dict(symbol="A", grade="prism", owner="A09", rank=3, level=84,
+                    awakened=2, signature="blind",
+                    imprints=[dict(id="overlord", level=3), dict(id="earthquake", level=1)])
+        row = lineup.unit_details(unit)
+        self.assertEqual((row["character"], row["level"], row["rank"], row["slots"]), ("Seraph", 84, 3, 5))
+        self.assertEqual(row["imprints"], "Overlord Lv3 | Earthquake Lv1")
+        self.assertEqual(row["awakenings"], 2)
+        with self.assertRaisesRegex(ValueError, "form at entry"):
+            lineup.unit_details(dict(unit, owner="W09"))
+        with self.assertRaisesRegex(ValueError, "excess imprint"):
+            lineup.unit_details(dict(unit, imprints=unit["imprints"] * 3))
+        follower = lineup.unit_details(dict(follower=True, kind="Goblin"))
+        self.assertEqual((follower["character"], follower["slots"], follower["level"]), ("Goblin", "", ""))
+
     def test_omen_and_hire_trait(self):
         view = dict(cards=[dict(sym="W", grade="normal", trait="14")], pos=1)
         got = dict(symbol="W", grade="normal", trait="14")
