@@ -10,8 +10,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from autobound.core.records import digest, load, read_lines, write
-from autobound.policy.policy_replay import LIBRARY, Lua
-from autobound.policy.roster_index import lua_value
+from autobound.core.luajit import LIBRARY, LuaState, lua_value
 from autobound.watch import assemble, checkpoints, receipts
 from autobound.workspace import source_file
 
@@ -61,7 +60,7 @@ class Scene(unittest.TestCase):
         program, options, _ = assemble.compose(waves, inspect=inspect, pointer=pointer, continuation=resume)
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         source = Path(__file__).with_name("scene.lua").read_text(encoding="utf8")
-        with Lua(DLL) as v:
+        with LuaState(DLL) as v:
             v.execute("package.loaded.lovely={mod_dir=" + lua_value(root.as_posix()) + "}")
             v.execute(source)
             if inputs:
@@ -251,7 +250,7 @@ class Scene(unittest.TestCase):
             with self.subTest(name):
                 root = Path(self.enterContext(tempfile.TemporaryDirectory()))
                 (root / name).mkdir()
-                with Lua(DLL) as vm:
+                with LuaState(DLL) as vm:
                     vm.execute("package.loaded.lovely={mod_dir=" + lua_value(root.as_posix()) + "}")
                     vm.execute(fixture)
                     vm.execute('Controller.clickAt=function()error("Unexpected title action")end')
@@ -266,7 +265,7 @@ class Scene(unittest.TestCase):
         for failure in ("delivery", "flush", "checkpoint", "result", "all"):
             with self.subTest(failure):
                 root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-                with Lua(DLL) as vm:
+                with LuaState(DLL) as vm:
                     vm.execute("package.loaded.lovely={mod_dir=" + lua_value(root.as_posix()) + "}")
                     vm.execute(fixture)
                     vm.execute("initialSpeed=3;failure=" + lua_value(failure))

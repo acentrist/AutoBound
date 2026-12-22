@@ -5,11 +5,10 @@ import argparse
 import csv
 import hashlib
 import json
-import math
 from pathlib import Path
 
-from autobound.catalog import measure
 from autobound.catalog.build import GAME_FILES
+from autobound.core.luajit import lua_value, numeric
 from autobound.core.records import digest, load, require, write
 from autobound.mechanics import rules
 from autobound.workspace import PROJECT, source_file
@@ -40,12 +39,6 @@ def catalog(source):
     return tables
 
 
-def imprint_names():
-    """Use the same checked English labels for live transfers and formation reports."""
-    marks = catalog(load(DEFAULT / SOURCE))["imprints"]
-    return {key: mark["name_en"] for key, mark in marks.items()}
-
-
 def evidence(branches, picker, folder, origin):
     tables = {k: load(folder / f"{k}.json") for k in TABLES}
     m = load(folder / "manifest.json")
@@ -58,6 +51,8 @@ def evidence(branches, picker, folder, origin):
 
 def historical(path, folder):
     """Import only the two necessary measured tables from an existing private mechanics study."""
+    from autobound.catalog import measure
+
     m = load(path / "manifest.json")
     old = path.parent / m["catalog"]
     for key in ("branches", "roster", "forms"):
@@ -73,12 +68,13 @@ def historical(path, folder):
     return data
 
 
-def numeric(x):
-    return isinstance(x, (float, int)) and not isinstance(x, bool) and math.isfinite(x)
-
-
 def compile_book(source):
-    tables = catalog(source)
+    return _compile_book(source, catalog(source))
+
+
+def _compile_book(source, tables):
+    from autobound.catalog import measure
+
     forms = measure.flatten(source["branches"], tables, source["basics"])
     constants = tables["constants"]
     ranks = constants["evolution"]["rankThresholds"]
@@ -163,24 +159,6 @@ def donor_rows(book):
                            1, converted_grade=donor["grade"]), inherited_extra_per_mark=rules.INHERITED[donor["grade"]])
 
 
-def lua_value(x):
-    """Compile only JSON values to Lua literals. Encode every non-printable UTF-8 byte."""
-    if x is None:
-        return "nil"
-    if isinstance(x, bool):
-        return "true" if x else "false"
-    if numeric(x):
-        return str(x)
-    if isinstance(x, str):
-        return '"' + "".join(chr(c) if 32 <= c < 127 and c not in (34, 92) else f"\\{c:03}"
-                            for c in x.encode("utf-8")) + '"'
-    if isinstance(x, list):
-        return "{" + ",".join(lua_value(y) for y in x) + "}"
-    if isinstance(x, dict) and all(isinstance(k, str) for k in x):
-        return "{" + ",".join("[" + lua_value(k) + "]=" + lua_value(v) for k, v in sorted(x.items())) + "}"
-    raise ValueError("Unsupported roster literal")
-
-
 def build(source, dest):
     book = compile_book(source)
     dest.mkdir(parents=True, exist_ok=True)
@@ -190,10 +168,17 @@ def build(source, dest):
     return book
 
 
-def load_book(folder=DEFAULT):
-    book = compile_book(load(folder / SOURCE))
+def load_field_guide(folder=DEFAULT):
+    """Build the roster and its labels from the same verified inputs."""
+    source = load(folder / SOURCE)
+    tables = catalog(source)
+    book = _compile_book(source, tables)
     require(load(folder / "roster.json") == book, "Stale or changed roster")
-    return book
+    return book, {key: mark["name_en"] for key, mark in tables["imprints"].items()}
+
+
+def load_book(folder=DEFAULT):
+    return load_field_guide(folder)[0]
 
 
 def main():

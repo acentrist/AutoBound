@@ -4,7 +4,7 @@ import os
 import unittest
 from pathlib import Path
 
-from autobound.policy.policy_replay import LIBRARY, Lua
+from autobound.core.luajit import LIBRARY, LuaState
 from autobound.watch.controls import Screens
 from autobound.watch.input_checks import confirm
 from autobound.workspace import source_file
@@ -17,7 +17,7 @@ PRICE = {k: 225 if k in PRIORITY[:3] else 120 if k in PRIORITY[3:5] else 60 for 
 @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
 class Opening(unittest.TestCase):
     def setUp(self):
-        self.vm = self.enterContext(Lua(DLL))
+        self.vm = self.enterContext(LuaState(DLL))
         self.vm.execute("Expedition={pilot={}}")
         for key in ("00_catalog", "18_opening"):
             self.vm.execute(source_file("Menus/" + key + ".lua").read_text(encoding="utf8"))

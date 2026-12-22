@@ -110,9 +110,11 @@ def render(orders):
     return "\n".join(lines + ["}", ""])
 
 
-def check_orders():
-    expected = render(priorities(sources(), load_book())).encode("ascii")
+def check_orders(book=None):
+    data = sources()
+    expected = render(priorities(data, load_book() if book is None else book)).encode("ascii")
     require(source_file(ATTACH).read_bytes() == expected, "Regenerate the reviewed awakening order")
+    return data
 
 
 def build(target: Path, export: Path):

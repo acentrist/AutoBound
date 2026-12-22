@@ -31,6 +31,21 @@ class Checkout(unittest.TestCase):
             self.assertIn(flag, watch.stdout)
         self.assertFalse(list(self.outside.iterdir()))
 
+    def test_player_does_not_load_campaign_or_replay(self):
+        probe = """
+import sys
+import autobound.watch.watch
+assert 'autobound.catalog.measure' not in sys.modules
+from autobound.watch.assemble import compose
+compose()
+blocked = ('autobound.campaign', 'autobound.studies', 'autobound.policy.policy_replay')
+unexpected = [name for name in sys.modules if name.startswith(blocked)]
+assert not unexpected, unexpected
+"""
+        result = subprocess.run([sys.executable, "-B", "-E", "-s", "-X", "utf8", "-c", probe], cwd=PROJECT,
+                                capture_output=True, text=True, encoding="utf8")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_incomplete_source_never_starts_a_fresh_run(self):
         (self.outside / "incomplete").mkdir()
         result = self.cli("watch", "--assemble", "new run", "--resume", "incomplete")

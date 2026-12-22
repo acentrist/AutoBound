@@ -6,8 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from autobound.policy.policy_replay import LIBRARY, Lua
-from autobound.policy.roster_index import lua_value
+from autobound.core.luajit import LIBRARY, LuaState, lua_value
 from autobound.watch import assemble
 from tests.watch.test_reconstruction import SAMPLE
 
@@ -34,7 +33,7 @@ class Timing(unittest.TestCase):
         program = assemble.compose()[0]
         target = Path(self.enterContext(tempfile.TemporaryDirectory()))
         folder = Path(__file__).parent
-        self.vm = self.enterContext(Lua(DLL))
+        self.vm = self.enterContext(LuaState(DLL))
         self.vm.execute("package.loaded.lovely={mod_dir=" + lua_value(target.as_posix()) + "}")
         self.vm.execute((folder / "scene.lua").read_text(encoding="utf8"))
         self.vm.execute(program.removesuffix("return true\n") + "TestWatch=Watch")

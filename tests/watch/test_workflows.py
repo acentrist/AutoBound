@@ -6,8 +6,8 @@ from copy import deepcopy
 from pathlib import Path
 
 from autobound.core.records import load, read_lines
-from autobound.policy.policy_replay import LIBRARY, Lua
-from autobound.policy.roster_index import lua_value
+from autobound.core.luajit import LIBRARY, LuaState, lua_value
+from autobound.policy.menus import sources
 from autobound.watch import assemble, receipts
 from autobound.watch.performance import Performance
 
@@ -24,7 +24,7 @@ class Workflows(unittest.TestCase):
     def play(self, name, variation=False, error=None):
         folder = Path(__file__).parent
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        with Lua(DLL) as vm:
+        with LuaState(DLL) as vm:
             vm.execute("package.loaded.lovely={mod_dir=" + lua_value(root.as_posix()) + "}")
             vm.execute((folder / "scene.lua").read_text(encoding="utf8"))
             chunk, options = self.chunk, self.options
@@ -61,7 +61,7 @@ class Workflows(unittest.TestCase):
         out = self.play("rerollShop")
         self.assertEqual(out["shop_essence"], 5)
         self.assertEqual(out["actions"], 4)
-        self.assertIn("Bought " + assemble.labels()["item"]["51"] + " Lv1 | 6 Essence left", self.progress)
+        self.assertIn("Bought " + sources()["items_stage1"]["51"]["name_en"] + " Lv1 | 6 Essence left", self.progress)
 
     def test_current_unwanted_or_sold_shop_stock_can_stay_closed(self):
         for state in ("unchanged", "sold"):

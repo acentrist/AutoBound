@@ -3,7 +3,7 @@ import os
 import unittest
 from pathlib import Path
 
-from autobound.policy.policy_replay import LIBRARY, Lua
+from autobound.core.luajit import LIBRARY, LuaState
 from autobound.watch.assemble import compose
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
@@ -16,7 +16,7 @@ class Bloodline(unittest.TestCase):
         cls.policy = compose()[0].split("-- Watch/00_journal.lua")[0] + "E=Expedition"
 
     def setUp(self):
-        self.vm = self.enterContext(Lua(DLL))
+        self.vm = self.enterContext(LuaState(DLL))
         self.vm.execute(self.policy)
         self.vm.execute("""
         V,T=E.vanguard,E.transfer

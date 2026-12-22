@@ -7,8 +7,7 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
-from autobound.policy.policy_replay import LIBRARY, Lua
-from autobound.policy.roster_index import lua_value
+from autobound.core.luajit import LIBRARY, LuaState, lua_value
 from autobound.watch import assemble, lineup
 from autobound.workspace import OUTPUT
 
@@ -33,7 +32,7 @@ class Reconstruction(unittest.TestCase):
         differences = Counter()
         swaps = []
         requests = {}
-        with Lua(DLL) as v, gzip.open(SAMPLE, "rt", encoding="utf8") as stream:
+        with LuaState(DLL) as v, gzip.open(SAMPLE, "rt", encoding="utf8") as stream:
             v.execute("package.loaded.lovely={mod_dir=" + lua_value(root.as_posix()) + "}")
             v.execute((folder / "scene.lua").read_text(encoding="utf8"))
             v.execute(testable)

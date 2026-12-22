@@ -11,7 +11,7 @@ from autobound.watch.input_checks import number
 
 @cache
 def _field_guide():
-    return roster_index.load_book(), roster_index.imprint_names()
+    return roster_index.load_field_guide()
 
 
 def unit_details(unit):

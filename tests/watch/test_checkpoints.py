@@ -8,8 +8,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from autobound.core.records import load, read_lines
-from autobound.policy.policy_replay import LIBRARY, Lua
-from autobound.policy.roster_index import lua_value
+from autobound.core.luajit import LIBRARY, LuaState, lua_value
 from autobound.watch import assemble, checkpoints
 from autobound.workspace import source_file
 
@@ -110,7 +109,7 @@ class Checkpoints(unittest.TestCase):
     @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
     def test_complete_replacement_and_sparse_round_trip(self):
         path = lua_value(self.mods.as_posix())
-        with Lua(DLL) as vm:
+        with LuaState(DLL) as vm:
             vm.execute(f"package.loaded.lovely={{mod_dir={path}}};Watch={{build='{assemble.BUILD}'}}")
             vm.execute("""
             love={timer={getTime=function()return 0 end},data={

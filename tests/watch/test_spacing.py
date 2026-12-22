@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import unittest
 
-from autobound.policy.policy_replay import LIBRARY, Lua
+from autobound.core.luajit import LIBRARY, LuaState
 from autobound.workspace import source_file
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
@@ -13,7 +13,7 @@ DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
 class Spacing(unittest.TestCase):
     def setUp(self):
-        self.vm = self.enterContext(Lua(DLL))
+        self.vm = self.enterContext(LuaState(DLL))
         self.vm.execute("Expedition={pilot={}}")
         self.vm.execute(source_file("Formation/10_spacing.lua").read_text(encoding="utf8"))
         self.vm.execute("""

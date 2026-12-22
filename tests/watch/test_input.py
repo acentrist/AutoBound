@@ -7,8 +7,7 @@ import unittest
 from pathlib import Path
 
 from autobound.core.records import load, read_lines
-from autobound.policy.policy_replay import LIBRARY, Lua
-from autobound.policy.roster_index import lua_value
+from autobound.core.luajit import LIBRARY, LuaState, lua_value
 from autobound.watch import assemble, receipts
 from autobound.workspace import source_file
 
@@ -19,7 +18,7 @@ DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 class Input(unittest.TestCase):
     def setUp(self):
         self.path = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        self.vm = self.enterContext(Lua(DLL))
+        self.vm = self.enterContext(LuaState(DLL))
         self.options = dict(waves=1, build=assemble.BUILD, inspect=False, trace=False)
         pre = "Watch=" + lua_value(self.options) + "\n"
         pre += "package.loaded.lovely={mod_dir=" + lua_value(self.path.as_posix()) + "}\n"

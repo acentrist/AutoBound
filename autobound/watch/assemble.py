@@ -1,21 +1,16 @@
-"""Build an independent Lovely mod for the normal render loop. No simulator or practice dispatch."""
+"""Compose the screen adapter for one session in the normal render loop."""
 from __future__ import annotations
 
 import re
 from pathlib import Path
 
-from autobound.catalog.build import GAME_FILES, catalog_for
+from autobound.catalog.build import GAME_FILES, match_build
+from autobound.core.luajit import LuaState, lua_value
 from autobound.core.records import digest, require, write
-from autobound.policy.finite_choices import check_orders, sources as awakening_sources
-from autobound.policy.menus import MENU_FILES, check_menus, sources as menu_sources
-from autobound.policy.policy_replay import (
-    LONG_POLICY,
-    POLICY,
-    PRIORITIES,
-    VANGUARD,
-    Lua,
-)
-from autobound.policy.roster_index import imprint_names, load_book, lua_value
+from autobound.policy.finite_choices import check_orders
+from autobound.policy.menus import MENU_FILES, check_menus
+from autobound.policy.program import BASE_POLICY, LONG_POLICY, PRIORITIES, VANGUARD
+from autobound.policy.roster_index import load_field_guide
 from autobound.watch.checkpoints import slot_literal
 from autobound.workspace import source_file
 
@@ -23,7 +18,7 @@ STEAM_ID = 4459590
 BUILD = "27477013"
 MOD = "AutoBound"
 TOML = "Watch/lovely.toml"
-PILOT = (POLICY[0], POLICY[1], "Pivot/10_route.lua", *VANGUARD, PRIORITIES, *LONG_POLICY, *MENU_FILES,
+PILOT = (*BASE_POLICY, "Pivot/10_route.lua", *VANGUARD, PRIORITIES, *LONG_POLICY, *MENU_FILES,
          "Menus/18_opening.lua", "Formation/10_spacing.lua", "Intake/05_bloodline.lua")
 PLATFORM = ("Watch/00_journal.lua", "Watch/01_guard.lua", "Watch/02_events.lua", "Watch/03_layout.lua",
             "Watch/04_input.lua", "Watch/05_pointer.lua", "Watch/06_checkpoint.lua", "Watch/07_continuation.lua")
@@ -36,13 +31,12 @@ CONTROLS = (
 DEFAULT_GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Slotbound")
 
 
-def labels():
+def labels(data, awakenings, imprints):
     """Keep the console in English independently of the active UI locale."""
-    data = menu_sources()
     result = {group: {key: d["name_en"] for key, d in data[source].items()}
               for group, source in (("core", "cores"), ("item", "items_stage1"), ("stone", "stones"))}
-    result["awakening"] = {key: d["english"] for key, d in awakening_sources()["awakenings"].items()}
-    result["imprint"] = imprint_names()
+    result["awakening"] = {key: d["english"] for key, d in awakenings["awakenings"].items()}
+    result["imprint"] = imprints
     return result
 
 
@@ -53,23 +47,24 @@ def installed(game):
     for key, expected in (("appid", str(STEAM_ID)), ("installdir", "Slotbound"), ("buildid", BUILD)):
         require(re.search(rf'"{key}"\s+"{expected}"', text, re.I), f"Unreviewed Slotbound {key}")
     files = {name: digest(game / name) for name in GAME_FILES}
-    catalog_for(dict(build=BUILD, **files))
+    match_build(dict(build=BUILD, **files))
     return files
 
 
 def compose(waves=0, trace=False, inspect=False, *, pointer=True, continuation=None):
     require(type(waves) is int and 0 <= waves <= 9999, "Invalid wave horizon")
     require(all(type(x) is bool for x in (trace, inspect, pointer)), "Invalid Watch settings")
-    check_orders()
-    check_menus()
-    book = load_book()
+    book, imprints = load_field_guide()
+    awakenings = check_orders(book)
+    menus = check_menus()
     require(str(book["build"]) == BUILD, "Wrong roster build")
     options = dict(waves=waves, inspect=inspect, trace=trace or inspect, build=BUILD,
                    pointer=pointer and not inspect, controls=2, absorption="individual")
     if continuation is not None:
         require(not inspect, "Cannot inspect and resume together")
         options["resume"] = continuation["ref"]
-    text = ["local Expedition={}", "local Watch=" + lua_value(options), "Watch.labels=" + lua_value(labels())]
+    text = ["local Expedition={}", "local Watch=" + lua_value(options),
+            "Watch.labels=" + lua_value(labels(menus, awakenings, imprints))]
     if continuation is not None:
         data = continuation["data"]
         text.extend(("Watch.privateSlot=" + slot_literal(data["slot"]),
@@ -92,7 +87,7 @@ def assemble(game, folder, waves=0, trace=False, inspect=False, *, pointer=True,
     files = installed(game)
     require(continuation is None or continuation["game"] == files, "Checkpoint uses different game files")
     program, settings, pieces = compose(waves, trace, inspect, pointer=pointer, continuation=continuation)
-    with Lua(game / "lua51.dll") as vm:
+    with LuaState(game / "lua51.dll") as vm:
         vm.execute("function checkWatch(s) assert(loadstring(s,'@watch.lua')) end")
         vm.call("checkWatch", program)
     folder = Path(folder).resolve()

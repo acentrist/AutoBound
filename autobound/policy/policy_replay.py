@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import ctypes as ct
 import gzip
 import json
 from collections import Counter
@@ -10,110 +9,17 @@ from pathlib import Path
 
 from autobound.campaign import expedition_store as store
 from autobound.catalog.build import catalog_for
+from autobound.core.luajit import LIBRARY, LuaState
 from autobound.core.records import digest, load, packed, parse_line, read_lines, require
-from autobound.workspace import PROJECT, source_file
+from autobound.policy.program import ENDURANCE, LONG_POLICY, POLICY, PRIORITIES, VANGUARD
+from autobound.workspace import source_file
 
-LIBRARY = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Slotbound\lua51.dll")
-POLICY = ("Expedition/20_policy.lua", "Expedition/22_choices.lua", "Expedition/24_hammer.lua")
 AUDITOR = "Replay/verify.lua"
-PRIORITIES = "Pivot/25_priorities.lua"
-ENDURANCE = "Endurance/10_policy.lua"
-LONG_POLICY = ("Endurance/05_orders.lua", ENDURANCE, "Endurance/15_prompts.lua")
-VANGUARD = ("Roster/10_transfer.lua", "Roster/20_field.lua", "Roster/30_plan.lua", "Roster/35_choices.lua")
 POLICIES = {"hammer", "seek", "keep", "absorb", "seekkeep", "seekabsorb", "vanguard", "pivot", "vanguardpivot", "endurance"}
 
 
-class Lua:
-    """A separate LuaJIT state. Data is pushed as values and never parsed as Lua."""
-
-    def __init__(self, library=LIBRARY):
-        path = Path(library).resolve(strict=True)
-        known = {load(x)["files"]["lua51.dll"] for x in (PROJECT / "output").glob("build-*/manifest.json")}
-        require(digest(path) in known, "LuaJIT version unknown to this checkout")
-        d = self.dll = ct.CDLL(str(path))
-        p, i, s, size = ct.c_void_p, ct.c_int, ct.c_char_p, ct.c_size_t
-        for name, restype, argtypes in (
-            ("luaL_newstate", p, ()), ("luaL_openlibs", None, (p,)), ("lua_close", None, (p,)),
-            ("lua_settop", None, (p, i)), ("lua_tolstring", s, (p, i, ct.POINTER(size))),
-            ("lua_pushnil", None, (p,)), ("lua_pushboolean", None, (p, i)),
-            ("lua_pushnumber", None, (p, ct.c_double)), ("lua_pushlstring", None, (p, s, size)),
-            ("lua_createtable", None, (p, i, i)), ("lua_settable", None, (p, i)),
-            ("lua_rawseti", None, (p, i, i)), ("lua_checkstack", i, (p, i)),
-            ("lua_getfield", None, (p, i, s)), ("lua_pcall", i, (p, i, i, i)),
-            ("luaL_loadbuffer", i, (p, s, size, s)),
-        ):
-            f = getattr(d, name)
-            f.argtypes = argtypes
-            f.restype = restype
-        self.state = d.luaL_newstate()
-        if not self.state:
-            raise MemoryError("Cannot initialize LuaJIT")
-        d.luaL_openlibs(self.state)
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *exc):
-        if self.state:
-            self.dll.lua_close(self.state)
-            self.state = None
-
-    def value(self, data):
-        d, l = self.dll, self.state
-        if data is None:
-            d.lua_pushnil(l)
-        elif isinstance(data, bool):
-            d.lua_pushboolean(l, data)
-        elif isinstance(data, (float, int)):
-            d.lua_pushnumber(l, data)
-        elif isinstance(data, str):
-            raw = data.encode("utf-8")
-            d.lua_pushlstring(l, raw, len(raw))
-        elif isinstance(data, list):
-            if not d.lua_checkstack(l, 4):
-                raise MemoryError("Lua stack")
-            d.lua_createtable(l, len(data), 0)
-            for i, child in enumerate(data, 1):
-                self.value(child)
-                d.lua_rawseti(l, -2, i)
-        elif isinstance(data, dict):
-            if not d.lua_checkstack(l, 4):
-                raise MemoryError("Lua stack")
-            d.lua_createtable(l, 0, len(data))
-            for k, v in data.items():
-                self.value(k)
-                self.value(v)
-                d.lua_settable(l, -3)
-        else:
-            raise TypeError(type(data))
-
-    def status(self, n):
-        if n:
-            msg = self.dll.lua_tolstring(self.state, -1, None) or b"Lua returned no detail"
-            self.dll.lua_settop(self.state, 0)
-            raise ValueError(msg.decode("utf8", errors="replace"))
-
-    def execute(self, text, name=b"@policy.lua"):
-        raw = text.encode("utf8")
-        self.status(self.dll.luaL_loadbuffer(self.state, raw, len(raw), name))
-        self.status(self.dll.lua_pcall(self.state, 0, 0, 0))
-
-    def call(self, name, data):
-        self.dll.lua_getfield(self.state, -10002, name.encode("ascii"))  # Lua 5.1 globals index
-        self.value(data)
-        self.status(self.dll.lua_pcall(self.state, 1, 0, 0))
-
-    def read_json(self, name, data):
-        """Collect a single JSON result without giving the policy filesystem access to the input."""
-        self.dll.lua_getfield(self.state, -10002, name.encode("ascii"))
-        self.value(data)
-        self.status(self.dll.lua_pcall(self.state, 1, 1, 0))
-        try:
-            raw = self.dll.lua_tolstring(self.state, -1, None)
-            require(raw is not None, "Missing Lua result")
-            return json.loads(raw)
-        finally:
-            self.dll.lua_settop(self.state, 0)
+class Lua(LuaState):
+    """Offline state with helpers for composing historical policies."""
 
     def prepare(self):
         self.execute("Expedition = {}\nmath.random = function() error('RNG in policy') end")

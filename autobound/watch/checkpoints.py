@@ -5,7 +5,7 @@ import hashlib
 import re
 
 from autobound.core.records import load, parse_line, require
-from autobound.policy.roster_index import lua_value
+from autobound.core.luajit import lua_value
 
 
 def check_reference(ref, closed, hp):

@@ -3,7 +3,7 @@ import os
 import unittest
 from pathlib import Path
 
-from autobound.policy.policy_replay import LIBRARY, Lua
+from autobound.core.luajit import LIBRARY, LuaState
 from autobound.watch import assemble
 from autobound.workspace import source_file
 
@@ -14,7 +14,7 @@ DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
 class Pointer(unittest.TestCase):
     def setUp(self):
-        self.lua = self.enterContext(Lua(DLL))
+        self.lua = self.enterContext(LuaState(DLL))
         self.lua.execute("""
         now=0
         W={pointer=true, time=function()return now end, knownId=function(u)return u.id end}
