@@ -40,7 +40,7 @@ function W.startContinuation()
    assert(W.json(actual)==W.json(expected),"Incomplete private field restoration")
    local ids={}
    for i,row in ipairs(actual.field.units)do ids[i]=row.id end
-   W.hp=b.baseHP;W.limit=8;W.lastDiscount=50
+   W.hp=b.baseHP;W.limit=W.profile.paidSlots;W.lastDiscount=W.profile.lastDiscount
    W.closed=ref.after;W.wave=W.closed+1;W.started=true
    W.waitSince=W.time()
    W.record("start",{wave=W.closed,stage=1,empty=false,endless=true,hp=W.hp,machine="nudge",slots=W.limit,

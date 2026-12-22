@@ -6,7 +6,9 @@ from functools import cache
 
 from autobound.core.records import require
 from autobound.policy import roster_index
+from autobound.policy.stage1 import FIELD
 from autobound.watch.input_checks import number
+from autobound.watch.profile import PAID_SLOTS
 
 
 @cache
@@ -51,7 +53,7 @@ def positions(info, receipt):
                   actual.get("x"), actual.get("y")]
         require(all(type(v) in (int, float) and math.isfinite(v) for v in coords), "Missing unit position")
         x, y, px, py, ax, ay = coords
-        require(234 <= x <= 394 and 174 <= y <= 244, "Invalid formation target")
+        require(FIELD.contains(x, y), "Invalid formation target")
         rows.append(dict(wave=info["wave"], unit_id=p["id"], role=p["role"],
                          symbol=u.get("symbol", u.get("kind")), grade=u.get("grade", u.get("tier")),
                          owner=u.get("owner", ""), **unit_details(u), target_x=x, target_y=y, placed_x=px, placed_y=py,
@@ -89,7 +91,7 @@ def inspect(info, receipt):
                 dual += int("blind" in marks and "earthquake" in marks)
         entered.append(u["id"])
     require(entered == ids and len(ids)-followers == receipt["fighters"], "Wrong admission identities")
-    require(costs == info["paid"] <= 8, "Unexpected slot use")
+    require(costs == info["paid"] <= PAID_SLOTS, "Unexpected slot use")
     expected = dict(phantom=phantom, seraph=seraph, overlord=overlord, followers=followers, dual=dual, paid=costs)
     require(receipt["lineup"] == expected, "Wrong observed formation")
     return dict(wave=wave, gold=info["gold"], essence=info["essence"], **expected, fighters=receipt["fighters"])

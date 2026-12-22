@@ -1,5 +1,6 @@
 -- Advance a single observed stage per render. No second game loop.
 do
+local Core=Expedition.menus.coreIds
 -- Speed belongs to the player. Read only what the current frame exposes.
 -- Missing telemetry must never interrupt play or trigger a click.
 local function battle()
@@ -98,7 +99,7 @@ function W.drive()
    if pauseOverlayState and pauseOverlayState.active or ui.pauseOverlayState and ui.pauseOverlayState.active then
       return W.wait("resume game",300)
    end
-   if W.turn and W.turn.active and W.turn.active.armed["26"]and slot.spin and slot.spin.active then
+   if W.turn and W.turn.active and W.turn.active.armed[Core.HammerOfFate]and slot.spin and slot.spin.active then
       W.finishSpin(W.turn);return
    end
    if uiLocked then return W.wait("preparation")end

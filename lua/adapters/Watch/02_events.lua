@@ -120,7 +120,10 @@ function W.issue(name,id,details,ack,guard,timeout,ready)
    if not target then return W.wait(screen.." / "..id)end
    -- A resumed field can list all eight cores while their toolbar is
    -- still below the viewport. Do not aim or dispatch until it arrives.
-   local icon=screen=="field"and id:match("^core[1-8]$")
+   local icon=screen=="field"and id:match("^core(%d+)$")
+   if icon then
+      assert(not icon:match("^0")and tonumber(icon)<=Expedition.menus.coreSlots,"Invalid equipped core ID")
+   end
    if icon and not visible(target)then return W.wait("equipped core in view")end
    local now=W.time()
    local imprint=name=="intake"

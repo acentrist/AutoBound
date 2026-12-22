@@ -3,6 +3,7 @@
 -- Never score the old symbols there. Recompute from observed stops as needed.
 do
 local F,W=assert(Expedition.pilot),assert(Expedition.menus.weights)
+local reel=Expedition.menus.hammer
 local symbols={"W","A","D","S","M","H"}
 local fallback={D=3,A=2,W=2,S=1,M=1,H=1}
 local function integer(n,low,high)
@@ -31,10 +32,10 @@ local function check(v)
    end
    for i=1,3 do
       local s=v.strips[i]
-      assert(type(s)=="string"and #s==64 and not s:find("[^WASMDHJ]"),"Invalid Hammer strip")
-      assert(not v.latest or integer(v.latest[i],6,64),"No stable stop remaining")
+      assert(type(s)=="string"and #s==reel.length and not s:find("[^WASMDHJ]"),"Invalid Hammer strip")
+      assert(not v.latest or integer(v.latest[i],reel.first,reel.length),"No stable stop remaining")
       local fixed=v.fixed and v.fixed[i]
-      assert(not fixed or integer(fixed,6,64),"Unsupported fixed stop")
+      assert(not fixed or integer(fixed,reel.first,reel.length),"Unsupported fixed stop")
    end
    return rates
 end
@@ -44,12 +45,12 @@ end
 local function windows(v,i,sym)
    local strip=v.strips[i]
    local fixed=v.fixed and v.fixed[i]
-   local hi=fixed or v.latest and v.latest[i]or 64
+   local hi=fixed or v.latest and v.latest[i]or reel.length
    local out,seen={},{}
-   for j=hi,fixed or 6,-1 do
+   for j=hi,fixed or reel.first,-1 do
       local m,b=0,0
       for r=0,2 do
-         local k=(j+r-1)%64+1
+         local k=(j+r-1)%reel.length+1
          local x=strip:sub(k,k)
          if x==sym or x=="J"then m=m+2^r end
          if x=="J"then b=b+2^r end
@@ -113,7 +114,7 @@ function F.hammer(v)
    local grid={}
    for r=0,2 do
       for i,j in ipairs(best.stops)do
-         local k=(j+r-1)%64+1
+         local k=(j+r-1)%reel.length+1
          grid[#grid+1]=v.strips[i]:sub(k,k)
       end
    end

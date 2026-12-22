@@ -1,22 +1,25 @@
 -- Use available Stones and the Merc Contract before the shop and regular spins.
 do
+local Core=Expedition.menus.coreIds
 local F=Expedition.pilot
+local contractCost=Expedition.menus.contractCost
+local lastHireWave=3
 function W.hire(t)
-   local core=W.core("10")
-   if t.hired or W.wave>3 or not core or coins<200 or core.disabled or core.inst._mercContractUsedWave==W.wave
+   local core=W.core(Core.MercContract)
+   if t.hired or W.wave>lastHireWave or not core or coins<contractCost or core.disabled or core.inst._mercContractUsedWave==W.wave
       or not isManualCoreUsable(core.inst,package.loaded["src.game.cores"])then return false end
    W.present("contract")
-   local p=W.coreButton("10")
+   local p=W.coreButton(Core.MercContract)
    if not p then return W.wait("Merc Contract icon")end
    local gold=coins
-   W.issue("hire_open",p,{id="10",gold=gold},function()
+   W.issue("hire_open",p,{id=Core.MercContract,gold=gold},function()
       local m=W.b.classSelect
       if m and m.onMercContractSelect and not m.stonePick then
-         assert(coins==gold-200,"Unexpected contract cost")
+         assert(coins==gold-contractCost,"Unexpected contract cost")
          t.hired=true
          return {gold=coins,cost=gold-coins}
       end
-   end,function()return W.equipped("10")and coins==gold end)
+   end,function()return W.equipped(Core.MercContract)and coins==gold end)
    return true
 end
 local function stoneCards(t)

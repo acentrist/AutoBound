@@ -1,6 +1,9 @@
 -- Finite offers for the Nudge profile. Do not change the historical expedition policy.
 do
 local M,V,T,C,P=assert(Expedition.menus),Expedition.vanguard,Expedition.transfer,Expedition.choices,Expedition.policy
+local Core=M.coreIds
+local manual={}
+for _,id in ipairs(M.manual)do manual[id]=true end
 local F={}
 Expedition.pilot=F
 
@@ -33,23 +36,20 @@ function F.manual(v,plan,ready,pending)
    assert(M.weights[plan.target]and integer(plan.bet)and plan.bet>0 and type(v.grid)=="string"
           and #v.grid==9 and not v.grid:find("[^AWSDMHJ]"),"Invalid manual target")
    for id,enabled in pairs(ready)do
-      assert((id=="12"or id=="04"or id=="07"or id=="26")and type(enabled)=="boolean",
-             "Unknown manual control")
+      assert(manual[id]and type(enabled)=="boolean","Unknown manual control")
    end
-   local intent=V.arm(v,plan,ready["26"],pending)
+   local intent=V.arm(v,plan,ready[Core.HammerOfFate],pending)
+   local targets={[Core.OldCrown]=intent.crown and plan.target,[Core.BanStamp]=intent.ban and intent.ban[1],
+                  [Core.X2]=intent.double,[Core.HammerOfFate]=intent.hammer}
    local result={}
-   local function add(id,target)
-      if ready[id]and target then result[#result+1]={id=id,target=target}end
+   for _,id in ipairs(M.manual)do
+      if ready[id]and targets[id]then result[#result+1]={id=id,target=targets[id]}end
    end
-   add("12",intent.crown and plan.target)
-   add("04",intent.ban and intent.ban[1])
-   add("07",intent.double)
-   add("26",intent.hammer)
    return result
 end
 
 function F.core(v)
-   assert(#v.held<=8 and #v.cards==3 and integer(v.price)and integer(v.essence)
+   assert(#v.held<=M.coreSlots and #v.cards==3 and integer(v.price)and integer(v.essence)
           and integer(v.spent)and integer(v.free)and integer(v.order)and v.order>0
           and integer(v.attempt)and v.attempt>0,"Incomplete core offer")
    local copy,seen=T.copy(v),{}
@@ -78,7 +78,7 @@ function F.shop(v,units,c)
       n=n+1
       assert(integer(rank)and rank>=1 and rank<=assert(M.items[id],"Unknown item").max,"Unexpected gear level")
    end
-   assert(n<=8 and integer(v.essence)and integer(v.step)and v.step>=1 and integer(v.price)
+   assert(n<=M.itemSlots and integer(v.essence)and integer(v.step)and v.step>=1 and integer(v.price)
           and integer(v.order)and #v.cards>0,"Incomplete shop offer")
    local copy=T.copy(v)
    copy.cards={}
@@ -88,7 +88,7 @@ function F.shop(v,units,c)
       assert(type(x.available)=="boolean"and (not x.available or integer(x.cost))
              and (x.level==nil or x.level==level),"Stale shop card")
       local item=T.copy(x)
-      item.available=x.available and level<catalog.max and (level>0 or n<8)and catalog.action~="skip"
+      item.available=x.available and level<catalog.max and (level>0 or n<M.itemSlots)and catalog.action~="skip"
       copy.cards[i]=item
    end
    if v.step>10 then return {kind="leave"}end
@@ -107,7 +107,7 @@ local function rewards(held)
       seen[k]=true
       if M.cores[k]=="target"then n=n+1 end
    end
-   assert(not held or #held<=8,"Unexpected core capacity")
+   assert(not held or #held<=M.coreSlots,"Unexpected core capacity")
    return n==#M.offers.targets and supplied or reward
 end
 local function late(wave,units)

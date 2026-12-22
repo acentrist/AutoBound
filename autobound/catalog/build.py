@@ -2,6 +2,7 @@
 from autobound.core.records import parse_line, require
 from autobound.workspace import PROJECT
 
+STEAM_ID = 4459590
 GAME_FILES = ("Slotbound.dat", "Slotbound.exe", "love.dll", "lua51.dll")
 
 
@@ -10,7 +11,7 @@ def match_build(files):
     for path in (PROJECT / "output").glob(f"build-{files['build']}-*"):
         manifest = parse_line((path / "manifest.json").read_text(encoding="utf-8"))
         if all(files[k] == manifest["files"].get(k) for k in GAME_FILES):
-            require(manifest["app_id"] == 4459590 and manifest["stage"] == 1 and
+            require(manifest["app_id"] == STEAM_ID and manifest["stage"] == 1 and
                     str(manifest["steam_build"]) == str(files["build"]), "Unexpected game catalog")
             return path
     raise ValueError("No matching game catalog. Run Capture.ps1 to refresh the build first.")

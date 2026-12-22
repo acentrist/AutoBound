@@ -1,6 +1,7 @@
 -- The native picker can keep selecting a third unit on a crowded field.
 -- Only a held donor which has never been dropped can be put back.
 do
+local area=Expedition.deployment
 local function snapshot()
    local locks={}
    for i,u in ipairs(W.b.rosterUnits)do locks[i]=not not u.absorbLocked end
@@ -34,11 +35,12 @@ function W.confirmReturn(t,r,host,donor,info)
 end
 -- Find an interior point clear of the obstruction and as far from
 -- the rest of the roster as possible. This is a temporary placement.
+local step,obstructionGap,moveDistance,clearance=4,40,20,12
 local function space(r)
    local best,px,py=-1
-   for y=178,240,4 do
-      for x=238,390,4 do
-         if (r.other.x-x)^2+(r.other.y-y)^2>=40^2 and (r.host.x-x)^2+(r.host.y-y)^2>=20^2 then
+   for y=area.top+area.inset,area.bottom-area.inset,step do
+      for x=area.left+area.inset,area.right-area.inset,step do
+         if (r.other.x-x)^2+(r.other.y-y)^2>=obstructionGap^2 and (r.host.x-x)^2+(r.host.y-y)^2>=moveDistance^2 then
             local gap=math.huge
             for _,u in ipairs(W.b.rosterUnits)do
                if u~=r.host then gap=math.min(gap,(u.x-x)^2+(u.y-y)^2)end
@@ -47,7 +49,7 @@ local function space(r)
          end
       end
    end
-   assert(best>=12^2,"No clear space for the receiver")
+   assert(best>=clearance^2,"No clear space for the receiver")
    return px,py
 end
 function W.separateReceiver(r)
@@ -57,7 +59,7 @@ function W.separateReceiver(r)
    W.present("separate receiver")
    W.issue("place","roster",{id=W.id(u),x=x,y=y,role="separate",donor=W.id(r.donor),
                              other=W.id(r.other)},function()
-      assert(unchanged(r)and not W.b.absorbMode and (u.x-x)^2+(u.y-y)^2<=225,
+      assert(unchanged(r)and not W.b.absorbMode and (u.x-x)^2+(u.y-y)^2<=area.radius^2,
              "Receiver placement missed")
       -- A visible toggle was ignored 0.33 s after disabling absorption.
       -- Give this exceptional placement a full landing before enabling it.

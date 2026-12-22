@@ -2,10 +2,15 @@
 -- room to select each body again without moving a teammate out of the way.
 do
 local F=Expedition.pilot
-local radius,clearance=15,18
+local area=Expedition.deployment
+local radius,clearance,step=area.radius,18,2
+local edge=math.floor(radius/step)*step
+local function inside(x,y)
+   return x>=area.left and x<=area.right and y>=area.top and y<=area.bottom
+end
 local offsets={}
-for x=-14,14,2 do
-   for y=-14,14,2 do
+for x=-edge,edge,step do
+   for y=-edge,edge,step do
       local distance=x*x+y*y
       if distance<=radius*radius then offsets[#offsets+1]={x=x,y=y,d=distance}end
    end
@@ -29,7 +34,7 @@ function F.spread(roles)
    local order,used,out={},{},{}
    for i,a in ipairs(roles)do
       assert(type(a.id)=="number"and not used[a.id]and type(a.role)=="string","Invalid formation owner")
-      assert(a.x>=234 and a.x<=394 and a.y>=174 and a.y<=244,"Outside the Stage 1 deployment area")
+      assert(inside(a.x,a.y),"Outside the Stage 1 deployment area")
       order[i],used[a.id]=i,true
    end
    table.sort(order,function(i,j)return front(roles[i],roles[j])end)
@@ -41,7 +46,7 @@ function F.spread(roles)
          local x,y=a.x+p.x,a.y+p.y
          local penalty=p.d*10000
          if gap==cap and penalty>=score then break end
-         if x>=234 and x<=394 and y>=174 and y<=244 then
+         if inside(x,y) then
             local nearest=cap
             for j,b in ipairs(roles)do
                if j~=i then

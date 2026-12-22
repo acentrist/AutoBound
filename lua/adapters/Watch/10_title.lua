@@ -95,7 +95,7 @@ local function pick(a,up,i,key)
    local index
    for j,d in ipairs(a.cands)do if d.key==key then index=j;break end end
    assert(index,"Favorite unavailable in picker")
-   local page=math.ceil(index/12)
+   local page=math.ceil(index/W.profile.favoritesPerPage)
    if page~=p.page then
       local step=page>p.page and 1 or -1
       info.page=p.page;info.next=p.page+step
@@ -103,7 +103,7 @@ local function pick(a,up,i,key)
          if a.pick==p and p.page==info.next then return {slot=i,page=p.page}end
       end,function()return onMachine()and a.pick==p and p.page==info.page end)
    end
-   info.page=page;info.cell=(index-1)%12+1
+   info.page=page;info.cell=(index-1)%W.profile.favoritesPerPage+1
    return W.issue("menu_favorite_pick","favcell"..info.cell,info,function()
       if not a.pick and up.getCoreFavorites()[i]==key then return {slot=i,key=key}end
    end,function()return onMachine()and a.pick==p and p.page==page and a.cands[index].key==key end)

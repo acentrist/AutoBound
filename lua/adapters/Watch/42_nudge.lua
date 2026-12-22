@@ -1,5 +1,6 @@
 -- Handle one optional reel shift and verify the resulting board.
 do
+local Core=Expedition.menus.coreIds
 local F=Expedition.pilot
 function W.checkSkippedNudge()
    if W.turn and W.turn.nudgeSkipped then
@@ -52,7 +53,7 @@ local function unchanged(p,t,a)
    if not now or W.json(now)~=watch.state then p.available=nil;return end
    local frames=W.frame-p.up
    local elapsed=W.time()-watch.at
-   if frames<12 or elapsed<1.5 then return end
+   if frames<W.profile.nudgeMinFrames or elapsed<W.profile.nudgeMinSeconds then return end
    assert(W.json(W.field())==watch.field,"Field changed after unused Nudge")
    t.nudgeSkipped=true
    return {grid=now.grid,wave=now.wave,index=now.index,total=now.total,paid=now.paid,
@@ -107,12 +108,12 @@ function W.assist(t)
    end
    if ui._nudgeEnabled and ui._nudgeUsedWaveId~=W.wave then
       add("nudge",1)
-      if W.equipped("36")then add("reverse_nudge",-1)end
+      if W.equipped(Core.ReverseAxis)then add("reverse_nudge",-1)end
    end
-   local view={grid=grid,last=not W.canSpin(),target=t.plan.target,actions=legal,torch=W.equipped("27")}
-   if W.equipped("39")then view.candle=ui._jesterCandleCol end
+   local view={grid=grid,last=not W.canSpin(),target=t.plan.target,actions=legal,torch=W.equipped(Core.WitchTorch)}
+   if W.equipped(Core.JesterCandle)then view.candle=ui._jesterCandleCol end
    local preview=ui._nudgePreview
-   if preview and W.equipped("33")then
+   if preview and W.equipped(Core.ResonoscopeChain)then
       view.preview={col=preview.col,symbol=preview.symbol=="Joker"and "J"or preview.symbol}
    end
    local a=F.nudge(view)

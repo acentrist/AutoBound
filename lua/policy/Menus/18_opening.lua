@@ -29,9 +29,7 @@ function F.favorites(candidates,current,limit)
    return result
 end
 
--- Favor a dependable first unit. Within the three A offerings, Sanctum
--- guarantees Rare or better. Gambit gives the next best Legendary+ chance.
-local priorities={["17"]=1,["15"]=2,["14"]=3,["08"]=4,["09"]=5,["02"]=6,["01"]=7}
+local priorities=Expedition.menus.stand
 function F.stand(stock,balance,state)
    assert(type(balance)=="number"and balance>=0,"Invalid Originite balance")
    if state=="sold"or state=="carry"or state=="closed"then return end
@@ -47,12 +45,11 @@ end
 
 -- A normal hand can show only Back and Reroll. Back keeps the offer
 -- pending. Prefer a passive in a free slot, avoiding targeting dialogs.
-local spare={"29","14","38","28","05","33","40","34","35","24","17",
-             "06","03","01","09","21","02","25","37","32"}
+local spare=Expedition.menus.spares
 function F.visibleCore(v)
    local a=F.core(v)
    if a.kind~="skip"or v.canSkip then return a end
-   if #v.held==8 then return {kind="park"}end
+   if #v.held==Expedition.menus.coreSlots then return {kind="park"}end
    for _,id in ipairs(spare)do
       for i,card in ipairs(v.cards)do
          if id==card then return {kind="select",pos=i,id=id,temporary=true}end

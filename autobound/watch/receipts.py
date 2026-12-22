@@ -6,12 +6,12 @@ from time import time
 
 from autobound.core.records import digest, load, read_lines, require
 from autobound.watch import lineup
-from autobound.watch.assemble import BUILD, MOD
 from autobound.watch.checkpoints import check_reference, read_checkpoint
 from autobound.watch.controls import Screens
 from autobound.watch.dispatch import PendingAction
 from autobound.watch.hold_checks import Transfers, identities
 from autobound.watch.input_checks import ManualCores, Replacement, confirm, number, settlement, transaction_name
+from autobound.watch.profile import BUILD, CONTROLS_VERSION, MOD, PAID_SLOTS
 
 
 def verify(events, result, options, waves=None, formation=None, *, progress=False):
@@ -32,7 +32,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
     spin = stone = hp = fighters = None
     single = "absorption" in options
     if "controls" in options:
-        require(options["controls"] == 2 and single, "Unknown controller version")
+        require(options["controls"] == CONTROLS_VERSION and single, "Unknown controller version")
     if single:
         require(options["absorption"] == "individual" and "bulk" not in options, "Unknown absorption mode")
     transfers = Transfers(options.get("bulk") is True)
@@ -108,7 +108,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                 require(not spin and receipt["wave"] == closed+1, "Unsettled Nudge")
                 if "unused" in receipt:
                     proof = receipt["unused"]
-                    require(options.get("controls") == 2 and pending.control["via"] == "target"
+                    require(options.get("controls") == CONTROLS_VERSION and pending.control["via"] == "target"
                             and frame - pending.last_frame == proof["frames"]
                             and abs(at - pending.delivered_at - proof["elapsed"]) < .1,
                             "Unused Nudge interval mismatch")
@@ -125,7 +125,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                 require(x["wave"] == 0 and x["empty"] and "resume" not in x, "Expected a fresh field")
             else:
                 check_reference(resume, x["wave"], x["hp"])
-                require(x.get("resume") == resume and x["empty"] is False and x["slots"] == 8
+                require(x.get("resume") == resume and x["empty"] is False and x["slots"] == PAID_SLOTS
                         and (not options["waves"] or options["waves"] > x["wave"]),
                         "Expected a restored private field")
                 transfers.owned = identities(x["owned"])

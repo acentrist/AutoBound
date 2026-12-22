@@ -1,5 +1,7 @@
 -- Ordinary controls for inventory, offers, upgrades and host selection.
 do
+local Core=Expedition.menus.coreIds
+local coreSlots,itemSlots=Expedition.menus.coreSlots,Expedition.menus.itemSlots
 local F=Expedition.pilot
 local function ids(cards)
    local out={}
@@ -83,10 +85,10 @@ local function swap(r,h,active)
       return W.issue(first and "core_confirm"or "core_discard","core_right",{id=old},function()
          if first then
             if h._discardConfirm then r.phase="discard";return {id=old,confirm=true}end
-         elseif not W.equipped(old)and #W.inventory()==7 then
+         elseif not W.equipped(old)and #W.inventory()==coreSlots-1 then
             assert(held(r.remaining),"Wrong core discarded")
             r.phase="resume"
-            return {id=old,held=7,remaining=W.inventory()}
+            return {id=old,held=coreSlots-1,remaining=W.inventory()}
          end
       end,function()return h.active and held(r.before)and first~=not not h._discardConfirm end)
    end
@@ -130,11 +132,11 @@ function W.cores()
    return W.issue("core_"..kind,p,{input=v,choice=a},function()
       if kind=="park"then
          if not ui._deferredCoreSelect or h.active then return end
-         assert(held(v.held)and #v.held==8 and coreSelectionsMade==v.order-1,"Inventory changed on Back")
+         assert(held(v.held)and #v.held==coreSlots and coreSelectionsMade==v.order-1,"Inventory changed on Back")
          W.hand=nil
       elseif kind=="defer"then
          if not ui._deferredCoreSelect then return end
-         assert(held(v.held)and #v.held==8,"Inventory changed on defer")
+         assert(held(v.held)and #v.held==coreSlots,"Inventory changed on defer")
          local remaining={}
          for _,id in ipairs(v.held)do if id~=a.discard then remaining[#remaining+1]=id end end
          hand.replacement=a.id
@@ -166,7 +168,7 @@ local function shopCards()
    for i,x in ipairs(ui._itemOffers or {})do
       local rank=W.level(x.id)
       local ok=not (ui._itemShopPurchased or {})[i]and rank<x.maxLevel and
-               (rank>0 or #(ui._itemPurchased or {})<8)
+               (rank>0 or #(ui._itemPurchased or {})<itemSlots)
       local cost=ok and __slotShopDiscountFor(x.prices[rank+1])or nil
       cards[i]={id=x.id,level=rank,available=ok,cost=cost}
    end
@@ -178,7 +180,7 @@ local function refreshing()
 end
 local function offer(t)
    return {cards=shopCards(),order=coreSelectionsMade+1,step=t.shopStep or 1,essence=jungsu,
-           price=ui._itemRerollCost,free=not not ui._freeRerollPending,hammer=W.equipped("26")}
+           price=ui._itemRerollCost,free=not not ui._freeRerollPending,hammer=W.equipped(Core.HammerOfFate)}
 end
 local function decide(v)
    local f,c=W.field()
@@ -224,7 +226,7 @@ function W.shop(t)
       if Expedition.menus.items[item.id].max>item.level then maxed=false end
    end
    if not ui._shopMode then
-      if used==8 and maxed or jungsu<2 and not ui._freeRerollPending or canStay(t)then
+      if used==itemSlots and maxed or jungsu<2 and not ui._freeRerollPending or canStay(t)then
          t.shopped=true
          return false
       end

@@ -5,20 +5,67 @@ import argparse
 import csv
 import io
 import json
+from enum import StrEnum, unique
 from pathlib import Path
 
+from autobound.core.luajit import lua_value
 from autobound.core.records import load, require
-from autobound.policy.roster_index import DEFAULT, SOURCE, hash_object, lua_value
+from autobound.policy import stage1
+from autobound.policy.roster_index import DEFAULT, SOURCE, hash_object
 from autobound.workspace import LUA, OUTPUT
 
 TABLE = LUA / "policy/Menus/00_catalog.lua"
 EXPORT = DEFAULT / "menus.csv"
 MENU_FILES = ("Menus/00_catalog.lua", "Menus/10_offers.lua", "Menus/12_omen.lua",
               "Menus/14_imprints.lua", "Menus/16_supply.lua", "Menus/20_nudge.lua", "Menus/30_hammer.lua")
-TARGETS = "26 15 07 04 12 22 19 27".split()
-RESERVES = "39 23 20 30 31 18 13 11 16 08 36".split()
-ITEMS = "51 02 03 06 07 01 11 16 25 31 32 33 34 35 36 38".split()
-KEEP = {"01", "32", "48", "51"}
+
+
+@unique
+class Core(StrEnum):
+    """Keys used by the Python policy or receipt checks. Validate against the dump before use."""
+
+    BanStamp = "04"
+    X2 = "07"
+    MultiEchoMirror = "08"
+    MercContract = "10"
+    NutrientLeaf = "11"
+    OldCrown = "12"
+    JokerSeed = "13"
+    BloodlineSeal = "15"
+    RewindClock = "16"
+    EchoLantern = "18"
+    BlackNote = "19"
+    ResonantAnvil = "20"
+    Wildcard = "22"
+    GoldenLever = "23"
+    HammerOfFate = "26"
+    WitchTorch = "27"
+    FourLeafClover = "30"
+    GoldTooth = "31"
+    ResonoscopeChain = "33"
+    ReverseAxis = "36"
+    JesterCandle = "39"
+    SporeShroom = "45"
+
+
+TARGETS = [Core.HammerOfFate, Core.BloodlineSeal, Core.X2, Core.BanStamp,
+           Core.OldCrown, Core.Wildcard, Core.BlackNote, Core.WitchTorch]
+RESERVES = [Core.JesterCandle, Core.GoldenLever, Core.ResonantAnvil, Core.FourLeafClover, Core.GoldTooth,
+            Core.EchoLantern, Core.JokerSeed, Core.NutrientLeaf, Core.RewindClock, Core.MultiEchoMirror, Core.ReverseAxis]
+MANUAL = [Core.OldCrown, Core.BanStamp, Core.X2, Core.HammerOfFate]
+# A hand with no Skip button and a free slot may force a temporary passive.
+SPARES = ("JokerGrin TornNote GreedyPearl ChaliceGreed CoinSack ResonoscopeChain GoldenCrest SpareBattery "
+          "ReboundAxis MagicLamp Copycap LuckyNail TwinCherries TwistedBell GreedyTail CrookedFang "
+          "DoubleLedger TricksterCube CycleBell EchoShell").split()
+ITEMS = ("DecoyDummy SturdyShield FirstAid FrontlineArmor DustCloak SturdyFist HealingSpring SolitaryOath "
+         "CrownOfBlades WarriorTraining ArcherTraining SpearmanTraining MageTraining CavalryTraining "
+         "DuelistTraining RapidFireManual").split()
+KEEP = {"SturdyFist", "ArcherTraining", "BurningHeart", "DecoyDummy"}
+# Sanctum guarantees Rare or better. Gambit has the next best Legendary+ chance.
+STAND = {"SanctumStone": "17", "GambitStone": "15", "BlessingStone": "14", "MileStone": "08",
+         "RiftStone": "09", "BreezeStone": "02", "OriginStone": "01"}
+STAND_ORDER = list(STAND.values())
+
 SCOPE = {
     "cores": "f56740109d193a118400dd8948ec2e19aefed94f4298908cdfb3b761086e487b",
     "items_stage1": "633267c9e4f999f5889a9748795adb8d55c9498425f26b0e33e24565503c14e9",
@@ -44,6 +91,20 @@ def compile_menus(data):
     def record(kind, key, name, action, rank="", detail=""):
         rows.append(dict(kind=kind, id=key, name=name, action=action, rank=rank, detail=detail))
 
+    def identifiers(group):
+        table = data[group]
+        codes = {entry["key"]: key for key, entry in table.items()}
+        require(len(codes) == len(table), "Ambiguous keys in " + group)
+        return codes
+
+    core_ids, item_ids, stone_ids = map(identifiers, ("cores", "items_stage1", "stones"))
+    require(all(core_ids.get(c.name) == c for c in Core), "Review core identities")
+    require(all(stone_ids.get(k) == v for k, v in STAND.items()), "Review Stone identities")
+    require(len(TARGETS) == stage1.CORE_SLOTS, "Unexpected target capacity")
+    require(set(SPARES) <= core_ids.keys(), "Unknown temporary core")
+    spares = [core_ids[k] for k in SPARES]
+    require(len(set(spares)) == len(spares) and set(spares).isdisjoint(TARGETS + RESERVES),
+            "Ambiguous temporary core")
     cores, inventory, stones, hosts = {}, {}, {}, {}
     require(len(set(TARGETS + RESERVES)) == len(TARGETS + RESERVES), "Duplicate core priority")
     require(set(TARGETS + RESERVES) <= data["cores"].keys(), "Unknown Nudge core")
@@ -55,7 +116,7 @@ def compile_menus(data):
             kind, rank = "reserve", RESERVES.index(k) + 1
         elif core.get("machine") == "blast":
             kind = "other machine"
-        elif k == "10":
+        elif k == Core.MercContract:
             kind = "starting contract"
         else:
             kind = "skip"
@@ -63,9 +124,11 @@ def compile_menus(data):
         cores[k] = kind
         record("core", k, core["name_en"], kind, rank, core.get("machine", "both"))
 
-    require(set(ITEMS) | KEEP | {"44"} <= data["items_stage1"].keys(), "Unknown gear")
+    conditional = set(ITEMS) | {"NecklaceOfUnity"}
+    require(conditional | KEEP <= item_ids.keys(), "Unknown gear")
     for k, item in sorted(data["items_stage1"].items()):
-        action = ("reserve slot" if k in KEEP else "conditional" if k in ITEMS or k == "44" else "skip")
+        name = item["key"]
+        action = "reserve slot" if name in KEEP else "conditional" if name in conditional else "skip"
         inventory[k] = dict(max=item["maxLevel"], action=action)
         require(len(item["prices"]) == item["maxLevel"], "Price levels changed for " + k)
         record("item", k, item["name_en"], action, detail=" / ".join(map(str, item["prices"])))
@@ -89,8 +152,13 @@ def compile_menus(data):
         record("host", k, host["en"]["name"], "late cost", detail=f"HP {hp}% / ATK {atk}%")
     weights = {k: round(10000 * n) for k, n in data["weights"].items()}
     require(set(weights) == set("WASMDH") and sum(weights.values()) == 10000, "Unknown symbol weights")
-    config = dict(targets=TARGETS, other=RESERVES, items=ITEMS, seek=True, redraw=12)
-    return dict(cores=cores, offers=config, items=inventory, stones=stones, hosts=hosts, weights=weights), rows
+    config = dict(targets=TARGETS, other=RESERVES, items=[item_ids[k] for k in ITEMS], seek=True, redraw=12)
+    return dict(cores=cores, offers=config, items=inventory, stones=stones, hosts=hosts, weights=weights,
+                coreIds=core_ids, manual=MANUAL, spares=spares,
+                stand={key: rank for rank, key in enumerate(STAND_ORDER, 1)},
+                coreSlots=stage1.CORE_SLOTS, itemSlots=stage1.ITEM_SLOTS,
+                contractCost=stage1.CONTRACT_COST, x2Surcharge=stage1.X2_SURCHARGE,
+                hammer=dict(length=stage1.STRIP_LENGTH, first=stage1.FIRST_STABLE_STOP)), rows
 
 
 def artifacts(data=None):

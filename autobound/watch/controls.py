@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 
 from autobound.core.records import require
+from autobound.policy.stage1 import CORE_SLOTS
 
 SCREENS = {
     "menu": "menu_title",
@@ -64,7 +65,8 @@ def target(name, info, actual):
     if name in TARGET:
         return TARGET[name]
     if name in ("hire_open", "inventory_open", "arm"):
-        require(re.fullmatch(r"core[1-8]", actual), "Invalid equipped core ID")
+        slot = re.fullmatch(r"core([1-9][0-9]*)", actual)
+        require(slot and int(slot[1]) <= CORE_SLOTS, "Invalid equipped core ID")
         return actual
     if name in ("menu_favorite_open", "menu_favorite_on"):
         return f"fav{info['slot']}"

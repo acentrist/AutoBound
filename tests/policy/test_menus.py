@@ -28,6 +28,22 @@ class MenuCatalog(unittest.TestCase):
         self.assertEqual(config["stones"]["22"]["rank"], 3)
         self.assertEqual(config["weights"], dict(W=2000, A=2000, S=2000, M=1500, H=1500, D=1000))
 
+    def test_named_priorities_match_reviewed_ids(self):
+        config, _ = menus.compile_menus(menus.sources())
+        self.assertEqual(config["offers"]["targets"], "26 15 07 04 12 22 19 27".split())
+        self.assertEqual(config["offers"]["other"], "39 23 20 30 31 18 13 11 16 08 36".split())
+        self.assertEqual(config["offers"]["items"], "51 02 03 06 07 01 11 16 25 31 32 33 34 35 36 38".split())
+        self.assertEqual(config["spares"], "29 14 38 28 05 33 40 34 35 24 17 06 03 01 09 21 02 25 37 32".split())
+        self.assertEqual(config["manual"], ["12", "04", "07", "26"])
+
+    def test_changed_or_ambiguous_catalog_identities_stop_compilation(self):
+        for group, code, key in (("cores", "26", "UnknownHammer"), ("stones", "17", "UnknownStone"),
+                                 ("items_stage1", "51", "SturdyShield")):
+            data = menus.sources()
+            data[group][code]["key"] = key
+            with self.subTest(group=group), self.assertRaises(ValueError):
+                menus.compile_menus(data)
+
     def test_rejects_missing_mass(self):
         data = menus.sources()
         del data["stones"]["10"]["special"]

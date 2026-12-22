@@ -39,6 +39,18 @@ class Receipts(unittest.TestCase):
         self.assertGreaterEqual(display["updated_seconds_ago"], 0)
         self.assertEqual(path.read_bytes(), data)
 
+    def test_deployment_edges_and_recovery_inset(self):
+        for x, y in ((234, 174), (394, 244)):
+            point = dict(x=x, y=y, id=3, role="support")
+            confirm("place", dict(point, nominal=point), dict(point, x=x+15))
+            with self.assertRaisesRegex(ValueError, "Placement mismatch"):
+                confirm("place", dict(point, nominal=point), dict(point, x=x+16))
+            with self.assertRaisesRegex(ValueError, "Unsafe receiver"):
+                confirm("place", dict(point, role="separate"), point)
+        for x, y in ((238, 178), (390, 240)):
+            point = dict(x=x, y=y, id=3, role="separate")
+            confirm("place", point, point)
+
     def test_special_wave_labels(self):
         self.assertEqual([lineup.encounter(w) for w in (1, 5, 10, 15, 40, 50, 100, 110, 150, 1000)],
                          ["ordinary", "judgement", "boss", "judgement", "boss", "boss",

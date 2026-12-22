@@ -1,10 +1,12 @@
 """Keep input targets distinct even at a repeated front-line position."""
+from dataclasses import asdict
 from itertools import combinations, permutations
 import os
 from pathlib import Path
 import unittest
 
-from autobound.core.luajit import LIBRARY, LuaState
+from autobound.core.luajit import LIBRARY, LuaState, lua_value
+from autobound.policy.stage1 import FIELD
 from autobound.workspace import source_file
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
@@ -14,7 +16,7 @@ DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 class Spacing(unittest.TestCase):
     def setUp(self):
         self.vm = self.enterContext(LuaState(DLL))
-        self.vm.execute("Expedition={pilot={}}")
+        self.vm.execute("Expedition={pilot={},deployment=" + lua_value(asdict(FIELD)) + "}")
         self.vm.execute(source_file("Formation/10_spacing.lua").read_text(encoding="utf8"))
         self.vm.execute("""
         function arrange(xs)

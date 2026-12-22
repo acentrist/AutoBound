@@ -1,5 +1,6 @@
 -- Convert displayed inventory and roster records into policy inputs without modifying them.
 do
+local Core=Expedition.menus.coreIds
 local B,T,V=Expedition.book,Expedition.transfer,Expedition.vanguard
 local nextId=0
 local identities=setmetatable({},{__mode="k"})
@@ -102,8 +103,8 @@ function W.view()
    v.limit=W.limit;v.used=0
    for _,u in ipairs(v.units)do v.used=v.used+T.cost(u)end
    v.gold=coins;v.price=W.price();v.grid=assert(W.grid(),"Grid is in motion")
-   v.harvest=true;v.guard=true;v.bastion=true;v.knight=true;v.spore=W.equipped("45")
-   v.seal=W.equipped("15");v.double=W.equipped("07");v.hammer=W.equipped("26")
+   v.harvest=true;v.guard=true;v.bastion=true;v.knight=true;v.spore=W.equipped(Core.SporeShroom)
+   v.seal=W.equipped(Core.BloodlineSeal);v.double=W.equipped(Core.X2);v.hammer=W.equipped(Core.HammerOfFate)
    local model=T.copy(v);model.context=c
    return v,Expedition.pilot.roster(model),raw
 end
@@ -125,11 +126,13 @@ function W.startProfile()
           "Expected an empty field at W1")
    -- _nudgeEnabled is false until a settled board offers a shift.
    assert(W.nudgeChosen and not ui._blastEnabled,"Nudge machine required")
-   assert(b.baseHP==7 and coins==550 and jungsu==2 and coreFreeRerollsRemaining==2,
+   local profile=W.profile
+   assert(b.baseHP==profile.hp and coins==profile.gold and jungsu==profile.essence
+          and coreFreeRerollsRemaining==profile.freeRedraws,
           "This strategy requires the reviewed starting profile")
-   W.b=b;W.limit=8;W.hp=b.baseHP;W.started=true;W.wave=1
+   W.b=b;W.limit=profile.paidSlots;W.hp=b.baseHP;W.started=true;W.wave=1
    -- All six observed final slots charged 300 against a 350 base cost.
-   W.lastDiscount=50
+   W.lastDiscount=profile.lastDiscount
    W.waitSince=W.time()
    W.record("start",{wave=0,stage=1,empty=true,endless=true,hp=W.hp,machine="nudge",slots=W.limit,
                      favorites=ui._pickupCores,stone=(ui._boughtStone or {}).key,balance=W.paidBalance})

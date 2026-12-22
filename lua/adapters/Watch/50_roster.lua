@@ -114,6 +114,8 @@ function W.train(t,deploy)
    assert(v.used<=v.limit,"No legal intake at slot capacity")
    return false
 end
+local area=Expedition.deployment
+local skipDistance=3
 function W.formation(v,team)
    local counts,roles={},{}
    for i,row in ipairs(v.units)do
@@ -121,7 +123,8 @@ function W.formation(v,team)
       local group=(role=="follower"or role=="support")and role or "other"
       counts[group]=(counts[group]or 0)+1
       local x,y=V.position(team,row,counts[group])
-      roles[i]={id=row.id,role=role,x=math.max(234,math.min(x,394)),y=math.max(174,math.min(y,244))}
+      roles[i]={id=row.id,role=role,x=math.max(area.left,math.min(x,area.right)),
+                y=math.max(area.top,math.min(y,area.bottom))}
    end
    return F.spread(roles),roles
 end
@@ -132,13 +135,13 @@ function W.place(t)
    for i,row in ipairs(planned)do
       local x,y=row.x,row.y
       local u=assert(raw[row.id])
-      if not t.placed[row.id]and ((u.x-x)^2+(u.y-y)^2)>9 then
+      if not t.placed[row.id]and ((u.x-x)^2+(u.y-y)^2)>skipDistance^2 then
          W.present("placement")
          local ox,oy=u.x,u.y
          local info={id=row.id,role=row.role,x=x,y=y,nominal=nominal[i]}
          W.issue("place","roster",info,function()
             if u.x==ox and u.y==oy then return end
-            assert(contains(u)and not W.b.imprintModal and (u.x-x)^2+(u.y-y)^2<=225,"Placement missed")
+            assert(contains(u)and not W.b.imprintModal and (u.x-x)^2+(u.y-y)^2<=area.radius^2,"Placement missed")
             t.placed[row.id]=true
             return {id=row.id,x=u.x,y=u.y}
          end,function()return contains(u)and not W.b.absorbMode end)

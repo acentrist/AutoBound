@@ -2,22 +2,22 @@
 from __future__ import annotations
 
 import re
+from dataclasses import asdict
 from pathlib import Path
 
-from autobound.catalog.build import GAME_FILES, match_build
+from autobound.catalog.build import GAME_FILES, STEAM_ID, match_build
 from autobound.core.luajit import LuaState, lua_value
 from autobound.core.records import digest, require, write
 from autobound.policy.finite_choices import check_orders
 from autobound.policy.menus import MENU_FILES, check_menus
 from autobound.policy.program import BASE_POLICY, LONG_POLICY, PRIORITIES, VANGUARD
 from autobound.policy.roster_index import load_field_guide
+from autobound.policy.stage1 import FIELD
 from autobound.watch.checkpoints import slot_literal
 from autobound.watch.controls import ROUTES
+from autobound.watch.profile import BUILD, CONTROLS_VERSION, MOD, adapter_profile
 from autobound.workspace import source_file
 
-STEAM_ID = 4459590
-BUILD = "27477013"
-MOD = "AutoBound"
 TOML = "Watch/lovely.toml"
 PILOT = (*BASE_POLICY, "Pivot/10_route.lua", *VANGUARD, PRIORITIES, *LONG_POLICY, *MENU_FILES,
          "Menus/18_opening.lua", "Formation/10_spacing.lua", "Intake/05_bloodline.lua")
@@ -60,11 +60,12 @@ def compose(waves=0, trace=False, inspect=False, *, pointer=True, continuation=N
     menus = check_menus()
     require(str(book["build"]) == BUILD, "Wrong roster build")
     options = dict(waves=waves, inspect=inspect, trace=trace or inspect, build=BUILD,
-                   pointer=pointer and not inspect, controls=2, absorption="individual")
+                   pointer=pointer and not inspect, controls=CONTROLS_VERSION, absorption="individual")
     if continuation is not None:
         require(not inspect, "Cannot inspect and resume together")
         options["resume"] = continuation["ref"]
-    text = ["local Expedition={}", "local Watch=" + lua_value(options),
+    text = ["local Expedition={}", "Expedition.deployment=" + lua_value(asdict(FIELD)),
+            "local Watch=" + lua_value(options), "Watch.profile=" + lua_value(adapter_profile()),
             "Watch.routes=" + lua_value(ROUTES),
             "Watch.labels=" + lua_value(labels(menus, awakenings, imprints))]
     if continuation is not None:

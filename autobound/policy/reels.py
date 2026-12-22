@@ -12,18 +12,17 @@ from autobound.mechanics.rules import evaluate
 from autobound.policy import nudge
 from autobound.policy.menus import MENU_FILES, check_menus
 from autobound.policy.policy_replay import LIBRARY, Lua, observations
+from autobound.policy.stage1 import FIRST_STABLE_STOP, STRIP_LENGTH
 from autobound.workspace import source_file
 
-EARLIEST = 6
-SIZE = 64
 DIRECT = dict(D=3, A=2, W=2, S=1, M=1, H=1)
 
 
 def render(strips, stops):
     """Read the three circular windows in screen order, without a random generator."""
-    require(len(strips) == len(stops) == 3 and all(len(s) == SIZE for s in strips), "Unexpected strip shape")
-    require(all(type(i) is int and 1 <= i <= SIZE for i in stops), "Unexpected reel stop")
-    return "".join(s[(i - 1 + row) % SIZE] for row in range(3) for s, i in zip(strips, stops))
+    require(len(strips) == len(stops) == 3 and all(len(s) == STRIP_LENGTH for s in strips), "Unexpected strip shape")
+    require(all(type(i) is int and 1 <= i <= STRIP_LENGTH for i in stops), "Unexpected reel stop")
+    return "".join(s[(i - 1 + row) % STRIP_LENGTH] for row in range(3) for s, i in zip(strips, stops))
 
 
 def rank(view, stops):
@@ -49,8 +48,8 @@ def rank(view, stops):
 def enumerate_stops(view):
     """Full product, used as an independent reference on bounded windows in the tests."""
     fixed = view.get("fixed", [None] * 3)
-    latest = view.get("latest", [SIZE] * 3)
-    domains = [[x] if x else range(EARLIEST, top + 1) for x, top in zip(fixed, latest)]
+    latest = view.get("latest", [STRIP_LENGTH] * 3)
+    domains = [[x] if x else range(FIRST_STABLE_STOP, top + 1) for x, top in zip(fixed, latest)]
     choices = (rank(view, stops) for stops in itertools.product(*domains))
     return max(choices, key=lambda plan: plan["rank"])
 
@@ -88,12 +87,12 @@ def audit(rows, lua):
         require(render(h["strips"], old) == h["intent"], "Invalid historical intent")
         require([z["stop"] for z in h["actual"]] == old, "Actual stops differ from the requests")
         for col, index in enumerate(old):
-            region = "late" if index < EARLIEST else "stable"
+            region = "late" if index < FIRST_STABLE_STOP else "stable"
             c[region + "_columns"] += 1
             c[region + "_changes"] += int(actual[col::3] != h["intent"][col::3])
         view = dict(target=x["target"], strips=h["strips"], actions=nudge.moves() if x["down"] else [])
         proposed = decide(lua, view)
-        require(min(proposed["stops"]) >= EARLIEST, "Proposed a late stop")
+        require(min(proposed["stops"]) >= FIRST_STABLE_STOP, "Proposed a late stop")
         c["spins"] += 1
         c["different_reveal"] += int(h["intent"] != actual)
         c["different_plan"] += int(old != proposed["stops"])
@@ -106,7 +105,7 @@ def audit(rows, lua):
             c[key + "_target"] += int(p["direct"] == 4)
             c[key + "_assist_basis_points"] += p["assist"]
             c[key + "_lines"] += p["lines"]
-            c[key + "_last_shift"] += SIZE - min(p["stops"])
+            c[key + "_last_shift"] += STRIP_LENGTH - min(p["stops"])
     require(c["spins"] > 0, "No Hammer records")
     return dict(scope="Same initial strips. Downward Nudge on compatible machines only, with nominal fills. "
                       "No preview, Candle, reverse, charge, refreshed symbols, timing or survival forecast.",
