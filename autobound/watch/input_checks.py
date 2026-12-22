@@ -264,9 +264,21 @@ def confirm(name, info, receipt):
         col, direction = choice["col"], choice["direction"]
         require(choice["kind"] == "nudge" and grid(after) and grid(layout) and col in (1, 2, 3)
                 and direction in (1, -1), "Missing Nudge reveal")
+        if "index" in info:
+            require(all(number(info[k]) and info[k] == receipt[k] for k in ("index", "total", "paid")),
+                    "Nudge spin changed")
+        if "torch" in receipt:
+            torch = receipt["torch"]
+            mask, shift = torch["mask"], torch["shift"]
+            require(info["view"].get("torch") is True and grid(shift) and type(mask) is str
+                    and len(mask) == 9 and set(mask) <= {"0", "1"} and mask.count("1") >= 3,
+                    "Unexpected Torch reroll")
+            require(all(after[i] == shift[i] for i in range(9) if mask[i] == "1"), "Protected Torch cell changed")
+            after = shift
         start = col-1 if direction == 1 else col+5
         step = 3*direction
-        require(all(layout[start+i*step] == after[start+(i+1)*step] for i in range(2)), "Unsettled Nudge")
+        require(all(layout[start+i*step] == after[start+(i+1)*step] for i in range(2))
+                and all(layout[i] == after[i] for i in range(9) if i % 3 != col-1), "Unsettled Nudge")
     elif name == "battle":
         require(receipt["wave"] == info["wave"] and len(set(receipt["ids"])) == len(receipt["ids"])
                 and 0 < len(receipt["ids"]) <= info["units"] and 0 <= receipt["fighters"] <= len(receipt["ids"]),

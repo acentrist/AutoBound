@@ -49,6 +49,7 @@ function W.blocked()
       if p and p.name=="nudge"and W.nudgeState then
          report.nudgeBefore=p.nudgeBefore
          report.nudgeAfter=p.nudgeAfter
+         report.nudgeTorch=p.torch
          report.nudgeTimeout=W.nudgeState()
       end
       report.selector=ui._manualCoreTargetingKey

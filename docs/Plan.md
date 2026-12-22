@@ -22,6 +22,7 @@ The first long test target is W151. It covers two Gatekeepers, the W150 host dec
 * Another start stopped at W6 after the spin charge and a checked board with inconsistent counters. Wait for the counter changes and log intermediate states. Reject duplicate charges or excess increments.
 * A fresh start won W1–26 at 7 HP and stopped in W27 when an awakening appeared during placement. An archer had reached level 67 in one transfer. Check for another available awakening before issuing a field action. A fixture covers the gap between hands and a missing second offer.
 * A separate visible start won W1–13 at 7 HP. A 12-unit field at W14 did not yield the intended receiver after the lift. Vary the held donor's contact point, check the native picker on each draw and record failed contact separately from a different target. These conditions were indistinguishable in the original log.
+* The next start won W1–36 with HP7. At W20, offsetting a held archer by (+8, −8) in a 20-unit roster delivered Volley to the intended recipient. At W36 the full inventory exchanged Golden Crest for Wildcard. At W37 the game acknowledged Nudge on spin four but the final board had changed outside the selected reel. The anti-diagonal matches a possible Witch's Torch reroll. The earlier journal has no intermediate grid or mask. Require both for future rerolls and reconcile the payment counters.
 * Compare real time spent in preparation and combat at the same milestone. Keep manual speed changes and unobserved victory packets visible in the report.
 
 ## Work in order

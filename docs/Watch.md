@@ -48,6 +48,8 @@ The [driver](../lua/adapters/Watch) runs after a normal game draw. It reads the 
 
 Each operation requires a receipt before the next one. If a single absorption grants several awakenings, the driver waits for each available hand, even when the field briefly reappears between them. An unexpected screen, changed hand or unverified payment stops play. The driver does not repeat a purchase on timeout. Stopping while holding a unit returns it to its original position and clears the hold.
 
+A Nudge can trigger Witch's Torch. The driver observes the shifted board and the protected cells before the reroll, then checks the final board. The selected reel must shift in the requested direction, the other reels must initially stay in place and all protected cells must survive the reroll. The wave spin index, total spins and paid spins must stay unchanged. A second Nudge is never sent to recover a lost receipt.
+
 The strategy uses internal observations, including the circular reel strips, with the [current decision rules](Menus.md). It does not depend on OCR. It excludes the callback-based practice and simulation modules. The dedicated process reads the existing profile at startup, isolates subsequent filesystem activity and suppresses persistent saves, checkpoints, achievements and score reporting. This is an unranked test session. There is no continuation save.
 
 ## Formation and absorption

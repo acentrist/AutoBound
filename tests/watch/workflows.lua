@@ -33,7 +33,7 @@ Controller.bridge.targets=function()
 end
 Controller.clickAt=function(x,y)delivered=x end
 Controller.runAction=function(name)
-   delivered=assert(({shop=295,stone=330,nudge1=380,absorb=430,spin=controls.spin})[name],"Unknown action")
+   delivered=assert(({shop=295,stone=330,nudge1=380,nudge2=390,absorb=430,spin=controls.spin})[name],"Unknown action")
 end
 handleManualCoreInventoryRightClick=function(x,y,button)assert(button==2);delivered=x;return true end
 lastLayout={grid={x=560,y=20,w=60,h=60}}
@@ -240,6 +240,31 @@ function tryNudge(unresponsive)
       slot.result.checked=true
    end)
    assert(not W.assist(t))
+end
+-- The observed W37 start and final boards. The middle board is one legal
+-- shift that pays the descending left diagonal before a Torch reroll.
+function torchNudge(change)
+   local t={assist=true,plan={target="D"}}
+   spinsLeft=2;coins=36;spinCount=138;spinsInWave=4;paidSpinsInWave=3
+   if change~="missing"then equip(1,"27")end
+   ui._nudgeEnabled=true
+   slot.grid={{"M","W","W"},{"D","D","S"},{"W","D","A"}}
+   assert(W.assist(t))
+   for i=1,26 do step();if W.pending.up then break end end
+   assert(delivered==390 and W.pending.up)
+   ui._nudgeUsedWaveId=1;ui._nudgeUsedSpinWaveId=1;ui._nudgeUsedSpinIndex=4
+   step()
+   assert(W.pending and not W.pending.torch)
+   if change=="counter"then spinCount=139 end
+   slot.grid={{"M","H","W"},{"D","W","S"},{"W","D","A"}}
+   slot._witchTorchPending={protectedCells={["1:3"]=true,["2:2"]=true,["3:1"]=true}}
+   step()
+   assert(W.pending and W.pending.torch.mask=="001010100")
+   slot._witchTorchPending=nil
+   slot.grid={{"A","H","W"},{"H","W","W"},{"W","H","S"}}
+   if change=="protected"then slot.grid[3][1]="D"end
+   step()
+   assert(not W.pending and not W.assist(t))
 end
 function checkDiscount()
    spinCost=200;coins=150

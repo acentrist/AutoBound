@@ -311,7 +311,7 @@ function W.finishSpin(t)
 end
 -- Keep the immediate admission separate from the eventual reel reveal.
 function W.nudgeState()
-   return {frame=W.frame,grid=W.grid(),wave=W.wave,index=spinsInWave,total=spinCount,
+   return {frame=W.frame,grid=W.grid(),wave=W.wave,index=spinsInWave,total=spinCount,paid=paidSpinsInWave,
       used=ui._nudgeUsedWaveId,usedSpin=ui._nudgeUsedSpinIndex,usedWave=ui._nudgeUsedSpinWaveId,
       enabled=not not ui._nudgeEnabled,active=type(slot.isNudging)=="function"and slot:isNudging()or false,
       spinning=not not W.spinning(),checked=slot.result and slot.result.checked,
@@ -319,6 +319,47 @@ function W.nudgeState()
       locked=not not uiLocked,popup=not not ui._coinPopupsActive,arrivals=#W.b.rosterSymbols,
       preSpin=not not (slot._preSpinSeq and slot._preSpinSeq.active),
       gold=coins,essence=jungsu,roster=#W.b.rosterUnits}
+end
+-- A winning shift can queue Witch's Torch before the controller is free.
+-- Observe the actual board before unprotected cells roll again.
+local function shifted(start,code,a)
+   if not code then return false end
+   for i=1,9 do
+      local j=i
+      if (i-1)%3+1==a.col then j=i+3*a.direction end
+      if j>0 and j<=9 and start:sub(i,i)~=code:sub(j,j)then return false end
+   end
+   return true
+end
+local function nudgeResult(view,a)
+   local p=W.pending
+   if not p.nudgeAfter then p.nudgeAfter=W.nudgeState()end
+   if ui._nudgeUsedWaveId~=W.wave then return end
+   local before=p.nudgeBefore
+   assert(spinsInWave==before.index and spinCount==before.total and paidSpinsInWave==before.paid
+          and (not ui._nudgeUsedSpinIndex or ui._nudgeUsedSpinIndex==before.index)
+          and (not ui._nudgeUsedSpinWaveId or ui._nudgeUsedSpinWaveId==W.wave),"Nudge spin changed")
+   local code=W.grid()
+   local pending=slot._witchTorchPending
+   if pending and not p.torch and shifted(view.grid,code,a)then
+      assert(view.torch and pending.protectedCells,"Unexpected Torch reroll")
+      local mask={}
+      for i=1,9 do
+         local key=math.ceil(i/3)..":"..((i-1)%3+1)
+         mask[i]=pending.protectedCells[key]and "1"or "0"
+      end
+      p.torch={shift=code,mask=table.concat(mask)}
+      assert(#p.torch.mask:gsub("0","")>=3,"Missing Torch protection")
+   end
+   if W.spinning()or type(slot.isNudging)=="function"and slot:isNudging()or not code then return end
+   if p.torch then
+      for i=1,9 do
+         if p.torch.mask:sub(i,i)=="1"then
+            assert(p.torch.shift:sub(i,i)==code:sub(i,i),"Protected Torch cell changed")
+         end
+      end
+   elseif not shifted(view.grid,code,a)then return end
+   return {grid=code,wave=W.wave,torch=p.torch,index=spinsInWave,total=spinCount,paid=paidSpinsInWave}
 end
 function W.assist(t)
    if not t.assist then return false end
@@ -339,7 +380,7 @@ function W.assist(t)
       add("nudge",1)
       if W.equipped("36")then add("reverse_nudge",-1)end
    end
-   local view={grid=grid,last=not W.canSpin(),target=t.plan.target,actions=legal}
+   local view={grid=grid,last=not W.canSpin(),target=t.plan.target,actions=legal,torch=W.equipped("27")}
    if W.equipped("39")then view.candle=ui._jesterCandleCol end
    local preview=ui._nudgePreview
    if preview and W.equipped("33")then
@@ -363,20 +404,11 @@ function W.assist(t)
       W.pending.nudgeBefore=W.nudgeState()
       return true
    end
-   W.issue("nudge",points[a.direction*a.col],{view=view,choice=a},function()
-      if not W.pending.nudgeAfter then W.pending.nudgeAfter=W.nudgeState()end
-      if ui._nudgeUsedWaveId~=W.wave or W.spinning()or
-         type(slot.isNudging)=="function"and slot:isNudging()then return end
-      local after=W.grid()
-      if not after then return end
-      local first=a.direction==1 and a.col or a.col+6
-      local step=3*a.direction
-      for j=0,1 do
-         local i=first+step*j
-         if after:sub(i+step,i+step)~=grid:sub(i,i)then return end
-      end
-      return {grid=after,wave=W.wave}
-   end,function()return grid==W.grid() and ui._nudgeUsedWaveId~=W.wave end,40,ready)
+   local info={view=view,choice=a,index=spinsInWave,total=spinCount,paid=paidSpinsInWave}
+   W.issue("nudge",points[a.direction*a.col],info,function()return nudgeResult(view,a)end,function()
+      return grid==W.grid()and ui._nudgeUsedWaveId~=W.wave and spinsInWave==info.index
+         and spinCount==info.total and paidSpinsInWave==info.paid
+   end,40,ready)
    return true
 end
 end

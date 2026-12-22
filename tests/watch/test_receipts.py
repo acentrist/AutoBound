@@ -33,6 +33,22 @@ class Receipts(unittest.TestCase):
         v["choice"]["direction"] = -1
         confirm("nudge", v, dict(grid="WDSMAHJHW"))
 
+    def test_nudge_and_torch_need_two_observations_and_unchanged_spin_counters(self):
+        info = dict(view=dict(grid="MWWDDSWDA", torch=True), index=4, total=138, paid=3,
+                    choice=dict(kind="nudge", col=2, direction=1))
+        result = dict(grid="AHWHWWWHS", torch=dict(shift="MHWDWSWDA", mask="001010100"),
+                      index=4, total=138, paid=3)
+        confirm("nudge", info, result)
+        for field in ("index", "paid", "total"):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Nudge spin"):
+                confirm("nudge", info, {**result, field: 0})
+        for variant in (dict(grid="AHWHWWHHS"), dict(torch=dict(shift="HHWDWSWDA", mask="001010100")),
+                        dict(torch=dict(shift="MHWDWSWDA", mask="000000000"))):
+            with self.subTest(variant=variant), self.assertRaises(ValueError):
+                confirm("nudge", info, {**result, **variant})
+        with self.assertRaisesRegex(ValueError, "Unsettled Nudge"):
+            confirm("nudge", info, {k: v for k, v in result.items() if k != "torch"})
+
     def test_formation_on_expiry_and_free_unit(self):
         units = [dict(id=7, boss=True, tier="boss", follower=True, leaves=80),
                  dict(id=9, owner="W09", traits=[dict(id="32")], level=250, imprints=[]),

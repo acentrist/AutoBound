@@ -67,6 +67,13 @@ class Workflows(unittest.TestCase):
     def test_nudge(self):
         self.assertEqual(self.play("tryNudge")["transactions"], {"nudge": 1})
 
+    def test_one_nudge_then_a_torch_reroll(self):
+        self.assertEqual(self.play("torchNudge")["transactions"], {"nudge": 1})
+        for fault, text in [("missing", "Unexpected Torch"), ("protected", "Protected Torch cell"),
+                            ("counter", "Nudge spin changed")]:
+            with self.subTest(fault=fault):
+                self.assertEqual(self.play("torchNudge", fault, text)["actions"], 0)
+
     def test_checked_spin_waits_for_counters_without_spending_twice(self):
         report = self.play("deferredSpin")
         self.assertEqual(report["transactions"], {"spin": 1})
