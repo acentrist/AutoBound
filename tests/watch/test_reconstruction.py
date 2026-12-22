@@ -66,13 +66,7 @@ class Reconstruction(unittest.TestCase):
                     out = v.read_json("compareIntake", payload)
                     counts[out["kind"]] += 1
                     counts["intake"] += 1
-                    if group := out.get("group"):
-                        counts["groups"] += 1
-                        counts["changed_reserve"] += int(group["changed"])
-                        counts["sixth_archer"] += int(group["reserved"])
-                        counts["mixed"] += int(group["mixed"])
-                        counts["lunch"] += int(group["lunch"])
-                        counts["projected"] += group["count"]
+                    counts[out.get("selection", "reserve")] += 1
                     if out["changed"]:
                         swaps.append((data["wave"], out["old"], out["removed"]))
                 else:
@@ -91,12 +85,9 @@ class Reconstruction(unittest.TestCase):
         self.assertEqual(counts["plan"], 151)
         self.assertEqual(counts["battle"], 151)
         self.assertEqual(counts["intake"], 2433)
-        # Candidate starts overlap. These counts measure equivalence checks,
-        # not the number of holds that can run in a single session.
-        self.assertEqual((counts["groups"], counts["projected"]), (1313, 12878))
-        self.assertEqual((counts["mixed"], counts["lunch"]), (994, 608))
-        self.assertEqual(counts["sixth_archer"], 88)
-        self.assertEqual(counts["changed_reserve"] - counts["sixth_archer"], 422)
+        # Cover all intakes, including late upgrades and both allocation changes.
+        expected = dict(same=1562, reserveD=205, recruits=586, defer=0, reserve=80)
+        self.assertEqual({key: counts[key] for key in expected}, expected)
         self.assertEqual(counts["retired"], 0)
         self.assertEqual(counts["replace"], 14)
         self.assertEqual(swaps, [(29, "brace", "self_destruct"), (32, "chain", "pierce")])

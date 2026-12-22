@@ -48,7 +48,7 @@ class PlayerPackage(unittest.TestCase):
         self.assertNotIn(b"expedition", help_text)
         options = python("-m", "autobound", "watch", "--help")
         self.assertIn(b"--no-pointer", options)
-        self.assertIn(b"--no-bulk", options)
+        self.assertNotIn(b"--no-bulk", options)
         self.assertIn(b"--resume", options)
         index = json.loads(python("ab.py", "lua-sources"))
         self.assertTrue(all(Path(path).is_relative_to(self.player.resolve()) for path in index.values()))
@@ -56,13 +56,13 @@ class PlayerPackage(unittest.TestCase):
         fingerprints = json.loads(python("-c", """
 import hashlib, json
 from autobound.watch.assemble import compose
-print(json.dumps([hashlib.sha256(compose(w, pointer=p, bulk=b)[0].encode()).hexdigest()
-                  for w, p, b in [(0, True, True), (151, True, True), (3, False, True), (3, False, False)]]))
+print(json.dumps([hashlib.sha256(compose(w, pointer=p)[0].encode()).hexdigest()
+                  for w, p in [(0, True), (151, True), (3, True), (3, False)]]))
 """))
         self.assertEqual(self.manifest["program"], fingerprints[0])
         self.assertNotEqual(fingerprints[2], fingerprints[3])
-        for i, (waves, pointer, bulk) in enumerate([(0, True, True), (151, True, True), (3, False, True), (3, False, False)]):
-            program, _, _ = assemble.compose(waves, pointer=pointer, bulk=bulk)
+        for i, (waves, pointer) in enumerate([(0, True), (151, True), (3, True), (3, False)]):
+            program, _, _ = assemble.compose(waves, pointer=pointer)
             self.assertEqual(hashlib.sha256(program.encode()).hexdigest(), fingerprints[i])
 
     def test_missing_checkpoint_does_not_start_a_different_run(self):

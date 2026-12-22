@@ -48,20 +48,20 @@ if ($digest -cne $manifest.program -or $patchDigest -cne $manifest.patch -or
     !$manifest.files.ContainsKey('Watch/04_input.lua') -or
     !$manifest.files.ContainsKey('Watch/05_pointer.lua') -or !$manifest.options.pointer -or
     !$manifest.files.ContainsKey('Watch/07_continuation.lua') -or
-    !$manifest.files.ContainsKey('Watch/44_hold_evidence.lua') -or !$manifest.options.bulk -or
-    !$manifest.files.ContainsKey('Watch/46_controls.lua') -or
+    $manifest.options.absorption -cne 'individual' -or $manifest.options.ContainsKey('bulk') -or
+    ($manifest.files.Keys -match 'hold\.lua$|hold_evidence\.lua$') -or
     ($manifest.files.Keys -match '^(Practice|Lab|Clock|Sprint)/|^Expedition/24_hammer\.lua$') -or
     (Get-ChildItem -LiteralPath $watch -Filter '*.dll' -Recurse -File)) {
     throw 'Unexpected watch program or payload.'
 }
 [pscustomobject]@{Name='watch'; Build=$manifest.options.build; SHA256=$digest}
 
-$single = Join-Path $OutDir 'individual'
-& (Join-Path $PSScriptRoot 'Watch.ps1') -GameDir $GameDir -RunDir $single -Waves 3 -AssembleOnly -NoBulk -NoPointer
+$single = Join-Path $OutDir 'no-pointer'
+& (Join-Path $PSScriptRoot 'Watch.ps1') -GameDir $GameDir -RunDir $single -Waves 3 -AssembleOnly -NoPointer
 $options = Get-Content -LiteralPath (Join-Path $single 'manifest.json') -Raw | ConvertFrom-Json -AsHashtable
-if ($options.options.pointer -ne $false -or $options.options.bulk -ne $false -or
+if ($options.options.pointer -ne $false -or $options.options.absorption -ne 'individual' -or
     $options.program -eq $digest -or $options.options.waves -ne 3 -or
     $options.program -ne (Get-FileHash -LiteralPath (Join-Path $single 'mods/AutoBound/watch.lua')).Hash) {
-    throw 'Unexpected individual absorption mode.'
+    throw 'Unexpected pointer setting.'
 }
-[pscustomobject]@{Name='individual'; Build=$options.options.build; SHA256=$options.program}
+[pscustomobject]@{Name='no-pointer'; Build=$options.options.build; SHA256=$options.program}

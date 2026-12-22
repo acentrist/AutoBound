@@ -33,7 +33,7 @@ After a nonterminal battle returns to preparation, the game constructs a Stage 1
 .\AutoBound.cmd -Resume "D:\AutoBound\runs\watch-example" -Waves 5
 ```
 
-The visible route is Play, Endless, Stage 1, then the save control. A resume bypasses new-game rate-ups and the initial Stone stand. AutoBound checks the saved slot, roster order, unit levels, classes, marks, awakening choices, carried locks, paid equipment, equipped cores, board, map seed, HP, shield and currency before issuing a field command. Character IDs remain stable. Only locks placed by this session or carried from the selected checkpoint can be released. Each session gets its own report. `resumed_after` is the earlier boundary, `completed_here` and `observed_wins` cover the new segment, and `waves` is the last closed wave number.
+The visible route is Play, Endless, Stage 1, then the save control. A resume bypasses new-game rate-ups and the initial Stone stand. AutoBound checks the saved slot, roster order, unit levels, classes, marks, awakening choices, carried locks, paid equipment, equipped cores, board, map seed, HP, shield and currency before issuing a field command. Character IDs remain stable. Only locks recorded as owned by the selected checkpoint can be released. Each session gets its own report. `resumed_after` is the earlier boundary, `completed_here` and `observed_wins` cover the new segment, and `waves` is the last closed wave number.
 
 In an interrupted run, journal recording failed during the third spin of W41. A separate launch opened the last committed W40 slot with seven characters, eight cores and an unresolved door. It won W41–45 at 7 HP and wrote a W45 checkpoint. Replaying preparation can change the offers and combat sequence.
 
@@ -73,6 +73,8 @@ The [shop check](../lua/adapters/Watch/30_menus.lua) uses the settled battlefiel
 
 The ordinary field delay and initial guide movement are now 80 ms. A drag uses 60 ms for each subsequent step. The imprint control has 95 ms from its first visible frame. Every command still resolves the current control before activation. A slow draw advances at most 40 ms of an input wait. The driver leaves the game's own reveal, settlement and combat timers alone.
 
+Nudge uses the enabled on-screen column button. A previous shortcut passed the eligibility check at W78 without starting a shift. The driver still requires the game's used-wave marker and unchanged spin counters. A toolbar can slide in after a private save loads. An equipped core must be on screen and in its original slot at delivery.
+
 A Nudge can trigger Witch's Torch. The driver observes the shifted board and the protected cells before the reroll, then checks the final board. The selected reel must shift in the requested direction, the other reels must initially stay in place and all protected cells must survive the reroll. The wave spin index, total spins and paid spins must stay unchanged. A second Nudge is never sent to recover a lost receipt.
 
 The strategy uses internal observations, including the circular reel strips, with the [current decision rules](Menus.md). It does not depend on OCR. It excludes the callback-based practice and simulation modules. The dedicated process reads the existing profile at startup and isolates subsequent game filesystem activity. Profile writes, automatic saves, achievements and score reporting stay disabled. Watch stores private files in the launcher's run directory.
@@ -85,15 +87,11 @@ The roster driver identifies units by their live game objects. The game first ch
 
 A lifted unit leaves the controller's selectable list. If the last fighter is being placed, the list can be empty until the drop. AutoBound requires the original field, its ready control, the same single actor and an active drag to continue. The initial selection still requires a visible target.
 
-### When the hold button appears
+The driver selects exactly one donor on every transfer, even when the game offers a group action. A new launch never locks a unit. When an older checkpoint owns the lock on the chosen donor, the [lock adapter](../lua/adapters/Watch/45_protection.lua) opens its panel and confirms the badge, release and unchanged roster. A missing badge or an external lock stops the action.
 
-On a measured one-slot character, the button was absent at 0/1 marks with four donors. At 1/1 it appeared with three or two eligible donors and disappeared at one. The suffix on `imprint_absorbAll_3` was its position among the controls. A matching imprint can still gain a level during a hold. The game selects victims by grade and rank before the preview donor. A valuable character needs a lock.
+See [the paired timing study](Absorption.md) for the measured cost of both approaches. In a current session, the absorption section of the session report counts individual transfers and their duration. The timing report separates conversion, insertion, replacement and upgrade.
 
-The [planner](../lua/policy/Intake/10_hold.lua) follows ordinary decisions on a copy of the roster. It considers groups of four or more compatible conversions into a fully awakened five-mark Phantom or Seraph. It keeps the first Bloodline transfer, reserved donors, mark choices, growth thresholds and different recipients separate. It requires a quarter second of estimated savings after protection. A temporary lock also needs a release. Retained fighters can share the initial setup cost over three groups on long runs. See [paired timings and the session reports](Absorption.md).
-
-The [visible controls](../lua/adapters/Watch/46_controls.lua) show each protected unit panel and confirm its lock badge and object identity. The [eligibility check](../lua/adapters/Watch/44_hold_evidence.lua) compares the entire donor set, order, survivors, preview and lock states with the game's own lists. A missing or unsafe control can fall back to an individual transfer before delivery. Once the hold starts, the game advances its own timer. Watch checks every removed character, level, mark and currency change. An unexpected outcome stops the session without a retry.
-
-See `session.json` under `absorption`. The counters `groups` and `grouped` measure holds and individual donors respectively. The value `grouped_with_locks_s` includes protection and release. `individual_with_hold_control` explains single choices made when the button was present. Use `-NoBulk` to disable grouping. A carried lock may still be released if its owner is selected as a donor.
+### Placement spacing
 
 In the original simulation Seraph and a support archer can stand five virtual pixels apart. A follower can be ten pixels from Phantom. The input driver keeps the original assignments and [separates the targets](../lua/policy/Formation/10_spacing.lua) before a drag. Starting with the front line, it compares positions on a two-pixel grid within 15 pixels of the original target. It first seeks 18 pixels of clearance to previously assigned positions, then minimizes squared displacement plus squared shortfalls to the remaining targets. With no clear position it uses the largest available gap. Identical coordinates use role and roster ID to break ties.
 

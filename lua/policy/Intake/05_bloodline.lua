@@ -1,6 +1,6 @@
 -- The Pivot and Endurance overlays can redirect W to D after the older
 -- allocator has given its last slot to a sixth archer. Resolve that conflict
--- here so both the ordinary intake and every projected step see the same team.
+-- before choosing each donor for an individual transfer.
 do
 local F,V,P,T=Expedition.pilot,Expedition.vanguard,Expedition.policy,Expedition.transfer
 local function spare(t,room)

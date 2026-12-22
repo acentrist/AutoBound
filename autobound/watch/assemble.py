@@ -24,11 +24,11 @@ BUILD = "27477013"
 MOD = "AutoBound"
 TOML = "Watch/lovely.toml"
 PILOT = (POLICY[0], POLICY[1], "Pivot/10_route.lua", *VANGUARD, PRIORITIES, *LONG_POLICY, *MENU_FILES,
-         "Menus/18_opening.lua", "Formation/10_spacing.lua", "Intake/05_bloodline.lua", "Intake/10_hold.lua")
+         "Menus/18_opening.lua", "Formation/10_spacing.lua", "Intake/05_bloodline.lua")
 PLATFORM = ("Watch/00_journal.lua", "Watch/01_guard.lua", "Watch/02_events.lua", "Watch/03_layout.lua",
             "Watch/04_input.lua", "Watch/05_pointer.lua", "Watch/06_checkpoint.lua", "Watch/07_continuation.lua")
 CONTROLS = ("Watch/10_title.lua", "Watch/20_field.lua", "Watch/30_menus.lua", "Watch/40_spins.lua",
-            "Watch/44_hold_evidence.lua", "Watch/45_protection.lua", "Watch/46_controls.lua", "Watch/50_roster.lua",
+            "Watch/45_protection.lua", "Watch/50_roster.lua",
             "Watch/60_turn.lua", "Watch/90_loop.lua")
 DEFAULT_GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Slotbound")
 
@@ -54,15 +54,15 @@ def installed(game):
     return files
 
 
-def compose(waves=0, trace=False, inspect=False, *, pointer=True, bulk=True, continuation=None):
+def compose(waves=0, trace=False, inspect=False, *, pointer=True, continuation=None):
     require(type(waves) is int and 0 <= waves <= 9999, "Invalid wave horizon")
-    require(all(type(x) is bool for x in (trace, inspect, pointer, bulk)), "Invalid Watch settings")
+    require(all(type(x) is bool for x in (trace, inspect, pointer)), "Invalid Watch settings")
     check_orders()
     check_menus()
     book = load_book()
     require(str(book["build"]) == BUILD, "Wrong roster build")
     options = dict(waves=waves, inspect=inspect, trace=trace or inspect, build=BUILD,
-                   pointer=pointer and not inspect, bulk=bulk and not inspect)
+                   pointer=pointer and not inspect, controls=2, absorption="individual")
     if continuation is not None:
         require(not inspect, "Cannot inspect and resume together")
         options["resume"] = continuation["ref"]
@@ -83,12 +83,12 @@ def compose(waves=0, trace=False, inspect=False, *, pointer=True, bulk=True, con
     return "\n".join(text), options, parts
 
 
-def assemble(game, folder, waves=0, trace=False, inspect=False, *, pointer=True, bulk=True, continuation=None):
+def assemble(game, folder, waves=0, trace=False, inspect=False, *, pointer=True, continuation=None):
     """Validate all artifacts and compile the full chunk without running it."""
     game = Path(game).resolve(strict=True)
     files = installed(game)
     require(continuation is None or continuation["game"] == files, "Checkpoint uses different game files")
-    program, settings, pieces = compose(waves, trace, inspect, pointer=pointer, bulk=bulk, continuation=continuation)
+    program, settings, pieces = compose(waves, trace, inspect, pointer=pointer, continuation=continuation)
     with Lua(game / "lua51.dll") as vm:
         vm.execute("function checkWatch(s) assert(loadstring(s,'@watch.lua')) end")
         vm.call("checkWatch", program)

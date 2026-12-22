@@ -1,5 +1,4 @@
-"""Keep observed durations independent from estimates and from earlier saves."""
-import csv
+"""Keep observed durations separate by action, imprint outcome and launch."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -25,58 +24,38 @@ class Timings(unittest.TestCase):
             self.emit("state", absorbed={})
         self.emit("accepted", action=self.action, name=name, receipt=receipt)
 
-    def hold(self, receiver=7):
-        self.act("absorb_drag")
-        self.act("bulk_intake", {"locked": [2, 3]}, id=receiver, taken=10)
-
     def single(self, receiver=7, effect="convert", marks=5):
         self.act("absorb_drag")
         self.act("intake", {"effect": effect}, id=receiver, marks=[{}]*marks)
 
-    def test_locks_are_charged_once_and_release_returns_to_setup(self):
-        self.act("absorb_lock", id=2, locked=True)
-        self.hold()
-        self.hold()
-        self.act("absorb_lock", id=2, locked=False)
-        self.act("absorb_lock", id=3, locked=False)  # restored from a previous wave
-        self.act("absorb_lock", id=9, locked=False, skipped=True)
-        for _ in range(3):
+    def test_each_confirmed_pair_includes_its_drag_and_only_its_own_wait(self):
+        for _ in range(19):
             self.single()
-        a, b = self.timeline.rows()
-        self.assertEqual((a["press_to_last_s"], a["press_to_receipt_s"]), (10, 11))
-        self.assertEqual((a["hold_s"], a["total_s"], b["total_s"]), (15, 19, 15))
-        self.assertEqual((a["locks"], a["unlocks"], b["locks"], b["unlocks"]), (1, 1, 0, 0))
-        self.assertEqual((a["estimated_saved_s"], b["estimated_saved_s"]), (31, 35))
+        self.act("absorb_drag")
+        self.now += 3
+        self.act("intake", {"effect": "convert"})
+        self.single(effect="upgrade", marks=2)
+        self.act("absorb_drag")
+        self.emit("request", info={"effect": "insert"})
+        self.emit("delivery")
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            summary = dict(groups=2, grouped=20, lock_s=8, grouped_s=30)
+            summary = dict(individual=21, individual_s=108)
             self.timeline.export(root, dict(absorption=summary))
-            holds = load(root / "timing.json")["holds"]
-            self.assertEqual((holds["estimated_saved_s"], holds["unassigned_lock_s"]), (62, 4))
-            with (root / "holds_by_size.csv").open(encoding="utf8") as src:
-                (row,) = csv.DictReader(src)
-            self.assertEqual((row["groups"], row["comparable"], float(row["estimated_saved_s"])),
-                             ("2", "2", 66))
-            with (root / "holds.csv").open(encoding="utf8") as src:
-                self.assertEqual(len(list(csv.DictReader(src))), 2)
-            summary["grouped"] += 1
+            report = load(root / "timing.json")
+            self.assertEqual(report["transfers"], {
+                "convert": dict(count=20, total_s=103, median_s=5, p95_s=5),
+                "upgrade": dict(count=1, total_s=5, median_s=5, p95_s=5),
+            })
+            self.assertEqual(report["actions"]["absorb_drag"]["count"], 22)
+            summary["individual"] += 1
             with self.assertRaisesRegex(ValueError, "Inconsistent"):
                 self.timeline.export(root, dict(absorption=summary))
 
-    def test_missing_baseline_is_blank_and_partial_holds_do_not_count(self):
-        for _ in range(2):
-            self.single()
-        self.single(receiver=3)
-        self.single(effect="upgrade")
-        self.single(marks=3)
-        self.hold()
-        self.emit("request", info={})
-        self.emit("delivery")
-        self.emit("state", absorbed={})
-        (r,) = self.timeline.rows()
-        self.assertEqual(r["single_samples"], 2)
-        self.assertIsNone(r["estimated_saved_s"])
-        self.assertIsNone(self.timeline.report()["holds"]["estimated_saved_s"])
+    def test_older_bulk_actions_do_not_inflate_single_times(self):
+        self.act("absorb_drag")
+        self.act("bulk_intake", {"locked": [2, 3]}, id=7, taken=10)
+        self.assertEqual(self.timeline.report()["transfers"], {})
 
     def test_only_complete_empty_visits_count(self):
         self.emit("state", shopSkipped={})

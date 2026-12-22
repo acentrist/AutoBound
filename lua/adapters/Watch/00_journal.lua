@@ -117,21 +117,14 @@ function W.progress(p,r)
    elseif name=="awaken"then line="Awakening "..r.stage.." | "..label("awakening",r.choice)
    elseif name=="door"then line="Door "..info.depth.." | "..r.reward
    elseif name=="absorb_lock"then
-      line=(r.skipped and "No lock control for unit "or r.locked and "Protected unit "or "Released unit ")..r.id
+      line="Released saved donor #"..r.id
    elseif name=="intake"then
       local who=info.receiverName.." #"..r.id
       if info.effect=="convert"then
          local now=W.time()
-         if lastSingle and lastSingle.id==r.id and lastSingle.why==r.singleReason
-            and now-lastSingle.at<3 then return end
-         lastSingle={id=r.id,why=r.singleReason,at=now}
-         local why=r.singleReason
-         local cost=r.lockEstimate
-         if cost then
-            why=why..(" | %d donors, %d new locks, %d expected releases"):format(
-               cost.donors,cost.locks,cost.releases)
-         end
-         return W.status(("Single | %s Lv%d | %s"):format(who,r.level,why),true)
+         if lastSingle and lastSingle.id==r.id and now-lastSingle.at<3 then return end
+         lastSingle={id=r.id,at=now}
+         return W.status(("Converted | %s Lv%d"):format(who,r.level),true)
       end
       for _,m in ipairs(r.marks)do
          if m.id==info.signature then
@@ -139,8 +132,6 @@ function W.progress(p,r)
             line=("%s | %s Lv%d | %s"):format(who,label("imprint",m.id),m.level,change)
          end
       end
-   elseif name=="bulk_intake"then
-      line=("Held absorb | %d conversions | Lv%d | %s #%d"):format(r.taken,r.level,info.preview.receiverName,r.id)
    end
    if line then W.status(line,true)end
 end
@@ -183,6 +174,6 @@ function W.traceState(label,info)
 end
 do
 local ok,err=pcall(W.record,"boot",{build=W.build,waves=W.waves,inspect=W.inspect,trace=W.trace,
-                                     pointer=W.pointer,bulk=W.bulk,resume=W.resume})
+                                     pointer=W.pointer,controls=W.controls,absorption=W.absorption,resume=W.resume})
 if not ok then W.bootError=err end
 end

@@ -4,8 +4,28 @@ local W,E=TestWatch,TestExpedition
 local seconds=0
 love.timer.getTime=function()return seconds end
 W.isolate()
-W.wave=1;W.hp=7;W.limit=8;W.started=true
-W.record("start",{wave=0,stage=1,empty=true,endless=true,hp=7,machine="nudge",slots=W.limit})
+W.wave=1;W.hp=7;W.limit=8
+if W.resume then
+   local function enter(name,id,screen,origin,destination)
+      local c={screen=screen,id=id,via="target"}
+      W.accepted=W.accepted+1
+      W.record("request",{action=W.accepted,name=name,info={screen=origin},control=c})
+      W.frame=W.frame+1
+      W.record("delivery",{action=W.accepted,step="activate",control=c})
+      W.frame=W.frame+1
+      W.record("accepted",{action=W.accepted,name=name,receipt={screen=destination}})
+   end
+   enter("menu_title","menu1","menu","title","endless")
+   enter("menu_endless","mode2","mode","endless","stage")
+   enter("menu_stage","stage1","stage","stage","difficulty")
+   enter("menu_resume","save","stage","difficulty","field")
+   W.wave=2;W.closed=1;W.resumed=true
+   W.record("start",{wave=1,stage=1,empty=false,endless=true,hp=7,machine="nudge",slots=W.limit,
+                      resume=W.resume,owned={1},rosterIds={1,2}})
+else
+   W.record("start",{wave=0,stage=1,empty=true,endless=true,hp=7,machine="nudge",slots=W.limit})
+   W.started=true
+end
 local b={rosterUnits={},rosterSymbols={},mode="spin"}
 W.b=b;phase="spin";battlefield=b
 function b:setRosterHeld(u,held)u._held=held end
@@ -33,7 +53,7 @@ Controller.bridge.targets=function()
 end
 Controller.clickAt=function(x,y)delivered=x end
 Controller.runAction=function(name)
-   delivered=assert(({shop=295,stone=330,nudge1=380,nudge2=390,absorb=430,spin=controls.spin})[name],"Unknown action")
+   delivered=assert(({shop=295,stone=330,absorb=430,spin=controls.spin})[name],"Unknown action")
 end
 handleManualCoreInventoryRightClick=function(x,y,button)assert(button==2);delivered=x;return true end
 lastLayout={grid={x=560,y=20,w=60,h=60}}
@@ -432,6 +452,7 @@ function mergeByDrag(wrong)
    local host=unit(300)
    host.grade="prism"
    local victim=unit(400,"D")
+   if wrong=="locked"then victim.absorbLocked=true end
    b.rosterUnits={host,victim}
    b.rosterSymbols={"W","D"}
    host.index=1;victim.index=2
@@ -484,179 +505,55 @@ function mergeByDrag(wrong)
    end)
    assert(not t.intake and not W.train(t,false))
 end
-function protectTransfers(fault)
-   local f=holdField(21)
-   local t={spins=1,plan={bet=1},absorbed=true}
-   b.absorbMode=true
-   local active,calls,draws=nil,0,0
-   W.bulkInput={
-      available=function()return fault~="offline"end,
-      lockSeconds=.45,
-      open=function(u)
-         assert(not active and not u.isShadowMinion)
-         active=u;draws=0
-      end,
-      button=function(u)
-         assert(active==u)
-         draws=draws+1
-         if fault~="hidden"and draws>3 then return rect(460)end
-      end,
-      activate=function(u,x,y)
-         assert(u==active and x==460 and y==60)
-         calls=calls+1
-         if fault=="lost"then return end
-         if fault=="wrong"then u=f.host end
-         u.absorbLocked=not u.absorbLocked
-      end,
-      close=function()assert(active);active=nil end
-   }
-   local v,team,raw=W.view()
-   local a=assert(E.vanguard.absorb(v,team,nil,false))
-   for i=1,12 do
-      local busy,group=W.prepareGroup(t,v,team,raw,a,false)
-      if not busy then
-         assert(group and calls==#group.plan.protect and calls==8)
-         assert(f.phantom.absorbLocked and f.reserve.absorbLocked and f.extra.absorbLocked)
-         assert(not f.host.absorbLocked and not f.follower.absorbLocked)
-         local requested={victim=W.id(f.reserve),reason="reserve"}
-         assert(W.prepareGroup(t,v,team,raw,requested,false))
-         for j=1,20 do step();if not W.pending then break end end
-         assert(not W.pending and calls==9 and not active and not f.reserve.absorbLocked)
-         return
-      end
-      if fault=="offline"then assert(not W.pending and t.individual and calls==0);return end
-      assert(W.pending.name=="absorb_lock")
-      for j=1,110 do
-         step()
-         if active and fault=="stop"then
-            W.finish("operator")
-            assert(not active and calls==0)
-            return
-         end
-         if active and fault=="stale"then f.extra.absorbLocked=true end
-         if not W.pending then break end
-      end
-      assert(not W.pending and not active)
-      if fault=="hidden"then
-         assert(t.individual and calls==0 and not f.phantom.absorbLocked)
-         assert(not W.prepareGroup(t,v,team,raw,a,false))
-         return
-      end
+function singleConversion(available)
+   local function mark(id,level)return {id=id,level=level or 5}end
+   local function add(sym,grade,level,owner,marks)
+      local i=#b.rosterUnits+1
+      local u={x=240+5*i,y=190,index=i,sym=sym,grade=grade,absorbLV=level or 1,
+               owner=owner,rank=owner and 3 or 1,imprints=marks or {},randomOptions={},
+               awakening={selected=owner and {"one","two","three"}or {}}}
+      b.rosterUnits[i]=u;b.rosterSymbols[i]=sym
+      return u
    end
-   error("No group after locking")
-end
-function heldTransfers(fault)
-   local f=holdField(fault=="few"and 3 or 10)
-   local d,h=f.donors[1],f.host
+   add("W","prism",711,"W09",
+       {mark("majesty",4),mark("bash"),mark("lifesteal"),mark("volley"),mark("relentless",1)})
+   local h=add("A","prism",310,"A09",
+       {mark("majesty",4),mark("transfer",2),mark("execute"),mark("timeless",1),mark("relentless")})
+   for i=1,5 do add("A","advanced",4,nil,{mark("blind",2)})end
+   add("D","normal")
+   local d=add("D","normal")
+   for i=1,9 do add("D","normal")end
+   local spare=add("D","prism")
+   b.absorbMode=true
    local t={spins=1,plan={bet=1}}
-   b.absorbMode=true
-   if fault=="first"then equip(1,"15")end
-   if fault~="cost"then
-      for i=1,8 do b.rosterUnits[i].absorbLocked=true end
-      f.extra.absorbLocked=true
-   end
    local function pickTarget()return {ref=h}end
    package.loaded["src.game.combat"].absorb_target={pick=pickTarget,aim=pickTarget}
    function b:dropRoster(u)
       assert(u==d and u._held and u.x==h.x and u.y==h.y and not u.absorbLocked)
       u._held=false
    end
-   local finished,pressed,released=false,0,0
-   local native=type(fault)=="string"and fault:match("^native")
-   local down=function(action)return action=="other"end
-   if native then
-      local imp={}
-      package.loaded["src.ui.imprint"]=imp
-      function imp.modalHitTest(x,y)
-         assert(x==460 and y==60)
-         return {kind=fault=="native-wrong"and "convert"or "absorbAll"}
-      end
-      function imp.boardShortcut(name,field)
-         assert(name=="absorb"and field==b and not b._absorbHold)
-         pressed=pressed+1
-         if fault~="native-refused"then b._absorbHold={byPad=true,absorber=h,taken=0}end
-      end
-      if fault~="native-missing"then Controller.padHeld=down end
-      Controller.runAction=function(action)imp.boardShortcut(action,b)end
-   else
-      W.bulkInput={
-         lockSeconds=.4,
-         canHold=function()return true end,
-         press=function(x,y)
-            assert(x==460 and y==60 and pressed==0)
-            pressed=pressed+1
-         end,
-         finished=function()return finished end,
-         release=function()released=released+1 end,
-         available=function()error("Already locked")end
-      }
-   end
    controls.imprint_convert_1=450
-   if fault~="hidden"and fault~="late"then controls.imprint_absorbAll_2=460 end
+   if available then controls.imprint_absorbAll_2=460 end
    assert(W.train(t,false))
    act("absorb_drag",nil,function()
       b.imprintModal={absorber=h,victim=d,pending={id="relentless"},preview={maxSlots=5,action={kind="convert"}}}
    end)
-   if fault=="unlocked"then f.phantom.absorbLocked=false end
-   if fault=="changed"then f.mass.victims=function()return {d}end end
    assert(W.imprint(t))
-   if fault=="hidden"then
-      assert(not W.pending and pressed==0)
-      seconds=seconds+.5
-      assert(W.imprint(t))
-   elseif fault=="late"then
-      assert(not W.pending and pressed==0)
-      seconds=seconds+.2
-      controls.imprint_absorbAll_2=460
-      assert(W.imprint(t))
-   end
-   if fault=="hidden"or fault=="unlocked"or fault=="changed"or fault=="native-missing"or not W.bulk
-      or fault=="cost"or fault=="first"or fault=="few"then
-      act("intake",450,function()f.remove(d);b.imprintModal=nil end)
-      assert(t.absorbed and not t.intake and pressed==0)
-      return
-   end
-   local p=assert(W.pending)
-   assert(p.name=="bulk_intake"and not p.up)
-   if fault=="stale"then f.extra.absorbLocked=false end
-   for i=1,30 do
-      step()
-      if p.up then break end
-   end
-   assert(pressed==1 and p.up and p.holding)
-   if native then
-      assert(Controller.padHeld("absorb")and Controller.padHeld("other")and not Controller.padHeld("battle"))
-      if fault=="native-stop"then
-         W.finish("operator")
-         assert(Controller.padHeld==down and not Controller.padHeld("absorb"))
-         return
-      end
-   end
-   local queue=f.mass.victims(b,h,d)
-   for i,u in ipairs(queue)do
-      for _=1,6 do step();assert(W.pending==p and pressed==1)end
-      if fault=="wrong"then f.remove(f.reserve)else f.remove(u)end
-      if i==#queue or fault=="interrupted"then finished=true;b.imprintModal=nil end
-      if finished and native then
-         step()
-         assert(W.pending==p and Controller.padHeld("absorb"))
-         b._absorbHold=nil
-      end
-      step()
-      if fault=="stop"then
-         W.finish("operator")
-         assert(not p.holding and released==1)
-         return
-      end
-   end
-   assert(not p.holding and not W.pending and t.absorbed and not t.intake)
-   if native then assert(Controller.padHeld==down and not down("absorb"))end
-   assert(released==0 and h.absorbLV==330 and f.reserve.absorbLocked and f.extra.absorbLocked)
+   act("intake",450,function()
+      assert(table.remove(b.rosterUnits,d.index)==d)
+      table.remove(b.rosterSymbols,d.index)
+      h.absorbLV=h.absorbLV+2;b.imprintModal=nil
+   end)
+   assert(not t.intake and #b.rosterUnits==18 and b.rosterUnits[18]==spare)
+   for _,u in ipairs(b.rosterUnits)do assert(not u.absorbLocked)end
 end
-function nativeLock(fault)
-   local f=holdField(6)
-   local u=f.phantom
-   local t={}
+function savedLock(fault)
+   local u,other=unit(300,"D"),unit(400,"W")
+   b.rosterUnits={u,other};b.rosterSymbols={"D","W"}
+   assert(W.id(u)==1 and W.id(other)==2 and W.resumed)
+   u.absorbLocked=true;other.absorbLocked=true
+   W.bindLocks({1},b.rosterUnits)
+   W.started=true
    b.absorbMode=true
    local imp={}
    package.loaded["src.ui.imprint"]=imp
@@ -674,33 +571,32 @@ function nativeLock(fault)
    end
    function imp.absorbLockHitTest(x,y)
       assert(x==460 and y==60)
-      return fault=="other"and f.extra or u
+      return fault=="other"and other or u
    end
    local calls=0
    Controller.clickAt=function(x,y)
       assert(imp.absorbLockHitTest(x,y)==u)
-      calls=calls+1;u.absorbLocked=not u.absorbLocked
+      calls=calls+1
+      if fault=="wrong"then other.absorbLocked=false
+      elseif fault~="lost"then u.absorbLocked=false end
    end
-   for _,enable in ipairs({true,false})do
-      assert(W.requestLock(t,u,W.lockProof(u,enable)))
-      for _=1,60 do
-         step()
-         if not W.pending then break end
-         if W.pending.preview then
-            if fault=="stop"then
-               W.finish("operator")
-               assert(imp.draw==draw and calls==0)
-               return
-            end
-            imp.draw(ui,nil,opts)
-            assert(not opts.active and not opts.absorbLockUnit)
+   assert(W.unlockDonor(fault=="foreign"and other or u))
+   for _=1,125 do
+      step()
+      if not W.pending then break end
+      if W.pending.preview then
+         if fault=="stop"then
+            W.finish("operator")
+            assert(imp.draw==draw and calls==0)
+            return
          end
+         if fault=="stale"then other.absorbLocked=false end
+         imp.draw(ui,nil,opts)
+         assert(not opts.active and not opts.absorbLockUnit)
       end
-      assert(not W.pending and imp.draw==draw)
-      if fault then assert(calls==0 and t.individual);return end
-      assert(u.absorbLocked==enable)
    end
-   assert(calls==2)
+   assert(not W.pending and imp.draw==draw and calls==1 and not u.absorbLocked and other.absorbLocked)
+   assert(not W.unlockDonor(u)and #W.ownedLocks()==0)
 end
 function rankAndAwaken(wrong)
    local u=unit(400,"A")

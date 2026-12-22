@@ -21,6 +21,10 @@ class WatchBoundary(unittest.TestCase):
     def test_only_screen_scoped_controller_calls(self):
         program, cfg, files = assemble.compose()
         self.assertEqual(cfg["waves"], 0)
+        self.assertEqual(cfg["absorption"], "individual")
+        self.assertNotIn("bulk", cfg)
+        for key in ("Controller.padHeld", "imprint_absorbAll", "bulk_intake", "_absorbHold", "Expedition.hold"):
+            self.assertNotIn(key, program)
         self.assertFalse(cfg["trace"])
         self.assertFalse(cfg["inspect"])
         self.assertNotIn("Expedition/24_hammer.lua", files)

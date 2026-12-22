@@ -1,7 +1,6 @@
 -- Treat lock state as an observation. A changed unit never inherits a
 -- previous object's permission to unlock, even if its row looks identical.
 do
-local H=Expedition.hold
 local owned=setmetatable({},{__mode="k"})
 function W.ownedLocks()
    local ids={}
@@ -22,152 +21,110 @@ function W.bindLocks(ids,raw)
    end
 end
 
-function W.lockProof(u,enabled)
-   local id=W.id(u)
-   local b=W.b
-   local prior={}
-   local n=#b.rosterUnits
-   local function read(member)return member.absorbLocked==true end
-   assert(type(enabled)=="boolean"and read(u)~=enabled and (enabled or owned[u]),"Unexpected lock ownership")
-   for _,member in ipairs(b.rosterUnits)do prior[member]=read(member)end
-   assert(prior[u]~=nil and not u.isShadowMinion,"Invalid lock target")
+-- Older private sessions may have protected a future donor. Never add
+-- a lock, and only release a lock this exact save declared as its own.
+function W.unlockDonor(u)
+   if u.absorbLocked~=true then return false end
+   assert(owned[u]and W.resumed and not u.isShadowMinion,"Selected donor has an external lock")
+   local b,id=W.b,W.id(u)
+   local api=W.lockPanel
+   local row=W.find(u)
+   assert(row and row.group=="unit"and api.available(),"Cannot release selected donor")
+   local prior,n={},#b.rosterUnits
+   for _,member in ipairs(b.rosterUnits)do prior[member]=member.absorbLocked==true end
+   assert(prior[u],"Missing saved donor")
    local function unchanged()
       if #b.rosterUnits~=n then return false end
       local seen={}
       for _,member in ipairs(b.rosterUnits)do
-         if prior[member]==nil or seen[member]or member~=u and prior[member]~=read(member)then return false end
+         if prior[member]==nil or seen[member]or member~=u and prior[member]~=(member.absorbLocked==true)then
+            return false
+         end
          seen[member]=true
       end
       return seen[u]and W.knownId(u)==id and not u.isShadowMinion
    end
    local function guard()
-      return unchanged()and read(u)~=enabled and not b.imprintModal and not b.classSelect
-         and not b.awakeningModal and b.mode=="spin"
+      return unchanged()and u.absorbLocked==true and not b.imprintModal and not b.classSelect
+         and not b.awakeningModal and b.mode=="spin"and b.absorbMode
    end
-   local function ack()
-      assert(unchanged(),"Changed roster or wrong lock")
-      if read(u)~=enabled then return end
-      owned[u]=enabled or nil
-      return {id=id,locked=read(u),count=n}
-   end
-   return {info={id=id,enabled=enabled,before=read(u),count=n},guard=guard,ack=ack}
-end
-
--- Ask for one toggle at a time. The next frame rebuilds both the strategy
--- and the lock list. The first absorption with Bloodline stays individual.
-function W.protectGroup(t,v,team,raw,a,deploy,lockSeconds)
-   local donor=assert(raw[a.victim])
-   local p,why,estimate
-   if not W.bulk then why="disabled"
-   elseif t.individual then why="individual fallback"
-   elseif v.seal and not t.absorbed then why="first Bloodline"
-   else p,why=H.plan(v,team,a,deploy)end
-   if p then
-      local locked,ours={},{}
-      for id,u in pairs(raw)do
-         if u.absorbLocked==true then locked[id]=true;ours[id]=owned[u]end
-      end
-      local changes
-      -- Estimate reuse only for a long remaining horizon. Always perform
-      -- and charge each actual toggle in the journal, including releases.
-      local uses=(W.waves==0 or W.waves-W.wave>=10)and 3 or 1
-      changes,why,estimate=H.protection(p,locked,ours,lockSeconds,team.keep,uses)
-      if changes then
-         if #changes==0 then return {plan=p,roster=v.units}end
-         return nil,changes[1]
-      end
-   end
-   if donor.absorbLocked==true then
-      assert(owned[donor],"Selected donor has an external lock")
-      return nil,{id=a.victim,enabled=false}
-   end
-   return nil,nil,why,estimate
-end
-
--- The lock is on the selected unit's panel. Wait for that panel to slide
--- into place. If it never appears, dismiss the preview without clicking.
-function W.requestLock(t,u,proof)
-   local api=W.bulkInput
-   local row=W.find(u)
-   if not row or row.group~="unit"or not api.available()then return false end
-   local info=proof.info
-   W.present(info.enabled and "protect unit"or "unlock donor")
    local function ready()
       local p=W.pending
       if not p.preview then return true end
       assert(p.preview==u,"Changed protection preview")
       local target=api.button(u)
-      if not target then
-         p.focus=nil
-         if W.time()-p.issued<1.5 then return false end
-         p.dismiss=true
-      elseif not p.focus then
+      if not target then p.focus=nil;return false end
+      if not p.focus then
          p.focus=true;p.delay=.06
          if W.pointer then W.pointAt(p,target,"focus")end
          return false
       end
       return true
    end
-   local function ack()
-      if W.pending.dismiss then
-         assert(proof.guard(),"Dismissed lock changed the roster")
-         t.individual=true;t.unavailable=u
-         return {id=info.id,count=info.count,locked=info.before,skipped=true}
-      end
-      return proof.ack()
-   end
-   return W.issue("absorb_lock","panel_lock",info,ack,proof.guard,5,ready)
+   W.present("unlock saved donor")
+   return W.issue("absorb_lock","panel_lock",{id=id,enabled=false,before=true,count=n},function()
+      assert(unchanged(),"Changed roster or wrong lock")
+      if u.absorbLocked==true then return end
+      owned[u]=nil
+      return {id=id,locked=false,count=n}
+   end,guard,5,ready)
+end
 end
 
--- The previous transaction must finish before reconsidering the roster.
--- A missing control before delivery can only fall back to the same pair.
-function W.prepareGroup(t,v,team,raw,a,deploy)
-   local bridge=W.bulkInput
-   if not bridge then return false,nil,W.bulk and "unavailable"or "disabled"end
-   local group,change,why,estimate=W.protectGroup(t,v,team,raw,a,deploy,bridge.lockSeconds)
-   if change then
-      local u=raw[change.id]
-      local proof=W.lockProof(u,change.enabled)
-      if t.individual and not change.enabled and change.id==a.victim and t.unavailable==u then
-         error("Cannot release selected donor")
+-- Open one native unit panel, then use its visible lock badge. A cue has
+-- no effect on the OS pointer or on the next physical hover.
+do
+local api={}
+W.lockPanel=api
+local function panel()return package.loaded["src.ui.imprint"]end
+local preview
+function api.available()
+   local p=panel()
+   return not preview and p and type(p.draw)=="function"and type(p.panelPadTargets)=="function"
+      and type(p.absorbLockHitTest)=="function"and type(Controller.clickAt)=="function"
+end
+function api.open(u)
+   local p=panel()
+   assert(api.available()and W.b.absorbMode and not W.b.imprintModal and not u.isShadowMinion,
+          "Protection panel unavailable")
+   local draw=p.draw
+   local function focus(scene,actor,options)
+      if scene==ui and options and not options.modal and W.b.absorbMode and not W.b.imprintModal then
+         local view=Expedition.transfer.copy(options)
+         view.active=true
+         view.absorbLockUnit=u
+         return draw(scene,u,view)
       end
-      if W.requestLock(t,u,proof)then return true end
-      t.individual=true
-      assert(change.enabled or change.id~=a.victim,"Cannot release selected donor")
-      return true
+      return draw(scene,actor,options)
    end
-   return false,group,why,estimate
+   preview={panel=p,draw=draw,focus=focus,unit=u}
+   p.draw=focus
+end
+function api.close()
+   if not preview then return end
+   local current=preview
+   preview=nil
+   assert(current.panel.draw==current.focus,"Protection panel changed")
+   current.panel.draw=current.draw
+end
+function api.button(u)
+   local p=panel()
+   if not preview or preview.panel~=p or preview.unit~=u or p.draw~=preview.focus
+      or p._absorbLockUnit~=u or p._absorbLockDisplayUnit~=u then return end
+   local r=p._absorbLockRect
+   if not r or r.x<0 or r.y<0 or r.x+r.w>ui.virtual.W or r.y+r.h>ui.virtual.H then return end
+   local badge
+   p.panelPadTargets(function(target)
+      if type(target)=="table"and target.id=="panel_lock"then
+         assert(not badge,"Ambiguous lock badge")
+         badge=target
+      end
+   end)
+   if badge and W.find("panel_lock",{badge})and p.absorbLockHitTest(r.x+r.w*.5,r.y+r.h*.5)==u then return r end
+end
+function api.activate(u,x,y)
+   assert(api.button(u)and panel().absorbLockHitTest(x,y)==u,"Lock points at a different unit")
+   Controller.clickAt(x,y)
 end
 
-function W.tryGroup(t,q,targets)
-   local button
-   for _,c in ipairs(targets)do
-      if type(c.id)=="string"and c.id:match("^imprint_absorbAll_[1-7]$")and W.find(c.id,targets)then
-         assert(not button,"Ambiguous hold control")
-         button=c.id
-      end
-   end
-   q.holdControl=button
-   if not q.group then return false end
-   local proof=button and W.bulkInput.canHold()and W.holdEvidence(q)
-   if not proof then
-      -- A new modal can be visible one frame before it lists its buttons.
-      q.opened=q.opened or W.time()
-      if not button and W.time()-q.opened<.45 then return W.wait("hold control")end
-      q.singleReason=button and "eligibility"or "button"
-      W.record("state",{holdSkipped=q.singleReason,victim=q.info.victim})
-      q.group=nil;t.individual=true
-      return false
-   end
-   local n=#q.group.plan.victims
-   W.present("hold absorb "..n)
-   return W.issue("bulk_intake",button,proof.info,function()
-      local done=W.bulkInput.finished()
-      local receipt=proof.observe(W.pending.id,done)
-      if not receipt then return end
-      W.pending.holding=nil
-      t.intake=nil;t.absorbed=true
-      return receipt
-   end,proof.guard,12+H.seconds(n))
-end
 end

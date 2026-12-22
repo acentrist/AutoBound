@@ -19,19 +19,21 @@ class Workflows(unittest.TestCase):
         program, cls.options, _ = assemble.compose()
         cls.chunk = program.removesuffix("return true\n") + "TestWatch=Watch;TestExpedition=Expedition"
 
-    def play(self, name, variation=False, error=None, *, bulk=True):
+    def play(self, name, variation=False, error=None):
         folder = Path(__file__).parent
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         with Lua(DLL) as vm:
             vm.execute("package.loaded.lovely={mod_dir=" + lua_value(root.as_posix()) + "}")
             vm.execute((folder / "scene.lua").read_text(encoding="utf8"))
-            if bulk:
-                chunk, options = self.chunk, self.options
-            else:
-                program, options, _ = assemble.compose(bulk=False)
+            chunk, options = self.chunk, self.options
+            if name == "savedLock":
+                ref = dict(after=1, hp=7, bytes=100, sha256="a"*64)
+                slot = dict(stage=1, difficulty=3, wave=2,
+                            state=dict(machine="nudge", battlefield=dict(baseHP=7)))
+                record = dict(ref=ref, data=dict(state={}, slot=slot))
+                program, options, _ = assemble.compose(continuation=record)
                 chunk = program.removesuffix("return true\n") + "TestWatch=Watch;TestExpedition=Expedition"
             vm.execute(chunk)
-            vm.execute((folder / "hold_field.lua").read_text(encoding="utf8"))
             vm.execute((folder / "workflows.lua").read_text(encoding="utf8"))
             vm.execute(f"testInteraction({lua_value(name)},{lua_value(variation)})")
         result = load(root / "result.json")
@@ -93,6 +95,18 @@ class Workflows(unittest.TestCase):
 
     def test_nudge(self):
         self.assertEqual(self.play("tryNudge")["transactions"], {"nudge": 1})
+        events, result, options = self.journal
+        for event in events:
+            if event["kind"] in ("request", "delivery"):
+                c = event["data"]["control"]
+                self.assertEqual(c, dict(id="nudge1", screen="field", via="target"))
+                c.update(via="action", command="nudge1")
+        with self.assertRaisesRegex(ValueError, "controller method"):
+            receipts.verify(events, result, options)
+        legacy = {k: v for k, v in options.items() if k not in ("controls", "absorption")}
+        legacy["bulk"] = True
+        events[0]["data"] = legacy
+        self.assertEqual(receipts.verify(events, result, legacy)["transactions"], {"nudge": 1})
 
     def test_nudge_waits_for_pre_spin_and_column_but_not_summon_messages(self):
         self.assertEqual(self.play("tryNudge", "banner")["transactions"], {"nudge": 1})
@@ -147,90 +161,31 @@ class Workflows(unittest.TestCase):
         result = self.play("mergeByDrag")
         self.assertEqual(result["actions"], 3)
         self.assertIn("Slayer #1 | Relentless Lv1 | insert", self.progress)
-        self.assertEqual(result["absorption"]["individual_reasons"], {"insert": 1})
-        self.assertEqual(result["absorption"]["individual_with_hold_control"], {})
+        self.assertEqual(result["absorption"]["individual"], 1)
+        self.assertEqual(result["absorption"]["mode"], "individual")
         self.assertEqual(self.play("mergeByDrag", True, "preview differs")["actions"], 1)
         self.assertEqual(self.play("mergeByDrag", "hidden", "unit unavailable")["actions"], 1)
         self.assertEqual(self.play("mergeByDrag", "stop")["actions"], 1)
 
-    def test_protect_whole_group_then_release_only_the_reserve(self):
-        out = self.play("protectTransfers")
-        self.assertEqual(out["transactions"], {"absorb_lock": 9})
-        metrics = out["absorption"]
-        self.assertEqual((metrics["locks"], metrics["unlocks"]), (8, 1))
-        self.assertGreater(metrics["lock_s"], 0)
-        self.assertEqual(self.play("protectTransfers", "offline")["actions"], 0)
-        out = self.play("protectTransfers", "hidden")
-        self.assertEqual(out["absorption"]["locks"], 0)
-        self.assertEqual(out["absorption"]["skipped"], {"lock": 1})
-        self.assertEqual(self.play("protectTransfers", "stop")["actions"], 0)
+    def test_only_the_confirmed_donor_when_both_buttons_are_available(self):
+        for available in (True, False):
+            out = self.play("singleConversion", available)
+            self.assertEqual(out["transactions"], {"absorb_drag": 1, "intake": 1})
+            self.assertEqual(out["absorption"]["individual"], 1)
+            self.assertNotIn("grouped", out["absorption"])
+            self.assertIn("Converted | Seraph #2 Lv312", self.progress)
+        self.assertEqual(self.play("mergeByDrag", "locked", "external lock")["actions"], 1)
 
-    def test_a_changed_or_unconfirmed_lock_cannot_authorize_a_hold(self):
-        for fault, reason in [("stale", "Stale control"), ("wrong", "wrong lock"), ("lost", "No receipt")]:
+    def test_previous_save_can_release_only_its_own_donor(self):
+        out = self.play("savedLock")
+        self.assertEqual(out["transactions"]["absorb_lock"], 1)
+        self.assertEqual(out["absorption"]["unlocks"], 1)
+        self.assertGreater(out["absorption"]["lock_s"], 0)
+        self.assertEqual(self.play("savedLock", "stop")["actions"], 4)
+        for fault, reason in (("stale", "Stale control"), ("wrong", "wrong lock"), ("lost", "No receipt"),
+                              ("disabled", "Not ready"), ("other", "Not ready"), ("foreign", "external lock")):
             with self.subTest(fault=fault):
-                self.assertEqual(self.play("protectTransfers", fault, reason)["actions"], 0)
-
-    def test_native_lock_targets_only_a_visible_matching_badge_and_restores_draw(self):
-        self.assertEqual(self.play("nativeLock")["transactions"], {"absorb_lock": 2})
-        for fault in ("disabled", "other"):
-            self.assertEqual(self.play("nativeLock", fault)["absorption"]["skipped"], {"lock": 1})
-        self.assertEqual(self.play("nativeLock", "stop")["actions"], 0)
-
-    def test_native_hold_only_keeps_absorb_down_until_both_controls_close(self):
-        self.assertEqual(self.play("heldTransfers", "native")["absorption"]["grouped"], 10)
-        self.assertEqual(self.play("heldTransfers", "native-stop")["actions"], 1)
-        self.assertEqual(self.play("heldTransfers", "native-missing")["absorption"]["individual"], 1)
-        for fault, why in (("native-wrong", "Wrong hold badge"), ("native-refused", "Native hold did not start")):
-            self.assertEqual(self.play("heldTransfers", fault, why)["actions"], 1)
-
-    def test_hold_commits_once_or_falls_back_before_delivery(self):
-        out = self.play("heldTransfers")
-        self.assertEqual(out["transactions"], {"absorb_drag": 1, "bulk_intake": 1})
-        self.assertEqual(out["absorption"]["grouped"], 10)
-        self.assertIn("Held absorb | 10 conversions | Lv330", self.progress)
-        self.assertEqual(self.play("heldTransfers", "late")["absorption"]["grouped"], 10)
-        for fault in ("hidden", "changed", "unlocked", "off"):
-            with self.subTest(fault=fault):
-                out = self.play("heldTransfers", fault, bulk=fault != "off")
-                self.assertEqual(out["transactions"], {"absorb_drag": 1, "intake": 1})
-                self.assertEqual(out["absorption"]["mode"], "individual" if fault == "off" else "hold")
-                reason = "button" if fault == "hidden" else "eligibility"
-                self.assertEqual(out["absorption"]["skipped"], {} if fault == "off" else {reason: 1})
-                reason = "disabled" if fault == "off" else reason
-                self.assertEqual(out["absorption"]["individual_reasons"], {reason: 1})
-                self.assertEqual(out["absorption"]["individual_with_hold_control"],
-                                 {} if fault == "hidden" else {reason: 1})
-
-    def test_stale_hold_partial_and_wrong_donor_cannot_retry(self):
-        for fault, why in [("stale", "Stale control"), ("interrupted", "Incomplete bulk"),
-                           ("wrong", "Protected unit"), ("stop", None)]:
-            with self.subTest(fault=fault):
-                out = self.play("heldTransfers", fault, why)
-                self.assertEqual(out["transactions"], {"absorb_drag": 1})
-                self.assertEqual(out["absorption"]["grouped"], 0)
-
-    def test_visible_hold_does_not_override_first_donor_group_size_or_cost(self):
-        for fault, reason in (("first", "first Bloodline"), ("few", "fewer than 4 compatible"),
-                              ("cost", "lock cost")):
-            with self.subTest(fault=fault):
-                out = self.play("heldTransfers", fault)
-                self.assertEqual(out["transactions"], {"absorb_drag": 1, "intake": 1})
-                self.assertEqual(out["absorption"]["individual_with_hold_control"], {reason: 1})
-                self.assertEqual(out["absorption"]["skipped"], {})
-                self.assertIn(f"Single | Seraph #2 Lv312 | {reason}", self.progress)
-                if fault == "cost":
-                    self.assertIn("10 donors, 8 new locks, 2 expected releases", self.progress)
-                    record = next(e["data"]["receipt"] for e in self.journal[0]
-                                  if e["kind"] == "accepted" and e["data"]["name"] == "intake")
-                    cost = record["lockEstimate"]
-                    self.assertEqual(cost, dict(donors=10, locks=8, releases=2))
-                    for key, invalid in (("donors", 3), ("donors", 12), ("locks", 1),
-                                         ("releases", 9), ("releases", True)):
-                        record["lockEstimate"] = {**cost, key: invalid}
-                        with self.assertRaisesRegex(ValueError, "lock estimate"):
-                            receipts.verify(*self.journal)
-                    record.pop("lockEstimate")
-                    self.assertEqual(receipts.verify(*self.journal), out)
+                self.assertEqual(self.play("savedLock", fault, reason)["actions"], 4)
 
     def test_offset_and_delayed_contact_use_one_lift_and_one_confirmed_intake(self):
         for variant in ("offset", "arrival"):

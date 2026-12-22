@@ -53,106 +53,32 @@ function comparePlan(record)
    return W.json({matched=W.json(choice)==W.json(record.choice),task=choice.task,
                   target=choice.target,donor=choice.donor})
 end
--- The live queue can break ties by distance instead of ID. Run a second
--- legal order, with every family reversed after the selected donor. Check
--- both the next policy choice and the actual donor at every step.
-local function alternate(view,t,plan,deploy)
-   local v,rows,order=T.copy(view),{},{}
-   v.context=t.context
-   for _,u in ipairs(v.units)do rows[u.id]=u end
-   local ids=plan.victims
-   local start=2
-   order[1]=ids[1]
-   while start<=#ids do
-      local stop=start
-      while stop<#ids and rows[ids[stop+1]].grade==rows[ids[start]].grade do stop=stop+1 end
-      for j=stop,start,-1 do order[#order+1]=ids[j]end
-      start=stop+1
-   end
-   assert(E.hold.sameOrder(plan,order,rows))
-   local host=rows[plan.receiver]
-   local varied,lunch=false,false
-   for i,id in ipairs(order)do
-      local u=rows[id]
-      assert(not t.keep[id])
-      local selected=assert(V.absorb(v,t,nil,deploy))
-      local d=assert(rows[selected.victim])
-      assert(d.grade==u.grade and d.symbol==u.symbol and selected.receiver==host.id)
-      local force=assert(V.absorb(v,t,id,deploy))
-      assert(force.victim==id and force.receiver==host.id)
-      local op,index=E.pilot.imprint(host,u,force.imprints,t.context)
-      local after,effect=T.apply(host,u,op,index)
-      assert(effect.kind=="convert")
-      if u.grade~=plan.grade then varied=true end
-      if effect.lunch>0 then lunch=true end
-      local left={}
-      for _,x in ipairs(v.units)do
-         if x.id~=id then left[#left+1]=x.id==host.id and after or x end
-      end
-      rows[host.id],rows[id],host=after,nil,after
-      v.units=left;v.used=v.used-T.cost(u)
-      t=E.pilot.roster(v)
-   end
-   return host,varied,lunch
-end
--- Recompute the visible adapter's decisions after every removal. Use the
--- archived roster as the starting point, including its cost and pressure.
--- The historical policy redirected W to D later and could train a sixth
--- archer in place of reserving an available D on a full board.
-local function checkGroup(r)
+-- Compare the selected donor and recipient with the historical policy
+-- before either participant is changed. Reconstruct every observed choice.
+local function selection(r)
    if r.reason=="reserve"then return end
    local deploy=r.reason=="train"
-   local view,team,raw=load(r.input)
-   local first=V.absorb(view,team,nil,deploy)
-   local plan=E.hold.plan(view,team,first,deploy)
-   if not plan then return end
-   local other,varied,lunch=alternate(view,team,plan,deploy)
+   local view,team=load(r.input)
    local old=T.copy(view);old.context=team.context
    local historical=TestPivot(old)
-   local original=V.absorb(view,historical,nil,deploy)
+   local original=assert(V.absorb(view,historical,nil,deploy))
    assert(original.victim==r.victim.id and original.receiver==r.before.id)
-   local changed=first.victim~=original.victim
-   local reserved=changed and team.saved.D and team.saved.D.id==original.victim
-   if reserved then
-      assert(view.seal and not team.context.pressure and historical.task=="first_recruit")
-      assert(#team.archers==5 and #historical.archers==6 and not historical.saved.D)
+   local nextOne=V.absorb(view,team,nil,deploy)
+   if not nextOne then return "defer"end
+   assert(nextOne.victim~=nextOne.receiver and not team.keep[nextOne.victim])
+   if nextOne.victim==original.victim then return "same"end
+   assert(view.seal and not team.context.pressure and team.target=="D")
+   local saving=team.saved.D and team.saved.D.id==original.victim
+   if historical.task=="first_recruit"then
+      assert(saving and #team.archers==5 and #historical.archers==6 and not historical.saved.D)
       local last=historical.archers[6]
       assert(T.mark(last,"earthquake")==0 and not team.keep[last.id]and team.free==0)
-      assert(team.keep[original.victim]=="seal"and team.saved.D.grade=="normal")
-   elseif changed then
-      assert(view.wave>=90 and historical.task=="earthquake"and team.task=="recruits")
-      assert(first.victim==historical.saved.W.id)
+      assert(team.keep[original.victim]=="seal")
+      return "reserveD"
    end
-   local expected,rewards,level={},{},plan.level
-   for _,id in ipairs(plan.protect)do assert(not raw[id].isShadowMinion);expected[id]=true end
-   for _,id in ipairs(plan.followers)do assert(raw[id].isShadowMinion);expected[id]=true end
-   for _,item in ipairs(plan.rewards)do rewards[item.id]=item end
-   for j,id in ipairs(plan.victims)do
-      local a=V.absorb(view,team,nil,deploy)
-      assert(a.victim==id and a.receiver==plan.receiver and not team.keep[id])
-      local u,d=W.member(raw[a.receiver]),W.member(raw[id])
-      local op,slot=E.pilot.imprint(u,d,a.imprints,team.context)
-      local after,effect=T.apply(u,d,op,slot)
-      assert(effect.kind=="convert"and effect.signature==d.signature)
-      local reward=assert(rewards[id])
-      assert(reward.gold==effect.gold and reward.essence==effect.essence and reward.gain==effect.net)
-      rewards[id]=nil
-      same(plan.marks,after.imprints,"hold marks")
-      level=level+reward.gain
-      assert(after.level==level and not expected[id])
-      raw[u.id].absorbLV=after.level
-      for i,obj in ipairs(W.b.rosterUnits)do
-         if obj==raw[id]then table.remove(W.b.rosterUnits,i);break end
-      end
-      coins=coins+effect.gold
-      view,team,raw=W.view()
-      assert(not raw[id]and view.used==r.input.used-j)
-   end
-   expected[plan.receiver]=true
-   for _,u in ipairs(view.units)do assert(expected[u.id]);expected[u.id]=nil end
-   assert(not next(expected)and not next(rewards))
-   same(W.member(raw[plan.receiver]),other,"equivalent reversed queue")
-   return {count=#plan.victims,changed=changed,reserved=not not reserved,mixed=varied,lunch=lunch}
+   assert(view.wave>=90 and historical.task=="earthquake"and team.task=="recruits")
+   assert(saving or nextOne.victim==historical.saved.W.id)
+   return "recruits"
 end
 function compareIntake(test)
    local r,receipt=test.request,test.receipt
@@ -168,7 +94,7 @@ function compareIntake(test)
    assert(kind==action)
    local nextUnit,proposed=T.apply(a,d,kind,slot)
    assert(proposed.net==yield.net and nextUnit.level==q.level)
-   return W.json({kind=yield.kind,levels=yield.net,body=yield.body,lunch=yield.lunch,group=checkGroup(r),
+   return W.json({kind=yield.kind,levels=yield.net,body=yield.body,lunch=yield.lunch,selection=selection(r),
                   changed=slot~=index,removed=slot and a.imprints[slot].id,old=index and a.imprints[index].id})
 end
 local function placement(view,team)

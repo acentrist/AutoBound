@@ -89,7 +89,8 @@ def target(name, info, actual):
 
 
 class Screens:
-    def __init__(self, *, resume=False):
+    def __init__(self, *, resume=False, legacy=False):
+        self.legacy = legacy
         self.resume = resume
         self.active = "field"
         self.title = None
@@ -115,7 +116,7 @@ class Screens:
         key = c["id"]
         require(key == target(name, info, key), "Wrong displayed target")
         command = SHORTCUTS.get(name)
-        if name == "nudge" and key.startswith("nudge"):
+        if self.legacy and name == "nudge" and key.startswith("nudge") and c["via"] == "action":
             command = key
         via = "action" if command else METHODS.get(name, "target")
         require(c["via"] == via and c.get("command") == command, "Wrong controller method")

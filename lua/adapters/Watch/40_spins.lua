@@ -33,7 +33,7 @@ function W.hire(t)
    local p=W.coreButton("10")
    if not p then return W.wait("Merc Contract icon")end
    local gold=coins
-   W.issue("hire_open",p,{gold=gold},function()
+   W.issue("hire_open",p,{id="10",gold=gold},function()
       local m=W.b.classSelect
       if m and m.onMercContractSelect and not m.stonePick then
          assert(coins==gold-200,"Unexpected contract cost")

@@ -11,7 +11,7 @@ local scopes={
    core_select="core",core_defer="core",core_reroll="core",core_skip="core",core_park="core",
    core_confirm="core",core_discard="core",inventory_open="field",core_resume="field",
    arm="field",core_symbol="field",spin="field",hammer_stop="field",nudge="field",
-   absorb_mode="field",absorb_drag="field",absorb_lock="field",intake="modal",bulk_intake="modal",
+   absorb_mode="field",absorb_drag="field",absorb_lock="field",intake="modal",
    place="field",battle="field",door="modal"
 }
 -- Labels on some section icons describe an unrelated gamepad binding.
@@ -20,7 +20,7 @@ local shortcuts={
    absorb_mode="absorb",battle="battle",shop_open="shop",stone_open="stone",
    spin="spin",stone_spin="spin"
 }
-local methods={menu_favorite_open="favorite",arm="inventory",hire_open="inventory",bulk_intake="hold",absorb_lock="lock",
+local methods={menu_favorite_open="favorite",arm="inventory",hire_open="inventory",absorb_lock="lock",
                hammer_stop="hammer",place="roster",absorb_drag="roster",core_symbol="symbol"}
 function W.surface()
    local ctx=Controller.bridge.detect()
@@ -53,7 +53,7 @@ local function locate(c,p)
    if c.via=="symbol"then return ui._manualCoreTargetingKey and lastLayout and lastLayout.grid end
    local targets=Controller.bridge.targets(ctx)or {}
    if c.via=="lock"then
-      if p.preview then return p.dismiss and true or W.bulkInput.button(p.preview)end
+      if p.preview then return W.lockPanel.button(p.preview)end
       for _,r in ipairs(targets)do
          if r.group=="unit"and W.knownId(r.id)==p.info.id then return W.find(r.id,targets)end
       end
@@ -82,11 +82,10 @@ local function point(r)
    assert(visible(r),"Control outside game view")
    return center(r)
 end
-local function run(command)return Controller.runAction(command)end
 local function deliver(p,r)
    local c=p.control
    if c.via=="action"then
-      run(c.command)
+      Controller.runAction(c.command)
    elseif c.via=="hammer"then
       assert(slot:canHammerFateStop(p.info.col) and slot:requestHammerFateStop(p.info.col),"Hammer stop refused")
    elseif c.via=="symbol"then
@@ -98,16 +97,13 @@ local function deliver(p,r)
       if not p.preview then
          assert(W.knownId(r.id)==p.info.id and r.group=="unit","Wrong protection preview")
          p.preview=r.id
-         W.bulkInput.open(p.preview)
+         W.lockPanel.open(p.preview)
          return "preview",false
       end
-      if not p.dismiss then
-         local x,y=point(r)
-         W.bulkInput.activate(p.preview,x,y)
-      end
-      W.bulkInput.close()
+      local x,y=point(r)
+      W.lockPanel.activate(p.preview,x,y)
+      W.lockPanel.close()
       p.preview=nil
-      if p.dismiss then return "dismiss",true end
    else
       local x,y=point(r)
       if c.via=="favorite"then
@@ -116,9 +112,6 @@ local function deliver(p,r)
          machine.mousereleased(x,y,2)
       elseif c.via=="inventory"then
          assert(handleManualCoreInventoryRightClick(x,y,2),"Equipped core declined")
-      elseif c.via=="hold"then
-         p.holding=true
-         W.bulkInput.press(x,y,run)
       else
          assert(c.via=="target","Unknown control method")
          Controller.clickAt(x,y)
@@ -133,7 +126,8 @@ function W.issue(name,id,details,ack,guard,timeout,ready)
    assert(type(id)=="string"and id:match("^[%w_]+$")and not id:lower():find("fastforward"),"Invalid control")
    local screen=assert(scopes[name],"Unknown action "..name)
    local command=shortcuts[name]
-   if name=="nudge"and id:match("^nudge[123]$")then command=id end
+   -- Activate the visible Nudge button in either direction. A named
+   -- shortcut can be consumed before the game admits the shift.
    local c={id=id,screen=screen,via=command and "action"or methods[name]or "target",command=command}
    local target=locate(c,{info=details,name=name})
    if not target then return W.wait(screen.." / "..id)end
@@ -142,7 +136,7 @@ function W.issue(name,id,details,ack,guard,timeout,ready)
    local icon=screen=="field"and id:match("^core[1-8]$")
    if icon and not visible(target)then return W.wait("equipped core in view")end
    local now=W.time()
-   local imprint=name=="intake"or name=="bulk_intake"
+   local imprint=name=="intake"
    local delay=c.via=="hammer"and 0 or imprint and .095 or screen=="modal"and .12
                or (screen=="field"or screen=="shop"or screen=="stones")and .08 or .18
    local p={id=W.accepted+1,name=name,control=c,info=details,start=W.frame,issued=now,delay=delay,

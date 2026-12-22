@@ -12,7 +12,7 @@ The [on-screen pointer](docs/Watch.md#following-the-pointer) follows AutoBound's
 
 **Private session.** The launcher leaves the ordinary save alone and disables achievements and leaderboard submissions. Keep the whole `runs/watch-*` directory. Each completed wave creates a private checkpoint. F8 keeps the last confirmed one. For a specific folder use `.\AutoBound.cmd -Resume "D:\AutoBound\runs\watch-..."` with its actual path. A fresh launch does not consume a previous session.
 
-AutoBound uses the game's hold control for compatible level conversions after protecting other characters. It still selects individual transfers for imprints and reserved donors. See [measured timings by group size](docs/Absorption.md) for lock costs and comparisons. Use `-NoBulk` for individual transfers throughout. The player skips known shop stock when the policy wants neither a purchase nor a redraw.
+AutoBound confirms one donor, recipient and imprint choice per transfer. See [the paired measurements](docs/Absorption.md) for timing and lock costs. The player skips known shop stock when the policy wants neither a purchase nor a redraw.
 
 ## Getting started
 

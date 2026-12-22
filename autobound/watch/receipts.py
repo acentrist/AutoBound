@@ -18,7 +18,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
     counts = Counter()
     actions_this_wave = Counter()
     deployed = {}
-    screens = Screens(resume="resume" in options)
+    screens = Screens(resume="resume" in options, legacy="controls" not in options)
     replacement = Replacement()
     manual = ManualCores()
     started = guarded = done = False
@@ -29,6 +29,11 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
     minimum = None
     speeds, observed = [], set()
     spin = stone = hp = fighters = None
+    single = "absorption" in options
+    if "controls" in options:
+        require(options["controls"] == 2 and single, "Unknown controller version")
+    if single:
+        require(options["absorption"] == "individual" and "bulk" not in options, "Unknown absorption mode")
     transfers = Transfers(options.get("bulk") is True)
     total_spent = shop_spent = damage = 0
     opening = previous_close = None
@@ -168,7 +173,9 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             intakes = transfers.close_wave()
             if waves is not None:
                 row = lineup.close(deployed, x, speeds, actions_this_wave, interval, grouped=intakes["grouped"])
-                if "bulk" in options:
+                if single or "bulk" in options:
+                    if single:
+                        intakes = {k: intakes[k] for k in ("individual", "individual_s", "unlocks", "lock_s")}
                     row.update({"absorb_" + key: value for key, value in intakes.items()})
                 waves.append(row)
             speeds.clear()
@@ -233,6 +240,8 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
     timing = dict(opening_s=round(opening, 3) if started else None, closed_s=round(completed, 3),
                   preparation_s=round(completed-battle_seconds, 3), combat_s=round(battle_seconds, 3))
     absorption = transfers.report(pending)
+    if single:
+        absorption = {k: absorption[k] for k in ("mode", "individual", "individual_s", "unlocks", "lock_s")}
     extra = {"checkpoint": checkpoint, "checkpoint_owned": checkpoint_owned} if checkpoint else {}
     if resumed_after:
         extra.update(resumed_after=resumed_after, completed_here=closed-resumed_after)
@@ -251,7 +260,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                   frames=frame, events=num, minimum_hp=minimum, native_speeds=sorted(observed), elapsed_s=round(at, 3),
                   damage_waves=damage, spin_gold=total_spent, shop_essence=shop_spent,
                   detail=result.get("detail"), timing=timing, **extra)
-    if "bulk" in options and not options["inspect"]:
+    if (single or "bulk" in options) and not options["inspect"]:
         report["absorption"] = absorption
     return report
 

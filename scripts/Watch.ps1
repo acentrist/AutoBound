@@ -8,7 +8,6 @@ param(
     [string]$RunDir,
     [string]$Resume,
     [switch]$NoPointer,
-    [switch]$NoBulk,
     [switch]$TraceLayout,
     [switch]$InspectTitle,
     [switch]$AssembleOnly
@@ -49,7 +48,6 @@ if ($Resume) {
 }
 if ($TraceLayout) { $buildArgs += '--trace' }
 if ($NoPointer) { $buildArgs += '--no-pointer' }
-if ($NoBulk) { $buildArgs += '--no-bulk' }
 if ($InspectTitle) { $buildArgs += '--inspect' }
 & $python -B -X utf8 $AutoBoundCli watch @buildArgs
 if ($LASTEXITCODE) { throw 'Watch assembly did not pass. No game files were changed.' }
@@ -97,8 +95,7 @@ try {
     Write-Host 'Hover to inspect. Combat speed and F8 are yours. Other game commands are ignored.'
     if (!$InspectTitle) {
         Write-Host 'A private checkpoint is saved after each completed wave. F8 keeps the last one.'
-        if ($NoBulk) { Write-Host 'Absorption mode   Individual only (-NoBulk).' }
-        else { Write-Host 'Absorption mode   Hold for verified groups. Individual for marks and other transfers.' }
+        Write-Host 'Each absorption uses one donor and a confirmed imprint choice.'
     }
     Write-Host 'Keep this window open. Progress and decisions are saved in the run folder.'
     Start-Process -FilePath $SteamExe -WindowStyle Hidden -ArgumentList @('-applaunch','4459590','--disable-console','--mod-dir',('"'+$mods+'"'))

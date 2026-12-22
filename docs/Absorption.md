@@ -1,6 +1,6 @@
 # Absorption timing on build 27477013
 
-After shortening the guide's movement and button waits, **six donors** was the first measured group where a hold was quicker on a protected roster. The gain was only 0.093 s. The player requires at least 0.25 s of estimated benefit after protection. Larger groups matter much more.
+After shortening the guide's movement and button waits, **six donors** was the first measured group where a hold was quicker on a protected roster. The gain was only 0.093 s. New sessions use individual transfers only. The earlier hold comparison remains here as a record of why the player no longer manages groups.
 
 ## Paired measurements
 
@@ -29,16 +29,12 @@ Each size ran three times per method. The order alternated between pairs. Indivi
 
 In total each method processed 420 donors. The individual route took 211.212 s. The hold route took 168.172 s plus 5.915 s for seven locks and seven releases, saving 37.125 s. This assumes reuse across all trials. Seven new locks alone cost 4.317 s, enough to outweigh even the 24-donor saving for a single isolated group. The order of panels affected release times. This one machine and roster cannot establish a universal crossover.
 
-## How the player decides
+## Choice for visible play
 
-The [planner](../lua/policy/Intake/10_hold.lua) first projects the individual decisions. The game can transfer or upgrade an imprint during a hold. AutoBound uses only conversions with the same recipient, donor set, rewards and final imprints. It confirms each required lock on screen before checking the native list again. A donor with a foreign lock remains protected.
-
-The estimate uses 0.495 s per individual conversion, 0.34 s to open and start a hold, the native removal schedule, and 0.65 s per lock operation. A temporary reserve costs two operations. With ten or more waves left or no fixed end, the estimate spreads setup for retained fighters over three groups. Short runs charge the full cost up front. Future groups are uncertain. The session report always counts the actual cost of each toggle.
+A single conversion took roughly half a second and left a checked receipt for exactly one donor. In the live campaign, upgrade opportunities and changes of recipient break up runs of compatible conversions. Keeping the full team locked across a long sequence is optimistic. The player now selects each imprint individually and never starts a group or creates a lock. It can release a saved lock owned by an earlier version when the selected donor requires it.
 
 ## Reading campaign results
 
 Each verified launch writes `timing.json`. Its action times are totals. `before_input_s` includes time waiting for a legal Hammer window or a visible target. `input_s` measures the remaining steps, such as movement and drop. `receipt_s` includes native game timing after delivery. The shop summary counts completed visits, including both buying and rerolling. A visit with neither action is empty. `skipped` counts current stock that the policy declined before entry.
 
-When at least one hold finishes, `holds.csv` lists each group and `holds_by_size.csv` groups them by donor count. Setup goes to the first confirmed group that used the lock. Release goes to that same group even if it happened later. Unassigned costs, such as releasing a lock inherited from another launch, appear in the session total. Partial holds never count as successes.
-
-The estimated individual time uses the median of at least three complete single conversions on that same recipient with five marks, multiplied by donor count. It excludes gaps between separate requests. Without enough evidence the estimate stays blank. The session estimate deducts all lock costs and stays blank if any group lacks a comparison. These estimates describe the current launch. The controlled comparison above measured both paths directly.
+The transfers section groups completed individual actions by their actual imprint effect. Each sample includes the drag, panel, choice and confirmed result. The reported median and 95th percentile exclude incomplete actions, gaps between transfers and any earlier session.

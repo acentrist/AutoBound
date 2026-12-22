@@ -22,7 +22,6 @@ def main():
     parser.add_argument("--resume", metavar="RUN", help="Earlier private run folder or latest")
     parser.add_argument("--trace", action="store_true", help="Save local layout diagnostics and game frames")
     parser.add_argument("--no-pointer", action="store_true", help="Hide the automatic pointer during visible play")
-    parser.add_argument("--no-bulk", action="store_true", help="Use only individual absorption controls")
     parser.add_argument("--inspect", action="store_true", help="Observe the title only, without inputs")
     args = parser.parse_args()
     if args.assemble:
@@ -37,10 +36,10 @@ def main():
                 parser.error(f"Cannot resume this session. {exc}")
             print(f"Continuing after W{source['ref']['after']} from {folder}")
         info = assemble(args.game, args.assemble, args.waves, args.trace, args.inspect,
-                        pointer=not args.no_pointer, bulk=not args.no_bulk, continuation=source)
+                        pointer=not args.no_pointer, continuation=source)
         print(f"Verified build {info['options']['build']} and compiled the input driver.")
     else:
-        require(not (args.inspect or args.trace or args.waves or args.no_pointer or args.no_bulk or args.resume),
+        require(not (args.inspect or args.trace or args.waves or args.no_pointer or args.resume),
                 "Launch settings do not apply to replay")
         if args.progress:
             print(json.dumps(audit(args.progress, progress=True), ensure_ascii=True, indent=2))
