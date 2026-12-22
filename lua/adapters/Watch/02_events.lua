@@ -45,13 +45,19 @@ function W.find(id,list)
    end
    return found
 end
-local function locate(c)
+local function locate(c,p)
    local screen,ctx=W.surface()
    if screen~=c.screen then return end
    if c.via=="hammer"then return slot.spin and slot.spin.active end
    if c.via=="symbol"then return ui._manualCoreTargetingKey and lastLayout and lastLayout.grid end
    local targets=Controller.bridge.targets(ctx)or {}
    if c.via=="roster"then
+      -- A lifted unit leaves the controller list. When it was the only
+      -- fighter, continue just this drag on the still-visible field.
+      if p and p.name=="place"and p.held and #W.b.rosterUnits==1 then
+         return p.held._held~=false and rawequal(W.b.rosterUnits[1],p.held)
+            and W.id(p.held)==p.info.id and W.find("ready",targets)
+      end
       for _,v in ipairs(targets)do if v.group=="unit"then return true end end
       return
    end
@@ -137,7 +143,7 @@ function W.poll()
       assert(not W.inBattle and not (W.b and W.b.mode=="battle"),"Battle already underway")
       if p.guard then assert(p.guard(),"Stale control for "..p.name)end
       if p.ready and not p.ready()then return true end
-      local target=assert(locate(p.control),"Lost control "..p.control.id.." for "..p.name)
+      local target=assert(locate(p.control,p),"Lost control "..p.control.id.." for "..p.name)
       local step,done=deliver(p,target)
       W.record("delivery",{action=p.id,control=p.control,step=step})
       if done then p.up=W.frame end

@@ -270,6 +270,28 @@ end
 local function unit(x,sym)
    return {x=x,y=200,sym=sym or "W",grade="normal",absorbLV=1,rank=1,imprints={},randomOptions={}}
 end
+function placeLastUnit(change)
+   local u=unit(255)
+   b.rosterUnits={u};b.rosterSymbols={"W"}
+   local t={placed={}}
+   function b:clampToRosterArea(x,y)return x,y end
+   local old=Controller.bridge.targets
+   Controller.bridge.targets=function()
+      if u._held or change=="hidden"then return {{id="ready"}}end
+      return old()
+   end
+   assert(W.place(t))
+   if change=="hidden"then assert(not W.pending and not u._held);return end
+   for i=1,12 do if u._held then break end;step()end
+   assert(u._held and W.pending.move=="lift")
+   if change=="shop"then ui._shopMode=true end
+   if change=="replaced"then b.rosterUnits={unit(255)}end
+   if change=="released"then b:setRosterHeld(u,false)end
+   act("place",nil,function()
+      assert(not u._held and u.x==W.pending.info.x and u.y==W.pending.info.y)
+   end)
+   assert(t.placed[W.id(u)]and not W.place(t))
+end
 local pointer
 local function pick(field,donor,sym,x,y)
    assert(donor==field.rosterUnits[2]and sym==donor.sym)

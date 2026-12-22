@@ -85,6 +85,13 @@ class Workflows(unittest.TestCase):
         self.assertEqual(out["transactions"], {"arm": 3, "core_symbol": 1, "spin": 1})
         self.assertEqual(self.play("armSpin", True, "Spin changed")["actions"], 3)
 
+    def test_only_held_unit_disappears_from_controller_targets(self):
+        self.assertEqual(self.play("placeLastUnit")["transactions"], {"place": 1})
+        self.assertEqual(self.play("placeLastUnit", "hidden")["actions"], 0)
+        for step, error in [("shop", "Lost control"), ("replaced", "Stale control"), ("released", "Lost control")]:
+            with self.subTest(step=step):
+                self.assertEqual(self.play("placeLastUnit", step, error)["actions"], 0)
+
     def test_intake(self):
         self.assertEqual(self.play("mergeByDrag")["actions"], 3)
         self.assertEqual(self.play("mergeByDrag", True, "preview differs")["actions"], 1)
