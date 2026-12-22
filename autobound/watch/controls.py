@@ -14,7 +14,7 @@ SCREENS = {
     "core": "core_select core_skip core_park core_defer core_reroll core_confirm core_discard",
     "modal": "hire_pick omen promote awaken intake bulk_intake door",
     "field": ("inventory_open core_resume arm core_symbol shop_open stone_open hire_open spin stone_spin "
-              "nudge hammer_stop absorb_mode absorb_drag place battle"),
+              "nudge hammer_stop absorb_mode absorb_lock absorb_drag place battle"),
     "shop": "shop_buy shop_reroll shop_close",
     "stones": "stone",
 }
@@ -22,13 +22,13 @@ SCREEN = {name: screen for screen, choices in SCREENS.items() for name in choice
 SHORTCUTS = dict(absorb_mode="absorb", battle="battle", shop_open="shop", stone_open="stone",
                  spin="spin", stone_spin="spin")
 METHODS = dict(menu_favorite_open="favorite", arm="inventory", hire_open="inventory", hammer_stop="hammer",
-               bulk_intake="hold",
+               bulk_intake="hold", absorb_lock="lock",
                absorb_drag="roster", place="roster", core_symbol="symbol")
 TARGET = dict(menu_title="menu1", menu_endless="mode2", menu_stage="stage1", menu_confirm="yes",
               menu_difficulty="diff2", menu_nudge="machine1", shop_open="section_shop",
               shop_reroll="shop_reroll1", shop_close="section_battlefield", stone_open="section_stone",
               spin="spin", stone_spin="spin", battle="ready", absorb_mode="absorb", absorb_drag="roster",
-              place="roster", core_resume="corescroll", core_defer="core_back", core_park="core_back",
+              absorb_lock="absorbLock", place="roster", core_resume="corescroll", core_defer="core_back", core_park="core_back",
               core_discard="core_right",
               core_confirm="core_right", core_reroll="core_right")
 DESTINATIONS = {
@@ -115,6 +115,8 @@ class Screens:
             command = key
         via = "action" if command else METHODS.get(name, "target")
         require(c["via"] == via and c.get("command") == command, "Wrong controller method")
+        if via == "lock":
+            return ["preview", "activate"]
         return ["lift", "move", "drop"] if via == "roster" else ["activate"]
 
     def accept(self, name, info, receipt):

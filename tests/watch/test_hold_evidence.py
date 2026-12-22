@@ -21,7 +21,7 @@ def replay(case):
     return proof.close(case["receipt"])
 
 
-def journal(case, *, enabled=True, interrupt=False, button="imprint_absorbAll_7"):
+def journal(case, *, enabled=True, interrupt=False, button="imprint_absorbAll_7", toggles=()):
     options = dict(waves=0, inspect=False, build=assemble.BUILD, bulk=enabled)
     events = []
 
@@ -33,19 +33,29 @@ def journal(case, *, enabled=True, interrupt=False, button="imprint_absorbAll_7"
     emit("guard", identity="AutoBoundWatch")
     emit("start", wave=0, empty=True, stage=1, endless=True, machine="nudge", hp=7)
     preview = case["info"]["preview"]
+    lock = dict(id="absorbLock", screen="field", via="lock")
+    for action, (uid, protect) in enumerate(toggles, 1):
+        info = dict(id=uid, enabled=protect, before=not protect, count=preview["count"])
+        emit("request", action=action, name="absorb_lock", info=info, control=lock)
+        for step in ("preview", "activate"):
+            emit("delivery", action=action, step=step, control=lock)
+        emit("accepted", action=action, name="absorb_lock",
+             receipt=dict(id=uid, locked=protect, count=preview["count"]))
+    first = len(toggles) + 1
     drag = dict(id="roster", screen="field", via="roster")
     hold = dict(id=button, screen="modal", via="hold")
-    emit("request", action=1, name="absorb_drag", info=preview, control=drag)
+    emit("request", action=first, name="absorb_drag", info=preview, control=drag)
     for step in ("lift", "move", "drop"):
-        emit("delivery", action=1, step=step, control=drag)
-    emit("accepted", action=1, name="absorb_drag", receipt={k: preview[k] for k in ("victim", "receiver", "signature")})
-    emit("request", action=2, name="bulk_intake", info=case["info"], control=hold)
-    emit("delivery", action=2, step="activate", control=hold)
+        emit("delivery", action=first, step=step, control=drag)
+    emit("accepted", action=first, name="absorb_drag",
+         receipt={k: preview[k] for k in ("victim", "receiver", "signature")})
+    emit("request", action=first+1, name="bulk_intake", info=case["info"], control=hold)
+    emit("delivery", action=first+1, step="activate", control=hold)
     for row in case["steps"][:2] if interrupt else case["steps"]:
-        emit("state", action=2, absorbed=row)
+        emit("state", action=first+1, absorbed=row)
     if not interrupt:
-        emit("accepted", action=2, name="bulk_intake", receipt=case["receipt"])
-    result = dict(reason="operator", accepted=1 if interrupt else 2, isolated=True, closed=0)
+        emit("accepted", action=first+1, name="bulk_intake", receipt=case["receipt"])
+    result = dict(reason="operator", accepted=first if interrupt else first+1, isolated=True, closed=0)
     if interrupt:
         result["pending"] = "bulk_intake"
     emit("end", **result)
@@ -83,6 +93,25 @@ class HoldEvidence(unittest.TestCase):
         self.assertEqual([row["victim"] for row in case["steps"]], [9, 14, 13, 12, 11, 10])
         self.assertEqual((case["receipt"]["gold"], case["receipt"]["essence"]), (375, 13))
         self.assertEqual(case["receipt"]["level"], 322)
+
+    def test_lock_ownership_and_cost(self):
+        case = self.run_case("ok")
+        toggles = [(9, True), (1, True), (9, False)]
+        events, result, options = journal(case, toggles=toggles)
+        metrics = receipts.verify(events, result, options)["absorption"]
+        self.assertEqual((metrics["locks"], metrics["unlocks"], metrics["lock_s"]), (2, 1, 9))
+        self.assertEqual(metrics["grouped_with_locks_s"], metrics["grouped_s"] + 9)
+        events[6]["data"]["receipt"]["id"] = 10
+        with self.assertRaisesRegex(ValueError, "Wrong lock receipt"):
+            receipts.verify(events, result, options)
+        for changes, reason in [
+            ([(1, False)], "ownership"), ([(1, True), (1, True)], "ownership"),
+            ([(9, True)], "still locked"), ([(11, True)], "Locked bulk donor"),
+        ]:
+            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, reason):
+                receipts.verify(*journal(case, toggles=changes))
+        with self.assertRaisesRegex(ValueError, "ownership"):
+            receipts.verify(*journal(case, toggles=toggles, enabled=False))
 
     def test_changed_preview_or_protection_blocks_delivery(self):
         for fault in ("unlock", "donor", "changed", "swapped", "queue", "stale"):

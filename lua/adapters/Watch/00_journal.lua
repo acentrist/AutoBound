@@ -81,6 +81,8 @@ function W.progress(p,r)
    elseif name=="promote"then line="Promoted to "..Expedition.book.forms[r.form].name
    elseif name=="awaken"then line="Awakening "..r.stage.." | "..label("awakening",r.choice)
    elseif name=="door"then line="Door "..info.depth.." | "..r.reward
+   elseif name=="absorb_lock"then
+      line=(r.locked and "Protected unit "or "Released unit ")..r.id
    elseif name=="bulk_intake"then line=("Held absorb | %d conversions | Lv%d"):format(r.taken,r.level)
    end
    if line then W.status(line,true)end

@@ -27,7 +27,10 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
     speeds, observed = [], set()
     spin = merge = stone = hp = fighters = None
     grouped = grouped_wave = 0
-    hold_seconds = single_seconds = 0.0
+    hold_seconds = single_seconds = lock_seconds = 0.0
+    locks = unlocks = 0
+    owned = set()
+    skipped = Counter()
     preview_time = None
     total_spent = shop_spent = damage = 0
     opening = previous_close = None
@@ -58,10 +61,17 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             pending = dict(name=x["name"], expected=steps, control=x["control"], last=frame, info=x["info"], at=at)
             if merge:
                 require(x["name"] in ("intake", "bulk_intake", "imprint_select"), "Outstanding absorption preview")
+            if x["name"] == "absorb_lock":
+                info = x["info"]
+                require(options.get("bulk") is True and info["enabled"] is (info["id"] not in owned),
+                        "Unexpected lock ownership")
+            if x["name"] == "absorb_drag":
+                require(x["info"]["victim"] not in owned, "Selected donor still locked")
             if x["name"] == "bulk_intake":
                 require(options.get("bulk") is True and merge and merge == x["info"]["preview"],
                         "Unrequested bulk absorption")
                 pending["hold"] = BulkIntake(x["info"])
+                require(not owned.intersection(pending["hold"].remaining), "Locked bulk donor")
         elif kind == "delivery":
             require(pending and pending["expected"] and x["action"] == actions + 1 and frame > pending["last"],
                     "Unexpected delivery or same-frame action")
@@ -105,6 +115,14 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                 spin[2].add(receipt["col"])
             elif name == "nudge":
                 require(not spin and receipt["wave"] == closed+1, "Unsettled Nudge")
+            elif name == "absorb_lock":
+                lock_seconds += at - pending["at"]
+                if receipt["locked"]:
+                    owned.add(receipt["id"])
+                    locks += 1
+                else:
+                    owned.remove(receipt["id"])
+                    unlocks += 1
             elif name == "absorb_drag":
                 require(not merge, "Overlapping intake")
                 merge = info
@@ -195,6 +213,10 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             if x["reason"] == "inspected":
                 require(options["inspect"] and guarded and not actions, "Inspection sent input")
             done = True
+        elif kind == "state" and "holdSkipped" in x:
+            require(options.get("bulk") is True and not pending and merge and merge["victim"] == x["victim"]
+                    and x["holdSkipped"] in ("eligibility", "button"), "Unexpected hold fallback")
+            skipped[x["holdSkipped"]] += 1
         elif kind == "state" and "absorbed" in x:
             require(pending and "hold" in pending and not pending["expected"]
                     and frame > pending["last"] and x["action"] == actions + 1, "Unexpected hold step")
@@ -214,7 +236,9 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                   preparation_s=round(completed-battle_seconds, 3), combat_s=round(battle_seconds, 3))
     absorption = dict(mode="hold" if options.get("bulk") else "individual",
                       individual=counts["intake"], groups=counts["bulk_intake"], grouped=grouped,
-                      individual_s=round(single_seconds, 3), grouped_s=round(hold_seconds, 3))
+                      individual_s=round(single_seconds, 3), grouped_s=round(hold_seconds, 3),
+                      locks=locks, unlocks=unlocks, lock_s=round(lock_seconds, 3),
+                      grouped_with_locks_s=round(hold_seconds + lock_seconds, 3), skipped=dict(skipped))
     if pending and "hold" in pending:
         proof = pending["hold"]
         absorption["unfinished"] = dict(observed=proof.taken, remaining=len(proof.remaining))

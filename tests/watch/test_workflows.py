@@ -131,6 +131,8 @@ class Workflows(unittest.TestCase):
                 out = self.play("heldTransfers", fault, bulk=fault != "off")
                 self.assertEqual(out["transactions"], {"absorb_drag": 1, "intake": 1})
                 self.assertEqual(out["absorption"]["mode"], "individual" if fault == "off" else "hold")
+                reason = "button" if fault == "hidden" else "eligibility"
+                self.assertEqual(out["absorption"]["skipped"], {} if fault == "off" else {reason: 1})
 
     def test_stale_hold_partial_and_wrong_donor_cannot_retry(self):
         for fault, why in [("stale", "Stale control"), ("interrupted", "Incomplete bulk"),
