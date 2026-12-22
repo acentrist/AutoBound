@@ -1,6 +1,6 @@
 # AutoBound player guide
 
-Run a private Stage 1 Endless session in Slotbound on Windows. The game uses its ordinary animation and combat timing. Your profile is read at launch. The session does not save progress, unlock achievements or submit a leaderboard score.
+Run a private Stage 1 Endless session in Slotbound on Windows. The game uses its ordinary animation and combat timing. AutoBound reads your profile at launch and saves its own progress under `runs`. It leaves your normal save alone and disables achievements and leaderboard submissions.
 
 ## Before you start
 
@@ -10,17 +10,38 @@ Run a private Stage 1 Endless session in Slotbound on Windows. The game uses its
 
 ## Play
 
-1. Double-click **AutoBound.cmd**. The first launch downloads the pinned Lovely 0.10.0 release and checks its digest. Keep the console open until cleanup finishes.
+1. Double-click **AutoBound.cmd** to start fresh or **Resume.cmd** to continue the latest private run. The first launch downloads the pinned Lovely 0.10.0 release and checks its digest. Keep the console open until cleanup finishes.
 2. Watch the game window and the console. AutoBound chooses the rate-ups, checks the Stone stand, shops, spins and manages the roster. The console shows the current wave, base HP, confirmed actions and elapsed time.
 3. Move the mouse to inspect characters or items. The guide uses Slotbound's own cursor image and yields for two seconds after movement. You can use the battle speed button or shortcut to choose 1×, 2× or 3×. Other gameplay commands, including drag, spin and purchase, are ignored.
 4. Press **F8** in the game to stop. Wait for the console to confirm removal of the temporary loader and verification of the journal. The next ordinary Steam launch uses normal controls.
 
+## Stop and resume
+
+The console prints **Private checkpoint saved after W…** when a wave has closed and the private save is on disk. If you stop during W42 after the W41 message, you will start again with W42 preparation. The game can make different random choices on a replay. F8 does not preserve a half-finished spin, purchase or battle.
+
+Keep the whole run folder, including `manifest.json` and `mods`. **Resume.cmd** looks under this copy of AutoBound's `runs\watch-*` folders. It opens the Stage 1 save control and compares the restored field with the previous observation before playing. Each launch gets a new folder. To select an older folder or one stored elsewhere, run `.\AutoBound.cmd -Resume "D:\AutoBound\runs\watch-..."` with its actual path.
+
+You need at least one confirmed checkpoint on the same supported game build. Earlier releases with only a journal, damaged data and defeated sessions cannot resume. A failed resume never starts a fresh run. Closing the game or killing a process cannot create a new checkpoint. If the launcher was interrupted, confirm that the temporary loader was removed before opening the game again.
+
+## Absorption
+
+AutoBound checks the game's hold button, the recipient and the entire list of eligible donors. It locks other characters first. Imprint choices, early development, reserved donors and small groups use individual controls. A visible hold button can still lead to a single transfer. The console shows the choice and the confirmed level or imprint change.
+
 ## Options
 
-From PowerShell in the extracted AutoBound folder, use `.\AutoBound.cmd -Waves 3` for three waves or `.\AutoBound.cmd -NoPointer` to hide the moving guide. Both options can be combined. Without a wave limit, AutoBound continues until stopped, defeated or unable to confirm the next action.
+From PowerShell in the extracted AutoBound folder, combine these options as needed.
+
+| Command | Result |
+|---|---|
+| `.\AutoBound.cmd -Waves 3` | Start at W1 and close after W3. |
+| `.\Resume.cmd -Waves 10` | Continue through W10. The limit is the final wave number across all launches. |
+| `.\AutoBound.cmd -NoPointer` | Hide the moving guide. |
+| `.\Resume.cmd -NoBulk` | Use individual transfers. Previously protected donors can still be released when needed. |
+
+Without a wave limit, AutoBound continues until stopped, defeated or unable to confirm the next action.
 
 ## Results
 
-The console prints the local run folder under `runs`. Read `session.json` for the outcome, `waves.csv` for timing, HP and victories, and `formation.csv` for placements, levels and imprints. A blocked run stops before repeating an uncertain transaction. See `mods/blocked.json` when present. Keep the run folder for diagnosis.
+The console prints the local run folder. Read `session.json` for the outcome, `waves.csv` for timing, HP and victories, and `formation.csv` for placements, levels and imprints. A resumed report records `resumed_after` and `completed_here`. Win counts and tables cover only this launch. A blocked run stops before repeating an uncertain transaction. See `mods/blocked.json` when present. Keep the run folder for diagnosis.
 
 If a session is interrupted, check the console for a cleanup warning. Never overwrite a pre-existing loader. A different Steam build needs a fresh catalog review. The full development checkout contains the capture tools and tests.
