@@ -25,7 +25,7 @@ TOML = "Watch/lovely.toml"
 PILOT = (POLICY[0], POLICY[1], "Pivot/10_route.lua", *VANGUARD, PRIORITIES, *LONG_POLICY, *MENU_FILES,
          "Menus/18_opening.lua", "Formation/10_spacing.lua")
 PLATFORM = ("Watch/00_journal.lua", "Watch/01_guard.lua", "Watch/02_events.lua", "Watch/03_layout.lua",
-            "Watch/04_input.lua")
+            "Watch/04_input.lua", "Watch/05_pointer.lua")
 CONTROLS = ("Watch/10_title.lua", "Watch/20_field.lua", "Watch/30_menus.lua", "Watch/40_spins.lua",
             "Watch/50_roster.lua", "Watch/60_turn.lua", "Watch/90_loop.lua")
 DEFAULT_GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Slotbound")
@@ -51,14 +51,14 @@ def installed(game):
     return files
 
 
-def compose(waves=0, trace=False, inspect=False):
+def compose(waves=0, trace=False, inspect=False, *, pointer=True):
     require(type(waves) is int and 0 <= waves <= 9999, "Invalid wave horizon")
-    require(type(trace) is bool and type(inspect) is bool, "Invalid diagnostic settings")
+    require(type(trace) is bool and type(inspect) is bool and type(pointer) is bool, "Invalid display settings")
     check_orders()
     check_menus()
     book = load_book()
     require(str(book["build"]) == BUILD, "Wrong roster build")
-    options = dict(waves=waves, inspect=inspect, trace=trace or inspect, build=BUILD)
+    options = dict(waves=waves, inspect=inspect, trace=trace or inspect, build=BUILD, pointer=pointer and not inspect)
     text = ["local Expedition={}", "local Watch=" + lua_value(options), "Watch.labels=" + lua_value(labels())]
     parts = {}
     for name in (*PILOT, *PLATFORM, *CONTROLS):
@@ -72,11 +72,11 @@ def compose(waves=0, trace=False, inspect=False):
     return "\n".join(text), options, parts
 
 
-def assemble(game, folder, waves=0, trace=False, inspect=False):
+def assemble(game, folder, waves=0, trace=False, inspect=False, *, pointer=True):
     """Validate all artifacts and compile the full chunk without running it."""
     game = Path(game).resolve(strict=True)
     files = installed(game)
-    program, settings, pieces = compose(waves, trace, inspect)
+    program, settings, pieces = compose(waves, trace, inspect, pointer=pointer)
     with Lua(game / "lua51.dll") as vm:
         vm.execute("function checkWatch(s) assert(loadstring(s,'@watch.lua')) end")
         vm.call("checkWatch", program)

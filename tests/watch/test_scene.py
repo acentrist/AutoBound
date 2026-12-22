@@ -42,8 +42,8 @@ class WatchBoundary(unittest.TestCase):
 
 @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
 class Scene(unittest.TestCase):
-    def session(self, inspect, initial=3, change=True, inputs=""):
-        program, options, _ = assemble.compose(2, inspect=inspect)
+    def session(self, inspect, initial=3, change=True, inputs="", *, pointer=True):
+        program, options, _ = assemble.compose(2, inspect=inspect, pointer=pointer)
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         source = Path(__file__).with_name("scene.lua").read_text(encoding="utf8")
         with Lua(DLL) as v:
@@ -79,6 +79,22 @@ class Scene(unittest.TestCase):
         screens = [e["data"]["receipt"]["screen"] for e in self.events
                    if e["kind"] == "accepted" and e["data"]["name"].startswith("menu_")]
         self.assertEqual(screens, ["endless", "stage", "difficulty", "nudge", "field"])
+
+    def test_pointer_does_not_change_a_frame_or_action(self):
+        def journal(pointer):
+            self.session(False, pointer=pointer, inputs="""
+                cursorImage={}
+                love.graphics.draw=function()end
+                love.draw=function()love.graphics.draw(cursorImage,1,2)end
+            """)
+            return self.events[1:-1]
+        with_pointer = journal(True)
+        stats = self.result["pointer"]
+        self.assertEqual(stats["errors"], 0)
+        self.assertGreater(stats["native"], 0)
+        self.assertEqual(stats["targets"], self.result["accepted"])
+        self.assertEqual(journal(False), with_pointer)
+        self.assertNotIn("pointer", self.result)
 
     def test_speed_is_always_left_to_the_player(self):
         for initial in (1, 2, 3, None):

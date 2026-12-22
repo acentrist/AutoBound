@@ -46,6 +46,7 @@ if ($digest -cne $manifest.program -or $patchDigest -cne $manifest.patch -or
     $manifest.options.trace -or $manifest.options.inspect -or
     !$manifest.files.ContainsKey('Watch/02_events.lua') -or
     !$manifest.files.ContainsKey('Watch/04_input.lua') -or
+    !$manifest.files.ContainsKey('Watch/05_pointer.lua') -or !$manifest.options.pointer -or
     ($manifest.files.Keys -match '^(Practice|Lab|Clock|Sprint)/|^Expedition/24_hammer\.lua$') -or
     (Get-ChildItem -LiteralPath $watch -Filter '*.dll' -Recurse -File)) {
     throw 'Unexpected watch program or payload.'

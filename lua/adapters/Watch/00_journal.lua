@@ -89,7 +89,8 @@ function W.finish(reason,message)
    W.done=true
    if W.release then W.release()end
    local result={reason=reason,detail=message,closed=W.closed,accepted=W.accepted,
-                 pending=W.pending and W.pending.name,muted=W.muted,isolated=W.isolated or false}
+                 pending=W.pending and W.pending.name,muted=W.muted,isolated=W.isolated or false,
+                 pointer=W.pointerStats}
    W.record("end",result)
    W.status(reason..(message and " - "..message or ""),true)
    W.file("result.tmp",W.json(result),"wb")
@@ -104,4 +105,4 @@ end
 function W.traceState(label,info)
    if W.trace then W.file("trace.jsonl",W.json({frame=W.frame,wave=W.wave,label=label,info=info}))end
 end
-W.record("boot",{build=W.build,waves=W.waves,inspect=W.inspect,trace=W.trace})
+W.record("boot",{build=W.build,waves=W.waves,inspect=W.inspect,trace=W.trace,pointer=W.pointer})

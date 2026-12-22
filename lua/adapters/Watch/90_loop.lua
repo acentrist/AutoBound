@@ -39,7 +39,7 @@ love.run=function(...)
    local draw=assert(love.draw)
    W.status("loading the native title",true)
    love.draw=function(...)
-      draw(...)
+      if W.pointer then W.drawWithPointer(draw,...)else draw(...)end
       if not W.done then
          local ok,err=pcall(drive)
          if not ok then

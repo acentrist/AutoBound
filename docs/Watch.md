@@ -24,6 +24,14 @@ Move the pointer normally to see the game's tooltips and imprints. During this l
 * **F8** requests a clean stop. Use this for a final session report. Normal window controls remain available. Closing the game directly may interrupt a transaction.
 * Other gameplay keyboard, mouse button, wheel, touch and controller events are ignored. The filter is local to the game process and has no effect on other applications or later ordinary launches. It keeps aggregate counts only. It does not log physical keys or pointer locations.
 
+### Following the pointer
+
+During preparation, the pointer follows the controls AutoBound selects. It moves from the donor to the recipient for an absorption. A short gold ring marks activation. The effect uses the game's cursor image when the window draws it directly. On other render paths a small gold arrow marks the target and the original pointer can remain visible. No Windows cursor movement or simulated mouse input is involved.
+
+Move your mouse to inspect an item or a character. The visual guide yields to you for two seconds after the last movement. Hover and tooltips continue to follow the physical mouse. The guide stays off in battle. Launch with `AutoBound.cmd -NoPointer` to disable it for a session.
+
+The [renderer](../lua/adapters/Watch/05_pointer.lua) maps the current control's focus point into the game viewport. It skips a missing or out-of-bounds point and leaves the controller timing alone. The `pointer` section in `mods/result.json` counts targets, unavailable points, native cursor frames, fallback frames and rendering errors. It stores no pointer positions.
+
 ## How the session works
 
 The [driver](../lua/adapters/Watch) runs after a normal game draw. It reads the active controller context, locates enabled targets and checks them again on a later frame. It dispatches the game's named actions or activates a rendered control through the controller bridge. A few controls need a game-local point, such as a right-click on an inventory icon or a selected reel cell. It never moves your Windows cursor or queues simulated LÖVE mouse events.

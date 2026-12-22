@@ -3,6 +3,7 @@ do
 local B,T,V=Expedition.book,Expedition.transfer,Expedition.vanguard
 local nextId=0
 local identities=setmetatable({},{__mode="k"})
+function W.knownId(u)return identities[u]end
 W.branches={}
 function W.id(u)
    local n=identities[u]

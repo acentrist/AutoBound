@@ -8,7 +8,7 @@ Start Steam, close Slotbound and open [AutoBound.cmd](AutoBound.cmd). Use the ma
 
 Watch the game window and the console. AutoBound uses the game's active controller targets, selects up to two core rate-ups, checks the Stone stand and opens the shop before purchasing. Hover over a unit to inspect it. The launcher ignores manual game commands such as spins, purchases and drags. You can still choose 1×, 2× or 3× during battle. Press **F8** in Slotbound to stop. Keep the console open until cleanup finishes. Use `AutoBound.cmd -Waves 3` for a short run.
 
-After play, open `session.json`, `waves.csv` and `formation.csv` in the printed run folder. These show confirmed actions, battle outcomes and where each unit actually entered combat. See [local diagnostics](docs/Watch.md#local-diagnostics) for an interrupted run.
+The [on-screen pointer](docs/Watch.md#following-the-pointer) follows AutoBound's selections. Move your mouse to inspect a character. Use `AutoBound.cmd -NoPointer` to hide this effect. After play, open `session.json`, `waves.csv` and `formation.csv` in the printed run folder. These show confirmed actions, battle outcomes and where each unit actually entered combat. See [local diagnostics](docs/Watch.md#local-diagnostics) for an interrupted run.
 
 **Private session.** Purchases, rate-ups and the run stay in memory. There is no continuation save, achievement unlock or leaderboard submission.
 

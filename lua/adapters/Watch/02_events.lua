@@ -58,7 +58,7 @@ local function locate(c,p)
          return p.held._held~=false and rawequal(W.b.rosterUnits[1],p.held)
             and W.id(p.held)==p.info.id and W.find("ready",targets)
       end
-      for _,v in ipairs(targets)do if v.group=="unit"then return true end end
+      for _,v in ipairs(targets)do if v.group=="unit"then return targets end end
       return
    end
    return W.find(c.id,targets)
@@ -103,13 +103,15 @@ function W.issue(name,id,details,ack,guard,timeout,ready)
    local command=shortcuts[name]
    if name=="nudge"and id:match("^nudge[123]$")then command=id end
    local c={id=id,screen=screen,via=command and "action"or methods[name]or "target",command=command}
-   if not locate(c)then return W.wait(screen.." / "..id)end
+   local target=locate(c)
+   if not target then return W.wait(screen.." / "..id)end
    local now=W.time()
    local delay=c.via=="hammer"and 0 or screen=="modal"and .48 or screen=="core"and .32 or .18
    local p={id=W.accepted+1,name=name,control=c,info=details,start=W.frame,issued=now,delay=delay,
             last=now,
             deadline=now+(timeout or 12),guard=guard,ready=ready,ack=ack}
    W.pending=p
+   if W.pointer then W.pointAt(p,target)end
    W.record("request",{action=p.id,name=name,control=c,info=details})
    W.status(name)
    return true
@@ -145,6 +147,7 @@ function W.poll()
       if p.ready and not p.ready()then return true end
       local target=assert(locate(p.control,p),"Lost control "..p.control.id.." for "..p.name)
       local step,done=deliver(p,target)
+      if W.pointer then W.pointAt(p,target,step)end
       W.record("delivery",{action=p.id,control=p.control,step=step})
       if done then p.up=W.frame end
    end
