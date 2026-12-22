@@ -93,6 +93,31 @@ class Scene(unittest.TestCase):
                    if e["kind"] == "accepted" and e["data"]["name"].startswith("menu_")]
         self.assertEqual(screens, ["endless", "stage", "difficulty", "nudge", "field"])
 
+    def test_game_over_ends_an_uncapped_run_once_without_restart_or_new_save(self):
+        report = self.session(False, change=False, waves=0, inputs="""
+            local entered
+            function injectTestInput(tick)
+               local b=battlefield
+               if not b or b.mode~="battle" or b.wave.id~=2 then return end
+               entered=entered or tick
+               if tick-entered==15 then
+                  b.baseHP=0;b.gameOver=true
+                  package.loaded["src.game.achievements"].onWaveEnd(b,
+                     {waveId=2,victory=false,duration=1,allyDeaths=1})
+               end
+            end
+        """)
+        self.assertEqual((report["reason"], report["waves"], report["minimum_hp"]), ("defeat", 2, 0))
+        self.assertEqual((report["observed_wins"], report["observed_losses"]), (1, 1))
+        self.assertEqual(report["transactions"]["menu_endless"], 1)
+        self.assertEqual([e["kind"] for e in self.events[-2:]], ["closed", "end"])
+        self.assertTrue(self.events[-2]["data"]["terminal"])
+        self.assertEqual(report["checkpoint"]["after"], 1)
+        self.assertFalse((self.root / "checkpoint-2.json").exists())
+        for full in (report, receipts.verify(self.events[:-1], None, self.options, progress=True)):
+            with self.assertRaisesRegex(ValueError, "defeated run"):
+                checkpoints.continuation(self.root, full, assemble.BUILD, 0)
+
     def test_pointer_does_not_change_a_frame_or_action(self):
         def journal(pointer):
             self.session(False, pointer=pointer, inputs="""

@@ -41,7 +41,7 @@ From PowerShell in the extracted AutoBound folder, combine these options as need
 | `.\Resume.cmd -Waves 10` | Continue through W10. The limit is the final wave number across all launches. |
 | `.\AutoBound.cmd -NoPointer` | Hide the moving guide. |
 
-Without a wave limit, AutoBound continues until stopped, defeated or unable to confirm the next action.
+Without a wave limit, AutoBound plays one run until stopped, defeated or unable to confirm the next action. On game over it records `defeat`, quits Slotbound and removes the temporary loader. The console waits for a key to close. AutoBound never starts another run or retries a defeated one automatically.
 
 ## Results
 
