@@ -232,6 +232,9 @@ def confirm(name, info, receipt):
     elif name == "intake":
         require(receipt["id"] == info["receiver"] != info["victim"] and receipt["level"] == info["expected"]
                 and receipt["marks"] == info["marks"] and receipt["count"] == info["count"]-1, "Intake mismatch")
+    elif name == "bulk_intake":
+        require(receipt["id"] == info["preview"]["receiver"]
+                and receipt["count"] + receipt["taken"] == info["preview"]["count"], "Bulk intake mismatch")
     elif name == "place":
         if "nominal" in info:
             orig = info["nominal"]

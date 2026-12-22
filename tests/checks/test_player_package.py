@@ -46,17 +46,20 @@ class PlayerPackage(unittest.TestCase):
         help_text = python("-m", "autobound", "--help")
         self.assertIn(b"watch", help_text)
         self.assertNotIn(b"expedition", help_text)
-        self.assertIn(b"--no-pointer", python("-m", "autobound", "watch", "--help"))
+        options = python("-m", "autobound", "watch", "--help")
+        self.assertIn(b"--no-pointer", options)
+        self.assertIn(b"--no-bulk", options)
         index = json.loads(python("ab.py", "lua-sources"))
         self.assertTrue(all(Path(path).is_relative_to(self.player.resolve()) for path in index.values()))
         self.assertIn(assemble.TOML, index)
         fingerprints = json.loads(python("-c", """
 import hashlib, json
 from autobound.watch.assemble import compose
-print(json.dumps([hashlib.sha256(compose(w, pointer=p)[0].encode()).hexdigest()
-                  for w, p in [(0, True), (151, True), (3, False)]]))
+print(json.dumps([hashlib.sha256(compose(w, pointer=p, bulk=b)[0].encode()).hexdigest()
+                  for w, p, b in [(0, True, True), (151, True, True), (3, False, True), (3, False, False)]]))
 """))
         self.assertEqual(self.manifest["program"], fingerprints[0])
-        for i, (waves, pointer) in enumerate([(0, True), (151, True), (3, False)]):
-            program, _, _ = assemble.compose(waves, pointer=pointer)
+        self.assertNotEqual(fingerprints[2], fingerprints[3])
+        for i, (waves, pointer, bulk) in enumerate([(0, True, True), (151, True, True), (3, False, True), (3, False, False)]):
+            program, _, _ = assemble.compose(waves, pointer=pointer, bulk=bulk)
             self.assertEqual(hashlib.sha256(program.encode()).hexdigest(), fingerprints[i])

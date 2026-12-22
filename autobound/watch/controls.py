@@ -12,7 +12,7 @@ SCREENS = {
               "menu_favorite_pick menu_favorite_page menu_stand"),
     "confirm": "menu_confirm",
     "core": "core_select core_skip core_park core_defer core_reroll core_confirm core_discard",
-    "modal": "hire_pick omen promote awaken intake door",
+    "modal": "hire_pick omen promote awaken intake bulk_intake door",
     "field": ("inventory_open core_resume arm core_symbol shop_open stone_open hire_open spin stone_spin "
               "nudge hammer_stop absorb_mode absorb_drag place battle"),
     "shop": "shop_buy shop_reroll shop_close",
@@ -22,6 +22,7 @@ SCREEN = {name: screen for screen, choices in SCREENS.items() for name in choice
 SHORTCUTS = dict(absorb_mode="absorb", battle="battle", shop_open="shop", stone_open="stone",
                  spin="spin", stone_spin="spin")
 METHODS = dict(menu_favorite_open="favorite", arm="inventory", hire_open="inventory", hammer_stop="hammer",
+               bulk_intake="hold",
                absorb_drag="roster", place="roster", core_symbol="symbol")
 TARGET = dict(menu_title="menu1", menu_endless="mode2", menu_stage="stage1", menu_confirm="yes",
               menu_difficulty="diff2", menu_nudge="machine1", shop_open="section_shop",
@@ -69,6 +70,9 @@ def target(name, info, actual):
         return f"class{info['pos']}"
     if name in ("awaken", "door"):
         return f"awakening{info['pos']}"
+    if name == "bulk_intake":
+        require(re.fullmatch(r"imprint_absorbAll_[1-7]", actual), "Unexpected hold control")
+        return actual
     if name == "intake":
         suffix = r"_[1-6]" if info["effect"] == "convert" else r"_[1-5]"
         require(info["effect"] in ("insert", "replace", "upgrade", "convert")

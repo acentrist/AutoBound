@@ -81,6 +81,7 @@ function W.progress(p,r)
    elseif name=="promote"then line="Promoted to "..Expedition.book.forms[r.form].name
    elseif name=="awaken"then line="Awakening "..r.stage.." | "..label("awakening",r.choice)
    elseif name=="door"then line="Door "..info.depth.." | "..r.reward
+   elseif name=="bulk_intake"then line=("Held absorb | %d conversions | Lv%d"):format(r.taken,r.level)
    end
    if line then W.status(line,true)end
 end
@@ -105,4 +106,4 @@ end
 function W.traceState(label,info)
    if W.trace then W.file("trace.jsonl",W.json({frame=W.frame,wave=W.wave,label=label,info=info}))end
 end
-W.record("boot",{build=W.build,waves=W.waves,inspect=W.inspect,trace=W.trace,pointer=W.pointer})
+W.record("boot",{build=W.build,waves=W.waves,inspect=W.inspect,trace=W.trace,pointer=W.pointer,bulk=W.bulk})

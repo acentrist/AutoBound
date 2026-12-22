@@ -18,13 +18,16 @@ def main():
     parser.add_argument("--waves", type=int, default=0, help="0 continues until defeat or a stop request")
     parser.add_argument("--trace", action="store_true", help="Save local layout diagnostics and game frames")
     parser.add_argument("--no-pointer", action="store_true", help="Hide the automatic pointer during visible play")
+    parser.add_argument("--no-bulk", action="store_true", help="Use only individual absorption controls")
     parser.add_argument("--inspect", action="store_true", help="Observe the title only, without inputs")
     args = parser.parse_args()
     if args.assemble:
-        info = assemble(args.game, args.assemble, args.waves, args.trace, args.inspect, pointer=not args.no_pointer)
+        info = assemble(args.game, args.assemble, args.waves, args.trace, args.inspect,
+                        pointer=not args.no_pointer, bulk=not args.no_bulk)
         print(f"Verified build {info['options']['build']} and compiled the input driver.")
     else:
-        require(not (args.inspect or args.trace or args.waves or args.no_pointer), "Launch settings do not apply to replay")
+        require(not (args.inspect or args.trace or args.waves or args.no_pointer or args.no_bulk),
+                "Launch settings do not apply to replay")
         if args.progress:
             print(json.dumps(audit(args.progress, progress=True), ensure_ascii=True, indent=2))
             return

@@ -7,6 +7,7 @@ param(
     [string]$LovelyZip,
     [string]$RunDir,
     [switch]$NoPointer,
+    [switch]$NoBulk,
     [switch]$TraceLayout,
     [switch]$InspectTitle,
     [switch]$AssembleOnly
@@ -42,6 +43,7 @@ $RunDir = [IO.Path]::GetFullPath($RunDir, (Get-Location).Path)
 $buildArgs = @('--assemble',$RunDir,'--game',$GameDir,'--waves',$Waves)
 if ($TraceLayout) { $buildArgs += '--trace' }
 if ($NoPointer) { $buildArgs += '--no-pointer' }
+if ($NoBulk) { $buildArgs += '--no-bulk' }
 if ($InspectTitle) { $buildArgs += '--inspect' }
 & $python -B -X utf8 $AutoBoundCli watch @buildArgs
 if ($LASTEXITCODE) { throw 'Watch assembly did not pass. No game files were changed.' }

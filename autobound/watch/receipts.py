@@ -8,6 +8,7 @@ from autobound.core.records import digest, load, read_lines, require
 from autobound.watch import lineup
 from autobound.watch.assemble import BUILD, MOD
 from autobound.watch.controls import Screens
+from autobound.watch.hold_checks import BulkIntake
 from autobound.watch.input_checks import ManualCores, Replacement, confirm, number, settlement
 
 
@@ -25,6 +26,9 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
     minimum = None
     speeds, observed = [], set()
     spin = merge = stone = hp = fighters = None
+    grouped = grouped_wave = 0
+    hold_seconds = single_seconds = 0.0
+    preview_time = None
     total_spent = shop_spent = damage = 0
     opening = previous_close = None
     battle_seconds = 0.0
@@ -51,7 +55,13 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             require(started != x["name"].startswith("menu_"), "Action outside the expected screen")
             require(battle is None and x["name"] != "speed", "Combat or speed input is disabled")
             steps = screens.request(x)
-            pending = dict(name=x["name"], expected=steps, control=x["control"], last=frame, info=x["info"])
+            pending = dict(name=x["name"], expected=steps, control=x["control"], last=frame, info=x["info"], at=at)
+            if merge:
+                require(x["name"] in ("intake", "bulk_intake", "imprint_select"), "Outstanding absorption preview")
+            if x["name"] == "bulk_intake":
+                require(options.get("bulk") is True and merge and merge == x["info"]["preview"],
+                        "Unrequested bulk absorption")
+                pending["hold"] = BulkIntake(x["info"])
         elif kind == "delivery":
             require(pending and pending["expected"] and x["action"] == actions + 1 and frame > pending["last"],
                     "Unexpected delivery or same-frame action")
@@ -98,10 +108,18 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             elif name == "absorb_drag":
                 require(not merge, "Overlapping intake")
                 merge = info
+                preview_time = pending["at"]
             elif name == "imprint_select":
                 require(merge and merge["index"] == info["slot"], "No requested imprint replacement")
             elif name == "intake":
                 require(merge == info, "Intake differs from preview")
+                single_seconds += at - preview_time
+                merge = None
+            elif name == "bulk_intake":
+                taken = pending["hold"].close(receipt)
+                grouped += taken
+                grouped_wave += taken
+                hold_seconds += at - preview_time
                 merge = None
             counts[name] += 1
             if started:
@@ -152,7 +170,8 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             battle_seconds += x["elapsed"]
             previous_close = at
             if waves is not None:
-                waves.append(lineup.close(deployed, x, speeds, actions_this_wave, interval))
+                waves.append(lineup.close(deployed, x, speeds, actions_this_wave, interval, grouped=grouped_wave))
+            grouped_wave = 0
             speeds.clear()
             actions_this_wave.clear()
             dropped = False
@@ -164,6 +183,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                     and x["accepted"] == actions and x.get("pending") == (pending and pending["name"]),
                     "End envelope mismatch")
             require(not pending or x["reason"] in ("operator", "blocked"), "Pending command at shutdown")
+            require(not merge or x["reason"] in ("operator", "blocked"), "Unfinished absorption")
             require(not replacement.expect or x["reason"] in ("operator", "blocked"),
                     "Incomplete core replacement")
             require(not (manual.picker or manual.armed) or x["reason"] in ("operator", "blocked"),
@@ -175,6 +195,10 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             if x["reason"] == "inspected":
                 require(options["inspect"] and guarded and not actions, "Inspection sent input")
             done = True
+        elif kind == "state" and "absorbed" in x:
+            require(pending and "hold" in pending and not pending["expected"]
+                    and frame > pending["last"] and x["action"] == actions + 1, "Unexpected hold step")
+            pending["hold"].step(x["absorbed"], frame)
         elif kind == "state" and "armed" in x:
             require(started and not pending and not spin and not battle, "Unexpected armed state")
             manual.arm(x["armed"], x["target"])
@@ -198,11 +222,15 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                     last_lineup=deployed, current_speed=speeds[-1] if speeds else None,
                     target=options["waves"], timing=timing)
     require(done and result is not None, "Session has no final receipt")
-    return dict(reason=result["reason"], waves=closed, actions=actions, transactions=dict(counts),
-                observed_wins=wins, observed_losses=losses, without_result=closed-wins-losses,
-                frames=frame, events=num, minimum_hp=minimum, native_speeds=sorted(observed), elapsed_s=round(at, 3),
-                damage_waves=damage, spin_gold=total_spent, shop_essence=shop_spent,
-                detail=result.get("detail"), timing=timing)
+    report = dict(reason=result["reason"], waves=closed, actions=actions, transactions=dict(counts),
+                  observed_wins=wins, observed_losses=losses, without_result=closed-wins-losses,
+                  frames=frame, events=num, minimum_hp=minimum, native_speeds=sorted(observed), elapsed_s=round(at, 3),
+                  damage_waves=damage, spin_gold=total_spent, shop_essence=shop_spent,
+                  detail=result.get("detail"), timing=timing)
+    if options.get("bulk"):
+        report["absorption"] = dict(individual=counts["intake"], groups=counts["bulk_intake"], grouped=grouped,
+                                    individual_s=round(single_seconds, 3), grouped_s=round(hold_seconds, 3))
+    return report
 
 
 def display_status(path):

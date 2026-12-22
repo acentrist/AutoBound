@@ -58,7 +58,7 @@ local function cue(p,r,step)
       if not valid(x,y)then
          -- Some imprint buttons begin beyond the left side of the frame.
          -- The request is still held until the modal has finished sliding.
-         if p.name=="intake"then sliding=p;return end
+         if p.name=="intake"or p.name=="bulk_intake"then sliding=p;return end
          stats.missing=stats.missing+1
          stats.skipped=stats.skipped or {}
          local key=p.name or p.control.via

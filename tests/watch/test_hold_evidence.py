@@ -1,0 +1,131 @@
+"""Exercise the live safety checks and the independent journal reader."""
+import os
+import tempfile
+import unittest
+from collections import Counter
+from copy import deepcopy
+from pathlib import Path
+
+from autobound.policy.policy_replay import LIBRARY, Lua
+from autobound.policy.roster_index import lua_value
+from autobound.watch import assemble, lineup, receipts
+from autobound.watch.hold_checks import BulkIntake
+
+DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
+
+
+def replay(case):
+    proof = BulkIntake(case["info"])
+    for frame, row in enumerate(case["steps"]):
+        proof.step(row, frame)
+    return proof.close(case["receipt"])
+
+
+def journal(case, *, enabled=True, interrupt=False, button="imprint_absorbAll_7"):
+    options = dict(waves=0, inspect=False, build=assemble.BUILD, bulk=enabled)
+    events = []
+
+    def emit(kind, **data):
+        n = len(events) + 1
+        events.append(dict(kind=kind, data=data, wave=int(n > 3), frame=n, n=n, t=n))
+
+    emit("boot", **options)
+    emit("guard", identity="AutoBoundWatch")
+    emit("start", wave=0, empty=True, stage=1, endless=True, machine="nudge", hp=7)
+    preview = case["info"]["preview"]
+    drag = dict(id="roster", screen="field", via="roster")
+    hold = dict(id=button, screen="modal", via="hold")
+    emit("request", action=1, name="absorb_drag", info=preview, control=drag)
+    for step in ("lift", "move", "drop"):
+        emit("delivery", action=1, step=step, control=drag)
+    emit("accepted", action=1, name="absorb_drag", receipt={k: preview[k] for k in ("victim", "receiver", "signature")})
+    emit("request", action=2, name="bulk_intake", info=case["info"], control=hold)
+    emit("delivery", action=2, step="activate", control=hold)
+    for row in case["steps"][:2] if interrupt else case["steps"]:
+        emit("state", action=2, absorbed=row)
+    if not interrupt:
+        emit("accepted", action=2, name="bulk_intake", receipt=case["receipt"])
+    result = dict(reason="operator", accepted=1 if interrupt else 2, isolated=True, closed=0)
+    if interrupt:
+        result["pending"] = "bulk_intake"
+    emit("end", **result)
+    return events, result, options
+
+
+@unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
+class HoldEvidence(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        program = assemble.compose()[0]
+        cls.testable = program.removesuffix("return true\n") + "TestWatch=Watch;TestExpedition=Expedition"
+
+    def setUp(self):
+        folder = Path(__file__).parent
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        vm = self.enterContext(Lua(DLL))
+        vm.execute("package.loaded.lovely={mod_dir=" + lua_value(root.as_posix()) + "}")
+        vm.execute((folder / "scene.lua").read_text(encoding="utf8"))
+        vm.execute(self.testable)
+        vm.execute((folder / "hold_field.lua").read_text(encoding="utf8"))
+        self.run_case = lambda key: vm.read_json("testHoldEvidence", key)
+
+    def test_actual_order_and_currency(self):
+        case = self.run_case("ok")
+        self.assertEqual(replay(case), 6)
+        self.assertEqual([row["victim"] for row in case["steps"]], [9, 14, 13, 12, 11, 10])
+        self.assertEqual((case["receipt"]["gold"], case["receipt"]["essence"]), (375, 13))
+        self.assertEqual(case["receipt"]["level"], 322)
+
+    def test_changed_preview_or_protection_blocks_delivery(self):
+        for fault in ("unlock", "donor", "changed", "swapped", "queue", "stale"):
+            with self.subTest(fault=fault):
+                self.assertEqual(self.run_case(fault), {"refused": True})
+
+    def test_one_missing_or_inconsistent_step_cannot_confirm_a_batch(self):
+        for fault, error in {"many": "Unobserved", "loss": "Lost absorption lock",
+                             "protected": "Protected unit", "order": "Different first", "level": "level",
+                             "gold": "currency", "marks": "imprint", "identity": "Changed bulk roster",
+                             "early": "Incomplete"}.items():
+            with self.subTest(fault=fault):
+                self.assertIn(error, self.run_case(fault)["error"])
+
+    def test_replay_rejects_partial_or_changed_proof(self):
+        original = self.run_case("ok")
+        for section, target, edit in [
+            ("info", None, {"locked": []}), ("info", None, {"queue": [9, 10, 11, 12, 13, 15]}),
+            ("info", "plan", {"gain": 5}), ("info", "plan", {"rewards": []}),
+            ("info", "preview", {"effect": "replace"}), ("steps", 1, {"victim": 9}),
+            ("steps", 1, {"victim": 15}), ("steps", 2, {"locked": []}), ("steps", 3, {"count": 60}),
+            ("steps", 4, {"gold": 300}), ("steps", 5, {"level": 321}), ("steps", 5, {"essence": 11}),
+            ("receipt", None, {"remaining": [1, 2, 3]}), ("receipt", None, {"marks": []}),
+        ]:
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                case = deepcopy(original)
+                dest = case[section]
+                (dest if target is None else dest[target]).update(edit)
+                replay(case)
+        original["steps"].pop()
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            replay(original)
+
+    def test_one_native_command_can_account_for_multiple_donors(self):
+        case = self.run_case("ok")
+        report = receipts.verify(*journal(case))
+        self.assertEqual(report["transactions"], {"absorb_drag": 1, "bulk_intake": 1})
+        self.assertEqual(report["absorption"]["grouped"], 6)
+        result = dict(hp=7, hpDrop=False, shield=False, elapsed=1, lost=0)
+        row = lineup.close({"wave": 45}, result, [3], Counter(report["transactions"]), 15, grouped=6)
+        self.assertEqual((row["actions"], row["intakes"]), (2, 6))
+        events, result, options = journal(case, interrupt=True)
+        summary = receipts.verify(events, result, options)
+        self.assertEqual((summary["actions"], summary["absorption"]["grouped"]), (1, 0))
+        progress = receipts.verify(events[:-1], None, options, progress=True)
+        self.assertEqual((progress["pending"], progress["next_step"]), ("bulk_intake", "receipt"))
+        with self.assertRaisesRegex(ValueError, "Unrequested"):
+            receipts.verify(*journal(case, enabled=False))
+        with self.assertRaisesRegex(ValueError, "Unexpected hold"):
+            receipts.verify(*journal(case, button="imprint_convert_6"))
+        events, result, options = journal(case)
+        events[-3]["data"]["action"] += 1
+        with self.assertRaisesRegex(ValueError, "Unexpected hold step"):
+            receipts.verify(events, result, options)
