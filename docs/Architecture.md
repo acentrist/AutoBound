@@ -4,11 +4,21 @@ The local repository targets Slotbound Stage 1 Endless on Windows. Run the comma
 
 ## Running from a checkout
 
-[AutoBound.cmd](../AutoBound.cmd) and [Resume.cmd](../Resume.cmd) both start [Watch.ps1](../scripts/Watch.ps1). The checkout contains the Python tools, Lua sources, reviewed data and tests. The only per-session outputs belong under `runs/` by default. Updates use `git pull --ff-only` after the game closes.
+[AutoBound.cmd](../AutoBound.cmd) and [Resume.cmd](../Resume.cmd) start [Watch.ps1](../scripts/Watch.ps1). [Player.ps1](../scripts/Player.ps1) loads the C# sources using PowerShell's built-in `Add-Type` compiler. No Python, .NET SDK, package restore or prebuilt AutoBound binary is required for play.
 
-1. **Assemble offline.** [Assembly](../autobound/watch/assemble.py) checks the Steam build and four file digests, verifies the roster and menu tables, and compiles the Lua program using the [checked LuaJIT library](../autobound/core/luajit.py). The [policy source list](../autobound/policy/program.py) has no replay dependencies. The player does not load the campaign reader or launch a simulator. `-AssembleOnly` stops here.
-2. **Attach for one session.** [Lovely](../scripts/Lovely.ps1) provides the draw hook. The launcher verifies both the archive and DLL, refuses an existing loader and stages the loader while this session runs. The adapter sees the current screen, roster identities, private save state and input handlers. An external pointer driver would need separate ways to identify overlapping units, isolate saves and distinguish player input. The decision functions only receive data.
-3. **Close and verify.** After exit the launcher checks ownership and the DLL digest before cleanup. Python verifies the local journal and writes reports. If the launcher was forcibly closed, check for a leftover loader before the next launch. See [recovery](Watch.md#start-and-stop).
+1. [Player](../runtime/Player.cs) reads the tracked [inputs](../runtime/inputs.json), checks the roster, Lua sources and patch, and compiles the program with the installed [LuaJIT library](../runtime/Lua.cs). `-AssembleOnly` ends here.
+2. [Lovely](../scripts/Lovely.ps1) loads the adapter at startup. The launcher checks the archive and DLL, refuses an existing loader and stages the DLL for one session. The adapter needs access to screen controls, roster identities, the in-memory save and input handlers. The policy only receives data.
+3. After exit, the launcher checks ownership and the DLL digest before cleanup. [Journal](../runtime/Journal.cs) validates the recorded actions and [checkpoint](../runtime/Checkpoint.cs). [Reports](../runtime/Reports.cs) writes timing, wave and formation tables and the session summary. See [recovery](Watch.md#start-and-stop) after an interruption.
+
+### Game updates
+
+[Installation](../runtime/Installation.cs) reads the Steam app ID, directory and build. On the catalog build all four game files must match. A newer build can proceed with a warning if `Slotbound.exe`, `love.dll` and `lua51.dll` still match. Changed `Slotbound.dat` requires a completed Steam installation and the known data header. This is an initial compatibility check. The [isolation guard](../lua/adapters/Watch/01_guard.lua) and the control, transaction and restore checks remain active.
+
+The manifest records the installed build and file hashes separately from the catalog version. Each new checkpoint uses the installed build. Resume checks the source checkpoint against its original manifest. A changed data file requires a forward update, then [the restore adapter](../lua/adapters/Watch/07_continuation.lua) must reproduce the saved field before play. Developer captures and reference replay still require a reviewed catalog.
+
+### Player inputs
+
+[The generator](../autobound/watch/player_inputs.py) exports the reviewed source order, labels, controls, settings and file hashes. Run `python -m autobound player-inputs --write` after editing those inputs. Commit both files under `runtime/inputs.*` with the source change. Run `python -m autobound player-inputs` to check for drift. The Python tools provide independent reference assembly and journal validation for tests.
 
 ### Where to change a value
 
@@ -41,7 +51,7 @@ Every live path keeps saves and score reporting isolated. Internal observations 
 
 The [draw hook](../lua/adapters/Watch/90_loop.lua) observes the current state. It then settles the previous operation or asks the active screen for a new one. Only one operation can be outstanding. The [controller dispatcher](../lua/adapters/Watch/02_events.lua) checks the active section, current control and action-specific preconditions on a later frame. Purchases need a visible shop offer. Roster moves have separate lift, overlap and drop steps. The game's controller bridge can translate a rendered target into its internal press and release handlers. The launcher generates no OS pointer input.
 
-The [screen audit](../autobound/watch/controls.py) checks the observed route and control ID and specifies the expected steps. [PendingAction](../autobound/watch/dispatch.py) matches those steps to one request and requires a later frame for each step and its receipt. [Receipt checks](../autobound/watch/input_checks.py) validate spending, replacements and other effects. [Lineup reconstruction](../autobound/watch/lineup.py) checks the actor IDs at admission and compares placement with actual combat entry. [Journal verification](../autobound/watch/receipts.py) rejects overlapping requests, combat input and mismatched results. Reading an incomplete journal with `--progress` never creates a completed session report.
+The player checks [delivery frames](../runtime/Actions.cs), [menu outcomes](../runtime/Menus.cs), [reels](../runtime/Reels.cs), [transfers](../runtime/Transfers.cs) and [battle entry](../runtime/Formation.cs). The following Python tools provide a second implementation for comparison. The [screen audit](../autobound/watch/controls.py) checks the observed route and control ID and specifies the expected steps. [PendingAction](../autobound/watch/dispatch.py) matches those steps to one request and requires a later frame for each step and its receipt. [Receipt checks](../autobound/watch/input_checks.py) validate spending, replacements and other effects. [Lineup reconstruction](../autobound/watch/lineup.py) checks the actor IDs at admission and compares placement with actual combat entry. [Journal verification](../autobound/watch/receipts.py) rejects overlapping requests, combat input and mismatched results. Reading an incomplete journal with `--progress` never creates a completed session report.
 
 The [turn driver](../lua/adapters/Watch/60_turn.lua) decides which screen can act next. Each adapter waits for the game to confirm its own operation.
 
@@ -54,7 +64,7 @@ The [turn driver](../lua/adapters/Watch/60_turn.lua) decides which screen can ac
 | Lift a unit, check contact with its recipient and release or cancel the drag | [Drag](../lua/adapters/Watch/47_drag.lua) |
 | Verify one absorption at a time and place the final lineup | [Roster](../lua/adapters/Watch/50_roster.lua) |
 
-If a third sprite blocks the selected recipient before release, the [spacing adapter](../lua/adapters/Watch/48_separate.lua) can cancel the drag and move the recipient once. The audit requires the original transfer intent on the next lift. The [lock adapter](../lua/adapters/Watch/45_protection.lua) can release a donor already protected by an older private save. No new locks are created. The [journal verifier](../autobound/watch/hold_checks.py) retains read-only checks for historical groups so old checkpoints remain usable. [Timing](../autobound/watch/performance.py) reports confirmed transactions and transfer times by effect.
+If a third sprite blocks the selected recipient before release, the [spacing adapter](../lua/adapters/Watch/48_separate.lua) can cancel the drag and move the recipient once. The audit requires the original transfer intent on the next lift. The [lock adapter](../lua/adapters/Watch/45_protection.lua) can release a donor already protected by an older private save. No new locks are created. The [legacy reader](../runtime/LegacyGroup.cs) and [reference verifier](../autobound/watch/hold_checks.py) keep read-only checks for historical groups so old checkpoints remain usable. [Timing](../autobound/watch/performance.py) reports confirmed transactions and transfer times by effect.
 
 The [private save guard](../lua/adapters/Watch/01_guard.lua) preserves the native in-memory checkpoint constructor before muting the game's automatic save functions. After settlement the [writer](../lua/adapters/Watch/06_checkpoint.lua) stores the native slot and an independent field observation. It distinguishes numeric and string table indices and commits the file before the receipt. The [reader](../autobound/watch/checkpoints.py) checks the immutable source files, save receipt, native schema and recorded locks in concert with the journal audit. It emits only data literals to a separate launch. The [restore adapter](../lua/adapters/Watch/07_continuation.lua) must match the fresh field observation before reusing IDs and lock permissions. The private slot is never installed as a normal save.
 
@@ -72,6 +82,7 @@ The [player input filter](../lua/adapters/Watch/04_input.lua) sits at `love.hand
 
 | Directory | Responsibility |
 |---|---|
+| [runtime](../runtime) | Player assembly, installation checks, resume, verification and reports |
 | [autobound/core](../autobound/core) | Checked LuaJIT states, data literals, strict JSON parsing, stable files and counters for failed observations |
 | [autobound/catalog](../autobound/catalog) | Table normalization, build matching, data export, SQLite and snapshot replay |
 | [autobound/mechanics](../autobound/mechanics) | Independent battle, roster, economy, reel and cross-wave rule checks |
@@ -85,7 +96,7 @@ The [player input filter](../lua/adapters/Watch/04_input.lua) sits at `love.hand
 | [lua/simulator](../lua/simulator) | Detached game objects, controlled inputs and instrumentation |
 | [lua/studies](../lua/studies) | Focused experiments with supplied states |
 | [lua/adapters](../lua/adapters) | Dispatch and observe actions during an installed game session |
-| [autobound/watch](../autobound/watch) | Assemble the visible driver and verify each screen, control, delivery and receipt |
+| [autobound/watch](../autobound/watch) | Generate player inputs and independently check assembly and recorded actions |
 | [lua/verification](../lua/verification) | Decisions checked in a separate LuaJIT process or state |
 | [config](../config) | Fixed study schedules, verified source identities and migration records |
 | [scripts](../scripts), [sql](../sql), [tests](../tests) | Windows integration, example queries and tests grouped by feature |
@@ -93,7 +104,7 @@ The [player input filter](../lua/adapters/Watch/04_input.lua) sits at `love.hand
 
 ### Adding a command
 
-Add a module with a normal `if __name__ == "__main__"` entry point. Register the module in [cli.py](../autobound/cli.py). Use `python -m autobound <command>` from the root. PowerShell calls [ab.py](../ab.py) through its absolute path and preserves the caller's working directory for output paths. Both paths use the same dispatcher.
+Add a module with a normal `if __name__ == "__main__"` entry point. Register the module in [cli.py](../autobound/cli.py). Use `python -m autobound <command>` from the root. The developer capture script calls [ab.py](../ab.py) through its absolute path and preserves the caller's working directory for output paths. Both paths use the same dispatcher.
 
 ### Adding Lua code
 
@@ -118,7 +129,7 @@ Run [a private expedition](Expedition.md#make-another-private-capture) or [a pra
 
 ## Checking the launcher from a clone
 
-Clone the private repository into a new directory, including the tracked data under `output/`. Keep `runs/` local. Both launchers use the same Python package as the development commands. The [checkout tests](../tests/checks/test_checkout.py) also exercise the CLI from a different working directory.
+Clone the repository into a new directory, including the tracked data under `output/`. Keep `runs/` local. The [checkout tests](../tests/checks/test_checkout.py) also exercise the CLI from a different working directory.
 
 ```powershell
 .\AutoBound.cmd -AssembleOnly -Waves 3

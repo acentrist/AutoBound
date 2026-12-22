@@ -1,12 +1,12 @@
-# Watch a private Stage 1 run
+# Stage 1 controls and diagnostics
 
-Open [AutoBound.cmd](../AutoBound.cmd) for a fresh session or [Resume.cmd](../Resume.cmd) to continue from a private checkpoint. Watch plays through the game's own screens. You control battle speed. The session has no leaderboard submission. The [practice](Practice.md) and [expedition](Expedition.md) results use separate drivers.
+Open [AutoBound.cmd](../AutoBound.cmd) for a fresh session or [Resume.cmd](../Resume.cmd) to continue from a private checkpoint. You can change battle speed during play. The session has no leaderboard submission. The [practice](Practice.md) and [expedition](Expedition.md) results use separate drivers.
 
 ## Start and stop
 
 See the [player guide](Player.md) for setup, required unlocks and launch options. The driver stops on defeat, an unconfirmed action or F8. Keep the console open for cleanup.
 
-The launcher rejects an unknown build, an existing loader or an active game. It stages a temporary `winmm.dll` and removes it after Slotbound exits. It checks the location and content before removal. If the console or machine was forcibly closed, inspect any existing loader before the next launch. Never overwrite an unrelated mod.
+The launcher checks [update compatibility](Player.md#updates) and refuses an existing loader or an active game. It stages a temporary `winmm.dll` and removes it after Slotbound exits. It checks the location and content before removal. If the console or machine was forcibly closed, inspect any existing loader before the next launch. Never overwrite an unrelated mod.
 
 ## Private checkpoints
 
@@ -17,7 +17,7 @@ After a nonterminal battle returns to preparation, the game constructs a Stage 1
 | F8 during preparation or battle | The latest confirmed wave boundary. Unfinished actions and combat are discarded. |
 | The game closed before the launcher wrote the final report | A completed checkpoint can still be loaded from the journal. A partial last line and uncommitted temporary files do not count. |
 | A process was killed | Killing does not make a new save. Check loader cleanup and keep the run folder. Only a valid, already committed checkpoint can be used. |
-| Defeat, no first settlement, an older journal without a slot, a changed build or corrupt data | The launcher refuses that continuation and will not silently start a different run. |
+| Defeat, no first settlement, an older journal without a slot, an incompatible build or corrupt data | The launcher refuses that continuation and will not silently start a different run. |
 
 `Resume.cmd` selects the most recently written checkpoint under this installation's `runs/watch-*`. To choose a particular session, give the directory that contains `manifest.json`. The wave limit is absolute. After W3, the following command plays through W5.
 
@@ -101,24 +101,23 @@ The offline check included W1–1000 from Hammer 947 and Endurance 6101, W1–15
 
 ## Local diagnostics
 
-The run folder is printed at launch and defaults to `runs/watch-*`. `mods/progress.txt` contains progress, `mods/watch.jsonl` records requests and receipts, `mods/result.json` records the stop and `session.json` is the separate Python audit. Create `mods/stop.txt` in that run's folder for a second stop method. A five-minute display stall triggers a stop request. The launcher leaves unrelated processes alone.
+The run folder is printed at launch and defaults to `runs/watch-*`. `mods/progress.txt` contains progress, `mods/watch.jsonl` records requests and receipts, `mods/result.json` records the stop and `session.json` contains the verified outcome. Create `mods/stop.txt` in that run's folder for a second stop method. A five-minute display stall triggers a stop request. The launcher leaves unrelated processes alone.
 
-If a menu appears stuck, check the latest console line. A `blocked` result means the driver deliberately stopped. When available, `mods/blocked.json` lists the last screen, enabled controls and pending action. **Not ready for** means the driver was still waiting to deliver a control. **No receipt for** means the game has already received the action. An exit without a result is an interruption. The read-only `--progress` command checks the last complete journal events after an interruption or during play. An `unsealed` report cannot certify a completed session.
+If a menu appears stuck, check the latest console line. A `blocked` result means the driver deliberately stopped. When available, `mods/blocked.json` lists the last screen, enabled controls and pending action. **Not ready for** means the driver was still waiting to deliver a control. **No receipt for** means the game has already received the action. An exit without a result is an interruption. The read-only `-Progress` command checks the last complete journal events after an interruption or during play. An `unsealed` report cannot certify a completed session.
 
-The game keeps `watch.jsonl` and `progress.txt` open and flushes every entry. Read them with `--progress` or a reader that allows concurrent writes. In PowerShell use `[IO.File]::Open($path, 'Open', 'Read', 'ReadWrite')` and dispose the stream after reading. A viewer that requests exclusive access may have to wait until the run ends. If a write fails, Watch exits without repeating the last action and tries to leave `mods/interrupted.json`. Check available disk space before resuming. The journal selects the last committed checkpoint even if a newer file was renamed just before the interruption.
+The game keeps `watch.jsonl` and `progress.txt` open and flushes every entry. Read them with `-Progress` or a reader that allows concurrent writes. In PowerShell use `[IO.File]::Open($path, 'Open', 'Read', 'ReadWrite')` and dispose the stream after reading. A viewer that requests exclusive access may have to wait until the run ends. If a write fails, Watch exits without repeating the last action and tries to leave `mods/interrupted.json`. Check available disk space before resuming. The journal selects the last committed checkpoint even if a newer file was renamed just before the interruption.
 
 ```powershell
 pwsh -NoProfile -File .\scripts\Watch.ps1 -AssembleOnly -Waves 3
-python -B -X utf8 -m unittest discover -s tests/watch -q
 $runFolder = (Get-ChildItem .\runs -Directory -Filter 'watch-*' |
     Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'mods\watch.jsonl') } |
     Sort-Object CreationTime -Descending | Select-Object -First 1).FullName
-python -B -X utf8 -m autobound watch --progress $runFolder
+pwsh -NoProfile -File .\scripts\Watch.ps1 -Progress $runFolder
 # After the game has written mods/result.json
-python -B -X utf8 -m autobound watch --verify $runFolder
+pwsh -NoProfile -File .\scripts\Watch.ps1 -Verify $runFolder
 ```
 
-Use `-LovelyZip` to provide a local copy of the pinned archive. `-GameDir` and `-SteamExe` support nondefault locations. `-RunDir` must name a new directory. Developer switches `-InspectTitle` and `-TraceLayout` record private rendered frames and layout information locally. Inspection exits at the title without game input. The normal launcher does not collect these images. Keep local diagnostics out of shared packages.
+Use `-LovelyZip` to provide a local copy of the pinned archive. The launcher looks up Steam and its library folders automatically. Use `-GameDir` or `-SteamExe` to override those paths. `-RunDir` must name a new directory. Developer switches `-InspectTitle` and `-TraceLayout` record private rendered frames and layout information locally. Inspection exits at the title without game input. The normal launcher does not collect these images. Keep local diagnostics out of shared packages.
 
 During battle, the console shows paid slots, Phantom and Seraph levels, Overlord level, followers and archers with both Blind and Earthquake. The admission count excludes any retiring boss follower. If several Seraphs are present, Overlord refers to the highest-level Seraph, with roster order breaking ties. A zero level indicates that the final class is absent.
 
@@ -128,9 +127,9 @@ After the session, `waves.csv` contains one row per closed battle, with the form
 
 ### Reading a long run
 
-The `--progress` command shows the target wave (zero means no limit), the last admitted lineup, the current battle and speed when known, and any pending action. A pending action can be waiting for delivery or for the game to acknowledge it. The separate `display` entry gives the latest complete console line and how recently the file changed. It can refresh during a long fight with no new transactions. A fresh line indicates that frames are being drawn. A win still requires a matching result packet.
+The `-Progress` command shows the target wave (zero means no limit), the last admitted lineup, the current battle and speed when known, and any pending action. A pending action can be waiting for delivery or for the game to acknowledge it. The separate `display` entry gives the latest complete console line and how recently the file changed. It can refresh during a long fight with no new transactions. A fresh line indicates that frames are being drawn. A win still requires a matching result packet.
 
-Both `--progress` and `session.json` report wall time under `timing`. The opening ends when the empty or restored field is confirmed. Only completed waves contribute to the totals for preparation, combat and their sum (`closed_s`). The next wave starts at the previous settlement. Selection screens, spins, payouts and transitions are included in preparation.
+Both `-Progress` and `session.json` report wall time under `timing`. The opening ends when the empty or restored field is confirmed. Only completed waves contribute to the totals for preparation, combat and their sum (`closed_s`). The next wave starts at the previous settlement. Selection screens, spins, payouts and transitions are included in preparation.
 
 In `waves.csv`, `preparation_seconds` plus battle time (`seconds`) gives `total_seconds`, within rounding. The game's internal encounter duration appears separately in `game_seconds` if the wave result contains it. `lost_fighters` counts admitted player units observed dead at settlement. Followers are excluded.
 

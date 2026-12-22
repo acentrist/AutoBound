@@ -1,12 +1,12 @@
 # AutoBound player guide
 
-Run a private Stage 1 Endless session in Slotbound on Windows. The game uses its ordinary animation and combat timing. AutoBound reads your profile at launch and saves its own progress under `runs`. It leaves your normal save alone and disables achievements and leaderboard submissions.
+AutoBound plays one Stage 1 Endless run on Windows. It reads the profile at launch and saves progress under `runs/`. Normal saves, achievements and leaderboard submissions are disabled for that session.
 
 ## Before you start
 
-- Use Steam build 27477013, Python 3.11 or newer and PowerShell 7.2 or newer. Make sure `python.exe` and `pwsh.exe` are on PATH.
-- Unlock Stage 1 Endless, Nudge and Prism. The reviewed opening has 550 Gold, 2 Essence, 7 base HP, 8 paid slots and two free core redraws.
-- Clone the private repository into a writable folder. Keep the tracked `output` directory with the code. Start Steam and close Slotbound. The launcher leaves an existing game or mod loader alone.
+- Install PowerShell 7.2 or newer and make sure `pwsh.exe` is on PATH. Playing requires no Python, .NET SDK or build step.
+- Unlock Stage 1 Endless, Nudge and Prism. The strategy expects 550 Gold, 2 Essence, 7 base HP, 8 paid slots and two free core redraws.
+- Clone AutoBound into a writable folder and keep the tracked files together. Start Steam and close Slotbound. The launcher checks the Steam libraries on this PC and leaves an existing game or mod loader alone.
 
 ## Play
 
@@ -21,7 +21,7 @@ The console prints **Private checkpoint saved after W…** when a wave has close
 
 Keep the whole run folder, including `manifest.json` and `mods`. **Resume.cmd** looks under this copy of AutoBound's `runs\watch-*` folders. It opens the Stage 1 save control and compares the restored field with the previous observation before playing. Each launch gets a new folder. To select an older folder or one stored elsewhere, run `.\AutoBound.cmd -Resume "D:\AutoBound\runs\watch-..."` with its actual path.
 
-You need at least one confirmed checkpoint on the same supported game build. Earlier releases with only a journal, damaged data and defeated sessions cannot resume. A failed resume never starts a fresh run. Closing the game or killing a process cannot create a new checkpoint. If the launcher was interrupted, confirm that the temporary loader was removed before opening the game again.
+You need at least one confirmed checkpoint from a compatible build. Earlier releases with only a journal, damaged data and defeated sessions cannot resume. A failed resume never starts a fresh run. Closing the game or killing a process cannot create a new checkpoint. If the launcher was interrupted, confirm that the temporary loader was removed before opening the game again.
 
 ## Absorption and shopping
 
@@ -51,4 +51,12 @@ The console prints the local run folder. Read `session.json` for the outcome, `w
 
 `timing.json` shows how long each type of action took, how many shop visits required no purchase or reroll, and how often current stock was skipped. The transfers section separates conversion, insertion, replacement and upgrade. Each duration runs from the drag request to the confirmed result. The median and 95th percentile are in seconds.
 
-If a session is interrupted, check the console for a cleanup warning. Never overwrite a pre-existing loader. A different Steam build needs a fresh catalog review. See the [update guide](Catalog.md) for the capture tools and tests.
+If a session is interrupted, check the console for a cleanup warning. Never overwrite a pre-existing loader.
+
+## Updates
+
+Close the game and run `git pull --ff-only` in your checkout. Keep your `runs/` folder.
+
+AutoBound checks the installed game against catalog build 27477013. It warns and continues on a newer Steam build when the executable and engine libraries match and the data file retains its header. This check cannot predict changes to rules or menus. A failed save, screen or action check stops play. Resume compares the restored field with the checkpoint before making any purchases or transfers.
+
+Changed executable files, an unfamiliar data format or modified files on the catalog build stop the launcher before it starts Slotbound. Check for a Steam update in progress, verify the game files and check for AutoBound updates. Developers can [refresh the catalog](Catalog.md).

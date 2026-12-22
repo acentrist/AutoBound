@@ -1,36 +1,30 @@
-# AutoBound · Slotbound Stage 1 Endless
+# AutoBound
 
-AutoBound plays **one private run** in the Windows Steam version of Slotbound. It uses the game's screens and native battle speed. It keeps checkpoints in this checkout, leaves normal saves alone and disables achievements and leaderboard submissions. Defeat ends the session.
+AutoBound automates one Stage 1 Endless run in the Windows Steam version of Slotbound. It picks core rate-ups and Stones, buys and rerolls items, spins the reels, and manages recruitment, promotions, awakenings, imprints and formation.
 
-## Clone and run
+The strategy builds around Phantom early, then develops Seraph and a team of followers and support archers. AutoBound saves a checkpoint after each cleared wave and records the lineup, purchases, HP and outcome under `runs/`. It leaves your normal save alone and disables achievements and leaderboard submissions.
 
-Use an account with access to the private repository. You need Git, Python 3.11+, PowerShell 7.2+ and Steam build **27477013**. Check the [required profile and unlocks](docs/Player.md#before-you-start) first.
+## Run
+
+Install [PowerShell 7.2+](https://aka.ms/powershell) and check the [required unlocks](docs/Player.md#before-you-start). Start Steam and close Slotbound.
 
 ```powershell
 git clone https://github.com/acentrist/AutoBound.git
 cd AutoBound
-.\AutoBound.cmd -AssembleOnly -Waves 3
+.\AutoBound.cmd
 ```
 
-The last command is an optional offline check. It verifies the installation and compiles the driver without opening the game. There is no packaging step or Python dependency installation. Keep the tracked `output/` data in place.
+You can also double-click **AutoBound.cmd**. The first launch downloads [Lovely](https://github.com/ethangreen-dev/lovely-injector). Keep the console open until cleanup finishes.
 
-Start Steam and close Slotbound. The first play session downloads a verified copy of Lovely. The launcher stages its loader for one session and removes it after the game exits. [Why the player uses Lovely](docs/Architecture.md#running-from-a-checkout)
+Press **F8** to stop. Double-click **Resume.cmd** to continue from the latest checkpoint. Defeat ends the run. [Player guide](docs/Player.md)
 
-| Goal | From the checkout root |
-|---|---|
-| Start a fresh run | [AutoBound.cmd](AutoBound.cmd) |
-| Continue from the last confirmed checkpoint | [Resume.cmd](Resume.cmd) |
-| Stop after the third wave | `.\AutoBound.cmd -Waves 3` |
-| Stop safely during play | Press **F8** in Slotbound and wait for cleanup. |
+## Develop
 
-Hover to inspect a unit. You can change the native 1×, 2× or 3× battle speed. Other manual gameplay input is ignored. Each launch writes to a new directory under `runs/`. That directory stays on your machine. [Player guide](docs/Player.md) · [Reports and troubleshooting](docs/Watch.md#local-diagnostics)
+Use Python 3.11+ for data generation and tests. After editing the Lua sources or decision tables, refresh the player inputs and run the checks from the repository root.
 
-## Updating
+```powershell
+python -m autobound player-inputs --write
+python -m unittest discover -s tests -t . -q
+```
 
-After the session closes, use `git pull --ff-only` in the same checkout. A different Slotbound build requires a [catalog review](docs/Catalog.md). A new clone has no private checkpoints. Use [an explicit run directory](docs/Player.md#stop-and-resume) to continue from another checkout.
-
-## What has been verified
-
-Two simulated starts reached W1000 at 7 HP. Endurance 6101 reached W1400 before the operator stopped during W1401. Simulation used the installed combat engine with supplied research and a private draw generator. An earlier visible player won W1–151. A later resume test won W58–65 from a W57 checkpoint. **A continuous W1000 on the current visible player remains unverified.**
-
-[Project status](docs/Plan.md) · [Evidence by run](output/stage1-27477013/expeditions/Results.md) · [Architecture and tests](docs/Architecture.md) · [Documentation index](docs/README.md)
+[Architecture](docs/Architecture.md) · [Updating game data](docs/Catalog.md) · [Documentation](docs/README.md)
