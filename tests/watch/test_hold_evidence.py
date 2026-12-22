@@ -67,7 +67,15 @@ class HoldEvidence(unittest.TestCase):
         vm.execute((folder / "scene.lua").read_text(encoding="utf8"))
         vm.execute(self.testable)
         vm.execute((folder / "hold_field.lua").read_text(encoding="utf8"))
-        self.run_case = lambda key: vm.read_json("testHoldEvidence", key)
+        self.vm = vm
+
+    def run_case(self, key):
+        return self.vm.read_json("testHoldEvidence", key)
+
+    def test_recompute_locks_and_release_only_our_own_reserve(self):
+        for fault in ("ok", "late", "changed", "missing"):
+            with self.subTest(fault=fault):
+                self.vm.call("testLocks", fault)
 
     def test_actual_order_and_currency(self):
         case = self.run_case("ok")
@@ -85,7 +93,7 @@ class HoldEvidence(unittest.TestCase):
         for fault, error in {"many": "Unobserved", "loss": "Lost absorption lock",
                              "protected": "Protected unit", "order": "Different first", "level": "level",
                              "gold": "currency", "marks": "imprint", "identity": "Changed bulk roster",
-                             "early": "Incomplete"}.items():
+                             "drift": "imprint", "early": "Incomplete"}.items():
             with self.subTest(fault=fault):
                 self.assertIn(error, self.run_case(fault)["error"])
 

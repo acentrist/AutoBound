@@ -101,6 +101,10 @@ function testHoldEvidence(fault)
    local queue=f.mass.victims(b,q.host,q.donor)
    assert(not proof.observe(42,false))
    local function run()
+      if fault=="drift"then
+         f.host.imprints[4].level=2
+         proof.observe(42,false)
+      end
       for j,u in ipairs(queue)do
          if fault=="protected"then u=f.extra
          elseif fault=="order"and j==1 then u=queue[2]end
@@ -120,4 +124,65 @@ function testHoldEvidence(fault)
    local ok,result=pcall(run)
    if not ok then return W.json({error=result})end
    return W.json({info=proof.info,steps=steps,receipt=assert(result)})
+end
+
+function testLocks(fault)
+   W.b={mode="spin"};W.limit=8;W.wave=45
+   coins=300;jungsu=11
+   ui={_spinPrice=100,_itemPurchased={},_equippedCoreRects={{inst={id="15"}}}}
+   slot={grid={{"W","W","W"},{"D","D","S"},{"A","A","A"}}}
+   local f=holdField(21)
+   local t={}
+   local function plan()
+      local v,team,raw=W.view()
+      local a=E.vanguard.absorb(v,team,nil,false)
+      return W.protectGroup(t,v,team,raw,a,false,.4)
+   end
+   local group,change=plan()
+   assert(not group and not change,"First Bloodline absorption grouped")
+   t.absorbed=true
+   local _,_,raw=W.view()
+   local history={}
+   f.phantom.absorbLocked=true
+   assert(not pcall(W.lockProof,f.phantom,false))
+   for j=1,10 do
+      group,change=plan()
+      if group then break end
+      local ref=raw[change.id]
+      local p=W.lockProof(ref,change.enabled)
+      assert(p.guard()and p.info.enabled and not p.info.before and not p.ack())
+      if fault=="late"then
+         W.b.imprintModal={}
+         assert(not p.guard())
+         return
+      end
+      ref.absorbLocked=true
+      if fault=="changed"then
+         f.phantom.absorbLocked=nil
+         assert(not pcall(p.ack));return
+      elseif fault=="missing"then
+         W.b.rosterUnits[1]=f.extra
+         assert(not pcall(p.ack));return
+      end
+      local result=assert(p.ack())
+      assert(not p.guard()and result.id==p.info.id and result.locked and result.count==p.info.count)
+      history[#history+1]=result.id
+   end
+   assert(group and #history==#group.plan.protect-1 and f.reserve.absorbLocked)
+   assert(not f.host.absorbLocked and not f.follower.absorbLocked)
+   local v,team,list=W.view()
+   local a={victim=W.id(f.reserve),reason="reserve"}
+   group,change=W.protectGroup(t,v,team,list,a,false,.4)
+   assert(not group and not change.enabled and change.id==a.victim)
+   local proof=W.lockProof(f.reserve,false)
+   assert(proof.guard())
+   f.reserve.absorbLocked=false
+   assert(proof.ack().locked==false and not pcall(W.lockProof,f.reserve,false))
+   group,change=W.protectGroup(t,v,team,list,a,false,.4)
+   assert(not group and not change)
+   f.reserve.absorbLocked=true
+   assert(not pcall(W.protectGroup,t,v,team,list,a,false,.4))
+   t.individual=true
+   group,change=plan()
+   assert(not group and not change)
 end

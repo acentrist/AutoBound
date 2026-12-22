@@ -116,3 +116,26 @@ class HoldPlan(unittest.TestCase):
         assert(H.seconds(1)==.45 and H.seconds(2)==.95)
         assert(math.abs(H.seconds(22)-H.seconds(21)-.28)<1e-8)
         """)
+
+    def test_protect_before_unlock_and_respect_foreign_locks(self):
+        self.vm.execute("""
+        field(21)
+        local q=assert(plan(false))
+        local locked,owned={},{}
+        locked[phantom.id]=true
+        locked[q.victims[5]]=true
+        assert(not H.protection(q,locked,owned,.4))
+        owned[q.victims[5]]=true
+        for i=1,7 do
+           local changes=assert(H.protection(q,locked,owned,.4))
+           local step=assert(changes[1])
+           assert(#changes==8-i and step.enabled==(i<=6))
+           if step.enabled then
+              assert(step.id==q.protect[i+1]and not locked[step.id])
+           else assert(step.id==q.victims[5]and locked[step.id])end
+           locked[step.id]=step.enabled
+           owned[step.id]=step.enabled
+        end
+        assert(#H.protection(q,locked,owned,.4)==0 and locked[phantom.id])
+        assert(not H.protection(q,{},{},2))
+        """)

@@ -87,4 +87,21 @@ function H.savesTime(plan,newLocks,lockSeconds)
    local batch=1.1+H.seconds(n)+2*newLocks*lockSeconds
    return manual-batch>=.5
 end
+
+-- Resolve protection from a fresh observation after each toggle. A lock
+-- set by anyone else is never a candidate for automatic release.
+function H.protection(plan,locked,owned,lockSeconds)
+   local changes={}
+   for _,id in ipairs(plan.protect)do
+      if not locked[id]then changes[#changes+1]={id=id,enabled=true}end
+   end
+   if not H.savesTime(plan,#changes,lockSeconds)then return end
+   for _,id in ipairs(plan.victims)do
+      if locked[id]then
+         if not owned[id]then return end
+         changes[#changes+1]={id=id,enabled=false}
+      end
+   end
+   return changes
+end
 end

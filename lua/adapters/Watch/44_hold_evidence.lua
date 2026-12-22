@@ -62,6 +62,11 @@ function W.holdEvidence(q)
    local function observe(action,finished)
       local n=#b.rosterUnits
       assert(n==count or n==count-1,"Unobserved bulk removal")
+      local marks=q.host.imprints or {}
+      assert(#marks==#plan.marks,"Bulk changed an imprint")
+      for i,mark in ipairs(marks)do
+         assert(mark.id==plan.marks[i].id and mark.level==plan.marks[i].level,"Bulk changed an imprint")
+      end
       local live,remaining,locked={},{},{}
       for i,u in ipairs(b.rosterUnits)do
          local id=W.knownId(u)
@@ -102,6 +107,7 @@ function W.holdEvidence(q)
       if missing then
          W.record("state",{action=action,absorbed={victim=missing,count=count,level=level,
                   gold=gold,essence=essence,locked=locked}})
+         W.status(("Held absorb %d/%d | Lv%d"):format(taken,#plan.victims,level))
       end
       if not finished then return end
       assert(taken==#plan.victims and not next(donors),"Incomplete bulk absorption")
