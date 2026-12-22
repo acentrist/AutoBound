@@ -6,7 +6,7 @@
 
 1. Use the Windows Steam installation of Slotbound build 27477013. Start Steam and close Slotbound. Leave the reviewed Nudge profile active with Stage 1 Endless and Prism unlocked. The opening expects 550 Gold, 2 Essence, 7 base HP, 8 paid slots and two free core redraws.
 2. Open [AutoBound.cmd](../AutoBound.cmd) in the extracted folder. Keep the console open while the game runs. The first launch needs an internet connection to obtain the pinned Lovely 0.10.0 archive. PowerShell 7.2+ and Python 3.11+ must be on PATH.
-3. Watch the normal game window. The console displays wave, HP, action count, elapsed time and current task. Avoid manual inputs during a run. Hold **F8** in the game to stop. Leave the console open until cleanup finishes.
+3. Watch the normal game window. The console displays wave, HP, action count, elapsed time and current task. You can switch between 1×, 2× and 3× during battle. Leave preparation and menu inputs to AutoBound. Hold **F8** in the game to stop. Leave the console open until cleanup finishes.
 
 The default continues until a defeat, a stop request or an unrecognized state. To stop after a short session instead, use PowerShell from the project directory.
 
@@ -18,7 +18,7 @@ The launcher checks the game files and rejects an unknown build, an existing loa
 
 ## What the session does
 
-The [driver](../lua/adapters/Watch) observes the normal render loop and sends mouse movements, button presses and releases through the LÖVE event queue. A decision must receive an acknowledgment before the next input. An uncertain purchase or changed dialog stops play. A stop during a drag sends a release. Battle speed is requested through the game's 3× control. Game timing, draws and research are left unchanged.
+The [driver](../lua/adapters/Watch) observes the normal render loop and sends mouse movements, button presses and releases through the LÖVE event queue. A decision must receive an acknowledgment before the next input. An uncertain purchase or changed dialog stops play. A stop during a drag sends a release. Speed remains under your control from startup. The driver never requests a speed change, restores a previous value or sends a new action during battle. Game timing, draws and research are left unchanged.
 
 The strategy uses internal observations, including the circular reel strips, with the [current decision rules](Menus.md). It does not depend on OCR. It excludes the callback-based practice and simulation modules. The dedicated process reads the existing profile at startup, isolates subsequent filesystem activity and suppresses persistent saves, checkpoints, achievements and score reporting. This is an unranked test session. There is no continuation save.
 
@@ -44,4 +44,4 @@ During battle, the console shows paid slots, Phantom and Seraph levels, Overlord
 
 After the session, `waves.csv` contains one row per closed battle, with the formation at admission, remaining currency at entry, counts of purchases, spins and transfers, native speed and observed results. Actions on the title screen and in an unfinished wave are excluded from these rows. The journal keeps those actions.
 
-A closed battle records the observed base HP and shield use. The disabled achievement handler can receive a wave result from the game. The audit counts only a packet with the matching wave number and a Boolean victory field in `observed_wins` or `observed_losses`. `without_result` counts closures without that evidence, even at full HP. The driver never requests a settlement. A recorded 3× setting means it was observed in battle. Before the first acknowledgment the beginning of a battle may run at the game's existing speed.
+A closed battle records the observed base HP and shield use. The disabled achievement handler can receive a wave result from the game. The audit counts only a packet with the matching wave number and a Boolean victory field in `observed_wins` or `observed_losses`. `without_result` counts closures without that evidence, even at full HP. The driver never requests a settlement. The `native_speeds` column records observations in order, such as `3x > 2x > 1x`. A missing indicator leaves the speed unknown. The session continues at the speed chosen in the game.

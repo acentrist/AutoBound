@@ -28,6 +28,7 @@ function W.release()
 end
 function W.issue(name,gesture,details,ack,guard,timeout,ready)
    W.check()
+   assert(not W.inBattle and not (W.b and W.b.mode=="battle")and name~="speed","Combat input is disabled")
    assert(not W.done and not W.inspect and not W.pending and type(ack)=="function","Input not permitted")
    assert(type(name)=="string"and name:match("^[a-z_]+$"),"Invalid request name")
    local g

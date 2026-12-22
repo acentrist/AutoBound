@@ -237,8 +237,6 @@ def confirm(name, info, receipt):
         require(receipt["wave"] == info["wave"] and len(set(receipt["ids"])) == len(receipt["ids"])
                 and 0 < len(receipt["ids"]) <= info["units"] and 0 <= receipt["fighters"] <= len(receipt["ids"]),
                 "Invalid battlefield entry")
-    elif name == "speed":
-        require(receipt["after"] in (1, 2, 3) and receipt["after"] != info["before"], "Speed did not change")
     elif name == "key":
         require(receipt.get("ready") is True, "Missing key acknowledgment")
     else:

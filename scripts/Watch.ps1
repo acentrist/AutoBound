@@ -83,6 +83,7 @@ try {
     $added = $true
     $since = Get-Date
     Write-Host 'Starting a private Stage 1 Endless session. F8 in Slotbound stops play.'
+    Write-Host 'You control the game speed. Switch freely between 1x, 2x and 3x during battle.'
     Write-Host 'Keep this window open. Progress and decisions are saved in the run folder.'
     Start-Process -FilePath $SteamExe -WindowStyle Hidden -ArgumentList @('-applaunch','4459590','--disable-console','--mod-dir',('"'+$mods+'"'))
     while ($true) {

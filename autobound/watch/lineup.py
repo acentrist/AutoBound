@@ -40,11 +40,12 @@ def inspect(info, receipt):
     return dict(wave=wave, gold=info["gold"], essence=info["essence"], **expected, fighters=receipt["fighters"])
 
 
-def close(row, result, speed, counts):
+def close(row, result, speeds, counts):
     """Only a sealed battle receives a row. Missing victory evidence stays unknown."""
     notice = result.get("notice")
+    path = " > ".join("unknown" if value == "unknown" else f"{value}x" for value in speeds)
     return dict(**row, result="unknown" if not notice else "win" if notice["victory"] else "loss",
                 hp=result["hp"], hp_drop=result["hpDrop"], shield=result["shield"],
-                native_3x=speed == row["wave"], seconds=round(result["elapsed"], 3),
+                native_speeds=path or "unobserved", seconds=round(result["elapsed"], 3),
                 spins=counts["spin"], stone_spins=counts["stone_spin"], nudges=counts["nudge"],
                 intakes=counts["intake"], purchases=counts["shop_buy"], actions=sum(counts.values()))

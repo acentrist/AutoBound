@@ -12,7 +12,7 @@ For example, [the private session](../lua/capture/Lab/98_journey.lua) creates a 
 |---|---|---|
 | [Expedition](Expedition.md) | A detached run inside Slotbound uses supplied research, a draw label, game handlers, direct placement and controlled selection. | The chosen decisions and the installed combat engine produced that particular path. Animation delays and physical clicks are outside this test. |
 | [Practice](Practice.md) | The game loads the active profile. A driver dispatches callbacks and can set up interactions directly. | The observed transactions and battles settled with those unlocks. A blocked mouse click can still go undetected. |
-| [Watch](Watch.md) | A reader of game state sends ordinary input events to the running game and requests native 3× through its button. | The recorded screens, actions and settlements went through the input path at normal render timing. |
+| [Watch](Watch.md) | A reader of game state sends ordinary input events during navigation and preparation. Speed is read-only. | The recorded screens, actions and settlements went through the input path at normal render timing. |
 | [Replay](../autobound/policy/policy_replay.py) | A separate LuaJIT state recomputes decisions from archived inputs. Python checks the ledger. | Replay checks consistency without running a second battle. It cannot determine whether another draw would win. |
 
 Every live path keeps saves and score reporting isolated. Internal observations can include the current reel strips. No package needs a copy of Slotbound's executable or its artwork.

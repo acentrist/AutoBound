@@ -26,7 +26,7 @@ local function enter()
    coins=550;jungsu=2;coreFreeRerollsRemaining=2;coreSelectionsMade=0
    spinCount=0;spinsInWave=0;paidSpinsInWave=0;freeSpinCredits=0;spinsLeft=1;spinCost=150
    battlefield={stage=1,wave={id=0},baseHP=7,mode="spin",endless={seed=44},rosterUnits={},rosterSymbols={},
-      battleFastForwardRect=rect(900),battleFastForwardLevel=1,allies={}}
+      battleFastForwardRect=rect(900),battleFastForwardLevel=initialSpeed,allies={}}
    slot={grid={{"W","M","M"},{"A","H","A"},{"S","M","D"}},spin={active=false},result={checked=false}}
    ui={virtual=ui.virtual,_nudgeEnabled=true,_equippedCoreRects={card},_itemPurchased={},_itemShopPurchased={},
        _itemOffers={{id="51",maxLevel=2,prices={4,6}}},_shopSectionRect=rect(300),
@@ -67,8 +67,7 @@ local function press(x,y,button)
       b.wave.id=b.wave.id+1;b.mode="battle";battle=tick
       b.allies={{alive=true,rosterIndex=1,sym="W"}}
    elseif x==900 then
-      assert(b.mode=="battle"and b.battleFastForwardLevel<3)
-      b.battleFastForwardLevel=b.battleFastForwardLevel+1
+      error("Unexpected speed click")
    else error("Unmapped input "..x.."/"..y)end
 end
 function testFrames()
@@ -84,8 +83,15 @@ function testFrames()
       if rotation and tick-rotation==14 then
          slot.spin.active=false;slot.result.checked=true;rotation=nil
       end
+      if battle and changeManually and battlefield.wave.id==1 then
+         local setting=({[12]=2,[27]=1,[42]=2})[tick-battle]
+         if setting then
+            battlefield.battleFastForwardLevel=setting
+            battlefield.battleFastForward=setting>1
+         end
+      end
       if battle and tick-battle==60 then
-         assert(battlefield.battleFastForwardLevel==3)
+         assert(battlefield.battleFastForwardLevel==(changeManually and 2 or initialSpeed))
          if battlefield.wave.id==1 then
             package.loaded["src.game.achievements"].onWaveEnd(battlefield,
                {waveId=1,victory=true,duration=3,allyDeaths=0})

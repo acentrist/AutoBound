@@ -1,29 +1,17 @@
 -- Advance a single observed stage per render. No second game loop.
 do
-local function speed()
-   local b=W.b
-   if b.battleFastForward==false then return 1 end
-   local n=b.battleFastForwardLevel or (b.battleFastForward and 2 or 1)
-   assert(n==1 or n==2 or n==3,"Unknown native battle speed")
-   return n
-end
+-- Speed belongs to the player. Read only what the current frame exposes.
+-- Missing telemetry must never interrupt play or trigger a click.
 local function battle()
-   local current=speed()
-   if current==3 then
-      if W.fast~=W.wave then
-         W.fast=W.wave;W.record("speed",{native=3})
-         W.status("battle 3x",true)
-      end
-      W.status("battle 3x")
-      return
+   local current=W.b.battleFastForwardLevel
+   if W.b.battleFastForward==false then current=1 end
+   if current~=1 and current~=2 and current~=3 then current="unknown"end
+   local changed=W.observedSpeed~=current
+   if changed then
+      W.observedSpeed=current
+      W.record("speed",{native=current,observed=true})
    end
-   W.present("battle speed")
-   local p=W.button(W.b,"_battleFastForwardButtonRect battleFastForwardRect _fastForwardRect")
-        or W.button(ui,"_battleFastForwardButtonRect _battleFastForwardRect")
-   if not p then return W.wait("3x button")end
-   W.click("speed",p,{before=current},function()
-      if speed()~=current then return {after=speed()}end
-   end,function()return W.b.mode=="battle"and speed()==current end)
+   W.status(current=="unknown"and "battle"or "battle "..current.."x",changed)
 end
 local function admit()
    local b=W.b
@@ -67,9 +55,8 @@ local function settle()
              "Wave result conflicts with observed battle")
    end
    W.pressure=W.dropped or shield or result and not result.victory or #W.paid>0 and 2*lost>=#W.paid
-   local short=W.fast~=W.wave
    local outcome=terminal and "defeat"or (W.dropped or shield)and "damage"or "no base loss"
-   W.record("closed",{wave=W.wave,hp=W.hp,outcome=outcome,shield=shield,short=short,
+   W.record("closed",{wave=W.wave,hp=W.hp,outcome=outcome,shield=shield,
                       fighters=#W.paid,lost=lost,pressure=W.pressure,hpDrop=not not W.dropped,
                       notice=result,resolved=resolved,breach=breach,
                       elapsed=W.time()-W.startedBattle,terminal=terminal})
@@ -77,6 +64,7 @@ local function settle()
    W.closed=W.wave;W.inBattle=nil;W.turn=nil;W.paid=nil;W.dropped=false
    W.status((result and (result.victory and "won"or "lost")or "finished").." - "..outcome,true)
    W.line=nil
+   W.observedSpeed=nil
    if terminal then W.finish("defeat");return end
    if W.waves>0 and W.closed>=W.waves then W.finish("horizon");return end
    W.wave=W.closed+1

@@ -82,6 +82,21 @@ class Input(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "purchase"):
             receipts.verify(events, result, options)
 
+    def test_no_button_requests_in_combat(self):
+        self.vm.execute("""
+        local p={x=420,y=340}
+        assert(not pcall(W.click,"speed",p,{},function()end))
+        W.inBattle=1
+        assert(not pcall(W.click,"shop_open",p,{},function()end))
+        W.inBattle=nil
+        W.b={mode="battle"}
+        assert(not pcall(W.click,"shop_open",p,{},function()end))
+        assert(not W.pending and #events==0)
+        W.finish("operator")
+        """)
+        result = receipts.verify(*self.journal())
+        self.assertEqual(result["actions"], 0)
+
     def test_timeout_does_not_repeat(self):
         self.vm.execute("""
         W.issue("core_reroll",{from={x=1,y=1},button=2},{},function()end,nil,.2)

@@ -43,9 +43,9 @@ def verify(events, result, options, waves=None):
     closed = actions = num = frame = at = 0
     pending = battle = last_door = None
     minimum = None
-    speed = None
+    speeds, observed = [], set()
     spin = merge = stone = hp = fighters = None
-    tripled = total_spent = shop_spent = damage = 0
+    total_spent = shop_spent = damage = 0
     wins = losses = 0
     terminal = dropped = False
     for num, ev in enumerate(events, 1):
@@ -67,7 +67,7 @@ def verify(events, result, options, waves=None):
             require(guarded and not pending and not options["inspect"] and x["action"] == actions + 1,
                     "Unprotected or overlapping action")
             require(started != x["name"].startswith("menu_"), "Action outside the expected screen")
-            require((battle is not None) == (x["name"] == "speed"), "Preparation during combat")
+            require(battle is None and x["name"] != "speed", "Combat or speed input is disabled")
             pending = dict(name=x["name"], expected=list(emitted(x["gesture"])), last=frame-1,
                            info=x.get("info", {}))
         elif kind == "input":
@@ -141,9 +141,13 @@ def verify(events, result, options, waves=None):
             started = True
             minimum = hp = x["hp"]
         elif kind == "speed":
-            require(started and x["native"] == 3 and battle == closed+1 and speed != battle, "Missing native 3x")
-            speed = battle
-            tripled += 1
+            n = x["native"]
+            require(started and x.get("observed") is True and battle == closed+1 and not pending
+                    and (n == "unknown" or number(n) and n in (1, 2, 3))
+                    and (not speeds or n != speeds[-1]), "Invalid speed observation")
+            speeds.append(n)
+            if n != "unknown":
+                observed.add(n)
         elif kind == "hp":
             require(started and x["before"] == hp and hp != x["hp"], "Invalid HP")
             dropped = dropped or x["hp"] < hp
@@ -151,7 +155,6 @@ def verify(events, result, options, waves=None):
             minimum = min(minimum, hp)
         elif kind == "closed":
             require(started and not pending and x["wave"] == closed+1 == battle, "Non-contiguous settlement")
-            require(x["short"] is (speed != battle) and (not x["short"] or x["elapsed"] < 1), "Unverified speed")
             require(x["hp"] == hp and x["hpDrop"] is dropped and fighters == x["fighters"]
                     and 0 <= x["lost"] <= fighters, "Inconsistent outcome")
             result_packet = x.get("notice")
@@ -169,7 +172,8 @@ def verify(events, result, options, waves=None):
             require(x["outcome"] == expected, "Unexpected outcome")
             damage += int(dropped or x["shield"])
             if waves is not None:
-                waves.append(lineup.close(deployed, x, speed, actions_this_wave))
+                waves.append(lineup.close(deployed, x, speeds, actions_this_wave))
+            speeds.clear()
             actions_this_wave.clear()
             dropped = False
             minimum = min(minimum, x["hp"])
@@ -203,8 +207,8 @@ def verify(events, result, options, waves=None):
     require(done, "Session has no final receipt")
     return dict(reason=result["reason"], waves=closed, actions=actions, transactions=dict(counts),
                 observed_wins=wins, observed_losses=losses, without_result=closed-wins-losses,
-                frames=frame, events=num, minimum_hp=minimum, last_3x=speed, elapsed_s=round(at, 3),
-                battles_3x=tripled, damage_waves=damage, spin_gold=total_spent, shop_essence=shop_spent,
+                frames=frame, events=num, minimum_hp=minimum, native_speeds=sorted(observed), elapsed_s=round(at, 3),
+                damage_waves=damage, spin_gold=total_spent, shop_essence=shop_spent,
                 detail=result.get("detail"))
 
 
