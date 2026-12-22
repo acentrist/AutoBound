@@ -36,6 +36,49 @@ def slot_literal(value):
     return "{" + ",".join(fields) + "}"
 
 
+def check_native(record):
+    """Cross-check the game's Stage 1 schema against the post-battle observation."""
+    try:
+        save, state = record["slot"], record["state"]
+        data, field = save["state"], state["field"]
+        board, money = data["battlefield"], data["economy"]
+        require(save["version"] == 1 and save["difficulty"] == 3 and save["stage"] == 1
+                and save["wave"] == record["after"] + 1 and field["wave"] == record["after"]
+                and data["machine"] == "nudge" and data["endless"]["seed"] == state["seed"]
+                and board["baseHP"] == record["hp"] and type(field["pressure"]) is bool,
+                "Private slot does not match the stage, map, machine or wave")
+        for native, observed in (("coins", "gold"), ("jungsu", "essence"), ("freeSpinCredits", "credits"),
+                                 ("spinsLeft", "spins")):
+            require(type(money[native]) is int and money[native] == state[observed] >= 0,
+                    "Private slot has different resources")
+        grid = "".join(data["slot"]["grid"][f"#{i}"][f"#{j}"] for i in range(1, 4) for j in range(1, 4))
+        require(grid.replace("Joker", "J") == state["grid"] and re.fullmatch("[WASMDHJ]{9}", state["grid"]),
+                "Private slot has a different grid")
+        units, detail = field["units"], state["detail"]
+        require(type(units) is list and type(detail) is list and type(state["last"]) is int
+                and len(units) == len(board["rosterUnits"]) == len(detail) > 0, "Invalid private roster")
+        seen, locked = set(), set()
+        for i, (unit, extra) in enumerate(zip(units, detail), 1):
+            native = board["rosterUnits"][f"#{i}"]
+            uid = unit["id"]
+            require(type(uid) is int and uid not in seen and 0 < uid <= state["last"] < 2**53
+                    and extra["locked"] is (native.get("absorbLocked") is True)
+                    and bool(unit.get("follower")) == bool(native.get("isShadowMinion")), "Invalid private identity")
+            seen.add(uid)
+            if unit.get("follower"):
+                require(native["kind"] == unit["kind"], "Wrong private follower")
+            else:
+                require((native["sym"], native["grade"], native["rank"], native["absorbLV"]) ==
+                        (unit["symbol"], unit["grade"], unit["rank"], unit["level"]), "Wrong private character")
+                if extra["locked"]:
+                    locked.add(uid)
+        owned = state["owned"]
+        require((isinstance(owned, list) or owned == {}) and all(type(k) is int for k in owned)
+                and len(owned) == len(set(owned)) and set(owned) <= locked, "Missing private lock ownership")
+    except (AttributeError, KeyError, TypeError, IndexError) as exc:
+        raise ValueError("Incomplete native Stage 1 checkpoint") from exc
+
+
 def read_checkpoint(folder, ref, build):
     """Use the journal's exact filename and digest, ignoring uncommitted temporary files."""
     check_reference(ref, ref["after"], ref["hp"])
@@ -45,10 +88,11 @@ def read_checkpoint(folder, ref, build):
     data = path.read_bytes()
     require(hashlib.sha256(data).hexdigest() == ref["sha256"], "Private checkpoint digest mismatch")
     record = parse_line(data.decode("utf-8"))
-    require(record["schema"] == 1 and record["build"] == build and record["stage"] == 1
+    require(type(record) is dict and record.get("schema") == 1 and record["build"] == build and record["stage"] == 1
             and record["endless"] is True and record["machine"] == "nudge" and record["after"] == ref["after"]
             and record["hp"] == ref["hp"] and isinstance(record["state"], dict)
             and isinstance(record["slot"], dict) and record["slot"], "Wrong private checkpoint")
+    check_native(record)
     return record
 
 
@@ -73,4 +117,6 @@ def continuation(folder, report, build, waves):
     require(not waves or waves > ref["after"], "Choose a final wave later than the private checkpoint")
     manifest = load(folder / "manifest.json")
     require(manifest["mode"] == "watch" and manifest["options"]["build"] == build, "Wrong source session")
-    return dict(ref=ref, game=manifest["game"], data=read_checkpoint(folder, ref, build))
+    saved = read_checkpoint(folder, ref, build)
+    require(sorted(saved["state"]["owned"]) == report["checkpoint_owned"], "Private lock journal mismatch")
+    return dict(ref=ref, game=manifest["game"], data=saved)

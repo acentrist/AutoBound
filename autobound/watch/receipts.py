@@ -7,7 +7,7 @@ from time import time
 from autobound.core.records import digest, load, read_lines, require
 from autobound.watch import lineup
 from autobound.watch.assemble import BUILD, MOD
-from autobound.watch.checkpoints import check_reference
+from autobound.watch.checkpoints import check_reference, read_checkpoint
 from autobound.watch.controls import Screens
 from autobound.watch.hold_checks import Transfers, identities
 from autobound.watch.input_checks import ManualCores, Replacement, confirm, number, settlement
@@ -18,14 +18,14 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
     counts = Counter()
     actions_this_wave = Counter()
     deployed = {}
-    screens = Screens()
+    screens = Screens(resume="resume" in options)
     replacement = Replacement()
     manual = ManualCores()
     started = guarded = done = False
     closed = actions = num = frame = at = 0
     resumed_after = 0
     resume = options.get("resume")
-    pending = battle = last_door = checkpoint = None
+    pending = battle = last_door = checkpoint = checkpoint_owned = None
     minimum = None
     speeds, observed = [], set()
     spin = stone = hp = fighters = None
@@ -184,6 +184,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                     "Private checkpoint outside a completed wave")
             check_reference(x, closed, hp)
             checkpoint = x
+            checkpoint_owned = sorted(transfers.owned)
         elif kind == "end":
             require((x == result or progress and result is None) and guarded == x["isolated"] and closed == x["closed"]
                     and x["accepted"] == actions and x.get("pending") == (pending and pending["name"]),
@@ -222,7 +223,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
     timing = dict(opening_s=round(opening, 3) if started else None, closed_s=round(completed, 3),
                   preparation_s=round(completed-battle_seconds, 3), combat_s=round(battle_seconds, 3))
     absorption = transfers.report(pending)
-    extra = {"checkpoint": checkpoint} if checkpoint else {}
+    extra = {"checkpoint": checkpoint, "checkpoint_owned": checkpoint_owned} if checkpoint else {}
     if resumed_after:
         extra.update(resumed_after=resumed_after, completed_here=closed-resumed_after)
     if progress and result is None:
@@ -273,6 +274,9 @@ def audit(folder, waves=None, formation=None, *, progress=False):
     result = None if progress and not result_file.exists() else load(result_file)
     events = read_lines(mods / "watch.jsonl", tail=progress and result is None)
     report = verify(events, result, manifest["options"], waves, formation, progress=progress)
+    if not progress and "checkpoint" in report:
+        saved = read_checkpoint(folder, report["checkpoint"], BUILD)
+        require(sorted(saved["state"]["owned"]) == report["checkpoint_owned"], "Private lock journal mismatch")
     if progress and result is None:
         report["display"] = display_status(mods / "progress.txt")
     return report

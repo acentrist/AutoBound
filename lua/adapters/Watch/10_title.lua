@@ -35,6 +35,12 @@ local function screen()
          if s.diffClosing or not idle(s)or math.abs(s.diffY or 0)>.5 or
             s.diffAppearProg and (s.diffAppearProg[2]or 0)<1 then return "difficulty"end
          assert(s.selectedStage==1 and s.endless,"Expected Stage 1 Endless confirmation")
+         if W.resume then
+            W.resumeShown=W.resumeShown or W.time()
+            if W.time()<W.resumeShown+.6 then return "difficulty"end
+            assert(m.isEndlessWindow()and m.getRunSave(1)==W.privateSlot,"Wrong Endless save")
+            return "difficulty","save"
+         end
          return "difficulty","diff2"
       end
       if not idle(s)or (s.pageSlideT or 0)>0 or math.abs(s.y or 0)>.5 then return "stage"end
@@ -61,7 +67,10 @@ local nextScreen={
 }
 local function arrived(from)
    local name,id=screen()
-   if not nextScreen[from][name]then return end
+   if W.resume and from=="difficulty"then
+      assert(name~="nudge","Resume opened a new game")
+      if name~="field"then return end
+   elseif not nextScreen[from][name]then return end
    if name=="field"then
       if not battlefield or not battlefield.endless or not ui
          or menuPlayTransition and menuPlayTransition.active then return end
@@ -152,6 +161,7 @@ function W.title()
       if not battlefield or not battlefield.endless or not ui or menuPlayTransition and menuPlayTransition.active then
          return W.wait("Nudge Stage 1 field")
       end
+      if W.resume then return W.startContinuation()end
       local got={}
       for _,key in ipairs(ui._pickupCores or {})do got[key]=true end
       for _,key in pairs(W.favorites or {})do assert(got[key],"Missing rate-up "..key)end
@@ -164,12 +174,15 @@ function W.title()
       return
    end
    if label=="fade"then return W.wait("title transition")end
+   assert(not W.resume or label~="nudge","Unexpected machine selection while resuming")
    W.present(label)
    if not id then return W.wait(label.." transition")end
    if label=="nudge"and prepare()then return end
-   return W.issue("menu_"..label,id,{screen=label},function()
+   local resume=W.resume and label=="difficulty"
+   return W.issue(resume and "menu_resume"or "menu_"..label,id,{screen=label},function()
       local after=arrived(label)
       if after then
+         if resume then W.resumed=true end
          if label=="nudge"then W.nudgeChosen=true end
          return {screen=after}
       end

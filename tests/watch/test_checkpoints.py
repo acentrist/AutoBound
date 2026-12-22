@@ -4,6 +4,7 @@ import json
 import os
 import tempfile
 import unittest
+from copy import deepcopy
 from pathlib import Path
 
 from autobound.core.records import load, read_lines
@@ -21,8 +22,18 @@ class Checkpoints(unittest.TestCase):
         self.mods = self.root / "mods"
         self.mods.mkdir()
         self.slot = self.mods / "checkpoint-7.json"
+        grid = {f"#{i}": {"#1": "W", "#2": "Joker", "#3": "A"} for i in (1, 2, 3)}
+        unit = dict(sym="W", grade="rare", rank=1, absorbLV=5, absorbLocked=True)
+        data = dict(machine="nudge", endless={"seed": 31}, slot={"grid": grid},
+                    economy=dict(coins=375, jungsu=3, freeSpinCredits=0, spinsLeft=6),
+                    battlefield=dict(baseHP=7, rosterUnits={"#1": unit}))
+        native = dict(version=1, difficulty=3, wave=8, stage=1, state=data)
+        native.update({"#4": 1, "##2": "text"})
+        row = dict(id=14, symbol="W", rank=1, grade="rare", level=5)
+        state = dict(seed=31, field=dict(wave=7, pressure=False, units=[row]), grid="WJAWJAWJA",
+                     owned=[14], last=21, detail=[dict(locked=True)], gold=375, essence=3, credits=0, spins=6)
         self.saved = dict(schema=1, build=assemble.BUILD, stage=1, endless=True, machine="nudge",
-                          after=7, hp=7, state={}, slot={"#4": 1, "##2": "text"})
+                          after=7, hp=7, state=state, slot=native)
         self.ref = self.save(self.saved)
 
     def save(self, record):
@@ -54,18 +65,35 @@ class Checkpoints(unittest.TestCase):
     def test_a_private_checkpoint_must_be_linked_to_the_correct_session(self):
         manifest = dict(options=dict(build=assemble.BUILD), mode="watch", game={"test": "fixture"})
         (self.root / "manifest.json").write_text(json.dumps(manifest))
-        report = dict(reason="operator", observed_losses=0, checkpoint=self.ref)
+        report = dict(reason="operator", observed_losses=0, checkpoint=self.ref, checkpoint_owned=[14])
         source = checkpoints.continuation(self.root, report, assemble.BUILD, 8)
         program, options, _ = assemble.compose(8, continuation=source)
         self.assertEqual(options["resume"], self.ref)
         self.assertNotIn("slot", options["resume"])
-        self.assertIn('Watch.privateSlot={["#2"]="text",[4]=1}', program)
+        self.assertIn('Watch.privateSlot={["#2"]="text",[4]=1,', program)
         with self.assertRaisesRegex(ValueError, "inspect"):
             assemble.compose(8, inspect=True, continuation=source)
         for change, target in (({"reason": "defeat"}, 0), ({"observed_losses": 1}, 8),
-                               ({"checkpoint": None}, 8), ({}, 7), ({}, 3)):
+                               ({"checkpoint": None}, 8), ({"checkpoint_owned": []}, 8), ({}, 7), ({}, 3)):
             with self.subTest(change=change, target=target), self.assertRaises(ValueError):
                 checkpoints.continuation(self.root, dict(report, **change), assemble.BUILD, target)
+
+    def test_a_new_digest_does_not_hide_a_different_native_field(self):
+        for path, value in (("slot.version", 2), ("slot.stage", 2), ("slot.difficulty", 1), ("slot.wave", 7),
+                            ("slot.state.machine", "blast"), ("slot.state.endless.seed", 55),
+                            ("slot.state.economy.coins", 380), ("slot.state.battlefield.baseHP", 6),
+                            ("slot.state.battlefield.rosterUnits.#1.absorbLocked", False),
+                            ("slot.state.battlefield.rosterUnits.#1.rank", 2), ("state.grid", "A" * 9),
+                            ("state.last", 10), ("state.owned", [11]), ("state.owned", [14, 14]),
+                            ("state.field", {}), ("slot.state.slot.grid", {})):
+            record = deepcopy(self.saved)
+            target = record
+            *prefix, field = path.split(".")
+            for key in prefix:
+                target = target[key]
+            target[field] = value
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                checkpoints.read_checkpoint(self.root, self.save(record), assemble.BUILD)
 
     def test_latest_stays_within_the_launchers_private_folder(self):
         with self.assertRaisesRegex(ValueError, "No private checkpoint"):

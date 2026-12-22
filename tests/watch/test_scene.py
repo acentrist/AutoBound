@@ -43,8 +43,8 @@ class WatchBoundary(unittest.TestCase):
 
 @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
 class Scene(unittest.TestCase):
-    def session(self, inspect, initial=3, change=True, inputs="", *, pointer=True):
-        program, options, _ = assemble.compose(2, inspect=inspect, pointer=pointer)
+    def session(self, inspect, initial=3, change=True, inputs="", *, pointer=True, waves=2, resume=None, error=None):
+        program, options, _ = assemble.compose(waves, inspect=inspect, pointer=pointer, continuation=resume)
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         source = Path(__file__).with_name("scene.lua").read_text(encoding="utf8")
         with Lua(DLL) as v:
@@ -57,7 +57,12 @@ class Scene(unittest.TestCase):
             v.execute("testFrames()")
         events = list(read_lines(root / "watch.jsonl"))
         result = load(root / "result.json")
-        self.assertNotEqual(result["reason"], "blocked", (result, events[-4:]))
+        self.root = root
+        if error:
+            self.assertEqual(result["reason"], "blocked")
+            self.assertIn(error, result["detail"])
+        else:
+            self.assertNotEqual(result["reason"], "blocked", (result, events[-4:]))
         self.waves = []
         self.events, self.result, self.options = events, result, options
         return receipts.verify(events, result, options, self.waves)
@@ -102,6 +107,8 @@ class Scene(unittest.TestCase):
 
     def test_only_a_completed_wave_can_supply_a_checkpoint(self):
         self.session(False)
+        self.assertEqual([e["data"]["after"] for e in self.events if e["kind"] == "checkpoint"], [1, 2])
+        self.events = [e for e in self.events if e["kind"] != "checkpoint"]
         index = next(e["n"] for e in self.events if e["kind"] == "closed")
         ref = dict(after=1, hp=7, bytes=150, sha256="1" * 64)
 
@@ -114,39 +121,39 @@ class Scene(unittest.TestCase):
         self.assertEqual(receipts.verify(good, self.result, self.options)["checkpoint"], ref)
         open_run = receipts.verify(good[:-1], None, self.options, progress=True)
         self.assertEqual(open_run["checkpoint"], ref)
-        after_action = next(e["n"] for e in self.events[index:] if e["kind"] == "accepted")
+        after_action = next(i for i, e in enumerate(self.events, 1) if i > index and e["kind"] == "accepted")
         for bad in [insert(index-1), insert(index, dict(ref, after=2)), insert(index, dict(ref, hp=5)),
                     insert(index, dict(ref, sha256="invalid")), insert(index, duplicate=True), insert(after_action)]:
             with self.assertRaisesRegex(ValueError, "checkpoint"):
                 receipts.verify(bad, self.result, self.options)
 
     def test_resume_segment_does_not_claim_earlier_waves(self):
-        self.session(False)
-        first = next(e for e in self.events if e["kind"] == "closed")
-        completed = sum(e["kind"] == "accepted" for e in self.events[:first["n"]])
-        events = deepcopy([self.events[0], self.events[1], next(e for e in self.events if e["kind"] == "start"),
-                           *self.events[first["n"]:]])
-        ref = dict(after=1, hp=7, bytes=150, sha256="2" * 64)
-        options = dict(self.options, resume=ref)
-        events[0]["data"] = options
-        events[2].update(wave=2, frame=first["frame"], t=first["t"])
-        events[2]["data"].update(resume=ref, empty=False, wave=1, owned=[], rosterIds=[1], slots=8)
-        for n, event in enumerate(events, 1):
-            event["n"] = n
-            if "action" in event["data"]:
-                event["data"]["action"] -= completed
-        result = events[-1]["data"]
-        result["accepted"] -= completed
-        rows = []
-        report = receipts.verify(events, result, options, rows)
-        self.assertEqual([row["wave"] for row in rows], [2])
+        first = self.session(False, waves=1)
+        source = dict(data=load(self.root / "checkpoint-1.json"), ref=first["checkpoint"])
+        report = self.session(False, resume=source, change=False)
+        events, result, options = self.events, self.result, self.options
+        start = next(e["n"] - 1 for e in events if e["kind"] == "start")
+        self.assertEqual([row["wave"] for row in self.waves], [2])
+        self.assertEqual(report["transactions"]["menu_resume"], 1)
+        self.assertNotIn("menu_nudge", report["transactions"])
+        self.assertEqual(report["checkpoint"]["after"], 2)
         self.assertEqual((report["resumed_after"], report["completed_here"], report["waves"]), (1, 1, 2))
         self.assertEqual((report["observed_wins"], report["without_result"]), (0, 1))
         for change in [dict(resume={}), dict(hp=3), dict(wave=0), dict(empty=True), dict(owned=[7])]:
             changed = deepcopy(events)
-            changed[2]["data"].update(change)
+            changed[start]["data"].update(change)
             with self.subTest(change), self.assertRaises(ValueError):
                 receipts.verify(changed, result, options)
+
+    def test_changed_restored_field_stops_before_play(self):
+        first = self.session(False, waves=1)
+        source = dict(data=load(self.root / "checkpoint-1.json"), ref=first["checkpoint"])
+        for mutation, why in (("coins=coins+1", "gold"), ("battlefield.rosterUnits[1].absorbLV=3", "field"),
+                              ("battlefield.wave.id=9", "Different field"), ("slot.grid[1][1]='A'", "grid")):
+            with self.subTest(mutation):
+                report = self.session(False, resume=source, inputs=f"function changeRestored() {mutation} end", error=why)
+                self.assertEqual(list(report["transactions"]), ["menu_title", "menu_endless", "menu_stage", "menu_resume"])
+                self.assertEqual(report["waves"], 0)
 
     def test_focus_hover_and_accidental_clicks_leave_the_same_journal(self):
         self.session(False)
@@ -242,6 +249,22 @@ class Scene(unittest.TestCase):
         """)
         self.assertEqual(result["reason"], "operator")
         self.assertEqual(result["frames"], 500)
+
+    def test_stop_during_next_purchase_keeps_the_previous_boundary(self):
+        result = self.session(False, inputs="""
+        function injectTestInput()
+           if battlefield and battlefield.wave.id==1 and ui._shopMode then
+              love.handlers.keypressed("f8","f8",false)
+           end
+        end
+        """)
+        self.assertEqual(result["reason"], "operator")
+        self.assertEqual(result["checkpoint"]["after"], 1)
+        self.assertNotIn("shop_buy", result["transactions"])
+        source = dict(data=load(self.root / "checkpoint-1.json"), ref=result["checkpoint"])
+        report = self.session(False, resume=source, change=False)
+        self.assertEqual(report["completed_here"], 1)
+        self.assertEqual(report["transactions"]["shop_buy"], 1)
 
     def test_intermediate_screen_is_not_a_receipt(self):
         self.session(False)

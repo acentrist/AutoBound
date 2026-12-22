@@ -3,7 +3,7 @@
 do
 local scopes={
    menu_title="menu",menu_endless="mode",menu_confirm="confirm",menu_stage="stage",
-   menu_difficulty="stage",menu_nudge="stage",menu_favorite_open="stage",
+   menu_difficulty="stage",menu_resume="stage",menu_nudge="stage",menu_favorite_open="stage",
    menu_favorite_page="stage",menu_favorite_pick="stage",menu_favorite_on="stage",menu_stand="stage",
    stone_open="field",stone="stones",stone_spin="field",stone_close="stones",
    shop_open="field",shop_buy="shop",shop_reroll="shop",shop_close="shop",

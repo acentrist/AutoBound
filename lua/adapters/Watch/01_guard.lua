@@ -1,4 +1,4 @@
--- Restrict this dedicated process to the loaded title settings. No persistent run.
+-- Retain title settings. Session data may go only to the private run folder.
 do
 local function mute(name,value)
    return function()
@@ -36,6 +36,33 @@ end
 function W.protectInput()
    W.filterInput(guard)
 end
+local snapshot
+function W.privateCheckpoint()
+   W.check()
+   local b=assert(W.b)
+   assert(W.started and not W.inBattle and not W.pending and not W.done and b.mode=="spin"
+          and not b.gameOver and b.wave.id==W.closed and W.closed==W.wave and W.hp>0,
+          "Unsafe checkpoint request")
+   local previous=__slotRunCheckpoint
+   snapshot()
+   W.check()
+   local data=__slotRunCheckpoint
+   assert(type(data)=="table"and data~=previous and data.version==1 and data.stage==1 and data.difficulty==3
+          and data.wave==W.closed+1 and data.state.machine=="nudge"
+          and data.state.battlefield.baseHP==W.hp and data.state.endless.seed==b.endless.seed,
+          "Game did not supply a new Stage 1 checkpoint")
+   return data
+end
+local function prepareContinuation(endless)
+   local source=assert(W.privateSlot)
+   assert(source.stage==1 and source.difficulty==3 and source.wave==W.resume.after+1
+          and source.state.machine=="nudge"and source.state.battlefield.baseHP==W.resume.hp,
+          "Unexpected private continuation")
+   guard(endless,"slot",function(stage)
+      if stage==1 then return source end
+   end)
+   guard(endless,"slots",function()return {[1]=source}end)
+end
 function W.isolate()
    assert(not W.isolated and phase=="menu","Start from a fresh title")
    local save=assert(package.loaded["src.save"])
@@ -52,6 +79,7 @@ function W.isolate()
    end)
    for _,key in ipairs({"write","append","remove","createDirectory"})do guard(fs,key,mute("filesystem",true))end
    guard(save,"save",mute("save",true))
+   snapshot=__slotTakeRunCheckpoint
    guard(_G,"__slotTakeRunCheckpoint",mute("checkpoint",false))
    guard(_G,"__slotRunCheckpointTick",mute("checkpointTick",false))
    for _,key in ipairs({"noteDefeat","setSlot","clearSlot","markTribesSeen"})do
@@ -73,7 +101,7 @@ function W.isolate()
    W.record("guard",{identity=tag})
    if W.resume then
       W.check()
-      assert(W.prepareContinuation,"No private slot adapter")()
+      prepareContinuation(endless)
    end
 end
 function W.check()

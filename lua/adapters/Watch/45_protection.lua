@@ -3,6 +3,24 @@
 do
 local H=Expedition.hold
 local owned=setmetatable({},{__mode="k"})
+function W.ownedLocks()
+   local ids={}
+   for _,u in ipairs(W.b.rosterUnits)do
+      if owned[u]then
+         assert(u.absorbLocked==true and not u.isShadowMinion,"Lost owned lock")
+         ids[#ids+1]=W.id(u)
+      end
+   end
+   return ids
+end
+function W.bindLocks(ids,raw)
+   assert(W.resumed and not W.started and not next(owned),"Locks already restored")
+   for _,id in ipairs(ids)do
+      local u=raw[id]
+      assert(u and not u.isShadowMinion and u.absorbLocked==true and not owned[u],"Missing saved lock")
+      owned[u]=true
+   end
+end
 
 function W.lockProof(u,enabled)
    local id=W.id(u)
@@ -38,10 +56,10 @@ end
 -- Ask for one toggle at a time. The next frame rebuilds both the strategy
 -- and the lock list. The first absorption with Bloodline stays individual.
 function W.protectGroup(t,v,team,raw,a,deploy,lockSeconds)
-   if not W.bulk then return end
    local donor=assert(raw[a.victim])
    local p,why
-   if t.individual then why="individual fallback"
+   if not W.bulk then why="disabled"
+   elseif t.individual then why="individual fallback"
    elseif v.seal and not t.absorbed then why="first Bloodline"
    else p,why=H.plan(v,team,a,deploy)end
    if p then
@@ -102,7 +120,7 @@ end
 -- A missing control before delivery can only fall back to the same pair.
 function W.prepareGroup(t,v,team,raw,a,deploy)
    local bridge=W.bulkInput
-   if not W.bulk or not bridge then return false,nil,W.bulk and "unavailable"or "disabled"end
+   if not bridge then return false,nil,W.bulk and "unavailable"or "disabled"end
    local group,change,why=W.protectGroup(t,v,team,raw,a,deploy,bridge.lockSeconds)
    if change then
       local u=raw[change.id]

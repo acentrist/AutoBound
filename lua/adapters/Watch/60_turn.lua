@@ -69,6 +69,7 @@ local function settle()
    W.line=nil
    W.observedSpeed=nil
    if terminal then W.finish("defeat");return end
+   W.checkpoint()
    if W.waves>0 and W.closed>=W.waves then W.finish("horizon");return end
    W.wave=W.closed+1
    W.waitSince=W.time()

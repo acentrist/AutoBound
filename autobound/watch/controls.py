@@ -8,7 +8,7 @@ from autobound.core.records import require
 SCREENS = {
     "menu": "menu_title",
     "mode": "menu_endless",
-    "stage": ("menu_stage menu_difficulty menu_nudge menu_favorite_open menu_favorite_on "
+    "stage": ("menu_stage menu_difficulty menu_resume menu_nudge menu_favorite_open menu_favorite_on "
               "menu_favorite_pick menu_favorite_page menu_stand"),
     "confirm": "menu_confirm",
     "core": "core_select core_skip core_park core_defer core_reroll core_confirm core_discard",
@@ -25,7 +25,7 @@ METHODS = dict(menu_favorite_open="favorite", arm="inventory", hire_open="invent
                bulk_intake="hold", absorb_lock="lock",
                absorb_drag="roster", place="roster", core_symbol="symbol")
 TARGET = dict(menu_title="menu1", menu_endless="mode2", menu_stage="stage1", menu_confirm="yes",
-              menu_difficulty="diff2", menu_nudge="machine1", shop_open="section_shop",
+              menu_difficulty="diff2", menu_resume="save", menu_nudge="machine1", shop_open="section_shop",
               shop_reroll="shop_reroll1", shop_close="section_battlefield", stone_open="section_stone",
               spin="spin", stone_spin="spin", battle="ready", absorb_mode="absorb", absorb_drag="roster",
               absorb_lock="panel_lock", place="roster", core_resume="corescroll", core_defer="core_back", core_park="core_back",
@@ -89,7 +89,8 @@ def target(name, info, actual):
 
 
 class Screens:
-    def __init__(self):
+    def __init__(self, *, resume=False):
+        self.resume = resume
         self.active = "field"
         self.title = None
         self.pending = self.stand = None
@@ -101,6 +102,9 @@ class Screens:
         require(scope and scope == c["screen"], "Wrong screen for command")
         if name.startswith("menu_"):
             origin = name.removeprefix("menu_")
+            if origin in ("resume", "difficulty"):
+                require(self.resume == (origin == "resume"), "Wrong new game or resume control")
+                origin = "difficulty"
             if origin not in DESTINATIONS:
                 origin = "nudge"
             require(origin == (self.title or "title"), "Unexpected title sequence")
@@ -120,7 +124,11 @@ class Screens:
         return ["lift", "move", "drop"] if via == "roster" else ["activate"]
 
     def accept(self, name, info, receipt):
-        if name.removeprefix("menu_") in DESTINATIONS and name.startswith("menu_"):
+        if name == "menu_resume":
+            require(self.resume and info["screen"] == "difficulty" and receipt["screen"] == "field",
+                    "Resume did not enter the field")
+            self.title = "field"
+        elif name.removeprefix("menu_") in DESTINATIONS and name.startswith("menu_"):
             origin = name.removeprefix("menu_")
             require(info["screen"] == origin and receipt["screen"] in DESTINATIONS[origin],
                     "Unexpected title destination")
@@ -149,6 +157,7 @@ class Screens:
 
     def start(self, data):
         require(self.title in (None, "field"), "Stage entry was not confirmed")
+        require(not self.resume or self.title == "field", "Missing private Resume action")
         require(self.pending is None, "Unfinished rate-up picker")
         require(set(self.favorites.values()) <= set(data.get("favorites", [])), "Missing chosen favorites")
         if self.stand:

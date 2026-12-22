@@ -96,6 +96,7 @@ try {
     Write-Host 'Purchases apply only to this run. No saves, achievements or scores will be published.'
     Write-Host 'Hover to inspect. Combat speed and F8 are yours. Other game commands are ignored.'
     if (!$InspectTitle) {
+        Write-Host 'A private checkpoint is saved after each completed wave. F8 keeps the last one.'
         if ($NoBulk) { Write-Host 'Absorption mode   Individual only (-NoBulk).' }
         else { Write-Host 'Absorption mode   Hold for verified groups. Individual for marks and other transfers.' }
     }
@@ -171,11 +172,21 @@ try {
         Remove-Item -LiteralPath $localLoader
     }
 }
-if ($failure) { throw $failure }
+if ($failure) {
+    if (Test-Path -LiteralPath $journal) {
+        Write-Host 'An interrupted wave is not saved. Use -Resume with the run folder for the last confirmed checkpoint.'
+    }
+    throw $failure
+}
 Write-Host 'Temporary loader removed. Checking the local journal.'
 & $python -B -X utf8 $AutoBoundCli watch --verify $RunDir
 if ($LASTEXITCODE -eq 2 -and (Test-Path -LiteralPath (Join-Path $RunDir 'session.json'))) {
     throw "AutoBound stopped at an unconfirmed control. See session.json and mods\blocked.json under $RunDir"
 }
 if ($LASTEXITCODE) { throw "The session could not be verified. See $RunDir" }
+$summary = Get-Content -LiteralPath (Join-Path $RunDir 'session.json') -Raw | ConvertFrom-Json -AsHashtable
+if ($summary.ContainsKey('checkpoint') -and !$summary.observed_losses -and $summary.reason -ne 'defeat') {
+    Write-Host ("Private checkpoint verified after W{0}. To continue from this folder, run" -f $summary.checkpoint.after)
+    Write-Host ('.\AutoBound.cmd -Resume "{0}"' -f $RunDir)
+}
 Write-Host "Session checked. Open the results in $RunDir"

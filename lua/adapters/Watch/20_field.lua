@@ -10,6 +10,20 @@ function W.id(u)
    if not n then nextId=nextId+1;n=nextId;identities[u]=n end
    return n
 end
+function W.lastId()return nextId end
+function W.bindRoster(rows,detail,last)
+   local list=W.b.rosterUnits
+   assert(not W.started and nextId==0 and #list==#rows and #list==#detail and #list>0
+          and last%1==0 and last<2^53,"Changed saved roster")
+   local used={}
+   for i,u in ipairs(list)do
+      local id=rows[i].id
+      assert(id%1==0 and id>0 and id<=last and not used[id]and not identities[u],"Invalid saved identity")
+      used[id]=true;identities[u]=id
+      W.branches[id]=detail[i].branch
+   end
+   nextId=last
+end
 function W.member(u)
    local id=W.id(u)
    if u.isShadowMinion then

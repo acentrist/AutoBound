@@ -8,8 +8,19 @@ package.loaded["src.save"]={save=refuse}
 package.loaded["src.game.endless"]={noteDefeat=refuse}
 package.loaded["src.game.run_report"]={publish=refuse}
 package.loaded["src.game.achievements"]={unlock=refuse,onWaveEnd=refuse}
-__slotTakeRunCheckpoint=refuse;__slotRunCheckpointTick=refuse
+__slotRunCheckpointTick=refuse
+function __slotTakeRunCheckpoint()
+   local b=battlefield
+   assert(identity=="AutoBoundWatch"and b.mode=="spin"and b.wave.id>0)
+   assert(__slotRunCheckpointTick()==false and package.loaded["src.save"].save())
+   __slotRunCheckpoint={version=1,stage=1,difficulty=3,wave=b.wave.id+1,state={
+      machine="nudge",endless=b.endless,slot={grid=slot.grid},cores={},
+      battlefield={baseHP=b.baseHP,rosterUnits=b.rosterUnits,rosterSymbols=b.rosterSymbols},
+      economy={coins=coins,jungsu=jungsu,freeSpinCredits=freeSpinCredits,spinsLeft=spinsLeft},
+      inventory={purchased=ui._itemPurchased}}}
+end
 love={
+   data={hash=function(k,v)assert(k=="sha256");return v end,encode=function()return string.rep("0",64)end},
    timer={getTime=function()return time end},keyboard={isDown=function()return false end},
    handlers={mousepressed=refuse,mousereleased=refuse,keypressed=refuse,keyreleased=refuse},
    graphics={getDimensions=function()return 1280,720 end},
@@ -19,6 +30,14 @@ love={
 phase="menu"
 ui={virtual={W=1280,H=720}}
 mainmenu={buttons={{id="play"}}}
+function mainmenu.isEndlessWindow()return mainmenu.stageSelect.endless end
+function mainmenu.getRunSave(stage)
+   local e=package.loaded["src.game.endless"]
+   if e.slot then
+      assert(e.slots()[stage]==e.slot(stage))
+      return e.slot(stage)
+   end
+end
 local mode={active=false,entries={{id="standard"},{id="endless"}}}
 local machine={active=false,entries={{id="nudge"},{id="blast"}},stage=1,endless=true,difficulty=3,t=2}
 package.loaded["src.ui.flow"]={mode_select={state=mode},machine_select={state=machine,showsStones=function()return false end}}
@@ -56,6 +75,17 @@ local function press(x,y,button)
       mainmenu.stageSelect.diffActive=true;mainmenu.stageSelect.selectedStage=1
    elseif x==70 then
       mainmenu.stageSelect.diffActive=false;loadingMachine=tick
+   elseif x==75 then
+      local save=assert(mainmenu.getRunSave(1))
+      local data=save.state
+      enter()
+      battlefield.wave.id=save.wave-1
+      battlefield.rosterUnits=data.battlefield.rosterUnits
+      battlefield.rosterSymbols=data.battlefield.rosterSymbols
+      slot.grid=data.slot.grid
+      ui._equippedCoreRects={}
+      coins=data.economy.coins;jungsu=data.economy.jungsu
+      if changeRestored then changeRestored()end
    elseif x==80 then enter()
    elseif x==100 then
       assert(button==2 and b.wave.id==0)
@@ -103,7 +133,9 @@ local function targets(context)
    elseif context=="mode"then add("mode2",40)
    elseif context=="stage"then
       if machine.active then add("machine1",80)
-      elseif mainmenu.stageSelect.diffActive then add("diff2",70)
+      elseif mainmenu.stageSelect.diffActive then
+         add("diff2",70)
+         if mainmenu.getRunSave(1)then add("save",75)end
       else add("stage1",60)end
    elseif context=="modal"then add("class1",200)
    elseif ui._shopMode then add("section_battlefield",300);add("shop_sell1",400)

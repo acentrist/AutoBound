@@ -149,7 +149,7 @@ class Transfers:
         if self.preview:
             require(name in ("intake", "bulk_intake", "imprint_select"), "Outstanding absorption preview")
         if name == "absorb_lock":
-            require(self.enabled and info["id"] not in self.removed
+            require((self.enabled or info["enabled"] is False) and info["id"] not in self.removed
                     and info["enabled"] is (info["id"] not in self.owned), "Unexpected lock ownership")
         elif name == "absorb_drag":
             require(info["victim"] not in self.owned, "Selected donor still locked")
