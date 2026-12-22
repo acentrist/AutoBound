@@ -53,6 +53,54 @@ function comparePlan(record)
    return W.json({matched=W.json(choice)==W.json(record.choice),task=choice.task,
                   target=choice.target,donor=choice.donor})
 end
+-- Recompute the visible adapter's decisions after every removal. Use the
+-- archived roster as the starting point, including its cost and pressure.
+-- Its original policy kept a different seal donor from W90 on some boards.
+local function checkGroup(r)
+   if r.reason=="reserve"then return end
+   local deploy=r.reason=="train"
+   local view,team,raw=load(r.input)
+   local first=V.absorb(view,team,nil,deploy)
+   local plan=E.hold.plan(view,team,first,deploy)
+   if not plan then return end
+   local old=T.copy(view);old.context=team.context
+   local historical=TestPivot(old)
+   local original=V.absorb(view,historical,nil,deploy)
+   assert(original.victim==r.victim.id and original.receiver==r.before.id)
+   local changed=first.victim~=original.victim
+   if changed then
+      assert(view.wave>=90 and historical.task=="earthquake"and team.task=="recruits")
+      assert(first.victim==historical.saved.W.id)
+   end
+   local expected,rewards={},{}
+   for _,id in ipairs(plan.protect)do assert(not raw[id].isShadowMinion);expected[id]=true end
+   for _,id in ipairs(plan.followers)do assert(raw[id].isShadowMinion);expected[id]=true end
+   for _,item in ipairs(plan.rewards)do rewards[item.id]=item end
+   for j,id in ipairs(plan.victims)do
+      local a=V.absorb(view,team,nil,deploy)
+      assert(a.victim==id and a.receiver==plan.receiver and not team.keep[id])
+      local u,d=W.member(raw[a.receiver]),W.member(raw[id])
+      local op,slot=E.pilot.imprint(u,d,a.imprints,team.context)
+      local after,effect=T.apply(u,d,op,slot)
+      assert(effect.kind=="convert"and effect.net==plan.gain and effect.signature==plan.signature)
+      local reward=rewards[id]or {gold=0,essence=0}
+      assert(reward.gold==effect.gold and reward.essence==effect.essence)
+      rewards[id]=nil
+      same(plan.marks,after.imprints,"hold marks")
+      assert(after.level==plan.level+j*plan.gain and not expected[id])
+      raw[u.id].absorbLV=after.level
+      for i,obj in ipairs(W.b.rosterUnits)do
+         if obj==raw[id]then table.remove(W.b.rosterUnits,i);break end
+      end
+      coins=coins+effect.gold
+      view,team,raw=W.view()
+      assert(not raw[id]and view.used==r.input.used-j)
+   end
+   expected[plan.receiver]=true
+   for _,u in ipairs(view.units)do assert(expected[u.id]);expected[u.id]=nil end
+   assert(not next(expected)and not next(rewards))
+   return {count=#plan.victims,changed=changed}
+end
 function compareIntake(test)
    local r,receipt=test.request,test.receipt
    local a,d=W.member(body(r.before)),W.member(body(r.victim))
@@ -67,7 +115,7 @@ function compareIntake(test)
    assert(kind==action)
    local nextUnit,proposed=T.apply(a,d,kind,slot)
    assert(proposed.net==yield.net and nextUnit.level==q.level)
-   return W.json({kind=yield.kind,levels=yield.net,body=yield.body,lunch=yield.lunch,
+   return W.json({kind=yield.kind,levels=yield.net,body=yield.body,lunch=yield.lunch,group=checkGroup(r),
                   changed=slot~=index,removed=slot and a.imprints[slot].id,old=index and a.imprints[index].id})
 end
 local function placement(view,team)

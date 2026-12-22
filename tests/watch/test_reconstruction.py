@@ -66,6 +66,10 @@ class Reconstruction(unittest.TestCase):
                     out = v.read_json("compareIntake", payload)
                     counts[out["kind"]] += 1
                     counts["intake"] += 1
+                    if group := out.get("group"):
+                        counts["groups"] += 1
+                        counts["changed_reserve"] += int(group["changed"])
+                        counts["projected"] += group["count"]
                     if out["changed"]:
                         swaps.append((data["wave"], out["old"], out["removed"]))
                 else:
@@ -84,6 +88,9 @@ class Reconstruction(unittest.TestCase):
         self.assertEqual(counts["plan"], 151)
         self.assertEqual(counts["battle"], 151)
         self.assertEqual(counts["intake"], 2433)
+        # Candidate starts overlap. These counts measure equivalence checks,
+        # not the number of holds that can run in a single session.
+        self.assertEqual((counts["groups"], counts["changed_reserve"], counts["projected"]), (890, 254, 6829))
         self.assertEqual(counts["retired"], 0)
         self.assertEqual(counts["replace"], 14)
         self.assertEqual(swaps, [(29, "brace", "self_destruct"), (32, "chain", "pierce")])

@@ -1,0 +1,118 @@
+"""Check projected groups against real roster decisions in the packaged Lua."""
+import os
+import unittest
+from pathlib import Path
+
+from autobound.policy.policy_replay import LIBRARY, Lua
+from autobound.watch.assemble import compose
+
+DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
+
+
+@unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
+class HoldPlan(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.policy = compose()[0].split("-- Watch/00_journal.lua")[0] + "E=Expedition"
+
+    def setUp(self):
+        self.vm = self.enterContext(Lua(DLL))
+        self.vm.execute(self.policy)
+        self.vm.execute("""
+        H,V,T=E.hold,E.vanguard,E.transfer
+        function mark(id,n)return {id=id,level=n or 1}end
+        function unit(sym,grade,lv,owner,list)
+           local u={symbol=sym,grade=grade,level=lv or 1,rank=owner and 3 or 1,
+                    owner=owner,awakened=owner and 3 or 0,traits={},imprints=list or {}}
+           u.signature=T.signature(u)
+           return u
+        end
+        function field(n)
+           v={units={},used=0,limit=8,gear={},wave=45,harvest=true,guard=true,knight=true,
+              bastion=true,seal=true,double=true,hammer=true,price=100,gold=300,grid="WWWDDSAAA"}
+           function add(u)
+              u.id=#v.units+1
+              v.units[u.id]=u
+              v.used=v.used+T.cost(u)
+              return u
+           end
+           phantom=add(unit("W","prism",711,"W09",
+             {mark("majesty",4),mark("bash",5),mark("lifesteal",5),mark("volley",5),mark("relentless",1)}))
+           seraph=add(unit("A","prism",310,"A09",
+             {mark("majesty",4),mark("transfer",2),mark("execute",5),mark("timeless"),mark("relentless",5)}))
+           for i=1,5 do add(unit("A","advanced",4,nil,{mark("blind",2)}))end
+           reserve=add(unit("D","normal"))
+           for i=1,n do
+              local d=unit("D","normal")
+              d.traits={{id=i%2==0 and "31"or "02",value="+5"}}
+              add(d)
+           end
+           add({follower=true})
+        end
+        function plan(deploy,donor)
+           local m=T.copy(v)
+           m.context=V.context(v.wave,{},false,{})
+           local t=V.roster(m)
+           local a=V.absorb(v,t,donor,deploy)
+           return H.plan(v,t,a,deploy)
+        end
+        """)
+
+    def test_long_group_preserves_both_carries_reserve_archers_and_follower(self):
+        self.vm.execute("""
+        field(21)
+        local q=assert(plan(false))
+        assert(q.receiver==seraph.id and q.signature=="relentless"and q.gain==2)
+        assert(q.first==9 and #q.victims==21 and #q.protect==7 and q.followers[1]==30)
+        assert(q.protect[1]==phantom.id and q.protect[7]==reserve.id)
+        for i,id in ipairs(q.victims)do assert(id==i+8)end
+        assert(seraph.level==310 and #v.units==30 and v.used==29)
+        assert(not plan(false,reserve.id))
+        """)
+
+    def test_no_bulk_upgrade_replacement_promotion_or_short_group(self):
+        self.vm.execute("""
+        field(7);seraph.imprints[5].level=4;assert(not plan(false))
+        field(7);seraph.imprints[5]=mark("brace");assert(not plan(false))
+        field(7);seraph.imprints[5]=nil;assert(not plan(false))
+        field(7);seraph.awakened=2;assert(not plan(false))
+        for _,id in ipairs({"12","14","32"})do
+           field(7);v.units[11].traits={{id=id,value=3}};assert(not plan(false))
+        end
+        field(3);assert(not plan(false))
+        """)
+
+    def test_track_currency_and_include_the_price_of_protection(self):
+        self.vm.execute("""
+        field(8)
+        v.units[10].traits={{id="13",value="+2"}}
+        v.units[13].traits={{id="18",value="+150"}}
+        local q=assert(plan(false))
+        assert(#q.victims==8 and #q.rewards==2)
+        assert(q.rewards[1].id==10 and q.rewards[1].essence==2 and q.rewards[1].gold==0)
+        assert(q.rewards[2].id==13 and q.rewards[2].gold==150 and q.rewards[2].essence==0)
+        assert(not H.savesTime(q,7,.6))
+        assert(H.savesTime(q,1,.6))
+        """)
+
+    def test_boundary_before_different_donor_or_recipient(self):
+        self.vm.execute("""
+        field(12)
+        local prism=add(unit("D","prism"))
+        local later=add(unit("D","advanced"))
+        local q=assert(plan(false))
+        assert(#q.victims==12 and q.protect[#q.protect-1]==prism.id and q.protect[#q.protect]==later.id)
+        local ids=T.copy(q.victims)
+        ids[2],ids[3]=ids[3],ids[2]
+        assert(H.sameVictims(q,ids))
+        ids[2]=ids[3];assert(not H.sameVictims(q,ids))
+        ids[2]=prism.id;assert(not H.sameVictims(q,ids))
+        ids[2]=reserve.id;assert(not H.sameVictims(q,ids))
+        table.remove(ids);assert(not H.sameVictims(q,ids))
+        """)
+
+    def test_hold_clock(self):
+        self.vm.execute("""
+        assert(H.seconds(1)==.45 and H.seconds(2)==.95)
+        assert(math.abs(H.seconds(22)-H.seconds(21)-.28)<1e-8)
+        """)

@@ -35,6 +35,8 @@ Keep the active session on individual transfers. Use it to measure contiguous wo
 3. Use the active game's lock and bulk controls at ordinary speed. Check each removal, unchanged protected identities, recipient growth and final count. If no safe batch can be proved, use individual transfers. A delivered command with missing evidence must stop without a retry.
 4. Test incorrect locks, a changed roster, a missing control and an interrupted hold. Compare observed timings including protection costs. Report visible results separately for individual and bulk runs.
 
+The [roster replay](../tests/watch/reconstruction.lua) tested all 2,433 individual transfers from the practice session. The new policy found 890 candidate starts, including overlapping groups. Rebuilding the field after every individual donor agreed with the projection on all 6,829 steps. The older policy held a different reserve on 254 of those starts. They use the Endurance decision to request Overlord from W90 onward, so those 254 serve as comparisons against today's individual choices only. None of these offline counts are delivered button presses.
+
 ## Work in order
 
 1. **Preserve the simulator baseline.** Keep the build, settings, policy, start label, ordered decisions, full costs and receipts. Recompute the choices with LuaJIT and audit every admitted wave. Keep supplied states, continuous simulations, practice sessions and input-driven sessions in separate result sets.
