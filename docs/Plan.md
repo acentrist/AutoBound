@@ -10,8 +10,17 @@ Two private Stage 1 Endless expeditions through W1000 are [verified](../output/s
 | 2. Early survival | All ten held-out VanguardPivot starts won through W151 without a base hit. Nine had four followers and at least four dual archers. | Label 5203 reached three of each. Endurance targets Overlord 3 sooner in this case. |
 | 3. Decisions and distance | Complete. Endurance 6101 won W1–1400 with HP7. The sealed capture passed 1,514,828 checks and replay of 30,785 intakes. The [late supply rule](Menus.md#after-recruitment) covers 1,023 spare cases on the reference formation. | Operator stop during W1401. No result is claimed for that battle. The later rule has separate offline coverage. |
 | 4. Practice | The callback-based Nudge session won W1–151 at 7 HP with 3,908 confirmed actions. | It cannot verify mouse input or manual speed changes. |
-| 5. Organization | The local main branch separates pure decisions, game adapters, reports and tests. | Verify the extracted package. Two optional historical suites require a separate mechanics snapshot. |
-| 6. Visible play | The [watch driver](Watch.md) reached W16 with 7 HP, both rate-ups, opening Stone, shop purchases, Hammer stops and confirmed absorption previews. | Follow up on the W17 Nudge timeout. Validate long sessions, full inventory, doors and the final package. |
+| 5. Organization | The package separates pure decisions, game adapters, reports and tests. An extracted archive started Slotbound with the active profile. | Recheck the release after the live fixes. Two optional integration suites need a matching full mechanics snapshot. |
+| 6. Visible play | The [watch driver](Watch.md) won W1–23 at 7 HP with both rate-ups, the opening Stone, shop purchases, 36 Hammer stops and 146 confirmed intakes. | Validate W1–151 in one visible session, including the transition to followers, full inventory, doors and cleanup. |
+
+### Visible play checks
+
+The first long test target is W151. It covers two Gatekeepers, the W150 host decision and the next battle. Record results for each fresh start separately. A failed control ends a run and does not count as a combat loss. Keep the W1000 and W1400 evidence in the simulator section.
+
+* Previous Nudge requests lacked a receipt at W8 and W17. Capture the board and counters before delivery, after delivery and at timeout. Never repeat a shift on an unknown result.
+* In the W23 run the only remaining fighter disappeared from the selectable list during placement at W24. A regression fixture now verifies that the same held fighter can complete the drop. A changed screen or replaced actor still cancels the action.
+* Another start stopped at W6 after the spin charge and a checked board with inconsistent counters. Wait for the counter changes and log intermediate states. Reject duplicate charges or excess increments.
+* Compare real time spent in preparation and combat at the same milestone. Keep manual speed changes and unobserved victory packets visible in the report.
 
 ## Work in order
 
