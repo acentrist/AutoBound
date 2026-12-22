@@ -94,7 +94,7 @@ class Workflows(unittest.TestCase):
     def test_nudge(self):
         self.assertEqual(self.play("tryNudge")["transactions"], {"nudge": 1})
 
-    def test_enabled_nudge_waits_for_the_summon_banner_and_pre_spin(self):
+    def test_nudge_waits_for_pre_spin_and_column_but_not_summon_messages(self):
         self.assertEqual(self.play("tryNudge", "banner")["transactions"], {"nudge": 1})
 
     def test_one_nudge_then_a_torch_reroll(self):

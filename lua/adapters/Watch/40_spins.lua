@@ -390,12 +390,12 @@ function W.assist(t)
    t.assist=false
    if a.kind=="skip"then return false end
    W.present("nudge")
-   -- W63 exposed all three Nudge targets with a full, settled roster while
-   -- the summon banner still owned input. Check the banner on every draw.
+   -- The summon banner can keep displaying for tens of seconds after the
+   -- roster settles. Enabled controls worked with ten banners still queued.
+   -- A reel transition, incomplete arrivals or a disabled column must wait.
    local stable
    local function ready()
       if uiLocked or ui._coinPopupsActive or W.spinning()or not ui._nudgeEnabled
-         or (ui.unitSpawnBannerState and ui.unitSpawnBannerState.active)
          or (slot._preSpinSeq and slot._preSpinSeq.active)
          or (ui._nudgeEnabledByIndex or {})[a.col]==false
          or #W.b.rosterSymbols~=#W.b.rosterUnits or not __slotCanPrepareBattlefieldNow()then

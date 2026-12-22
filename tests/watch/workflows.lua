@@ -271,17 +271,19 @@ function tryNudge(unresponsive)
    for i=1,20 do step()end
    assert(not W.pending.up)
    b.rosterSymbols[1]=nil
-   if unresponsive=="banner"then
-      ui.unitSpawnBannerState={active=true}
-      for i=1,25 do step()end
-      assert(not W.pending.up and not delivered)
-      ui.unitSpawnBannerState.active=false
+   local banner=unresponsive=="banner"
+   if banner then
+      ui.unitSpawnBannerState={active=true,queue={1,2,3,4,5,6,7,8,9,10}}
       step();step()
       assert(not W.pending.up)
       slot._preSpinSeq={active=true}
       for i=1,20 do step()end
       assert(not W.pending.up and not delivered)
       slot._preSpinSeq.active=false
+      ui._nudgeEnabledByIndex={false,true,true}
+      for i=1,20 do step()end
+      assert(not W.pending.up and not delivered)
+      ui._nudgeEnabledByIndex[1]=true
       unresponsive=false
    end
    if unresponsive then
@@ -291,7 +293,7 @@ function tryNudge(unresponsive)
       return step()
    end
    act("nudge",380,function()
-      assert(not W.pending.nudgeBefore.banner and not W.pending.nudgeBefore.preSpin)
+      assert(W.pending.nudgeBefore.banner==banner and not W.pending.nudgeBefore.preSpin)
       ui._nudgeUsedWaveId=1
       slot.grid[3][1]="W"
       slot.result.checked=true
