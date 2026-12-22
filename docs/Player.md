@@ -27,6 +27,10 @@ You need at least one confirmed checkpoint on the same supported game build. Ear
 
 AutoBound checks the game's hold button, the recipient and the entire list of eligible donors. It locks other characters first. Imprint choices, early development, reserved donors and small groups use individual controls. A visible hold button can still lead to a single transfer. The console shows the choice and the confirmed level or imprint change.
 
+Preparing new locks can take longer than the hold saves. With all seven teammates already protected, ten eligible donors averaged 5.02 seconds individually and 4.11 seconds together. Seven new locks took 4.32 seconds in the same test. The player estimates the cost again after each change.
+
+The player also checks the current shop stock, sold slots, budget, discounts and redraws before opening the store. It stays on the field when a known current offer needs no action. It opens the store to check uncertain stock and for every purchase or redraw.
+
 ## Options
 
 From PowerShell in the extracted AutoBound folder, combine these options as needed.
@@ -43,5 +47,7 @@ Without a wave limit, AutoBound continues until stopped, defeated or unable to c
 ## Results
 
 The console prints the local run folder. Read `session.json` for the outcome, `waves.csv` for timing, HP and victories, and `formation.csv` for placements, levels and imprints. A resumed report records `resumed_after` and `completed_here`. Win counts and tables cover only this launch. A blocked run stops before repeating an uncertain transaction. See `mods/blocked.json` when present. Keep the run folder for diagnosis.
+
+`timing.json` shows how long each type of action took, how many shop visits required no purchase or reroll, and how often current stock was skipped. After a confirmed hold, see `holds.csv` and `holds_by_size.csv` for measured times and estimated savings. These estimates need three single conversions on the same five-mark recipient. Blank cells mean the session did not provide that comparison. The total in `timing.json` includes every lock and release made in this launch.
 
 If a session is interrupted, check the console for a cleanup warning. Never overwrite a pre-existing loader. A different Steam build needs a fresh catalog review. The full development checkout contains the capture tools and tests.
