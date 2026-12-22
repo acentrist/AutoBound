@@ -1,6 +1,6 @@
 # Watch a private Stage 1 run
 
-Open [AutoBound.cmd](../AutoBound.cmd) to watch the game play through its own screens. The player owns the battle speed. This is a private session with no leaderboard submission or continuation save. The [practice](Practice.md) and [expedition](Expedition.md) results use separate drivers.
+Open [AutoBound.cmd](../AutoBound.cmd) for a fresh session or [Resume.cmd](../Resume.cmd) to continue from a private checkpoint. Watch plays through the game's own screens. You control battle speed. The session has no leaderboard submission. The [practice](Practice.md) and [expedition](Expedition.md) results use separate drivers.
 
 ## Start and stop
 
@@ -15,6 +15,25 @@ The default continues until a defeat, a stop request or an unrecognized state. T
 ```
 
 The launcher checks the game files and rejects an unknown build, an existing loader or an active game. It installs its own temporary winmm.dll and removes it after Slotbound exits. It checks the location and content before removal. If the console or machine was forcibly closed, inspect any existing loader before the next launch. Do not overwrite an unrelated mod.
+
+## Private checkpoints
+
+After a nonterminal battle returns to preparation, the game constructs a Stage 1 Endless slot in memory. AutoBound writes it under the current run's `mods` directory, renames the completed file and records its size and SHA-256 in the journal. Only then does it remove the previous checkpoint from **this launch**. The source run used by Resume stays intact. A save from W41 opens the preparation for W42. Random draws after resuming can change.
+
+| What happened | What can be recovered |
+|---|---|
+| F8 during preparation or battle | The latest confirmed wave boundary. Unfinished actions and combat are discarded. |
+| The game closed before the launcher wrote the final report | A completed checkpoint can still be loaded from the journal. A partial last line and uncommitted temporary files do not count. |
+| A process was killed | Killing does not make a new save. Check loader cleanup and keep the run folder. Only a valid, already committed checkpoint can be used. |
+| Defeat, no first settlement, an older journal without a slot, a changed build or corrupt data | The launcher refuses that continuation and will not silently start a different run. |
+
+`Resume.cmd` selects the most recently written checkpoint under this installation's `runs/watch-*`. To choose a particular session, give the directory that contains `manifest.json`. The wave limit is absolute. After W3, the following command plays through W5.
+
+```powershell
+.\AutoBound.cmd -Resume "D:\AutoBound\runs\watch-example" -Waves 5
+```
+
+The visible route is Play, Endless, Stage 1, then the save control. A resume bypasses new-game rate-ups and the initial Stone stand. AutoBound checks the saved slot, roster order, unit levels, classes, marks, awakening choices, carried locks, paid equipment, equipped cores, board, map seed, HP, shield and currency before issuing a field command. Character IDs remain stable. Only locks placed by this session or carried from the selected checkpoint can be released. Each session gets its own report. `resumed_after` is the earlier boundary, `completed_here` and `observed_wins` cover the new segment, and `waves` is the last closed wave number.
 
 ## Inspecting units during play
 
@@ -50,7 +69,7 @@ Each operation requires a receipt before the next one. If a single absorption gr
 
 A Nudge can trigger Witch's Torch. The driver observes the shifted board and the protected cells before the reroll, then checks the final board. The selected reel must shift in the requested direction, the other reels must initially stay in place and all protected cells must survive the reroll. The wave spin index, total spins and paid spins must stay unchanged. A second Nudge is never sent to recover a lost receipt.
 
-The strategy uses internal observations, including the circular reel strips, with the [current decision rules](Menus.md). It does not depend on OCR. It excludes the callback-based practice and simulation modules. The dedicated process reads the existing profile at startup, isolates subsequent filesystem activity and suppresses persistent saves, checkpoints, achievements and score reporting. This is an unranked test session. There is no continuation save.
+The strategy uses internal observations, including the circular reel strips, with the [current decision rules](Menus.md). It does not depend on OCR. It excludes the callback-based practice and simulation modules. The dedicated process reads the existing profile at startup and isolates subsequent game filesystem activity. Profile writes, automatic saves, achievements and score reporting stay disabled. Watch stores private files in the launcher's run directory.
 
 ## Formation and absorption
 
@@ -59,6 +78,16 @@ The [opening formation](../lua/policy/Roster/30_plan.lua) groups units by their 
 The roster driver identifies units by their live game objects. The game first checks for contact between the sprites. If the donor and recipient do not touch at the same anchor, AutoBound tries small offsets with the held donor and allows time for a landing animation. It then tests nearby points on the recipient's mask with the game's target picker. Before dropping it verifies the chosen recipient again. An ambiguous preview cannot authorize a transfer. No donor is consumed by directly invoking the effect.
 
 A lifted unit leaves the controller's selectable list. If the last fighter is being placed, the list can be empty until the drop. AutoBound requires the original field, its ready control, the same single actor and an active drag to continue. The initial selection still requires a visible target.
+
+### When the hold button appears
+
+On a measured one-slot character, the button was absent at 0/1 marks with four donors. At 1/1 it appeared with three or two eligible donors and disappeared at one. The suffix on `imprint_absorbAll_3` was its position among the controls. A matching imprint can still gain a level during a hold. The game selects victims by grade and rank before the preview donor. A valuable character needs a lock.
+
+The [planner](../lua/policy/Intake/10_hold.lua) follows ordinary decisions on a copy of the roster. It considers groups of four or more compatible conversions into a fully awakened five-mark Phantom or Seraph. It keeps the first Bloodline transfer, reserved donors, mark choices, growth thresholds and different recipients separate. It estimates both setting and later releasing new locks. A group must save at least half a second after these costs.
+
+The [visible controls](../lua/adapters/Watch/46_controls.lua) show each protected unit panel and confirm its lock badge and object identity. The [eligibility check](../lua/adapters/Watch/44_hold_evidence.lua) compares the entire donor set, order, survivors, preview and lock states with the game's own lists. A missing or unsafe control can fall back to an individual transfer before delivery. Once the hold starts, the game advances its own timer. Watch checks every removed character, level, mark and currency change. An unexpected outcome stops the session without a retry.
+
+See `session.json` under `absorption`. The counters `groups` and `grouped` measure holds and individual donors respectively. The value `grouped_with_locks_s` includes protection and release. `individual_with_hold_control` explains single choices made when the button was present. Use `-NoBulk` to disable grouping. A carried lock may still be released if its owner is selected as a donor.
 
 In the original simulation Seraph and a support archer can stand five virtual pixels apart. A follower can be ten pixels from Phantom. The input driver keeps the original assignments and [separates the targets](../lua/policy/Formation/10_spacing.lua) before a drag. Starting with the front line, it compares positions on a two-pixel grid within 15 pixels of the original target. It first seeks 18 pixels of clearance to previously assigned positions, then minimizes squared displacement plus squared shortfalls to the remaining targets. With no clear position it uses the largest available gap. Identical coordinates use role and roster ID to break ties.
 
@@ -93,7 +122,7 @@ After the session, `waves.csv` contains one row per closed battle, with the form
 
 The `--progress` command shows the target wave (zero means no limit), the last admitted lineup, the current battle and speed when known, and any pending action. A pending action can be waiting for delivery or for the game to acknowledge it. The separate `display` entry gives the latest complete console line and how recently the file changed. It can refresh during a long fight with no new transactions. A fresh line indicates that frames are being drawn. A win still requires a matching result packet.
 
-Both `--progress` and `session.json` report wall time under `timing`. The opening ends when the empty field is first observed. Only completed waves contribute to the totals for preparation, combat and their sum (`closed_s`). The next wave starts at the previous settlement. Selection screens, spins, payouts and transitions are included in preparation.
+Both `--progress` and `session.json` report wall time under `timing`. The opening ends when the empty or restored field is confirmed. Only completed waves contribute to the totals for preparation, combat and their sum (`closed_s`). The next wave starts at the previous settlement. Selection screens, spins, payouts and transitions are included in preparation.
 
 In `waves.csv`, `preparation_seconds` plus battle time (`seconds`) gives `total_seconds`, within rounding. The game's internal encounter duration appears separately in `game_seconds` if the wave result contains it. `lost_fighters` counts admitted player units observed dead at settlement. Followers are excluded.
 

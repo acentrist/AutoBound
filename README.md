@@ -4,13 +4,15 @@ AutoBound plays Stage 1 Endless in the Windows Steam version of Slotbound. It al
 
 ## Run it
 
-Start Steam, close Slotbound and open [AutoBound.cmd](AutoBound.cmd). Use the matching game build 27477013 with Stage 1 Endless and Nudge unlocked, PowerShell 7.2+ and Python 3.11+. See [Watch](docs/Watch.md) for the opening profile, first download and troubleshooting.
+Start Steam, close Slotbound and open [AutoBound.cmd](AutoBound.cmd) to start fresh or [Resume.cmd](Resume.cmd) to load your latest private checkpoint. Use the matching game build 27477013 with Stage 1 Endless and Nudge unlocked, PowerShell 7.2+ and Python 3.11+. See the [player guide](docs/Player.md) for first launch and [Watch](docs/Watch.md) for controls, results and troubleshooting.
 
 Watch the game window and the console. AutoBound uses the game's active controller targets, selects up to two core rate-ups, checks the Stone stand and opens the shop before purchasing. Hover over a unit to inspect it. The launcher ignores manual game commands such as spins, purchases and drags. You can still choose 1×, 2× or 3× during battle. Press **F8** in Slotbound to stop. Keep the console open until cleanup finishes. Use `AutoBound.cmd -Waves 3` for a short run.
 
 The [on-screen pointer](docs/Watch.md#following-the-pointer) follows AutoBound's selections. Move your mouse to inspect a character. Use `AutoBound.cmd -NoPointer` to hide this effect. After play, open `session.json`, `waves.csv` and `formation.csv` in the printed run folder. These show confirmed actions, battle outcomes and where each unit actually entered combat. See [local diagnostics](docs/Watch.md#local-diagnostics) for an interrupted run.
 
-**Private session.** Purchases, rate-ups and the run stay in memory. There is no continuation save, achievement unlock or leaderboard submission.
+**Private session.** The launcher leaves the ordinary save alone and disables achievements and leaderboard submissions. Keep the whole `runs/watch-*` directory. Each completed wave creates a private checkpoint. F8 keeps the last confirmed one. For a specific folder use `.\AutoBound.cmd -Resume "D:\AutoBound\runs\watch-..."` with its actual path. A fresh launch does not consume a previous session.
+
+AutoBound uses the game's hold control for compatible level conversions after protecting other characters. It still selects individual transfers for imprints and reserved donors. Use `-NoBulk` for individual transfers throughout.
 
 ## Getting started
 

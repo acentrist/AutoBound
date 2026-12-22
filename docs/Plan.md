@@ -11,13 +11,13 @@ Two private Stage 1 Endless expeditions through W1000 are [verified](../output/s
 | 3. Decisions and distance | Complete. Endurance 6101 won W1–1400 with HP7. The sealed capture passed 1,514,828 checks and replay of 30,785 intakes. The [late supply rule](Menus.md#after-recruitment) covers 1,023 spare cases on the reference formation. | Operator stop during W1401. No result is claimed for that battle. The later rule has separate offline coverage. |
 | 4. Practice | The callback-based Nudge session won W1–151 at 7 HP with 3,908 confirmed actions. | It cannot verify mouse input or manual speed changes. |
 | 5. Organization | The package separates pure decisions, game adapters, reports and tests. An extracted archive started Slotbound with the active profile. | Recheck the release after the live fixes. [Full export validation](Catalog.md#working-with-a-full-mechanics-capture) runs separately after a new collection. |
-| 6. Visible play | The [watch driver](Watch.md) passed W50 at 7 HP in a continuous run with both rate-ups, Stone spins, shop purchases, two inventory replacements and the first door. | Validate W1–151 in one visible session, including the transition to followers, doors and cleanup. |
-| 7. Hold to absorb | The [mechanics study](Mechanics.md) tested victim order, lock exclusions, actual removal, matching upgrades and release. | Verify the player controls and enable batching only for groups that preserve the strategy and save time after locking. |
-| 8. Private continuation | Earlier Watch launches muted both checkpoint functions and never kept a resumable slot. | Exercise a private, game-generated save across two launches. Validate the first restored field and keep the ordinary Steam save untouched. |
+| 6. Visible play | The [watch driver](Watch.md) won W1–151 in one visible session at 7 HP with 8,511 confirmed actions, 12 doors, 1,474 placements and no shield use. | Repeat the complete route with the hold and checkpoint adapters. |
+| 7. Hold to absorb | The [mechanics study](Mechanics.md) tested victim order, lock exclusions, actual removal, matching upgrades and release. In a live test, four donors took 1.83 s after activation. The receiver and protected unit remained. | Measure end-to-end groups, including lock cost, on a long run. |
+| 8. Private continuation | A new game saved after W3. A second process restored five units, equipment and currency and won W4–5. A W6 test protected one unit. A separate launch restored that lock and won W7 at 7 HP. | Retest with followers, promoted units and late equipment. |
 
 ### Visible play checks
 
-The first long test target is W151. It covers two Gatekeepers, the W150 host decision and the next battle. Record results for each fresh start separately. A failed control ends a run and does not count as a combat loss. Keep the W1000 and W1400 evidence in the simulator section.
+The first long test target is W151. It covers two Gatekeepers, the W150 host decision and the next battle. The individual-transfer build reached it in 8,548.402 s, including 18.603 s at launch, 7,718.1 s preparing and 811.698 s fighting. Phantom first appeared at W14, Seraph joined at W23 and the first three followers entered at W59. W151 retained both hosts with four followers and three archers carrying both marks. The game ran at the player's 3× setting. A failed control ends a run and does not count as a combat loss. Keep the W1000 and W1400 evidence in the simulator section.
 
 * Previous Nudge requests lacked a receipt at W8 and W17. Capture the board and counters before delivery, after delivery and at timeout. Never repeat a shift on an unknown result.
 * In the W23 run the only remaining fighter disappeared from the selectable list during placement at W24. A regression fixture now verifies that the same held fighter can complete the drop. A changed screen or replaced actor still cancels the action.
@@ -29,7 +29,7 @@ The first long test target is W151. It covers two Gatekeepers, the W150 host dec
 
 ### Hold to absorb
 
-Keep the active session on individual transfers. Use it to measure contiguous work with a single recipient. Through W50, 611 individual transfers occupied 669.1 seconds of the first 2,400.5 seconds. At W45 Seraph received 21 consecutive Relentless donors, then Phantom needed a different group. A run of profitable transfers can stop before the next intended recipient.
+The W151 baseline used 2,701 individual transfers, including 2,532 conversions, 115 upgrades, 40 inserts and 14 replacements. The transfers took 2,956.138 seconds. At W45 Seraph received 21 consecutive Relentless donors, then Phantom needed a different group. A run of profitable transfers can stop before the next intended recipient.
 
 1. Project the individual decisions on a copy of the roster. Do inserts, replacements, reserve redemptions and choices affecting a different unit separately. Only consider full recipients and compare every level and mark against the native order. A matching mark below five can gain a level during a hold. The [standalone replay](../tests/watch/test_hold_capture.py) checks the two measured tables against the same collector in 1,900 assertions.
 2. Protect the rest of the roster before any bulk action. Check actual locks on live objects and compare the game's eligible donor set to the plan. Include other recipients, temporary reserves, support archers and unassigned Prisms in the protection check. Never rely on the order of selection or on releasing just before a valuable donor.
@@ -42,7 +42,7 @@ On 422 starts the Endurance rule preferred Overlord over Earthquake from W90 onw
 
 ### Private continuation
 
-1. Keep the current W151 test on its original driver. Earlier journals describe decisions and observed outcomes. They lack the complete game state needed to continue.
+1. Keep the individual W151 result separate. Earlier journals describe decisions and observed outcomes. They lack the complete game state needed to continue.
 2. Inspect the game's Endless slot interface and when it makes a checkpoint. Keep the profile, publishing, achievement and default filesystem guards in place. Only the private run may supply a checkpoint.
 3. Prefer a completed wave boundary with no outstanding choice or delivered transaction. Keep the last complete checkpoint if an interruption cuts a write short. Reject a wrong build, mode, stage, wave or incomplete save. Never load executable text from a checkpoint.
 4. Start the next private session through the title. Check the restored roster, imprints, paid capacity, locks, inventory, balances and wave before allowing any new input. Verify a clean stop and a second process. Keep evidence for a resumed segment separate from a continuous W1 result.
