@@ -18,9 +18,6 @@ Set-StrictMode -Version Latest
 $GameDir = (Resolve-Path -LiteralPath $GameDir).Path
 $gameExe = Join-Path $GameDir 'Slotbound.exe'
 $loader = Join-Path $GameDir 'winmm.dll'
-$zipDigest = '7f481f984ab8ee633c90ce18220c88a2da8f93ca86b6c3e3ff70a725c05807ab'
-$dllDigest = '6f707d32ff022f155584340bfb19cd93205cb47234e8bec80ccfc747222dfea2'
-$archiveURL = 'https://github.com/ethangreen-dev/lovely-injector/releases/download/v0.10.0/lovely-x86_64-pc-windows-msvc.zip'
 function Assert-SlotboundClosed {
     if (Get-Process -Name Slotbound -ErrorAction SilentlyContinue) {
         throw 'Close Slotbound first. The current game has not been changed.'
@@ -53,26 +50,20 @@ if ($LASTEXITCODE) { throw 'Watch assembly did not pass. No game files were chan
 Write-Host "Run folder  $RunDir"
 if ($AssembleOnly) { return }
 
+. (Join-Path $PSScriptRoot 'Lovely.ps1')
 if (!$LovelyZip) {
     [void][IO.Directory]::CreateDirectory($runs)
-    $LovelyZip = Join-Path $runs 'lovely-0.10.0.zip'
+    $LovelyZip = Join-Path $runs "lovely-$LovelyVersion.zip"
     if (!(Test-Path -LiteralPath $LovelyZip)) {
-        Write-Host 'Downloading the pinned Lovely 0.10.0 release.'
+        Write-Host "Downloading the pinned Lovely $LovelyVersion release."
         $download = Join-Path $RunDir 'lovely-download.tmp'
-        Invoke-WebRequest -Uri $archiveURL -OutFile $download -TimeoutSec 90
-        if ((Get-FileHash -LiteralPath $download).Hash -ne $zipDigest) { throw 'Unknown Lovely download' }
+        Invoke-WebRequest -Uri $LovelyArchiveUrl -OutFile $download -TimeoutSec 90
+        if ((Get-FileHash -LiteralPath $download).Hash -ne $LovelyZipDigest) { throw 'Unknown Lovely download' }
         [IO.File]::Move($download,$LovelyZip,$false)
     }
 }
-if ((Get-FileHash -LiteralPath $LovelyZip).Hash -ne $zipDigest) { throw 'Unexpected Lovely archive' }
-$archive = [IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath $LovelyZip).Path)
 $localLoader = Join-Path $RunDir 'winmm.dll'
-try {
-    [IO.Compression.ZipFileExtensions]::ExtractToFile($archive.GetEntry('winmm.dll'),$localLoader,$false)
-} finally {
-    $archive.Dispose()
-}
-if ((Get-FileHash -LiteralPath $localLoader).Hash -ne $dllDigest) { throw 'Unexpected Lovely DLL' }
+Expand-AutoBoundLovely -ZipPath $LovelyZip -Destination $localLoader
 
 $mods = Join-Path $RunDir 'mods'
 $result = Join-Path $mods 'result.json'
@@ -81,6 +72,12 @@ $journal = Join-Path $mods 'watch.jsonl'
 $stopFile = Join-Path $mods 'stop.txt'
 $added = $false
 $launched = $null
+# Launcher timeouts use wall time and never change the native game clock.
+$pollMs = 300
+$titleTimeoutSeconds = 90
+$progressTimeoutSeconds = 300
+$stopGraceMs = 10000
+$closeGraceMs = 20000
 $progressOffset = 0L
 $lastProgress = [Diagnostics.Stopwatch]::StartNew()
 $failure = $null
@@ -99,7 +96,7 @@ try {
     Write-Host 'Keep this window open. Progress and decisions are saved in the run folder.'
     Start-Process -FilePath $SteamExe -WindowStyle Hidden -ArgumentList @('-applaunch','4459590','--disable-console','--mod-dir',('"'+$mods+'"'))
     while ($true) {
-        Start-Sleep -Milliseconds 300
+        Start-Sleep -Milliseconds $pollMs
         if (!$launched) {
             $candidates = @(Get-Process -Name Slotbound -ErrorAction SilentlyContinue)
             if ($candidates.Count -gt 1) { throw 'Multiple game processes. No process was selected.' }
@@ -138,10 +135,10 @@ try {
             }
             throw 'Game closed before the session finished.'
         }
-        if ((Get-Date) -gt $since.AddSeconds(90) -and !(Test-Path -LiteralPath $progress)) {
+        if ((Get-Date) -gt $since.AddSeconds($titleTimeoutSeconds) -and !(Test-Path -LiteralPath $progress)) {
             throw 'Timed out before the title loaded. Check the Lovely log under the run folder.'
         }
-        if ($lastProgress.Elapsed.TotalSeconds -gt 300) {
+        if ($lastProgress.Elapsed.TotalSeconds -gt $progressTimeoutSeconds) {
             throw 'No new frames for five minutes. Stopping this session. Check the run folder for diagnostics.'
         }
     }
@@ -151,11 +148,11 @@ try {
     # Only stop the process created for this run, after the unique mod folder has been observed.
     if ($launched -and !$launched.HasExited -and ((Test-Path -LiteralPath $journal) -or (Test-Path -LiteralPath "$mods\lovely\log"))) {
         if (!(Test-Path -LiteralPath $result)) { [IO.File]::WriteAllText($stopFile,'stop') }
-        if (!$launched.WaitForExit(10000)) {
+        if (!$launched.WaitForExit($stopGraceMs)) {
             $launched.Refresh()
             if (!$launched.HasExited) {
                 [void]$launched.CloseMainWindow()
-                [void]$launched.WaitForExit(20000)
+                [void]$launched.WaitForExit($closeGraceMs)
             }
         }
     }
@@ -165,12 +162,12 @@ try {
             if (!(Get-Process -Name Slotbound -ErrorAction SilentlyContinue)) { break }
             Start-Sleep -Milliseconds 250
         }
-        if ((Get-Process -Name Slotbound -ErrorAction SilentlyContinue) -or (Get-FileHash -LiteralPath $loader).Hash -ne $dllDigest) {
+        if ((Get-Process -Name Slotbound -ErrorAction SilentlyContinue) -or (Get-FileHash -LiteralPath $loader).Hash -ne $LovelyDllDigest) {
             throw "Could not remove the temporary loader safely. Close Slotbound and inspect $loader before the next launch."
         }
         Remove-Item -LiteralPath $loader
     }
-    if ((Test-Path -LiteralPath $localLoader) -and (Get-FileHash -LiteralPath $localLoader).Hash -eq $dllDigest) {
+    if ((Test-Path -LiteralPath $localLoader) -and (Get-FileHash -LiteralPath $localLoader).Hash -eq $LovelyDllDigest) {
         Remove-Item -LiteralPath $localLoader
     }
 }

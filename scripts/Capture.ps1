@@ -64,8 +64,6 @@ $GameDir=(Resolve-Path -LiteralPath $GameDir).Path
 $gameExe=Join-Path $GameDir 'Slotbound.exe'
 $loader=Join-Path $GameDir 'winmm.dll'
 $acf=Join-Path (Split-Path (Split-Path $GameDir -Parent) -Parent) 'appmanifest_4459590.acf'
-$zipDigest='7f481f984ab8ee633c90ce18220c88a2da8f93ca86b6c3e3ff70a725c05807ab'
-$dllDigest='6f707d32ff022f155584340bfb19cd93205cb47234e8bec80ccfc747222dfea2'
 function Get-CatalogBuild {
     $s=Get-Content -LiteralPath $acf -Raw
     if ($s -notmatch '"appid"\s+"4459590"' -or $s -notmatch '"installdir"\s+"Slotbound"') {throw 'Wrong Steam app'}
@@ -337,17 +335,13 @@ if ($standalone) {
 }
 if ($LASTEXITCODE) {throw 'Capture preflight failed. The game folder has not been changed.'}
 if ($AssembleOnly) {return}
+. (Join-Path $PSScriptRoot 'Lovely.ps1')
 if (!$LovelyZip) {
-    $LovelyZip=Join-Path $stage 'lovely-0.10.0.zip'
-    Invoke-WebRequest -Uri 'https://github.com/ethangreen-dev/lovely-injector/releases/download/v0.10.0/lovely-x86_64-pc-windows-msvc.zip' -OutFile $LovelyZip -TimeoutSec 60
+    $LovelyZip=Join-Path $stage "lovely-$LovelyVersion.zip"
+    Invoke-WebRequest -Uri $LovelyArchiveUrl -OutFile $LovelyZip -TimeoutSec 60
 }
-if ((Get-FileHash -LiteralPath $LovelyZip -Algorithm SHA256).Hash -ne $zipDigest){throw 'Unexpected Lovely archive'}
-$zip=[IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath $LovelyZip).Path)
 $srcDll=Join-Path $stage 'winmm.dll'
-try {
-    [IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry('winmm.dll'),$srcDll,$false)
-} finally { $zip.Dispose() }
-if ((Get-FileHash -LiteralPath $srcDll).Hash -ne $dllDigest) {throw 'Unexpected Lovely DLL'}
+Expand-AutoBoundLovely -ZipPath $LovelyZip -Destination $srcDll
 $raw=Join-Path $mods 'tables.tsv'
 $complete=if ($collectLab) { Join-Path $mods 'results.jsonl' } else { $raw }
 $added=$false
@@ -380,7 +374,7 @@ try {
         if ($launched.CloseMainWindow()) { [void]$launched.WaitForExit(15000) }
     }
     if ($added -and (Test-Path -LiteralPath $loader)) {
-        if (!(Get-CatalogProcess) -and (Get-FileHash -LiteralPath $loader).Hash -eq $dllDigest) {
+        if (!(Get-CatalogProcess) -and (Get-FileHash -LiteralPath $loader).Hash -eq $LovelyDllDigest) {
             Remove-Item -LiteralPath $loader
         } else {Write-Warning "Game still running or DLL changed. Inspect $loader before starting another game."}
     }

@@ -54,6 +54,21 @@ assert not unexpected, unexpected
         self.assertNotIn("Traceback", result.stderr)
         self.assertFalse((self.outside / "new run").exists())
 
+    @unittest.skipUnless(shutil.which("pwsh"), "Needs pwsh")
+    def test_unverified_loader_is_rejected_before_extraction(self):
+        (self.outside / "unknown.zip").write_bytes(b"unexpected file")
+        script = """
+$ErrorActionPreference = 'Stop'
+. (Join-Path $env:AUTOBOUND_TEST_ROOT 'scripts/Lovely.ps1')
+Expand-AutoBoundLovely -ZipPath ./unknown.zip -Destination ./winmm.dll
+"""
+        result = subprocess.run(["pwsh", "-NoProfile", "-NonInteractive", "-Command", script],
+                                env=dict(os.environ, AUTOBOUND_TEST_ROOT=str(PROJECT)), cwd=self.outside,
+                                capture_output=True, text=True, encoding="utf8")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Unexpected Lovely archive", result.stderr)
+        self.assertFalse((self.outside / "winmm.dll").exists())
+
     @unittest.skipUnless(os.name == "nt" and shutil.which("pwsh") and
                          (assemble.DEFAULT_GAME / "lua51.dll").is_file(), "Needs Windows, pwsh and Slotbound")
     def test_assembly_only_leaves_the_game_closed(self):
