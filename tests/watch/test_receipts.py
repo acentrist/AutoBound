@@ -6,6 +6,11 @@ from autobound.watch.input_checks import ManualCores, Replacement, confirm, sett
 
 
 class Receipts(unittest.TestCase):
+    def test_special_wave_labels(self):
+        self.assertEqual([lineup.encounter(w) for w in (1, 5, 10, 15, 40, 50, 100, 110, 150, 1000)],
+                         ["ordinary", "judgement", "boss", "judgement", "boss", "boss",
+                          "gatekeeper", "boss", "gatekeeper", "gatekeeper"])
+
     def test_nudge_waits_for_shift_and_handles_reverse(self):
         v = dict(view=dict(grid="WASMDHJAW"), choice=dict(kind="nudge", col=2, direction=1))
         confirm("nudge", v, dict(grid="WHSMAHJDW"))

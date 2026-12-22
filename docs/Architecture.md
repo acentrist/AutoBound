@@ -17,6 +17,12 @@ For example, [the private session](../lua/capture/Lab/98_journey.lua) creates a 
 
 Every live path keeps saves and score reporting isolated. Internal observations can include the current reel strips. No package needs a copy of Slotbound's executable or its artwork.
 
+### Following a visible transaction
+
+The [launcher](../scripts/Watch.ps1) assembles a separate mod from [reviewed sources](../autobound/watch/assemble.py). The [draw hook](../lua/adapters/Watch/90_loop.lua) first observes the current state. It then settles the previous operation or asks the active screen for a new one. Only one operation can be outstanding. The [controller dispatcher](../lua/adapters/Watch/02_events.lua) checks the active section, current control and action-specific preconditions on a later frame. Purchases need a visible shop offer. Roster moves have separate lift, overlap and drop steps. The game's controller bridge can translate a rendered target into its internal press and release handlers. The launcher generates no OS pointer input.
+
+The [screen audit](../autobound/watch/controls.py) checks the observed route and control ID. [Receipt checks](../autobound/watch/input_checks.py) validate spending, replacements and other effects. [Lineup reconstruction](../autobound/watch/lineup.py) checks the actor IDs at admission and compares placement with actual combat entry. [Journal verification](../autobound/watch/receipts.py) rejects overlapping requests, same-frame delivery, combat input and mismatched results. Reading an incomplete journal with `--progress` never creates a completed session report.
+
 ## Follow one decision
 
 1. [Extract the tables](Catalog.md) into a new build directory. Review changed identities, hooks, costs, eligibility and effects. The [build check](../autobound/catalog/build.py) ties the observations to the four installed binaries.

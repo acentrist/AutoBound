@@ -10,7 +10,8 @@ from autobound.watch.controls import Screens
 from autobound.watch.input_checks import ManualCores, Replacement, confirm, number, settlement
 
 
-def verify(events, result, options, waves=None, formation=None):
+def verify(events, result, options, waves=None, formation=None, *, progress=False):
+    """Validate all complete events. An open journal can only return a progress report."""
     counts = Counter()
     actions_this_wave = Counter()
     deployed = {}
@@ -150,7 +151,7 @@ def verify(events, result, options, waves=None, formation=None):
             closed = battle
             battle = None
         elif kind == "end":
-            require(x == result and guarded == result["isolated"] and closed == x["closed"]
+            require((x == result or progress and result is None) and guarded == x["isolated"] and closed == x["closed"]
                     and x["accepted"] == actions and x.get("pending") == (pending and pending["name"]),
                     "End envelope mismatch")
             require(not pending or x["reason"] in ("operator", "blocked"), "Pending command at shutdown")
@@ -173,7 +174,15 @@ def verify(events, result, options, waves=None, formation=None):
             spin = None
         else:
             require(kind in ("plan", "state", "transition"), "Unknown journal event")
-    require(done, "Session has no final receipt")
+    if progress and result is None:
+        require(num > 0, "No complete startup event yet")
+        return dict(reason="unsealed", waves=closed, observed_wins=wins, observed_losses=losses,
+                    actions=actions, events=num, last_frame=frame, last_event_s=round(at, 3),
+                    minimum_hp=minimum, hp=hp, damage_waves=damage, battle=battle,
+                    pending=pending and pending["name"],
+                    next_step=pending and (pending["expected"][0] if pending["expected"] else "receipt"),
+                    last_lineup=deployed)
+    require(done and result is not None, "Session has no final receipt")
     return dict(reason=result["reason"], waves=closed, actions=actions, transactions=dict(counts),
                 observed_wins=wins, observed_losses=losses, without_result=closed-wins-losses,
                 frames=frame, events=num, minimum_hp=minimum, native_speeds=sorted(observed), elapsed_s=round(at, 3),
@@ -181,10 +190,13 @@ def verify(events, result, options, waves=None, formation=None):
                 detail=result.get("detail"))
 
 
-def audit(folder, waves=None, formation=None):
+def audit(folder, waves=None, formation=None, *, progress=False):
     mods = folder / "mods"
     manifest = load(folder / "manifest.json")
     require(manifest["mode"] == "watch" and manifest["schema"] == 1
             and manifest["program"] == digest(mods / MOD / "watch.lua")
             and manifest["patch"] == digest(mods / MOD / "lovely.toml"), "Watch source changed")
-    return verify(read_lines(mods / "watch.jsonl"), load(mods / "result.json"), manifest["options"], waves, formation)
+    result_file = mods / "result.json"
+    result = None if progress and not result_file.exists() else load(result_file)
+    events = read_lines(mods / "watch.jsonl", tail=progress and result is None)
+    return verify(events, result, manifest["options"], waves, formation, progress=progress)

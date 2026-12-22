@@ -1,12 +1,12 @@
 # Watch a private Stage 1 run
 
-**Calibration in progress.** The new driver has passed offline checks. Verify actual control geometry and purchases on the reviewed build before relying on it. The [practice](Practice.md) and [expedition](Expedition.md) results use separate drivers.
+Open [AutoBound.cmd](../AutoBound.cmd) to watch the game play through its own screens. The player owns the battle speed. This is a private session with no leaderboard submission or continuation save. The [practice](Practice.md) and [expedition](Expedition.md) results use separate drivers.
 
 ## Start and stop
 
 1. Use the Windows Steam installation of Slotbound build 27477013. Start Steam and close Slotbound. Leave the reviewed Nudge profile active with Stage 1 Endless and Prism unlocked. The opening expects 550 Gold, 2 Essence, 7 base HP, 8 paid slots and two free core redraws.
 2. Open [AutoBound.cmd](../AutoBound.cmd) in the extracted folder. Keep the console open while the game runs. The first launch needs an internet connection to obtain the pinned Lovely 0.10.0 archive. PowerShell 7.2+ and Python 3.11+ must be on PATH.
-3. Watch the normal game window. The console displays wave, HP, action count, elapsed time and current task. You can switch between 1×, 2× and 3× during battle. Leave preparation and menu inputs to AutoBound. Hold **F8** in the game to stop. Leave the console open until cleanup finishes.
+3. Watch the normal game window. The console displays wave, HP, confirmed action count, elapsed time and current task. It also reports rate-ups, purchases, promotions, awakenings and door rewards. You can switch between 1×, 2× and 3× during battle. Leave preparation and menu inputs to AutoBound. Hold **F8** in the game to stop. Leave the console open until cleanup finishes.
 
 The default continues until a defeat, a stop request or an unrecognized state. To stop after a short session instead, use PowerShell from the project directory.
 
@@ -16,25 +16,48 @@ The default continues until a defeat, a stop request or an unrecognized state. T
 
 The launcher checks the game files and rejects an unknown build, an existing loader or an active game. It installs its own temporary winmm.dll and removes it after Slotbound exits. It checks the location and content before removal. If the console or machine was forcibly closed, inspect any existing loader before the next launch. Do not overwrite an unrelated mod.
 
-## What the session does
+## How the session works
 
-The [driver](../lua/adapters/Watch) observes the normal render loop and sends mouse movements, button presses and releases through the LÖVE event queue. A decision must receive an acknowledgment before the next input. An uncertain purchase or changed dialog stops play. A stop during a drag sends a release. Speed remains under your control from startup. The driver never requests a speed change, restores a previous value or sends a new action during battle. Game timing, draws and research are left unchanged.
+The [driver](../lua/adapters/Watch) runs after a normal game draw. It reads the active controller context, locates enabled targets and checks them again on a later frame. It dispatches the game's named actions or activates a rendered control through the controller bridge. A few controls need a game-local point, such as a right-click on an inventory icon or a selected reel cell. It never moves your Windows cursor or queues simulated LÖVE mouse events.
+
+| Screen | What you should see | What confirms the operation |
+|---|---|---|
+| Title and stage | Play, Endless, Stage 1, difficulty, machine selection | The destination control appears after each transition. A glimpse of the previous page during the slide does not count. |
+| Machine | The available rate-up slots favor Hammer of Fate and Bloodline Seal. Correct active favorites stay in place. | The game includes the chosen keys in its starting rate-ups. A higher chance still permits a miss. |
+| Stone stand | The best affordable reviewed Stone is reserved before Nudge starts. | The purchased Stone and Originite balance must agree on entry. In the observed opening Sanctum Stone cost 225 Originite, leaving 367 of 592. The first Stone spin cost no Gold. |
+| Preparation | Claim eligible Stones, hire early, open the shop and review its offers. | Purchases require the displayed item, its new level and the expected Essence balance. AutoBound returns to the field before a spin. |
+| Reels | Activate eligible manual cores, choose a visible symbol, spin, stop Hammer reels when armed and evaluate Nudge. | The game reports the charge, counters, individual stops and resulting board. A Stone spin spends its credit separately. |
+| Roster | Select a donor, lift it, overlap the recipient, drop it and use the imprint dialog. Place the retained fighters. | The preview must match both units, signature and slot capacity. The receipt must match the donor removal, level and every resulting mark. |
+| Battle | The native battle runs with the player's chosen speed. | The driver observes the admitted actors, HP, shield and wave result. It sends no battle controls and never sets or restores speed. |
+
+Each operation requires a receipt before the next one. An unexpected screen, changed hand or unverified payment stops play. The driver does not repeat a purchase on timeout. Stopping while holding a unit returns it to its original position and clears the hold.
 
 The strategy uses internal observations, including the circular reel strips, with the [current decision rules](Menus.md). It does not depend on OCR. It excludes the callback-based practice and simulation modules. The dedicated process reads the existing profile at startup, isolates subsequent filesystem activity and suppresses persistent saves, checkpoints, achievements and score reporting. This is an unranked test session. There is no continuation save.
 
-## Formation and input
+## Formation and absorption
+
+The [opening formation](../lua/policy/Roster/30_plan.lua) groups units by their measured attack style. The strongest front-line candidate starts at x=394 and the first ranged candidate at x=304. Both can share y=209. In a recorded W1, cavalry entered at (394, 209) and the archer at (304, 209), a separation of 90 game units. This is a starting formation. Movement during combat belongs to the game.
+
+The roster driver identifies units by their live game objects. While the donor is held, its position follows the selected recipient. The game's own target picker and aim function resolve overlaps. When the center is transparent, the driver tries nearby points on the same sprite's mask. An ambiguous preview cannot authorize a transfer. No donor is consumed by directly invoking the effect.
 
 In the original simulation Seraph and a support archer can stand five virtual pixels apart. A follower can be ten pixels from Phantom. The input driver keeps the original assignments and [separates the targets](../lua/policy/Formation/10_spacing.lua) before a drag. Starting with the front line, it compares positions on a two-pixel grid within 15 pixels of the original target. It first seeks 18 pixels of clearance to previously assigned positions, then minimizes squared displacement plus squared shortfalls to the remaining targets. With no clear position it uses the largest available gap. Identical coordinates use role and roster ID to break ties.
 
-The offline check included W1–1000 from Hammer 947 and Endurance 6101, W1–151 from ten VanguardPivot starts and W1–151 from the callback practice journal. Of those 3,661 formations, 3,332 had a pair closer than 18 pixels, including 21 with identical positions. All 39,198 proposed positions stayed within 12.17 pixels of their references, each pair was at least 18 pixels apart and reversing the input kept the target for each ID. The [fixture](../tests/watch/test_spacing.py) includes an exact overlap and the full late formation. The threshold is a choice for mouse input. Neither the width of a sprite nor a battle outcome follows from this spacing check.
+The offline check included W1–1000 from Hammer 947 and Endurance 6101, W1–151 from ten VanguardPivot starts and W1–151 from the callback practice journal. Of those 3,661 formations, 3,332 had a pair closer than 18 pixels, including 21 with identical positions. All 39,198 proposed positions stayed within 12.17 pixels of their references, each pair was at least 18 pixels apart and reversing the input kept the target for each ID. The [fixture](../tests/watch/test_spacing.py) includes an exact overlap and the full late formation. This spacing helps distinguish individual units. It cannot prove sprite visibility or predict victory.
 
 ## Local diagnostics
 
 The run folder is printed at launch and defaults to `runs/watch-*`. `mods/progress.txt` contains progress, `mods/watch.jsonl` records requests and receipts, `mods/result.json` records the stop and `session.json` is the separate Python audit. Create `mods/stop.txt` in that run's folder for a second stop method. A five-minute display stall triggers a stop request. The launcher leaves unrelated processes alone.
 
+If a menu appears stuck, check the latest console line. A `blocked` result means the driver deliberately stopped. When available, `mods/blocked.json` lists the last screen, enabled controls and pending action. **Not ready for** means the driver was still waiting to deliver a control. **No receipt for** means the game has already received the action. An exit without a result is an interruption. The read-only `--progress` command checks the last complete journal events after an interruption or during play. An `unsealed` report cannot certify a completed session.
+
 ```powershell
 pwsh -NoProfile -File .\scripts\Watch.ps1 -AssembleOnly -Waves 3
 python -B -X utf8 -m unittest discover -s tests/watch -q
+$runFolder = (Get-ChildItem .\runs -Directory -Filter 'watch-*' |
+    Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'mods\watch.jsonl') } |
+    Sort-Object CreationTime -Descending | Select-Object -First 1).FullName
+python -B -X utf8 -m autobound watch --progress $runFolder
+# After the game has written mods/result.json
 python -B -X utf8 -m autobound watch --verify $runFolder
 ```
 
@@ -42,6 +65,10 @@ Use `-LovelyZip` to provide a local copy of the pinned archive. `-GameDir` and `
 
 During battle, the console shows paid slots, Phantom and Seraph levels, Overlord level, followers and archers with both Blind and Earthquake. The admission count excludes any retiring boss follower. If several Seraphs are present, Overlord refers to the highest-level Seraph, with roster order breaking ties. A zero level indicates that the final class is absent.
 
+Special waves have a label in the console and an `encounter` field in the report. Waves ending in 5 are Judgement. Waves ending in 0 have a boss. Gatekeepers start at W100 and recur every 50 waves. In the [breach tests](Mechanics.md#entry-progress-and-defeat), a breach on a multiple of five took the base to zero HP.
+
 After the session, `waves.csv` contains one row per closed battle, with the formation at admission, remaining currency at entry, counts of purchases, spins and transfers, native speed and observed results. Actions on the title screen and in an unfinished wave are excluded from these rows. The journal keeps those actions.
+
+`formation.csv` contains one row per admitted unit, including an unfinished battle. It identifies the role, symbol, grade, final class ID and coordinates. The `target` columns give the proposed position after spacing, `placed` gives the settled position before battle and `entry` gives the first observed combat position. `displacement` and `entry_shift` are distances between those successive readings. Expired followers are absent.
 
 A closed battle records the observed base HP and shield use. The disabled achievement handler can receive a wave result from the game. The audit counts only a packet with the matching wave number and a Boolean victory field in `observed_wins` or `observed_losses`. `without_result` counts closures without that evidence, even at full HP. The driver never requests a settlement. The `native_speeds` column records observations in order, such as `3x > 2x > 1x`. A missing indicator leaves the speed unknown. The session continues at the speed chosen in the game.

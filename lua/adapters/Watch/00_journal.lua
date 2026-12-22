@@ -55,8 +55,12 @@ function W.status(task,force)
    W.task=task
    if not force and W.recent and now<W.recent+2 then return end
    W.recent=now
-   W.file("progress.txt",("W%d | HP %s | %s | %d actions | %ds%s"):format(
-        W.wave,tostring(W.hp or "-"),task,W.accepted,now,W.line and " | "..W.line or ""))
+   local encounter=""
+   if W.wave>=100 and W.wave%50==0 then encounter=" Gatekeeper"
+   elseif W.wave>0 and W.wave%10==0 then encounter=" Boss"
+   elseif W.wave%10==5 then encounter=" Judgement"end
+   W.file("progress.txt",("W%d%s | HP %s | %s | %d actions | %ds%s"):format(
+        W.wave,encounter,tostring(W.hp or "-"),task,W.accepted,now,W.line and " | "..W.line or ""))
 end
 -- Only name a purchase or promotion once the game has confirmed it.
 function W.progress(p,r)

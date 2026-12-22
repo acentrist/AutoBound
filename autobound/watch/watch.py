@@ -13,6 +13,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--assemble", type=Path, help="Prepare a new run folder without opening the game")
     mode.add_argument("--verify", type=Path, help="Verify a completed input session")
+    mode.add_argument("--progress", type=Path, help="Check a running or interrupted journal without writing files")
     parser.add_argument("--game", type=Path, default=DEFAULT_GAME)
     parser.add_argument("--waves", type=int, default=0, help="0 continues until defeat or a stop request")
     parser.add_argument("--trace", action="store_true", help="Save local layout diagnostics and game frames")
@@ -23,6 +24,9 @@ def main():
         print(f"Verified build {info['options']['build']} and compiled the input driver.")
     else:
         require(not (args.inspect or args.trace or args.waves), "Launch settings do not apply to replay")
+        if args.progress:
+            print(json.dumps(audit(args.progress, progress=True), ensure_ascii=True, indent=2))
+            return
         waves, formation = [], []
         report = audit(args.verify, waves, formation)
         write(args.verify / "session.json", report)

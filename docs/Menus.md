@@ -8,8 +8,10 @@ A given observation and set of enabled actions give one choice. This is a determ
 
 | Situation | Decision |
 |---|---|
+| Machine setup | Set up to two available rate-ups in core priority order. Preserve a correct choice in either slot. Prefer Sanctum Stone, then IDs 15, 14, 08, 09, 02 and 01 among affordable stand offers. Leave a closed or previously used stand alone. |
 | Initial and later core offers | Prefer Hammer of Fate, Bloodline Seal, X2, Ban Stamp, Old Crown, Wildcard, Black Note and Witch's Torch in that order. Save free redraws on the first offer. Until choice six seek Hammer when missing. After that seek any target. Cap at 12 attempts and 12 paid Essence per offer. |
-| Full core inventory | Skip immediately when all eight targets are equipped. Otherwise keep the best eight by the same ordering. Replace a lower priority only after checking that the deferred offer and the held core still match. |
+| Full core inventory | Skip when all eight targets are equipped and a Skip button exists. Otherwise keep the best eight by the same ordering. Replace a lower priority only after checking that the deferred offer and the held core still match. |
+| No Skip button | If redraws are exhausted and no priority card is available, fill a free slot using the [temporary core order](../lua/policy/Menus/18_opening.lua). With eight held, use the visible Back option and verify the pending hand and unchanged selection count. |
 | Ban Stamp | Keep the existing ban order during the transition. With Seraph and at least five Advanced or Rare archers all carrying Blind 5, sort by descending nominal weight. Retain the existing order for equal weights. Never ban the target, a Joker or an absent symbol. |
 | Hire, class, trait, awakening | Use the existing [promotion policy](../lua/policy/Endurance/15_prompts.lua). Account for front and back line coverage, the actual class, paid capacity, protected branches, zero and two-slot offers, locked cards and each owner's awakening pool. |
 | Imprint | Keep the role priorities and the opening solver's requested replacement. When multiple held marks have no priority, evaluate the recipient after each legal replacement. Resolve equal estimates by removing the lowest level and then the first ID. |

@@ -99,6 +99,21 @@ class Scene(unittest.TestCase):
                 receipts.verify(self.events, self.result, self.options)
             receipt["screen"] = destination
 
+    def test_progress_does_not_certify_an_unfinished_wave(self):
+        self.session(False)
+        start = next(e["n"] for e in self.events if e["kind"] == "request" and e["data"]["name"] == "shop_buy")
+        for count, wait in [(start, "activate"), (start+1, "receipt")]:
+            result = receipts.verify(self.events[:count], None, self.options, progress=True)
+            self.assertEqual((result["reason"], result["waves"], result["pending"], result["next_step"]),
+                             ("unsealed", 1, "shop_buy", wait))
+            with self.assertRaisesRegex(ValueError, "final receipt"):
+                receipts.verify(self.events[:count], self.result, self.options)
+        final_without_envelope = receipts.verify(self.events, None, self.options, progress=True)
+        self.assertEqual(final_without_envelope["reason"], "unsealed")
+        self.events[start]["data"]["control"]["id"] = "shop_sell3"
+        with self.assertRaisesRegex(ValueError, "Delivery differs"):
+            receipts.verify(self.events[:start+1], None, self.options, progress=True)
+
     def test_audit_rejects_a_speed_request_and_impossible_observation(self):
         self.session(False)
         event = next(e for e in self.events if e["kind"] == "speed")

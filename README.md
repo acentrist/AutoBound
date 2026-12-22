@@ -6,7 +6,9 @@ AutoBound plays Stage 1 Endless in the Windows Steam version of Slotbound. It al
 
 Start Steam, close Slotbound and open [AutoBound.cmd](AutoBound.cmd). Use the matching game build 27477013 with Stage 1 Endless and Nudge unlocked, PowerShell 7.2+ and Python 3.11+. See [Watch](docs/Watch.md) for the opening profile, first download and troubleshooting.
 
-Watch the game window and the console. Control 1×, 2× or 3× in battle yourself. Hold **F8** in Slotbound to stop. Keep the console open until cleanup finishes. Use `AutoBound.cmd -Waves 3` for a short run.
+Watch the game window and the console. AutoBound uses the game's active controller targets, selects up to two core rate-ups, checks the Stone stand and opens the shop before purchasing. It leaves your mouse and combat speed under your control. Select 1×, 2× or 3× in battle yourself. Hold **F8** in Slotbound to stop. Keep the console open until cleanup finishes. Use `AutoBound.cmd -Waves 3` for a short run.
+
+After play, open `session.json`, `waves.csv` and `formation.csv` in the printed run folder. These show confirmed actions, battle outcomes and where each unit actually entered combat. See [local diagnostics](docs/Watch.md#local-diagnostics) for an interrupted run.
 
 **Private session.** Purchases, rate-ups and the run stay in memory. There is no continuation save, achievement unlock or leaderboard submission.
 
