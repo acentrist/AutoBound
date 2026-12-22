@@ -39,6 +39,11 @@ function W.startContinuation()
    W.b=b;W.hp=b.baseHP;W.limit=W.profile.paidSlots;W.lastDiscount=W.profile.lastDiscount
    W.closed=b.wave.id;W.wave=s.wave
    W.field()
+   -- A native save can include an unsettled roster after a paid spin.
+   -- Rebuild the plan without repeating the opening purchases or first bet.
+   if (spinsInWave or 0)>0 then
+      W.turn={phase="shop",shopped=not ui._shopMode,spins=spinsInWave,stones={},armed={},placed={}}
+   end
    selected=nil
    W.started=true;W.waitSince=W.time()
    local count=#b.rosterUnits

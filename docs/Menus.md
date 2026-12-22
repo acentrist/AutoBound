@@ -82,6 +82,8 @@ The W151 callback journal also supplies 166 core decisions and 153 paid shop dec
 
 ## Hammer stop selection
 
+If a slow frame takes a reel past the stable part of the strip, the player finishes each remaining reel at the next available stop. It verifies the accepted indices and waits for the actual board before choosing a Nudge.
+
 The private run and earlier practice used the [original planner](../lua/policy/Expedition/24_hammer.lua). The [input policy](../lua/policy/Menus/30_hammer.lua) reads the three current circular strips from game state. Both have more information than a player looking at the screen. Neither needs the next RNG draw. Stopping a reel at the requested index does not guarantee that the original cells are still there.
 
 The [receipt audit](../autobound/policy/reels.py) compares each requested stop with the accepted stop and the column at the first reveal. At 8 cells per second with 1/60 updates, the first pass starts at index 64 and moves toward 1. Late in the pass the first few strip positions can change.
@@ -99,7 +101,7 @@ On the Nudge sample the historical plans projected 482 direct target jackpots an
 
 The original planner can turn a W order into a D order after allocating archer slots. A sixth support can then occupy the last paid slot. In the individual Watch session, W70–100 targeted recruits 31 times with Bloodline equipped. Only three plans had a matching donor, including one hired before the spin. The sixth archer and an empty reserve appeared together in 29 battle formations. The team eventually reached Overlord 4 at W102 and four followers at W103.
 
-The [Watch allocation](../lua/policy/Intake/05_bloodline.lua) looks for a spare untrained Normal or Advanced D when the recruitment order lacks a reserve. Prefer lower slot cost, then Normal. Try free capacity first. Only while the team is ready and outside pressure, a sixth or seventh archer at the bottom of the existing value order can yield its slot. That archer must have no Earthquake. At least five archers with eight combined levels of Blind must remain. This decision requires an actual matching donor. The next first-spin transfer still uses the individual prompt. The allocator recomputes the team after each confirmed transfer.
+The [Watch allocation](../lua/policy/Intake/05_roster.lua) looks for a spare untrained Normal or Advanced D when the recruitment order lacks a reserve. Prefer lower slot cost, then Normal. Try free capacity first. Only while the team is ready and outside pressure, a sixth or seventh archer at the bottom of the existing value order can yield its slot. That archer must have no Earthquake. At least five archers with eight combined levels of Blind must remain. This decision requires an actual matching donor. The next first-spin transfer still uses the individual prompt. The allocator recomputes the team after each confirmed transfer.
 
 ## After recruitment
 

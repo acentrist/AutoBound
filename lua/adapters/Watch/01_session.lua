@@ -39,7 +39,7 @@ function W.output(line)
    if not W.pipe then return print(line)end
    if not pipe then pipe=assert(io.open([[\\.\pipe\]]..W.pipe,"wb"),"Launcher unavailable")end
    -- While minimized, the game may stop drawing and sending progress.
-   if W.prompt and not W.done and line~=""then line="[choice] "..line end
+   if (W.prompt or W.manual)and not W.done and line~=""then line="[choice] "..line end
    assert(pipe:write(line,"\n"))
    assert(pipe:flush())
 end

@@ -1,8 +1,29 @@
--- The Pivot and Endurance overlays can redirect W to D after the older
--- allocator has given its last slot to a sixth archer. Resolve that conflict
--- before choosing each donor for an individual transfer.
+-- Reconcile the player's current roles before planning any transfers.
 do
 local F,V,P,T=Expedition.pilot,Expedition.vanguard,Expedition.policy,Expedition.transfer
+-- The opening allocator reserves the highest-level Prism W, while the
+-- combat ranking also considers traits, equipment and the current wave.
+-- Keep the trained warrior. At equal level use the combat winner (then ID).
+local function opening(t)
+   local hero=t.hero
+   if not hero or hero.symbol~="W"or hero.grade~="prism"or t.protected[hero.id]then return t end
+   for _,u in ipairs(t.paid)do
+      if u.symbol=="W"and u.grade=="prism"and t.protected[u.id]then
+         if u.level>hero.level then
+            t.hero=u
+            t.keep[hero.id]=nil
+         else
+            t.protected[u.id],t.keep[u.id]=nil,nil
+         end
+         break
+      end
+   end
+   t.protected[t.hero.id]=true
+   return t
+end
+
+-- Pivot and Endurance can redirect W to D after the older allocator
+-- has given its last slot to a sixth archer.
 local function spare(t,room)
    local best
    for _,d in ipairs(t.paid)do
@@ -16,7 +37,8 @@ local function spare(t,room)
 end
 function F.roster(v)
    local t=V.roster(v)
-   if not v.seal or not t.late or not t.ready or not t.seraph or t.context.pressure
+   if not t.late then return opening(t)end
+   if not v.seal or not t.ready or not t.seraph or t.context.pressure
       or t.target~="D"or t.saved.D or (t.task~="first_recruit"and t.task~="recruits")then return t end
    local d=spare(t,t.free)
    if not d and #t.archers>=6 then

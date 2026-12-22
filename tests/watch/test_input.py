@@ -184,6 +184,37 @@ class Input(unittest.TestCase):
         self.assertIn("section_shop", state["controls"])
         self.assertGreater(state["pending"]["delivered"], state["pending"]["issued"])
 
+    def test_transient_hidden_button_and_late_receipt_use_one_input(self):
+        self.vm.execute("""
+        W.issue("shop_open","section_shop",{open=true},function()
+           if ui._shopMode then return {open=true}end
+        end)
+        icons[1].disabled=true
+        for i=1,20 do step()end
+        assert(#events==0 and W.pending and not W.pending.up)
+        icons[1].disabled=false
+        step()
+        assert(#events==1 and W.pending.up)
+        clock=clock+15
+        ui._shopMode=true
+        step()
+        assert(#events==1 and W.accepted==1 and not W.pending)
+        W.finish("operator")
+        """)
+        self.assertEqual(receipts.verify(*self.journal())["transactions"], {"shop_open": 1})
+
+    def test_reveal_wait_does_not_use_up_next_screen_deadline(self):
+        self.vm.execute("""
+        W.wait("reel payout",60)
+        clock=clock+25
+        W.wait("field controls")
+        clock=clock+1
+        W.wait("field controls")
+        clock=clock+18
+        assert(not pcall(W.wait,"field controls"))
+        W.finish("operator")
+        """)
+
     def test_timeout_before_delivery_is_distinct(self):
         self.vm.execute("""
         W.issue("shop_open","section_shop",{open=true},function()end,nil,.3,function()return false end)

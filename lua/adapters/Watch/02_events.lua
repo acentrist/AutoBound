@@ -3,7 +3,7 @@
 do
 -- Wall time in seconds. Always recheck on a later draw, even for a Hammer stop.
 local pacing={field=.08,shop=.08,stones=.08,modal=.12,intake=.095,menu=.18,menuSettle=.6,
-              frameCap=.04,timeout=12,dragStep=.06,reveal=2.2}
+              frameCap=.04,timeout=12,spinTimeout=90,dragStep=.06,reveal=2.2}
 W.pacing=pacing
 local function inputDelay(name,control)
    if control.via=="hammer"then return 0 end
@@ -122,19 +122,22 @@ end
 function W.poll()
    local p=W.pending
    if not p then return false end
-   if W.time()>p.deadline then
-      error((p.up and "No receipt for "or "Not ready for ")..p.name.." / "..p.control.id)
-   end
    if p.up then
       if W.frame<=p.up then return true end
+      -- A late draw can already contain the receipt. Check it once before
+      -- timing out. This branch cannot dispatch another input.
       local result=p.ack()
       if result then
          assert(type(result)=="table","Missing receipt for "..p.name)
          W.record("accepted",{action=p.id,name=p.name,receipt=result})
          W.accepted=p.id;W.pending=nil
-         W.waitSince=W.time()
+         W.waitSince=W.time();W.waitLabel=nil
          W.progress(p,result)
+      elseif W.time()>p.deadline then
+         error("No receipt for "..p.name.." / "..p.control.id)
       end
+   elseif W.time()>p.deadline then
+      error("Not ready for "..p.name.." / "..p.control.id)
    elseif W.frame>p.start then
       -- A single slow draw cannot stand
       -- in for the native animation. Observe several consecutive frames.
@@ -154,11 +157,18 @@ function W.poll()
       assert(not W.inBattle and not (W.b and W.b.mode=="battle"),"Battle already underway")
       if p.guard then assert(p.guard(),"Stale control for "..p.name)end
       if p.ready and not p.ready()then return true end
-      local target=assert(locate(p.control,p),"Lost control "..p.control.id.." for "..p.name)
+      local target=locate(p.control,p)
+      -- A transition can briefly hide an otherwise unchanged target. Wait
+      -- within this request's deadline only before the first input.
+      if not target and not p.held and W.surface()==p.control.screen and p.control.via~="hammer"then
+         return true
+      end
+      assert(target,"Lost control "..p.control.id.." for "..p.name)
       if p.icon then assert(W.coreButton(p.info.id)==p.control.id,"Equipped core changed")end
       if (p.imprint or p.icon)and not visible(target)then p.sliding=true;return true end
       local step,done=deliver(p,target)
       if not step then
+         if p.control.via=="roster"and not p.held then return true end
          assert(p.held and p.unmatched and p.name=="absorb_drag","Missing controller step")
          return true
       end

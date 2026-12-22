@@ -30,8 +30,8 @@ function testHammer(x)
    function slot:requestHammerFateStop(col)
       local r=assert(self.reels[col])
       assert(not r.stopped,"Repeated stop")
-      local stop=64-math.floor(r.pos)
-      assert(stop>=6 and stop<=64,"Unstable window")
+      local stop=64-math.floor(r.pos)%64
+      assert(x.slow or stop>=6 and r.pos<64,"Unstable window")
       actual[col]=stop
       r.stopped=true;r.stopIndex=stop
       return true
@@ -53,7 +53,7 @@ function testHammer(x)
       if not t.active then
          assert(not W.pending and W.accepted==begin+3)
          for i,k in ipairs(actual)do assert(s.hammer.fixed[i]==k,"Stop not reconciled")end
-         return W.json({seconds=last,stops=actual})
+         return W.json({seconds=last,stops=actual,late=s.hammer.late})
       end
    end
    error("Fixture never completed")

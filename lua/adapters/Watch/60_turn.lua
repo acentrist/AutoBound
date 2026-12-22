@@ -103,7 +103,10 @@ function W.drive()
    if W.turn and W.turn.active and W.turn.active.armed[Core.HammerOfFate]and slot.spin and slot.spin.active then
       W.finishSpin(W.turn);return
    end
-   if uiLocked then return W.wait("preparation")end
+   if uiLocked then
+      if W.turn and W.turn.active then return W.wait("reel payout",W.pacing.spinTimeout)end
+      return W.wait("preparation")
+   end
    local intro=scrollIntroAnim
    if intro and intro.slideState and intro.slideState~="done"then return W.wait("intro")end
    if not W.turn then

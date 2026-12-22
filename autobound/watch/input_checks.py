@@ -317,9 +317,17 @@ def confirm(name, info, receipt):
                 and (bool(info.get("stone")) == (name == "stone_spin"))
                 and (name != "stone_spin" or credit and not extra), "Spin counter mismatch")
     elif name == "hammer_stop":
+        travel = receipt.get("travel")
+        at, actual, goal = receipt["at"], receipt["actual"], info["requested"]
+        require(number(goal) and number(at) and number(actual), "Wrong Hammer stop")
+        # Older journals only support stops in the first stable window.
+        if travel is None:
+            valid = FIRST_STABLE_STOP <= at <= goal and FIRST_STABLE_STOP <= actual <= STRIP_LENGTH
+        else:
+            valid = (number(travel) and at == STRIP_LENGTH - travel % STRIP_LENGTH
+                     and (at <= goal or travel >= STRIP_LENGTH) and 1 <= actual <= STRIP_LENGTH)
         require(receipt["col"] == info["col"] in (1, 2, 3) and receipt["requested"] == info["requested"]
-                and FIRST_STABLE_STOP <= receipt["actual"] <= STRIP_LENGTH
-                and FIRST_STABLE_STOP <= receipt["at"] <= info["requested"] <= STRIP_LENGTH,
+                and FIRST_STABLE_STOP <= goal <= STRIP_LENGTH and valid,
                 "Wrong Hammer stop")
     elif name == "nudge":
         nudge(info, receipt)

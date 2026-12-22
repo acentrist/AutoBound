@@ -74,10 +74,9 @@ function W.moveUnit(p)
       local controls=W.targets()
       local function visible(unit)
          local target=W.find(unit,controls)
-         assert(target and target.group=="unit","Selected roster unit unavailable")
+         return target and target.group=="unit"
       end
-      visible(u)
-      if v.receiver then visible(resolve(v.receiver))end
+      if not visible(u)or v.receiver and not visible(resolve(v.receiver))then return end
       assert(not u._held,"Already holding a unit")
       p.held,p.originX,p.originY=u,u.x,u.y
       b:setRosterHeld(u,true)

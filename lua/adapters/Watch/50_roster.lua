@@ -104,14 +104,21 @@ function W.train(t,deploy)
    local v,team,raw=W.view()
    local a,reserve
    if not deploy and not t.redeemed and t.spins+1==t.plan.bet then
-      reserve=V.redeem(team,t.plan)
+      reserve=W.reserveDonor(team,raw,t.plan)
       if reserve then a=V.absorb(v,team,reserve,false)end
       if not a then t.redeemed=true end
    end
-   if not a and (deploy or v.used>v.limit)then a=V.absorb(v,team,nil,deploy)end
+   if not a and (deploy or v.used>v.limit)then
+      reserve=nil
+      a=W.rankIntake(v,team,raw,deploy)
+   end
    if a then return intake(t,a,raw,team,reserve)end
    assert(not t.separate,"Missing transfer after separating receiver")
-   assert(v.used<=v.limit,"No legal intake at slot capacity")
+   if v.used>v.limit then
+      W.pause(("No safe donor at %d/%d slots. Free %d slot(s) or unlock a spare")
+              :format(v.used,v.limit,v.used-v.limit))
+      return true
+   end
    return false
 end
 local area=Expedition.deployment

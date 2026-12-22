@@ -55,3 +55,13 @@ class Timing(unittest.TestCase):
             out = self.vm.read_json("testHammer", dict(strips=["A"*64]*3, target="A", dt=1/hz))
             self.assertLess(out["seconds"], 1)
             self.assertGreaterEqual(min(out["stops"]), 56)
+
+    def test_missed_first_pass_still_stops_each_reel_once(self):
+        late = 0
+        for view in observations():
+            out = self.vm.read_json("testHammer", dict(view, dt=1/5, jitter=True, slow=True))
+            self.assertEqual(len(out["stops"]), 3)
+            self.assertTrue(all(1 <= stop <= 64 for stop in out["stops"]))
+            self.assertLess(out["seconds"], 12)
+            late += bool(out.get("late"))
+        self.assertGreater(late, 0)

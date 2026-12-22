@@ -41,7 +41,11 @@ local function encode(x,seen)
 end
 function W.json(x)return encode(x,{})end
 function W.wait(label,deadline)
-   if not W.waitSince then W.waitSince=W.time()end
+   -- A long payout or reveal must not consume the next screen's wait.
+   if W.waitLabel~=label or not W.waitSince then
+      W.waitLabel=label
+      W.waitSince=W.time()
+   end
    W.status(label)
    assert(W.time()-W.waitSince<=(deadline or 18),"Waiting for "..label)
    return true

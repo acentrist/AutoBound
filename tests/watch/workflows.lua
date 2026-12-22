@@ -480,7 +480,7 @@ function protectedTransfer(variant)
    elseif variant=="seraph"then bad=s
    elseif variant=="support"then bad=archer
    elseif variant=="reserve"then t.plan.donor=W.id(h);t.plan.bet=2
-   elseif variant=="wrong_reserve"then bad=d;t.plan.donor=W.id(archer);t.plan.bet=2
+   elseif variant=="wrong_reserve"then bad=archer;t.plan={target="D",donor=W.id(d),bet=2}
    elseif variant=="locked"then h.absorbLocked=true;b.absorbMode=true end
    W.limit=3
    function E.vanguard.absorb(v,team,requested)
@@ -501,6 +501,13 @@ function mergeByDrag(wrong)
    host.index=1;victim.index=2
    W.limit=1
    b.absorbButtonRect=rect(430)
+   if wrong=="locked"then
+      W.limit=2
+      t.spins=0;t.plan={target="D",donor=W.id(victim),bet=1}
+      assert(not W.train(t,false)and t.redeemed)
+      assert(not W.train(t,true)and not W.pending and victim.absorbLocked)
+      return
+   end
    assert(W.train(t,false))
    act("absorb_mode",430,function()b.absorbMode=true end)
    if wrong=="offset"or wrong=="arrival"or wrong=="miss"or wrong=="another"then
@@ -521,8 +528,13 @@ function mergeByDrag(wrong)
       end
    end
    assert(W.train(t,false))
-   if wrong=="hidden"then
+   if wrong=="hidden"or wrong=="brief"then
+      local targets=Controller.bridge.targets
       Controller.bridge.targets=function()return {{group="unit",id=host}}end
+      for i=1,10 do step()end
+      assert(not victim._held and not W.pending.held and not W.pending.up)
+      if wrong=="hidden"then seconds=seconds+15;return step()end
+      Controller.bridge.targets=targets
    end
    if wrong=="manual"then
       love.handlers.mousepressed(host.x,host.y,1,false,1)

@@ -9,6 +9,15 @@ from autobound.watch.input_checks import ManualCores, Replacement, confirm, sett
 
 
 class Receipts(unittest.TestCase):
+    def test_hammer_late_stop_needs_matching_reel_travel(self):
+        info = dict(col=1, requested=6)
+        for travel, at in [(60, 4), (64, 64), (66, 62)]:
+            receipt = dict(info, at=at, actual=at, travel=travel)
+            confirm("hammer_stop", info, receipt)
+            for fault in [dict(travel=None), dict(travel=travel+1), dict(actual=0), dict(actual=65)]:
+                with self.assertRaisesRegex(ValueError, "Wrong Hammer stop"):
+                    confirm("hammer_stop", info, dict(receipt, **fault))
+
     def test_route_table_rejects_ambiguous_and_unassigned_commands(self):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             controller_routes({"shop": "spin", "field": "spin"}, {}, {})

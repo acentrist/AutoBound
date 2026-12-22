@@ -167,30 +167,37 @@ local function stopHammer(t,s)
          local initial=position(r)
          local lead=math.min(.95,(W.frameTime or 1/60)*(r.vmax or 8)*1.1)
          view.latest[i]=math.min(initial,reel.length-math.floor(r.pos+lead))
+         if view.latest[i]<reel.first then view.late=true end
       end
    end
-   local plan=F.hammer(view)
+   -- Once the original strip has changed, stop the remaining reels at
+   -- the next legal opportunity. Only the game's reveal informs Nudge.
+   local plan=not view.late and F.hammer(view)
    for i,r in ipairs(slot.reels)do
       if not view.fixed[i]then
+         if not plan then nextCol=i;break end
          local gap=reel.length-plan.stops[i]-r.pos
          if not nextCol or gap<distance then nextCol,distance=i,gap end
       end
    end
    local i=assert(nextCol)
-   local r,goal=slot.reels[i],plan.stops[i]
-   local before,at=r.stopIndex
+   local r,goal=slot.reels[i],plan and plan.stops[i]or reel.length
+   local before,at,travel=r.stopIndex
    W.record("state",{hammer=plan,target=view.target,col=i,fixed=view.fixed,latest=view.latest})
    W.issue("hammer_stop","reel"..i,{col=i,requested=goal},function()
       if r.stopIndex~=before or r.hammerStopRequested or r.stopping or r.stopped or not active()then
          local actual=r.stopIndex
-         assert(type(actual)=="number"and actual>=reel.first and actual<=reel.length,"Missing accepted Hammer stop")
+         assert(type(actual)=="number"and actual%1==0 and actual>=1 and actual<=reel.length,
+                "Missing accepted Hammer stop")
+         if actual<reel.first then view.late=true end
          view.fixed[i]=actual
-         return {col=i,actual=actual,at=at,requested=goal}
+         return {col=i,actual=actual,at=at,requested=goal,travel=travel}
       end
    end,function()return active()and slot.reels[i]==r and not r.stopped end,15,function()
       at=position(r)
-      assert(at>=reel.first,"No stable Hammer stop remaining")
-      return at<=goal and slot:canHammerFateStop(i)
+      travel=math.floor(r.pos)
+      if travel>reel.length-reel.first then view.late=true end
+      return (view.late or at<=goal)and slot:canHammerFateStop(i)
    end)
 end
 local function settled(s)
@@ -220,11 +227,15 @@ end
 function W.finishSpin(t)
    local s=t.active
    if not s then return false end
-   assert(W.time()-s.start<90,"Unsettled reel sequence")
-   if s.armed[Core.HammerOfFate]and active()then stopHammer(t,s);return true end
-   if W.spinning()or not (slot.result and slot.result.checked)then return true end
+   if s.armed[Core.HammerOfFate]and active()then
+      assert(W.time()-s.start<W.pacing.spinTimeout,"Unsettled reel sequence")
+      stopHammer(t,s);return true
+   end
+   if W.spinning()or not (slot.result and slot.result.checked)or not settled(s)then
+      assert(W.time()-s.start<W.pacing.spinTimeout,"Unsettled reel sequence")
+      return true
+   end
    assert((not not slot.result.isStoneSpin)==(not not s.stone),"Spin source mismatch")
-   if not settled(s)then return true end
    W.turnCounterWait=nil
    if s.armed[Core.HammerOfFate]then
       local columns=assert(s.hammer,"Missing manual Hammer stops").fixed

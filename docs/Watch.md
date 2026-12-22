@@ -10,11 +10,11 @@ AutoBound removes its temporary `winmm.dll` after Slotbound exits. If cleanup wa
 
 ## Native saves
 
-Resume follows Play, Endless, Stage 1 and the save button. It skips rate-ups and the initial Stone stand. The [resume adapter](../lua/adapters/Watch/07_resume.lua) checks the stage, Nudge machine and wave limit before selecting a slot. It compares the restored wave, map seed, HP, balances and roster with that selection before issuing a field command. Unit IDs are local to the current launch. A missing or incompatible slot stops automation without starting a new game.
+Resume follows Play, Endless, Stage 1 and the save button. It skips rate-ups and the initial Stone stand. The [resume adapter](../lua/adapters/Watch/07_resume.lua) checks the stage, Nudge machine and wave limit before selecting a slot. It compares the restored wave, map seed, HP, balances and roster with that selection before issuing a field command. If a spin has already occurred this wave, it keeps the live counter and skips the opening purchases. Unit IDs are local to the current launch. A missing or incompatible slot stops automation without starting a new game.
 
 The game controls saving and end-of-run processing. When starting over, the player must click **Yes** or **No** in the game's save confirmation. AutoBound sends neither answer. **Yes** continues to machine selection. **No** cancels the launch and leaves you in manual control until you press **F9** or close the game.
 
-Slotbound shares its confirmation panel between quitting and replacing a save. Only the Stage 1 Endless save prompt suspends the menu and terminal timeouts. You can leave it open indefinitely, even while the game is minimized.
+Slotbound shares its confirmation panel between quitting and replacing a save. The Stage 1 Endless save prompt suspends the menu timeout. The launcher also waits indefinitely during this prompt and manual control, even while the game is minimized.
 
 ## Inspecting units during play
 
@@ -72,9 +72,9 @@ A lifted unit leaves the controller's selectable list. If the last fighter is be
 
 On a crowded field the game can select a third unit between overlap and release. After five misses, if the sprites touch and the picker identifies a third unit, AutoBound [returns the donor](../lua/adapters/Watch/48_separate.lua) to its original position without dropping it. It verifies the roster, marks, locks and balances, turns absorption off and moves the intended recipient into an open space. After landing, the game must allow the same donor, recipient and imprint choice. The normal formation is applied before battle. A changed field, a second failed selection or an unconfirmed drop stops play.
 
-The driver selects exactly one donor on every transfer, even when the game offers a group action. The [donor check](../lua/adapters/Watch/45_protection.lua) runs after ranking and before enabling absorption or lifting a unit. It rejects the opening's protected Prism candidates and apprentice, the main Phantom and Seraph, and retained late defenders and support. A retained Seal donor needs an explicit request for its own ID. A temporary opening carry can still be traded for a stronger team. Protection follows current assignments, so spare copies of the same class remain usable.
+The [roster policy](../lua/policy/Intake/05_roster.lua) assigns one opening Prism warrior to the carry role. A higher level takes priority, followed by the current combat ranking and stable ID. The [donor check](../lua/adapters/Watch/45_protection.lua) excludes protected and locked units before scoring and checks the selected ID again before any input. These units can still receive transfers. A retained Seal donor needs an explicit request for its own ID. If its role changes, the driver checks the current reserve for the same symbol or skips that request.
 
-The driver validates both live objects, IDs, roster count and donor lock before each drag step. It checks the same pair, signature and slot capacity again at confirmation. A stale or reversed preview stops play. A locked donor stops the transfer. AutoBound never changes a lock.
+Only donors that free slots count toward clearing overflow. If none remain, the player can correct the roster and resume with **F9**. The driver waits for both units to appear before lifting. It validates both live objects, IDs, roster count and donor lock before each drag step. It checks the same pair, signature and slot capacity again at confirmation. A changed lock during a drag or a reversed preview stops play. AutoBound never changes a lock.
 
 See [the paired timing study](Absorption.md) for the measured cost of both approaches.
 

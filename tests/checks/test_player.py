@@ -58,6 +58,45 @@ class LiveControls(unittest.TestCase):
         end
         """, resume=True)
 
+    def test_mid_wave_resume_keeps_spins_and_skips_opening_purchases(self):
+        self.play("""
+        makeNativeSave()
+        function changeRestored()
+           spinsInWave=1;paidSpinsInWave=1;spinCount=58
+        end
+        function afterStop(calls,actions)
+           assert(actions[75]==1 and not actions[400]and #ui._itemPurchased==0)
+           assert(spinCount==59 and calls.wave==1)
+        end
+        """, resume=True)
+
+    def test_locked_overflow_allows_manual_correction_and_f9_without_another_spin(self):
+        self.play("""
+        local waiting,handled
+        function duringPlay(n)
+           if not battlefield then return end
+           local b=battlefield
+           if not waiting and spinsInWave==1 and not slot.spin.active then
+              waiting=n;manualInput=true
+              local u=b.rosterUnits[1]
+              u.grade="prism"
+              for i=2,9 do
+                 b.rosterSymbols[i]="D"
+                 b.rosterUnits[i]={sym="D",grade="normal",rank=1,absorbLV=1,absorbLocked=true}
+              end
+           elseif waiting and n==waiting+20 then
+              assert(hasStatus("No safe donor at 9/8")and hasStatus("Manual control"))
+              assert(not b.absorbMode and not b.imprintModal and #b.rosterUnits==9)
+              for i=2,9 do assert(b.rosterUnits[i].absorbLocked)end
+              b.rosterUnits={b.rosterUnits[1]};b.rosterSymbols={"W"}
+              tapKey("f9");handled=true
+           elseif handled then manualInput=false end
+        end
+        function afterStop(calls,actions)
+           assert(handled and hasStatus("AutoBound resumed")and calls.wave==1 and spinCount==1)
+        end
+        """, waves=1)
+
     def test_overwrite_requires_a_real_click_even_after_the_menu_timeout(self):
         for on_release in (False, True):
             with self.subTest(on_release=on_release):

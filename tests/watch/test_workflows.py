@@ -188,7 +188,7 @@ class Workflows(unittest.TestCase):
         self.assertEqual(result["absorption"]["individual"], 1)
         self.assertEqual(result["absorption"]["mode"], "individual")
         self.assertEqual(self.play("mergeByDrag", True, "preview differs")["actions"], 1)
-        self.assertEqual(self.play("mergeByDrag", "hidden", "unit unavailable")["actions"], 1)
+        self.assertEqual(self.play("mergeByDrag", "hidden", "Not ready for absorb_drag")["actions"], 1)
         self.assertEqual(self.play("mergeByDrag", "stop")["actions"], 1)
 
     def test_only_the_confirmed_donor_when_both_buttons_are_available(self):
@@ -199,13 +199,13 @@ class Workflows(unittest.TestCase):
             self.assertNotIn("grouped", out["absorption"])
             self.assertIn("Converted | Seraph #2 Lv312", self.progress)
 
-    def test_locked_donor_stops_before_absorption_mode(self):
-        out = self.play("mergeByDrag", "locked", "Selected donor is locked")
+    def test_locked_optional_donor_skips_reserve_and_training_before_absorption_mode(self):
+        out = self.play("mergeByDrag", "locked")
         self.assertEqual(out["actions"], 0)
         self.assertFalse(any(e["kind"] in ("request", "delivery") for e in self.journal[0]))
 
     def test_offset_and_delayed_contact_use_one_lift_and_one_confirmed_intake(self):
-        for variant in ("offset", "arrival"):
+        for variant in ("offset", "arrival", "brief"):
             with self.subTest(variant=variant):
                 self.assertEqual(self.play("mergeByDrag", variant)["transactions"],
                                  {"absorb_mode": 1, "absorb_drag": 1, "intake": 1})

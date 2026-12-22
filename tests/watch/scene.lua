@@ -118,7 +118,7 @@ local function press(x,y,button)
       b._shopDiscountUsed=true;ui._itemShopPurchased[1]=true
    elseif x==500 then
       assert(not ui._shopMode and spinsLeft==1)
-      coins=coins-100;spinsLeft=0;spinsInWave=1;paidSpinsInWave=1;spinCount=spinCount+1
+      coins=coins-100;spinsLeft=0;spinsInWave=spinsInWave+1;paidSpinsInWave=paidSpinsInWave+1;spinCount=spinCount+1
       rotation=tick;slot.spin.active=true;slot.result.checked=false
    elseif x==800 then
       assert(b.mode=="spin"and not slot.spin.active and spinsLeft==0)

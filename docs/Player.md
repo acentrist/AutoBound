@@ -28,9 +28,11 @@ Slotbound decides when to save. F8 does not force a save. **Resume.cmd** selects
 
 ## Absorption and shopping
 
-AutoBound selects one donor at a time. The main Phantom and Seraph can receive a transfer. A separate check blocks using either one as the donor. The same check protects units the strategy currently keeps for defense and support. An early stand-in or a spare copy can still be used for training.
+AutoBound selects one donor at a time. It keeps the main Phantom, Seraph and assigned defenders and support. When several Prism warriors arrive together, it keeps the trained one first and uses combat value to break level ties.
 
-You can hover over the team during a transfer. A click or drag from your mouse cannot confirm it. AutoBound checks both characters and the imprint again before it accepts the dialog, then verifies the level gain, marks and removal. A mismatch stops play. There is no need to lock the team by hand. AutoBound leaves existing locks in place and stops if the selected donor is locked.
+AutoBound skips locked donors and leaves every lock in place. If the roster is over capacity and no safe donor remains, it gives you control. Free enough slots or unlock a spare, then press **F9**.
+
+You can hover during a transfer. AutoBound checks both units and the imprint before confirming, then verifies the level, marks and removal. A mismatch stops play.
 
 The player also checks the current shop stock, sold slots, budget, discounts and redraws before opening the store. It stays on the field when a known current offer needs no action. It opens the store to check uncertain stock and for every purchase or redraw.
 
