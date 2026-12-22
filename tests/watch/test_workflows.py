@@ -116,3 +116,9 @@ class Workflows(unittest.TestCase):
         for step, error in [("class", "Wrong class"), ("trait", "Wrong promotion"), ("awakening", "Wrong awakening")]:
             with self.subTest(step=step):
                 self.play("rankAndAwaken", step, error)
+
+    def test_wait_for_second_awakening_before_moving_the_roster(self):
+        out = self.play("chainedAwakening")
+        self.assertEqual(out["transactions"], {"promote": 2, "awaken": 2})
+        timed_out = self.play("chainedAwakening", True, "Waiting for awakening offer")
+        self.assertEqual(timed_out["transactions"], {"promote": 2, "awaken": 1})

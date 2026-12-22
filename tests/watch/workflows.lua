@@ -398,6 +398,33 @@ function rankAndAwaken(wrong)
    end)
    assert(W.member(u).awakened==1)
 end
+function chainedAwakening(timeout)
+   rankAndAwaken(false)
+   local u=b.rosterUnits[1]
+   u.absorbLV=67
+   b.rosterUnits[2]={isShadowMinion=true}
+   b.rosterSymbols={"A","ENEMY_test"}
+   b.endless={}
+   W.turn={phase="deploy",placed={}}
+   package.loaded["src.game.awakening"].available=function(field,actor)
+      assert(field==b and actor==u)
+      return #actor.awakening.selected==1
+   end
+   for i=1,30 do
+      step()
+      W.drive()
+      assert(W.task=="awakening offer"and not W.pending and not u._held)
+   end
+   if timeout then seconds=seconds+20;W.drive();return end
+   local ids=E.orders.A09
+   b.awakeningModal={choices={ids[4],ids[2],ids[3]},ru=u,t=2.3}
+   W.drive()
+   act("awaken",480,function()
+      u.awakening.selected[2]=ids[2]
+      b.awakeningModal=nil
+   end)
+   assert(W.member(u).awakened==2 and not W.classes())
+end
 function testInteraction(fn,condition)
    local ok,why=pcall(assert(_G[fn]),condition)
    if ok then W.finish("operator")else W.failed(why)end

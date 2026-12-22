@@ -25,6 +25,7 @@ package.loaded["src.ui.flow"]={mode_select={state=mode},machine_select={state=ma
 package.loaded["src.ui.upgrade"]={getCoreFavoriteSlots=function()return 0 end,getCoreFavorites=function()return {}end}
 package.loaded["src.game.cores"]={favoriteCandidates=function()return {}end}
 package.loaded["src.game.stone"]={readyCount=function()return 0 end}
+package.loaded["src.game.awakening"]={available=function()return false end}
 isManualCoreUsable=function()return true end
 __slotCanPrepareBattlefieldNow=function()return true end
 __slotShopDiscountFor=function(n)return n-1 end

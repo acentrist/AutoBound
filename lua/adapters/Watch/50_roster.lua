@@ -72,7 +72,15 @@ function W.classes()
    end
    m=b.awakeningModal
    if not m then
-      for _,u in ipairs(b.rosterUnits)do if u.needsClassSelect then return W.wait("class selection")end end
+      -- A single intake can unlock several picks. After accepting one, the
+      -- field may look interactive before the game shows the next hand.
+      local awakening=assert(package.loaded["src.game.awakening"])
+      for _,u in ipairs(b.rosterUnits)do
+         if u.needsClassSelect then return W.wait("class selection")end
+         if not u.isShadowMinion and awakening.available(b,u)then
+            return W.wait("awakening offer")
+         end
+      end
       return false
    end
    assert(not m.doors,"Unexpected door")
