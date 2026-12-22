@@ -145,6 +145,21 @@ class Pointer(unittest.TestCase):
         assert(a.x==282 and a.y==206 and b.x==353 and b.y==233)
         """)
 
+    def test_sliding_imprint_control_is_resolved_when_it_enters_the_view(self):
+        self.lua.execute("""
+        local button={x=-367,y=92.6,w=32,h=36.8}
+        local p=request("target")
+        p.name="intake";p.delay=.48;p.control.id="imprint_insert_1";W.pending=p
+        W.find=function(id)assert(id==p.control.id);return button end
+        W.pointAt(p,button)
+        render(.1);assert(not mx)
+        p.delay=.24;render(.24);assert(not mx)
+        button.x=168;render(.25);render(.43)
+        at(184,111)
+        W.pointAt(p,button,"activate");render(.5);assert(radius)
+        assert(W.pointerStats.targets==1 and W.pointerStats.missing==0 and p.delay==.24)
+        """)
+
     def test_timed_reel_and_symbol_use_the_displayed_grid(self):
         self.lua.execute("""
         lastLayout={grid={x=20,y=100,w=120,h=120}}
