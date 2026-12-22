@@ -14,6 +14,8 @@ The verified Hammer 947 clear spent 15,524.57 of 15,604 seconds in combat. The 4
 
 Endurance 6101 reached the same W1000 boundary in 13,784.32 seconds, or 3 h 49 min 44 s. Combat used 13,682.12 seconds (99.26%). Spins took 69.95 seconds. Removing every noncombat delay would save at most 102.20 seconds in this simulator. A visible session includes the game's actual animations and input delays.
 
+The same run completed W1400 in 7 h 30 min 54 s. The W1400 gate alone took 1,528.31 battle seconds and 96,525 updates. Enemy HP continues to grow faster than a fresh recruit's attack. The overtime multiplier reached its ceiling during the W1200 gate. [Observed gate times](../output/stage1-27477013/expeditions/endurance_timing.csv) show why even uninterrupted victories do not demonstrate unlimited play. Watch leaves the native speed selector untouched.
+
 | W1–1000 only | Hammer 947 | Endurance 6101 |
 |---|---:|---:|
 | Wall time | 4 h 20 min 04 s | 3 h 49 min 44 s |

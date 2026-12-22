@@ -1,6 +1,14 @@
 # AutoBound · Slotbound Stage 1 Endless
 
-This local project measures the installed Windows Steam game. Its inputs are Lua table exports, queries and controlled tests on detached Stage 1 objects. The captured streams contain no player history, executable game functions or third-party wiki records. The game language setting is unchanged.
+AutoBound plays Stage 1 Endless in the Windows Steam version of Slotbound. It also includes the English catalog, decision rules and experiments used to develop the strategy. It leaves the game's language setting alone.
+
+## Run it
+
+Start Steam, close Slotbound and open [AutoBound.cmd](AutoBound.cmd). Use the matching game build 27477013 with Stage 1 Endless and Nudge unlocked, PowerShell 7.2+ and Python 3.11+. See [Watch](docs/Watch.md) for the opening profile, first download and troubleshooting.
+
+Watch the game window and the console. Control 1×, 2× or 3× in battle yourself. Hold **F8** in Slotbound to stop. Keep the console open until cleanup finishes. Use `AutoBound.cmd -Waves 3` for a short run.
+
+**Private session.** Purchases, rate-ups and the run stay in memory. There is no continuation save, achievement unlock or leaderboard submission.
 
 ## Getting started
 
@@ -17,7 +25,7 @@ The verifier works offline. The scripts under `scripts/` contain the separate St
 
 ## Evidence
 
-**One verified W1–1000 route won every battle at 7 base HP.** The [continuous run results](output/stage1-27477013/expeditions/Results.md) show the costs, full team, gate times and other attempts. Hammer 947 used a synthetic research profile, a local draw generator and the three current reel strips. It took 4 h 20 min. This demonstrates one route in the installed game's private simulation. No score was submitted.
+**Two simulated starts won every battle through W1000 at 7 base HP.** Hammer 947 took 4 h 20 min 04 s. Endurance 6101 took 3 h 49 min 44 s to reach the same point and continued to W1400 at 7 HP. The operator stopped the run during W1401. The [continuous run results](output/stage1-27477013/expeditions/Results.md) cover the full team, costs, gate times and other starts. These runs used the installed game's combat engine, synthetic research and a private draw generator. See [Watch](docs/Watch.md) for separate visible play results.
 
 The [expedition guide](docs/Expedition.md) describes the handlers and limitations. The [status experiments](docs/Effects.md) compare Poison, burn, bleed, Ruin, crowd control and damage multipliers on real recruits. The [opening diagnosis](docs/OpeningAudit.md) and [evaluation protocol](docs/Evaluation.md) cover early losses and the Phantom transfer. See [speed measurements](docs/Speed.md) before changing the clock. Use `python -B -X utf8 -m autobound check-release --require-lua --require-perfect` for the offline audit with the matching game library.
 

@@ -12,7 +12,7 @@ For example, [the private session](../lua/capture/Lab/98_journey.lua) creates a 
 |---|---|---|
 | [Expedition](Expedition.md) | A detached run inside Slotbound uses supplied research, a draw label, game handlers, direct placement and controlled selection. | The chosen decisions and the installed combat engine produced that particular path. Animation delays and physical clicks are outside this test. |
 | [Practice](Practice.md) | The game loads the active profile. A driver dispatches callbacks and can set up interactions directly. | The observed transactions and battles settled with those unlocks. A blocked mouse click can still go undetected. |
-| [Watch](Watch.md) | A reader of game state sends ordinary input events during navigation and preparation. Speed is read-only. | The recorded screens, actions and settlements went through the input path at normal render timing. |
+| [Watch](Watch.md) | The adapter resolves controls from the current screen and calls the native controller or roster selection methods during preparation. Speed is read-only. | The game displayed the menus and settled the recorded actions and battles at normal render timing. |
 | [Replay](../autobound/policy/policy_replay.py) | A separate LuaJIT state recomputes decisions from archived inputs. Python checks the ledger. | Replay checks consistency without running a second battle. It cannot determine whether another draw would win. |
 
 Every live path keeps saves and score reporting isolated. Internal observations can include the current reel strips. No package needs a copy of Slotbound's executable or its artwork.
@@ -42,7 +42,7 @@ Every live path keeps saves and score reporting isolated. Internal observations 
 | [lua/simulator](../lua/simulator) | Detached game objects, controlled inputs and instrumentation |
 | [lua/studies](../lua/studies) | Focused experiments with supplied states |
 | [lua/adapters](../lua/adapters) | Dispatch and observe actions during an installed game session |
-| [autobound/watch](../autobound/watch) | Assemble the visible driver and verify each input against a transaction receipt |
+| [autobound/watch](../autobound/watch) | Assemble the visible driver and verify each screen, control, delivery and receipt |
 | [lua/verification](../lua/verification) | Decisions checked in a separate LuaJIT process or state |
 | [config](../config) | Fixed study schedules, verified source identities and migration records |
 | [scripts](../scripts), [sql](../sql), [tests](../tests) | Windows integration, example queries and tests grouped by feature |

@@ -99,8 +99,11 @@ This was one continuous start from W1 on Nudge. All 1,000 waves in the first int
 | W161–191 | Five dual archers at W161. Overlord 5 at W169. Six dual archers and Burning Heart at W191. |
 | W195–300 | W195 was the last change to any imprint in the first thousand waves. W300 was the first gatekeeper on which followers supplied a majority of recorded damage. |
 | W1000 | Seraph LV58,365, Phantom LV1,743 and six High Elves at LV16–27. All six had Blind 5 and Earthquake 1. Four followers recruited at W987, W988, W993 and W996 supplied 99.99932% of recorded gatekeeper damage. |
+| W1400 | Seraph LV83,627 and Phantom LV2,345 still shared the field with the same six High Elves. The four followers had joined at W1383, W1387, W1396 and W1399. Base HP remained at 7 with no shield activation in 1,400 victories. |
 
 At W1000 Seraph had Transfer 4 and Majesty, Relentless, Execute and Overlord at 5. Phantom kept Transfer 5, Majesty 1, Earthquake 1, Lifesteal 5 and Volley 5. No absorption of Phantom was needed. The two successful starts share some follower timings, but their draws, machine choices and training paths differ. Compare [elapsed times](Speed.md) separately from the damage shares.
+
+The final imprint change on this run occurred at W195. The next 27,259 intakes mostly funded Seraph's growth. The later [supply policy](Menus.md#after-recruitment) targets a missing mark on each retained archer before converting surplus units. It was tested separately. The frozen expedition preserves its original decisions and the operator stop during W1401.
 
 ## Verify the package without launching Slotbound
 

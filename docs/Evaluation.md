@@ -20,6 +20,8 @@ After W1200, add an independent comparison using the [observed field](../autobou
 
 The replenished attack model projects W1000 at 361.6 battle seconds and W1200 at 423.0 seconds. The first forecast above the overtime ceiling is W1200. The first over the one-million-update budget is W1600, assuming a steady 0.95/60 seconds per update. Hit stops, recruit age, type, contact and host selection can change the measured duration. These estimates apply to a single enemy. They predict neither the cost of intermediate battles nor survival.
 
+The [sealed comparison](../output/stage1-27477013/expeditions/endurance_timing.csv) includes 14 subsequent wins through W1400. W1200 was the first to exceed 415.65 battle seconds. The original W700 model's median absolute error was 4.26 s over all 14 wins. On the four later gates W1250–1400 its median absolute error was 48.85 s, compared with 23.54 s when the observed field was available. The operator stopped during W1401. Later estimates remain untested.
+
 ### Opening result
 
 The [twenty starts](../output/stage1-27477013/expeditions/evaluation.csv) completed 1,937 battles. None stopped with an ambiguous action. Hammer finished five of ten starts through W151 and Seek finished six of ten. One of those six had already lost HP at W16. **Both had five uninterrupted runs at full HP.** Seek acquired Hammer by W20 eight times, compared with four under Hammer. The timing is conditional on reaching that choice.
