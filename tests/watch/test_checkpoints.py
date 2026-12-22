@@ -74,6 +74,7 @@ class Checkpoints(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "inspect"):
             assemble.compose(8, inspect=True, continuation=source)
         for change, target in (({"reason": "defeat"}, 0), ({"observed_losses": 1}, 8),
+                               ({"reason": "unsealed", "terminal": True}, 8),
                                ({"checkpoint": None}, 8), ({"checkpoint_owned": []}, 8), ({}, 7), ({}, 3)):
             with self.subTest(change=change, target=target), self.assertRaises(ValueError):
                 checkpoints.continuation(self.root, dict(report, **change), assemble.BUILD, target)

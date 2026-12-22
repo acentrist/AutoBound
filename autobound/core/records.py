@@ -40,12 +40,14 @@ def parse_line(line):
 
 
 def read_lines(path, *, tail=False):
-    with path.open(encoding="utf-8") as file:
+    # A process can stop in the middle of a UTF-8 character. Establish
+    # the record boundary before decoding, even when the buffer spans lines.
+    with path.open("rb") as file:
         for line in file:
-            if not line.endswith("\n"):
+            if not line.endswith(b"\n"):
                 require(tail, "Incomplete last record in " + path.name)
                 return
-            yield parse_line(line)
+            yield parse_line(line.decode("utf-8"))
 
 
 def load(file):

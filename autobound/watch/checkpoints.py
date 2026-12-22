@@ -110,7 +110,8 @@ def latest(runs):
 
 def continuation(folder, report, build, waves):
     """The last audit receipt selects a single private slot. Never resume a defeat."""
-    require(report["reason"] in {"horizon", "blocked", "operator", "unsealed"} and not report.get("observed_losses"),
+    require(report["reason"] in {"horizon", "blocked", "operator", "unsealed"}
+            and not report.get("terminal") and not report.get("observed_losses"),
             "Cannot continue a finished or defeated run")
     ref = report.get("checkpoint")
     require(ref, "This session has no private checkpoint. Its journal cannot resume the game.")

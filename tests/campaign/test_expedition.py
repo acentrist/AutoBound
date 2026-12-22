@@ -253,10 +253,14 @@ class EvidenceTests(unittest.TestCase):
     def test_tail_never_certified(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "waves.jsonl"
-            p.write_bytes(b'{"wave":999}\n{"wave":1000')
-            self.assertEqual(list(read_lines(p, tail=True)), [dict(wave=999)])
-            with self.assertRaisesRegex(ValueError, "Incomplete"):
-                list(read_lines(p))
+            for partial in (b'{"wave":1000', b'{"class":"\xe2\x82', b'{"class":"\xf0\x9f'):
+                p.write_bytes(b'{"wave":999}\r\n' + partial)
+                self.assertEqual(list(read_lines(p, tail=True)), [dict(wave=999)])
+                with self.assertRaisesRegex(ValueError, "Incomplete"):
+                    list(read_lines(p))
+            p.write_bytes(b'{"wave":999}\n{"class":"\xe2\x82"}\n')
+            with self.assertRaises(UnicodeDecodeError):
+                list(read_lines(p, tail=True))
 
     def test_stale_archive(self):
         with tempfile.TemporaryDirectory() as tmp:

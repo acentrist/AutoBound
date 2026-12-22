@@ -228,7 +228,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
         extra.update(resumed_after=resumed_after, completed_here=closed-resumed_after)
     if progress and result is None:
         require(num > 0, "No complete startup event yet")
-        return dict(reason="unsealed", waves=closed, observed_wins=wins, observed_losses=losses,
+        return dict(reason="unsealed", waves=closed, terminal=terminal, observed_wins=wins, observed_losses=losses,
                     actions=actions, events=num, last_frame=frame, last_event_s=round(at, 3),
                     minimum_hp=minimum, hp=hp, damage_waves=damage, battle=battle,
                     pending=pending and pending["name"],
