@@ -2,9 +2,27 @@
 
 **2 continuous W1000 clears. 2 won each of the first 1,000 waves without losing base HP.**
 
-The archives contain 70 starts and 7,498 completed battles on Steam build 27477013. 25 starts targeted W1000 or later. 1 attempts ended unresolved. Short reference checks, exploratory changes and repeated draw labels are included. These counts describe the archive and do not estimate a new player's odds.
+The archives contain 70 starts and 7,498 completed battles on Steam build 27477013. 25 starts targeted W1000 or later. 1 attempt ended unresolved. Short reference checks, exploratory changes and repeated draw labels are included. These counts describe the archive and do not estimate a new player's odds.
 
 Each attempt starts at W1 with an empty Stage 1 roster, map seed 44, full synthetic research, 550 Gold, 2 Essence, 7 base HP, Merc Contract and two free core redraws. A private fixed-step driver calls the installed game’s handlers. Saves, achievements and score reporting stay outside the experiment. The simulator does not establish a Steam score.
+
+## W1000 and later outcomes
+
+The first 1,000 completed battles and the final stop are evaluated separately. An unresolved battle never advances the closed wave count. Consecutive victories start at W1. The undamaged streak also ends on any base HP loss, including a loss followed by healing.
+
+| Policy and draw | Goal | W1000 | Closed | Last win | Win streak | Undamaged | HP | Partial wave | End |
+|---|---|---|---|---|---|---|---|---|---|
+| hammer 947 | 1000 | perfect | 1000 | 1000 | 1000 | 1000 | 7 | — | scheduled horizon |
+| endurance 6101 | 1700 | perfect | 1400 | 1400 | 1400 | 1400 | 7 | 1401 | operator stop |
+
+### Same interval from W1 through W1000
+
+| Policy and draw | Battle clock | Combat wall | Elapsed | Speed | Shields |
+|---|---|---|---|---|---|
+| hammer 947 | 52h 11m 11s | 4h 18m 45s | 4h 20m 04s | 12.04× | 0 |
+| endurance 6101 | 50h 11m 46s | 3h 48m 02s | 3h 49m 44s | 13.11× | 0 |
+
+Elapsed time uses the timestamp immediately before writing the W1000 record. The [distance table](distance.csv) also gives the last complete record and the full attempt time. Each row is a distinct start. Different draws, teams and computer load can all affect speed.
 
 ## Longest verified path
 
@@ -79,6 +97,31 @@ See [all intervals](orders.csv) and [the donors that advanced key imprints](dono
 
 The longest Earthquake order ran for 50 waves, supplying 4 Legendary W and 69 Prism W. Golden Lever appeared in an offer at W120. No paid or free ordinary spin in this interval had an active golden modifier. Its effect on the run is unknown.
 
+## What later training changed
+
+These windows follow the same uninterrupted start. A transfer counts as an imprint change when a mark or its level changes on the recipient. An automatic conversion at the cap can still give levels. The period column shows Seraph's observed attack interval at the last admission in each window, before any change during combat.
+
+| Waves | Spins | Transfers | Imprint changes | Seraph LV | Period (s) | New follower IDs at exit | Ordinary share | Logged / HP | Latest gate | Gate share |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1–100 | 299 | 1587 | 137 | 3107 | 0.17919 | 14 | 0.0000% | 93.7204% | 100 | 4.0390% |
+| 101–200 | 337 | 2053 | 24 | 8585 | 0.09402 | 51 | 10.6538% | 55.0927% | 200 | 27.7196% |
+| 201–300 | 416 | 2235 | 0 | 14989 | 0.06044 | 32 | 30.3787% | 86.0551% | 300 | 69.5142% |
+| 301–400 | 491 | 2257 | 0 | 21165 | 0.04495 | 26 | 41.9439% | 88.0411% | 400 | 91.1157% |
+| 401–500 | 379 | 2163 | 0 | 27147 | 0.03601 | 23 | 47.8848% | 89.4452% | 500 | 97.6326% |
+| 501–600 | 560 | 2285 | 0 | 33393 | 0.02982 | 25 | 45.6351% | 89.7955% | 600 | 99.4536% |
+| 601–700 | 569 | 2271 | 0 | 39699 | 0.02541 | 29 | 45.7099% | 89.6551% | 700 | 99.8765% |
+| 701–800 | 423 | 2202 | 0 | 45804 | 0.02223 | 23 | 40.9954% | 90.0044% | 800 | 99.9847% |
+| 801–900 | 568 | 2246 | 0 | 52058 | 0.01970 | 24 | 46.1565% | 90.4836% | 900 | 99.9952% |
+| 901–1000 | 478 | 2248 | 0 | 58365 | 0.01768 | 32 | 48.5524% | 89.3931% | 1000 | 99.9993% |
+| 1001–1100 | 600 | 2324 | 0 | 64851 | 0.01739 | 22 | 44.1602% | 90.6991% | 1100 | 99.9998% |
+| 1101–1200 | 600 | 2334 | 0 | 71177 | 0.01739 | 27 | 41.8002% | 90.2537% | 1200 | 100.0000% |
+| 1201–1300 | 600 | 2289 | 0 | 77342 | 0.01739 | 27 | 44.7431% | 90.6359% | 1300 | 100.0000% |
+| 1301–1400 | 600 | 2291 | 0 | 83627 | 0.01739 | 26 | 40.2979% | 89.3420% | 1400 | 100.0000% |
+
+Damage is clipped at remaining target HP. Ordinary share is the median fraction of logged damage from followers on ordinary wins with positive recorded damage. Logged / HP compares all recorded damage with the sum of observed enemy maximum HP on those waves. For example, a finishing effect can leave part of the HP loss outside the hit log. No actor is credited with the difference. The gate column uses the last won gatekeeper in that window. New IDs count followers present at exit but absent before admission. [All windows](training.csv) include level gains, kills, turnover, HP and shields.
+
+The last recorded imprint change was at W195. From W196 through W1400, 27,259 more transfers gave 76,720 levels across all recipients, including 75,387 on the admitted Seraph. These observations do not establish survival or recruitment rates with fewer spins.
+
 ## The transition
 
 From W53 through W1400, Seraph and Phantom received credit for 3,570 and 125 kills respectively. The driver observed 413 new follower IDs. On 343 waves, entry and exit both had four followers and the IDs changed. Followers accounted for 52.5% of effective damage in this interval. They exceeded half in 500 of 1348 fights.
@@ -143,6 +186,35 @@ The retrospective W700–900 forecasts used the four previous gates for each est
 | W1400 | 1902.29 | — | — | sensitivity |
 
 The [calculation](gate_timing.csv) integrates the measured overtime multiplier, takes the median adjusted work of four earlier gates and inverts the curve. The held column instead fixes attack at the last observation. Both assume stationary contact and comparable enemies. They ignore changes in host traits, targeting, the age and type of recruits, and deaths. Values beyond W1000 are sensitivity calculations. They give no survival guarantee.
+
+## Endurance timing after W700
+
+The four won gatekeepers at W550, W600, W650 and W700 in expedition-27477013-962ba7918ed4/1 set the [forecast](../../../config/gate700.json) before W750. All later estimates use that same window. Four renewed followers are assumed. A loss, an incomplete battle and a gate never entered have no observed victory time.
+
+| Gate | W700 estimate (s) | Given entry (s) | Observed (s) | W700 error (s) | Followers | Oldest age | Paid hits | Control gap (updates) |
+|---|---|---|---|---|---|---|---|---|
+| 750 | 286.37 | 288.03 | 287.93 | 1.55 | 4 | 14 | 0 | 0 |
+| 800 | 301.41 | 303.59 | 300.64 | -0.77 | 4 | 14 | 0 | 0 |
+| 850 | 316.45 | 321.64 | 320.04 | 3.58 | 4 | 32 | 1 | 0 |
+| 900 | 331.49 | 333.68 | 333.45 | 1.96 | 4 | 16 | 0 | 0 |
+| 950 | 346.53 | 351.35 | 350.82 | 4.28 | 4 | 13 | 1 | 29 |
+| 1000 | 361.57 | 363.82 | 363.5 | 1.93 | 4 | 13 | 0 | 0 |
+| 1050 | 376.61 | 379.25 | 376.77 | 0.16 | 4 | 13 | 0 | 0 |
+| 1100 | 391.65 | 393.74 | 395.88 | 4.23 | 4 | 24 | 0 | 0 |
+| 1150 | 406.69 | 411.83 | 411.65 | 4.96 | 4 | 12 | 0 | 0 |
+| 1200 | 422.95 | 433.95 | 431.9 | 8.95 | 4 | 17 | 1 | 0 |
+| 1250 | 457.26 | 462.43 | 467.53 | 10.27 | 4 | 19 | 0 | 0 |
+| 1300 | 539.66 | 601.78 | 590.28 | 50.62 | 4 | 29 | 0 | 0 |
+| 1350 | 737.61 | 749.12 | 784.7 | 47.09 | 4 | 22 | 0 | 0 |
+| 1400 | 1213.11 | 1646.05 | 1528.31 | 315.2 | 4 | 17 | 0 | 0 |
+
+The median absolute error on 14 recorded wins was 4.26 battle seconds. Error is observed time minus estimated time.
+
+The overtime curve reaches its ceiling after 415.65 battle seconds. The first predicted crossing was W1200. The first subsequent victory past that time was W1200. The model first exceeds 1,000,000 updates at W1600. It does not account for hit stops, changing hosts, contact or the mix of recruits. See [all scheduled gates](endurance_timing.csv) for the age of recruits, follower damage, time with attack control missing, actual update counts and unobserved targets.
+
+The separate entry estimate uses the observed enemy maximum HP divided by the four followers' summed starting attack. It converts that ratio to seconds using the same four W550–700 battles and the integrated overtime curve. This calculation was chosen after W1200. Only later gates test it on new observations. Neither estimate uses the target battle's duration.
+
+Across 4 later wins with four followers, median absolute error was 48.85 s using the original W700 forecast and 23.54 s using the observed field. Only the original forecast can be made before the teams are known.
 
 ## Elapsed time
 

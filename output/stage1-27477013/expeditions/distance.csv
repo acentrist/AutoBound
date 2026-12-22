@@ -1,0 +1,3 @@
+attempt,policy,label,horizon,closed,last_victory,consecutive_wins,consecutive_undamaged,first_1000,shield_1000,combat_1000,clock_1000,mark_1000,mark_final,elapsed,last_hp,partial,final,outcome
+expedition-27477013-69f2f1cd19b5/3,hammer,947,1000,1000,1000,1000,1000,perfect,0,15524.570545599996,187870.54333337778,15604.0770044,15604.0770044,15604.0825468,7,,scheduled horizon,clear
+expedition-27477013-962ba7918ed4/1,endurance,6101,1700,1400,1400,1400,1400,perfect,0,13682.124488100004,180705.92833337712,13784.3231548,27054.0606754,27073.963946300002,7,1401,operator stop,unresolved

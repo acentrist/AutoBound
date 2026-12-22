@@ -157,7 +157,8 @@ def render(data, best):
              f"**{full} continuous W1000 {'clear' if full==1 else 'clears'}. "
              f"{clean} won each of the first 1,000 waves without losing base HP.**", "",
              f"The archives contain {n} starts and {data['waves']:,} completed battles on Steam build {data['build']}. "
-             f"{data['long_starts']} starts targeted W1000 or later. {data['unresolved']} attempts ended unresolved. "
+             f"{data['long_starts']} starts targeted W1000 or later. "
+             f"{data['unresolved']} {'attempt' if data['unresolved']==1 else 'attempts'} ended unresolved. "
              "Short reference checks, exploratory changes and repeated draw labels are included. These counts "
              "describe the archive and do not estimate a new player's odds.", "",
              "Each attempt starts at W1 with an empty Stage 1 roster, map seed 44, full synthetic research, "
