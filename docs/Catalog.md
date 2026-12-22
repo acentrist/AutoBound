@@ -42,6 +42,8 @@ The [W1 receipt analysis](Opening.md#evidence-and-refresh) has its own earlier r
 
 The commands for the complete query library, SQLite export, reporting and full replay use an accepted `mechanics-*` folder and its matching build catalog. Ordinary test discovery and the visible launcher run without that pair.
 
+The [standard checks](../tests/checks/test_capture_suite.py) match the 231 Lua measurement registrations to the parser, including duplicate and missing names. They also build the SQLite schema in memory, resolve all views and run the example queries in read-only mode. These checks use empty tables. They cannot verify measured values or the number of rows collected.
+
 The [optional integration suite](../tests/full_capture) contains 11 checks of the raw measurements, normalized evidence and source fingerprints, plus 39 checks of the SQLite index, queries and reports. Use these after collecting a new full export. The checks require the matching collection scripts and a passing capture audit. An older or incomplete export cannot certify the updated collector.
 
 ```powershell
