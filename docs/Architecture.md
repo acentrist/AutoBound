@@ -80,3 +80,9 @@ pwsh -NoProfile -File .\scripts\Test-Assembly.ps1
 The last command assembles the four fixed panels plus Endurance, practice, the roster probe and [Watch](Watch.md) in a fresh directory. It checks signatures, syntax and the pinned bytes where available. It never stages the loader or starts Steam. The default suite uses the bundled evidence. Add `--with-mechanics` for the [full catalog and database checks](Catalog.md#working-with-a-full-mechanics-capture). See the [five-study replay](Catalog.md#reproduce-the-included-strategy-evidence) for the older strategy reports.
 
 Run [a private expedition](Expedition.md#make-another-private-capture) or [a practice check](Practice.md#run-locally) only with Slotbound closed. Give each session a new destination. Keep diagnostic files and the temporary loader outside the published evidence.
+
+## Building the player ZIP
+
+Run `python -B -X utf8 -m autobound package-watch --output AutoBound-Watch.zip` with a new filename in an existing directory. The [packager](../autobound/checks/package_watch.py) includes only the Windows launcher, [player guide](Player.md), Watch dependencies, reviewed policy files and their data. The player command list is limited to Watch. Test suites, experiments, raw captures, personal sessions and binaries stay outside this ZIP.
+
+The [archive test](../tests/checks/test_player_package.py) extracts the ZIP in a temporary directory. It checks the included digests, reassembles the visible driver with the guide enabled and disabled, and compares both to the checkout. Run `pwsh -NoProfile -File .\scripts\Watch.ps1 -AssembleOnly -Waves 151` inside the extracted AutoBound folder to check the installed build and compile the program without a launch.
