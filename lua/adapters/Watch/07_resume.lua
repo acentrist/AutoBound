@@ -41,6 +41,7 @@ function W.startContinuation()
    W.field()
    selected=nil
    W.started=true;W.waitSince=W.time()
-   W.status(("Resumed Stage 1 Endless | %d units"):format(#b.rosterUnits),true)
+   local count=#b.rosterUnits
+   W.status(("Resumed Stage 1 Endless | %d unit%s"):format(count,count==1 and ""or "s"),true)
 end
 end

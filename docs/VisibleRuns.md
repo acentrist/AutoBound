@@ -4,6 +4,8 @@ These development sessions used several revisions. [Project status](Plan.md) dis
 
 ## Visible play checks
 
+On Steam build 27477013, `AutoBound.cmd -Waves 1 -SkipStand` skipped the opening Stone purchase and cleared W1 at 7 HP. After a restart, `Resume.cmd -Waves 2` loaded the game's W2 save with one unit. AutoBound equipped Echo Mirror, transferred Volley and completed a promotion to Veteran. W2 ended at 7 HP. Both launches stopped at the requested wave and removed the temporary loader after normal exit.
+
 The W151 milestone covers two Gatekeepers, the W150 host decision and the next battle. The earlier individual-transfer build reached it in 8,548.402 s, including 18.603 s at launch, 7,718.1 s preparing and 811.698 s fighting. Phantom first appeared at W14, Seraph joined at W23 and the first three followers entered at W59. W151 retained both hosts with four followers and three archers carrying both marks. The game ran at the player's 3× setting.
 
 A control failure is separate from a combat loss. Each row below describes one or more development sessions. Do not combine their wins into a continuous result.
