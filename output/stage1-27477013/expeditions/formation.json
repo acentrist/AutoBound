@@ -1,266 +1,264 @@
 {
-  "wave": 1000,
+  "wave": 1400,
   "fighters": [
     {
-      "id": 47,
-      "name": "High Elf",
-      "owner": "A03",
-      "first": 15,
+      "id": 32,
+      "name": "Seraph",
+      "owner": "A09",
+      "first": 10,
       "slots": 1,
-      "x": 357,
-      "y": 176,
-      "level": 56,
-      "entry_max_hp": 275,
-      "attack": 36.92,
-      "period": 0.37823628420674393,
+      "x": 362,
+      "y": 209,
+      "level": 83627,
+      "entry_max_hp": 134076,
+      "attack": 35219.09999999877,
+      "period": 0.017391304347826087,
       "imprints": [
-        "Earthquake 1",
-        "Blind 5"
+        "Transfer 4",
+        "Majesty 5",
+        "Relentless 5",
+        "Execute 5",
+        "Overlord 5"
       ],
       "traits": [
-        "Golden Egg",
+        "Reflexes",
         "Undying",
-        "Base Guardian"
+        "Opportunity Strikes"
       ],
       "awakenings": [
+        "Hymn of the Living",
+        "Range Pressure",
         "Focus Fire"
       ]
     },
     {
-      "id": 71,
+      "id": 41,
       "name": "Phantom",
       "owner": "W09",
-      "first": 19,
+      "first": 11,
       "slots": 1,
       "x": 380,
       "y": 209,
-      "level": 1317,
-      "entry_max_hp": 5895,
-      "attack": 1067.9039999999984,
-      "period": 0.18069785511646008,
+      "level": 2345,
+      "entry_max_hp": 8001,
+      "attack": 926.2799999999999,
+      "period": 0.1347683466888761,
       "imprints": [
-        "Majesty 5",
-        "Poison 3",
-        "Volley 5",
+        "Transfer 5",
+        "Majesty 1",
+        "Earthquake 1",
         "Lifesteal 5",
-        "Earthquake 1"
+        "Volley 5"
       ],
       "traits": [
-        "Combat Experience",
-        "Opening Strike",
-        "Combat Shift"
+        "Reflexes",
+        "Opportunity Strikes",
+        "Blood Feud"
       ],
       "awakenings": [
-        "Finisher",
         "Twin Flash",
-        "Front Guard"
+        "Breakout",
+        "Gathered Afterimages"
       ]
     },
     {
-      "id": 169,
+      "id": 159,
       "name": "High Elf",
       "owner": "A03",
-      "first": 29,
+      "first": 20,
       "slots": 1,
       "x": 357,
-      "y": 209,
-      "level": 20,
-      "entry_max_hp": 220,
-      "attack": 30.939999999999994,
-      "period": 0.4179597295800551,
+      "y": 176,
+      "level": 17,
+      "entry_max_hp": 170,
+      "attack": 30.159999999999993,
+      "period": 0.4237647258242225,
       "imprints": [
         "Blind 5",
         "Earthquake 1"
       ],
       "traits": [
-        "Growth Acceleration",
-        "Battle Fervor",
-        "Undying"
+        "Bounty",
+        "Predatory Instinct",
+        "Skill Acceleration"
       ],
       "awakenings": []
     },
     {
-      "id": 170,
+      "id": 160,
       "name": "High Elf",
       "owner": "A03",
-      "first": 29,
+      "first": 20,
+      "slots": 1,
+      "x": 357,
+      "y": 209,
+      "level": 16,
+      "entry_max_hp": 167,
+      "attack": 29.899999999999995,
+      "period": 0.42573572454898634,
+      "imprints": [
+        "Blind 5",
+        "Earthquake 1"
+      ],
+      "traits": [
+        "Bounty",
+        "Kill Haste",
+        "Opportunity Strikes"
+      ],
+      "awakenings": []
+    },
+    {
+      "id": 162,
+      "name": "High Elf",
+      "owner": "A03",
+      "first": 20,
       "slots": 1,
       "x": 357,
       "y": 242,
       "level": 19,
-      "entry_max_hp": 218,
-      "attack": 30.679999999999993,
-      "period": 0.41987697604601865,
+      "entry_max_hp": 190,
+      "attack": 21.475999999999996,
+      "period": 0.29991212574715614,
       "imprints": [
         "Blind 5",
         "Earthquake 1"
       ],
       "traits": [
-        "Bloodbath",
-        "Bounty",
-        "Undying"
-      ],
-      "awakenings": []
-    },
-    {
-      "id": 188,
-      "name": "High Elf",
-      "owner": "A03",
-      "first": 30,
-      "slots": 1,
-      "x": 317,
-      "y": 176,
-      "level": 23,
-      "entry_max_hp": 227,
-      "attack": 22.203999999999997,
-      "period": 0.2945083036616218,
-      "imprints": [
-        "Blind 5",
-        "Earthquake 1"
-      ],
-      "traits": [
-        "Undying",
+        "Survival Instinct",
         "Bounty",
         "Rapid Strikes"
       ],
       "awakenings": []
     },
     {
-      "id": 201,
-      "name": "Seraph",
-      "owner": "A09",
-      "first": 30,
-      "slots": 1,
-      "x": 362,
-      "y": 209,
-      "level": 53911,
-      "entry_max_hp": 108205,
-      "attack": 22738.380000000143,
-      "period": 0.020394017516931415,
-      "imprints": [
-        "Execute 5",
-        "Overlord 5",
-        "Relentless 5",
-        "Transfer 4",
-        "Majesty 5"
-      ],
-      "traits": [
-        "Bloodbath",
-        "Predatory Instinct",
-        "Blood Feud"
-      ],
-      "awakenings": [
-        "Focus Fire",
-        "Long Shot",
-        "Return Ward"
-      ]
-    },
-    {
-      "id": 242,
+      "id": 163,
       "name": "High Elf",
       "owner": "A03",
-      "first": 33,
+      "first": 20,
       "slots": 1,
       "x": 317,
-      "y": 209,
-      "level": 23,
-      "entry_max_hp": 228,
-      "attack": 31.719999999999988,
-      "period": 0.41231162512627056,
+      "y": 176,
+      "level": 27,
+      "entry_max_hp": 190,
+      "attack": 22.931999999999995,
+      "period": 0.2892957673136286,
       "imprints": [
         "Blind 5",
         "Earthquake 1"
       ],
       "traits": [
-        "Undying",
-        "Blood Feud",
-        "Chain Casting"
+        "Combat Experience",
+        "Kill Recovery",
+        "Rapid Strikes"
       ],
       "awakenings": []
     },
     {
-      "id": 2096,
+      "id": 166,
       "name": "High Elf",
       "owner": "A03",
-      "first": 134,
+      "first": 21,
+      "slots": 1,
+      "x": 317,
+      "y": 209,
+      "level": 20,
+      "entry_max_hp": 175,
+      "attack": 39.35568,
+      "period": 0.417959729580055,
+      "imprints": [
+        "Blind 5",
+        "Earthquake 1"
+      ],
+      "traits": [
+        "Battle Instinct",
+        "Undying",
+        "Combat Shift"
+      ],
+      "awakenings": []
+    },
+    {
+      "id": 3079,
+      "name": "High Elf",
+      "owner": "A03",
+      "first": 171,
       "slots": 1,
       "x": 317,
       "y": 242,
-      "level": 18,
-      "entry_max_hp": 215,
-      "attack": 57.79799999999999,
-      "period": 0.4017256123679264,
+      "level": 20,
+      "entry_max_hp": 176,
+      "attack": 21.657999999999994,
+      "period": 0.29854266398575363,
       "imprints": [
         "Blind 5",
         "Earthquake 1"
       ],
       "traits": [
-        "Reflexes",
-        "Opening Strike",
-        "Kill Haste"
+        "Kill Recovery",
+        "Bounty",
+        "Rapid Strikes"
       ],
       "awakenings": []
     },
     {
-      "id": 18803,
+      "id": 30796,
       "name": "Orc Veteran",
       "owner": null,
-      "first": 988,
+      "first": 1384,
       "slots": 0,
       "x": 390,
       "y": 210,
       "level": null,
-      "entry_max_hp": 990648648421,
-      "attack": 3398451622,
+      "entry_max_hp": 951159011779334,
+      "attack": 4452656606866,
       "period": 0.8799999999999999,
       "imprints": [],
       "traits": [],
       "awakenings": []
     },
     {
-      "id": 18823,
+      "id": 30903,
       "name": "Orc Veteran",
       "owner": null,
-      "first": 989,
+      "first": 1388,
       "slots": 0,
       "x": 390,
       "y": 176,
       "level": null,
-      "entry_max_hp": 1008480324092,
-      "attack": 3459623751,
+      "entry_max_hp": 1021513802232641,
+      "attack": 4782008185998,
       "period": 0.8799999999999999,
       "imprints": [],
       "traits": [],
       "awakenings": []
     },
     {
-      "id": 18941,
+      "id": 31101,
       "name": "Orc Veteran",
       "owner": null,
-      "first": 994,
+      "first": 1397,
       "slots": 0,
       "x": 390,
       "y": 242,
       "level": null,
-      "entry_max_hp": 1164980019206,
-      "attack": 3782402656,
+      "entry_max_hp": 1668170199852419,
+      "attack": 5013283846287,
       "period": 0.8799999999999999,
       "imprints": [],
       "traits": [],
       "awakenings": []
     },
     {
-      "id": 19006,
-      "name": "Orc Veteran",
+      "id": 31184,
+      "name": "Orc Berserker",
       "owner": null,
-      "first": 997,
+      "first": 1400,
       "slots": 0,
       "x": 390,
       "y": 195,
       "level": null,
-      "entry_max_hp": 1229028094985,
-      "attack": 3990350958,
-      "period": 0.8799999999999999,
+      "entry_max_hp": 639957302126295,
+      "attack": 5288903323354,
+      "period": 0.75,
       "imprints": [],
       "traits": [],
       "awakenings": []
@@ -268,52 +266,52 @@
   ],
   "equipment": [
     {
+      "id": "01",
+      "name": "Sturdy Fist",
+      "level": 3,
+      "seen": 3
+    },
+    {
       "id": "51",
       "name": "Decoy Dummy",
       "level": 2,
-      "seen": 2
+      "seen": 5
     },
     {
       "id": "03",
       "name": "First Aid",
       "level": 3,
-      "seen": 6
+      "seen": 7
+    },
+    {
+      "id": "06",
+      "name": "Frontline Armor",
+      "level": 3,
+      "seen": 11
     },
     {
       "id": "02",
       "name": "Sturdy Shield",
       "level": 3,
-      "seen": 8
+      "seen": 13
     },
     {
       "id": "07",
       "name": "Dust Cloak",
       "level": 3,
-      "seen": 11
+      "seen": 15
     },
     {
       "id": "32",
       "name": "Archer Manual",
       "level": 3,
-      "seen": 15
+      "seen": 21
     },
     {
-      "id": "25",
-      "name": "Guardian Blades",
+      "id": "48",
+      "name": "Burning Heart",
       "level": 1,
-      "seen": 17
-    },
-    {
-      "id": "11",
-      "name": "Healing Spring",
-      "level": 2,
-      "seen": 19
-    },
-    {
-      "id": "38",
-      "name": "Rapid Fire Manual",
-      "level": 2,
-      "seen": 38
+      "seen": 191
     }
   ],
   "cores": [
@@ -323,39 +321,39 @@
       "seen": 2
     },
     {
-      "id": "27",
-      "name": "Witch's Torch",
-      "seen": 5
-    },
-    {
-      "id": "04",
-      "name": "Ban Stamp",
-      "seen": 8
-    },
-    {
       "id": "26",
       "name": "Hammer of Fate",
-      "seen": 17
+      "seen": 8
     },
     {
       "id": "07",
       "name": "X2",
-      "seen": 21
-    },
-    {
-      "id": "45",
-      "name": "Spore Shroom",
-      "seen": 28
+      "seen": 12
     },
     {
       "id": "12",
       "name": "Old Crown",
+      "seen": 23
+    },
+    {
+      "id": "04",
+      "name": "Ban Stamp",
+      "seen": 31
+    },
+    {
+      "id": "19",
+      "name": "Black Note",
       "seen": 40
+    },
+    {
+      "id": "27",
+      "name": "Witch's Torch",
+      "seen": 50
     },
     {
       "id": "22",
       "name": "Wildcard",
-      "seen": 53
+      "seen": 56
     }
   ]
 }

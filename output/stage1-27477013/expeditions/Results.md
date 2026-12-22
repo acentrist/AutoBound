@@ -1,58 +1,58 @@
 # Stage 1 Endless expedition results
 
-**1 continuous W1000 clear. 1 won each of the first 1,000 waves without losing base HP.**
+**2 continuous W1000 clears. 2 won each of the first 1,000 waves without losing base HP.**
 
-The archives contain 69 starts and 6,098 completed battles on Steam build 27477013. 24 starts targeted W1000 or later. 0 attempts ended unresolved. Short reference checks, exploratory changes and repeated draw labels are included. These counts describe the archive and do not estimate a new player's odds.
+The archives contain 70 starts and 7,498 completed battles on Steam build 27477013. 25 starts targeted W1000 or later. 1 attempts ended unresolved. Short reference checks, exploratory changes and repeated draw labels are included. These counts describe the archive and do not estimate a new player's odds.
 
 Each attempt starts at W1 with an empty Stage 1 roster, map seed 44, full synthetic research, 550 Gold, 2 Essence, 7 base HP, Merc Contract and two free core redraws. A private fixed-step driver calls the installed game’s handlers. Saves, achievements and score reporting stay outside the experiment. The simulator does not establish a Steam score.
 
 ## Longest verified path
 
-Archive **expedition-27477013-69f2f1cd19b5/3** used **hammer** with draw label **947**. W1–W1000 recorded 1,000 victories, 0 base HP lost before healing, 0 shield activations and 56 ally deaths. Final base HP was 7. The first base loss was never observed.
+Archive **expedition-27477013-962ba7918ed4/1** used **endurance** with draw label **6101**. W1–W1400 recorded 1,400 victories, 0 base HP lost before healing, 0 shield activations and 147 ally deaths. Final base HP was 7. The first base loss was never observed.
 
-Hammer of Fate was used on 983 spins. The intended nine cells matched the revealed board on 958 spins. 779 reveals were jackpot boards, including 741 for the selected target. 740 target jackpots paid at least two Prisms of that symbol on the first reveal. Across all Hammer activations, the game marked 1557 guaranteed Prism receipts. X2 was active for 979 spins. The planner reads the full three in-memory reel strips and requests a stop on each reel. Some strip cells can change during rotation. The reveal and actual payout remain authoritative.
+Hammer of Fate was used on 1392 spins. The intended nine cells matched the revealed board on 1311 spins. 786 reveals were jackpot boards, including 653 for the selected target. 652 target jackpots paid at least two Prisms of that symbol on the first reveal. Across all Hammer activations, the game marked 1570 guaranteed Prism receipts. X2 was active for 1388 spins. The planner reads the full three in-memory reel strips and requests a stop on each reel. Some strip cells can change during rotation. The reveal and actual payout remain authoritative.
 
 | Event | First wave |
 |---|---|
-| Hammer acquired | 17 |
-| First Prism W | 19 |
-| Phantom deployed | 21 |
-| First Prism A | 30 |
-| Seraph deployed | 31 |
-| First Prism D | 114 |
-| Can compare retention and absorption | 114 |
-| First recruit | 114 |
-| Four followers before and after, with changed IDs | 118 |
-| Followers above half of effective damage | 280 |
+| Hammer acquired | 8 |
+| First Prism W | 11 |
+| Phantom deployed | 11 |
+| First Prism A | 10 |
+| Seraph deployed | 15 |
+| First Prism D | 53 |
+| Can compare retention and absorption | 53 |
+| First recruit | 53 |
+| Four followers before and after, with changed IDs | 112 |
+| Followers above half of effective damage | 270 |
 | First gatekeeper above half | 300 |
 | First battle lost | — |
 
-## W1000 at battle entry
+## W1400 at battle entry
 
 The first wave tracks the identity of each body at battle entry. A later promotion can give it the name shown here. For followers the recruitment wave can precede first deployment. Coordinates are the game’s starting positions.
 
 | Body | Unit | First wave | LV | Slots | Position | Imprints |
 |---|---|---|---|---|---|---|
-| 47 | High Elf | 15 | 56 | 1 | 357, 176 | Earthquake 1 · Blind 5 |
-| 71 | Phantom | 19 | 1317 | 1 | 380, 209 | Majesty 5 · Poison 3 · Volley 5 · Lifesteal 5 · Earthquake 1 |
-| 169 | High Elf | 29 | 20 | 1 | 357, 209 | Blind 5 · Earthquake 1 |
-| 170 | High Elf | 29 | 19 | 1 | 357, 242 | Blind 5 · Earthquake 1 |
-| 188 | High Elf | 30 | 23 | 1 | 317, 176 | Blind 5 · Earthquake 1 |
-| 201 | Seraph | 30 | 53911 | 1 | 362, 209 | Execute 5 · Overlord 5 · Relentless 5 · Transfer 4 · Majesty 5 |
-| 242 | High Elf | 33 | 23 | 1 | 317, 209 | Blind 5 · Earthquake 1 |
-| 2096 | High Elf | 134 | 18 | 1 | 317, 242 | Blind 5 · Earthquake 1 |
-| 18803 | Orc Veteran | 988 | — | 0 | 390, 210 | — |
-| 18823 | Orc Veteran | 989 | — | 0 | 390, 176 | — |
-| 18941 | Orc Veteran | 994 | — | 0 | 390, 242 | — |
-| 19006 | Orc Veteran | 997 | — | 0 | 390, 195 | — |
+| 32 | Seraph | 10 | 83627 | 1 | 362, 209 | Transfer 4 · Majesty 5 · Relentless 5 · Execute 5 · Overlord 5 |
+| 41 | Phantom | 11 | 2345 | 1 | 380, 209 | Transfer 5 · Majesty 1 · Earthquake 1 · Lifesteal 5 · Volley 5 |
+| 159 | High Elf | 20 | 17 | 1 | 357, 176 | Blind 5 · Earthquake 1 |
+| 160 | High Elf | 20 | 16 | 1 | 357, 209 | Blind 5 · Earthquake 1 |
+| 162 | High Elf | 20 | 19 | 1 | 357, 242 | Blind 5 · Earthquake 1 |
+| 163 | High Elf | 20 | 27 | 1 | 317, 176 | Blind 5 · Earthquake 1 |
+| 166 | High Elf | 21 | 20 | 1 | 317, 209 | Blind 5 · Earthquake 1 |
+| 3079 | High Elf | 171 | 20 | 1 | 317, 242 | Blind 5 · Earthquake 1 |
+| 30796 | Orc Veteran | 1384 | — | 0 | 390, 210 | — |
+| 30903 | Orc Veteran | 1388 | — | 0 | 390, 176 | — |
+| 31101 | Orc Veteran | 1397 | — | 0 | 390, 242 | — |
+| 31184 | Orc Berserker | 1400 | — | 0 | 390, 195 | — |
 
 **Cores at entry**
 
-Bloodline Seal (15, first seen W2) · Witch's Torch (27, first seen W5) · Ban Stamp (04, first seen W8) · Hammer of Fate (26, first seen W17) · X2 (07, first seen W21) · Spore Shroom (45, first seen W28) · Old Crown (12, first seen W40) · Wildcard (22, first seen W53)
+Bloodline Seal (15, first seen W2) · Hammer of Fate (26, first seen W8) · X2 (07, first seen W12) · Old Crown (12, first seen W23) · Ban Stamp (04, first seen W31) · Black Note (19, first seen W40) · Witch's Torch (27, first seen W50) · Wildcard (22, first seen W56)
 
 **Equipment at entry**
 
-Decoy Dummy LV2 (51, first seen W2) · First Aid LV3 (03, first seen W6) · Sturdy Shield LV3 (02, first seen W8) · Dust Cloak LV3 (07, first seen W11) · Archer Manual LV3 (32, first seen W15) · Guardian Blades LV1 (25, first seen W17) · Healing Spring LV2 (11, first seen W19) · Rapid Fire Manual LV2 (38, first seen W38)
+Sturdy Fist LV3 (01, first seen W3) · Decoy Dummy LV2 (51, first seen W5) · First Aid LV3 (03, first seen W7) · Frontline Armor LV3 (06, first seen W11) · Sturdy Shield LV3 (02, first seen W13) · Dust Cloak LV3 (07, first seen W15) · Archer Manual LV3 (32, first seen W21) · Burning Heart LV1 (48, first seen W191)
 
 The [formation data](formation.json) also list traits, awakenings, attack, period and maximum HP.
 
@@ -62,56 +62,70 @@ Each row covers consecutive waves with the same goal. Counts include all slot, s
 
 | Waves | Goal | Target | Gold | Bodies | Prism W | Legendary W | Prism A | Advanced A | Prism D | Rare D |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1–29 | foundation | W | 15050 | 186 | 7 | 1 | 0 | 3 | 0 | 0 |
-| 30–35 | archers | A | 3500 | 90 | 0 | 0 | 4 | 11 | 0 | 0 |
-| 36–113 | earthquake | W | 51050 | 1425 | 133 | 4 | 2 | 7 | 0 | 1 |
-| 114–117 | recruits | D | 2300 | 67 | 0 | 0 | 0 | 0 | 4 | 4 |
-| 118–121 | aura | W | 2350 | 76 | 5 | 1 | 0 | 0 | 0 | 1 |
-| 122–126 | blind | A | 2900 | 96 | 0 | 0 | 8 | 12 | 0 | 0 |
-| 127–133 | power | D | 4050 | 118 | 3 | 0 | 0 | 2 | 2 | 2 |
-| 134–1000 | support | A | 888150 | 16731 | 43 | 5 | 1393 | 2020 | 0 | 5 |
+| 1–5 | foundation | W | 2050 | 12 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 6–6 | foundation | H | 450 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 7–7 | foundation | S | 650 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8–8 | foundation | A | 700 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9–19 | foundation | W | 6400 | 134 | 1 | 0 | 1 | 1 | 0 | 0 |
+| 20–24 | archers | A | 2850 | 93 | 0 | 0 | 2 | 18 | 0 | 0 |
+| 25–53 | first_recruit | D | 17050 | 387 | 2 | 0 | 6 | 10 | 1 | 13 |
+| 54–89 | earthquake | W | 24800 | 736 | 51 | 0 | 2 | 5 | 0 | 2 |
+| 90–111 | recruits | D | 14200 | 403 | 4 | 1 | 0 | 2 | 2 | 21 |
+| 112–161 | earthquake | W | 33950 | 1068 | 69 | 4 | 2 | 4 | 0 | 0 |
+| 162–169 | power | D | 8950 | 155 | 0 | 0 | 0 | 0 | 2 | 6 |
+| 170–1400 | support | A | 1566450 | 27798 | 154 | 9 | 1445 | 3317 | 6 | 11 |
 
 See [all intervals](orders.csv) and [the donors that advanced key imprints](donor_path.csv). An imprint level counts only when it increased on the recipient. A later replacement can remove it. A Prism W supplies Majesty. Legendary W supplies Earthquake.
 
-The longest Earthquake order ran for 78 waves, supplying 4 Legendary W and 133 Prism W. Golden Lever appeared in an offer at W60. No paid or free ordinary spin in this interval had an active golden modifier. Its effect on the run is unknown.
+The longest Earthquake order ran for 50 waves, supplying 4 Legendary W and 69 Prism W. Golden Lever appeared in an offer at W120. No paid or free ordinary spin in this interval had an active golden modifier. Its effect on the run is unknown.
 
 ## The transition
 
-From W114 through W1000, Seraph and Phantom received credit for 2,485 and 52 kills respectively. The driver observed 300 new follower IDs. On 244 waves, entry and exit both had four followers and the IDs changed. Followers accounted for 52.9% of effective damage in this interval. They exceeded half in 270 of 887 fights.
+From W53 through W1400, Seraph and Phantom received credit for 3,570 and 125 kills respectively. The driver observed 413 new follower IDs. On 343 waves, entry and exit both had four followers and the IDs changed. Followers accounted for 52.5% of effective damage in this interval. They exceeded half in 500 of 1348 fights.
 
 The damage hook caps each recorded hit at the target’s remaining HP. The denominator includes every recorded source, including unknown ones. It can miss HP removal outside that hook. A high gatekeeper share can coexist with a lower share in ordinary fights. Damage credit, kills and recruitment are counted separately.
 
-Since first recruitment, the deployed Phantom recorded 32 deaths, Seraph 0, other paid fighters 0 and followers 0. Phantom finished alive on 32 occasions when it had died during the fight. This measures exposure. The logs cannot say who would have been hit in its absence.
+Since first recruitment, the deployed Phantom recorded 130 deaths, Seraph 0, other paid fighters 14 and followers 0. Phantom finished alive on 118 occasions when it had died during the fight. This measures exposure. The logs cannot say who would have been hit in its absence.
+
+The wave event count minus attributed actor deaths was 2. Temporary units and unassigned events are outside the identity breakdown.
 
 ![Recorded follower damage and gatekeeper times](gatekeepers.svg)
 
 | Gate | HP | Phantom LV | Seraph LV | Elves | Followers | Share | Logged / HP | Followers / HP | Paid hits | Battle seconds | Wall seconds |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 100 | 7 | 699 | 3189 | 5 | 0 | 0.0% | 68.9% | 0.0% | 5 | 27.66 | 1.11 |
-| 150 | 7 | 767 | 5634 | 6 | 4 | 19.6% | 27.3% | 5.4% | 1 | 37.95 | 2.17 |
-| 200 | 7 | 782 | 8247 | 6 | 4 | 25.8% | 58.0% | 15.0% | 0 | 103.68 | 6.8 |
-| 250 | 7 | 823 | 11103 | 6 | 4 | 40.8% | 91.0% | 37.1% | 0 | 131.83 | 8.75 |
-| 300 | 7 | 830 | 13964 | 6 | 4 | 61.0% | 98.0% | 59.8% | 0 | 155.61 | 10.72 |
-| 350 | 7 | 860 | 16608 | 6 | 4 | 75.7% | 99.6% | 75.5% | 0 | 174.4 | 11.35 |
-| 400 | 7 | 866 | 19370 | 6 | 4 | 86.3% | 99.9% | 86.2% | 0 | 190.84 | 13.21 |
-| 450 | 7 | 898 | 22339 | 6 | 4 | 93.2% | 99.987% | 93.2% | 1 | 210.58 | 12.86 |
-| 500 | 7 | 938 | 25189 | 6 | 4 | 97.7% | 99.998% | 97.7% | 0 | 220.43 | 13.83 |
-| 550 | 7 | 966 | 27922 | 6 | 4 | 98.5% | >99.999% | 98.5% | 0 | 240.59 | 14.35 |
-| 600 | 7 | 982 | 30742 | 6 | 4 | 99.5% | >99.999% | 99.5% | 1 | 250.26 | 17.27 |
-| 650 | 7 | 999 | 33595 | 6 | 4 | 99.7% | >99.999% | 99.7% | 0 | 267.39 | 18.27 |
-| 700 | 7 | 1035 | 36455 | 6 | 4 | 99.9% | >99.999% | 99.9% | 0 | 283.69 | 19.5 |
-| 750 | 7 | 1124 | 39112 | 6 | 4 | 99.951% | >99.999% | 99.951% | 0 | 296.64 | 20.42 |
-| 800 | 7 | 1167 | 42017 | 6 | 4 | 99.982% | >99.999% | 99.982% | 1 | 310.52 | 21.6 |
-| 850 | 7 | 1190 | 44932 | 6 | 4 | 99.990% | >99.999% | 99.990% | 1 | 330.81 | 25.03 |
-| 900 | 7 | 1225 | 47913 | 6 | 4 | 99.996% | >99.999% | 99.996% | 0 | 342.27 | 21.11 |
-| 950 | 7 | 1274 | 50832 | 6 | 4 | 99.998% | >99.999% | 99.998% | 0 | 359.65 | 22.46 |
-| 1000 | 7 | 1317 | 53911 | 6 | 4 | 99.999% | >99.999% | 99.999% | 0 | 376.74 | 21.62 |
+| 100 | 7 | 840 | 3107 | 5 | 2 | 4.0% | 54.7% | 2.2% | 3 | 21.04 | 1.06 |
+| 150 | 7 | 925 | 5787 | 5 | 4 | 13.6% | 19.4% | 2.6% | 0 | 28.78 | 1.64 |
+| 200 | 7 | 1012 | 8585 | 6 | 4 | 27.7% | 99.9% | 27.7% | 0 | 99.12 | 5.97 |
+| 250 | 7 | 1028 | 11834 | 6 | 4 | 41.7% | 99.990% | 41.7% | 0 | 125.46 | 7.45 |
+| 300 | 7 | 1043 | 14989 | 6 | 4 | 69.5% | 99.998% | 69.5% | 0 | 145.52 | 8.67 |
+| 350 | 7 | 1087 | 17933 | 6 | 4 | 76.1% | >99.999% | 76.1% | 0 | 165.24 | 10.22 |
+| 400 | 7 | 1166 | 21165 | 6 | 4 | 91.1% | >99.999% | 91.1% | 1 | 181.56 | 10.88 |
+| 450 | 7 | 1272 | 24197 | 6 | 4 | 93.7% | >99.999% | 93.7% | 0 | 200.88 | 12.19 |
+| 500 | 7 | 1304 | 27147 | 6 | 4 | 97.6% | >99.999% | 97.6% | 0 | 212.01 | 11.73 |
+| 550 | 7 | 1381 | 30173 | 6 | 4 | 98.8% | >99.999% | 98.8% | 0 | 226.96 | 14.49 |
+| 600 | 7 | 1440 | 33393 | 6 | 4 | 99.5% | >99.999% | 99.5% | 0 | 240.35 | 15.62 |
+| 650 | 7 | 1484 | 36580 | 6 | 4 | 99.8% | >99.999% | 99.8% | 1 | 255.52 | 13.95 |
+| 700 | 7 | 1507 | 39699 | 6 | 4 | 99.9% | >99.999% | 99.9% | 0 | 274.2 | 16.31 |
+| 750 | 7 | 1525 | 42647 | 6 | 4 | 99.9% | >99.999% | 99.9% | 0 | 287.93 | 19.71 |
+| 800 | 7 | 1584 | 45804 | 6 | 4 | 99.985% | >99.999% | 99.985% | 0 | 300.64 | 16.15 |
+| 850 | 7 | 1629 | 48845 | 6 | 4 | 99.992% | >99.999% | 99.992% | 1 | 320.04 | 17.54 |
+| 900 | 7 | 1688 | 52058 | 6 | 4 | 99.995% | 100.0% | 99.995% | 0 | 333.45 | 18.08 |
+| 950 | 7 | 1727 | 55308 | 6 | 4 | 99.998% | 100.0% | 99.998% | 1 | 350.82 | 18.86 |
+| 1000 | 7 | 1743 | 58365 | 6 | 4 | 99.999% | 100.0% | 99.999% | 0 | 363.5 | 20.15 |
+| 1050 | 7 | 1773 | 61651 | 6 | 4 | >99.999% | 100.0% | >99.999% | 0 | 376.77 | 27.08 |
+| 1100 | 7 | 1827 | 64851 | 6 | 4 | >99.999% | 100.0% | >99.999% | 0 | 395.88 | 22.88 |
+| 1150 | 7 | 1925 | 68065 | 6 | 4 | >99.999% | 100.0% | >99.999% | 0 | 411.65 | 22.98 |
+| 1200 | 7 | 1992 | 71177 | 6 | 4 | >99.999% | 100.0% | >99.999% | 1 | 431.9 | 24.02 |
+| 1250 | 7 | 2058 | 74226 | 6 | 4 | >99.999% | 100.0% | >99.999% | 0 | 467.53 | 26.01 |
+| 1300 | 7 | 2207 | 77342 | 6 | 4 | >99.999% | 100.0% | >99.999% | 0 | 590.28 | 32.31 |
+| 1350 | 7 | 2273 | 80408 | 6 | 4 | >99.999% | 100.0% | >99.999% | 0 | 784.7 | 44.11 |
+| 1400 | 7 | 2345 | 83627 | 6 | 4 | >99.999% | >99.999% | >99.999% | 0 | 1528.31 | 105.39 |
 
 Share divides recorded follower damage by all recorded damage. The next two columns divide recorded totals and follower damage by the lone boss’s maximum HP at first sight. These denominators can differ. Leave the difference unattributed. Paid hits count hurt callbacks on paid fighters, including zero damage. They do not measure base damage.
 
-Both follower ratios first exceeded 50% at W300. They did so in 15 of 19 observed single-boss fights.
+Both follower ratios first exceeded 50% at W300. They did so in 23 of 27 observed single-boss fights.
 
-The 4 followers entering W1000 joined on waves 987, 988, 993, 996. The [gatekeeper records](gates.csv) include their IDs, recruitment ages, attack at entry, the first disable and subsequent gaps. Control gap counts begin only after a first Blind, stun or time stop. They exclude the opening.
+The 4 followers entering W1400 joined on waves 1383, 1387, 1396, 1399. The [gatekeeper records](gates.csv) include their IDs, recruitment ages, attack at entry, the first disable and subsequent gaps. Control gap counts begin only after a first Blind, stun or time stop. They exclude the opening.
 
 ## How long can followers keep pace?
 
@@ -132,34 +146,42 @@ The [calculation](gate_timing.csv) integrates the measured overtime multiplier, 
 
 ## Elapsed time
 
-Total time inside this attempt was **4h 20m 04s**. The game reported 52h 11m 11s of combat. The ratio including preparation and output was 12.0×. Launch, shutdown and Python verification are excluded. A battle update is 1/60 s of input time. The game's encounter duration can advance at a different rate.
+Total time inside this attempt was **7h 31m 14s**. The game reported 97h 34m 38s of combat. The ratio including preparation and output was 13.0×. Launch, shutdown and Python verification are excluded. A battle update is 1/60 s of input time. The game's encounter duration can advance at a different rate.
 
-4,232 accepted spins took 60.85 s. Other preparation took 11.11 s, combat 15524.57 s for 11,865,508 updates, settlement 2.07 s and wave output 5.25 s. Lua memory is sampled at the end of each wave.
+6,920 accepted spins took 99.92 s. Other preparation took 34.49 s, combat 26908.54 s for 22,186,054 updates, settlement 2.78 s and wave output 8.13 s. Lua memory is sampled at the end of each wave.
 
-Combat accounted for **99.49%** of this attempt. The battle loop processed 764 updates per wall second. Even with all noncombat costs removed, these updates would yield 12.10×. At the same step and unchanged noncombat costs, reaching 100× end to end would need about 6,595 battle updates per wall second.
+Combat accounted for **99.39%** of this attempt. The battle loop processed 824 updates per wall second. Even with all noncombat costs removed, these updates would yield 13.05×. At the same step and unchanged noncombat costs, reaching 100× end to end would need about 6,628 battle updates per wall second.
 
 | Waves | Wins | Base loss | Recruits | Follower share | Majority fights | Combat speed | Peak Lua MiB |
 |---|---|---|---|---|---|---|---|
-| 1–50 | 50 | 0 | 0 | 0.0% | 0 | 29.7× | 87.2 |
-| 51–100 | 50 | 0 | 0 | 0.0% | 0 | 23.1× | 95.5 |
-| 101–150 | 50 | 0 | 55 | 13.3% | 0 | 16.7× | 110.3 |
-| 151–200 | 50 | 0 | 11 | 21.9% | 0 | 14.9× | 155.6 |
-| 201–250 | 50 | 0 | 19 | 29.1% | 0 | 12.4× | 229.5 |
-| 251–300 | 50 | 0 | 16 | 33.6% | 4 | 12.1× | 297.7 |
-| 301–350 | 50 | 0 | 13 | 40.9% | 13 | 11.8× | 380.1 |
-| 351–400 | 50 | 0 | 12 | 44.1% | 17 | 11.7× | 480.1 |
-| 401–450 | 50 | 0 | 14 | 50.4% | 24 | 12.7× | 570.9 |
-| 451–500 | 50 | 0 | 11 | 46.1% | 18 | 13.1× | 667.0 |
-| 501–550 | 50 | 0 | 9 | 48.2% | 21 | 13.1× | 850.5 |
-| 551–600 | 50 | 0 | 19 | 48.2% | 19 | 12.0× | 982.5 |
-| 601–650 | 50 | 0 | 14 | 41.8% | 18 | 11.4× | 1123.2 |
-| 651–700 | 50 | 0 | 14 | 56.0% | 20 | 11.6× | 1257.4 |
-| 701–750 | 50 | 0 | 14 | 45.1% | 16 | 11.6× | 1382.7 |
-| 751–800 | 50 | 0 | 12 | 43.8% | 20 | 11.3× | 1641.2 |
-| 801–850 | 50 | 0 | 20 | 49.1% | 22 | 11.4× | 1824.9 |
-| 851–900 | 50 | 0 | 13 | 45.8% | 17 | 12.3× | 2037.9 |
-| 901–950 | 50 | 0 | 16 | 45.4% | 17 | 12.3× | 2186.6 |
-| 951–1000 | 50 | 0 | 18 | 54.4% | 24 | 12.5× | 2442.9 |
+| 1–50 | 50 | 0 | 0 | 0.0% | 0 | 28.3× | 90.2 |
+| 51–100 | 50 | 0 | 17 | 3.1% | 0 | 18.6× | 102.7 |
+| 101–150 | 50 | 0 | 34 | 9.0% | 0 | 15.6× | 126.2 |
+| 151–200 | 50 | 0 | 24 | 22.9% | 0 | 15.0× | 182.0 |
+| 201–250 | 50 | 0 | 21 | 29.9% | 0 | 14.3× | 259.5 |
+| 251–300 | 50 | 0 | 12 | 38.8% | 7 | 13.8× | 434.1 |
+| 301–350 | 50 | 0 | 14 | 44.7% | 14 | 13.4× | 597.6 |
+| 351–400 | 50 | 0 | 14 | 50.2% | 25 | 13.5× | 862.6 |
+| 401–450 | 50 | 0 | 14 | 52.8% | 21 | 13.3× | 1024.3 |
+| 451–500 | 50 | 0 | 9 | 56.5% | 26 | 13.3× | 1371.8 |
+| 501–550 | 50 | 0 | 11 | 51.8% | 24 | 13.3× | 1618.2 |
+| 551–600 | 50 | 0 | 17 | 51.8% | 21 | 13.1× | 1925.8 |
+| 601–650 | 50 | 0 | 13 | 57.0% | 29 | 13.0× | 2278.1 |
+| 651–700 | 50 | 0 | 19 | 50.5% | 23 | 13.0× | 2355.6 |
+| 701–750 | 50 | 0 | 13 | 49.8% | 23 | 12.9× | 3022.9 |
+| 751–800 | 50 | 0 | 11 | 51.2% | 23 | 13.0× | 3439.9 |
+| 801–850 | 50 | 0 | 12 | 55.3% | 26 | 13.1× | 3704.4 |
+| 851–900 | 50 | 0 | 13 | 50.2% | 19 | 13.0× | 4375.2 |
+| 901–950 | 50 | 0 | 21 | 55.4% | 25 | 12.8× | 4879.5 |
+| 951–1000 | 50 | 0 | 16 | 53.9% | 26 | 13.1× | 5012.3 |
+| 1001–1050 | 50 | 0 | 12 | 50.7% | 19 | 12.9× | 5983.9 |
+| 1051–1100 | 50 | 0 | 11 | 55.2% | 23 | 12.8× | 6385.1 |
+| 1101–1150 | 50 | 0 | 18 | 52.0% | 24 | 13.0× | 6934.6 |
+| 1151–1200 | 50 | 0 | 12 | 48.7% | 21 | 12.9× | 7644.1 |
+| 1201–1250 | 50 | 0 | 9 | 48.7% | 18 | 12.7× | 8363.2 |
+| 1251–1300 | 50 | 0 | 18 | 50.7% | 25 | 13.1× | 8971.8 |
+| 1301–1350 | 50 | 0 | 10 | 44.2% | 18 | 13.0× | 9480.1 |
+| 1351–1400 | 50 | 0 | 18 | 53.9% | 20 | 12.8× | 10611.6 |
 
 ## All starts by capture and policy
 
@@ -177,6 +199,7 @@ The W25 column counts 25 consecutive wins with no base loss. Eligibility require
 | 69f2f1cd19b5 | hammer | 1000 | 6 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 1000 | 1 | 1 |
 | 6e05f35168bb | bastion | 1000 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 | 0 |
 | 8c2c2d07efa2 | bridge | 300 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 192 | 0 | 0 |
+| 962ba7918ed4 | endurance | 1700 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1400 | 1 | 1 |
 | 98baf3ad96bd | harvest | 1000 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 0 |
 | a8c08ddf23ed | knight | 1000 | 8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 28 | 0 | 0 |
 | bbd650561362 | focus | 90 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 90 | 0 | 0 |
@@ -240,25 +263,34 @@ The first eligible setup and later gatekeepers show the immediate trade. Only th
 
 | Wave | Phantom LV | Seraph LV | Majesty | Freed slots | Added LV | Attack growth | Result |
 |---|---|---|---|---|---|---|---|
-| 114 | 704 | 3911 | 5 → 5 | 1 | 271 | 6.55% | Forecast |
-| 150 | 767 | 5634 | 5 → 5 | 1 | 292 | 4.98% | Forecast |
-| 200 | 782 | 8247 | 5 → 5 | 1 | 297 | 3.50% | Forecast |
-| 250 | 823 | 11103 | 5 → 5 | 1 | 311 | 2.74% | Forecast |
-| 300 | 830 | 13964 | 5 → 5 | 1 | 313 | 2.21% | Forecast |
-| 350 | 860 | 16608 | 5 → 5 | 1 | 323 | 1.92% | Forecast |
-| 400 | 866 | 19370 | 5 → 5 | 1 | 325 | 1.66% | Forecast |
-| 450 | 898 | 22339 | 5 → 5 | 1 | 336 | 1.49% | Forecast |
-| 500 | 938 | 25189 | 5 → 5 | 1 | 349 | 1.37% | Forecast |
-| 550 | 966 | 27922 | 5 → 5 | 1 | 359 | 1.28% | Forecast |
-| 600 | 982 | 30742 | 5 → 5 | 1 | 364 | 1.18% | Forecast |
-| 650 | 999 | 33595 | 5 → 5 | 1 | 370 | 1.09% | Forecast |
-| 700 | 1035 | 36455 | 5 → 5 | 1 | 382 | 1.04% | Forecast |
-| 750 | 1124 | 39112 | 5 → 5 | 1 | 411 | 1.04% | Forecast |
-| 800 | 1167 | 42017 | 5 → 5 | 1 | 426 | 1.01% | Forecast |
-| 850 | 1190 | 44932 | 5 → 5 | 1 | 433 | 0.96% | Forecast |
-| 900 | 1225 | 47913 | 5 → 5 | 1 | 445 | 0.92% | Forecast |
-| 950 | 1274 | 50832 | 5 → 5 | 1 | 461 | 0.90% | Forecast |
-| 1000 | 1317 | 53911 | 5 → 5 | 1 | 476 | 0.88% | Forecast |
+| 53 | 754 | 583 | 2 → 3 | 1 | 280 | 34.53% | Forecast |
+| 100 | 840 | 3107 | 5 → 5 | 1 | 316 | 9.48% | Forecast |
+| 150 | 925 | 5787 | 5 → 5 | 1 | 344 | 5.72% | Forecast |
+| 200 | 1012 | 8585 | 5 → 5 | 1 | 371 | 4.21% | Forecast |
+| 250 | 1028 | 11834 | 5 → 5 | 1 | 376 | 3.12% | Forecast |
+| 300 | 1043 | 14989 | 5 → 5 | 1 | 381 | 2.50% | Forecast |
+| 350 | 1087 | 17933 | 5 → 5 | 1 | 396 | 2.18% | Forecast |
+| 400 | 1166 | 21165 | 5 → 5 | 1 | 422 | 1.97% | Forecast |
+| 450 | 1272 | 24197 | 5 → 5 | 1 | 458 | 1.88% | Forecast |
+| 500 | 1304 | 27147 | 5 → 5 | 1 | 468 | 1.71% | Forecast |
+| 550 | 1381 | 30173 | 5 → 5 | 1 | 494 | 1.62% | Forecast |
+| 600 | 1440 | 33393 | 5 → 5 | 1 | 514 | 1.53% | Forecast |
+| 650 | 1484 | 36580 | 5 → 5 | 1 | 528 | 1.43% | Forecast |
+| 700 | 1507 | 39699 | 5 → 5 | 1 | 536 | 1.34% | Forecast |
+| 750 | 1525 | 42647 | 5 → 5 | 1 | 542 | 1.26% | Forecast |
+| 800 | 1584 | 45804 | 5 → 5 | 1 | 562 | 1.22% | Forecast |
+| 850 | 1629 | 48845 | 5 → 5 | 1 | 577 | 1.18% | Forecast |
+| 900 | 1688 | 52058 | 5 → 5 | 1 | 596 | 1.14% | Forecast |
+| 950 | 1727 | 55308 | 5 → 5 | 1 | 609 | 1.10% | Forecast |
+| 1000 | 1743 | 58365 | 5 → 5 | 1 | 615 | 1.05% | Forecast |
+| 1050 | 1773 | 61651 | 5 → 5 | 1 | 625 | 1.01% | Forecast |
+| 1100 | 1827 | 64851 | 5 → 5 | 1 | 643 | 0.99% | Forecast |
+| 1150 | 1925 | 68065 | 5 → 5 | 1 | 675 | 0.99% | Forecast |
+| 1200 | 1992 | 71177 | 5 → 5 | 1 | 698 | 0.98% | Forecast |
+| 1250 | 2058 | 74226 | 5 → 5 | 1 | 720 | 0.97% | Forecast |
+| 1300 | 2207 | 77342 | 5 → 5 | 1 | 769 | 0.99% | Forecast |
+| 1350 | 2273 | 80408 | 5 → 5 | 1 | 791 | 0.98% | Forecast |
+| 1400 | 2345 | 83627 | 5 → 5 | 1 | 815 | 0.97% | Forecast |
 
 | Draw label | Actions | History | First difference | Decision wave | Keep repeated |
 |---|---|---|---|---|---|
