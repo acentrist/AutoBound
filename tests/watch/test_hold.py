@@ -91,8 +91,36 @@ class HoldPlan(unittest.TestCase):
         assert(#q.victims==8 and #q.rewards==8)
         assert(q.rewards[2].id==10 and q.rewards[2].essence==2 and q.rewards[2].gold==0)
         assert(q.rewards[5].id==13 and q.rewards[5].gold==150 and q.rewards[5].essence==0)
-        assert(not H.savesTime(q,7,.6))
-        assert(H.savesTime(q,1,.6))
+        assert(not H.savesTime(q,7,.6,7))
+        assert(H.savesTime(q,1,.6,1))
+        """)
+
+    def test_a_retained_lock_costs_once_and_a_reserve_costs_twice(self):
+        self.vm.execute("""
+        field(12)
+        local q=assert(plan(false))
+        v.context=V.context(v.wave,{},false,{})
+        local roles=E.pilot.roster(v).keep
+        assert(roles[1]=="carry"and roles[8]=="seal")
+        for i=3,7 do assert(roles[i]=="support")end
+        local changes,why,cost=H.protection(q,{},{},.8)
+        assert(not changes and why=="lock cost"and cost.donors==12 and cost.locks==7 and cost.releases==7)
+        local all=assert(H.protection(q,{},{},.8,roles))
+        assert(#all==7 and #all==#q.protect)
+        local locked={}
+        for i,toggle in ipairs(all)do
+           assert(toggle.enabled and toggle.id==q.protect[i])
+           locked[toggle.id]=true
+        end
+        assert(#H.protection(q,locked,{},.8,roles)==0)
+        -- Reclassifying a protected unit only affects the time estimate.
+        -- A reserve or an unknown role must pay for a future release.
+        roles[1]="seraph";roles[3]="guard";roles[4]=nil
+        changes,why,cost=H.protection(q,{},{},.8,roles)
+        assert(not changes and why=="lock cost"and cost.locks==7 and cost.releases==3)
+        locked[q.first]=true
+        changes,why=H.protection(q,locked,{},.8,roles)
+        assert(not changes and why=="external lock")
         """)
 
     def test_grade_changes_lunchbox_and_a_distinct_required_upgrade(self):

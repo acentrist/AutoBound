@@ -36,6 +36,7 @@ class Workflows(unittest.TestCase):
             vm.execute(f"testInteraction({lua_value(name)},{lua_value(variation)})")
         result = load(root / "result.json")
         events = list(read_lines(root / "watch.jsonl"))
+        self.journal = events, result, options
         self.progress = (root / "progress.txt").read_text(encoding="utf8")
         if error:
             self.assertEqual(result["reason"], "blocked")
@@ -190,6 +191,19 @@ class Workflows(unittest.TestCase):
                 self.assertEqual(out["absorption"]["individual_with_hold_control"], {reason: 1})
                 self.assertEqual(out["absorption"]["skipped"], {})
                 self.assertIn(f"Single | Seraph #2 Lv312 | {reason}", self.progress)
+                if fault == "cost":
+                    self.assertIn("6 donors, 8 new locks, 2 expected releases", self.progress)
+                    record = next(e["data"]["receipt"] for e in self.journal[0]
+                                  if e["kind"] == "accepted" and e["data"]["name"] == "intake")
+                    cost = record["lockEstimate"]
+                    self.assertEqual(cost, dict(donors=6, locks=8, releases=2))
+                    for key, invalid in (("donors", 3), ("donors", 8), ("locks", 1),
+                                         ("releases", 9), ("releases", True)):
+                        record["lockEstimate"] = {**cost, key: invalid}
+                        with self.assertRaisesRegex(ValueError, "lock estimate"):
+                            receipts.verify(*self.journal)
+                    record.pop("lockEstimate")
+                    self.assertEqual(receipts.verify(*self.journal), out)
 
     def test_offset_and_delayed_contact_use_one_lift_and_one_confirmed_intake(self):
         for variant in ("offset", "arrival"):

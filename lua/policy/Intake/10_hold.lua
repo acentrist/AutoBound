@@ -95,23 +95,29 @@ function H.seconds(n)
    return total
 end
 
--- Charge both the lock and its future release up front, even for a
--- permanent team member. A change of recipient must pay for its own costs.
-function H.savesTime(plan,newLocks,lockSeconds)
+-- Charge every new lock once. A temporary reserve also needs a release.
+-- An already locked donor must be released even for individual transfers.
+function H.savesTime(plan,newLocks,lockSeconds,releases)
    local n=#plan.victims
    local manual=1.09*n
-   local batch=1.1+H.seconds(n)+2*newLocks*lockSeconds
+   local batch=1.1+H.seconds(n)+(newLocks+releases)*lockSeconds
    return manual-batch>=.5
 end
 
 -- Resolve protection from a fresh observation after each toggle. A lock
 -- set by anyone else is never a candidate for automatic release.
-function H.protection(plan,locked,owned,lockSeconds)
-   local changes={}
+function H.protection(plan,locked,owned,lockSeconds,roles)
+   local changes,releases={},0
    for _,id in ipairs(plan.protect)do
-      if not locked[id]then changes[#changes+1]={id=id,enabled=true}end
+      if not locked[id]then
+         changes[#changes+1]={id=id,enabled=true}
+         local role=roles and roles[id]
+         if role~="carry"and role~="seraph"and role~="support"then releases=releases+1 end
+      end
    end
-   if not H.savesTime(plan,#changes,lockSeconds)then return nil,"lock cost"end
+   if not H.savesTime(plan,#changes,lockSeconds,releases)then
+      return nil,"lock cost",{donors=#plan.victims,locks=#changes,releases=releases}
+   end
    for _,id in ipairs(plan.victims)do
       if locked[id]then
          if not owned[id]then return nil,"external lock"end

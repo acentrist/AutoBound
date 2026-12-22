@@ -194,6 +194,14 @@ class Transfers:
                 reason = receipt.get("singleReason")
                 require(isinstance(reason, str) and reason and
                         (info["effect"] == "convert" or reason == info["effect"]), "Unexpected single reason")
+                if "lockEstimate" in receipt:
+                    estimate = receipt["lockEstimate"]
+                    require(reason == "lock cost" and isinstance(estimate, dict)
+                            and set(estimate) == {"donors", "locks", "releases"}
+                            and all(number(n) for n in estimate.values())
+                            and estimate["donors"] >= 4 and estimate["locks"] >= estimate["releases"]
+                            and estimate["donors"] + estimate["locks"] < info["count"],
+                            "Invalid absorption lock estimate")
                 self.singles[reason] += 1
                 if "holdControl" in receipt:
                     require(re.fullmatch(r"imprint_absorbAll_[1-7]", receipt["holdControl"]) and reason != "button",

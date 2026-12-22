@@ -244,7 +244,7 @@ function W.moveUnit(p)
 end
 local function intake(t,a,raw,v,team,deploy)
    if mode(true)then return true end
-   local preparing,group,why=W.prepareGroup(t,v,team,raw,a,deploy)
+   local preparing,group,why,estimate=W.prepareGroup(t,v,team,raw,a,deploy)
    if preparing then return true end
    local host,donor=assert(raw[a.receiver]),assert(raw[a.victim])
    local before,victim=W.member(host),W.member(donor)
@@ -263,7 +263,7 @@ local function intake(t,a,raw,v,team,deploy)
              "Absorption preview differs from selection")
       assert(m.preview and m.preview.maxSlots==T.capacity(before),"Imprint capacity changed")
       t.intake={host=host,donor=donor,action=action,index=index,expected=expected,count=count,modal=m,
-                info=intent,group=group,singleReason=why}
+                info=intent,group=group,singleReason=why,lockEstimate=estimate}
       return {receiver=before.id,victim=victim.id,signature=m.pending.id}
    end,function()
       return W.b.absorbMode and contains(donor)and contains(host)and not W.b.imprintModal
@@ -305,7 +305,8 @@ function W.imprint(t)
       t.intake=nil;t.absorbed=true
       if q.info.reason=="reserve"then t.redeemed=true end
       return {id=after.id,level=after.level,count=q.count-1,marks=after.imprints,
-              holdControl=q.holdControl,singleReason=effect=="convert"and q.singleReason or effect}
+              holdControl=q.holdControl,singleReason=effect=="convert"and q.singleReason or effect,
+              lockEstimate=q.lockEstimate}
    end,function()
       return W.b.imprintModal==m and m.victim==q.donor and m.absorber==q.host
              and m.pending.id==q.info.signature

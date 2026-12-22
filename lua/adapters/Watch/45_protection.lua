@@ -57,7 +57,7 @@ end
 -- and the lock list. The first absorption with Bloodline stays individual.
 function W.protectGroup(t,v,team,raw,a,deploy,lockSeconds)
    local donor=assert(raw[a.victim])
-   local p,why
+   local p,why,estimate
    if not W.bulk then why="disabled"
    elseif t.individual then why="individual fallback"
    elseif v.seal and not t.absorbed then why="first Bloodline"
@@ -68,7 +68,7 @@ function W.protectGroup(t,v,team,raw,a,deploy,lockSeconds)
          if u.absorbLocked==true then locked[id]=true;ours[id]=owned[u]end
       end
       local changes
-      changes,why=H.protection(p,locked,ours,lockSeconds)
+      changes,why,estimate=H.protection(p,locked,ours,lockSeconds,team.keep)
       if changes then
          if #changes==0 then return {plan=p,roster=v.units}end
          return nil,changes[1]
@@ -78,7 +78,7 @@ function W.protectGroup(t,v,team,raw,a,deploy,lockSeconds)
       assert(owned[donor],"Selected donor has an external lock")
       return nil,{id=a.victim,enabled=false}
    end
-   return nil,nil,why
+   return nil,nil,why,estimate
 end
 
 -- The lock is on the selected unit's panel. Wait for that panel to slide
@@ -121,7 +121,7 @@ end
 function W.prepareGroup(t,v,team,raw,a,deploy)
    local bridge=W.bulkInput
    if not bridge then return false,nil,W.bulk and "unavailable"or "disabled"end
-   local group,change,why=W.protectGroup(t,v,team,raw,a,deploy,bridge.lockSeconds)
+   local group,change,why,estimate=W.protectGroup(t,v,team,raw,a,deploy,bridge.lockSeconds)
    if change then
       local u=raw[change.id]
       local proof=W.lockProof(u,change.enabled)
@@ -133,7 +133,7 @@ function W.prepareGroup(t,v,team,raw,a,deploy)
       assert(change.enabled or change.id~=a.victim,"Cannot release selected donor")
       return true
    end
-   return false,group,why
+   return false,group,why,estimate
 end
 
 function W.tryGroup(t,q,targets)

@@ -125,7 +125,13 @@ function W.progress(p,r)
          if lastSingle and lastSingle.id==r.id and lastSingle.why==r.singleReason
             and now-lastSingle.at<3 then return end
          lastSingle={id=r.id,why=r.singleReason,at=now}
-         return W.status(("Single | %s Lv%d | %s"):format(who,r.level,r.singleReason),true)
+         local why=r.singleReason
+         local cost=r.lockEstimate
+         if cost then
+            why=why..(" | %d donors, %d new locks, %d expected releases"):format(
+               cost.donors,cost.locks,cost.releases)
+         end
+         return W.status(("Single | %s Lv%d | %s"):format(who,r.level,why),true)
       end
       for _,m in ipairs(r.marks)do
          if m.id==info.signature then
