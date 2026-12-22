@@ -30,7 +30,7 @@ class WatchBoundary(unittest.TestCase):
         self.assertEqual(program.count("Controller.runAction("), 1)
         self.assertEqual(set(re.findall(r"\b(?:b|slot):([a-zA-Z]+)\(", program)), {
             "requestHammerFateStop", "canHammerFateStop", "setRosterHeld", "beginRosterLift",
-            "clampToRosterArea", "dropRoster", "isNudging",
+            "clampToRosterArea", "dropRoster", "isNudging", "rosterSpriteHit",
         })
         self.assertEqual(program.count("u.x,u.y=x,y"), 1)
 
@@ -74,6 +74,9 @@ class Scene(unittest.TestCase):
         self.assertEqual(actions["spin"], 2)
         self.assertNotIn("speed", actions)
         self.assertEqual(actions["hire_pick"], 1)
+        screens = [e["data"]["receipt"]["screen"] for e in self.events
+                   if e["kind"] == "accepted" and e["data"]["name"].startswith("menu_")]
+        self.assertEqual(screens, ["endless", "stage", "difficulty", "nudge", "field"])
 
     def test_speed_is_always_left_to_the_player(self):
         for initial in (1, 2, 3, None):
@@ -84,6 +87,17 @@ class Scene(unittest.TestCase):
                 self.assertEqual([r["native_speeds"] for r in self.waves],
                                  [f"{initial}x" if initial else "unknown"]*2)
                 self.assertNotIn("speed", report["transactions"])
+
+    def test_intermediate_screen_is_not_a_receipt(self):
+        self.session(False)
+        for name, transient in [("menu_endless", "title"), ("menu_difficulty", "stage")]:
+            event = next(e for e in self.events if e["kind"] == "accepted" and e["data"]["name"] == name)
+            receipt = event["data"]["receipt"]
+            destination = receipt["screen"]
+            receipt["screen"] = transient
+            with self.assertRaisesRegex(ValueError, "title destination"):
+                receipts.verify(self.events, self.result, self.options)
+            receipt["screen"] = destination
 
     def test_audit_rejects_a_speed_request_and_impossible_observation(self):
         self.session(False)

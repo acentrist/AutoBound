@@ -8,7 +8,7 @@ local scopes={
    stone_open="field",stone="stones",stone_spin="field",stone_close="stones",
    shop_open="field",shop_buy="shop",shop_reroll="shop",shop_close="shop",
    hire_open="field",hire_pick="modal",omen="modal",promote="modal",awaken="modal",
-   core_select="core",core_defer="core",core_reroll="core",core_skip="core",
+   core_select="core",core_defer="core",core_reroll="core",core_skip="core",core_park="core",
    core_confirm="core",core_discard="core",inventory_open="field",core_resume="field",
    arm="field",core_symbol="field",spin="field",hammer_stop="field",nudge="field",
    absorb_mode="field",absorb_drag="field",intake="modal",place="field",battle="field",door="modal"
@@ -39,7 +39,7 @@ function W.find(id,list)
    local found
    for _,v in ipairs(list or W.targets())do
       if v.id==id and not v.disabled and not v.locked and v.visible~=false and v.enabled~=false then
-         assert(not found,"Ambiguous control "..id)
+         assert(not found,"Ambiguous control "..tostring(id))
          found=v
       end
    end
@@ -111,7 +111,9 @@ end
 function W.poll()
    local p=W.pending
    if not p then return false end
-   assert(W.time()<=p.deadline,"No receipt for "..p.name.." / "..p.control.id)
+   if W.time()>p.deadline then
+      error((p.up and "No receipt for "or "Not ready for ")..p.name.." / "..p.control.id)
+   end
    if p.up then
       if W.frame<=p.up then return true end
       local result=p.ack()
@@ -120,6 +122,7 @@ function W.poll()
          W.record("accepted",{action=p.id,name=p.name,receipt=result})
          W.accepted=p.id;W.pending=nil
          W.waitSince=W.time()
+         W.progress(p,result)
       elseif W.trace and W.time()-p.issued>1.2 then
          W.inspectLayout("await "..p.name)
       end

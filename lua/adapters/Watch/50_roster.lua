@@ -76,6 +76,9 @@ function W.classes()
       return false
    end
    assert(not m.doors,"Unexpected door")
+   -- Like class cards, the game's controller lists these targets from
+   -- t=0. The reveal still ignores selection at that point.
+   if m.t and m.t<2.2 then return W.wait("awakening reveal")end
    W.present("awakening")
    local unit
    for _,u in ipairs(b.rosterUnits)do
@@ -124,6 +127,29 @@ local function move(u,x,y)
    -- Never route via sprite hit boxes or move a bystander to force a match.
    u.x,u.y=x,y
 end
+-- Two sprites may overlap even when their anchors are well separated.
+-- Ask the game's target picker which unit would receive the drop. The
+-- native aim persists that choice until dropRoster consumes it.
+local function aim(b,donor,host)
+   local targeting=assert(package.loaded["src.game.combat"].absorb_target)
+   local sym=assert(b.rosterSymbols[donor.index]or donor.sym)
+   local function focus(x,y)
+      local hit=targeting.pick(b,donor,sym,x,y)
+      if not hit or not rawequal(hit.ref,host)then return false end
+      local selected=targeting.aim(b,donor,sym,x,y)
+      return selected and rawequal(selected.ref,host)
+   end
+   if focus(host.x,host.y)then return true end
+   -- The anchor can be transparent in some animation frames. Check
+   -- nearby points on this unit only, using the game's own sprite mask.
+   for d=2,20,2 do
+      for _,q in ipairs({{0,-d},{0,d},{-d,0},{d,0},{-d,-d},{d,-d},{-d,d},{d,d}})do
+         local x,y=host.x+q[1],host.y+q[2]
+         if b:rosterSpriteHit(host,b.rosterSymbols[host.index]or host.sym,x,y)and focus(x,y)then return true end
+      end
+   end
+   return false
+end
 function W.release()
    local p=W.pending
    if p and p.held then
@@ -136,6 +162,13 @@ function W.moveUnit(p)
    local b,v=W.b,p.info
    local u=resolve(v.victim or v.id)
    if not p.held then
+      local controls=W.targets()
+      local function visible(unit)
+         local target=W.find(unit,controls)
+         assert(target and target.group=="unit","Selected roster unit unavailable")
+      end
+      visible(u)
+      if v.receiver then visible(resolve(v.receiver))end
       assert(not u._held,"Already holding a unit")
       p.held,p.originX,p.originY=u,u.x,u.y
       b:setRosterHeld(u,true)
@@ -144,12 +177,15 @@ function W.moveUnit(p)
       return "lift",false
    end
    assert(p.held==u,"Held unit changed")
-   local x,y
+   local x,y,host
    if v.receiver then
-      local host=resolve(v.receiver)
+      host=resolve(v.receiver)
       x,y=host.x,host.y
    else x,y=b:clampToRosterArea(v.x,v.y)end
    move(u,x,y)
+   if host then
+      assert(aim(b,u,host),"No matching absorption target")
+   end
    if p.move=="lift"then
       p.move="overlap";p.delay=.12
       return "move",false

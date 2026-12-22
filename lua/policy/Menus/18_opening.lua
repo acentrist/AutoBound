@@ -44,4 +44,20 @@ function F.stand(stock,balance,state)
    end
    return best
 end
+
+-- A normal hand can show only Back and Reroll. Back keeps the offer
+-- pending. Prefer a passive in a free slot, avoiding targeting dialogs.
+local spare={"29","14","38","28","05","33","40","34","35","24","17",
+             "06","03","01","09","21","02","25","37","32"}
+function F.visibleCore(v)
+   local a=F.core(v)
+   if a.kind~="skip"or v.canSkip then return a end
+   if #v.held==8 then return {kind="park"}end
+   for _,id in ipairs(spare)do
+      for i,card in ipairs(v.cards)do
+         if id==card then return {kind="select",pos=i,id=id,temporary=true}end
+      end
+   end
+   error("No reviewed temporary core")
+end
 end

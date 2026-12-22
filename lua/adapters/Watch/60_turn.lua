@@ -16,25 +16,30 @@ end
 local function admit()
    local b=W.b
    W.present("start battle")
-   local v=W.view()
+   local v,team,raw=W.view()
    if #v.units==0 then return W.wait("a deployed fighter")end
    assert(v.used<=W.limit and b.wave.id==W.closed and not b.imprintModal and not b.classSelect
           and not b.awakeningModal and not ui._shopMode and not W.spinning(),"Unsafe battle entry")
    local shield=not not b._earlyBaseShieldUsed
+   local positions=W.formation(v,team)
+   for _,p in ipairs(positions)do
+      local u=assert(raw[p.id])
+      p.placedX,p.placedY=u.x,u.y
+   end
    local offer={wave=W.wave,units=#v.units,paid=v.used,gear=v.gear,cores=W.inventory(),
-                roster=v.units,gold=coins,essence=jungsu}
+                roster=v.units,positions=positions,gold=coins,essence=jungsu}
    W.issue("battle","ready",offer,function()
       if b.mode~="battle"then return end
       assert(b.wave.id==W.wave,"Battle number changed")
       W.inBattle=W.wave
       W.startedBattle=W.time()
       W.shield=shield
-      local ids,entered
-      ids,W.paid,entered=W.admission(v.units)
+      local ids,entered,atEntry
+      ids,W.paid,entered,atEntry=W.admission(v.units)
       local line=W.lineup(entered)
       W.line=("slots %d/%d | Phantom %d | Seraph %d | Overlord %d | followers %d | dual archers %d"):format(
          line.paid,W.limit,line.phantom,line.seraph,line.overlord,line.followers,line.dual)
-      return {wave=b.wave.id,hp=b.baseHP,ids=ids,fighters=#W.paid,lineup=line}
+      return {wave=b.wave.id,hp=b.baseHP,ids=ids,fighters=#W.paid,lineup=line,atEntry=atEntry}
    end,function()return b.mode=="spin"and not W.spinning()and #b.rosterUnits==#v.units end,15)
 end
 local function settle()

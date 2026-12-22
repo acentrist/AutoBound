@@ -110,6 +110,20 @@ class Input(unittest.TestCase):
         """)
         result = receipts.verify(*self.journal())
         self.assertEqual((result["actions"], result["reason"]), (0, "blocked"))
+        state = load(self.path / "blocked.json")
+        self.assertEqual((state["screen"], state["pending"]["name"]), ("field", "shop_open"))
+        self.assertIn("section_shop", state["controls"])
+        self.assertGreater(state["pending"]["delivered"], state["pending"]["issued"])
+
+    def test_timeout_before_delivery_is_distinct(self):
+        self.vm.execute("""
+        W.issue("shop_open","section_shop",{open=true},function()end,nil,.3,function()return false end)
+        for i=1,30 do local ok,why=pcall(step);if not ok then W.failed(why);break end end
+        assert(done and #events==0)
+        """)
+        result = receipts.verify(*self.journal())
+        self.assertIn("Not ready for shop_open", result["detail"])
+        self.assertNotIn("delivered", load(self.path / "blocked.json")["pending"])
 
     def test_operator_stop_before_delivery(self):
         self.vm.execute("""

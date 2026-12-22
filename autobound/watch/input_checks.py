@@ -51,6 +51,13 @@ def core(name, info, receipt):
     deferred = bool(choice.get("discard"))
     kind = "defer" if deferred else choice["kind"]
     require(name == "core_" + kind, "Core action mismatch")
+    if kind == "park":
+        require(len(held) == 8 and view.get("canSkip") is False, "Unexpected deferred hand")
+    if kind == "skip":
+        require(view.get("canSkip", True) is True, "Skip was not displayed")
+    if choice.get("temporary"):
+        require(kind == "select" and len(held) < 8 and view.get("canSkip") is False,
+                "Invalid temporary core")
     if choice["kind"] == "select":
         pos = choice["pos"]
         require(number(pos) and 1 <= pos <= 3 and view["cards"][pos-1] == choice["id"]
@@ -64,7 +71,7 @@ def core(name, info, receipt):
             and receipt["essence"] == view["essence"] - charge
             and receipt["free"] == view["free"] - int(kind == "reroll" and charge == 0)
             and receipt["free"] >= 0, "Core payment mismatch")
-    require(set(after) == held and receipt["order"] == view["order"] - int(kind in ("reroll", "defer")),
+    require(set(after) == held and receipt["order"] == view["order"] - int(kind in ("reroll", "defer", "park")),
             "Core delivery or countdown mismatch")
 
 
@@ -178,7 +185,7 @@ def confirm(name, info, receipt):
                 "Wrong Stone reservation")
     elif name.startswith("menu_"):
         require(info["screen"] != receipt["screen"], "Unchanged title selection")
-    elif name in ("core_select", "core_defer", "core_skip", "core_reroll"):
+    elif name in ("core_select", "core_defer", "core_skip", "core_park", "core_reroll"):
         core(name, info, receipt)
     elif name in ("inventory_open", "core_confirm", "core_discard"):
         require(receipt["id"] == info["id"], "Unexpected inventory item")

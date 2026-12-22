@@ -6,7 +6,7 @@ love.timer.getTime=function()return seconds end
 W.isolate()
 W.wave=1;W.hp=7;W.limit=8;W.started=true
 W.record("start",{wave=0,stage=1,empty=true,endless=true,hp=7,machine="nudge",slots=W.limit})
-local b={rosterUnits={},mode="spin"}
+local b={rosterUnits={},rosterSymbols={},mode="spin"}
 W.b=b;phase="spin";battlefield=b
 function b:setRosterHeld(u,held)u._held=held end
 function b:beginRosterLift(u)assert(u._held)end
@@ -26,7 +26,8 @@ Controller.bridge.detect=function()
    return "game"
 end
 Controller.bridge.targets=function()
-   local list={{group="unit"}}
+   local list={}
+   for _,u in ipairs(b.rosterUnits)do list[#list+1]={group="unit",id=u}end
    for id,x in pairs(controls)do list[#list+1]={id=id,x=x-10,y=50,w=20,h=20}end
    return list
 end
@@ -100,6 +101,58 @@ function replaceCore(stale)
    assert(W.cores())
    act("core_skip",290,function()coreSelectionsMade=11;hand.active=false end)
 end
+function constrainedCore(full)
+   -- The W12 reveal had only Back and a four-Essence redraw, with no
+   -- currency left after three earlier redraws. Skip was absent.
+   jungsu=0;coreSelectionsMade=3
+   local list=full and {"26","15","07","04","12","22","19","27"}or {"11","15","04"}
+   for i,id in ipairs(list)do equip(i,id)end
+   local hand={offers={{id="09"},{id="17"},{id="05"}},active=true,rerollCost=4,
+               _btnRects={back=rect(240),reroll=rect(280)}}
+   ui._coreSelect=hand
+   controls.core_card3=230
+   W.hand={attempt=4,spent=6}
+   assert(W.cores())
+   if full then
+      act("core_park",240,function()
+         hand.active=false;ui._deferredCoreSelect=hand
+      end)
+   else
+      assert(W.pending.info.choice.temporary)
+      act("core_select",230,function()
+         equip(4,"05");coreSelectionsMade=4;hand.active=false
+      end)
+   end
+   assert(not W.cores()and W.hand==nil and not W.replace)
+end
+function everyOpeningHand()
+   local keys={}
+   for id,kind in pairs(E.menus.cores)do
+      if kind~="starting contract"and kind~="other machine"then keys[#keys+1]=id end
+   end
+   table.sort(keys)
+   assert(#keys==39)
+   local v={essence=0,price=4,free=0,attempt=4,spent=6,order=4,canSkip=false,held={}}
+   local total,temporary=0,0
+   for i=1,#keys-2 do
+      for j=i+1,#keys-1 do
+         for k=j+1,#keys do
+            v.cards={keys[i],keys[j],keys[k]}
+            local a=E.pilot.visibleCore(v)
+            assert(a.kind=="select"and v.cards[a.pos]==a.id)
+            if a.temporary then
+               temporary=temporary+1
+               assert(E.menus.cores[a.id]=="skip")
+               v.cards={keys[k],keys[j],keys[i]}
+               local b=E.pilot.visibleCore(v)
+               assert(b.id==a.id and v.cards[b.pos]==b.id)
+            end
+            total=total+1
+         end
+      end
+   end
+   assert(total==9139 and temporary==1140)
+end
 function rerollShop()
    local t={}
    ui._shopMode=false;ui._itemShopPurchased={};ui._itemRerollCost=2
@@ -148,6 +201,14 @@ function tryNudge()
    spinsLeft=0
    ui._nudgeEnabled=true;ui._nudgeRects={rect(380),rect(390),rect(400)}
    assert(W.assist(t))
+   ui._coinPopupsActive=true
+   for i=1,20 do step()end
+   assert(not W.pending.up)
+   ui._coinPopupsActive=false
+   b.rosterSymbols[1]="W"
+   for i=1,20 do step()end
+   assert(not W.pending.up)
+   b.rosterSymbols[1]=nil
    act("nudge",380,function()
       ui._nudgeUsedWaveId=1
       slot.grid[3][1]="W"
@@ -203,18 +264,45 @@ end
 local function unit(x,sym)
    return {x=x,y=200,sym=sym or "W",grade="normal",absorbLV=1,rank=1,imprints={},randomOptions={}}
 end
+local pointer
+local function pick(field,donor,sym,x,y)
+   assert(donor==field.rosterUnits[2]and sym==donor.sym)
+   return {ref=field.rosterUnits[y==200 and 2 or 1]}
+end
+package.loaded["src.game.combat"]={absorb_target={
+   pick=pick,aim=function(...)
+      pointer=pick(...).ref
+      return {ref=pointer}
+   end}}
+function b:rosterSpriteHit(host,sym,x,y)return host.sym==sym and y==198 end
 function mergeByDrag(wrong)
    local t={spins=1,plan={bet=1}}
    local host=unit(300)
    host.grade="prism"
    local victim=unit(400,"D")
    b.rosterUnits={host,victim}
+   b.rosterSymbols={"W","D"}
+   host.index=1;victim.index=2
    W.limit=1
    b.absorbButtonRect=rect(430)
    assert(W.train(t,false))
    act("absorb_mode",430,function()b.absorbMode=true end)
    assert(W.train(t,false))
+   if wrong=="hidden"then
+      Controller.bridge.targets=function()return {{group="unit",id=host}}end
+   end
+   if wrong=="stop"then
+      for i=1,20 do
+         step()
+         if W.pending.move=="overlap"then break end
+      end
+      assert(victim._held and victim.x==host.x)
+      W.finish("operator")
+      assert(not victim._held and victim.x==400 and victim.y==200 and not b.imprintModal)
+      return
+   end
    act("absorb_drag",400,function()
+      assert(pointer==host)
       local m={absorber=host,victim=victim,pending={id=W.member(victim).signature},
                preview={maxSlots=5,action={kind="insert",slot=1}},confirmRect=rect(440)}
       if wrong then m.victim=host end
@@ -251,7 +339,11 @@ function rankAndAwaken(wrong)
    end)
    assert(W.member(u).owner=="A09" and E.transfer.cost(W.member(u))==0)
    local ids=E.orders.A09
-   b.awakeningModal={choices={ids[3],ids[1],ids[2]},ru=u,cardRects=places}
+   b.awakeningModal={choices={ids[3],ids[1],ids[2]},ru=u,cardRects=places,t=0}
+   assert(W.classes()and not W.pending)
+   b.awakeningModal.t=.66
+   assert(W.classes()and not W.pending)
+   b.awakeningModal.t=2.3
    assert(W.classes())
    act("awaken",480,function()
       u.awakening={selected={ids[wrong=="awakening"and 2 or 1]}}

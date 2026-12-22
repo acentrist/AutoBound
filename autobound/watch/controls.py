@@ -11,7 +11,7 @@ SCREENS = {
     "stage": ("menu_stage menu_difficulty menu_nudge menu_favorite_open menu_favorite_on "
               "menu_favorite_pick menu_favorite_page menu_stand"),
     "confirm": "menu_confirm",
-    "core": "core_select core_skip core_defer core_reroll core_confirm core_discard",
+    "core": "core_select core_skip core_park core_defer core_reroll core_confirm core_discard",
     "modal": "hire_pick omen promote awaken intake door",
     "field": ("inventory_open core_resume arm core_symbol shop_open stone_open hire_open spin stone_spin "
               "nudge hammer_stop absorb_mode absorb_drag place battle"),
@@ -27,11 +27,23 @@ TARGET = dict(menu_title="menu1", menu_endless="mode2", menu_stage="stage1", men
               menu_difficulty="diff2", menu_nudge="machine1", shop_open="section_shop",
               shop_reroll="shop_reroll1", shop_close="section_battlefield", stone_open="section_stone",
               spin="spin", stone_spin="spin", battle="ready", absorb_mode="absorb", absorb_drag="roster",
-              place="roster", core_resume="corescroll", core_defer="core_back", core_discard="core_right",
-              core_confirm="core_right", core_reroll="core_right", core_skip="core_right")
+              place="roster", core_resume="corescroll", core_defer="core_back", core_park="core_back",
+              core_discard="core_right",
+              core_confirm="core_right", core_reroll="core_right")
+DESTINATIONS = {
+    "title": {"endless", "confirm"},
+    "confirm": {"endless", "stage"},
+    "endless": {"stage", "confirm"},
+    "stage": {"difficulty"},
+    "difficulty": {"nudge"},
+    "nudge": {"field"},
+}
 
 
 def target(name, info, actual):
+    if name == "core_skip":
+        require(actual in ("core_right", "core_skip") and info["input"]["canSkip"], "Missing skip control")
+        return actual
     if name in TARGET:
         return TARGET[name]
     if name in ("hire_open", "inventory_open", "arm"):
@@ -75,6 +87,7 @@ def target(name, info, actual):
 class Screens:
     def __init__(self):
         self.active = "field"
+        self.title = None
         self.pending = self.stand = None
         self.favorites = {}
 
@@ -82,6 +95,13 @@ class Screens:
         name, c, info = data["name"], data["control"], data["info"]
         scope = SCREEN.get(name)
         require(scope and scope == c["screen"], "Wrong screen for command")
+        if name.startswith("menu_"):
+            origin = name.removeprefix("menu_")
+            if origin not in DESTINATIONS:
+                origin = "nudge"
+            require(origin == (self.title or "title"), "Unexpected title sequence")
+            require(not self.pending or name in ("menu_favorite_page", "menu_favorite_pick"),
+                    "Rate-up picker still open")
         if scope in ("field", "shop", "stones"):
             require(scope == self.active, "Section not opened")
         key = c["id"]
@@ -94,7 +114,12 @@ class Screens:
         return ["lift", "move", "drop"] if via == "roster" else ["activate"]
 
     def accept(self, name, info, receipt):
-        if name == "shop_open":
+        if name.removeprefix("menu_") in DESTINATIONS and name.startswith("menu_"):
+            origin = name.removeprefix("menu_")
+            require(info["screen"] == origin and receipt["screen"] in DESTINATIONS[origin],
+                    "Unexpected title destination")
+            self.title = receipt["screen"]
+        elif name == "shop_open":
             self.active = "shop"
         elif name == "stone_open":
             self.active = "stones"
@@ -117,6 +142,7 @@ class Screens:
             self.stand = receipt["key"], info["balance"] - receipt["reserved"]
 
     def start(self, data):
+        require(self.title in (None, "field"), "Stage entry was not confirmed")
         require(self.pending is None, "Unfinished rate-up picker")
         require(set(self.favorites.values()) <= set(data.get("favorites", [])), "Missing chosen favorites")
         if self.stand:

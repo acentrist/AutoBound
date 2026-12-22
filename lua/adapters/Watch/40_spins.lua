@@ -315,6 +315,18 @@ function W.assist(t)
    t.assist=false
    if a.kind=="skip"then return false end
    W.present("nudge")
+   -- A paid line can expose enabled Nudge targets while the last arrival
+   -- or coin payout still owns the controls. Let the board settle first.
+   local stable
+   local function ready()
+      if uiLocked or ui._coinPopupsActive or W.spinning()or not ui._nudgeEnabled
+         or (ui._nudgeEnabledByIndex or {})[a.col]==false
+         or #W.b.rosterSymbols~=#W.b.rosterUnits or not __slotCanPrepareBattlefieldNow()then
+         stable=nil;return false
+      end
+      stable=stable or W.time()
+      return W.time()-stable>=.45
+   end
    W.issue("nudge",points[a.direction*a.col],{view=view,choice=a},function()
       if ui._nudgeUsedWaveId~=W.wave or W.spinning()or
          type(slot.isNudging)=="function"and slot:isNudging()then return end
@@ -327,7 +339,7 @@ function W.assist(t)
          if after:sub(i+step,i+step)~=grid:sub(i,i)then return end
       end
       return {grid=after,wave=W.wave}
-   end,function()return grid==W.grid() and ui._nudgeUsedWaveId~=W.wave end,40)
+   end,function()return grid==W.grid() and ui._nudgeUsedWaveId~=W.wave end,40,ready)
    return true
 end
 end

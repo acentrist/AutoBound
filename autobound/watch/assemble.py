@@ -6,8 +6,8 @@ from pathlib import Path
 
 from autobound.catalog.build import GAME_FILES, catalog_for
 from autobound.core.records import digest, require, write
-from autobound.policy.finite_choices import check_orders
-from autobound.policy.menus import MENU_FILES, check_menus
+from autobound.policy.finite_choices import check_orders, sources as awakening_sources
+from autobound.policy.menus import MENU_FILES, check_menus, sources as menu_sources
 from autobound.policy.policy_replay import (
     LONG_POLICY,
     POLICY,
@@ -30,6 +30,15 @@ CONTROLS = ("Watch/10_title.lua", "Watch/20_field.lua", "Watch/30_menus.lua", "W
 DEFAULT_GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Slotbound")
 
 
+def labels():
+    """Keep the console in English independently of the active UI locale."""
+    data = menu_sources()
+    result = {group: {key: d["name_en"] for key, d in data[source].items()}
+              for group, source in (("core", "cores"), ("item", "items_stage1"), ("stone", "stones"))}
+    result["awakening"] = {key: d["english"] for key, d in awakening_sources()["awakenings"].items()}
+    return result
+
+
 def installed(game):
     """Match the Steam ID and every executable input before preparing a launch."""
     acf = game.parents[1] / f"appmanifest_{STEAM_ID}.acf"
@@ -49,7 +58,7 @@ def compose(waves=0, trace=False, inspect=False):
     book = load_book()
     require(str(book["build"]) == BUILD, "Wrong roster build")
     options = dict(waves=waves, inspect=inspect, trace=trace or inspect, build=BUILD)
-    text = ["local Expedition={}", "local Watch=" + lua_value(options)]
+    text = ["local Expedition={}", "local Watch=" + lua_value(options), "Watch.labels=" + lua_value(labels())]
     parts = {}
     for name in (*PILOT, *PLATFORM, *CONTROLS):
         if name == VANGUARD[0]:

@@ -118,13 +118,13 @@ function W.startProfile()
    W.waitSince=W.time()
    W.record("start",{wave=0,stage=1,empty=true,endless=true,hp=W.hp,machine="nudge",slots=W.limit,
                      favorites=ui._pickupCores,stone=(ui._boughtStone or {}).key,balance=W.paidBalance})
-   W.status("Stage 1 Endless",true)
+   W.status("Stage 1 Endless"..(W.paidBalance and " | "..W.paidBalance.." Originite left"or ""),true)
 end
 -- Only a boss follower due to retire may disappear on admission. Match
 -- live fighters to the resulting roster, not to the pre-admission offsets.
 function W.admission(units)
    local b=W.b
-   local entered,ids,paid,live={},{},{},{}
+   local entered,ids,paid,live,positions={},{},{},{},{}
    for _,u in ipairs(units)do
       if u.follower and u.boss and u.leaves==W.wave then
          assert(W.wave%10==0 and u.tier=="boss","Unexpected follower expiry")
@@ -145,9 +145,10 @@ function W.admission(units)
    end
    for _,u in ipairs(entered)do
       local actor=assert(live[u.id],"Missing admitted fighter")
+      positions[#positions+1]={id=u.id,x=actor.x,y=actor.y}
       if not u.follower then paid[#paid+1]=actor end
    end
-   return ids,paid,entered
+   return ids,paid,entered,positions
 end
 function W.lineup(entered)
    local data={phantom=0,seraph=0,overlord=0,followers=0,dual=0,paid=0}

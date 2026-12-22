@@ -74,7 +74,7 @@ $journal = Join-Path $mods 'watch.jsonl'
 $stopFile = Join-Path $mods 'stop.txt'
 $added = $false
 $launched = $null
-$lastLine = ''
+$progressOffset = 0L
 $lastProgress = [Diagnostics.Stopwatch]::StartNew()
 $failure = $null
 try {
@@ -83,6 +83,7 @@ try {
     $added = $true
     $since = Get-Date
     Write-Host 'Starting a private Stage 1 Endless session. F8 in Slotbound stops play.'
+    Write-Host 'Purchases apply only to this run. No saves, achievements or scores will be published.'
     Write-Host 'You control the game speed. Switch freely between 1x, 2x and 3x during battle.'
     Write-Host 'Keep this window open. Progress and decisions are saved in the run folder.'
     Start-Process -FilePath $SteamExe -WindowStyle Hidden -ArgumentList @('-applaunch','4459590','--disable-console','--mod-dir',('"'+$mods+'"'))
@@ -98,11 +99,24 @@ try {
             }
         }
         if (Test-Path -LiteralPath $progress) {
-            $line = Get-Content -LiteralPath $progress -Tail 1 -Encoding utf8
-            if ($line -and $line -ne $lastLine) {
-                Write-Host $line
-                $lastLine = $line
-                $lastProgress.Restart()
+            # Several confirmations can arrive during a single poll. Read
+            # complete UTF-8 lines only, leaving any partial record for later.
+            $stream = [IO.File]::Open($progress, 'Open', 'Read', 'ReadWrite')
+            try {
+                $remaining = $stream.Length - $progressOffset
+                if ($remaining -gt 0) {
+                    $stream.Position = $progressOffset
+                    $bytes = [byte[]]::new($remaining)
+                    $got = $stream.Read($bytes, 0, $bytes.Length)
+                    $end = [Array]::LastIndexOf($bytes, [byte]10, $got - 1, $got)
+                    if ($end -ge 0) {
+                        Write-Host ([Text.Encoding]::UTF8.GetString($bytes, 0, $end + 1)) -NoNewline
+                        $progressOffset += $end + 1
+                        $lastProgress.Restart()
+                    }
+                }
+            } finally {
+                $stream.Dispose()
             }
         }
         if (Test-Path -LiteralPath $result -PathType Leaf) { break }
@@ -144,6 +158,10 @@ try {
     }
 }
 if ($failure) { throw $failure }
+Write-Host 'Temporary loader removed. Checking the local journal.'
 & $python -B -X utf8 $AutoBoundCli watch --verify $RunDir
-if ($LASTEXITCODE) { throw "Session stopped or its verification failed. See $RunDir" }
-Write-Host 'Temporary loader removed. This session did not publish a score.'
+if ($LASTEXITCODE -eq 2 -and (Test-Path -LiteralPath (Join-Path $RunDir 'session.json'))) {
+    throw "AutoBound stopped at an unconfirmed control. See session.json and mods\blocked.json under $RunDir"
+}
+if ($LASTEXITCODE) { throw "The session could not be verified. See $RunDir" }
+Write-Host "Session checked. Open the results in $RunDir"

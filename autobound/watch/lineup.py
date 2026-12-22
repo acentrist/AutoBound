@@ -1,8 +1,35 @@
 """Recompute what actually entered battle from the observed roster and receipt."""
 from __future__ import annotations
 
+import math
+
 from autobound.core.records import require
 from autobound.watch.input_checks import number
+
+
+def positions(info, receipt):
+    """Report each admitted unit's planned, settled and first combat positions."""
+    if "positions" not in info and "atEntry" not in receipt:
+        return []  # Early journals only recorded units that needed a move.
+    plan = info.get("positions", [])
+    actors = receipt.get("atEntry", [])
+    require([p["id"] for p in plan] == [u["id"] for u in info["roster"]], "Wrong planned positions")
+    require([p["id"] for p in actors] == receipt["ids"], "Wrong entry positions")
+    indexed = {p["id"]: (u, p) for u, p in zip(info["roster"], plan)}
+    rows = []
+    for actual in actors:
+        u, p = indexed[actual["id"]]
+        coords = [p.get("x"), p.get("y"), p.get("placedX"), p.get("placedY"),
+                  actual.get("x"), actual.get("y")]
+        require(all(type(v) in (int, float) and math.isfinite(v) for v in coords), "Missing unit position")
+        x, y, px, py, ax, ay = coords
+        require(234 <= x <= 394 and 174 <= y <= 244, "Invalid formation target")
+        rows.append(dict(wave=info["wave"], unit_id=p["id"], role=p["role"],
+                         symbol=u.get("symbol", u.get("kind")), grade=u.get("grade", u.get("tier")),
+                         owner=u.get("owner", ""), target_x=x, target_y=y, placed_x=px, placed_y=py,
+                         entry_x=ax, entry_y=ay, displacement=round(math.hypot(px-x, py-y), 3),
+                         entry_shift=round(math.hypot(ax-px, ay-py), 3)))
+    return rows
 
 
 def inspect(info, receipt):

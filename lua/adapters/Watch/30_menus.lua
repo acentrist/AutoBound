@@ -19,7 +19,7 @@ function W.door()
    W.present("door")
    local b=W.b
    local m=b.awakeningModal
-   if not m or not m.doors then return W.wait("door reveal")end
+   if not m or not m.doors or m.t and m.t<2.2 then return W.wait("door reveal")end
    local function read()
       local offer=b.endless.doorOffer
       local cards={}
@@ -104,7 +104,9 @@ function W.cores()
    W.hand=hand
    local v={cards=ids(h.offers),held=W.inventory(),order=coreSelectionsMade+1,attempt=hand.attempt,
             price=h.rerollCost,spent=hand.spent,essence=jungsu,free=coreFreeRerollsRemaining}
-   local a=F.core(v)
+   if not h._btnRects then return W.wait("core controls")end
+   v.canSkip=not not h._btnRects.skip
+   local a=F.visibleCore(v)
    local kind=a.discard and "defer"or a.kind
    if hand.replacement then
       assert(kind=="select"and hand.replacement==a.id,"Different replacement after discard")
@@ -117,12 +119,20 @@ function W.cores()
    end
    if kind=="select"then p="core_card"..a.pos
    else
-      local key=kind=="defer"and "back"or kind
+      local key=(kind=="defer"or kind=="park")and "back"or kind
       if not (h._btnRects and h._btnRects[key])then return W.wait("core "..key)end
       p=key=="back"and "core_back"or "core_right"
+      if key=="skip"then
+         if W.find("core_skip")then p="core_skip"
+         elseif h._btnRects.reroll then return W.wait("dedicated skip control")end
+      end
    end
    return W.issue("core_"..kind,p,{input=v,choice=a},function()
-      if kind=="defer"then
+      if kind=="park"then
+         if not ui._deferredCoreSelect or h.active then return end
+         assert(held(v.held)and #v.held==8 and coreSelectionsMade==v.order-1,"Inventory changed on Back")
+         W.hand=nil
+      elseif kind=="defer"then
          if not ui._deferredCoreSelect then return end
          assert(held(v.held)and #v.held==8,"Inventory changed on defer")
          local remaining={}
@@ -146,6 +156,8 @@ function W.cores()
       return {held=W.inventory(),order=coreSelectionsMade,free=coreFreeRerollsRemaining,essence=jungsu}
    end,function()
       return h.active and ui._coreSelect==h and same(h.offers,v.cards)and jungsu==v.essence
+             and h._btnRects and (not not h._btnRects.skip)==v.canSkip
+             and not (kind=="skip"and p=="core_right"and h._btnRects.reroll)
              and coreFreeRerollsRemaining==v.free and h.rerollCost==v.price and held(v.held)
    end)
 end

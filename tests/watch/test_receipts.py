@@ -44,6 +44,20 @@ class Receipts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Placement mismatch"):
             confirm("place", goal, dict(got, y=215))
 
+    def test_entry_positions_preserve_the_two_lines(self):
+        info = dict(wave=1, roster=[dict(id=1, symbol="H"), dict(id=2, symbol="A")], positions=[
+            dict(id=1, role="carry", x=394, y=209, placedX=394, placedY=209),
+            dict(id=2, role="spare", x=304, y=209, placedX=304, placedY=209)])
+        entries = [dict(id=1, x=394, y=209), dict(id=2, x=304, y=209)]
+        actual = dict(ids=[1, 2], atEntry=entries)
+        front, rear = lineup.positions(info, actual)
+        self.assertEqual(front["entry_x"] - rear["entry_x"], 90)
+        self.assertEqual(front["entry_shift"], 0)
+        with self.assertRaisesRegex(ValueError, "entry positions"):
+            lineup.positions(info, dict(actual, atEntry=entries[::-1]))
+        with self.assertRaisesRegex(ValueError, "unit position"):
+            lineup.positions(info, dict(actual, atEntry=[entries[0], dict(id=2, x=304)]))
+
     def test_omen_and_hire_trait(self):
         view = dict(cards=[dict(sym="W", grade="normal", trait="14")], pos=1)
         got = dict(symbol="W", grade="normal", trait="14")

@@ -41,17 +41,19 @@ local function enter()
        _itemOffers={{id="51",maxLevel=2,prices={4,6}}},_shopSectionRect=rect(300),
        _itemShopSlotRects={rect(400)},_itemRerollCost=2,_spinButtonRect=rect(500),_battleStartRect=rect(800)}
 end
-local rotation,battle
+local rotation,battle,loadingStage,loadingMachine
 local function press(x,y,button)
    local b=battlefield
    if x==20 then
+      assert(not loadingStage,"Play repeated during a transition")
       mode.active=true
    elseif x==40 then
-      mode.active=false;mainmenu.stageSelect={open=true,endless=true}
+      mode.active=false;loadingStage=tick
    elseif x==60 then
+      assert(not loadingMachine,"Stage repeated during a transition")
       mainmenu.stageSelect.diffActive=true;mainmenu.stageSelect.selectedStage=1
    elseif x==70 then
-      mainmenu.stageSelect=nil;machine.active=true
+      mainmenu.stageSelect.diffActive=false;loadingMachine=tick
    elseif x==80 then enter()
    elseif x==100 then
       assert(button==2 and b.wave.id==0)
@@ -76,7 +78,7 @@ local function press(x,y,button)
    elseif x==800 then
       assert(b.mode=="spin"and not slot.spin.active and spinsLeft==0)
       b.wave.id=b.wave.id+1;b.mode="battle";battle=tick
-      b.allies={{alive=true,rosterIndex=1,sym="W"}}
+      b.allies={{alive=true,rosterIndex=1,sym="W",x=394,y=209}}
    elseif x==900 then
       error("Unexpected speed click")
    else error("Unmapped input "..x.."/"..y)end
@@ -117,6 +119,12 @@ function testFrames()
    for frame=1,1200 do
       tick=frame
       time=time+1/60
+      if loadingStage and tick-loadingStage==22 then
+         loadingStage=nil;mainmenu.stageSelect={open=true,endless=true}
+      end
+      if loadingMachine and tick-loadingMachine==22 then
+         loadingMachine=nil;mainmenu.stageSelect=nil;machine.active=true
+      end
       if rotation and tick-rotation==14 then
          slot.spin.active=false;slot.result.checked=true;rotation=nil
       end

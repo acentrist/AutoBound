@@ -23,11 +23,13 @@ def main():
         print(f"Verified build {info['options']['build']} and compiled the input driver.")
     else:
         require(not (args.inspect or args.trace or args.waves), "Launch settings do not apply to replay")
-        waves = []
-        report = audit(args.verify, waves)
+        waves, formation = [], []
+        report = audit(args.verify, waves, formation)
         write(args.verify / "session.json", report)
         if waves:
             write_csv(args.verify / "waves.csv", waves)
+        if formation:
+            write_csv(args.verify / "formation.csv", formation)
         print(json.dumps(report, ensure_ascii=True, indent=2))
         if report["reason"] == "blocked":
             raise SystemExit(2)

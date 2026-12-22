@@ -10,7 +10,7 @@ from autobound.watch.controls import Screens
 from autobound.watch.input_checks import ManualCores, Replacement, confirm, number, settlement
 
 
-def verify(events, result, options, waves=None):
+def verify(events, result, options, waves=None, formation=None):
     counts = Counter()
     actions_this_wave = Counter()
     deployed = {}
@@ -70,6 +70,9 @@ def verify(events, result, options, waves=None):
                 battle = receipt["wave"]
                 fighters = receipt["fighters"]
                 deployed = lineup.inspect(info, receipt)
+                rows = lineup.positions(info, receipt)
+                if formation is not None:
+                    formation.extend(rows)
             elif name == "door":
                 require(closed == 30 + 10 * info["depth"] and last_door != closed, "Unexpected door wave")
                 last_door = closed
@@ -178,10 +181,10 @@ def verify(events, result, options, waves=None):
                 detail=result.get("detail"))
 
 
-def audit(folder, waves=None):
+def audit(folder, waves=None, formation=None):
     mods = folder / "mods"
     manifest = load(folder / "manifest.json")
     require(manifest["mode"] == "watch" and manifest["schema"] == 1
             and manifest["program"] == digest(mods / MOD / "watch.lua")
             and manifest["patch"] == digest(mods / MOD / "lovely.toml"), "Watch source changed")
-    return verify(read_lines(mods / "watch.jsonl"), load(mods / "result.json"), manifest["options"], waves)
+    return verify(read_lines(mods / "watch.jsonl"), load(mods / "result.json"), manifest["options"], waves, formation)

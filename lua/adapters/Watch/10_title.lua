@@ -51,6 +51,23 @@ local function onMachine()
    local name,id=screen()
    return name=="nudge"and id~=nil
 end
+-- During the slide from mode to stage the title is briefly visible again.
+-- Similarly the departing difficulty panel reveals the previous stage page.
+-- Acknowledge the destination only when its own control has been drawn.
+local nextScreen={
+   title={endless=true,confirm=true},confirm={endless=true,stage=true},
+   endless={stage=true,confirm=true},stage={difficulty=true},
+   difficulty={nudge=true},nudge={field=true}
+}
+local function arrived(from)
+   local name,id=screen()
+   if not nextScreen[from][name]then return end
+   if name=="field"then
+      if not battlefield or not battlefield.endless or not ui
+         or menuPlayTransition and menuPlayTransition.active then return end
+   elseif not id or not W.find(id)then return end
+   return name
+end
 local function pick(a,up,i,key)
    local info={slot=i,key=key}
    if not a.pick then
@@ -147,17 +164,15 @@ function W.title()
       return
    end
    if label=="fade"then return W.wait("title transition")end
-   if W.titleChosen==label then return W.wait("leaving "..label)end
    W.present(label)
    if not id then return W.wait(label.." transition")end
    if label=="nudge"and prepare()then return end
    return W.issue("menu_"..label,id,{screen=label},function()
-      local after=screen()
-      if after~=label then
-         W.titleChosen=label
+      local after=arrived(label)
+      if after then
          if label=="nudge"then W.nudgeChosen=true end
          return {screen=after}
       end
-   end,function()local current,control=screen();return current==label and control==id end,15)
+   end,function()local current,control=screen();return current==label and control==id end,25)
 end
 end

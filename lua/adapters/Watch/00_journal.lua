@@ -58,6 +58,28 @@ function W.status(task,force)
    W.file("progress.txt",("W%d | HP %s | %s | %d actions | %ds%s"):format(
         W.wave,tostring(W.hp or "-"),task,W.accepted,now,W.line and " | "..W.line or ""))
 end
+-- Only name a purchase or promotion once the game has confirmed it.
+function W.progress(p,r)
+   local name,info=p.name,p.info
+   local function label(kind,id)
+      return W.labels and W.labels[kind][id]or tostring(id)
+   end
+   local line
+   if name=="menu_favorite_pick"or name=="menu_favorite_on"then
+      line="Rate-up "..r.slot.." | "..r.key
+   elseif name=="menu_stand"then
+      line="Reserved "..label("stone",r.id).." | "..r.reserved.." Originite"
+   elseif name=="stone"then line="Activated "..label("stone",r.id)
+   elseif name=="core_select"then line="Equipped "..label("core",info.choice.id)
+   elseif name=="core_discard"then line="Removed "..label("core",r.id)
+   elseif name=="shop_buy"then
+      line=("Bought %s Lv%d | %d Essence left"):format(label("item",r.id),r.level,r.essence)
+   elseif name=="promote"then line="Promoted to "..Expedition.book.forms[r.form].name
+   elseif name=="awaken"then line="Awakening "..r.stage.." | "..label("awakening",r.choice)
+   elseif name=="door"then line="Door "..info.depth.." | "..r.reward
+   end
+   if line then W.status(line,true)end
+end
 function W.finish(reason,message)
    if W.done then return end
    W.done=true
@@ -72,6 +94,7 @@ function W.finish(reason,message)
 end
 function W.failed(err)
    local msg=tostring(err):gsub("\\","/"):gsub("[A-Za-z]:/[^\n]-/([^/\n]+%.lua:)","%1")
+   if W.blocked then pcall(W.blocked)end
    W.finish("blocked",(msg:match("^[^\n]+")or "Unknown error"):sub(1,280))
 end
 function W.traceState(label,info)

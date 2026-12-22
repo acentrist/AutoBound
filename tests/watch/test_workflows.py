@@ -30,6 +30,7 @@ class Workflows(unittest.TestCase):
             vm.execute(f"testInteraction({lua_value(name)},{lua_value(variation)})")
         result = load(root / "result.json")
         events = list(read_lines(root / "watch.jsonl"))
+        self.progress = (root / "progress.txt").read_text(encoding="utf8")
         if error:
             self.assertEqual(result["reason"], "blocked")
             self.assertIn(error, result["detail"])
@@ -48,6 +49,14 @@ class Workflows(unittest.TestCase):
         out = self.play("rerollShop")
         self.assertEqual(out["shop_essence"], 5)
         self.assertEqual(out["actions"], 4)
+        self.assertIn("Bought " + assemble.labels()["item"]["51"] + " Lv1 | 6 Essence left", self.progress)
+
+    def test_no_skip_button(self):
+        self.assertEqual(self.play("constrainedCore")["transactions"], {"core_select": 1})
+        self.assertEqual(self.play("constrainedCore", True)["transactions"], {"core_park": 1})
+
+    def test_every_three_card_nudge_hand_without_skip_or_redraw(self):
+        self.assertEqual(self.play("everyOpeningHand")["actions"], 0)
 
     def test_stone_precedence_and_free_spin(self):
         out = self.play("spinStone")
@@ -69,10 +78,14 @@ class Workflows(unittest.TestCase):
     def test_intake(self):
         self.assertEqual(self.play("mergeByDrag")["actions"], 3)
         self.assertEqual(self.play("mergeByDrag", True, "preview differs")["actions"], 1)
+        self.assertEqual(self.play("mergeByDrag", "hidden", "unit unavailable")["actions"], 1)
+        self.assertEqual(self.play("mergeByDrag", "stop")["actions"], 1)
 
     def test_promotion_and_awakening(self):
         out = self.play("rankAndAwaken")
         self.assertEqual(out["transactions"], {"promote": 2, "awaken": 1})
+        self.assertIn("Promoted to Seraph", self.progress)
+        self.assertIn("Awakening 1 | Long Reach", self.progress)
         for step, error in [("class", "Wrong class"), ("trait", "Wrong promotion"), ("awakening", "Wrong awakening")]:
             with self.subTest(step=step):
                 self.play("rankAndAwaken", step, error)
