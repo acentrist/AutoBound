@@ -129,6 +129,8 @@ class HoldEvidence(unittest.TestCase):
         self.assertEqual((summary["actions"], summary["absorption"]["grouped"]), (1, 0))
         progress = receipts.verify(events[:-1], None, options, progress=True)
         self.assertEqual((progress["pending"], progress["next_step"]), ("bulk_intake", "receipt"))
+        self.assertEqual(progress["absorption"]["unfinished"], {"observed": 2, "remaining": 4})
+        self.assertEqual(progress["absorption"], summary["absorption"])
         with self.assertRaisesRegex(ValueError, "Unrequested"):
             receipts.verify(*journal(case, enabled=False))
         with self.assertRaisesRegex(ValueError, "Unexpected hold"):

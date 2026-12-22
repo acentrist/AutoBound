@@ -89,6 +89,10 @@ try {
     Write-Host 'Starting a private Stage 1 Endless session. F8 in Slotbound stops play.'
     Write-Host 'Purchases apply only to this run. No saves, achievements or scores will be published.'
     Write-Host 'Hover to inspect. Combat speed and F8 are yours. Other game commands are ignored.'
+    if (!$InspectTitle) {
+        if ($NoBulk) { Write-Host 'Absorption mode   Individual only (-NoBulk).' }
+        else { Write-Host 'Absorption mode   Hold for verified groups. Individual for marks and other transfers.' }
+    }
     Write-Host 'Keep this window open. Progress and decisions are saved in the run folder.'
     Start-Process -FilePath $SteamExe -WindowStyle Hidden -ArgumentList @('-applaunch','4459590','--disable-console','--mod-dir',('"'+$mods+'"'))
     while ($true) {

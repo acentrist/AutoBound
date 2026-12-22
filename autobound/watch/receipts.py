@@ -212,6 +212,12 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
     completed = previous_close - opening if started else 0.0
     timing = dict(opening_s=round(opening, 3) if started else None, closed_s=round(completed, 3),
                   preparation_s=round(completed-battle_seconds, 3), combat_s=round(battle_seconds, 3))
+    absorption = dict(mode="hold" if options.get("bulk") else "individual",
+                      individual=counts["intake"], groups=counts["bulk_intake"], grouped=grouped,
+                      individual_s=round(single_seconds, 3), grouped_s=round(hold_seconds, 3))
+    if pending and "hold" in pending:
+        proof = pending["hold"]
+        absorption["unfinished"] = dict(observed=proof.taken, remaining=len(proof.remaining))
     if progress and result is None:
         require(num > 0, "No complete startup event yet")
         return dict(reason="unsealed", waves=closed, observed_wins=wins, observed_losses=losses,
@@ -220,16 +226,15 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                     pending=pending and pending["name"],
                     next_step=pending and (pending["expected"][0] if pending["expected"] else "receipt"),
                     last_lineup=deployed, current_speed=speeds[-1] if speeds else None,
-                    target=options["waves"], timing=timing)
+                    target=options["waves"], timing=timing, absorption=absorption)
     require(done and result is not None, "Session has no final receipt")
     report = dict(reason=result["reason"], waves=closed, actions=actions, transactions=dict(counts),
                   observed_wins=wins, observed_losses=losses, without_result=closed-wins-losses,
                   frames=frame, events=num, minimum_hp=minimum, native_speeds=sorted(observed), elapsed_s=round(at, 3),
                   damage_waves=damage, spin_gold=total_spent, shop_essence=shop_spent,
                   detail=result.get("detail"), timing=timing)
-    if options.get("bulk"):
-        report["absorption"] = dict(individual=counts["intake"], groups=counts["bulk_intake"], grouped=grouped,
-                                    individual_s=round(single_seconds, 3), grouped_s=round(hold_seconds, 3))
+    if "bulk" in options and not options["inspect"]:
+        report["absorption"] = absorption
     return report
 
 
