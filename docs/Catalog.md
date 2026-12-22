@@ -160,7 +160,8 @@ Allow several hours for a full capture. The default in-game timeout is eleven ho
 To explicitly compare against the latest accepted pair in this checkout, save the path before launching the test.
 
 ```powershell
-$old = python -B -c "import query; print(query.newest())"
+$old = python -B -X utf8 -c "from autobound.catalog.query import newest; print(newest())"
+if ($LASTEXITCODE) { throw 'An accepted full mechanics capture is required for comparison' }
 $name = (Get-Content -Raw -LiteralPath (Join-Path $old 'manifest.json') | ConvertFrom-Json).catalog
 pwsh -NoProfile -File .\scripts\Capture.ps1 -WithMechanics -Previous (Join-Path .\output $name) -PreviousMechanics $old
 ```

@@ -87,4 +87,11 @@ class Layout(unittest.TestCase):
             for command in re.findall(r"-m autobound ([\w-]+)", text):
                 if command != "--help":
                     self.assertIn(command.replace("-", "_"), COMMANDS)
+            for command in re.findall(r'python[^\n"]* -c "([^"]+)"', text):
+                for node in ast.walk(ast.parse(command)):
+                    if isinstance(node, ast.ImportFrom):
+                        self.assertIsNotNone(find_spec(node.module), (guide.name, node.module))
+                    elif isinstance(node, ast.Import):
+                        for alias in node.names:
+                            self.assertIsNotNone(find_spec(alias.name), (guide.name, alias.name))
             self.assertNotRegex(text, r"python(?: -B)?(?: -X utf8)? (?:\.\\)?[a-z_]+\.py\b")

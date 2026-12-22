@@ -109,7 +109,7 @@ The historical wrapper ran the [connected path logic](../lua/capture/Lab/98_seri
 To re-evaluate a later accepted full mechanics capture that is already available, supply its folder to `--snapshot`. This uses the full label panel. Compare matching labels and assumptions before drawing conclusions about a version change. The full reference required for this optional import is absent here.
 
 ```powershell
-$source = python -B -c "import query; print(query.newest())"
+$source = python -B -X utf8 -c "from autobound.catalog.query import newest; print(newest())"
 if ($LASTEXITCODE) { throw 'An accepted full mechanics capture is required for import' }
 python -B -X utf8 -m autobound supply --snapshot $source --out .\output\rechecked
 ```
