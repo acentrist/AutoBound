@@ -1,20 +1,55 @@
 #requires -Version 7.2
-[CmdletBinding()]
+[CmdletBinding(DefaultParameterSetName='Play')]
 param(
-    [ValidateRange(0,9999)][int]$Waves = 0,
-    [string]$GameDir = 'C:\Program Files (x86)\Steam\steamapps\common\Slotbound',
-    [string]$SteamExe = 'C:\Program Files (x86)\Steam\steam.exe',
-    [string]$LovelyZip,
-    [string]$RunDir,
-    [string]$Resume,
-    [switch]$NoPointer,
-    [switch]$TraceLayout,
-    [switch]$InspectTitle,
-    [switch]$AssembleOnly
+    [Parameter(ParameterSetName='Play')][ValidateRange(0,9999)][int]$Waves = 0,
+    [Parameter(ParameterSetName='Play')][string]$GameDir,
+    [Parameter(ParameterSetName='Play')][string]$SteamExe,
+    [Parameter(ParameterSetName='Play')][string]$LovelyZip,
+    [Parameter(ParameterSetName='Play')][string]$RunDir,
+    [Parameter(ParameterSetName='Play')][ValidateNotNullOrEmpty()][string]$Resume,
+    [Parameter(ParameterSetName='Play')][switch]$NoPointer,
+    [Parameter(ParameterSetName='Play')][switch]$TraceLayout,
+    [Parameter(ParameterSetName='Play')][switch]$InspectTitle,
+    [Parameter(ParameterSetName='Play')][switch]$AssembleOnly,
+    [Parameter(ParameterSetName='Progress', Mandatory)][ValidateNotNullOrEmpty()][string]$Progress,
+    [Parameter(ParameterSetName='Verify', Mandatory)][ValidateNotNullOrEmpty()][string]$Verify
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-. (Join-Path $PSScriptRoot 'Workspace.ps1')
+. (Join-Path $PSScriptRoot 'Player.ps1')
+$mode = $PSCmdlet.ParameterSetName
+if ($mode -ne 'Play') {
+    $folder = (Resolve-Path -LiteralPath $PSBoundParameters[$mode]).Path
+    $json = $player.Report($folder, $mode -eq 'Progress')
+    Write-Output $json
+    if ($mode -eq 'Verify' -and ($json | ConvertFrom-Json -AsHashtable).reason -eq 'blocked') { exit 2 }
+    return
+}
+if (!$SteamExe) {
+    $steamHome = Get-ItemPropertyValue -LiteralPath 'HKCU:\Software\Valve\Steam' -Name SteamPath -ErrorAction SilentlyContinue
+    if (!$steamHome) { $steamHome = Join-Path ${env:ProgramFiles(x86)} 'Steam' }
+    $SteamExe = Join-Path $steamHome 'steam.exe'
+}
+if (!$GameDir) {
+    $root = Split-Path -Parent $SteamExe
+    $libraries = @($root)
+    $index = Join-Path $root 'steamapps\libraryfolders.vdf'
+    if (Test-Path -LiteralPath $index -PathType Leaf) {
+        foreach ($line in Get-Content -LiteralPath $index) {
+            if ($line -match '^\s*"path"\s+"([^"]+)"') { $libraries += $Matches[1].Replace('\\','\') }
+        }
+    }
+    foreach ($library in $libraries) {
+        $apps = Join-Path $library 'steamapps'
+        $candidate = Join-Path $apps 'common\Slotbound'
+        if ((Test-Path -LiteralPath (Join-Path $apps "appmanifest_$($player.SteamId).acf") -PathType Leaf) -and
+            (Test-Path -LiteralPath (Join-Path $candidate 'Slotbound.exe') -PathType Leaf)) {
+            $GameDir = $candidate
+            break
+        }
+    }
+    if (!$GameDir) { throw 'Slotbound was not found in the Steam libraries. Check the installation or specify -GameDir.' }
+}
 $GameDir = (Resolve-Path -LiteralPath $GameDir).Path
 $gameExe = Join-Path $GameDir 'Slotbound.exe'
 $loader = Join-Path $GameDir 'winmm.dll'
@@ -37,16 +72,16 @@ if (!$RunDir) {
     $RunDir = Join-Path $runs ('watch-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0,6))
 }
 $RunDir = [IO.Path]::GetFullPath($RunDir, (Get-Location).Path)
-$buildArgs = @('--assemble',$RunDir,'--game',$GameDir,'--waves',$Waves)
-if ($Resume) {
+$source = ''
+if ($PSBoundParameters.ContainsKey('Resume')) {
+    if ([string]::IsNullOrWhiteSpace($Resume) -or $InspectTitle) { throw 'Resume needs a source and cannot inspect the title.' }
     $source = if ($Resume -ieq 'latest') { 'latest' } else { (Resolve-Path -LiteralPath $Resume).Path }
-    $buildArgs += '--resume', $source
 }
-if ($TraceLayout) { $buildArgs += '--trace' }
-if ($NoPointer) { $buildArgs += '--no-pointer' }
-if ($InspectTitle) { $buildArgs += '--inspect' }
-& $python -B -X utf8 $AutoBoundCli watch @buildArgs
-if ($LASTEXITCODE) { throw 'Watch assembly did not pass. No game files were changed.' }
+$player.Assemble($GameDir, $RunDir, $Waves, [bool]$TraceLayout, [bool]$InspectTitle, !$NoPointer, $source)
+if ($player.InstalledBuild -ne $player.Build) {
+    Write-Warning (("Slotbound build {0} is newer than catalog {1}. Continuing with runtime checks. " +
+                   "An incompatible screen, save or transaction will stop this run.") -f $player.InstalledBuild, $player.Build)
+}
 Write-Host "Run folder  $RunDir"
 if ($AssembleOnly) { return }
 
@@ -94,7 +129,7 @@ try {
         Write-Host 'Each absorption uses one donor and a confirmed imprint choice.'
     }
     Write-Host 'Keep this window open. Progress and decisions are saved in the run folder.'
-    Start-Process -FilePath $SteamExe -WindowStyle Hidden -ArgumentList @('-applaunch','4459590','--disable-console','--mod-dir',('"'+$mods+'"'))
+    Start-Process -FilePath $SteamExe -WindowStyle Hidden -ArgumentList @('-applaunch',[string]$player.SteamId,'--disable-console','--mod-dir',('"'+$mods+'"'))
     while ($true) {
         Start-Sleep -Milliseconds $pollMs
         if (!$launched) {
@@ -178,12 +213,11 @@ if ($failure) {
     throw $failure
 }
 Write-Host 'Temporary loader removed. Checking the local journal.'
-& $python -B -X utf8 $AutoBoundCli watch --verify $RunDir
-if ($LASTEXITCODE -eq 2 -and (Test-Path -LiteralPath (Join-Path $RunDir 'session.json'))) {
+$summary = $player.Report($RunDir, $false) | ConvertFrom-Json -AsHashtable
+if ($summary.reason -eq 'blocked') {
     throw "AutoBound stopped at an unconfirmed control. See session.json and mods\blocked.json under $RunDir"
 }
-if ($LASTEXITCODE) { throw "The session could not be verified. See $RunDir" }
-$summary = Get-Content -LiteralPath (Join-Path $RunDir 'session.json') -Raw | ConvertFrom-Json -AsHashtable
+Write-Host ("Stopped after W{0} ({1})." -f $summary.waves, $summary.reason)
 if ($summary.ContainsKey('checkpoint') -and !$summary.observed_losses -and $summary.reason -ne 'defeat') {
     Write-Host ("Private checkpoint verified after W{0}. To continue from this folder, run" -f $summary.checkpoint.after)
     Write-Host ('.\AutoBound.cmd -Resume "{0}"' -f $RunDir)
