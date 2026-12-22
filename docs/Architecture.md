@@ -2,6 +2,21 @@
 
 The local repository targets Slotbound Stage 1 Endless on Windows. Run the commands here from the checkout root. The Python tools need Python 3.11 or newer. Integration checks use PowerShell 7.2+, Git, the installed game files and the game's LuaJIT library. A running Steam client is needed only for a real launch.
 
+## What runs a battle
+
+The accelerated expedition is an AutoBound test harness inside the installed game. AutoBound supplies the isolated run, player decisions and timing. Slotbound supplies the battlefield object, actors, abilities, enemies, combat updates and wave outcomes.
+
+For example, [the private session](../lua/capture/Lab/98_journey.lua) creates a Stage 1 battlefield. Each battle tick advances its study clock and calls the game's `b:update(dt)`. The [wave loop](../lua/capture/Lab/98_series.lua) passes `1/60` and records the game's wave-end event and resulting payouts. The [expedition observer](../lua/simulator/Expedition/00_driver.lua) records what changed. It can call the next update without waiting for the next display frame. The reported speed is simulated encounter time divided by elapsed wall time.
+
+| Execution path | Where actions come from | What the result establishes |
+|---|---|---|
+| [Expedition](Expedition.md) | A detached run inside Slotbound uses supplied research, a draw label, game handlers, direct placement and controlled selection. | The chosen decisions and the installed combat engine produced that particular path. Animation delays and physical clicks are outside this test. |
+| [Practice](Practice.md) | The game loads the active profile. A driver dispatches callbacks and can set up interactions directly. | The observed transactions and battles settled with those unlocks. A blocked mouse click can still go undetected. |
+| [Watch](Watch.md) | A reader of game state sends ordinary input events to the running game and requests native 3× through its button. | The recorded screens, actions and settlements went through the input path at normal render timing. |
+| [Replay](../autobound/policy/policy_replay.py) | A separate LuaJIT state recomputes decisions from archived inputs. Python checks the ledger. | Replay checks consistency without running a second battle. It cannot determine whether another draw would win. |
+
+Every live path keeps saves and score reporting isolated. Internal observations can include the current reel strips. No package needs a copy of Slotbound's executable or its artwork.
+
 ## Follow one decision
 
 1. [Extract the tables](Catalog.md) into a new build directory. Review changed identities, hooks, costs, eligibility and effects. The [build check](../autobound/catalog/build.py) ties the observations to the four installed binaries.
