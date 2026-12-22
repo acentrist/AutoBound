@@ -13,6 +13,7 @@ Two private Stage 1 Endless expeditions through W1000 are [verified](../output/s
 | 5. Organization | The package separates pure decisions, game adapters, reports and tests. An extracted archive started Slotbound with the active profile. | Recheck the release after the live fixes. [Full export validation](Catalog.md#working-with-a-full-mechanics-capture) runs separately after a new collection. |
 | 6. Visible play | The [watch driver](Watch.md) passed W50 at 7 HP in a continuous run with both rate-ups, Stone spins, shop purchases, two inventory replacements and the first door. | Validate W1–151 in one visible session, including the transition to followers, doors and cleanup. |
 | 7. Hold to absorb | The [mechanics study](Mechanics.md) tested victim order, lock exclusions, actual removal, matching upgrades and release. | Verify the player controls and enable batching only for groups that preserve the strategy and save time after locking. |
+| 8. Private continuation | Earlier Watch launches muted both checkpoint functions and never kept a resumable slot. | Exercise a private, game-generated save across two launches. Validate the first restored field and keep the ordinary Steam save untouched. |
 
 ### Visible play checks
 
@@ -38,6 +39,14 @@ Keep the active session on individual transfers. Use it to measure contiguous wo
 The [roster replay](../tests/watch/reconstruction.lua) used all 2,433 individual transfers from the practice session. With the [D reservation change](Menus.md#reserving-d-for-bloodline), single-family groups without Lunchbox gave 877 overlapping candidate starts. Allowing a new family at a higher grade and tracking each Lunchbox gave 1,313 starts, including 994 with several grades and 608 with Lunchbox. The current individual choices agreed with 12,878 projected steps. A second pass fixed the selected donor and reversed each remaining family to model a different distance order. Every step used the same recipient and both passes finished with identical levels and marks.
 
 On 422 starts the Endurance rule preferred Overlord over Earthquake from W90 onward. On another 88 starts an available D took priority over a sixth archer. This replay compares possible groups with today's individual choices on recorded inputs. Overlapping starts do not count as independent deliveries or measured time savings.
+
+### Private continuation
+
+1. Keep the current W151 test on its original driver. Earlier journals describe decisions and observed outcomes. They lack the complete game state needed to continue.
+2. Inspect the game's Endless slot interface and when it makes a checkpoint. Keep the profile, publishing, achievement and default filesystem guards in place. Only the private run may supply a checkpoint.
+3. Prefer a completed wave boundary with no outstanding choice or delivered transaction. Keep the last complete checkpoint if an interruption cuts a write short. Reject a wrong build, mode, stage, wave or incomplete save. Never load executable text from a checkpoint.
+4. Start the next private session through the title. Check the restored roster, imprints, paid capacity, locks, inventory, balances and wave before allowing any new input. Verify a clean stop and a second process. Keep evidence for a resumed segment separate from a continuous W1 result.
+5. Document what F8, closing the game and a forced exit can recover. Do not promise that killing a process will create a checkpoint.
 
 ## Work in order
 
