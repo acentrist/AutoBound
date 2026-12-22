@@ -95,6 +95,12 @@ Keep candidate stops 6–64 and already accepted stops. Group each column by whi
 
 On the Nudge sample the historical plans projected 482 direct target jackpots and the actual first reveals supplied 447. The restricted windows contain 442 direct target jackpots. With these windows, adding a downward Nudge opportunity to the score raises the sum of nominal target jackpot probabilities from 28.4 to 75.7 across the 1,389 spins. It reduces lines for the chosen symbol from 8,630 to 8,389. Both calculations assume three available downward buttons and no hints. The 47.3 difference is conditional on those assumptions. It does not measure additional recruits or victories. Keep the observed direct result separate from the model.
 
+## Reserving D for Bloodline
+
+The original planner can turn a W order into a D order after allocating archer slots. A sixth support can then occupy the last paid slot. In the individual Watch session, W70–100 targeted recruits 31 times with Bloodline equipped. Only three plans had a matching donor, including one hired before the spin. The sixth archer and an empty reserve appeared together in 29 battle formations. The team eventually reached Overlord 4 at W102 and four followers at W103.
+
+The [Watch allocation](../lua/policy/Intake/05_bloodline.lua) looks for a spare untrained Normal or Advanced D when the recruitment order lacks a reserve. Prefer lower slot cost, then Normal. Try free capacity first. Only while the team is ready and outside pressure, a sixth or seventh archer at the bottom of the existing value order can yield its slot. That archer must have no Earthquake. At least five archers with eight combined levels of Blind must remain. This decision requires an actual matching donor. The next first-spin transfer still uses the individual prompt. The same allocator runs before and after each proposed group member.
+
 ## After recruitment
 
 The [supply rule](../lua/policy/Menus/16_supply.lua) checks each retained archer after the original planner reaches support. Seek W until every archer has Earthquake, then A until each has Blind 5. Finish Seraph in order with D for Execute 5, M for Transfer 4 and D for Relentless 5. Return to A for support. Recompute after every change. Bloodline can use a spare donor only. These are targets for legal spins within the current budget. The policy never waits indefinitely for a particular draw.

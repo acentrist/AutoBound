@@ -55,7 +55,8 @@ function comparePlan(record)
 end
 -- Recompute the visible adapter's decisions after every removal. Use the
 -- archived roster as the starting point, including its cost and pressure.
--- Its original policy kept a different seal donor from W90 on some boards.
+-- The historical policy redirected W to D later and could train a sixth
+-- archer in place of reserving an available D on a full board.
 local function checkGroup(r)
    if r.reason=="reserve"then return end
    local deploy=r.reason=="train"
@@ -68,7 +69,14 @@ local function checkGroup(r)
    local original=V.absorb(view,historical,nil,deploy)
    assert(original.victim==r.victim.id and original.receiver==r.before.id)
    local changed=first.victim~=original.victim
-   if changed then
+   local reserved=changed and team.saved.D and team.saved.D.id==original.victim
+   if reserved then
+      assert(view.seal and not team.context.pressure and historical.task=="first_recruit")
+      assert(#team.archers==5 and #historical.archers==6 and not historical.saved.D)
+      local last=historical.archers[6]
+      assert(T.mark(last,"earthquake")==0 and not team.keep[last.id]and team.free==0)
+      assert(team.keep[original.victim]=="seal"and team.saved.D.grade=="normal")
+   elseif changed then
       assert(view.wave>=90 and historical.task=="earthquake"and team.task=="recruits")
       assert(first.victim==historical.saved.W.id)
    end
@@ -99,7 +107,7 @@ local function checkGroup(r)
    expected[plan.receiver]=true
    for _,u in ipairs(view.units)do assert(expected[u.id]);expected[u.id]=nil end
    assert(not next(expected)and not next(rewards))
-   return {count=#plan.victims,changed=changed}
+   return {count=#plan.victims,changed=changed,reserved=not not reserved}
 end
 function compareIntake(test)
    local r,receipt=test.request,test.receipt

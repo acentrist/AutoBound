@@ -91,7 +91,7 @@ function W.view()
    v.harvest=true;v.guard=true;v.bastion=true;v.knight=true;v.spore=W.equipped("45")
    v.seal=W.equipped("15");v.double=W.equipped("07");v.hammer=W.equipped("26")
    local model=T.copy(v);model.context=c
-   return v,V.roster(model),raw
+   return v,Expedition.pilot.roster(model),raw
 end
 function W.plan()
    local view,team=W.view()

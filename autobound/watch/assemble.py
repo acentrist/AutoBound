@@ -23,7 +23,7 @@ BUILD = "27477013"
 MOD = "AutoBound"
 TOML = "Watch/lovely.toml"
 PILOT = (POLICY[0], POLICY[1], "Pivot/10_route.lua", *VANGUARD, PRIORITIES, *LONG_POLICY, *MENU_FILES,
-         "Menus/18_opening.lua", "Formation/10_spacing.lua", "Intake/10_hold.lua")
+         "Menus/18_opening.lua", "Formation/10_spacing.lua", "Intake/05_bloodline.lua", "Intake/10_hold.lua")
 PLATFORM = ("Watch/00_journal.lua", "Watch/01_guard.lua", "Watch/02_events.lua", "Watch/03_layout.lua",
             "Watch/04_input.lua", "Watch/05_pointer.lua")
 CONTROLS = ("Watch/10_title.lua", "Watch/20_field.lua", "Watch/30_menus.lua", "Watch/40_spins.lua",

@@ -48,7 +48,7 @@ function H.plan(view,team,first,deploy)
       v.units=remaining
       v.used=v.used-T.cost(u)
       if not deploy and v.used<=v.limit then break end
-      team=V.roster(v)
+      team=F.roster(v)
       if not team.late or not team.ready then break end
       a=V.absorb(v,team,nil,deploy)
    end

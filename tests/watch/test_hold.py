@@ -52,7 +52,7 @@ class HoldPlan(unittest.TestCase):
         function plan(deploy,donor)
            local m=T.copy(v)
            m.context=V.context(v.wave,{},false,{})
-           local t=V.roster(m)
+           local t=E.pilot.roster(m)
            local a=V.absorb(v,t,donor,deploy)
            return H.plan(v,t,a,deploy)
         end
@@ -115,6 +115,67 @@ class HoldPlan(unittest.TestCase):
         self.vm.execute("""
         assert(H.seconds(1)==.45 and H.seconds(2)==.95)
         assert(math.abs(H.seconds(22)-H.seconds(21)-.28)<1e-8)
+        """)
+
+    def test_bloodline_survives_a_sixth_archer_until_the_first_spin(self):
+        self.vm.execute("""
+        for _,level in ipairs({0,1,2})do
+           field(12)
+           local last=add(unit("A","advanced"))
+           if level>0 then
+              seraph.imprints[4]=mark("overlord",level)
+              for i=3,4 do v.units[i].imprints[2]=mark("earthquake")end
+           end
+           v.context=V.context(v.wave,{},false,{})
+           local legacy=V.roster(v)
+           assert(legacy.target=="D"and not legacy.saved.D and #legacy.archers==6)
+           local t=E.pilot.roster(v)
+           assert(#t.archers==5 and t.saved.D==reserve and t.free==0 and not t.keep[last.id])
+           assert(t.hero==phantom and t.seraph==seraph and t.keep[reserve.id]=="seal")
+           for i=3,7 do assert(t.keep[i]=="support")end
+           local order=E.pilot.supply(v,t)
+           assert(order.donor==reserve.id and order.target=="D")
+           local a=V.absorb(v,t,V.redeem(t,order),false)
+           assert(a.victim==reserve.id and a.reason=="reserve")
+           -- A batch stops before both the next spin's reserve and the
+           -- surplus archer, whose mark can still strengthen the line.
+           local p=assert(plan(false))
+           assert(#p.victims==12 and p.first==9)
+           local protected={}
+           for _,id in ipairs(p.protect)do protected[id]=true end
+           assert(protected[reserve.id]and protected[last.id])
+        end
+        """)
+
+    def test_bloodline_does_not_displace_defenders_or_consume_prisms(self):
+        self.vm.execute("""
+        local function reset()
+           field(0)
+           add(unit("A","advanced"))
+           v.context=V.context(v.wave,{},false,{})
+        end
+        local function unchanged()
+           local t=E.pilot.roster(v)
+           assert(not t.saved.D and #t.archers==6 and t.free==0,
+                  table.concat({t.task,#t.archers,t.free,reserve.grade,tostring(v.seal),tostring(v.context.pressure)},":"))
+        end
+        reset();v.context.pressure=true;unchanged()
+        reset();v.seal=false;unchanged()
+        reset();reserve.grade="prism";unchanged()
+        reset();reserve.grade="legendary";unchanged()
+        reset();reserve.traits={{id="32"}};v.used=v.used+1;unchanged()
+        reset()
+        for i=3,7 do v.units[i].imprints[1].level=1 end
+        v.units[#v.units].imprints={mark("blind",3)}
+        unchanged()
+        reset()
+        -- The first D no longer fits but a later zero-cost D does.
+        reserve.traits={{id="32"}};v.used=v.used+1
+        local free=unit("D","advanced")
+        free.traits={{id="14"}}
+        add(free)
+        local t=E.pilot.roster(v)
+        assert(t.saved.D==free and t.free==0 and #t.archers==6)
         """)
 
     def test_protect_before_unlock_and_respect_foreign_locks(self):
