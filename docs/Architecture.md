@@ -23,6 +23,8 @@ The [launcher](../scripts/Watch.ps1) assembles a separate mod from [reviewed sou
 
 The [screen audit](../autobound/watch/controls.py) checks the observed route and control ID. [Receipt checks](../autobound/watch/input_checks.py) validate spending, replacements and other effects. [Lineup reconstruction](../autobound/watch/lineup.py) checks the actor IDs at admission and compares placement with actual combat entry. [Journal verification](../autobound/watch/receipts.py) rejects overlapping requests, same-frame delivery, combat input and mismatched results. Reading an incomplete journal with `--progress` never creates a completed session report.
 
+The [player input filter](../lua/adapters/Watch/04_input.lua) sits at `love.handlers` after the native loop is initialized. It leaves mouse motion, resize, focus and quit alone. Controller calls from the adapter use the game's own handlers downstream of this boundary. Speed is the only permitted player action in combat. A mouse release requires a matching button press, a matching active wave and the same visible speed control. F8 sets a stop flag even if the key has been released by the next draw. The [event tests](../tests/watch/test_observer.py) cover the speed button, a controller input, stray releases and crossing screens. The [scene fixture](../tests/watch/test_scene.py) adds conflicting player commands to each frame of a two-wave session.
+
 ## Follow one decision
 
 1. [Extract the tables](Catalog.md) into a new build directory. Review changed identities, hooks, costs, eligibility and effects. The [build check](../autobound/catalog/build.py) ties the observations to the four installed binaries.

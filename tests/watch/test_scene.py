@@ -42,13 +42,15 @@ class WatchBoundary(unittest.TestCase):
 
 @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
 class Scene(unittest.TestCase):
-    def session(self, inspect, initial=3, change=True):
+    def session(self, inspect, initial=3, change=True, inputs=""):
         program, options, _ = assemble.compose(2, inspect=inspect)
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         source = Path(__file__).with_name("scene.lua").read_text(encoding="utf8")
         with Lua(DLL) as v:
             v.execute("package.loaded.lovely={mod_dir=" + lua_value(root.as_posix()) + "}")
             v.execute(source)
+            if inputs:
+                v.execute(inputs)
             v.execute("initialSpeed=" + str(initial or "nil") + ";changeManually=" + lua_value(change))
             v.execute(program)
             v.execute("testFrames()")
@@ -87,6 +89,49 @@ class Scene(unittest.TestCase):
                 self.assertEqual([r["native_speeds"] for r in self.waves],
                                  [f"{initial}x" if initial else "unknown"]*2)
                 self.assertNotIn("speed", report["transactions"])
+
+    def test_manual_input_cannot_play_the_game_or_change_a_pending_action(self):
+        result = self.session(False, change=False, inputs="""
+        love.handlers.wheelmoved=love.handlers.mousepressed
+        love.handlers.gamepadpressed=love.handlers.mousepressed
+        love.handlers.touchpressed=love.handlers.mousepressed
+        love.handlers.mousemoved=function(x,y)
+           hoverCount=(hoverCount or 0)+1
+        end
+        Controller.keyAction=function()return "spin"end
+        function injectTestInput(n)
+           local h=love.handlers
+           h.mousemoved(360,60)
+           h.mousepressed(500,60,1,false,1)
+           h.mousemoved(400,60)
+           assert(hoverCount==2*n)
+           h.mousereleased(400,60,1,false,1)
+           h.mousepressed(100,60,2,false,1)
+           h.mousereleased(100,60,2,false,1)
+           h.keypressed("space","space",false)
+           h.keyreleased("space","space")
+           h.touchpressed(1,400,60)
+           h.wheelmoved(0,1)
+           h.gamepadpressed({},"a")
+        end
+        """)
+        self.assertEqual(result["reason"], "horizon")
+        self.assertEqual(result["transactions"]["spin"], 2)
+        self.assertEqual(result["transactions"]["shop_buy"], 1)
+        self.assertEqual(result["native_speeds"], [3])
+        self.assertGreater(self.result["muted"]["input"], 1000)
+
+    def test_short_f8_press_is_captured_between_draws(self):
+        result = self.session(False, inputs="""
+        function injectTestInput(n)
+           if n==500 then
+              love.handlers.keypressed("f8","f8",false)
+              love.handlers.keyreleased("f8","f8")
+           end
+        end
+        """)
+        self.assertEqual(result["reason"], "operator")
+        self.assertEqual(result["frames"], 500)
 
     def test_intermediate_screen_is_not_a_receipt(self):
         self.session(False)

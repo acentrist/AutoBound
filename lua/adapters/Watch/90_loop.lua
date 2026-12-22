@@ -1,7 +1,7 @@
 -- Keep the native loop, timers and update frequency. Observe one completed draw per frame.
 do
 local function stopRequested()
-   if love.keyboard.isDown("f8")then return true end
+   if W.stopKey or love.keyboard.isDown("f8")then return true end
    if W.nextCheck and W.time()<W.nextCheck then return false end
    W.nextCheck=W.time()+.2
    local f=io.open(W.root.."stop.txt","rb")
@@ -35,6 +35,7 @@ end
 local original=assert(love.run)
 love.run=function(...)
    local loop=original(...)
+   W.protectInput()
    local draw=assert(love.draw)
    W.status("loading the native title",true)
    love.draw=function(...)

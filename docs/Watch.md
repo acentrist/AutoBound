@@ -6,7 +6,7 @@ Open [AutoBound.cmd](../AutoBound.cmd) to watch the game play through its own sc
 
 1. Use the Windows Steam installation of Slotbound build 27477013. Start Steam and close Slotbound. Leave the reviewed Nudge profile active with Stage 1 Endless and Prism unlocked. The opening expects 550 Gold, 2 Essence, 7 base HP, 8 paid slots and two free core redraws.
 2. Open [AutoBound.cmd](../AutoBound.cmd) in the extracted folder. Keep the console open while the game runs. The first launch needs an internet connection to obtain the pinned Lovely 0.10.0 archive. PowerShell 7.2+ and Python 3.11+ must be on PATH.
-3. Watch the normal game window. The console displays wave, HP, confirmed action count, elapsed time and current task. It also reports rate-ups, purchases, promotions, awakenings and door rewards. You can switch between 1×, 2× and 3× during battle. Leave preparation and menu inputs to AutoBound. Hold **F8** in the game to stop. Leave the console open until cleanup finishes.
+3. Watch the normal game window. The console displays wave, HP, confirmed action count, elapsed time and current task. It also reports rate-ups, purchases, promotions, awakenings and door rewards. You can switch between 1×, 2× and 3× during battle. Press **F8** in the game to stop. Leave the console open until cleanup finishes.
 
 The default continues until a defeat, a stop request or an unrecognized state. To stop after a short session instead, use PowerShell from the project directory.
 
@@ -15,6 +15,14 @@ The default continues until a defeat, a stop request or an unrecognized state. T
 ```
 
 The launcher checks the game files and rejects an unknown build, an existing loader or an active game. It installs its own temporary winmm.dll and removes it after Slotbound exits. It checks the location and content before removal. If the console or machine was forcibly closed, inspect any existing loader before the next launch. Do not overwrite an unrelated mod.
+
+## Inspecting units during play
+
+Move the pointer normally to see the game's tooltips and imprints. During this launch, [the input filter](../lua/adapters/Watch/04_input.lua) intercepts player commands in Slotbound before they reach the menus, reels, shop or roster. An accidental press cannot start a drag. A release over a new screen cannot confirm a choice. Play continues during inspection.
+
+* In battle, use the displayed speed button or the game's assigned keyboard shortcut. The driver never sends a speed command. It checks the game's own button mask before passing a player click.
+* **F8** requests a clean stop. Use this for a final session report. Normal window controls remain available. Closing the game directly may interrupt a transaction.
+* Other gameplay keyboard, mouse button, wheel, touch and controller events are ignored. The filter is local to the game process and has no effect on other applications or later ordinary launches. It keeps aggregate counts only. It does not log physical keys or pointer locations.
 
 ## How the session works
 

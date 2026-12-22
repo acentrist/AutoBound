@@ -11,6 +11,7 @@ package.loaded["src.game.achievements"]={unlock=refuse,onWaveEnd=refuse}
 __slotTakeRunCheckpoint=refuse;__slotRunCheckpointTick=refuse
 love={
    timer={getTime=function()return time end},keyboard={isDown=function()return false end},
+   handlers={mousepressed=refuse,mousereleased=refuse,keypressed=refuse,keyreleased=refuse},
    graphics={getDimensions=function()return 1280,720 end},
    filesystem={setIdentity=function(t)identity=t end,getIdentity=function()return identity end},
    run=function()return function()end end,draw=function()end,
@@ -119,6 +120,7 @@ function testFrames()
    for frame=1,1200 do
       tick=frame
       time=time+1/60
+      if injectTestInput then injectTestInput(frame)end
       if loadingStage and tick-loadingStage==22 then
          loadingStage=nil;mainmenu.stageSelect={open=true,endless=true}
       end

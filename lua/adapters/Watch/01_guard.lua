@@ -33,6 +33,9 @@ local function guard(t,k,fn)
    t[k]=fn
    refs[#refs+1]={t,k,fn}
 end
+function W.protectInput()
+   W.filterInput(guard)
+end
 function W.isolate()
    assert(not W.isolated and phase=="menu","Start from a fresh title")
    local save=assert(package.loaded["src.save"])
