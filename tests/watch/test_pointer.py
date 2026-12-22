@@ -62,7 +62,7 @@ class Pointer(unittest.TestCase):
         local p=request("action")
         W.pointAt(p,spin)
         render(0);at(320,180)
-        render(.07);at(248.5,156.5)
+        render(.04);at(248.5,156.5)
         render(.15);at(177,133);assert(native and not arrow and size==4)
         W.pointAt(p,spin,"activate")
         render(.19);at(177,133);assert(radius>2)
@@ -134,7 +134,7 @@ class Pointer(unittest.TestCase):
         W.pointAt(p,{fx=270,fy=188})
         render(.18);at(270,188)
         W.pointAt(p,badge,"focus")
-        render(.24);at(174.5,150)
+        render(.21);at(174.5,150)
         render(.33);at(79,112)
         W.pointAt(p,badge,"activate")
         render(.34);at(79,112)
@@ -163,15 +163,13 @@ class Pointer(unittest.TestCase):
         self.lua.execute("""
         local button={x=-367,y=92.6,w=32,h=36.8}
         local p=request("target")
-        p.name="intake";p.delay=.48;p.control.id="imprint_insert_1";W.pending=p
-        W.find=function(id)assert(id==p.control.id);return button end
+        p.name="intake";p.control.id="imprint_insert_1";W.pending=p
         W.pointAt(p,button)
         render(.1);assert(not mx)
-        p.delay=.24;render(.24);assert(not mx)
-        button.x=168;render(.25);render(.43)
+        button.x=168;W.pointAt(p,button);render(.25)
         at(184,111)
-        W.pointAt(p,button,"activate");render(.5);assert(radius)
-        assert(W.pointerStats.targets==1 and W.pointerStats.missing==0 and p.delay==.24)
+        W.pointAt(p,button,"activate");render(.26);assert(radius)
+        assert(W.pointerStats.targets==1 and W.pointerStats.missing==0)
         """)
 
     def test_timed_reel_and_symbol_use_the_displayed_grid(self):

@@ -170,7 +170,7 @@ class Workflows(unittest.TestCase):
         self.assertEqual(self.play("nativeLock", "stop")["actions"], 0)
 
     def test_native_hold_only_keeps_absorb_down_until_both_controls_close(self):
-        self.assertEqual(self.play("heldTransfers", "native")["absorption"]["grouped"], 6)
+        self.assertEqual(self.play("heldTransfers", "native")["absorption"]["grouped"], 10)
         self.assertEqual(self.play("heldTransfers", "native-stop")["actions"], 1)
         self.assertEqual(self.play("heldTransfers", "native-missing")["absorption"]["individual"], 1)
         for fault, why in (("native-wrong", "Wrong hold badge"), ("native-refused", "Native hold did not start")):
@@ -179,9 +179,9 @@ class Workflows(unittest.TestCase):
     def test_hold_commits_once_or_falls_back_before_delivery(self):
         out = self.play("heldTransfers")
         self.assertEqual(out["transactions"], {"absorb_drag": 1, "bulk_intake": 1})
-        self.assertEqual(out["absorption"]["grouped"], 6)
-        self.assertIn("Held absorb | 6 conversions | Lv322", self.progress)
-        self.assertEqual(self.play("heldTransfers", "late")["absorption"]["grouped"], 6)
+        self.assertEqual(out["absorption"]["grouped"], 10)
+        self.assertIn("Held absorb | 10 conversions | Lv330", self.progress)
+        self.assertEqual(self.play("heldTransfers", "late")["absorption"]["grouped"], 10)
         for fault in ("hidden", "changed", "unlocked", "off"):
             with self.subTest(fault=fault):
                 out = self.play("heldTransfers", fault, bulk=fault != "off")
@@ -212,12 +212,12 @@ class Workflows(unittest.TestCase):
                 self.assertEqual(out["absorption"]["skipped"], {})
                 self.assertIn(f"Single | Seraph #2 Lv312 | {reason}", self.progress)
                 if fault == "cost":
-                    self.assertIn("6 donors, 8 new locks, 2 expected releases", self.progress)
+                    self.assertIn("10 donors, 8 new locks, 2 expected releases", self.progress)
                     record = next(e["data"]["receipt"] for e in self.journal[0]
                                   if e["kind"] == "accepted" and e["data"]["name"] == "intake")
                     cost = record["lockEstimate"]
-                    self.assertEqual(cost, dict(donors=6, locks=8, releases=2))
-                    for key, invalid in (("donors", 3), ("donors", 8), ("locks", 1),
+                    self.assertEqual(cost, dict(donors=10, locks=8, releases=2))
+                    for key, invalid in (("donors", 3), ("donors", 12), ("locks", 1),
                                          ("releases", 9), ("releases", True)):
                         record["lockEstimate"] = {**cost, key: invalid}
                         with self.assertRaisesRegex(ValueError, "lock estimate"):

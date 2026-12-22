@@ -1,6 +1,6 @@
 -- A visual trace of one controller request. The pointer never supplies input.
 do
-local current,sliding
+local current
 local stats={targets=0,missing=0,native=0,sprite=0,errors=0}
 if W.pointer then W.pointerStats=stats end
 
@@ -58,7 +58,7 @@ local function cue(p,r,step)
       if not valid(x,y)then
          -- Some imprint buttons begin beyond the left side of the frame.
          -- The request is still held until the modal has finished sliding.
-         if p.name=="intake"or p.name=="bulk_intake"then sliding=p;return end
+         if p.name=="intake"or p.name=="bulk_intake"then return end
          stats.missing=stats.missing+1
          stats.skipped=stats.skipped or {}
          local key=p.name or p.control.via
@@ -66,14 +66,12 @@ local function cue(p,r,step)
          current=nil
          return
       end
-      sliding=nil
       local fromX,fromY=sample(t)
-      current={id=p.id,start=t,duration=.14,x=fromX or ui.virtual.W*.5,y=fromY or ui.virtual.H*.5,
+      current={id=p.id,start=t,duration=.08,x=fromX or ui.virtual.W*.5,y=fromY or ui.virtual.H*.5,
                tx=x,ty=y,dropX=a,dropY=b}
       stats.targets=stats.targets+1
       return
    end
-   if p==sliding and step=="activate"then cue(p,r)end
    local s=current
    if not s or p.id~=s.id then return end
    if W.trace and p.control.via~="hammer"and step~="lift"then
@@ -85,11 +83,11 @@ local function cue(p,r,step)
       if not valid(x,y)then return end
       s.x,s.y=sample(t)
       s.tx,s.ty=x,y
-      s.start=t;s.duration=.12
+      s.start=t;s.duration=.06
    elseif step=="lift"then
       if not valid(s.dropX,s.dropY)then current=nil;return end
       s.x,s.y,s.tx,s.ty=s.tx,s.ty,s.dropX,s.dropY
-      s.start=t;s.duration=.14
+      s.start=t;s.duration=.06
    elseif step=="drop"or step=="activate"then
       if step=="activate"and type(r)=="table"and p.control.via~="symbol"then
          local x,y=center(r)
@@ -100,7 +98,7 @@ local function cue(p,r,step)
    end
 end
 function W.pointAt(...)
-   if not pcall(cue,...)then current=nil;sliding=nil;stats.errors=stats.errors+1 end
+   if not pcall(cue,...)then current=nil;stats.errors=stats.errors+1 end
 end
 
 -- Invert the same window-to-game transform used by player hover. Sample
@@ -150,11 +148,6 @@ local function decorate(g,image,x,y,scale,t)
 end
 function W.drawWithPointer(draw,...)
    local t=W.time()
-   if sliding and sliding~=W.pending then sliding=nil end
-   if sliding and sliding.delay<.25 then
-      local ok,button=pcall(W.find,sliding.control.id)
-      if ok and button then W.pointAt(sliding,button)end
-   end
    if not current or W.done or W.inBattle or (W.inspectUntil and W.inspectUntil>t)then
       return draw(...)
    end

@@ -95,18 +95,21 @@ function H.seconds(n)
    return total
 end
 
--- Charge every new lock once. A temporary reserve also needs a release.
--- An already locked donor must be released even for individual transfers.
-function H.savesTime(plan,newLocks,lockSeconds,releases)
+-- Native W59 pairs measured about .50 s per conversion and .33 s from
+-- the first drag to the hold. A temporary lock also needs a release.
+-- Retained fighters can share setup over a few batches in a long run.
+function H.savesTime(plan,newLocks,lockSeconds,releases,uses)
    local n=#plan.victims
-   local manual=1.09*n
-   local batch=1.1+H.seconds(n)+(newLocks+releases)*lockSeconds
-   return manual-batch>=.5
+   local manual=.495*n
+   local toggles=2*releases+(newLocks-releases)/(uses or 1)
+   local batch=.34+H.seconds(n)+toggles*lockSeconds
+   return manual-batch>=.25
 end
 
 -- Resolve protection from a fresh observation after each toggle. A lock
 -- set by anyone else is never a candidate for automatic release.
-function H.protection(plan,locked,owned,lockSeconds,roles)
+function H.protection(plan,locked,owned,lockSeconds,roles,uses)
+   if not H.savesTime(plan,0,lockSeconds,0)then return nil,"low time gain"end
    local changes,releases={},0
    for _,id in ipairs(plan.protect)do
       if not locked[id]then
@@ -115,7 +118,7 @@ function H.protection(plan,locked,owned,lockSeconds,roles)
          if role~="carry"and role~="seraph"and role~="support"then releases=releases+1 end
       end
    end
-   if not H.savesTime(plan,#changes,lockSeconds,releases)then
+   if not H.savesTime(plan,#changes,lockSeconds,releases,uses)then
       return nil,"lock cost",{donors=#plan.victims,locks=#changes,releases=releases}
    end
    for _,id in ipairs(plan.victims)do

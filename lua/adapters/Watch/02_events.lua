@@ -71,10 +71,16 @@ local function locate(c,p)
    end
    return W.find(c.id,targets)
 end
+local function center(r)
+   return r.fx or r.x+r.w*.5,r.fy or r.y+r.h*.5
+end
+local function visible(r)
+   local x,y=center(r)
+   return x>=0 and x<ui.virtual.W and y>=0 and y<ui.virtual.H
+end
 local function point(r)
-   local x,y=r.fx or r.x+r.w*.5,r.fy or r.y+r.h*.5
-   assert(x>=0 and x<ui.virtual.W and y>=0 and y<ui.virtual.H,"Control outside game view")
-   return x,y
+   assert(visible(r),"Control outside game view")
+   return center(r)
 end
 local function run(command)return Controller.runAction(command)end
 local function deliver(p,r)
@@ -132,9 +138,11 @@ function W.issue(name,id,details,ack,guard,timeout,ready)
    local target=locate(c,{info=details,name=name})
    if not target then return W.wait(screen.." / "..id)end
    local now=W.time()
-   local delay=c.via=="hammer"and 0 or screen=="modal"and .48 or screen=="core"and .32 or .18
+   local imprint=name=="intake"or name=="bulk_intake"
+   local delay=c.via=="hammer"and 0 or imprint and .095 or screen=="modal"and .12
+               or (screen=="field"or screen=="shop"or screen=="stones")and .08 or .18
    local p={id=W.accepted+1,name=name,control=c,info=details,start=W.frame,issued=now,delay=delay,
-            last=now,
+            last=now,imprint=imprint,sliding=imprint and not visible(target),
             deadline=now+(timeout or 12),guard=guard,ready=ready,ack=ack}
    W.pending=p
    if W.pointer then W.pointAt(p,target)end
@@ -166,12 +174,21 @@ function W.poll()
       local now=W.time()
       p.delay=p.delay-math.min(.04,now-p.last)
       p.last=now
+      -- Imprint buttons may be listed while still outside the viewport.
+      -- Give the pointer its travel time from the first visible frame.
+      if p.sliding then
+         local button=locate(p.control,p)
+         if not button or not visible(button)then return true end
+         p.sliding=nil;p.delay=.095
+         if W.pointer then W.pointAt(p,button)end
+      end
       if p.delay>0 then return true end
       W.check()
       assert(not W.inBattle and not (W.b and W.b.mode=="battle"),"Battle already underway")
       if p.guard then assert(p.guard(),"Stale control for "..p.name)end
       if p.ready and not p.ready()then return true end
       local target=assert(locate(p.control,p),"Lost control "..p.control.id.." for "..p.name)
+      if p.imprint and not visible(target)then p.sliding=true;return true end
       local step,done=deliver(p,target)
       if not step then
          assert(p.held and p.unmatched and p.name=="absorb_drag","Missing controller step")

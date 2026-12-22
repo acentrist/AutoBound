@@ -528,7 +528,7 @@ function protectTransfers(fault)
    error("No group after locking")
 end
 function heldTransfers(fault)
-   local f=holdField(fault=="few"and 3 or 6)
+   local f=holdField(fault=="few"and 3 or 10)
    local d,h=f.donors[1],f.host
    local t={spins=1,plan={bet=1}}
    b.absorbMode=true
@@ -633,7 +633,7 @@ function heldTransfers(fault)
    end
    assert(not p.holding and not W.pending and t.absorbed and not t.intake)
    if native then assert(Controller.padHeld==down and not down("absorb"))end
-   assert(released==0 and h.absorbLV==322 and f.reserve.absorbLocked and f.extra.absorbLocked)
+   assert(released==0 and h.absorbLV==330 and f.reserve.absorbLocked and f.extra.absorbLocked)
 end
 function nativeLock(fault)
    local f=holdField(6)

@@ -216,7 +216,7 @@ function W.moveUnit(p)
       p.held,p.originX,p.originY=u,u.x,u.y
       b:setRosterHeld(u,true)
       b:beginRosterLift(u)
-      p.move="lift";p.delay=.12
+      p.move="lift";p.delay=.06
       return "lift",false
    end
    assert(p.held==u,"Held unit changed")
@@ -235,7 +235,7 @@ function W.moveUnit(p)
       move(u,b:clampToRosterArea(v.x,v.y))
    end
    if p.move=="lift"then
-      p.move="overlap";p.delay=.12
+      p.move="overlap";p.delay=.06
       return "move",false
    end
    b:dropRoster(u)

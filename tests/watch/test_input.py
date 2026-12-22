@@ -134,6 +134,28 @@ class Input(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "purchase"):
             receipts.verify(events, result, options)
 
+    def test_sliding_button_waits_for_visibility_with_or_without_pointer(self):
+        self.vm.execute("""
+        context="modal"
+        for _,pointer in ipairs({true,false})do
+           W.pointer=pointer
+           local id="imprint_convert_1"
+           icons={{id=id,x=-150,y=140,w=32,h=28}}
+           local n=#events
+           W.issue("intake",id,{receiverName="Seraph",effect="convert"},
+                   function()return {id=1,level=2}end)
+           for i=1,30 do step()end
+           assert(#events==n and W.pending.sliding)
+           icons[1].x=100
+           for i=1,4 do step()end
+           assert(#events==n and not W.pending.sliding)
+           icons[1].x=170
+           for i=1,6 do step()end
+           assert(#events==n+1 and events[n+1][1]==186 and not W.pending)
+        end
+        W.finish("operator")
+        """)
+
     def test_no_button_requests_in_combat(self):
         self.vm.execute("""
         assert(not pcall(W.issue,"speed","fastforward",{},function()end))

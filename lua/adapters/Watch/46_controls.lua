@@ -1,7 +1,7 @@
 -- Open one native unit panel, then use its visible lock badge. A cue has
 -- no effect on the OS pointer or on the next physical hover.
 do
-local api={lockSeconds=.8}
+local api={lockSeconds=.65}
 W.bulkInput=api
 local function panel()return package.loaded["src.ui.imprint"]end
 local preview,down,held

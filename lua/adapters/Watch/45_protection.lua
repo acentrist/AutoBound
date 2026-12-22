@@ -68,7 +68,10 @@ function W.protectGroup(t,v,team,raw,a,deploy,lockSeconds)
          if u.absorbLocked==true then locked[id]=true;ours[id]=owned[u]end
       end
       local changes
-      changes,why,estimate=H.protection(p,locked,ours,lockSeconds,team.keep)
+      -- Estimate reuse only for a long remaining horizon. Always perform
+      -- and charge each actual toggle in the journal, including releases.
+      local uses=(W.waves==0 or W.waves-W.wave>=10)and 3 or 1
+      changes,why,estimate=H.protection(p,locked,ours,lockSeconds,team.keep,uses)
       if changes then
          if #changes==0 then return {plan=p,roster=v.units}end
          return nil,changes[1]
@@ -99,7 +102,7 @@ function W.requestLock(t,u,proof)
          if W.time()-p.issued<1.5 then return false end
          p.dismiss=true
       elseif not p.focus then
-         p.focus=true;p.delay=.12
+         p.focus=true;p.delay=.06
          if W.pointer then W.pointAt(p,target,"focus")end
          return false
       end

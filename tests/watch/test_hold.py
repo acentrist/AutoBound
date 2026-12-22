@@ -92,20 +92,26 @@ class HoldPlan(unittest.TestCase):
         assert(q.rewards[2].id==10 and q.rewards[2].essence==2 and q.rewards[2].gold==0)
         assert(q.rewards[5].id==13 and q.rewards[5].gold==150 and q.rewards[5].essence==0)
         assert(not H.savesTime(q,7,.6,7))
-        assert(H.savesTime(q,1,.6,1))
+        assert(not H.savesTime(q,1,.6,1))
+        assert(H.savesTime(q,0,.65,0))
+        field(6)
+        local p=assert(plan(false))
+        local changes,why=H.protection(p,{},{},.65)
+        assert(not changes and why=="low time gain")
         """)
 
-    def test_a_retained_lock_costs_once_and_a_reserve_costs_twice(self):
+    def test_setup_can_be_shared_only_for_fighters_in_a_long_run(self):
         self.vm.execute("""
-        field(12)
+        field(21)
         local q=assert(plan(false))
         v.context=V.context(v.wave,{},false,{})
         local roles=E.pilot.roster(v).keep
         assert(roles[1]=="carry"and roles[8]=="seal")
         for i=3,7 do assert(roles[i]=="support")end
-        local changes,why,cost=H.protection(q,{},{},.8)
-        assert(not changes and why=="lock cost"and cost.donors==12 and cost.locks==7 and cost.releases==7)
-        local all=assert(H.protection(q,{},{},.8,roles))
+        local changes,why,cost=H.protection(q,{},{},.65)
+        assert(not changes and why=="lock cost"and cost.donors==21 and cost.locks==7 and cost.releases==7)
+        assert(not H.protection(q,{},{},.65,roles,1))
+        local all=assert(H.protection(q,{},{},.65,roles,3))
         assert(#all==7 and #all==#q.protect)
         local locked={}
         for i,toggle in ipairs(all)do
@@ -116,7 +122,7 @@ class HoldPlan(unittest.TestCase):
         -- Reclassifying a protected unit only affects the time estimate.
         -- A reserve or an unknown role must pay for a future release.
         roles[1]="seraph";roles[3]="guard";roles[4]=nil
-        changes,why,cost=H.protection(q,{},{},.8,roles)
+        changes,why,cost=H.protection(q,{},{},.65,roles,3)
         assert(not changes and why=="lock cost"and cost.locks==7 and cost.releases==3)
         locked[q.first]=true
         changes,why=H.protection(q,locked,{},.8,roles)
@@ -232,10 +238,12 @@ class HoldPlan(unittest.TestCase):
         local locked,owned={},{}
         locked[phantom.id]=true
         locked[q.victims[5]]=true
-        assert(not H.protection(q,locked,owned,.4))
+        v.context=V.context(v.wave,{},false,{})
+        local roles=E.pilot.roster(v).keep
+        assert(not H.protection(q,locked,owned,.65,roles,3))
         owned[q.victims[5]]=true
         for i=1,7 do
-           local changes=assert(H.protection(q,locked,owned,.4))
+           local changes=assert(H.protection(q,locked,owned,.65,roles,3))
            local step=assert(changes[1])
            assert(#changes==8-i and step.enabled==(i<=6))
            if step.enabled then
