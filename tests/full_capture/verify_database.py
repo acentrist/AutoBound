@@ -1,5 +1,4 @@
 """SQLite export must reconcile with the hash-checked catalog and measurement stream."""
-import os
 import shutil
 import sqlite3
 import tempfile
@@ -9,13 +8,13 @@ from pathlib import Path
 
 from autobound.catalog import compare, database, query, report
 from autobound.workspace import source_file
+from tests.full_capture import capture_folder
 
 
 class OfflineIndex(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        explicit = os.environ.get("AUTOBOUND_MECHANICS")
-        cls.folder = Path(explicit).resolve() if explicit else query.newest()
+        cls.folder = capture_folder()
         cls.lib = query.Library(cls.folder)
         scratch = tempfile.TemporaryDirectory()
         cls.addClassCleanup(scratch.cleanup)

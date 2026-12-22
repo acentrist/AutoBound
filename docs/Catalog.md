@@ -40,7 +40,16 @@ The [W1 receipt analysis](Opening.md#evidence-and-refresh) has its own earlier r
 
 ## Working with a full mechanics capture
 
-The commands in the following sections that use `autobound/catalog/query.py`, SQLite, `autobound/catalog/report.py`, `autobound/catalog/replay.py` or full test discovery depend on a separate accepted `mechanics-*` capture. That historical input is absent from this checkout. In particular, `tests.catalog.test_database.OfflineIndex` and `tests.catalog.test_mechanics.Evidence` need that input. The focused studies above can be verified on their own.
+The commands for the complete query library, SQLite export, reporting and full replay use an accepted `mechanics-*` folder and its matching build catalog. Ordinary test discovery and the visible launcher run without that pair.
+
+The [optional integration suite](../tests/full_capture) contains 11 checks of the raw measurements, normalized evidence and source fingerprints, plus 39 checks of the SQLite index, queries and reports. Use these after collecting a new full export. The checks require the matching collection scripts and a passing capture audit. An older or incomplete export cannot certify the updated collector.
+
+```powershell
+$env:AUTOBOUND_MECHANICS = (Resolve-Path '.\output\mechanics-<build>-<digest>').Path
+python -B -X utf8 -m autobound check-release --with-mechanics
+```
+
+If the newest accepted local export in `output` matches this checkout, omit the environment variable. The older flag `--require-history` remains an alias.
 
 ### Explore the measurements
 

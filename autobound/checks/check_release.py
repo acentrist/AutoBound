@@ -29,7 +29,6 @@ from autobound.studies import (
 )
 from autobound.workspace import PROJECT
 
-HISTORICAL = {"test_database.OfflineIndex", "test_mechanics.Evidence"}
 REQUIRED = ("campaigns.json", "Results.md", "attempts.csv", "milestones.csv", "longest.csv", "formation.json",
             "opening_starts.csv", "opening_waves.csv", "status_catalog.csv", "status_support.csv",
             "recruitment.csv")
@@ -51,32 +50,16 @@ def experiment_folders(root):
         yield known[key], folder
 
 
-def individual(suite):
-    for item in suite:
-        if isinstance(item, unittest.TestSuite):
-            yield from individual(item)
-        else:
-            yield item
-
-
-def tests(require_history=False):
-    """Use every available fixture, and name every test class that needs additional data."""
+def tests(with_mechanics=False):
+    """Run the packaged tests plus any explicitly requested full-capture checks."""
     suite = unittest.defaultTestLoader.discover(str(PROJECT / "tests"), top_level_dir=str(PROJECT))
-    historical = os.getenv("AUTOBOUND_MECHANICS") or any((PROJECT / "output").glob("mechanics-*/manifest.json"))
-    available = unittest.TestSuite()
-    absent = Counter()
-    for test in individual(suite):
-        name = ".".join(test.id().split(".")[-3:-1])
-        if not historical and name in HISTORICAL:
-            absent[name] += 1
-        else:
-            available.addTest(test)
-    for name,count in absent.items():
-        print(f"Absent historical mechanics fixture for {name} ({count} tests excluded)", flush=True)
-    result = unittest.TextTestRunner(verbosity=1).run(available)
-    require(result.wasSuccessful(), "An available test failed")
-    require(not require_history or not absent, "The historical mechanics fixture was required")
-    return dict(executed=result.testsRun-len(result.skipped), skipped=len(result.skipped), unavailable=dict(absent))
+    if with_mechanics:
+        from tests.full_capture import suite as capture_suite
+        suite.addTests(capture_suite())
+    result = unittest.TextTestRunner(verbosity=1).run(suite)
+    require(result.wasSuccessful(), "Release tests failed")
+    return dict(executed=result.testsRun-len(result.skipped), skipped=len(result.skipped),
+                full_capture=with_mechanics)
 
 
 def audit(root, library=None):
@@ -141,7 +124,8 @@ def main():
     parser.add_argument("--root", type=Path, default=campaign.ROOT)
     parser.add_argument("--library", type=Path, default=Path(os.getenv("AUTOBOUND_LUA",policy_replay.LIBRARY)))
     parser.add_argument("--require-lua", action="store_true")
-    parser.add_argument("--require-history", action="store_true")
+    parser.add_argument("--with-mechanics", "--require-history", action="store_true",
+                        help="Also verify a full capture specified by AUTOBOUND_MECHANICS or found in output")
     parser.add_argument("--require-perfect", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -151,7 +135,7 @@ def main():
     else:
         require(not args.require_lua, "The matching LuaJIT DLL is required")
         print("Lua decisions cannot be replayed without the local matching lua51.dll")
-    test_result = tests(args.require_history)
+    test_result = tests(args.with_mechanics)
     result = audit(args.root, library)
     result["tests"] = test_result
     print("Verified archives", result["totals"])

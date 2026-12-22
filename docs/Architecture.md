@@ -77,6 +77,6 @@ python -B -X utf8 -m autobound check-release --require-lua --require-perfect
 pwsh -NoProfile -File .\scripts\Test-Assembly.ps1
 ```
 
-The last command assembles the four fixed panels plus Endurance, practice, the roster probe and [Watch](Watch.md) in a fresh directory. It checks signatures, syntax and the pinned bytes where available. It never stages the loader or starts Steam. The offline release check names the two integration classes that depend on an additional full mechanics capture. Use `--require-history` with `AUTOBOUND_MECHANICS` pointing to an accepted full snapshot to require them. See the [five-study replay](Catalog.md#reproduce-the-included-strategy-evidence) for the older strategy reports.
+The last command assembles the four fixed panels plus Endurance, practice, the roster probe and [Watch](Watch.md) in a fresh directory. It checks signatures, syntax and the pinned bytes where available. It never stages the loader or starts Steam. The default suite uses the bundled evidence. Add `--with-mechanics` for the [full catalog and database checks](Catalog.md#working-with-a-full-mechanics-capture). See the [five-study replay](Catalog.md#reproduce-the-included-strategy-evidence) for the older strategy reports.
 
 Run [a private expedition](Expedition.md#make-another-private-capture) or [a practice check](Practice.md#run-locally) only with Slotbound closed. Give each session a new destination. Keep diagnostic files and the temporary loader outside the published evidence.

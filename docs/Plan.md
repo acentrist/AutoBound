@@ -10,7 +10,7 @@ Two private Stage 1 Endless expeditions through W1000 are [verified](../output/s
 | 2. Early survival | All ten held-out VanguardPivot starts won through W151 without a base hit. Nine had four followers and at least four dual archers. | Label 5203 reached three of each. Endurance targets Overlord 3 sooner in this case. |
 | 3. Decisions and distance | Complete. Endurance 6101 won W1–1400 with HP7. The sealed capture passed 1,514,828 checks and replay of 30,785 intakes. The [late supply rule](Menus.md#after-recruitment) covers 1,023 spare cases on the reference formation. | Operator stop during W1401. No result is claimed for that battle. The later rule has separate offline coverage. |
 | 4. Practice | The callback-based Nudge session won W1–151 at 7 HP with 3,908 confirmed actions. | It cannot verify mouse input or manual speed changes. |
-| 5. Organization | The package separates pure decisions, game adapters, reports and tests. An extracted archive started Slotbound with the active profile. | Recheck the release after the live fixes. Two optional integration suites need a matching full mechanics snapshot. |
+| 5. Organization | The package separates pure decisions, game adapters, reports and tests. An extracted archive started Slotbound with the active profile. | Recheck the release after the live fixes. [Full export validation](Catalog.md#working-with-a-full-mechanics-capture) runs separately after a new collection. |
 | 6. Visible play | The [watch driver](Watch.md) won W1–23 at 7 HP with both rate-ups, the opening Stone, shop purchases, 36 Hammer stops and 146 confirmed intakes. | Validate W1–151 in one visible session, including the transition to followers, full inventory, doors and cleanup. |
 
 ### Visible play checks

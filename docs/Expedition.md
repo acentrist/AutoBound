@@ -114,7 +114,7 @@ python -B -X utf8 -m autobound check-release
 python -B -X utf8 -m autobound expedition-store --replay .\output\stage1-27477013\expeditions
 ```
 
-Add `--require-lua` to require the installed LuaJIT DLL and `--require-perfect` to fail without an all-win, zero-base-loss W1000 path. Supply `--library` for a nonstandard game directory. The package lacks the separate sixteen-label historical mechanics capture used by two integration classes. The checker prints their counts. With an accepted pair, specify `AUTOBOUND_MECHANICS` and use `--require-history`. The checker reruns the accounting and reproduces the aggregate outputs in a temporary folder.
+Add `--require-lua` to require the installed LuaJIT DLL and `--require-perfect` to fail without an all-win, zero-base-loss W1000 path. Supply `--library` for a nonstandard game directory. To also verify a matching full mechanics export and its SQLite index, specify `AUTOBOUND_MECHANICS` and use [`--with-mechanics`](Catalog.md#working-with-a-full-mechanics-capture). The checker reruns the accounting and reproduces the aggregate outputs in a temporary folder.
 
 The [Lua replay](../autobound/policy/policy_replay.py) checks supported Hammer-family observations against the shared decisions. It reconstructs the roster before each transfer and uses receipts only after choosing. It checks selected core activations, choices, available recorded Omen hands, draw plans and positioning. Earlier captures lack the Omen cards, so these hands cannot be recomputed there. This test does not replay combat or prove every unobserved action would have been accepted.
 
