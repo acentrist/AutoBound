@@ -390,17 +390,19 @@ function W.assist(t)
    t.assist=false
    if a.kind=="skip"then return false end
    W.present("nudge")
-   -- A paid line can expose enabled Nudge targets while the last arrival
-   -- or coin payout still owns the controls. Let the board settle first.
+   -- W63 exposed all three Nudge targets with a full, settled roster while
+   -- the summon banner still owned input. Check the banner on every draw.
    local stable
    local function ready()
       if uiLocked or ui._coinPopupsActive or W.spinning()or not ui._nudgeEnabled
+         or (ui.unitSpawnBannerState and ui.unitSpawnBannerState.active)
+         or (slot._preSpinSeq and slot._preSpinSeq.active)
          or (ui._nudgeEnabledByIndex or {})[a.col]==false
          or #W.b.rosterSymbols~=#W.b.rosterUnits or not __slotCanPrepareBattlefieldNow()then
          stable=nil;return false
       end
       stable=stable or W.time()
-      if W.time()-stable<.45 then return false end
+      if W.time()-stable<.12 then return false end
       W.pending.nudgeBefore=W.nudgeState()
       return true
    end

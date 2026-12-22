@@ -74,6 +74,9 @@ class Workflows(unittest.TestCase):
     def test_nudge(self):
         self.assertEqual(self.play("tryNudge")["transactions"], {"nudge": 1})
 
+    def test_enabled_nudge_waits_for_the_summon_banner_and_pre_spin(self):
+        self.assertEqual(self.play("tryNudge", "banner")["transactions"], {"nudge": 1})
+
     def test_one_nudge_then_a_torch_reroll(self):
         self.assertEqual(self.play("torchNudge")["transactions"], {"nudge": 1})
         for fault, text in [("missing", "Unexpected Torch"), ("protected", "Protected Torch cell"),
