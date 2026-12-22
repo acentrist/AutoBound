@@ -11,7 +11,8 @@ Two private Stage 1 Endless expeditions through W1000 are [verified](../output/s
 | 3. Decisions and distance | Complete. Endurance 6101 won W1–1400 with HP7. The sealed capture passed 1,514,828 checks and replay of 30,785 intakes. The [late supply rule](Menus.md#after-recruitment) covers 1,023 spare cases on the reference formation. | Operator stop during W1401. No result is claimed for that battle. The later rule has separate offline coverage. |
 | 4. Practice | The callback-based Nudge session won W1–151 at 7 HP with 3,908 confirmed actions. | It cannot verify mouse input or manual speed changes. |
 | 5. Organization | The package separates pure decisions, game adapters, reports and tests. An extracted archive started Slotbound with the active profile. | Recheck the release after the live fixes. [Full export validation](Catalog.md#working-with-a-full-mechanics-capture) runs separately after a new collection. |
-| 6. Visible play | The [watch driver](Watch.md) won W1–23 at 7 HP with both rate-ups, the opening Stone, shop purchases, 36 Hammer stops and 146 confirmed intakes. | Validate W1–151 in one visible session, including the transition to followers, full inventory, doors and cleanup. |
+| 6. Visible play | The [watch driver](Watch.md) passed W50 at 7 HP in a continuous run with both rate-ups, Stone spins, shop purchases, two inventory replacements and the first door. | Validate W1–151 in one visible session, including the transition to followers, doors and cleanup. |
+| 7. Hold to absorb | The [mechanics study](Mechanics.md) tested victim order, lock exclusions, actual removal, matching upgrades and release. | Verify the player controls and enable batching only for groups that preserve the strategy and save time after locking. |
 
 ### Visible play checks
 
@@ -24,6 +25,15 @@ The first long test target is W151. It covers two Gatekeepers, the W150 host dec
 * A separate visible start won W1–13 at 7 HP. A 12-unit field at W14 did not yield the intended receiver after the lift. Vary the held donor's contact point, check the native picker on each draw and record failed contact separately from a different target. These conditions were indistinguishable in the original log.
 * The next start won W1–36 with HP7. At W20, offsetting a held archer by (+8, −8) in a 20-unit roster delivered Volley to the intended recipient. At W36 the full inventory exchanged Golden Crest for Wildcard. At W37 the game acknowledged Nudge on spin four but the final board had changed outside the selected reel. The anti-diagonal matches a possible Witch's Torch reroll. The earlier journal has no intermediate grid or mask. Require both for future rerolls and reconcile the payment counters.
 * Compare real time spent in preparation and combat at the same milestone. Keep manual speed changes and unobserved victory packets visible in the report.
+
+### Hold to absorb
+
+Keep the active session on individual transfers. Use it to measure contiguous work with a single recipient. Through W50, 611 individual transfers occupied 669.1 seconds of the first 2,400.5 seconds. At W45 Seraph received 21 consecutive Relentless donors, then Phantom needed a different group. A run of profitable transfers can stop before the next intended recipient.
+
+1. Project the individual decisions on a copy of the roster. Do inserts, replacements, reserve redemptions and choices affecting a different unit separately. Only consider full recipients and compare every level and mark against the native order. A matching mark below five can gain a level during a hold. The [standalone replay](../tests/watch/test_hold_capture.py) checks the two measured tables against the same collector in 1,900 assertions.
+2. Protect the rest of the roster before any bulk action. Check actual locks on live objects and compare the game's eligible donor set to the plan. Include other recipients, temporary reserves, support archers and unassigned Prisms in the protection check. Never rely on the order of selection or on releasing just before a valuable donor.
+3. Use the active game's lock and bulk controls at ordinary speed. Check each removal, unchanged protected identities, recipient growth and final count. If no safe batch can be proved, use individual transfers. A delivered command with missing evidence must stop without a retry.
+4. Test incorrect locks, a changed roster, a missing control and an interrupted hold. Compare observed timings including protection costs. Report visible results separately for individual and bulk runs.
 
 ## Work in order
 
