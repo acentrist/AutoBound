@@ -30,7 +30,7 @@ class WatchBoundary(unittest.TestCase):
         self.assertEqual(program.count("Controller.runAction("), 1)
         self.assertEqual(set(re.findall(r"\b(?:b|slot):([a-zA-Z]+)\(", program)), {
             "requestHammerFateStop", "canHammerFateStop", "setRosterHeld", "beginRosterLift",
-            "clampToRosterArea", "dropRoster", "isNudging", "rosterSpriteHit",
+            "clampToRosterArea", "dropRoster", "isNudging", "rosterSpriteHit", "areRosterSpritesTouching",
         })
         self.assertEqual(program.count("u.x,u.y=x,y"), 1)
 

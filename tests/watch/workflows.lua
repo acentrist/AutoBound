@@ -322,6 +322,11 @@ package.loaded["src.game.combat"]={absorb_target={
       return {ref=pointer}
    end}}
 function b:rosterSpriteHit(host,sym,x,y)return host.sym==sym and y==198 end
+function b:clampToRosterArea(x,y)return math.max(234,math.min(394,x)),math.max(174,math.min(244,y))end
+function b:areRosterSpritesTouching(donor,sym,host,other)
+   assert(donor._held and donor.sym==sym and host.sym==other)
+   return donor.x==host.x and donor.y==host.y
+end
 function mergeByDrag(wrong)
    local t={spins=1,plan={bet=1}}
    local host=unit(300)
@@ -334,6 +339,23 @@ function mergeByDrag(wrong)
    b.absorbButtonRect=rect(430)
    assert(W.train(t,false))
    act("absorb_mode",430,function()b.absorbMode=true end)
+   if wrong=="offset"or wrong=="arrival"or wrong=="miss"or wrong=="another"then
+      local started=seconds
+      local lifts=0
+      function b:beginRosterLift(u)assert(u==victim);lifts=lifts+1 end
+      function b:areRosterSpritesTouching(d,s,h,o)
+         assert(d==victim and h==host and s==victim.sym and o==host.sym and lifts==1)
+         if wrong=="miss"or wrong=="arrival"and seconds-started<.54 then return false end
+         return d.x==h.x+8 and d.y==h.y
+      end
+      if wrong=="another"then
+         package.loaded["src.game.combat"].absorb_target.pick=function()return {ref=victim}end
+      end
+      function b:dropRoster(u)
+         assert(u==victim and pointer==host and u.x==308 and u.y==200 and host.x==300 and host.y==200)
+         u._held=false
+      end
+   end
    assert(W.train(t,false))
    if wrong=="hidden"then
       Controller.bridge.targets=function()return {{group="unit",id=host}}end
@@ -352,7 +374,7 @@ function mergeByDrag(wrong)
       assert(pointer==host)
       local m={absorber=host,victim=victim,pending={id=W.member(victim).signature},
                preview={maxSlots=5,action={kind="insert",slot=1}},confirmRect=rect(440)}
-      if wrong then m.victim=host end
+      if wrong==true then m.victim=host end
       b.imprintModal=m
    end)
    assert(W.imprint(t))

@@ -147,6 +147,10 @@ function W.poll()
       if p.ready and not p.ready()then return true end
       local target=assert(locate(p.control,p),"Lost control "..p.control.id.." for "..p.name)
       local step,done=deliver(p,target)
+      if not step then
+         assert(p.held and p.unmatched and p.name=="absorb_drag","Missing controller step")
+         return true
+      end
       if W.pointer then W.pointAt(p,target,step)end
       W.record("delivery",{action=p.id,control=p.control,step=step})
       if done then p.up=W.frame end

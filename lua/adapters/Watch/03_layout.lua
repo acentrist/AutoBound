@@ -23,6 +23,7 @@ function W.blocked()
    local report={wave=W.wave,frame=W.frame,task=W.task,phase=phase,stage=W.stage}
    if p then
       report.pending={name=p.name,control=p.control,issued=p.start,delivered=p.up,move=p.move}
+      report.unmatched=p.unmatched
    end
    local ok,list,screen=pcall(W.targets)
    if ok then

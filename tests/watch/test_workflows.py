@@ -108,6 +108,19 @@ class Workflows(unittest.TestCase):
         self.assertEqual(self.play("mergeByDrag", "hidden", "unit unavailable")["actions"], 1)
         self.assertEqual(self.play("mergeByDrag", "stop")["actions"], 1)
 
+    def test_offset_and_delayed_contact_use_one_lift_and_one_confirmed_intake(self):
+        for variant in ("offset", "arrival"):
+            with self.subTest(variant=variant):
+                self.assertEqual(self.play("mergeByDrag", variant)["transactions"],
+                                 {"absorb_mode": 1, "absorb_drag": 1, "intake": 1})
+
+    def test_missing_or_wrong_contact_never_drops(self):
+        for variant, contacts in [("miss", 0), ("another", 1)]:
+            with self.subTest(variant=variant):
+                out = self.play("mergeByDrag", variant, "No matching absorption target")
+                self.assertEqual(out["transactions"], {"absorb_mode": 1})
+                self.assertEqual(self.diagnostic["unmatched"]["contacts"], contacts)
+
     def test_promotion_and_awakening(self):
         out = self.play("rankAndAwaken")
         self.assertEqual(out["transactions"], {"promote": 2, "awaken": 1})

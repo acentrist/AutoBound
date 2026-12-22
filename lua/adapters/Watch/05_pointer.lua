@@ -55,7 +55,14 @@ local function cue(p,r,step)
    local t=W.time()
    if not step then
       local x,y,a,b=target(p,r)
-      if not valid(x,y)then stats.missing=stats.missing+1;current=nil;return end
+      if not valid(x,y)then
+         stats.missing=stats.missing+1
+         stats.skipped=stats.skipped or {}
+         local key=p.name or p.control.via
+         stats.skipped[key]=(stats.skipped[key]or 0)+1
+         current=nil
+         return
+      end
       local fromX,fromY=sample(t)
       current={id=p.id,start=t,duration=.14,x=fromX or ui.virtual.W*.5,y=fromY or ui.virtual.H*.5,
                tx=x,ty=y,dropX=a,dropY=b}

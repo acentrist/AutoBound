@@ -138,24 +138,51 @@ end
 -- Two sprites may overlap even when their anchors are well separated.
 -- Ask the game's target picker which unit would receive the drop. The
 -- native aim persists that choice until dropRoster consumes it.
-local function aim(b,donor,host)
+local function aim(b,donor,host,p)
    local targeting=assert(package.loaded["src.game.combat"].absorb_target)
    local sym=assert(b.rosterSymbols[donor.index]or donor.sym)
+   local other=assert(b.rosterSymbols[host.index]or host.sym)
+   local trace={victim=W.id(donor),receiver=W.id(host),donor=sym,host=other,
+                x=host.x,y=host.y,contacts=0}
    local function focus(x,y)
       local hit=targeting.pick(b,donor,sym,x,y)
-      if not hit or not rawequal(hit.ref,host)then return false end
+      if not hit or not rawequal(hit.ref,host)then
+         if hit and hit.ref then trace.other=W.knownId(hit.ref)end
+         return false
+      end
       local selected=targeting.aim(b,donor,sym,x,y)
       return selected and rawequal(selected.ref,host)
    end
-   if focus(host.x,host.y)then return true end
-   -- The anchor can be transparent in some animation frames. Check
-   -- nearby points on this unit only, using the game's own sprite mask.
-   for d=2,20,2 do
-      for _,q in ipairs({{0,-d},{0,d},{-d,0},{d,0},{-d,-d},{d,-d},{-d,d},{d,d}})do
-         local x,y=host.x+q[1],host.y+q[2]
-         if b:rosterSpriteHit(host,b.rosterSymbols[host.index]or host.sym,x,y)and focus(x,y)then return true end
+   local function near(check,step,limit)
+      for d=step,limit,step do
+         if check(0,-d)or check(0,d)or check(-d,0)or check(d,0)
+            or check(-d,-d)or check(d,-d)or check(-d,d)or check(d,d)then return true end
       end
    end
+   local function point(dx,dy)
+      local x,y=host.x+dx,host.y+dy
+      return b:rosterSpriteHit(host,other,x,y)and focus(x,y)
+   end
+   local function overlap(dx,dy)
+      -- The game filters for touching sprites *before* using the aim point.
+      -- Changing the pointer alone cannot fix disjoint opaque pixels.
+      local x,y=host.x+dx,host.y+dy
+      if dx~=0 or dy~=0 then x,y=b:clampToRosterArea(x,y)end
+      move(donor,x,y)
+      if not b:areRosterSpritesTouching(donor,sym,host,other)then return false end
+      trace.contacts=trace.contacts+1
+      if not focus(host.x,host.y)and not near(point,2,20)then return false end
+      p.dx,p.dy=x-host.x,y-host.y
+      return true
+   end
+   if overlap(p.dx or 0,p.dy or 0)then return true end
+   if near(overlap,4,16)then
+      trace.dx,trace.dy=p.dx,p.dy
+      W.record("state",{overlap=trace})
+      return true
+   end
+   move(donor,host.x,host.y)
+   p.unmatched=trace
    return false
 end
 function W.release()
@@ -185,14 +212,19 @@ function W.moveUnit(p)
       return "lift",false
    end
    assert(p.held==u,"Held unit changed")
-   local x,y,host
+   assert(u._held~=false,"Roster hold lost")
    if v.receiver then
-      host=resolve(v.receiver)
-      x,y=host.x,host.y
-   else x,y=b:clampToRosterArea(v.x,v.y)end
-   move(u,x,y)
-   if host then
-      assert(aim(b,u,host),"No matching absorption target")
+      if not aim(b,u,resolve(v.receiver),p)then
+         -- Let a landing or idle animation advance. Never release onto a
+         -- different unit or count another lift while waiting for a match.
+         p.misses=(p.misses or 0)+1
+         assert(p.misses<5,"No matching absorption target")
+         p.delay=.12
+         return
+      end
+      p.unmatched=nil
+   else
+      move(u,b:clampToRosterArea(v.x,v.y))
    end
    if p.move=="lift"then
       p.move="overlap";p.delay=.12

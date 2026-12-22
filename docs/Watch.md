@@ -54,7 +54,7 @@ The strategy uses internal observations, including the circular reel strips, wit
 
 The [opening formation](../lua/policy/Roster/30_plan.lua) groups units by their measured attack style. The strongest front-line candidate starts at x=394 and the first ranged candidate at x=304. Both can share y=209. In a recorded W1, cavalry entered at (394, 209) and the archer at (304, 209), a separation of 90 game units. This is a starting formation. Movement during combat belongs to the game.
 
-The roster driver identifies units by their live game objects. While the donor is held, its position follows the selected recipient. The game's own target picker and aim function resolve overlaps. When the center is transparent, the driver tries nearby points on the same sprite's mask. An ambiguous preview cannot authorize a transfer. No donor is consumed by directly invoking the effect.
+The roster driver identifies units by their live game objects. The game first checks for contact between the sprites. If the donor and recipient do not touch at the same anchor, AutoBound tries small offsets with the held donor and allows time for a landing animation. It then tests nearby points on the recipient's mask with the game's target picker. Before dropping it verifies the chosen recipient again. An ambiguous preview cannot authorize a transfer. No donor is consumed by directly invoking the effect.
 
 A lifted unit leaves the controller's selectable list. If the last fighter is being placed, the list can be empty until the drop. AutoBound requires the original field, its ready control, the same single actor and an active drag to continue. The initial selection still requires a visible target.
 

@@ -165,6 +165,7 @@ class Pointer(unittest.TestCase):
         self.lua.execute("""
         W.pointAt(request("hammer",{col=1}),true)
         render(.2);assert(not arrow and W.pointerStats.missing==1)
+        assert(W.pointerStats.skipped.hammer==1)
         W.pointAt(request("target"),{fx=100,fy=50})
         toVirtual=function()error("resizing")end
         render(.4);assert(not arrow)

@@ -21,6 +21,7 @@ The first long test target is W151. It covers two Gatekeepers, the W150 host dec
 * In the W23 run the only remaining fighter disappeared from the selectable list during placement at W24. A regression fixture now verifies that the same held fighter can complete the drop. A changed screen or replaced actor still cancels the action.
 * Another start stopped at W6 after the spin charge and a checked board with inconsistent counters. Wait for the counter changes and log intermediate states. Reject duplicate charges or excess increments.
 * A fresh start won W1–26 at 7 HP and stopped in W27 when an awakening appeared during placement. An archer had reached level 67 in one transfer. Check for another available awakening before issuing a field action. A fixture covers the gap between hands and a missing second offer.
+* A separate visible start won W1–13 at 7 HP. A 12-unit field at W14 did not yield the intended receiver after the lift. Vary the held donor's contact point, check the native picker on each draw and record failed contact separately from a different target. These conditions were indistinguishable in the original log.
 * Compare real time spent in preparation and combat at the same milestone. Keep manual speed changes and unobserved victory packets visible in the report.
 
 ## Work in order
