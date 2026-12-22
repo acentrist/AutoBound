@@ -1,6 +1,7 @@
 """Replay one native hold using the recorded field and the measured transfer rules."""
 from __future__ import annotations
 
+from collections import Counter
 from functools import cache
 
 from autobound.core.records import require
@@ -128,3 +129,97 @@ class BulkIntake:
                 "Incomplete bulk absorption or lost survivor")
         self._check(receipt)
         return self.taken
+
+
+class Transfers:
+    """Reconcile the paired previews, owned locks and delivered donors across waves."""
+
+    def __init__(self, enabled):
+        self.enabled = enabled
+        self.owned = set()
+        self.removed = set()
+        self.preview = self.opened = None
+        self.skipped = Counter()
+        self.total, self.wave = Counter(), Counter()
+
+    def request(self, pending):
+        name, info = pending["name"], pending["info"]
+        if self.preview:
+            require(name in ("intake", "bulk_intake", "imprint_select"), "Outstanding absorption preview")
+        if name == "absorb_lock":
+            require(self.enabled and info["id"] not in self.removed
+                    and info["enabled"] is (info["id"] not in self.owned), "Unexpected lock ownership")
+        elif name == "absorb_drag":
+            require(info["victim"] not in self.owned, "Selected donor still locked")
+            require(not {info["receiver"], info["victim"]}.intersection(self.removed), "Reused removed unit")
+        elif name == "bulk_intake":
+            require(self.enabled and self.preview and self.preview == info["preview"],
+                    "Unrequested bulk absorption")
+            proof = pending["hold"] = BulkIntake(info)
+            require(not self.owned.intersection(proof.remaining), "Locked bulk donor")
+            require(not self.removed.intersection(proof.remaining | proof.survivors), "Reused removed unit")
+
+    def skip(self, row):
+        reason = row["holdSkipped"]
+        require(self.enabled and self.preview and self.preview["victim"] == row["victim"]
+                and reason in ("eligibility", "button"), "Unexpected hold fallback")
+        self.skipped[reason] += 1
+
+    def accept(self, pending, receipt, at):
+        name, info = pending["name"], pending["info"]
+        if name == "absorb_lock":
+            require(receipt.get("skipped", False) is pending.get("dismissed", False),
+                    "Lock receipt differs from delivery")
+            self.add("lock_s", at - pending["at"])
+            if receipt.get("skipped"):
+                self.skipped["lock"] += 1
+            elif receipt["locked"]:
+                self.owned.add(receipt["id"])
+                self.add("locks", 1)
+            else:
+                self.owned.remove(receipt["id"])
+                self.add("unlocks", 1)
+        elif name == "absorb_drag":
+            require(not self.preview, "Overlapping intake")
+            self.preview, self.opened = info, pending["at"]
+        elif name == "imprint_select":
+            require(self.preview and self.preview["index"] == info["slot"], "No requested imprint replacement")
+        elif name == "intake":
+            require(self.preview == info, "Intake differs from preview")
+            self.add("individual", 1)
+            self.add("individual_s", at - self.opened)
+            self.removed.add(info["victim"])
+            self.preview = self.opened = None
+        elif name == "bulk_intake":
+            taken = pending["hold"].close(receipt)
+            self.add("groups", 1)
+            self.add("grouped", taken)
+            self.add("grouped_s", at - self.opened)
+            self.removed.update(info["plan"]["victims"])
+            self.preview = self.opened = None
+
+    def add(self, key, value):
+        self.total[key] += value
+        self.wave[key] += value
+
+    @staticmethod
+    def metrics(values):
+        out = {k: values[k] for k in ("individual", "groups", "grouped", "locks", "unlocks")}
+        for key in ("individual_s", "grouped_s", "lock_s"):
+            out[key] = round(values[key], 3)
+        out["grouped_with_locks_s"] = round(values["grouped_s"] + values["lock_s"], 3)
+        return out
+
+    def close_wave(self):
+        metrics = self.metrics(self.wave)
+        self.wave.clear()
+        return metrics
+
+    def report(self, pending):
+        values = self.metrics(self.total)
+        require(len(self.removed) == values["grouped"] + values["individual"], "Duplicate donor receipt")
+        values.update(mode="hold" if self.enabled else "individual", skipped=dict(self.skipped))
+        if pending and "hold" in pending:
+            proof = pending["hold"]
+            values["unfinished"] = dict(observed=proof.taken, remaining=len(proof.remaining))
+        return values

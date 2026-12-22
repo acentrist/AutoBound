@@ -9,7 +9,7 @@ from pathlib import Path
 from autobound.policy.policy_replay import LIBRARY, Lua
 from autobound.policy.roster_index import lua_value
 from autobound.watch import assemble, lineup, receipts
-from autobound.watch.hold_checks import BulkIntake
+from autobound.watch.hold_checks import BulkIntake, Transfers
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 
@@ -93,6 +93,24 @@ class HoldEvidence(unittest.TestCase):
         self.assertEqual([row["victim"] for row in case["steps"]], [9, 14, 13, 12, 11, 10])
         self.assertEqual((case["receipt"]["gold"], case["receipt"]["essence"]), (375, 13))
         self.assertEqual(case["receipt"]["level"], 322)
+
+    def test_time_is_charged_only_to_the_wave_that_delivered_each_group(self):
+        case = self.run_case("mixed")
+        totals = Transfers(True)
+        start = dict(name="absorb_drag", info=case["info"]["preview"], at=10)
+        totals.request(start)
+        totals.accept(start, {}, 10.5)
+        action = dict(name="bulk_intake", info=case["info"], at=10.6)
+        totals.request(action)
+        for frame, row in enumerate(case["steps"], 1):
+            action["hold"].step(row, frame)
+        totals.accept(action, case["receipt"], 14.2)
+        first = totals.close_wave()
+        self.assertEqual((first["groups"], first["grouped"], first["grouped_s"]), (1, 6, 4.2))
+        self.assertEqual(totals.close_wave()["grouped"], 0)
+        self.assertEqual(totals.report(None)["grouped"], 6)
+        with self.assertRaisesRegex(ValueError, "Reused removed unit"):
+            totals.request(start)
 
     def test_lock_ownership_and_cost(self):
         case = self.run_case("ok")

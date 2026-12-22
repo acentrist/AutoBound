@@ -8,7 +8,7 @@ from autobound.core.records import digest, load, read_lines, require
 from autobound.watch import lineup
 from autobound.watch.assemble import BUILD, MOD
 from autobound.watch.controls import Screens
-from autobound.watch.hold_checks import BulkIntake
+from autobound.watch.hold_checks import Transfers
 from autobound.watch.input_checks import ManualCores, Replacement, confirm, number, settlement
 
 
@@ -25,13 +25,8 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
     pending = battle = last_door = None
     minimum = None
     speeds, observed = [], set()
-    spin = merge = stone = hp = fighters = None
-    grouped = grouped_wave = 0
-    hold_seconds = single_seconds = lock_seconds = 0.0
-    locks = unlocks = 0
-    owned = set()
-    skipped = Counter()
-    preview_time = None
+    spin = stone = hp = fighters = None
+    transfers = Transfers(options.get("bulk") is True)
     total_spent = shop_spent = damage = 0
     opening = previous_close = None
     battle_seconds = 0.0
@@ -59,19 +54,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             require(battle is None and x["name"] != "speed", "Combat or speed input is disabled")
             steps = screens.request(x)
             pending = dict(name=x["name"], expected=steps, control=x["control"], last=frame, info=x["info"], at=at)
-            if merge:
-                require(x["name"] in ("intake", "bulk_intake", "imprint_select"), "Outstanding absorption preview")
-            if x["name"] == "absorb_lock":
-                info = x["info"]
-                require(options.get("bulk") is True and info["enabled"] is (info["id"] not in owned),
-                        "Unexpected lock ownership")
-            if x["name"] == "absorb_drag":
-                require(x["info"]["victim"] not in owned, "Selected donor still locked")
-            if x["name"] == "bulk_intake":
-                require(options.get("bulk") is True and merge and merge == x["info"]["preview"],
-                        "Unrequested bulk absorption")
-                pending["hold"] = BulkIntake(x["info"])
-                require(not owned.intersection(pending["hold"].remaining), "Locked bulk donor")
+            transfers.request(pending)
         elif kind == "delivery":
             require(pending and pending["expected"] and x["action"] == actions + 1 and frame > pending["last"],
                     "Unexpected delivery or same-frame action")
@@ -92,9 +75,11 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             screens.accept(name, info, receipt)
             replacement.accept(name, info, receipt)
             manual.accept(name, info, receipt)
+            transfers.accept(pending, receipt, at)
             if name == "battle":
                 require(started and battle is None and receipt["wave"] == closed+1 and not spin
-                        and not merge and not stone, "Unexpected battle")
+                        and not transfers.preview and not stone, "Unexpected battle")
+                require(not transfers.removed.intersection(receipt["ids"]), "Removed unit entered battle")
                 battle = receipt["wave"]
                 fighters = receipt["fighters"]
                 deployed = lineup.inspect(info, receipt)
@@ -119,34 +104,6 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                 spin[2].add(receipt["col"])
             elif name == "nudge":
                 require(not spin and receipt["wave"] == closed+1, "Unsettled Nudge")
-            elif name == "absorb_lock":
-                lock_seconds += at - pending["at"]
-                require(receipt.get("skipped", False) is pending.get("dismissed", False),
-                        "Lock receipt differs from delivery")
-                if receipt.get("skipped"):
-                    skipped["lock"] += 1
-                elif receipt["locked"]:
-                    owned.add(receipt["id"])
-                    locks += 1
-                else:
-                    owned.remove(receipt["id"])
-                    unlocks += 1
-            elif name == "absorb_drag":
-                require(not merge, "Overlapping intake")
-                merge = info
-                preview_time = pending["at"]
-            elif name == "imprint_select":
-                require(merge and merge["index"] == info["slot"], "No requested imprint replacement")
-            elif name == "intake":
-                require(merge == info, "Intake differs from preview")
-                single_seconds += at - preview_time
-                merge = None
-            elif name == "bulk_intake":
-                taken = pending["hold"].close(receipt)
-                grouped += taken
-                grouped_wave += taken
-                hold_seconds += at - preview_time
-                merge = None
             counts[name] += 1
             if started:
                 actions_this_wave[name] += 1
@@ -195,9 +152,12 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                     "Battle duration outside the wave")
             battle_seconds += x["elapsed"]
             previous_close = at
+            intakes = transfers.close_wave()
             if waves is not None:
-                waves.append(lineup.close(deployed, x, speeds, actions_this_wave, interval, grouped=grouped_wave))
-            grouped_wave = 0
+                row = lineup.close(deployed, x, speeds, actions_this_wave, interval, grouped=intakes["grouped"])
+                if "bulk" in options:
+                    row.update({"absorb_" + key: value for key, value in intakes.items()})
+                waves.append(row)
             speeds.clear()
             actions_this_wave.clear()
             dropped = False
@@ -209,7 +169,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                     and x["accepted"] == actions and x.get("pending") == (pending and pending["name"]),
                     "End envelope mismatch")
             require(not pending or x["reason"] in ("operator", "blocked"), "Pending command at shutdown")
-            require(not merge or x["reason"] in ("operator", "blocked"), "Unfinished absorption")
+            require(not transfers.preview or x["reason"] in ("operator", "blocked"), "Unfinished absorption")
             require(not replacement.expect or x["reason"] in ("operator", "blocked"),
                     "Incomplete core replacement")
             require(not (manual.picker or manual.armed) or x["reason"] in ("operator", "blocked"),
@@ -222,9 +182,8 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                 require(options["inspect"] and guarded and not actions, "Inspection sent input")
             done = True
         elif kind == "state" and "holdSkipped" in x:
-            require(options.get("bulk") is True and not pending and merge and merge["victim"] == x["victim"]
-                    and x["holdSkipped"] in ("eligibility", "button"), "Unexpected hold fallback")
-            skipped[x["holdSkipped"]] += 1
+            require(not pending, "Unexpected hold fallback")
+            transfers.skip(x)
         elif kind == "state" and "absorbed" in x:
             require(pending and "hold" in pending and not pending["expected"]
                     and frame > pending["last"] and x["action"] == actions + 1, "Unexpected hold step")
@@ -242,14 +201,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
     completed = previous_close - opening if started else 0.0
     timing = dict(opening_s=round(opening, 3) if started else None, closed_s=round(completed, 3),
                   preparation_s=round(completed-battle_seconds, 3), combat_s=round(battle_seconds, 3))
-    absorption = dict(mode="hold" if options.get("bulk") else "individual",
-                      individual=counts["intake"], groups=counts["bulk_intake"], grouped=grouped,
-                      individual_s=round(single_seconds, 3), grouped_s=round(hold_seconds, 3),
-                      locks=locks, unlocks=unlocks, lock_s=round(lock_seconds, 3),
-                      grouped_with_locks_s=round(hold_seconds + lock_seconds, 3), skipped=dict(skipped))
-    if pending and "hold" in pending:
-        proof = pending["hold"]
-        absorption["unfinished"] = dict(observed=proof.taken, remaining=len(proof.remaining))
+    absorption = transfers.report(pending)
     if progress and result is None:
         require(num > 0, "No complete startup event yet")
         return dict(reason="unsealed", waves=closed, observed_wins=wins, observed_losses=losses,
