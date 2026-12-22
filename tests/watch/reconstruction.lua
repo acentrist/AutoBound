@@ -56,15 +56,21 @@ end
 -- Compare the selected donor and recipient with the historical policy
 -- before either participant is changed. Reconstruct every observed choice.
 local function selection(r)
-   if r.reason=="reserve"then return end
    local deploy=r.reason=="train"
    local view,team=load(r.input)
+   if r.reason=="reserve"then
+      local requested=r.victim.id
+      local a=assert(V.absorb(view,team,requested,false))
+      W.checkDonor(team,a,requested)
+      return
+   end
    local old=T.copy(view);old.context=team.context
    local historical=TestPivot(old)
    local original=assert(V.absorb(view,historical,nil,deploy))
    assert(original.victim==r.victim.id and original.receiver==r.before.id)
    local nextOne=V.absorb(view,team,nil,deploy)
    if not nextOne then return "defer"end
+   W.checkDonor(team,nextOne)
    assert(nextOne.victim~=nextOne.receiver and not team.keep[nextOne.victim])
    if nextOne.victim==original.victim then return "same"end
    assert(view.seal and not team.context.pressure and team.target=="D")

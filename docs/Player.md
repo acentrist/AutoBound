@@ -25,7 +25,9 @@ You need at least one confirmed checkpoint on the same supported game build. Ear
 
 ## Absorption and shopping
 
-AutoBound selects one donor at a time. It checks the receiver, imprint choice, level gain and removal before moving on. The console shows confirmed changes. If an older checkpoint contains a lock placed by AutoBound, it can release that lock when the donor is needed. A character locked outside the saved session stays protected.
+AutoBound selects one donor at a time. The main Phantom and Seraph can receive a transfer. A separate check blocks using either one as the donor. The same check protects units the strategy currently keeps for defense and support. An early stand-in or a spare copy can still be used for training.
+
+You can hover over the team during a transfer. A click or drag from your mouse cannot confirm it. AutoBound checks both characters and the imprint again before it accepts the dialog, then verifies the level gain, marks and removal. A mismatch stops play. There is no need to lock the team by hand. AutoBound only releases locks that it placed in an older private session and restored from that save.
 
 The player also checks the current shop stock, sold slots, budget, discounts and redraws before opening the store. It stays on the field when a known current offer needs no action. It opens the store to check uncertain stock and for every purchase or redraw.
 

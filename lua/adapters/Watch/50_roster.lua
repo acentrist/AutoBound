@@ -238,12 +238,14 @@ function W.moveUnit(p)
    p.held=nil
    return "drop",true
 end
-local function intake(t,a,raw,team)
-   if mode(true)then return true end
+local function intake(t,a,raw,team,reserve)
+   W.checkDonor(team,a,reserve)
    local host,donor=assert(raw[a.receiver]),assert(raw[a.victim])
+   assert(host~=donor and W.knownId(donor)==a.victim and W.knownId(host)==a.receiver
+          and not donor.isShadowMinion and not host.isShadowMinion,"Invalid intake")
+   if mode(true)then return true end
    if W.unlockDonor(donor)then return true end
    local before,victim=W.member(host),W.member(donor)
-   assert(host~=donor and not before.follower and not victim.follower,"Invalid intake")
    local action,index=F.imprint(before,victim,a.imprints,team.context)
    local expected,effect=T.apply(before,victim,action,index)
    local count=#W.b.rosterUnits
@@ -258,15 +260,16 @@ local function intake(t,a,raw,team)
       end
       local m=W.b.imprintModal
       if not m then return end
-      assert(m.victim==donor and m.absorber==host and m.pending.id==victim.signature,
+      assert(m.victim==donor and m.absorber==host and m.pending and m.pending.id==victim.signature,
              "Absorption preview differs from selection")
       assert(m.preview and m.preview.maxSlots==T.capacity(before),"Imprint capacity changed")
       t.separate=nil
       t.intake={host=host,donor=donor,action=action,index=index,expected=expected,count=count,modal=m,
-                info=intent}
+                info=intent,capacity=m.preview.maxSlots}
       return {receiver=before.id,victim=victim.id,signature=m.pending.id}
    end,function()
-      return W.b.absorbMode and contains(donor)and contains(host)and not W.b.imprintModal
+      return W.b.absorbMode and W.knownId(donor)==intent.victim and W.knownId(host)==intent.receiver
+             and contains(donor)and contains(host)and not W.b.imprintModal
              and donor.absorbLocked~=true
              and #W.b.rosterUnits==count
    end)
@@ -307,7 +310,10 @@ function W.imprint(t)
       return {id=after.id,level=after.level,count=q.count-1,marks=after.imprints}
    end,function()
       return W.b.imprintModal==m and m.victim==q.donor and m.absorber==q.host
-             and m.pending.id==q.info.signature
+             and W.knownId(m.victim)==q.info.victim and W.knownId(m.absorber)==q.info.receiver
+             and not m.victim.absorbLocked and contains(m.victim)and contains(m.absorber)
+             and #W.b.rosterUnits==q.count and m.pending and m.pending.id==q.info.signature
+             and m.preview and m.preview.maxSlots==q.capacity
    end)
    return true
 end
@@ -320,14 +326,14 @@ function W.train(t,deploy)
       if W.time()<t.separate.readyAt then return W.wait("receiver landing")end
    end
    local v,team,raw=W.view()
-   local a
+   local a,reserve
    if not deploy and not t.redeemed and t.spins+1==t.plan.bet then
-      local key=V.redeem(team,t.plan)
-      if key then a=V.absorb(v,team,key,false)end
+      reserve=V.redeem(team,t.plan)
+      if reserve then a=V.absorb(v,team,reserve,false)end
       if not a then t.redeemed=true end
    end
    if not a and (deploy or v.used>v.limit)then a=V.absorb(v,team,nil,deploy)end
-   if a then return intake(t,a,raw,team)end
+   if a then return intake(t,a,raw,team,reserve)end
    assert(not t.separate,"Missing transfer after separating receiver")
    assert(v.used<=v.limit,"No legal intake at slot capacity")
    return false

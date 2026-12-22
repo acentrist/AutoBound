@@ -91,7 +91,9 @@ On a crowded field the game can select a third unit between overlap and release.
 
 The journal records the returned drag with a `return` delivery and `returned=true`. The temporary placement has `role=separate`. The return adds no transfer or level. Only the final confirmed pair contributes to individual absorption time. All work, including any repositioning, counts toward preparation time.
 
-The driver selects exactly one donor on every transfer, even when the game offers a group action. A new launch never locks a unit. When an older checkpoint owns the lock on the chosen donor, the [lock adapter](../lua/adapters/Watch/45_protection.lua) opens its panel and confirms the badge, release and unchanged roster. A missing badge or an external lock stops the action.
+The driver selects exactly one donor on every transfer, even when the game offers a group action. The [donor check](../lua/adapters/Watch/45_protection.lua) runs after ranking and before enabling absorption, releasing an old lock or lifting a unit. It rejects the opening's protected Prism candidates and apprentice, the main Phantom and Seraph, and retained late defenders and support. A retained Seal donor needs an explicit request for its own ID. A temporary opening carry can still be traded for a stronger team. Protection follows current assignments, so spare copies of the same class remain usable.
+
+The driver validates both live objects, IDs, roster count and donor lock before each drag step. It checks the same pair, signature and slot capacity again at confirmation. A stale or reversed preview stops play. A new launch never locks a unit. When an older checkpoint owns the lock on the chosen donor, the adapter opens its panel and confirms the badge, release and unchanged roster. A missing badge or an external lock stops the action.
 
 See [the paired timing study](Absorption.md) for the measured cost of both approaches. In a current session, the absorption section of the session report counts individual transfers and their duration. The timing report separates conversion, insertion, replacement and upgrade.
 

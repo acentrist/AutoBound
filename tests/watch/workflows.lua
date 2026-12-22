@@ -3,6 +3,9 @@
 local W,E=TestWatch,TestExpedition
 local seconds=0
 love.timer.getTime=function()return seconds end
+local hovers=0
+love.handlers.mousemoved=function()hovers=hovers+1 end
+love.run() -- Install the same event filters as the player before driving individual frames.
 W.isolate()
 W.wave=1;W.hp=7;W.limit=8
 if W.resume then
@@ -447,6 +450,30 @@ function b:areRosterSpritesTouching(donor,sym,host,other)
    assert(donor._held and donor.sym==sym and host.sym==other)
    return donor.x==host.x and donor.y==host.y
 end
+function protectedTransfer(variant)
+   local h=unit(301);h.grade="prism";h.rank=3;h.owner="W09";h.absorbLV=410
+   local s=unit(300,"A");s.grade="prism";s.rank=3;s.owner="A09";s.absorbLV=135
+   local archer=unit(302,"A");archer.grade="advanced";archer.absorbLV=15
+   local d=unit(303,"D")
+   b.rosterUnits={h,s,archer,d};b.rosterSymbols={"W","A","A","D"}
+   local t={spins=1,plan={bet=1},placed={}}
+   local bad=h
+   if variant=="early"or variant=="first_overlord"then
+      h.owner=nil;h.absorbLV=2;h.rank=1
+      if variant=="first_overlord"then d.grade="prism";bad=d end
+   elseif variant=="seraph"then bad=s
+   elseif variant=="support"then bad=archer
+   elseif variant=="reserve"then t.plan.donor=W.id(h);t.plan.bet=2
+   elseif variant=="wrong_reserve"then bad=d;t.plan.donor=W.id(archer);t.plan.bet=2
+   elseif variant=="locked"then h.absorbLocked=true;b.absorbMode=true end
+   W.limit=3
+   function E.vanguard.absorb(v,team,requested)
+      if bad==archer then assert(team.keep[W.id(archer)]=="support")end
+      return {victim=W.id(bad),receiver=W.id(d),reason=requested and "reserve"or "capacity"}
+   end
+   W.train(t,false)
+   error("Protected donor passed")
+end
 function mergeByDrag(wrong)
    local t={spins=1,plan={bet=1}}
    local host=unit(300)
@@ -481,24 +508,45 @@ function mergeByDrag(wrong)
    if wrong=="hidden"then
       Controller.bridge.targets=function()return {{group="unit",id=host}}end
    end
-   if wrong=="stop"then
+   if wrong=="manual"then
+      love.handlers.mousepressed(host.x,host.y,1,false,1)
+      love.handlers.mousemoved(victim.x,victim.y,100,0,false)
+   end
+   if wrong=="stop"or wrong=="manual"or wrong=="changed_donor"or wrong=="locked_held"then
       for i=1,20 do
          step()
          if W.pending.move=="overlap"then break end
       end
       assert(victim._held and victim.x==host.x)
-      W.finish("operator")
-      assert(not victim._held and victim.x==400 and victim.y==200 and not b.imprintModal)
-      return
+      if wrong=="stop"then
+         W.finish("operator")
+         assert(not victim._held and victim.x==400 and victim.y==200 and not b.imprintModal)
+         return
+      elseif wrong=="manual"then
+         love.handlers.mousereleased(victim.x,victim.y,1,false,1)
+         assert(hovers==1 and victim._held and not host._held)
+      elseif wrong=="changed_donor"then b.rosterUnits[2]=unit(400,"D")
+      else victim.absorbLocked=true end
    end
    act("absorb_drag",400,function()
       assert(pointer==host)
       local m={absorber=host,victim=victim,pending={id=W.member(victim).signature},
                preview={maxSlots=5,action={kind="insert",slot=1}},confirmRect=rect(440)}
       if wrong==true then m.victim=host end
+      if wrong=="reversed"then m.victim,m.absorber=host,victim end
       b.imprintModal=m
    end)
    assert(W.imprint(t))
+   if wrong=="manual"then
+      love.handlers.mousepressed(440,60,1,false,1)
+      love.handlers.mousereleased(440,60,1,false,1)
+      assert(W.muted.input==2 and not W.pending.up and b.imprintModal.victim==victim)
+   end
+   if wrong=="reversed_late"then b.imprintModal.victim,b.imprintModal.absorber=host,victim end
+   if wrong=="locked_late"then victim.absorbLocked=true end
+   if wrong=="donor_removed"then b.rosterUnits={host}end
+   if wrong=="other_mark"then b.imprintModal.pending.id="unexpected"end
+   if wrong=="other_slots"then b.imprintModal.preview.maxSlots=4 end
    act("intake",440,function()
       host.absorbLV=2;host.imprints={{id=W.member(victim).signature,level=1}}
       b.rosterUnits={host};b.imprintModal=nil

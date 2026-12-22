@@ -202,6 +202,39 @@ class Workflows(unittest.TestCase):
                 self.assertEqual(out["transactions"], {"absorb_mode": 1})
                 self.assertEqual(self.diagnostic["unmatched"]["contacts"], contacts)
 
+    def test_protected_donor_refused_before_toggle_unlock_and_lift(self):
+        for variant in ("phantom", "early", "seraph", "first_overlord", "support", "reserve", "wrong_reserve", "locked"):
+            with self.subTest(variant=variant):
+                why = {"support": "retained teammate", "wrong_reserve": "Wrong reserve donor"}.get(
+                    variant, "protected fighter")
+                self.assertEqual(self.play("protectedTransfer", variant, why)["actions"], 0)
+                self.assertFalse(any(e["kind"] in ("request", "delivery") for e in self.journal[0]))
+
+    def test_reversed_pair_or_last_frame_change_never_confirms(self):
+        for variant in ("reversed", "reversed_late", "locked_late", "donor_removed", "other_mark", "other_slots"):
+            with self.subTest(variant=variant):
+                why = "preview differs" if variant == "reversed" else "Stale control for intake"
+                out = self.play("mergeByDrag", variant, why)
+                self.assertEqual(out["absorption"]["individual"], 0)
+                self.assertFalse(any(e["kind"] == "delivery" and e["data"]["control"]["screen"] == "modal"
+                                     for e in self.journal[0]))
+
+    def test_player_cannot_drag_the_recipient_or_accept_its_imprint(self):
+        result = self.play("mergeByDrag", "manual")
+        self.assertEqual(result["transactions"], {"absorb_mode": 1, "absorb_drag": 1, "intake": 1})
+        self.assertEqual(self.journal[1]["muted"]["input"], 2)
+        request = next(e["data"]["info"] for e in self.journal[0]
+                       if e["kind"] == "request" and e["data"]["name"] == "intake")
+        self.assertEqual((request["receiver"], request["victim"]), (1, 2))
+
+    def test_changed_or_newly_locked_donor_cannot_be_dropped(self):
+        for variant in ("changed_donor", "locked_held"):
+            with self.subTest(variant=variant):
+                result = self.play("mergeByDrag", variant, "Stale control for absorb_drag")
+                self.assertEqual(result["transactions"], {"absorb_mode": 1})
+                self.assertFalse(any(e["kind"] == "delivery" and e["data"]["step"] == "drop"
+                                     for e in self.journal[0]))
+
     def test_return_undropped_donor_then_separate_only_the_original_receiver(self):
         for variant in ("immediate", "after_move"):
             with self.subTest(variant=variant):
