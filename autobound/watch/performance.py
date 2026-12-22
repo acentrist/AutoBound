@@ -4,6 +4,7 @@ from math import ceil
 from statistics import median
 
 from autobound.core.records import require, write
+from autobound.watch.input_checks import transaction_name
 
 
 class Performance:
@@ -40,9 +41,7 @@ class Performance:
             return
         if kind != "accepted":
             return
-        name = x["name"]
-        if name == "nudge" and "unused" in x["receipt"]:
-            name = "nudge_unused"
+        name = transaction_name(x["name"], x["receipt"])
         duration = now - self.start
         self.actions[name].update(count=1, total_s=duration, before_input_s=self.first-self.start,
                                   input_s=self.last-self.first, receipt_s=now-self.last)

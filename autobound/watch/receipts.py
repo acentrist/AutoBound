@@ -9,8 +9,9 @@ from autobound.watch import lineup
 from autobound.watch.assemble import BUILD, MOD
 from autobound.watch.checkpoints import check_reference, read_checkpoint
 from autobound.watch.controls import Screens
+from autobound.watch.dispatch import PendingAction
 from autobound.watch.hold_checks import Transfers, identities
-from autobound.watch.input_checks import ManualCores, Replacement, confirm, number, settlement
+from autobound.watch.input_checks import ManualCores, Replacement, confirm, number, settlement, transaction_name
 
 
 def verify(events, result, options, waves=None, formation=None, *, progress=False):
@@ -63,30 +64,15 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             steps = screens.request(x)
             require(x["name"] != "nudge" or not actions_this_wave["nudge_unused"],
                     "Repeated unused Nudge")
-            pending = dict(name=x["name"], expected=steps, control=x["control"], last=frame, info=x["info"], at=at)
+            pending = PendingAction.from_request(x, steps, frame, at)
             transfers.request(pending)
         elif kind == "delivery":
-            require(pending and pending["expected"] and x["action"] == actions + 1 and frame > pending["last"],
-                    "Unexpected delivery or same-frame action")
-            if pending["name"] == "absorb_lock" and x["step"] == "dismiss":
-                require(pending["expected"] == ["activate"], "Lock dismissed without preview")
-                pending["expected"] = ["dismiss"]
-                pending["dismissed"] = True
-            if pending["name"] == "absorb_drag" and x["step"] == "return":
-                require(single and pending["expected"] in (["move", "drop"], ["drop"]),
-                        "Return requires a lifted, undropped donor")
-                pending["expected"] = ["return"]
-                pending["returned"] = True
-            require(x["control"] == pending["control"] and x["step"] == pending["expected"].pop(0),
-                    "Delivery differs from visible intent")
-            pending["last"] = frame
-            pending["delivered_at"] = at
+            require(pending, "Unexpected delivery or same-frame action")
+            pending.deliver(x, frame, at, single=single)
         elif kind == "accepted":
-            require(pending and not pending["expected"]
-                    and frame > pending["last"] and x["action"] == actions+1 and pending["name"] == x["name"],
-                    "Unconfirmed or reordered receipt")
-            name, receipt = x["name"], x["receipt"]
-            info = pending["info"]
+            require(pending, "Unconfirmed or reordered receipt")
+            pending.check_receipt(x, frame)
+            name, receipt, info = pending.name, x["receipt"], pending.info
             confirm(name, info, receipt)
             screens.accept(name, info, receipt)
             replacement.accept(name, info, receipt)
@@ -122,11 +108,11 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                 require(not spin and receipt["wave"] == closed+1, "Unsettled Nudge")
                 if "unused" in receipt:
                     proof = receipt["unused"]
-                    require(options.get("controls") == 2 and pending["control"]["via"] == "target"
-                            and frame - pending["last"] == proof["frames"]
-                            and abs(at - pending["delivered_at"] - proof["elapsed"]) < .1,
+                    require(options.get("controls") == 2 and pending.control["via"] == "target"
+                            and frame - pending.last_frame == proof["frames"]
+                            and abs(at - pending.delivered_at - proof["elapsed"]) < .1,
                             "Unused Nudge interval mismatch")
-                    name = "nudge_unused"
+            name = transaction_name(name, receipt)
             counts[name] += 1
             if started:
                 actions_this_wave[name] += 1
@@ -209,7 +195,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             checkpoint_owned = sorted(transfers.owned)
         elif kind == "end":
             require((x == result or progress and result is None) and guarded == x["isolated"] and closed == x["closed"]
-                    and x["accepted"] == actions and x.get("pending") == (pending and pending["name"]),
+                    and x["accepted"] == actions and x.get("pending") == (pending and pending.name),
                     "End envelope mismatch")
             require(not pending or x["reason"] in ("operator", "blocked"), "Pending command at shutdown")
             require(not (transfers.preview or transfers.recovery) or x["reason"] in ("operator", "blocked"),
@@ -239,9 +225,8 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             require(not pending, "Unexpected hold fallback")
             transfers.skip(x)
         elif kind == "state" and "absorbed" in x:
-            require(pending and "hold" in pending and not pending["expected"]
-                    and frame > pending["last"] and x["action"] == actions + 1, "Unexpected hold step")
-            pending["hold"].step(x["absorbed"], frame)
+            require(pending, "Unexpected hold step")
+            pending.record_absorption(x, frame)
         elif kind == "state" and "armed" in x:
             require(started and not pending and not spin and not battle, "Unexpected armed state")
             manual.arm(x["armed"], x["target"])
@@ -266,8 +251,8 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
         return dict(reason="unsealed", waves=closed, terminal=terminal, observed_wins=wins, observed_losses=losses,
                     actions=actions, events=num, last_frame=frame, last_event_s=round(at, 3),
                     minimum_hp=minimum, hp=hp, damage_waves=damage, battle=battle,
-                    pending=pending and pending["name"],
-                    next_step=pending and (pending["expected"][0] if pending["expected"] else "receipt"),
+                    pending=pending and pending.name,
+                    next_step=pending and pending.next_step,
                     last_lineup=deployed, current_speed=speeds[-1] if speeds else None,
                     target=options["waves"], timing=timing, absorption=absorption, **extra)
     require(done and result is not None, "Session has no final receipt")

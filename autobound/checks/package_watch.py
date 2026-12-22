@@ -23,7 +23,8 @@ def inputs():
         "policy": "__init__ menus finite_choices policy_replay roster_index",
         "catalog": "__init__ analyze build evidence lookup measure query",
         "campaign": "__init__ battle_clock expedition expedition_ledger expedition_store",
-        "watch": "__init__ assemble checkpoints controls hold_checks input_checks lineup performance receipts watch",
+        "watch": ("__init__ assemble checkpoints controls dispatch hold_checks input_checks lineup "
+                  "performance receipts watch"),
         # The roster compiler shares the measurement parser's rule modules.
         "mechanics": "__init__ rules verification",
         "mechanics/combat": ("__init__ auras encounters equipment formations poison relay screens support "

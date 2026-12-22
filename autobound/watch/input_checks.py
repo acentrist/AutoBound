@@ -10,6 +10,11 @@ def number(value):
     return type(value) is int and value >= 0
 
 
+def transaction_name(name, receipt):
+    """Use the same outcome label for wave counts and timing reports."""
+    return "nudge_unused" if name == "nudge" and "unused" in receipt else name
+
+
 def grid(value):
     return type(value) is str and len(value) == 9 and set(value) <= set("WASMDHJ")
 

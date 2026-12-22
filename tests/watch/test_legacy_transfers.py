@@ -6,6 +6,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from autobound.watch import assemble, lineup, receipts
+from autobound.watch.dispatch import PendingAction
 from autobound.watch.hold_checks import BulkIntake, Transfers
 
 
@@ -66,13 +67,13 @@ class HistoricalTransfers(unittest.TestCase):
     def test_time_is_charged_only_to_the_wave_that_delivered_each_group(self):
         case = self.recorded()
         totals = Transfers(True)
-        start = dict(name="absorb_drag", info=case["info"]["preview"], at=10)
+        start = PendingAction(1, "absorb_drag", case["info"]["preview"], {}, [], 0, 10)
         totals.request(start)
         totals.accept(start, {}, 10.5)
-        action = dict(name="bulk_intake", info=case["info"], at=10.6)
+        action = PendingAction(2, "bulk_intake", case["info"], {}, [], 0, 10.6)
         totals.request(action)
         for frame, row in enumerate(case["steps"], 1):
-            action["hold"].step(row, frame)
+            action.hold.step(row, frame)
         totals.accept(action, case["receipt"], 14.2)
         first = totals.close_wave()
         self.assertEqual((first["groups"], first["grouped"], first["grouped_s"]), (1, 6, 4.2))

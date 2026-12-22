@@ -146,7 +146,7 @@ class Transfers:
         self.total, self.wave = Counter(), Counter()
 
     def request(self, pending):
-        name, info = pending["name"], pending["info"]
+        name, info = pending.name, pending.info
         if self.recovery:
             expected, value = self.recovery[0]
             require(name == expected and (info == value if name == "absorb_drag"
@@ -164,7 +164,7 @@ class Transfers:
         elif name == "bulk_intake":
             require(self.enabled and self.preview and self.preview == info["preview"],
                     "Unrequested bulk absorption")
-            proof = pending["hold"] = BulkIntake(info)
+            proof = pending.hold = BulkIntake(info)
             require(not self.owned.intersection(proof.remaining), "Locked bulk donor")
             require(not self.removed.intersection(proof.remaining | proof.survivors), "Reused removed unit")
 
@@ -175,14 +175,14 @@ class Transfers:
         self.skipped[reason] += 1
 
     def accept(self, pending, receipt, at):
-        name, info = pending["name"], pending["info"]
+        name, info = pending.name, pending.info
         if self.recovery:
             require(not receipt.get("returned"), "Repeated donor return")
             self.recovery.pop(0)
         if name == "absorb_lock":
-            require(receipt.get("skipped", False) is pending.get("dismissed", False),
+            require(receipt.get("skipped", False) is pending.dismissed,
                     "Lock receipt differs from delivery")
-            self.add("lock_s", at - pending["at"])
+            self.add("lock_s", at - pending.at)
             if receipt.get("skipped"):
                 self.skipped["lock"] += 1
             elif receipt["locked"]:
@@ -193,7 +193,7 @@ class Transfers:
                 self.add("unlocks", 1)
         elif name == "absorb_drag":
             require(not self.preview, "Overlapping intake")
-            require(receipt.get("returned", False) is pending.get("returned", False),
+            require(receipt.get("returned", False) is pending.returned,
                     "Donor return differs from delivery")
             if receipt.get("returned"):
                 other = receipt.get("other")
@@ -207,7 +207,7 @@ class Transfers:
                     ("absorb_drag", info),
                 ]
                 return
-            self.preview, self.opened = info, pending["at"]
+            self.preview, self.opened = info, pending.at
         elif name == "imprint_select":
             require(self.preview and self.preview["index"] == info["slot"], "No requested imprint replacement")
         elif name == "intake":
@@ -236,7 +236,7 @@ class Transfers:
             self.removed.add(info["victim"])
             self.preview = self.opened = None
         elif name == "bulk_intake":
-            taken = pending["hold"].close(receipt)
+            taken = pending.hold.close(receipt)
             self.add("groups", 1)
             self.add("grouped", taken)
             self.add("grouped_s", at - self.opened)
@@ -267,7 +267,7 @@ class Transfers:
         if self.singles:
             require(sum(self.singles.values()) == values["individual"], "Incomplete individual decisions")
             values.update(individual_reasons=dict(self.singles), individual_with_hold_control=dict(self.with_button))
-        if pending and "hold" in pending:
-            proof = pending["hold"]
+        if pending and pending.hold is not None:
+            proof = pending.hold
             values["unfinished"] = dict(observed=proof.taken, remaining=len(proof.remaining))
         return values
