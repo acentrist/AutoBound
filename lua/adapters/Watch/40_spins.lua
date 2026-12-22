@@ -264,6 +264,30 @@ local function stopHammer(t,s)
       return at<=goal and slot:canHammerFateStop(i)
    end)
 end
+local function settled(s)
+   local delta=s.stone and 0 or 1
+   local index,total,left=s.number-1+delta,s.total+delta,s.left-delta
+   if spinsInWave==index and spinCount==total and spinsLeft==left and paidSpinsInWave==s.paid then
+      return true
+   end
+   -- A checked result can still be followed by a core re-evaluation.
+   -- Wait for all ordinary counters without dispatching another spin.
+   local observed={index=spinsInWave,total=spinCount,left=spinsLeft,paid=paidSpinsInWave,
+                   credits=freeSpinCredits,grid=W.grid(),checked=slot.result.checked,
+                   complete=slot.result._corePostEvaluateComplete,respin=slot.result._completedCoreRespinKey}
+   W.turnCounterWait=observed
+   if not s.waiting then
+      s.waiting=true
+      W.record("state",{settling="spin",observed=observed,
+         expected={index=index,total=total,left=left,paid=s.paid}})
+   end
+   assert(not s.stone and paidSpinsInWave==s.paid and
+      (spinsInWave==index or spinsInWave==index-1)and
+      (spinCount==total or spinCount==total-1)and
+      (spinsLeft==left or spinsLeft==left+1),"Unexpected spin settlement")
+   W.status("waiting for spin counters")
+   return false
+end
 function W.finishSpin(t)
    local s=t.active
    if not s then return false end
@@ -271,9 +295,8 @@ function W.finishSpin(t)
    if s.armed["26"]and active()then stopHammer(t,s);return true end
    if W.spinning()or not (slot.result and slot.result.checked)then return true end
    assert((not not slot.result.isStoneSpin)==(not not s.stone),"Spin source mismatch")
-   local delta=s.stone and 0 or 1
-   assert(spinsInWave==s.number-1+delta and spinCount==s.total+delta and spinsLeft==s.left-delta
-          and paidSpinsInWave==s.paid,"Unexpected spin settlement")
+   if not settled(s)then return true end
+   W.turnCounterWait=nil
    if s.armed["26"]then
       local columns=assert(s.hammer,"Missing manual Hammer stops").fixed
       assert(columns[1]and columns[2]and columns[3],"Hammer ended before three stops")

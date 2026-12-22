@@ -196,6 +196,25 @@ function spinStone()
    slot.spin.active=false;slot.result.checked=true;slot.result.isStoneSpin=true
    assert(W.finishSpin(t) and not t.active and t.spins==0 and not t.assist)
 end
+function deferredSpin(change)
+   local t={spins=0,armed={},plan={target="W",bet=1,ban={}}}
+   spinCost=100;spinsLeft=6;spinCount=14
+   assert(W.spin(t))
+   act("spin",360,function()
+      coins=coins-100;slot.spin.active=true;paidSpinsInWave=1
+   end)
+   slot.spin.active=false;slot.result.checked=true
+   if change=="double"then spinCount=16 end
+   if change=="charge"then paidSpinsInWave=2 end
+   assert(W.finishSpin(t)and t.active and t.spins==0 and not t.assist)
+   if change=="timeout"then seconds=seconds+100;return W.finishSpin(t)end
+   spinsLeft=5
+   assert(W.finishSpin(t)and t.active)
+   slot.spin.active=true;spinCount=15
+   assert(W.finishSpin(t)and t.active)
+   slot.spin.active=false;spinsInWave=1
+   assert(W.finishSpin(t)and not t.active and t.spins==1 and t.assist and not W.turnCounterWait)
+end
 function tryNudge(unresponsive)
    local t={assist=true,plan={target="W"}}
    spinsLeft=0

@@ -67,6 +67,16 @@ class Workflows(unittest.TestCase):
     def test_nudge(self):
         self.assertEqual(self.play("tryNudge")["transactions"], {"nudge": 1})
 
+    def test_checked_spin_waits_for_counters_without_spending_twice(self):
+        report = self.play("deferredSpin")
+        self.assertEqual(report["transactions"], {"spin": 1})
+        self.assertEqual(report["spin_gold"], 100)
+        for case, text in [("double", "Unexpected spin"), ("charge", "Unexpected spin"),
+                           ("timeout", "Unsettled reel sequence")]:
+            with self.subTest(case=case):
+                self.assertEqual(self.play("deferredSpin", case, text)["actions"], 1)
+                self.assertEqual(self.diagnostic["spinCounters"]["index"], 0)
+
     def test_unacknowledged_nudge_keeps_both_observations(self):
         result = self.play("tryNudge", True, "No receipt for nudge")
         self.assertEqual(result["actions"], 0)

@@ -42,6 +42,7 @@ function W.blocked()
       report.absorb=not not b.absorbMode
       report.locked=not not uiLocked
       report.coinPopups=not not ui._coinPopupsActive
+      report.spinCounters=W.turnCounterWait
       report.nudge=not not ui._nudgeEnabled
       report.lastNudge=ui._nudgeUsedWaveId
       if p and p.name=="nudge"and W.nudgeState then
