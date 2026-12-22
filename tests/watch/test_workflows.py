@@ -19,13 +19,19 @@ class Workflows(unittest.TestCase):
         program, cls.options, _ = assemble.compose()
         cls.chunk = program.removesuffix("return true\n") + "TestWatch=Watch;TestExpedition=Expedition"
 
-    def play(self, name, variation=False, error=None):
+    def play(self, name, variation=False, error=None, *, bulk=True):
         folder = Path(__file__).parent
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         with Lua(DLL) as vm:
             vm.execute("package.loaded.lovely={mod_dir=" + lua_value(root.as_posix()) + "}")
             vm.execute((folder / "scene.lua").read_text(encoding="utf8"))
-            vm.execute(self.chunk)
+            if bulk:
+                chunk, options = self.chunk, self.options
+            else:
+                program, options, _ = assemble.compose(bulk=False)
+                chunk = program.removesuffix("return true\n") + "TestWatch=Watch;TestExpedition=Expedition"
+            vm.execute(chunk)
+            vm.execute((folder / "hold_field.lua").read_text(encoding="utf8"))
             vm.execute((folder / "workflows.lua").read_text(encoding="utf8"))
             vm.execute(f"testInteraction({lua_value(name)},{lua_value(variation)})")
         result = load(root / "result.json")
@@ -37,7 +43,7 @@ class Workflows(unittest.TestCase):
             self.diagnostic = load(root / "blocked.json")
         else:
             self.assertEqual(result["reason"], "operator", (result, events[-2:]))
-        return receipts.verify(events, result, self.options)
+        return receipts.verify(events, result, options)
 
     def test_full_hand_and_changed_deferred_cards(self):
         result = self.play("replaceCore")
@@ -114,6 +120,24 @@ class Workflows(unittest.TestCase):
         self.assertEqual(self.play("mergeByDrag", True, "preview differs")["actions"], 1)
         self.assertEqual(self.play("mergeByDrag", "hidden", "unit unavailable")["actions"], 1)
         self.assertEqual(self.play("mergeByDrag", "stop")["actions"], 1)
+
+    def test_hold_commits_once_or_falls_back_before_delivery(self):
+        out = self.play("heldTransfers")
+        self.assertEqual(out["transactions"], {"absorb_drag": 1, "bulk_intake": 1})
+        self.assertEqual(out["absorption"]["grouped"], 6)
+        self.assertIn("Held absorb | 6 conversions | Lv322", self.progress)
+        for fault in ("hidden", "changed", "unlocked", "off"):
+            with self.subTest(fault=fault):
+                out = self.play("heldTransfers", fault, bulk=fault != "off")
+                self.assertEqual(out["transactions"], {"absorb_drag": 1, "intake": 1})
+
+    def test_stale_hold_partial_and_wrong_donor_cannot_retry(self):
+        for fault, why in [("stale", "Stale control"), ("interrupted", "Incomplete bulk"),
+                           ("wrong", "Protected unit"), ("stop", None)]:
+            with self.subTest(fault=fault):
+                out = self.play("heldTransfers", fault, why)
+                self.assertEqual(out["transactions"], {"absorb_drag": 1})
+                self.assertEqual(out["absorption"]["grouped"], 0)
 
     def test_offset_and_delayed_contact_use_one_lift_and_one_confirmed_intake(self):
         for variant in ("offset", "arrival"):

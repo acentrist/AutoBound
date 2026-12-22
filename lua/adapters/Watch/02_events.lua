@@ -11,7 +11,7 @@ local scopes={
    core_select="core",core_defer="core",core_reroll="core",core_skip="core",core_park="core",
    core_confirm="core",core_discard="core",inventory_open="field",core_resume="field",
    arm="field",core_symbol="field",spin="field",hammer_stop="field",nudge="field",
-   absorb_mode="field",absorb_drag="field",intake="modal",place="field",battle="field",door="modal"
+   absorb_mode="field",absorb_drag="field",intake="modal",bulk_intake="modal",place="field",battle="field",door="modal"
 }
 -- Labels on some section icons describe an unrelated gamepad binding.
 -- Dispatch only this explicit list, never a target's action property.
@@ -19,7 +19,7 @@ local shortcuts={
    absorb_mode="absorb",battle="battle",shop_open="shop",stone_open="stone",
    spin="spin",stone_spin="spin"
 }
-local methods={menu_favorite_open="favorite",arm="inventory",hire_open="inventory",
+local methods={menu_favorite_open="favorite",arm="inventory",hire_open="inventory",bulk_intake="hold",
                hammer_stop="hammer",place="roster",absorb_drag="roster",core_symbol="symbol"}
 function W.surface()
    local ctx=Controller.bridge.detect()
@@ -87,6 +87,9 @@ local function deliver(p,r)
          machine.mousereleased(x,y,2)
       elseif c.via=="inventory"then
          assert(handleManualCoreInventoryRightClick(x,y,2),"Equipped core declined")
+      elseif c.via=="hold"then
+         p.holding=true
+         W.bulkInput.press(x,y)
       else
          assert(c.via=="target","Unknown control method")
          Controller.clickAt(x,y)

@@ -187,6 +187,10 @@ local function aim(b,donor,host,p)
 end
 function W.release()
    local p=W.pending
+   if p and p.holding then
+      pcall(W.bulkInput.release)
+      p.holding=nil
+   end
    if p and p.held then
       move(p.held,p.originX,p.originY)
       W.b:setRosterHeld(p.held,false)
@@ -234,12 +238,14 @@ function W.moveUnit(p)
    p.held=nil
    return "drop",true
 end
-local function intake(t,a,raw,context)
+local function intake(t,a,raw,v,team,deploy)
    if mode(true)then return true end
+   local preparing,group=W.prepareGroup(t,v,team,raw,a,deploy)
+   if preparing then return true end
    local host,donor=assert(raw[a.receiver]),assert(raw[a.victim])
    local before,victim=W.member(host),W.member(donor)
    assert(host~=donor and not before.follower and not victim.follower,"Invalid intake")
-   local action,index=F.imprint(before,victim,a.imprints,context)
+   local action,index=F.imprint(before,victim,a.imprints,team.context)
    local expected,effect=T.apply(before,victim,action,index)
    local count=#W.b.rosterUnits
    W.present("absorb pair")
@@ -252,10 +258,12 @@ local function intake(t,a,raw,context)
       assert(m.victim==donor and m.absorber==host and m.pending.id==victim.signature,
              "Absorption preview differs from selection")
       assert(m.preview and m.preview.maxSlots==T.capacity(before),"Imprint capacity changed")
-      t.intake={host=host,donor=donor,action=action,index=index,expected=expected,count=count,modal=m,info=intent}
+      t.intake={host=host,donor=donor,action=action,index=index,expected=expected,count=count,modal=m,
+                info=intent,group=group}
       return {receiver=before.id,victim=victim.id,signature=m.pending.id}
    end,function()
       return W.b.absorbMode and contains(donor)and contains(host)and not W.b.imprintModal
+             and donor.absorbLocked~=true
              and #W.b.rosterUnits==count
    end)
    return true
@@ -269,10 +277,11 @@ function W.imprint(t)
    local effect=q.info.effect
    local slot=q.index or (m.preview.action or {}).slot
    local targets=W.targets()
+   if W.tryGroup(t,q,targets)then return true end
    local prefix="imprint_"..effect
    local id=slot and prefix.."_"..slot or prefix
    -- Convert is numbered by its position in the button list. It is not
-   -- attached to an occupied slot. Never use the neighboring bulk action.
+   -- attached to an occupied slot. Individual transfers cannot use a hold.
    if effect=="convert"then
       id=nil
       for _,v in ipairs(targets)do
@@ -289,7 +298,7 @@ function W.imprint(t)
       local after=W.member(q.host)
       assert(q.expected.level==after.level and W.json(q.expected.imprints)==W.json(after.imprints),
              "Intake yield changed")
-      t.intake=nil
+      t.intake=nil;t.absorbed=true
       if q.info.reason=="reserve"then t.redeemed=true end
       return {id=after.id,level=after.level,count=q.count-1,marks=after.imprints}
    end,function()
@@ -307,7 +316,7 @@ function W.train(t,deploy)
       if not a then t.redeemed=true end
    end
    if not a and (deploy or v.used>v.limit)then a=V.absorb(v,team,nil,deploy)end
-   if a then return intake(t,a,raw,team.context)end
+   if a then return intake(t,a,raw,v,team,deploy)end
    assert(v.used<=v.limit,"No legal intake at slot capacity")
    return false
 end

@@ -409,6 +409,67 @@ function mergeByDrag(wrong)
    end)
    assert(not t.intake and not W.train(t,false))
 end
+function heldTransfers(fault)
+   local f=holdField(6)
+   local d,h=f.donors[1],f.host
+   local t={spins=1,plan={bet=1}}
+   b.absorbMode=true
+   for i=1,8 do b.rosterUnits[i].absorbLocked=true end
+   f.extra.absorbLocked=true
+   local function pickTarget()return {ref=h}end
+   package.loaded["src.game.combat"].absorb_target={pick=pickTarget,aim=pickTarget}
+   function b:dropRoster(u)
+      assert(u==d and u._held and u.x==h.x and u.y==h.y and not u.absorbLocked)
+      u._held=false
+   end
+   local finished,pressed,released=false,0,0
+   W.bulkInput={
+      lockSeconds=.4,
+      press=function(x,y)
+         assert(x==460 and y==60 and pressed==0)
+         pressed=pressed+1
+      end,
+      finished=function()return finished end,
+      release=function()released=released+1 end,
+      toggle=function()error("Already locked")end
+   }
+   controls.imprint_convert_1=450
+   if fault~="hidden"then controls.imprint_absorbAll_2=460 end
+   assert(W.train(t,false))
+   act("absorb_drag",nil,function()
+      b.imprintModal={absorber=h,victim=d,pending={id="relentless"},preview={maxSlots=5,action={kind="convert"}}}
+   end)
+   if fault=="unlocked"then f.phantom.absorbLocked=false end
+   if fault=="changed"then f.mass.victims=function()return {d}end end
+   assert(W.imprint(t))
+   if fault=="hidden"or fault=="unlocked"or fault=="changed"or not W.bulk then
+      act("intake",450,function()f.remove(d);b.imprintModal=nil end)
+      assert(t.absorbed and not t.intake and pressed==0)
+      return
+   end
+   local p=assert(W.pending)
+   assert(p.name=="bulk_intake"and not p.up)
+   if fault=="stale"then f.extra.absorbLocked=false end
+   for i=1,30 do
+      step()
+      if p.up then break end
+   end
+   assert(pressed==1 and p.up and p.holding)
+   local queue=f.mass.victims(b,h,d)
+   for i,u in ipairs(queue)do
+      for _=1,6 do step();assert(W.pending==p and pressed==1)end
+      if fault=="wrong"then f.remove(f.reserve)else f.remove(u)end
+      if i==#queue or fault=="interrupted"then finished=true;b.imprintModal=nil end
+      step()
+      if fault=="stop"then
+         W.finish("operator")
+         assert(not p.holding and released==1)
+         return
+      end
+   end
+   assert(not p.holding and not W.pending and t.absorbed and not t.intake)
+   assert(released==0 and h.absorbLV==322 and f.reserve.absorbLocked and f.extra.absorbLocked)
+end
 function rankAndAwaken(wrong)
    local u=unit(400,"A")
    u.grade="prism";u.absorbLV=50

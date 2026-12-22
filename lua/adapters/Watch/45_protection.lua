@@ -58,4 +58,48 @@ function W.protectGroup(t,v,team,raw,a,deploy,lockSeconds)
       return nil,{id=a.victim,enabled=false}
    end
 end
+
+-- The previous transaction must finish before reconsidering the roster.
+-- A missing control before delivery can only fall back to the same pair.
+function W.prepareGroup(t,v,team,raw,a,deploy)
+   local bridge=W.bulkInput
+   if not W.bulk or not bridge then return false end
+   local group,change=W.protectGroup(t,v,team,raw,a,deploy,bridge.lockSeconds)
+   if change then
+      local u=raw[change.id]
+      local proof=W.lockProof(u,change.enabled)
+      if bridge.toggle(u,proof)then return true end
+      t.individual=true
+      assert(change.enabled or change.id~=a.victim,"Cannot release selected donor")
+      return true
+   end
+   return false,group
+end
+
+function W.tryGroup(t,q,targets)
+   if not q.group then return false end
+   local button
+   for _,c in ipairs(targets)do
+      if type(c.id)=="string"and c.id:match("^imprint_absorbAll_[1-7]$")and W.find(c.id,targets)then
+         assert(not button,"Ambiguous hold control")
+         button=c.id
+      end
+   end
+   local proof=button and W.holdEvidence(q)
+   if not proof then
+      W.record("state",{holdSkipped=button and "eligibility"or "button",victim=q.info.victim})
+      q.group=nil;t.individual=true
+      return false
+   end
+   local n=#q.group.plan.victims
+   W.present("hold absorb "..n)
+   return W.issue("bulk_intake",button,proof.info,function()
+      local done=W.bulkInput.finished()
+      local receipt=proof.observe(W.pending.id,done)
+      if not receipt then return end
+      W.pending.holding=nil
+      t.intake=nil;t.absorbed=true
+      return receipt
+   end,proof.guard,12+H.seconds(n))
+end
 end
