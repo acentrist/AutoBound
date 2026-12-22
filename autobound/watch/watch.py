@@ -6,6 +6,7 @@ from pathlib import Path
 from autobound.core.records import require, write, write_csv
 from autobound.watch import checkpoints
 from autobound.watch.assemble import BUILD, DEFAULT_GAME, assemble
+from autobound.watch.performance import Performance
 from autobound.watch.receipts import audit
 from autobound.workspace import PROJECT
 
@@ -45,7 +46,9 @@ def main():
             print(json.dumps(audit(args.progress, progress=True), ensure_ascii=True, indent=2))
             return
         waves, formation = [], []
-        report = audit(args.verify, waves, formation)
+        timing = Performance()
+        report = audit(args.verify, waves, formation, performance=timing)
+        timing.export(args.verify, report)
         write(args.verify / "session.json", report)
         if waves:
             write_csv(args.verify / "waves.csv", waves)

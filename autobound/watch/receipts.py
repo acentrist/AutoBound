@@ -202,6 +202,16 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             if x["reason"] == "inspected":
                 require(options["inspect"] and guarded and not actions, "Inspection sent input")
             done = True
+        elif kind == "state" and "shopSkipped" in x:
+            skipped = x["shopSkipped"]
+            v = skipped["offer"]
+            require(started and not pending and not battle and not spin and screens.active == "field"
+                    and number(skipped["cycle"]) and skipped["cycle"] == closed//2
+                    and v["step"] == 1 and len(v["cards"]) == 3
+                    and number(v["essence"]) and number(v["price"]) and type(v["free"]) is bool
+                    and all(isinstance(c["id"], str) and number(c["level"])
+                            and type(c["available"]) is bool and (not c["available"] or number(c["cost"]))
+                            for c in v["cards"]), "Invalid shop preview")
         elif kind == "state" and "holdSkipped" in x:
             require(not pending, "Unexpected hold fallback")
             transfers.skip(x)
@@ -264,7 +274,7 @@ def display_status(path):
                 updated_seconds_ago=round(max(0, time()-stat.st_mtime), 1))
 
 
-def audit(folder, waves=None, formation=None, *, progress=False):
+def audit(folder, waves=None, formation=None, *, progress=False, performance=None):
     mods = folder / "mods"
     manifest = load(folder / "manifest.json")
     require(manifest["mode"] == "watch" and manifest["schema"] == 1
@@ -273,6 +283,8 @@ def audit(folder, waves=None, formation=None, *, progress=False):
     result_file = mods / "result.json"
     result = None if progress and not result_file.exists() else load(result_file)
     events = read_lines(mods / "watch.jsonl", tail=progress and result is None)
+    if performance is not None:
+        events = performance.track(events)
     report = verify(events, result, manifest["options"], waves, formation, progress=progress)
     if not progress and "checkpoint" in report:
         saved = read_checkpoint(folder, report["checkpoint"], BUILD)

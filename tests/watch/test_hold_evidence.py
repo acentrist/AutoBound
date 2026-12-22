@@ -10,6 +10,7 @@ from autobound.policy.policy_replay import LIBRARY, Lua
 from autobound.policy.roster_index import lua_value
 from autobound.watch import assemble, lineup, receipts
 from autobound.watch.hold_checks import BulkIntake, Transfers
+from autobound.watch.performance import Performance
 
 DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 
@@ -81,6 +82,20 @@ class HoldEvidence(unittest.TestCase):
 
     def run_case(self, key):
         return self.vm.read_json("testHoldEvidence", key)
+
+    def test_verified_holds_report_only_the_observed_segment(self):
+        case = self.run_case("ok")
+        for interrupt in (True, False):
+            events, result, options = journal(case, interrupt=interrupt)
+            timing = Performance()
+            report = receipts.verify(timing.track(events), result, options)
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                timing.export(root, report)
+                self.assertTrue((root / "timing.json").exists())
+                self.assertEqual((root / "holds.csv").exists(), not interrupt)
+                self.assertEqual((root / "holds_by_size.csv").exists(), not interrupt)
+            self.assertIsNone(timing.report()["holds"]["estimated_saved_s"])
 
     def test_recompute_locks_and_release_only_our_own_reserve(self):
         for fault in ("ok", "late", "changed", "missing"):

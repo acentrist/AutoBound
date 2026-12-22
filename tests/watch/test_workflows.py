@@ -65,6 +65,9 @@ class Workflows(unittest.TestCase):
                 self.assertEqual(self.play("previewShop", state)["actions"], 0)
                 skips = [e["data"]["shopSkipped"] for e in self.journal[0] if "shopSkipped" in e["data"]]
                 self.assertEqual([s["cycle"] for s in skips], [0])
+                skips[0]["cycle"] += 1
+                with self.assertRaisesRegex(ValueError, "shop preview"):
+                    receipts.verify(*self.journal)
 
     def test_redraw_new_balance_or_uncertain_stock_opens_the_shop(self):
         for state in ("funds", "manual", "free", "paid", "stale", "absent", "incomplete",
