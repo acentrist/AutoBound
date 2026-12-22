@@ -10,13 +10,16 @@ AutoBound plays one Stage 1 Endless run on Windows. Slotbound handles saves, ach
 
 ## Play
 
-1. Double-click **AutoBound.cmd** for a new run. This can replace your existing Stage 1 Endless save. Use **Resume.cmd** to continue it. The first launch downloads and checks Lovely 0.10.0.
+1. Double-click **AutoBound.cmd** for a new run or **Resume.cmd** to load a save. The first launch downloads and checks Lovely 0.10.0.
+   If Slotbound asks to replace your save, click **Yes** to start over or **No** to cancel. AutoBound waits for you to choose. You do not need to press F8.
 2. Keep the console open. It shows the current wave, HP, purchases, formation and elapsed time. AutoBound keeps no separate saves or play reports.
 3. Move the mouse to inspect a character or item. The guide yields for two seconds after movement. Use the game's button or shortcut to select 1×, 2× or 3× in battle. Other gameplay commands are ignored during automation.
 
 ## Stop and resume
 
-Press **F8** in Slotbound to take control. Defeat, reaching the wave limit or a failed action check also ends automation. The game stays open and the player regains control. AutoBound never starts a second run. Close the game normally when ready and wait for the console to confirm loader cleanup.
+- **F8** pauses AutoBound. Slotbound keeps running and accepts manual input.
+- **F9** resumes AutoBound in the same game. Finish any drag or selection first. If the console asks you to wait, press F9 again when the field is ready.
+- Defeat, reaching the wave limit or a failed action check ends automation. AutoBound never starts a second run. Close Slotbound normally and let the launcher remove the temporary loader.
 
 Slotbound decides when to save. F8 does not force a save. **Resume.cmd** selects the Stage 1 Endless save in the game menu. It requires a Nudge run. If the slot is missing or incompatible, automation stops. The launcher leaves older AutoBound checkpoints in `runs/` untouched and cannot resume them.
 

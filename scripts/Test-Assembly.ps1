@@ -49,6 +49,7 @@ if ($digest -cne $manifest.program -or $patchDigest -cne $manifest.patch -or
     !$manifest.files.ContainsKey('Watch/04_input.lua') -or
     !$manifest.files.ContainsKey('Watch/05_pointer.lua') -or !$manifest.options.pointer -or
     !$manifest.files.ContainsKey('Watch/07_resume.lua') -or
+    !$manifest.files.ContainsKey('Watch/08_manual.lua') -or
     !$manifest.files.ContainsKey('Watch/48_separate.lua') -or
     ($manifest.files.Keys -match '^Watch/\d+_(journal|guard|checkpoint|continuation|layout)\.lua$|^Replay/') -or
     $manifest.options.absorption -cne 'individual' -or $manifest.options.ContainsKey('bulk') -or

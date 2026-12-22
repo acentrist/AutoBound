@@ -74,7 +74,20 @@ local function press(x,y,button)
       assert(not loadingMachine,"Stage repeated during a transition")
       mainmenu.stageSelect.diffActive=true;mainmenu.stageSelect.selectedStage=1
    elseif x==70 then
+      assert(not mainmenu.confirm and not loadingMachine,"Difficulty repeated")
+      if mainmenu.getRunSave(1)then
+         mainmenu.confirm={open=true,kind="newRun",ready=tick+8}
+         return
+      end
       mainmenu.stageSelect.diffActive=false;loadingMachine=tick
+   elseif x==720 then
+      local c=assert(mainmenu.confirm,"Missing confirmation")
+      assert(c.kind=="newRun"and tick>=c.ready and not loadingMachine,"Unexpected Yes")
+      mainmenu.confirm=nil
+      mainmenu.stageSelect.diffActive=false;loadingMachine=tick
+   elseif x==760 then
+      assert(mainmenu.confirm,"Missing confirmation")
+      mainmenu.confirm=nil
    elseif x==75 then
       local save=assert(mainmenu.getRunSave(1))
       local data=save.state
@@ -117,6 +130,7 @@ local function press(x,y,button)
 end
 local function detect()
    if phase=="menu"then
+      if mainmenu.confirm and mainmenu.confirm.open then return "confirm"end
       if mode.active then return "mode"end
       if machine.active or mainmenu.stageSelect then return "stage"end
       return "menu"
@@ -131,6 +145,8 @@ local function targets(context)
    end
    if context=="menu"then add("menu1",20)
    elseif context=="mode"then add("mode2",40)
+   elseif context=="confirm"then
+      if tick>=(mainmenu.confirm.ready or 0)then add("yes",720);add("no",760)end
    elseif context=="stage"then
       if machine.active then add("machine1",80)
       elseif mainmenu.stageSelect.diffActive then
@@ -150,7 +166,7 @@ Controller={bridge={detect=detect,targets=targets},clickAt=press,
 handleManualCoreInventoryRightClick=function(x,y,b)press(x,y,b);return true end
 function testFrames()
    local loop=love.run()
-   for frame=1,1200 do
+   for frame=1,maxFrames or 1200 do
       tick=frame
       time=time+1/60
       if injectTestInput then injectTestInput(frame)end

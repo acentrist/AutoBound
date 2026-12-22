@@ -2,7 +2,7 @@
 -- controls again on a later draw. A late receipt never resends a purchase.
 do
 -- Wall time in seconds. Always recheck on a later draw, even for a Hammer stop.
-local pacing={field=.08,shop=.08,stones=.08,modal=.12,intake=.095,menu=.18,
+local pacing={field=.08,shop=.08,stones=.08,modal=.12,intake=.095,menu=.18,menuSettle=.6,
               frameCap=.04,timeout=12,dragStep=.06,reveal=2.2}
 W.pacing=pacing
 local function inputDelay(name,control)

@@ -144,7 +144,7 @@ local function decorate(g,image,x,y,scale,t)
 end
 function W.drawWithPointer(draw,...)
    local t=W.time()
-   if not current or W.done or W.inBattle or (W.inspectUntil and W.inspectUntil>t)then
+   if not current or W.done or W.manual or W.prompt or W.inBattle or (W.inspectUntil and W.inspectUntil>t)then
       return draw(...)
    end
    local g=love.graphics

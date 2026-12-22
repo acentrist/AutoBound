@@ -1,12 +1,11 @@
 # AutoBound
 
-AutoBound automates one Stage 1 Endless run in the Windows Steam version of Slotbound. It picks core rate-ups and Stones, buys and rerolls items, spins the reels, and manages recruitment, promotions, awakenings, imprints and formation.
-
-The strategy builds around Phantom early, then develops Seraph and a team of followers and support archers.
+Plays one Stage 1 Endless run in Slotbound on Windows, from core selection and shopping to spins, upgrades and formation.
 
 ## Run
 
-Install [PowerShell 7.2+](https://aka.ms/powershell) and check the [required unlocks](docs/Player.md#before-you-start). Start Steam and close Slotbound.
+- Install [PowerShell 7.2+](https://aka.ms/powershell) and check the [required unlocks](docs/Player.md#before-you-start).
+- Start Steam, close Slotbound and keep the launcher open until you exit the game.
 
 ```powershell
 git clone https://github.com/acentrist/AutoBound.git
@@ -14,17 +13,19 @@ cd AutoBound
 .\AutoBound.cmd
 ```
 
-**AutoBound.cmd** starts a new run and can replace your Stage 1 Endless save. Double-click **Resume.cmd** to continue that save. The first launch downloads [Lovely](https://github.com/ethangreen-dev/lovely-injector). AutoBound starts Slotbound through Steam.
+- **AutoBound.cmd** starts a new run. Click **Yes** to replace an existing save or **No** to cancel.
+- **Resume.cmd** loads your Stage 1 Endless save.
 
-Press **F8** to take control. AutoBound stops on defeat. Keep the console open until you close the game. [Player guide](docs/Player.md)
+## Controls
+
+- **F8** — Pause automation and play manually.
+- **F9** — Resume automation in the same game.
 
 ## Develop
 
-Use Python 3.11+ for data generation and tests. After editing the Lua sources or decision tables, refresh the player inputs and run the checks from the repository root.
+Use Python 3.11+ for development. [Player guide](docs/Player.md) · [Architecture](docs/Architecture.md) · [Game data](docs/Catalog.md)
 
 ```powershell
 python -m autobound player-inputs --write
 python -m unittest discover -s tests -t . -q
 ```
-
-[Architecture](docs/Architecture.md) · [Updating game data](docs/Catalog.md) · [Documentation](docs/README.md)

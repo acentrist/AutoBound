@@ -3,8 +3,22 @@ do
 local filters={}
 function W.protectInput()
    W.filterInput(function(t,key,fn)
-      filters[#filters+1]={target=t,key=key,previous=t[key],filter=fn}
-      t[key]=fn
+      local previous=t[key]
+      local function dispatch(...)
+         if W.manual then
+            if key=="keypressed"or key=="keyreleased"then
+               local k,_,repeated=...
+               if k=="f8"or k=="f9"then
+                  if key=="keypressed"and k=="f9"and not repeated then W.resumeKey=true end
+                  return
+               end
+            end
+            return previous(...)
+         end
+         return fn(...)
+      end
+      filters[#filters+1]={target=t,key=key,previous=previous,filter=dispatch}
+      t[key]=dispatch
    end)
 end
 function W.check()

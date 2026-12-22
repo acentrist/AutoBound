@@ -21,8 +21,8 @@ TOML = "Watch/lovely.toml"
 PILOT = (*BASE_POLICY, "Pivot/10_route.lua", *VANGUARD, PRIORITIES, *LONG_POLICY, *MENU_FILES,
          "Menus/18_opening.lua", "Formation/10_spacing.lua", "Intake/05_bloodline.lua")
 PLATFORM = ("Watch/00_context.lua", "Watch/01_session.lua", "Watch/02_events.lua", "Watch/04_input.lua",
-            "Watch/05_pointer.lua", "Watch/07_resume.lua")
-PLAYER_ROUTES = {name: route for name, route in ROUTES.items() if name != "absorb_lock"}
+            "Watch/05_pointer.lua", "Watch/07_resume.lua", "Watch/08_manual.lua")
+PLAYER_ROUTES = {name: route for name, route in ROUTES.items() if name not in ("absorb_lock", "menu_confirm")}
 CONTROLS = (
     "Watch/10_title.lua", "Watch/20_field.lua", "Watch/30_menus.lua",
     "Watch/35_preparation.lua", "Watch/40_spins.lua", "Watch/42_nudge.lua",

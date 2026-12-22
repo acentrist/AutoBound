@@ -28,7 +28,7 @@ class LiveControls(unittest.TestCase):
             program, _, _ = assemble.compose(waves=waves, resume=resume)
         for value in ("watch.jsonl", "checkpoint", "privateSlot", "src.save", "src.game.achievements",
                       "src.game.run_report", "love.filesystem", "love.event.quit", "os.rename", "W.file(",
-                      "blocked.json", "result.json", "setSlot", "noteDefeat", "absorb_lock"):
+                      "blocked.json", "result.json", "setSlot", "noteDefeat", "absorb_lock", "menu_confirm"):
             self.assertNotIn(value, program)
         with LuaState(test_scene.DLL) as vm:
             for name in ("scene.lua", "player.lua"):
@@ -57,6 +57,59 @@ class LiveControls(unittest.TestCase):
            assert(calls.wave==1 and spinCount==1 and battlefield.wave.id==2)
         end
         """, resume=True)
+
+    def test_overwrite_requires_a_real_click_even_after_the_menu_timeout(self):
+        for on_release in (False, True):
+            with self.subTest(on_release=on_release):
+                self.play("clickOnRelease=" + lua_value(on_release) + """
+                makeNativeSave()
+                maxFrames=3900
+                local waiting,answered
+                function duringPlay(n)
+                   if not mainmenu.confirm then return end
+                   waiting=waiting or n
+                   if n-waiting==20 then
+                      clickWindow(810)
+                      love.handlers.mousepressed(1480,120,2,false,1)
+                      love.handlers.mousereleased(1480,120,1,false,1)
+                      assert(mainmenu.confirm and not nativeClicks)
+                   elseif n-waiting==1900 then
+                      assert(hasStatus("Click Yes")and not nativeClicks)
+                      clickWindow(720)
+                      answered=true
+                      clickWindow(760)
+                   end
+                end
+                function afterStop(calls,actions)
+                   assert(answered and nativeClicks[720]==1 and not nativeClicks[760])
+                   assert(actions[70]==1 and not actions[720]and actions[80]==1 and not actions[75])
+                   assert(calls.wave==1 and spinCount==1)
+                end
+                """, waves=1)
+
+    def test_no_cancels_without_reopening_or_touching_the_save(self):
+        self.play("""
+        makeNativeSave()
+        local saved=nativeSave
+        local cancelled
+        function duringPlay(n)
+           if not cancelled and mainmenu.confirm and n>mainmenu.confirm.ready then
+              cancelled=n;manualInput=true;clickWindow(760)
+           elseif cancelled and n==cancelled+120 then
+              assert(hasStatus("New run cancelled")and hasStatus("Manual control"))
+              assert(nativeSave==saved and not mainmenu.confirm and not battlefield)
+              assert(nativeClicks[760]==1 and not nativeClicks[720])
+              tapKey("f9")
+           elseif cancelled and mainmenu.confirm and n>mainmenu.confirm.ready then
+              assert(hasStatus("AutoBound resumed"))
+              manualInput=false;clickWindow(720)
+           end
+        end
+        function afterStop(calls,actions)
+           assert(nativeClicks[760]==1 and nativeClicks[720]==1 and not actions[720])
+           assert(actions[70]==2 and not actions[75]and actions[80]==1 and calls.wave==1)
+        end
+        """, waves=1)
 
     def test_saved_final_forms_need_no_promotion_history(self):
         program, _, _ = assemble.compose(resume=True)
@@ -111,15 +164,92 @@ class LiveControls(unittest.TestCase):
                 end
                 """, resume=True, reason="blocked", detail="restored field")
 
-    def test_operator_stop_returns_control_without_quitting(self):
+    def test_f8_manual_purchase_then_f9_resumes_without_another_charge(self):
         self.play("""
-        function duringPlay()
-           if battlefield and battlefield.wave.id==1 and ui._shopMode then love.handlers.keypressed("f8","f8",false)end
+        local paused,resumed
+        maxFrames=3600
+        function duringPlay(n)
+           if not paused and battlefield and battlefield.wave.id==1 and ui._shopMode then
+              paused=n;manualInput=true;tapKey("f8")
+           elseif paused and n==paused+3 then
+              assert(hasStatus("Manual control")and #ui._itemPurchased==0)
+              tapKey("f8")
+              clickWindow(400)
+           elseif paused and n==paused+1900 then
+              assert(#ui._itemPurchased==1 and jungsu==2 and spinCount==1 and ui._shopMode)
+              tapKey("f9");resumed=true
+           elseif resumed then manualInput=false end
         end
         function afterStop(calls,actions)
-           assert(calls.wave==1 and spinCount==1 and #ui._itemPurchased==0)
+           assert(resumed and hasStatus("AutoBound resumed")and calls.wave==2 and spinCount==2)
+           assert(not actions[400]and nativeClicks[400]==1 and #ui._itemPurchased==1)
         end
-        """, waves=0, reason="operator")
+        """)
+
+    def test_manual_yes_then_f9_rejoins_at_machine_selection(self):
+        self.play("""
+        makeNativeSave()
+        local paused
+        function duringPlay(n)
+           if not paused and mainmenu.confirm and n>mainmenu.confirm.ready then
+              paused=n;manualInput=true;tapKey("f8")
+           elseif paused and n==paused+2 then clickWindow(720)
+           elseif paused and n==paused+3 then tapKey("f9")
+           elseif paused and n>paused+3 then manualInput=false end
+        end
+        function afterStop(calls,actions)
+           assert(paused and nativeClicks[720]==1 and actions[70]==1 and actions[80]==1)
+           assert(hasStatus("AutoBound resumed")and calls.wave==1)
+        end
+        """, waves=1)
+
+    def test_f9_waits_for_a_spin_to_settle_and_never_repeats_it(self):
+        self.play("""
+        local paused
+        function duringPlay(n)
+           if not paused and slot and slot.spin.active then paused=n;manualInput=true;tapKey("f8")
+           elseif paused and n==paused+1 then tapKey("f9")
+           elseif paused and n==paused+18 then
+              assert(hasStatus("Press F9 to retry")and spinCount==1 and not slot.spin.active)
+              tapKey("f9")
+           elseif paused and n>paused+18 then manualInput=false end
+        end
+        function afterStop(calls,actions)
+           assert(paused and spinCount==1 and calls.wave==1 and hasStatus("AutoBound resumed"))
+        end
+        """, waves=1)
+
+    def test_f9_can_return_during_battle_or_the_next_preparation(self):
+        for delay in (5, 70):
+            with self.subTest(delay=delay):
+                self.play("delay=" + str(delay) + """
+                local paused
+                function duringPlay(n)
+                   if not paused and battlefield and battlefield.mode=="battle"then
+                      paused=n;manualInput=true;tapKey("f8")
+                   elseif paused and n==paused+delay then tapKey("f9")
+                   elseif paused and n>paused+delay then manualInput=false end
+                end
+                function afterStop(calls,actions)
+                   assert(paused and hasStatus("AutoBound resumed")and calls.wave==2)
+                   assert(spinCount==2 and actions[400]==1 and actions[40]==1)
+                end
+                """)
+
+    def test_manual_defeat_ends_automation_and_never_restarts(self):
+        self.play("""
+        local paused
+        function duringPlay(n)
+           if not paused and battlefield and battlefield.mode=="battle"then
+              paused=n;manualInput=true;tapKey("f8")
+           elseif paused and n==paused+5 then
+              battlefield.baseHP=0;battlefield.gameOver=true;tapKey("f9")
+           end
+        end
+        function afterStop(calls,actions)
+           assert(paused and actions[40]==1 and not hasStatus("AutoBound resumed"))
+        end
+        """, reason="defeat")
 
     def test_defeat_stops_once_and_leaves_result_screen_open(self):
         self.play("""

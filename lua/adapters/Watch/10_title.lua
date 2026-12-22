@@ -6,6 +6,52 @@ local function machines()return assert(package.loaded["src.ui.flow"]).machine_se
 local function upgrades()return assert(package.loaded["src.ui.upgrade"])end
 local function shown(s)return s==true or type(s)=="table"and (s.open or s.active or s.visible)end
 local function idle(s)return not s.phase or s.phase=="idle"end
+local menuTimeout=25
+-- The game owns this decision. Never send a controller action to a save prompt.
+local function confirmation()
+   if phase~="menu"then return end
+   local c=menu().confirm
+   if shown(c)or type(c)=="table"and c.kind=="newRun"and W.surface()=="confirm"then
+      assert(not W.resume and type(c)=="table"and c.kind=="newRun","Unexpected new run confirmation")
+      return c
+   end
+end
+function W.answerAt(x,y)
+   if not W.prompt or confirmation()~=W.prompt.dialog then return end
+   local targets,screen=W.targets()
+   if screen~="confirm"then return end
+   local vx,vy=toVirtual(x,y)
+   local function inside(id)
+      local r=W.find(id,targets)
+      return r and vx>=r.x and vx<r.x+r.w and vy>=r.y and vy<r.y+r.h
+   end
+   local yes,no=inside("yes"),inside("no")
+   if yes and not no then return "yes"end
+   if no and not yes then return "no"end
+end
+function W.waitForChoice()
+   local dialog=confirmation()
+   local p=W.prompt
+   if dialog then
+      if not p then
+         W.prompt={dialog=dialog}
+         W.status("Replace the save? Click Yes to start a new run or No to stop AutoBound.",true)
+      else assert(p.dialog==dialog,"Save confirmation changed")end
+      return true
+   end
+   if not p then return false end
+   W.prompt=nil
+   if p.answer~="yes"then
+      W.pause("New run cancelled")
+      return true
+   end
+   -- Keep the delivered difficulty click until the machine screen arrives.
+   -- The user may have taken longer than the normal menu timeout.
+   W.waitSince=W.time()
+   if W.pending then W.pending.deadline=W.waitSince+menuTimeout end
+   W.status("New run confirmed",true)
+   return true
+end
 local function entry(state,id)
    for i,v in ipairs(state.entries or {})do
       if v.id==id and not v.locked and not v.disabled then return i end
@@ -25,10 +71,6 @@ local function screen()
       if not idle(e)or e.panel and e.panel.offY~=0 then return "endless"end
       return "endless","mode"..assert(entry(e,"endless"),"Endless unavailable")
    end
-   if shown(m.confirm)then
-      assert(not W.resume and m.confirm.kind=="newRun","Unexpected new run confirmation")
-      return "confirm","yes"
-   end
    local s=m.stageSelect
    if shown(s)then
       if s.diffActive then
@@ -37,7 +79,7 @@ local function screen()
          assert(s.selectedStage==1 and s.endless,"Expected Stage 1 Endless confirmation")
          if W.resume then
             W.resumeShown=W.resumeShown or W.time()
-            if W.time()<W.resumeShown+.6 then return "difficulty"end
+            if W.time()<W.resumeShown+W.pacing.menuSettle then return "difficulty"end
             W.validateResume(m)
             return "difficulty","save"
          end
@@ -61,8 +103,7 @@ end
 -- Similarly the departing difficulty panel reveals the previous stage page.
 -- Acknowledge the destination only when its own control has been drawn.
 local nextScreen={
-   title={endless=true,confirm=true},confirm={endless=true,stage=true},
-   endless={stage=true,confirm=true},stage={difficulty=true},
+   title={endless=true},endless={stage=true},stage={difficulty=true},
    difficulty={nudge=true},nudge={field=true}
 }
 local function arrived(from)
@@ -190,6 +231,6 @@ function W.title()
          if label=="nudge"then W.nudgeChosen=true end
          return {screen=after}
       end
-   end,function()local current,control=screen();return current==label and control==id end,25)
+   end,function()local current,control=screen();return current==label and control==id end,menuTimeout)
 end
 end

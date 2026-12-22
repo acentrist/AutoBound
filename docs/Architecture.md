@@ -70,7 +70,7 @@ If a third sprite blocks the selected recipient before release, the [spacing ada
 
 The [resume adapter](../lua/adapters/Watch/07_resume.lua) observes the Stage 1 Endless slot through the main menu. It selects the game's save control and checks the resulting field before play. [Battle settlement](../lua/adapters/Watch/60_turn.lua) reads the battlefield directly, including HP, shield use, casualties and game over.
 
-The [player input filter](../lua/adapters/Watch/04_input.lua) sits at `love.handlers` after the native loop is initialized. It leaves mouse motion, resize, focus and quit alone. Controller calls from the adapter use the game's own handlers downstream of this boundary. Speed is the only permitted player action in combat. A mouse release requires a matching button press, a matching active wave and the same visible speed control. F8 sets a stop flag even if the key has been released by the next draw. The [event tests](../tests/watch/test_observer.py) cover the speed button, a controller input, stray releases and crossing screens. The [scene fixture](../tests/watch/test_scene.py) adds conflicting player commands to each frame of a two-wave session.
+The [input filter](../lua/adapters/Watch/04_input.lua) sits at `love.handlers`. It passes pointer motion, window events, the battle speed control and clicks on the active save confirmation. The [manual controls](../lua/adapters/Watch/08_manual.lua) release any held unit and discard pending input on F8. F9 reads the current menu or battlefield and rebuilds the plan. The [player tests](../tests/checks/test_player.py) cover confirmation, handoff and purchases during manual play.
 
 ## Follow one decision
 

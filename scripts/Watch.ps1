@@ -108,13 +108,13 @@ try {
     $added = $true
     $since = Get-Date
     if ($Resume) { Write-Host 'Opening your Stage 1 Endless save.' }
-    else { Write-Host 'Starting a new Stage 1 Endless run. This can replace your current save.' }
+    else { Write-Host 'Starting Stage 1 Endless. If prompted, click Yes to replace your save or No to cancel.' }
     Write-Host 'Slotbound handles saves, achievements and leaderboards.'
     if (!$Resume) {
         if ($SkipStand) { Write-Host 'Skipping the opening Stone stand.' }
         else { Write-Host 'Stone purchases use Originite from your profile.' }
     }
-    Write-Host 'Hover to inspect. You can change battle speed. Press F8 in Slotbound to take control.'
+    Write-Host 'In Slotbound, press F8 for manual control or F9 to resume AutoBound.'
     Write-Host 'Keep this window open until you close Slotbound.'
     Start-Process -FilePath $SteamExe -WindowStyle Hidden -ArgumentList @('-applaunch',[string]$player.SteamId,'--disable-console','--mod-dir',('"'+$mods+'"'))
 

@@ -34,6 +34,31 @@ end
 local draw,run=love.draw,love.run
 local inputs={}
 love.handlers.mousemoved=count("hover")
+-- The normal input path uses window coordinates. The controller uses game coordinates.
+function toVirtual(x,y)return (x-40)/2,y/2 end
+function tapKey(key)
+   love.handlers.keypressed(key,key,false)
+   love.handlers.keyreleased(key,key)
+end
+function clickWindow(x)
+   love.handlers.mousepressed(40+2*x,120,1,false,1)
+   love.handlers.mousereleased(40+2*x,120,1,false,1)
+end
+local nativeClick=Controller.clickAt
+local function gameClick(x,y,button)
+   assert(button==1)
+   local vx,vy=toVirtual(x,y)
+   assert(vy==60,"Unexpected window input")
+   nativeClicks=nativeClicks or {}
+   nativeClicks[vx]=(nativeClicks[vx]or 0)+1
+   nativeClick(vx,vy,button)
+end
+love.handlers.mousepressed=function(...)
+   if not clickOnRelease then gameClick(...)end
+end
+love.handlers.mousereleased=function(...)
+   if clickOnRelease then gameClick(...)end
+end
 for k,fn in pairs(love.handlers)do inputs[k]=fn end
 local click=Controller.clickAt
 local actions={}
@@ -48,6 +73,9 @@ io.open=function(path,mode)
 end
 local lines={}
 print=function(line)lines[#lines+1]=line end
+function hasStatus(text)
+   for _,s in ipairs(lines)do if s:find(text,1,true)then return true end end
+end
 function makeNativeSave()
    nativeSave={version=1,stage=1,difficulty=3,wave=2,state={
       machine="nudge",endless={seed=44},slot={grid={{"W","M","M"},{"A","H","A"},{"S","M","D"}}},
@@ -59,7 +87,7 @@ function injectTestInput(n)
    untouched()
    if love.draw==draw then return end
    love.handlers.mousemoved(33,45,1,1)
-   love.handlers.mousepressed(500,60,1,false,1)
+   if not manualInput then love.handlers.mousepressed(500,60,1,false,1)end
    if duringPlay then duringPlay(n)end
 end
 local stopped

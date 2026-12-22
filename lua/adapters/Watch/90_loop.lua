@@ -5,7 +5,9 @@ local function drive()
    local now=W.time()
    W.frameTime=W.previous and now-W.previous or 1/60
    W.previous=now
-   if W.stopKey or love.keyboard.isDown("f8")then W.finish("operator");return end
+   if W.manualFrame then
+      if W.manualFrame()then return end
+   elseif W.stopKey or love.keyboard.isDown("f8")then W.finish("operator");return end
    if W.recent and now-W.recent>=5 then W.status(W.task)end
    if not W.readyAt then
       if phase~="menu"then return W.wait("fresh title",30)end
@@ -19,7 +21,8 @@ local function drive()
       if W.time()>W.readyAt+.5 then W.finish("inspected")end
       return
    end
-   if W.started then W.observe()end
+   if W.started then W.observe()
+   elseif W.waitForChoice()then return end
    if W.done or W.poll()then return end
    if not W.started then W.title()
    else W.drive()end

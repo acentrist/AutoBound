@@ -10,14 +10,14 @@ The launcher checks [update compatibility](Player.md#updates) and refuses an exi
 
 Resume follows Play, Endless, Stage 1 and the save button. It skips rate-ups and the initial Stone stand. The [resume adapter](../lua/adapters/Watch/07_resume.lua) checks the stage, Nudge machine and wave limit before selecting a slot. It compares the restored wave, map seed, HP, balances and roster with that selection before issuing a field command. Unit IDs are local to the current launch. A missing or incompatible slot stops automation without starting a new game.
 
-The game controls saving and end-of-run processing. F8, defeat, a configured wave limit or an unconfirmed transaction returns control to the player. Close the game normally to finish cleanup.
+The game controls saving and end-of-run processing. When starting over, the player must click **Yes** or **No** in the game's save confirmation. AutoBound sends neither answer. **Yes** continues to machine selection. **No** cancels the launch and leaves you in manual control until you press **F9** or close the game.
 
 ## Inspecting units during play
 
 Move the pointer normally to see the game's tooltips and imprints. During this launch, [the input filter](../lua/adapters/Watch/04_input.lua) intercepts player commands in Slotbound before they reach the menus, reels, shop or roster. An accidental press cannot start a drag. A release over a new screen cannot confirm a choice. Play continues during inspection.
 
 * In battle, use the displayed speed button or the game's assigned keyboard shortcut. The driver never sends a speed command. It checks the game's own button mask before passing a player click.
-* **F8** stops automation. Normal window controls remain available.
+* **F8** pauses automation and restores manual input. **F9** rechecks the current screen and resumes in the same game. A defeat, a configured wave limit or a failed action check ends the session.
 * Other gameplay keyboard, mouse button, wheel, touch and controller events are ignored. The filter applies only while AutoBound is playing in this game process.
 
 ### Following the pointer
