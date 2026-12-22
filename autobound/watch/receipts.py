@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from time import time
 
 from autobound.core.records import digest, load, read_lines, require
 from autobound.watch import lineup
@@ -25,11 +26,13 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
     speeds, observed = [], set()
     spin = merge = stone = hp = fighters = None
     total_spent = shop_spent = damage = 0
+    opening = previous_close = None
+    battle_seconds = 0.0
     wins = losses = 0
     terminal = dropped = False
     for num, ev in enumerate(events, 1):
         require(not done and ev["n"] == num and number(ev["frame"]) and ev["frame"] >= frame
-                and ev["t"] >= at, "Journal order")
+                and type(ev["t"]) in (int, float) and ev["t"] >= at, "Journal order")
         frame, at = ev["frame"], ev["t"]
         kind, x = ev["kind"], ev["data"]
         if num == 1:
@@ -111,6 +114,7 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             screens.start(x)
             started = True
             minimum = hp = x["hp"]
+            opening = previous_close = at
         elif kind == "speed":
             n = x["native"]
             require(started and x.get("observed") is True and battle == closed+1 and not pending
@@ -142,8 +146,13 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             expected = "defeat" if terminal else "damage" if dropped or x["shield"] else "no base loss"
             require(x["outcome"] == expected, "Unexpected outcome")
             damage += int(dropped or x["shield"])
+            interval = at - previous_close
+            require(type(x["elapsed"]) in (int, float) and 0 <= x["elapsed"] <= interval,
+                    "Battle duration outside the wave")
+            battle_seconds += x["elapsed"]
+            previous_close = at
             if waves is not None:
-                waves.append(lineup.close(deployed, x, speeds, actions_this_wave))
+                waves.append(lineup.close(deployed, x, speeds, actions_this_wave, interval))
             speeds.clear()
             actions_this_wave.clear()
             dropped = False
@@ -174,6 +183,11 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
             spin = None
         else:
             require(kind in ("plan", "state", "transition"), "Unknown journal event")
+    # Count only closed waves. A long battle or an interrupted shop visit
+    # belongs to the current attempt until the matching settlement arrives.
+    completed = previous_close - opening if started else 0.0
+    timing = dict(opening_s=round(opening, 3) if started else None, closed_s=round(completed, 3),
+                  preparation_s=round(completed-battle_seconds, 3), combat_s=round(battle_seconds, 3))
     if progress and result is None:
         require(num > 0, "No complete startup event yet")
         return dict(reason="unsealed", waves=closed, observed_wins=wins, observed_losses=losses,
@@ -181,13 +195,32 @@ def verify(events, result, options, waves=None, formation=None, *, progress=Fals
                     minimum_hp=minimum, hp=hp, damage_waves=damage, battle=battle,
                     pending=pending and pending["name"],
                     next_step=pending and (pending["expected"][0] if pending["expected"] else "receipt"),
-                    last_lineup=deployed)
+                    last_lineup=deployed, current_speed=speeds[-1] if speeds else None,
+                    target=options["waves"], timing=timing)
     require(done and result is not None, "Session has no final receipt")
     return dict(reason=result["reason"], waves=closed, actions=actions, transactions=dict(counts),
                 observed_wins=wins, observed_losses=losses, without_result=closed-wins-losses,
                 frames=frame, events=num, minimum_hp=minimum, native_speeds=sorted(observed), elapsed_s=round(at, 3),
                 damage_waves=damage, spin_gold=total_spent, shop_essence=shop_spent,
-                detail=result.get("detail"))
+                detail=result.get("detail"), timing=timing)
+
+
+def display_status(path):
+    """Read the last complete console message. It is never used as a game receipt."""
+    try:
+        with path.open("rb") as stream:
+            stat = path.stat()
+            start = max(0, stat.st_size - 4096)
+            stream.seek(start)
+            complete = stream.read(stat.st_size - start).split(b"\n")[:-1]
+    except OSError:
+        return None
+    if start:
+        complete = complete[1:]  # The read may have started inside a line.
+    if not complete:
+        return None
+    return dict(line=complete[-1].rstrip(b"\r").decode("utf-8", "replace"),
+                updated_seconds_ago=round(max(0, time()-stat.st_mtime), 1))
 
 
 def audit(folder, waves=None, formation=None, *, progress=False):
@@ -199,4 +232,7 @@ def audit(folder, waves=None, formation=None, *, progress=False):
     result_file = mods / "result.json"
     result = None if progress and not result_file.exists() else load(result_file)
     events = read_lines(mods / "watch.jsonl", tail=progress and result is None)
-    return verify(events, result, manifest["options"], waves, formation, progress=progress)
+    report = verify(events, result, manifest["options"], waves, formation, progress=progress)
+    if progress and result is None:
+        report["display"] = display_status(mods / "progress.txt")
+    return report

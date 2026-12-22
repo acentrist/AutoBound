@@ -159,6 +159,27 @@ class Scene(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Delivery differs"):
             receipts.verify(self.events[:start+1], None, self.options, progress=True)
 
+    def test_time_starts_at_entry_and_only_charges_completed_battles(self):
+        summary = self.session(False)
+        entry = next(e["t"] for e in self.events if e["kind"] == "start")
+        first, second = (e for e in self.events if e["kind"] == "closed")
+        combat = sum(e["data"]["elapsed"] for e in (first, second))
+        elapsed = second["t"] - entry
+        self.assertEqual(summary["timing"], dict(opening_s=round(entry, 3), closed_s=round(elapsed, 3),
+                                               preparation_s=round(elapsed-combat, 3), combat_s=round(combat, 3)))
+        self.assertEqual([r["game_seconds"] for r in self.waves], [3, ""])
+        for row, start, end in zip(self.waves, (entry, first["t"]), (first, second)):
+            self.assertEqual(row["total_seconds"], round(end["t"]-start, 3))
+            self.assertAlmostEqual(row["seconds"]+row["preparation_seconds"], row["total_seconds"], delta=.0011)
+        live = receipts.verify(self.events[:second["n"]-1], None, self.options, progress=True)
+        self.assertEqual((live["waves"], live["battle"], live["current_speed"], live["target"]), (1, 2, 2, 2))
+        self.assertEqual(live["timing"]["closed_s"], self.waves[0]["total_seconds"])
+        self.assertEqual(live["timing"]["combat_s"], self.waves[0]["seconds"])
+        for bad in (-1, True, elapsed+1):
+            first["data"]["elapsed"] = bad
+            with self.assertRaisesRegex(ValueError, "duration"):
+                receipts.verify(self.events, self.result, self.options)
+
     def test_audit_rejects_a_speed_request_and_impossible_observation(self):
         self.session(False)
         event = next(e for e in self.events if e["kind"] == "speed")

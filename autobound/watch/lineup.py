@@ -105,7 +105,7 @@ def encounter(wave):
     return "judgement" if wave % 10 == 5 else "ordinary"
 
 
-def close(row, result, speeds, counts):
+def close(row, result, speeds, counts, interval):
     """Only a sealed battle receives a row. Missing victory evidence stays unknown."""
     notice = result.get("notice")
     path = " > ".join("unknown" if value == "unknown" else f"{value}x" for value in speeds)
@@ -114,4 +114,6 @@ def close(row, result, speeds, counts):
                 hp=result["hp"], hp_drop=result["hpDrop"], shield=result["shield"],
                 native_speeds=path or "unobserved", seconds=round(result["elapsed"], 3),
                 spins=counts["spin"], stone_spins=counts["stone_spin"], nudges=counts["nudge"],
-                intakes=counts["intake"], purchases=counts["shop_buy"], actions=sum(counts.values()))
+                intakes=counts["intake"], purchases=counts["shop_buy"], actions=sum(counts.values()),
+                preparation_seconds=round(interval-result["elapsed"], 3), total_seconds=round(interval, 3),
+                lost_fighters=result["lost"], game_seconds=notice.get("duration", "") if notice else "")

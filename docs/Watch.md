@@ -48,6 +48,8 @@ The [opening formation](../lua/policy/Roster/30_plan.lua) groups units by their 
 
 The roster driver identifies units by their live game objects. While the donor is held, its position follows the selected recipient. The game's own target picker and aim function resolve overlaps. When the center is transparent, the driver tries nearby points on the same sprite's mask. An ambiguous preview cannot authorize a transfer. No donor is consumed by directly invoking the effect.
 
+A lifted unit leaves the controller's selectable list. If the last fighter is being placed, the list can be empty until the drop. AutoBound requires the original field, its ready control, the same single actor and an active drag to continue. The initial selection still requires a visible target.
+
 In the original simulation Seraph and a support archer can stand five virtual pixels apart. A follower can be ten pixels from Phantom. The input driver keeps the original assignments and [separates the targets](../lua/policy/Formation/10_spacing.lua) before a drag. Starting with the front line, it compares positions on a two-pixel grid within 15 pixels of the original target. It first seeks 18 pixels of clearance to previously assigned positions, then minimizes squared displacement plus squared shortfalls to the remaining targets. With no clear position it uses the largest available gap. Identical coordinates use role and roster ID to break ties.
 
 The offline check included W1–1000 from Hammer 947 and Endurance 6101, W1–151 from ten VanguardPivot starts and W1–151 from the callback practice journal. Of those 3,661 formations, 3,332 had a pair closer than 18 pixels, including 21 with identical positions. All 39,198 proposed positions stayed within 12.17 pixels of their references, each pair was at least 18 pixels apart and reversing the input kept the target for each ID. The [fixture](../tests/watch/test_spacing.py) includes an exact overlap and the full late formation. This spacing helps distinguish individual units. It cannot prove sprite visibility or predict victory.
@@ -76,6 +78,14 @@ During battle, the console shows paid slots, Phantom and Seraph levels, Overlord
 Special waves have a label in the console and an `encounter` field in the report. Waves ending in 5 are Judgement. Waves ending in 0 have a boss. Gatekeepers start at W100 and recur every 50 waves. In the [breach tests](Mechanics.md#entry-progress-and-defeat), a breach on a multiple of five took the base to zero HP.
 
 After the session, `waves.csv` contains one row per closed battle, with the formation at admission, remaining currency at entry, counts of purchases, spins and transfers, native speed and observed results. Actions on the title screen and in an unfinished wave are excluded from these rows. The journal keeps those actions.
+
+### Reading a long run
+
+The `--progress` command shows the target wave (zero means no limit), the last admitted lineup, the current battle and speed when known, and any pending action. A pending action can be waiting for delivery or for the game to acknowledge it. The separate `display` entry gives the latest complete console line and how recently the file changed. It can refresh during a long fight with no new transactions. A fresh line indicates that frames are being drawn. A win still requires a matching result packet.
+
+Both `--progress` and `session.json` report wall time under `timing`. The opening ends when the empty field is first observed. Only completed waves contribute to the totals for preparation, combat and their sum (`closed_s`). The next wave starts at the previous settlement. Selection screens, spins, payouts and transitions are included in preparation.
+
+In `waves.csv`, `preparation_seconds` plus battle time (`seconds`) gives `total_seconds`, within rounding. The game's internal encounter duration appears separately in `game_seconds` if the wave result contains it. `lost_fighters` counts admitted player units observed dead at settlement. Followers are excluded.
 
 `formation.csv` contains one row per admitted unit, including an unfinished battle. Filter by `wave` or `unit_id` to inspect the English character name, level, rank, awakening count, role, symbol, grade and final class ID. The `slots` column gives imprint capacity. The `imprints` column lists the equipped marks and their levels in slot order. A donor signature only appears if actually equipped. Followers have their own kind and leave player-only fields blank.
 

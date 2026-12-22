@@ -1,11 +1,25 @@
 """Positive and negative transaction controls without a running game."""
+import tempfile
 import unittest
+from pathlib import Path
 
-from autobound.watch import lineup
+from autobound.watch import lineup, receipts
 from autobound.watch.input_checks import ManualCores, Replacement, confirm, settlement
 
 
 class Receipts(unittest.TestCase):
+    def test_display_ignores_partial_tail_and_missing_files(self):
+        path = Path(self.enterContext(tempfile.TemporaryDirectory())) / "progress.txt"
+        self.assertIsNone(receipts.display_status(path))
+        path.write_bytes(b"unfinished")
+        self.assertIsNone(receipts.display_status(path))
+        data = ("W1 | Loading\n"*1000 + "W22 | HP 7 | battle 2x\r\n").encode() + b"W23 | \xf0\x9f"
+        path.write_bytes(data)
+        display = receipts.display_status(path)
+        self.assertEqual(display["line"], "W22 | HP 7 | battle 2x")
+        self.assertGreaterEqual(display["updated_seconds_ago"], 0)
+        self.assertEqual(path.read_bytes(), data)
+
     def test_special_wave_labels(self):
         self.assertEqual([lineup.encounter(w) for w in (1, 5, 10, 15, 40, 50, 100, 110, 150, 1000)],
                          ["ordinary", "judgement", "boss", "judgement", "boss", "boss",
