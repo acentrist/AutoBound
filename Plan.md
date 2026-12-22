@@ -2,6 +2,17 @@
 
 The first private Stage 1 Endless expedition through W1000 is [verified](output/stage1-27477013/expeditions/Results.md). Hammer 947 won all 1,000 waves at 7 base HP without using the shield. This demonstrates one route with synthetic full research. Repeatability on fresh draws and the visible user experience require their own evidence.
 
+## Checkpoint at W1391
+
+| Step | What has passed | What is still open |
+|---|---|---|
+| 1. Baseline | Hammer 947 reached W1000 at 7 HP. Its wave records and decisions replay offline. | Preserve this baseline across collector changes. |
+| 2. Early survival | All ten held-out VanguardPivot starts won through W151 without a base hit. Nine had four followers and at least four dual archers. | Label 5203 reached three of each. Endurance targets Overlord 3 sooner in this case. |
+| 3. Decisions and distance | The second W1–1000 interval passed the live audit and LuaJIT replay. Endurance 6101 continued through W1391 with 1,391 wins, HP7 and zero discrepancies in 1,504,366 checks. | The capture remains open. Seal, archive and verify the whole run after the last complete battle. Keep the post-W1000 result separate. |
+| 4. Practice | The callback-based Nudge session won W1–151 at 7 HP with 3,908 confirmed actions. | It cannot verify mouse input or the ordinary 3× display. |
+| 5. Organization | The local `reorganize` branch splits pure decisions, game adapters, reports and tests. 442 tests and 13 archives passed the latest release check. | Integrate after the long capture and test the extracted package. Two optional historical suites require a separate mechanics snapshot. |
+| 6. Visible play | The separate input driver, progress display, journal, F8 stop and launch script compile. The simulated input tests and historical field checks pass. | Calibrate actual screens and gestures after the temporary game loader is released. Verify purchases, formation, speed, multiple waves and cleanup. |
+
 ## Work in order
 
 1. **Preserve the simulator baseline.** Keep the build, settings, policy, start label, ordered decisions, full costs and receipts. Recompute the choices with LuaJIT and audit every admitted wave. Keep supplied states, continuous simulations, practice sessions and input-driven sessions in separate result sets.
