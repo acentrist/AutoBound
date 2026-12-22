@@ -196,7 +196,7 @@ function spinStone()
    slot.spin.active=false;slot.result.checked=true;slot.result.isStoneSpin=true
    assert(W.finishSpin(t) and not t.active and t.spins==0 and not t.assist)
 end
-function tryNudge()
+function tryNudge(unresponsive)
    local t={assist=true,plan={target="W"}}
    spinsLeft=0
    ui._nudgeEnabled=true;ui._nudgeRects={rect(380),rect(390),rect(400)}
@@ -209,6 +209,12 @@ function tryNudge()
    for i=1,20 do step()end
    assert(not W.pending.up)
    b.rosterSymbols[1]=nil
+   if unresponsive then
+      for i=1,26 do step()end
+      assert(W.pending.up and W.pending.nudgeAfter)
+      seconds=seconds+41
+      return step()
+   end
    act("nudge",380,function()
       ui._nudgeUsedWaveId=1
       slot.grid[3][1]="W"

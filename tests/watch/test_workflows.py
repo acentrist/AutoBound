@@ -34,6 +34,7 @@ class Workflows(unittest.TestCase):
         if error:
             self.assertEqual(result["reason"], "blocked")
             self.assertIn(error, result["detail"])
+            self.diagnostic = load(root / "blocked.json")
         else:
             self.assertEqual(result["reason"], "operator", (result, events[-2:]))
         return receipts.verify(events, result, self.options)
@@ -65,6 +66,15 @@ class Workflows(unittest.TestCase):
 
     def test_nudge(self):
         self.assertEqual(self.play("tryNudge")["transactions"], {"nudge": 1})
+
+    def test_unacknowledged_nudge_keeps_both_observations(self):
+        result = self.play("tryNudge", True, "No receipt for nudge")
+        self.assertEqual(result["actions"], 0)
+        first, after, last = (self.diagnostic[k] for k in ("nudgeBefore", "nudgeAfter", "nudgeTimeout"))
+        self.assertLess(first["frame"], after["frame"])
+        self.assertLess(after["frame"], last["frame"])
+        self.assertEqual(first["grid"], last["grid"])
+        self.assertFalse(after["active"])
 
     def test_observed_discounts(self):
         self.assertEqual(self.play("checkDiscount")["actions"], 0)

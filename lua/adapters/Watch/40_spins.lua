@@ -286,6 +286,17 @@ function W.finishSpin(t)
    t.active=nil;W.waitSince=W.time()
    return true
 end
+-- Keep the immediate admission separate from the eventual reel reveal.
+function W.nudgeState()
+   return {frame=W.frame,grid=W.grid(),wave=W.wave,index=spinsInWave,total=spinCount,
+      used=ui._nudgeUsedWaveId,usedSpin=ui._nudgeUsedSpinIndex,usedWave=ui._nudgeUsedSpinWaveId,
+      enabled=not not ui._nudgeEnabled,active=type(slot.isNudging)=="function"and slot:isNudging()or false,
+      spinning=not not W.spinning(),checked=slot.result and slot.result.checked,
+      banner=not not (ui.unitSpawnBannerState and ui.unitSpawnBannerState.active),
+      locked=not not uiLocked,popup=not not ui._coinPopupsActive,arrivals=#W.b.rosterSymbols,
+      preSpin=not not (slot._preSpinSeq and slot._preSpinSeq.active),
+      gold=coins,essence=jungsu,roster=#W.b.rosterUnits}
+end
 function W.assist(t)
    if not t.assist then return false end
    local grid=W.grid()
@@ -325,9 +336,12 @@ function W.assist(t)
          stable=nil;return false
       end
       stable=stable or W.time()
-      return W.time()-stable>=.45
+      if W.time()-stable<.45 then return false end
+      W.pending.nudgeBefore=W.nudgeState()
+      return true
    end
    W.issue("nudge",points[a.direction*a.col],{view=view,choice=a},function()
+      if not W.pending.nudgeAfter then W.pending.nudgeAfter=W.nudgeState()end
       if ui._nudgeUsedWaveId~=W.wave or W.spinning()or
          type(slot.isNudging)=="function"and slot:isNudging()then return end
       local after=W.grid()

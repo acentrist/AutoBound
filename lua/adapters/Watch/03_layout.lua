@@ -44,6 +44,11 @@ function W.blocked()
       report.coinPopups=not not ui._coinPopupsActive
       report.nudge=not not ui._nudgeEnabled
       report.lastNudge=ui._nudgeUsedWaveId
+      if p and p.name=="nudge"and W.nudgeState then
+         report.nudgeBefore=p.nudgeBefore
+         report.nudgeAfter=p.nudgeAfter
+         report.nudgeTimeout=W.nudgeState()
+      end
       report.selector=ui._manualCoreTargetingKey
       report.deferred=not not ui._deferredCoreSelect
       local h=ui._coreSelect
