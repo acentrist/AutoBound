@@ -2,30 +2,34 @@
 
 Two private Stage 1 Endless expeditions through W1000 are [verified](../output/stage1-27477013/expeditions/Results.md). Hammer 947 stopped at W1000 and Endurance 6101 won through W1400. Both kept 7 base HP without using the shield. The tested starts use synthetic full research. Fresh draws and the visible user experience require their own evidence.
 
-## Checkpoint after W1400
+## Delivery status
 
-| Step | What has passed | What is still open |
+| Step | Evidence | Limits and maintenance |
 |---|---|---|
 | 1. Baseline | Hammer 947 reached W1000 at 7 HP. Its wave records and decisions replay offline. | Preserve this baseline across collector changes. |
 | 2. Early survival | All ten held-out VanguardPivot starts won through W151 without a base hit. Nine had four followers and at least four dual archers. | Label 5203 reached three of each. Endurance targets Overlord 3 sooner in this case. |
-| 3. Decisions and distance | Complete. Endurance 6101 won W1–1400 with HP7. The sealed capture passed 1,514,828 checks and replay of 30,785 intakes. The [late supply rule](Menus.md#after-recruitment) covers 1,023 spare cases on the reference formation. | Operator stop during W1401. No result is claimed for that battle. The later rule has separate offline coverage. |
-| 4. Practice | The callback-based Nudge session won W1–151 at 7 HP with 3,908 confirmed actions. | It cannot verify mouse input or manual speed changes. |
-| 5. Organization | The package separates pure decisions, game adapters, reports and tests. An extracted archive started Slotbound with the active profile. | Recheck the release after the live fixes. [Full export validation](Catalog.md#working-with-a-full-mechanics-capture) runs separately after a new collection. |
-| 6. Visible play | The [watch driver](Watch.md) won W1–151 in one visible session at 7 HP with 8,511 confirmed actions, 12 doors, 1,474 placements and no shield use. | Repeat the route with individual absorption, shorter waits and private checkpoints. |
-| 7. Individual absorption | [42 paired measurements](Absorption.md) on a protected roster compared individual and held actions. Individual conversions took about half a second. | The user chose single transfers. Group actions and new locks were retired. |
-| 8. Private continuation | Separate processes restored W3 and W6 saves, including a protected unit, then won W4–5 and W7 respectively. An interruption during W41 left a valid W40 save. A new launch restored the team, pending door and inventory, then won W41–45 with HP7. | Retest with followers and late equipment. |
+| 3. Decisions and distance | Endurance 6101 won W1–1400 with HP7. The sealed capture passed 1,514,828 checks and replay of 30,785 intakes. The [late supply rule](Menus.md#after-recruitment) covers 1,023 spare cases on the reference formation. | The operator stopped during W1401. The later rule has separate offline coverage. |
+| 4. Practice | The callback-based Nudge session won W1–151 at 7 HP with 3,908 confirmed actions. | It cannot verify pointer input or manual speed changes. |
+| 5. Organization | The package separates pure decisions, game adapters, reports and tests. An extracted archive started Slotbound with the active profile. | [Full export validation](Catalog.md#working-with-a-full-mechanics-capture) runs separately after a new collection. |
+| 6. Visible play | The [watch driver](Watch.md) won W1–151 in one visible session at 7 HP with 8,511 confirmed actions, 12 doors, 1,474 placements and no shield use. | Repeat the route with shorter waits and private checkpoints. |
+| 7. Individual absorption | [42 paired measurements](Absorption.md) on a protected roster compared individual and held actions. Individual conversions took about half a second. | The player uses single transfers. Group actions and new locks were retired. |
+| 8. Private continuation | Separate processes restored W3 and W6 saves, including a protected unit, then won W4–5 and W7 respectively. A new launch restored the team, pending door and inventory after an interruption and won W41–45 with HP7. | Retest with followers and late equipment. |
 
 ### Visible play checks
 
-The first long test target is W151. It covers two Gatekeepers, the W150 host decision and the next battle. The individual-transfer build reached it in 8,548.402 s, including 18.603 s at launch, 7,718.1 s preparing and 811.698 s fighting. Phantom first appeared at W14, Seraph joined at W23 and the first three followers entered at W59. W151 retained both hosts with four followers and three archers carrying both marks. The game ran at the player's 3× setting. A failed control ends a run and does not count as a combat loss. Keep the W1000 and W1400 evidence in the simulator section.
+The W151 milestone covers two Gatekeepers, the W150 host decision and the next battle. The earlier individual-transfer build reached it in 8,548.402 s, including 18.603 s at launch, 7,718.1 s preparing and 811.698 s fighting. Phantom first appeared at W14, Seraph joined at W23 and the first three followers entered at W59. W151 retained both hosts with four followers and three archers carrying both marks. The game ran at the player's 3× setting.
 
-* Previous Nudge requests lacked a receipt at W8 and W17. Capture the board and counters before delivery, after delivery and at timeout. Never repeat a shift on an unknown result.
-* In the W23 run the only remaining fighter disappeared from the selectable list during placement at W24. A regression fixture now verifies that the same held fighter can complete the drop. A changed screen or replaced actor still cancels the action.
-* Another start stopped at W6 after the spin charge and a checked board with inconsistent counters. Wait for the counter changes and log intermediate states. Reject duplicate charges or excess increments.
-* A fresh start won W1–26 at 7 HP and stopped in W27 when an awakening appeared during placement. An archer had reached level 67 in one transfer. Check for another available awakening before issuing a field action. A fixture covers the gap between hands and a missing second offer.
-* A separate visible start won W1–13 at 7 HP. A 12-unit field at W14 did not yield the intended receiver after the lift. Vary the held donor's contact point, check the native picker on each draw and record failed contact separately from a different target. These conditions were indistinguishable in the original log.
-* The next start won W1–36 with HP7. At W20, offsetting a held archer by (+8, −8) in a 20-unit roster delivered Volley to the intended recipient. At W36 the full inventory exchanged Golden Crest for Wildcard. At W37 the game acknowledged Nudge on spin four but the final board had changed outside the selected reel. The anti-diagonal matches a possible Witch's Torch reroll. The earlier journal has no intermediate grid or mask. Require both for future rerolls and reconcile the payment counters.
-* Compare real time spent in preparation and combat at the same milestone. Keep manual speed changes and unobserved victory packets visible in the report.
+A control failure is separate from a combat loss. Each row below describes one or more development sessions. Do not combine their wins into a continuous result.
+
+| Observation | Current handling |
+|---|---|
+| W6 spin counters lagged behind the charge and checked board. | Wait for the counter changes. Reject duplicate charges or excess increments. |
+| W8 and W17 lacked Nudge receipts. At W37 the accepted Nudge changed another reel. Witch's Torch could explain that board, but the old journal lacked a mask. | Verify the intermediate board, reroll mask and payment counters. Use the enabled button after the shortcut failed to start a shift at W78. No repeat after an uncertain result. |
+| The last lifted fighter disappeared from the selectable list at W24. | Complete the drop only for the original actor and an active drag on the same field. |
+| At W27 an archer reached level 67 in one transfer and an awakening appeared during placement. | Check for pending awakening hands before field actions, including the gap after a choice. |
+| A 12-unit field at W14 lacked a matching contact. An offset of (+8, −8) worked for Volley in a 20-unit roster at W20. | Move the held donor within a bounded area and check the native picker again before release. |
+| At W31 on a 22-unit field the picker changed from Elf Archer to Dominion before release. All 30 earlier waves had ended at HP7. | [Return and separate](Watch.md#formation-and-absorption) only before a drop. On a disposable W30 restore, two induced mismatches on 9- and 32-unit fields each led to exactly one verified transfer. The session won W31 with HP7. |
+| One full inventory exchanged Golden Crest for Wildcard at W36. A restored toolbar could still be sliding into view at W78. | Recheck the displayed core slot and viewport before arming. |
 
 ### Individual absorption
 
@@ -35,7 +39,7 @@ The [roster replay](../tests/watch/reconstruction.lua) checks the proposals from
 
 ### Private continuation
 
-1. Keep the individual W151 result separate. Earlier journals describe decisions and observed outcomes. They lack the complete game state needed to continue.
+1. Earlier journals, including the original W151 baseline, describe decisions and observed outcomes. They lack the complete game state needed to continue.
 2. Inspect the game's Endless slot interface and when it makes a checkpoint. Keep the profile, publishing, achievement and default filesystem guards in place. Only the private run may supply a checkpoint.
 3. Prefer a completed wave boundary with no outstanding choice or delivered transaction. Keep the last complete checkpoint if an interruption cuts a write short. Reject a wrong build, mode, stage, wave or incomplete save. Never load executable text from a checkpoint.
 4. Start the next private session through the title. Check the restored roster, imprints, paid capacity, locks, inventory, balances and wave before allowing any new input. Verify a clean stop and a second process. Keep evidence for a resumed segment separate from a continuous W1 result.
@@ -45,7 +49,7 @@ During preparation for W41, a diagnostic reader denied write sharing while the g
 
 The current writer holds its two live files open and flushes every entry. The Windows test reproduces the conflicting reader with a temporary fixture. Other tests interrupt a spin receipt, a checkpoint file, a rename, a checkpoint journal entry and the final report. A failure before the journal commit must leave the preceding save usable.
 
-## Work in order
+## Acceptance criteria for a new build
 
 1. **Preserve the simulator baseline.** Keep the build, settings, policy, start label, ordered decisions, full costs and receipts. Recompute the choices with LuaJIT and audit every admitted wave. Keep supplied states, continuous simulations, practice sessions and input-driven sessions in separate result sets.
 2. **Stabilize W1–151.** Complete the [fixed schedule](../config/vanguardpivot.json) with all ten labels, including losses and incomplete starts. Report all wins without a base drop and the subset with four followers and four or more archers carrying both Blind and Earthquake at W151. Check W10, W15, W20 and W25 before the late build exists. For each miss, trace the earliest failed condition, including missing Prism draws, equipment, paid units lost and donor choices. Change a decision only when that evidence suggests a useful test.
