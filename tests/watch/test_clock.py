@@ -274,8 +274,28 @@ class BatchClock(unittest.TestCase):
             assert(log[1].dt==.1 and log[1].rate==3)
             assert(log[2].dt==.1 and log[2].rate==2)
             assert(log[3].dt==.1 and log[3].rate==1)
-            assert(log[4].dt==.05 and log[4].rate==1)
+            assert(log[4].dt==1/60 and log[4].rate==1)
             assert(log[5].dt==1/60 and log[5].rate==1)
+        """)
+
+    def test_late_crowd_uses_fine_steps_only_during_gaps_in_control(self):
+        self.vm.execute("""
+            launch()
+            combat(999,40)
+            local loose={hp=1,stunT=.99}
+            battlefield.enemies={{hp=5,blindT=15},loose}
+            function onUpdate()
+               if ticks==1 then W.wave=1001 end
+               if ticks==2 then loose.blindT=1 end
+               if ticks==3 then loose.blindT=0 end
+               if ticks==4 then loose.hp=0 end
+            end
+            love.update(.05)
+            assert(log[1].dt==3/60 and log[1].rate==1)
+            assert(log[2].dt==1/60 and log[2].rate==1)
+            assert(log[3].dt==.1 and log[3].rate==1)
+            assert(log[4].dt==1/60 and log[4].rate==1)
+            assert(log[5].dt==.1 and log[5].rate==3)
         """)
 
     def test_only_the_unfinished_three_card_reveal_uses_simulated_time(self):

@@ -85,6 +85,7 @@ end
 -- next update, including new spawns. One loose archer on a crowded
 -- field needs a different margin than an unblinded solo Gatekeeper.
 local openingEnd,formationEnd,lateWave=20,60,150
+local specialistStart=1001
 local battleStep=6*tick
 local function doubleSpeed()return 2 end
 local function tripleSpeed()return 3 end
@@ -128,6 +129,9 @@ local function stepFor(combat)
          if stun>=2 then return battleStep,2 end
       end
       if stun>=1 then return battleStep,1 end
+      -- After the support swaps begin, one loose enemy can wipe out
+      -- the recruits. Recheck control every tick until coverage returns.
+      if W.wave>=specialistStart then return tick,1 end
       return 3*tick,1
    end
    -- Spells can outlive a short stun. Keep the strict Blind thresholds

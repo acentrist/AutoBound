@@ -113,3 +113,12 @@ The [W1372 comparison](../output/stage1-27477013/expeditions/engineer_crowd.csv)
 | Eclipse, Frankenstein and Winged Hussar | 2/3 | — | 4 |
 
 The third switch was the fastest of these on the gate, but even a trained Hussar line lost all four followers on label 9557. The [player](Menus.md#two-engineers-after-w1000) stops at two distinct Engineers and retains five support archers. Use Frankenstein with six support slots. Demolitionist keeps the fifth archer when only five slots are available. This table compares six-slot teams. It does not measure the five-slot case.
+
+### Protecting followers
+
+The [W1372 comparison](../output/stage1-27477013/expeditions/follower_protection.csv) used a supplied W1350 roster, four Orc Veterans and seven opponents. Each test ran in a detached battle with the normal targeting and damage rules. The two studies had separate launches. Compare within a study and draw label. Even with the same label, the initial positions and later draws can vary.
+
+* **Equipment.** A stress test added Winged Hussar to Eclipse and Frankenstein, leaving four support archers. The fixed eight won with one follower left. Replacing Sturdy Fist with First Aid or Frontline Armor lost all four and the wave. Replacing either Sturdy Fist or Burning Heart with Escape Cloak also lost all four. Both Cloak trials reached the diagnostic cutoff without a result, so their final enemy groups could not be checked. Oath Helm triggered on the second paid fighter in all five trials.
+* **Timing.** The same stressed formation kept all four followers with the fixed eight when the input step fell from 3/60 s to 1/60 s during gaps in crowd control. The player keeps five support archers. With Eclipse and Frankenstein, three paired comparisons of the two clocks each ended with four followers and 7 base HP. Mean time with a living enemy neither stunned nor blinded fell from 3.37 to 2.66 battle seconds. Mean wall time was 4.90 and 4.88 seconds respectively. Only two pairs needed the smaller step. These samples do not establish a win rate or a speed gain.
+
+The player retains the existing items. It uses the smaller step in [late crowds](Speed.md#visible-player). Losing all followers can still stall a run. The [console warning](Player.md#if-a-battle-stops-progressing) leaves the player in control of whether to retry.
