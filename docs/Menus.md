@@ -13,7 +13,7 @@ A given observation and set of enabled actions give one choice. This is a determ
 | Full core inventory | Skip when all eight targets are equipped and a Skip button exists. Otherwise keep the best eight by the same ordering. Replace a lower priority only after checking that the deferred offer and the held core still match. |
 | No Skip button | If redraws are exhausted and no priority card is available, fill a free slot using the [temporary core order](../autobound/policy/menus.py). With eight held, use the [visible Back option](../lua/policy/Menus/18_opening.lua) and verify the pending hand and unchanged selection count. |
 | Ban Stamp | Keep the existing ban order during the transition. With a recruiting Seraph and at least five other archers (Advanced, Rare or Prism) all carrying Blind 5, sort by descending nominal weight. Retain the existing order for equal weights. Never ban the target, a Joker or an absent symbol. |
-| Hire, class, trait, awakening | Use the existing [promotion policy](../lua/policy/Endurance/15_prompts.lua). Account for front and back line coverage, the actual class, paid capacity, protected branches, zero and two-slot offers, locked cards and each owner's awakening pool. |
+| Hire, class, trait, awakening | Validate each hand with the [catalog policy](../lua/policy/Endurance/15_prompts.lua). Apply [role priorities](#after-recruitment) to legal cards. Respect protected branches, paid capacity and locked cards. |
 | Imprint | Keep the role priorities and the opening solver's requested replacement. When multiple held marks have no priority, evaluate the recipient after each legal replacement. Resolve equal estimates by removing the lowest level and then the first ID. |
 | Shop | Keep the [eight fixed targets](Equipment.md) and upgrade only those items. While any target core is missing, protect 12 Essence and decline all paid shop redraws. Once the core set is complete, allow one opening refresh per wave for up to 2 Essence if the balance still covers the most expensive eligible next purchase. |
 | Multiple completed Stones | Order by opportunities at the required grade. Favor Advanced for Blind, Legendary for Earthquake and Prism for the primary carries and Overlord. Count the choices offered by Omen and the multiple summons of Twin and Constellation separately. Use grade quality, promotion rank and ID to break ties. These counts rank opportunities and do not estimate the chance of at least one exact class. |
@@ -107,16 +107,25 @@ The [Watch allocation](../lua/policy/Intake/05_roster.lua) looks for a spare unt
 
 The [visible player](../lua/policy/Intake/10_prism.lua) keeps Phantom and assigns the strongest Overlord owner to recruiting. Once Phantom reaches LV95 and two Prism A bodies are available, it can keep up to six more Prism archers. A trained line on a resumed save keeps up to four controllers until replacements have both control marks. An unused slot can hold one Bloodline donor.
 
-| Role | Targets |
-|---|---|
-| Lead Seraph | Overlord 3 for four followers, Majesty 5, Overlord 5, Execute 5, Transfer 4 and Relentless 5 |
-| Other Seraphs | Spread Earthquake 1 first. Complete Blind 5, Relentless 5, Volley 5 and Transfer 4. Finish Earthquake 5 when the line is full. |
-| Phantom | Keep the opening carry. Add a backup Majesty and raise Earthquake to 5 when available. |
-| Eclipse | As for a support Seraph. Wait for all five target marks before another exchange. |
-| Frankenstein | Blind 5 and Earthquake 5 in the two available slots. |
-| Demolitionist | Blind 5, Earthquake 5 and Relentless 5. |
+**Eight paid slots.** Keep Phantom, five Seraphs including the lead, Eclipse and Frankenstein. Four ordinary followers share a separate pool. If a carry takes two slots, keep four Seraphs including the lead and field Demolitionist in place of Frankenstein. Both routes retain five support archers. The default run has no wave cutoff.
 
-Transfer 4 spreads 40% to two neighbors. Level 5 spreads 30% to three. Once the planned recipients reach 4, send surplus Normal M donors to Phantom. See [late-wave measurements](Speed.md#late-wave-timing).
+All imprints below target level 5 unless marked **4**. For each awakening, take the first available choice from left to right. The table shows the highest priorities. The [player rules](../lua/policy/Intake/20_roles.lua) and [base order](../output/stage1-27477013/roster/awakening_order.csv) cover the remaining cards. An offered hand may contain none of the top choices.
+
+| Member | Count | Final imprints | Awakening priority |
+|---|---:|---|---|
+| Phantom | 1 | Majesty, Earthquake, Lifesteal, Transfer, Volley | Crowd Guard → Front Guard → Gathered Afterimages → Twin Flash |
+| Lead Seraph | 1 | Overlord, Majesty, Execute, Relentless, Transfer **4** | Long Reach → Range Pressure → Focus Fire → Hymn of the Living → Return Ward |
+| Control Seraph | 3 or 2 | Blind, Earthquake, Relentless, Volley, Transfer **4** | Long Reach → Range Pressure → Return Ward → Hymn of the Living → Focus Fire |
+| Soul Split Seraph | 1 | Blind, Earthquake, Relentless, Soul Split, Transfer **4** | Same as control Seraph |
+| Eclipse | 1 | Blind, Earthquake, Relentless, Volley, Transfer **4** | Long Reach → Range Pressure → Focus Fire |
+| Frankenstein | 1 or 0 | Blind, Earthquake | Impact Guard → Ranged Guard → Back to Back |
+| Demolitionist | 0 or 1 | Blind, Earthquake, Relentless | Scatter Charge → Long Reach → Range Pressure. Delay Repelling Bomb to keep targets together. |
+
+**Recruitment.** Prefer Calculated Luck, then Combat Experience among otherwise equal Prism A offers. On the field, switch only among fresh, unmarked LV1 candidates of equal slot cost before training. Never wait for either [spawn trait](Scaling.md#growth-traits). Use Overlord level, then level, slot cost and stable ID to identify the lead. This also lets the Seraph branch make its rank-three choice before the first Overlord. Favor Undying, Predatory Instinct, Opportunity Strikes, Battle Fervor and Combat Shift when offered. Leave Rapid Strikes low on the lead because its attack penalty can outlast the benefit of extra speed.
+
+**Training.** Reach Overlord 3 for four recruits, then Majesty 5. Spread Earthquake 1 across the line. Complete the lead and train Blind and Relentless before Volley and Transfer. Finish Earthquake 5 on a full line. Transfer 4 spreads 40% to two neighbors. Level 5 spreads 30% to three. Use surplus Normal M on Phantom. Complete its other marks from spare donors after the Engineers and Soul Split are ready. Keep feeding spare levels to the lead. See [the three late battles](Scaling.md#beyond-w1600).
+
+**Shared equipment.** Buy Burning Heart when safe, Decoy Dummy, Sturdy Shield, Scatter Scope, Archer Manual, Sturdy Fist, Necklace of Unity and Oath Helm in [shop priority order](Equipment.md#fixed-eight). Save 12 Essence and skip paid shop refreshes until the [eight cores](#choice-rules) are equipped.
 
 ### Two Engineers after W1000
 

@@ -15,6 +15,7 @@ Two private Stage 1 Endless expeditions through W1000 are [verified](../output/s
 | 7. Individual absorption | [42 paired measurements](Absorption.md) on a protected roster compared individual and held actions. Individual conversions took about half a second. | The player uses single transfers. Group actions and new locks were retired. |
 | 8. Historical private continuation | Separate processes restored W3 and W6 saves, including a protected unit. A W40 save retained a pending door. The packaged player restored W57 with four followers and won W58–65 at 7 HP. | Report the two segments separately. The last test ended at its configured limit. A game over never launches a second attempt. |
 | 9. Accelerated play | The [visible Watch run](Speed.md#continuous-run) cleared W1000 in 1 h 00 min 24 s and W1270 in 1 h 28 min 47 s with 7 HP, no breaches and no shield use. | One isolated launch with the starting upgrades and no saving or submission. W1271 lost all followers and reached the diagnostic limit without an outcome. |
+| 10. Role selection | An isolated W1–45 start using a copy of the cleared profile finished with HP 7, Phantom LV365, Seraph LV854, Overlord 4 and four followers. The player accepted 2,223 actions, including 26 promotions and nine awakenings. | This covers early play through the W45 test limit. The [three late fights](Scaling.md#beyond-w1600) used a separate supplied formation. |
 
 ## Remaining verification
 
@@ -26,7 +27,7 @@ See [visible session history](VisibleRuns.md) for earlier tests and [the player 
 
 Keep Phantom alongside Seraph when both fit. In [three supplied transfer cases](Evaluation.md) absorption was slower and cost more lives. Use the [155 measured forms](Vanguard.md) to fill temporary roles. Build Seraph's Overlord and supply Earthquake to the archers missing it first. Preserve Blind and stun coverage. Give late damage over time low priority. A full team of Prisms is unnecessary for the proven route.
 
-Late HP grows by 3.6% per wave and enemy attack by 1.8%. The [Prism and awakening study](Scaling.md) found no repeatable percentage hit against a lone late gatekeeper. Even renewed followers face roughly twice the work per attack every 40 waves. [Combat](Speed.md) took 99.49% of the baseline run. Check faster damage against the same safety measures. Test equipment availability, purchase cost and door effects before assuming an isolated improvement can be acquired in time. Avoid broad combinations of minor variations.
+Late HP grows by 3.6% per wave and enemy attack by 1.8%. The [Prism and awakening study](Scaling.md) found no repeatable percentage hit against a lone late gatekeeper. Even renewed followers face roughly twice the work per attack every 40 waves. The [late combat test](Scaling.md#beyond-w1600) uses a supplied team, one Soul Split holder and recent followers. For a continuous run, check recruitment and survival across ordinary waves as well as boss clears. [Combat](Speed.md) took 99.49% of the baseline run. Check faster damage against the same safety measures. Test equipment availability, purchase cost and door effects before assuming an isolated improvement can be acquired in time. Avoid broad combinations of minor variations.
 
 ## Investigation and maintenance
 

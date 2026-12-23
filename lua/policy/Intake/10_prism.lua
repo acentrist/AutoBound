@@ -18,6 +18,21 @@ local function preferLeader(a,b)
    if x~=y then return x>y end
    return earlier(a,b)
 end
+-- Rank three and all three awakenings can arrive before the first
+-- Overlord. Use the intake order for the candidates already on this branch.
+local book=Expedition.book
+local seraphBranch=book.forms[book.owners.A09].parent
+local function seraph(u)
+   return u.owner=="A09"or u.rank==2 and u.form==seraphBranch
+end
+function F.isRecruiter(u,units)
+   if not seraph(u)then return false end
+   if not units then return level(u,"overlord")>0 end
+   for _,other in ipairs(units)do
+      if other.id~=u.id and seraph(other)and preferLeader(other,u)then return false end
+   end
+   return true
+end
 -- Six support slots leave the Phantom and the lead Seraph on an eight-slot
 -- field. Keep four trained controllers during the transition from older saves.
 local maxSupport,minimumControl=6,4
@@ -25,6 +40,10 @@ local recruit={"overlord","majesty","execute","relentless","transfer"}
 local support={"blind","earthquake","relentless","volley","transfer"}
 local splitOrder={"blind","earthquake","relentless","transfer","soul_split"}
 local phantom={"majesty","earthquake","lifesteal","relentless","transfer","volley"}
+-- After the last specialist has finished, use spare copies to complete
+-- the W1620 Phantom hand. It is the safe destination for excess Normal M.
+local reserveHand={"majesty","earthquake","lifesteal","transfer","volley"}
+local reserveTarget={majesty=5,earthquake=5,lifesteal=5,transfer=5,volley=5}
 -- Spread Earthquake first. Raise it to L5 once the back line is in
 -- place to shorten the cooldown from seven seconds to six. Stop Transfer
 -- at L4 for 40% per neighbour. L5 spreads 30% to three targets instead.
@@ -77,12 +96,14 @@ local function splitReceiver(t)
       elseif u.owner=="D04"or u.owner=="A06"then partner=true
       elseif u.owner=="A09"then
          if level(u,"soul_split")>0 then
-            if level(u,"soul_split")>=splitMax then return end
-            holder=holder or u
+            if not holder or level(u,"soul_split")>level(holder,"soul_split")then holder=u end
          elseif not first or u.id<first.id then first=u end
       end
    end
-   if eclipse and partner then return holder or first end
+   if eclipse and partner then
+      if holder and level(holder,"soul_split")>=splitMax then return nil,true end
+      return holder or first
+   end
 end
 local function goal(t)
    local line=t.controllers or t.archers
@@ -113,7 +134,7 @@ local function goal(t)
       if level(t.hero,"earthquake")<wanted.earthquake then return "W","earthquake"end
    end
    if t.search then return t.search.symbol,t.search.task end
-   t.split=splitReceiver(t)
+   t.split,t.complete=splitReceiver(t)
    if t.split then return "S","soul_split"end
    return "A","support"
 end
@@ -144,8 +165,13 @@ function F.roster(v)
       if u.symbol=="A"and u.grade=="prism"then group[#group+1]=u end
    end
    if #group<2 then return t end
-   table.sort(group,preferLeader)
-   local leader=table.remove(group,1)
+   -- A marked or leveled archer disables the spawn tie-break.
+   local best=1
+   for i,u in ipairs(group)do
+      if u.id==t.firstArcher then best=i;break end
+      if preferLeader(u,group[best])then best=i end
+   end
+   local leader=table.remove(group,best)
    if T.cost(leader)+T.cost(t.hero)>v.limit then return t end
    local previous=t.archers
    t.prism=true
@@ -222,7 +248,11 @@ local function choose(t,tag)
    for _,u in ipairs(line)do
       if u.grade=="prism"and u.rank<3 then return u,support end
    end
-   if tag=="transfer"or tag=="lifesteal"then return t.hero,phantom end
+   if t.complete then
+      if tag=="transfer"or reserveTarget[tag]and level(t.hero,tag)<reserveTarget[tag]then
+         return t.hero,reserveHand
+      end
+   elseif tag=="transfer"or tag=="lifesteal"then return t.hero,phantom end
    return leader,recruit
 end
 

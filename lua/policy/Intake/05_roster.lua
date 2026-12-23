@@ -35,8 +35,33 @@ local function spare(t,room)
    end
    return best
 end
+-- Only resolve ties among untouched candidates. If one is already being
+-- trained, preserve the existing Overlord and level ordering, even on resume.
+local function firstArcher(t)
+   local old=t.seraph
+   if not old or t.hero==old or old.level~=1 or old.rank~=1 then return end
+   local best,score
+   for _,u in ipairs(t.paid)do
+      if u.symbol=="A"and u.grade=="prism"then
+         if u.rank~=1 or u.level~=1 or #u.imprints>0 then return end
+         local n=F.archerGrowth(u.traits and u.traits[1]and u.traits[1].id)
+         if n>0 and (not best or n>score or n==score and u.id<best.id)then
+            best,score=u,n
+         end
+      end
+   end
+   if not best or T.cost(best)~=T.cost(old)then return end
+   if best~=old then
+      if t.keep[best.id]or old.locked then return end
+      if t.protected then t.protected[old.id],t.protected[best.id]=nil,true end
+      t.keep[old.id],t.keep[best.id]=nil,"seraph"
+      t.seraph=best
+   end
+   t.firstArcher=best.id
+end
 function F.roster(v)
    local t=V.roster(v)
+   if not v.successor then firstArcher(t)end
    if not t.late then return opening(t)end
    if not v.seal or not t.ready or not t.seraph or t.context.pressure
       or t.target~="D"or t.saved.D or (t.task~="first_recruit"and t.task~="recruits")then return t end

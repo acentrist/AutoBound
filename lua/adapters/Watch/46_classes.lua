@@ -1,6 +1,6 @@
 -- Verify recruits, promotions and awakening choices against the displayed hand.
 do
-local T,V,P=Expedition.transfer,Expedition.vanguard,Expedition.policy
+local T,V,F=Expedition.transfer,Expedition.vanguard,Expedition.pilot
 local function selectUnit(m)
    local cards={}
    for i,o in ipairs(m.options)do
@@ -10,7 +10,7 @@ local function selectUnit(m)
    local f,c=W.field()
    local pos,reason
    if m.stonePick then
-      pos,reason=Expedition.pilot.omen(cards,f.units,W.turn and W.turn.stoneTask)
+      pos,reason=F.omen(cards,f.units,W.turn and W.turn.stoneTask)
    else pos=V.hire(cards,f.units,c)end
    local name=m.stonePick and "omen"or "hire_pick"
    W.present(name)
@@ -40,7 +40,7 @@ local function promote(m)
    end
    local before=W.member(u)
    local f,c=W.field()
-   local pos=Expedition.pilot.promotion(before,cards,f.units,c,W.turn and W.turn.promotion)
+   local pos=F.promotion(before,cards,f.units,c,W.turn and W.turn.promotion)
    local rank=assert(m.targetRank)
    assert(before.rank+1==rank and not cards[pos].locked,"Invalid promotion")
    local branch=assert(c.classes[before.id],"Unknown branch")
@@ -105,7 +105,8 @@ function W.classes()
    end
    local before=W.member(assert(unit,"Missing awakening recipient"))
    local cards=assert(m.choices or m.options or m.offer or m.ids)
-   local pos=P.awaken(cards,before)
+   local roster=before.owner=="A09"and W.field().units or nil
+   local pos=F.awaken(cards,before,roster)
    local p="awakening"..pos
    local chosen=cards[pos]
    W.issue("awaken",p,{id=before.id,owner=before.owner,cards=cards,pos=pos,stage=before.awakened},function()

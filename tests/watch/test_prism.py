@@ -67,6 +67,84 @@ class Prism(unittest.TestCase):
         field()
         """)
 
+    def test_spawn_growth_breaks_fresh_ties_only(self):
+        self.vm.execute("""
+        table.remove(v.units,2)
+        v.used=1
+        local plain=add("A","prism")
+        local xp=add("A","prism")
+        local luck=add("A","prism")
+        xp.traits={{id="24"}}
+        luck.traits={{id="23"}}
+        local choices={{sym="A",grade="prism",trait="24"},{sym="A",grade="prism",trait="23"}}
+        assert(F.omen(choices,v.units)==2)
+        choices[2].locked=true
+        assert(F.omen(choices,v.units)==1)
+        for _,lv in ipairs({10,50,95})do
+           phantom.level=lv
+           local t=F.roster(v)
+           assert(t.seraph==luck and t.keep[luck.id]and not v.firstArcher)
+        end
+        luck.traits={}
+        assert(F.roster(v).seraph==xp)
+        plain.level=2
+        assert(F.roster(v).seraph==plain)
+        plain.imprints={mark("overlord",1)}
+        xp.level=101
+        assert(F.roster(v).seraph==plain)
+        """)
+
+    def test_scoped_awakening_and_rank_three_preferences(self):
+        self.vm.execute("""
+        local support=trained()
+        for _,hand in ipairs({{"A04","A24","A25"},{"A25","A24","A04"}})do
+           assert(hand[F.awaken(hand,lead)]=="A04")
+           assert(hand[F.awaken(hand,support)]=="A24")
+        end
+        for _,u in ipairs({lead,support})do
+           assert(F.awaken({"A24","A08","A04"},u)==2)
+        end
+        assert(F.awaken({"D01","D12","D11"},{owner="D04"})==2)
+        assert(F.awaken({"A18","A08","A07"},{owner="A06"})==2)
+        assert(F.awaken({"A04","A07","A08"},{owner="A10"})==3)
+        assert(F.awaken({"W12","W11","W28"},phantom)==2)
+        assert(not pcall(F.awaken,{"A08","W11"},lead))
+        local u=add("A","prism")
+        u.rank=2
+        u.form="A/prism/2.1"
+        v.context.classes[u.id]=u.form
+        local cards={{trait="28"},{trait="27"},{trait="07",locked=true}}
+        assert(F.promotion(u,cards,v.units,v.context)==1)
+        u.imprints={mark("overlord",1)}
+        assert(F.promotion(u,cards,v.units,v.context)==1)
+        lead.imprints={}
+        assert(F.promotion(u,cards,v.units,v.context)==2)
+        cards[3].locked=false
+        assert(F.promotion(u,cards,v.units,v.context)==3)
+        """)
+
+    def test_recruiter_before_the_first_overlord(self):
+        self.vm.execute("""
+        lead.imprints={}
+        local other=trained(100)
+        local eclipse=add("A","prism","A10",500)
+        local hand={"A24","A04"}
+        assert(F.awaken(hand,lead,v.units)==2)
+        assert(F.awaken(hand,other,v.units)==1)
+        assert(not F.isRecruiter(eclipse,v.units))
+        other.level=lead.level
+        assert(F.isRecruiter(lead,{other,lead}) and not F.isRecruiter(other,v.units))
+        other.level=lead.level+1
+        assert(F.awaken(hand,lead,v.units)==1)
+        lead.rank,lead.owner,lead.level=2,nil,600
+        local cards={{trait="28"},{trait="27"}}
+        v.context.classes[lead.id]=E.book.forms[E.book.owners.A09].parent
+        assert(F.promotion(lead,cards,v.units,v.context)==2)
+        v.context.classes[lead.id]=E.book.forms[E.book.owners.A10].parent
+        assert(not F.isRecruiter(V.branch(lead,v.context.classes),v.units))
+        assert(F.isRecruiter(other,v.units))
+        """)
+
     def test_keep_recruiter_and_six_trained_supports_after_a_jackpot(self):
         self.vm.execute("""
         local line={}
@@ -383,6 +461,24 @@ class Prism(unittest.TestCase):
         assert(V.absorb(v,t,arrow.id,false).receiver~=first.id)
         assert(t.keep[partner.id]and t.keep[eclipse.id]and T.mark(eclipse,"volley")==5)
         assert(T.mark(lead,"overlord")==5 and #t.archers==5)
+        assert(t.complete)
+        phantom.imprints={mark("majesty",1),mark("earthquake"),mark("transfer",4),
+                          mark("lifesteal",3),mark("poison")}
+        v.wave,v.context.wave=1623,1623
+        for _,pair in ipairs({{"A","normal"},{"M","normal"},{"W","prism"}})do
+           local extra=add(pair[1],pair[2])
+           t=F.roster(v)
+           local intake=V.absorb(v,t,extra.id,false)
+           assert(intake.receiver==phantom.id and t.complete)
+           local op,slot=F.imprint(phantom,extra,intake.imprints,v.context)
+           if extra.signature=="volley"then
+              assert(op=="replace"and phantom.imprints[slot].id=="poison")
+           end
+           phantom.imprints=T.apply(phantom,extra,op,slot).imprints
+        end
+        assert(T.mark(phantom,"transfer")==5 and T.mark(phantom,"majesty")==2)
+        assert(T.mark(lead,"transfer")==4 and T.mark(first,"transfer")==4)
+
         """)
 
     def test_wait_for_real_slot_budget_gear_and_an_unlocked_branch(self):

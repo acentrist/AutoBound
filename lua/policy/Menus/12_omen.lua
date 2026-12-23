@@ -2,6 +2,12 @@
 -- assume that a card will roll a particular trait or be a successful donor.
 do
 local F,C,P=Expedition.pilot,Expedition.choices,Expedition.policy
+-- Both traits are spawn-only. A candidate never justifies waiting for a
+-- second draw, or replacing a Seraph after training has begun.
+local growth={["23"]=2,["24"]=1} -- Calculated Luck, Combat Experience
+function F.archerGrowth(trait)
+   return growth[trait] or 0
+end
 local function state(units)
    local s={archers=0,blind=0,earthquake=0,stored=0,prisms=0}
    -- A support can outlevel the recruiter. Use the same Overlord owner
@@ -61,6 +67,10 @@ local function need(s,x,task)
 end
 local function better(x,y)
    if x.sym~=y.sym or x.grade~=y.grade then return C.omen({x,y})==1 end
+   if x.sym=="A"and x.grade=="prism"then
+      local a,b=F.archerGrowth(x.trait),F.archerGrowth(y.trait)
+      if a~=b then return a>b end
+   end
    -- On identical families, prefer free capacity, then extra transfer levels
    -- and resources. Use an ordinary card before one that occupies two slots.
    local priority={["14"]=1,["12"]=2,["13"]=3,["18"]=4,["32"]=6}

@@ -109,6 +109,8 @@ function F.promotion(u,cards,units,c,request)
          end
       end
    end
-   return V.promotion(u,cards,units,c)
+   local pick=V.promotion(u,cards,units,c)
+   if u.rank~=2 or not F.isRecruiter(u,units)then return pick end
+   return F.recruitTrait(cards,pick)
 end
 end
