@@ -56,8 +56,8 @@ class WatchBoundary(unittest.TestCase):
 
 @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
 class Scene(unittest.TestCase):
-    def session(self, inspect, initial=3, change=True, inputs="", *, pointer=True, waves=2, resume=None, error=None):
-        program, options, _ = replay.compose(waves, inspect=inspect, pointer=pointer, continuation=resume)
+    def session(self, inspect, initial=3, change=True, inputs="", *, waves=2, resume=None, error=None):
+        program, options, _ = replay.compose(waves, inspect=inspect, continuation=resume)
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         source = Path(__file__).with_name("scene.lua").read_text(encoding="utf8")
         with LuaState(DLL) as v:
@@ -123,25 +123,6 @@ class Scene(unittest.TestCase):
         for full in (report, receipts.verify(self.events[:-1], None, self.options, progress=True)):
             with self.assertRaisesRegex(ValueError, "defeated run"):
                 checkpoints.continuation(self.root, full, assemble.BUILD, 0)
-
-    def test_pointer_does_not_change_a_frame_or_action(self):
-        def journal(pointer):
-            self.session(False, pointer=pointer, inputs="""
-                cursorImage={}
-                local function noop()end
-                for _,name in ipairs({"push","pop","origin","setScissor","translate","scale",
-                                       "setColor","setLineWidth","circle"})do love.graphics[name]=noop end
-                love.graphics.draw=function()end
-                love.draw=function()love.graphics.draw(cursorImage,1,2)end
-            """)
-            return self.events[1:-1]
-        with_pointer = journal(True)
-        stats = self.result["pointer"]
-        self.assertEqual(stats["errors"], 0)
-        self.assertGreater(stats["native"], 0)
-        self.assertEqual(stats["targets"], self.result["accepted"])
-        self.assertEqual(journal(False), with_pointer)
-        self.assertNotIn("pointer", self.result)
 
     def test_only_a_completed_wave_can_supply_a_checkpoint(self):
         self.session(False)
@@ -345,41 +326,24 @@ class Scene(unittest.TestCase):
         baseline = self.events[1:-1]
         self.session(False, inputs="""
         local g,h=love.graphics,love.handlers
-        local function noop()end
-        for _,key in ipairs({"push","pop","origin","setScissor","setColor","setLineWidth","circle","scale"})do
-           g[key]=noop
-        end
-        cursorImage={}
-        local focused,draws,hovered,placed=true,0,0,false
-        local regain
+        local focused,hovered=true,0
         h.mousefocus=function(f)focused=f end
         h.mousemoved=function()hovered=hovered+1 end
-        g.translate=function()placed=true end
-        g.draw=function(image)
-           assert(rawequal(image,cursorImage))
-           draws=draws+1
-           assert(draws==1,"Two cursor draws in one frame")
+        local function render()end
+        g.draw=render
+        love.draw=function()
+           assert(g.draw==render)
+           if focused then g.draw()end
         end
-        love.draw=function()if focused then g.draw(cursorImage,50,60)end end
         function injectTestInput(n)
-           if n>1 and focused then assert(draws==1)end
-           if not regain and not focused and placed then regain=n end
-           if battlefield then assert(regain and hovered==2)end
-           if regain and n==regain+1 then assert(placed and hovered==1)end
-           if regain and n==regain+2 then assert(not placed and hovered==2)end
-           draws=0;placed=false
            h.mousefocus(n%4~=0)
-           if regain and n==regain then h.mousemoved(50,60,0,0,false)end
-           if regain and n==regain+1 then h.mousemoved(53,60,3,0,false)end
+           h.mousemoved(50,60,1,0,false)
+           assert(hovered==n)
            h.mousepressed(500,60,1,false,1)
            h.mousereleased(500,60,1,false,1)
         end
         """)
         self.assertEqual(self.events[1:-1], baseline)
-        stats = self.result["pointer"]
-        self.assertGreater(stats["native"], 0)
-        self.assertGreater(stats["sprite"], 0)
-        self.assertEqual(stats["errors"], 0)
         self.assertEqual(self.result["muted"]["input"], self.events[-1]["frame"])
 
     def test_speed_is_always_left_to_the_player(self):

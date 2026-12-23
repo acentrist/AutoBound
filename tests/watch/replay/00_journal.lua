@@ -48,8 +48,7 @@ function W.output(line)W.file("progress.txt",line)end
 local function finish(reason,message)
    if W.release then W.release()end
    local result={reason=reason,detail=message,closed=W.closed,accepted=W.accepted,
-                 pending=W.pending and W.pending.name,muted=W.muted,isolated=W.isolated or false,
-                 pointer=W.pointerStats}
+                 pending=W.pending and W.pending.name,muted=W.muted,isolated=W.isolated or false}
    W.record("end",result)
    W.status(reason..(message and " - "..message or ""),true)
    W.closeStreams()
@@ -77,6 +76,6 @@ function W.failed(err)
 end
 do
 local ok,err=pcall(W.record,"boot",{build=W.build,waves=W.waves,inspect=W.inspect,trace=W.trace,
-                                     pointer=W.pointer,controls=W.controls,absorption=W.absorption,resume=W.resume})
+                                     controls=W.controls,absorption=W.absorption,resume=W.resume})
 if not ok then W.bootError=err end
 end

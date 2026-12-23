@@ -29,7 +29,7 @@ The offline assembly manifest records the installed build and file hashes separa
 | Field bounds, placement tolerance, reel length, stable stops, core and item capacities or costs | [Stage 1 rules](../autobound/policy/stage1.py) | Regenerate menus for changes to the exported tables. Check the spacing, Hammer and receipt tests. |
 | Starting profile, paid slots, controller version or minimum Nudge observation | [Watch profile](../autobound/watch/profile.py) | Check fresh and resumed sessions. A profile change requires a new review. |
 | Screen and delivery method | [Controller routes](../autobound/watch/controls.py) | The same route is compiled into Lua. The verifier independently checks the target, sequence, balances and effect. Historical hold actions are read-only. |
-| Pointer travel, frame limits or reveal waits | [Dispatcher](../lua/adapters/Watch/02_events.lua) | Check delayed, missing and stale receipts. A timeout must never repeat a purchase. |
+| Action readiness and reveal waits | [Dispatcher](../lua/adapters/Watch/02_events.lua) | Check delayed, missing and stale receipts. A timeout must never repeat a purchase. |
 
 Keep a strategy threshold next to the rule it controls. Keep UI pacing in the adapter. A loader version change goes through the shared archive and DLL pins. Historical simulation inputs retain their recorded values.
 

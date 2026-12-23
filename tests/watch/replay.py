@@ -16,13 +16,13 @@ def platform():
     yield "Watch/00_context.lua", source_file("Watch/00_context.lua")
     for path in sorted(FIXTURES.glob("*.lua")):
         yield path.name, path
-    for name in ("Watch/02_events.lua", "Watch/04_input.lua", "Watch/05_pointer.lua"):
+    for name in ("Watch/02_events.lua", "Watch/04_input.lua"):
         yield name, source_file(name)
 
 
-def compose(waves=0, *, inspect=False, pointer=True, continuation=None):
+def compose(waves=0, *, inspect=False, continuation=None):
     options = dict(waves=waves, inspect=inspect, trace=inspect, build=BUILD,
-                   pointer=pointer and not inspect, controls=CONTROLS_VERSION, absorption="individual")
+                   controls=CONTROLS_VERSION, absorption="individual")
     setup = []
     if continuation is not None:
         require(not inspect, "Cannot inspect and resume together")

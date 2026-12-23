@@ -114,7 +114,6 @@ function W.issue(name,id,details,ack,guard,timeout,ready)
             last=now,imprint=imprint,icon=icon,sliding=imprint and not visible(target),
             deadline=now+(timeout or pacing.timeout),guard=guard,ready=ready,ack=ack}
    W.pending=p
-   if W.pointer then W.pointAt(p,target)end
    W.record("request",{action=p.id,name=name,control=c,info=details})
    W.status(name)
    return true
@@ -145,12 +144,10 @@ function W.poll()
       p.delay=p.delay-math.min(pacing.frameCap,now-p.last)
       p.last=now
       -- Sliding controls can still be listed outside the viewport.
-      -- Give the pointer its travel time from the first visible frame.
       if p.sliding then
          local button=locate(p.control,p)
          if not button or not visible(button)then return true end
          p.sliding=nil;p.delay=inputDelay(p.name,p.control)
-         if W.pointer then W.pointAt(p,button)end
       end
       if p.delay>0 then return true end
       W.check(true)
@@ -172,7 +169,6 @@ function W.poll()
          assert(p.held and p.unmatched and p.name=="absorb_drag","Missing controller step")
          return true
       end
-      if W.pointer then W.pointAt(p,target,step)end
       W.record("delivery",{action=p.id,control=p.control,step=step})
       if done then p.up=W.frame end
    end

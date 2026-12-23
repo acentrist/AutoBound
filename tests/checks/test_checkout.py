@@ -27,7 +27,7 @@ class Checkout(unittest.TestCase):
             self.assertIn(command, result.stdout)
         watch = self.cli("watch", "--help")
         self.assertEqual(watch.returncode, 0, watch.stderr)
-        for flag in ("--assemble", "--resume", "--no-pointer", "--progress", "--verify"):
+        for flag in ("--assemble", "--resume", "--progress", "--verify"):
             self.assertIn(flag, watch.stdout)
         self.assertFalse(list(self.outside.iterdir()))
 

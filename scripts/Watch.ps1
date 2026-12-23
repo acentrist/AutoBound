@@ -8,7 +8,6 @@ param(
     [string]$RunDir,
     [switch]$Resume,
     [switch]$SkipStand,
-    [switch]$NoPointer,
     [switch]$AssembleOnly
 )
 $ErrorActionPreference = 'Stop'
@@ -90,7 +89,7 @@ try {
         }
         $channel = $id
     }
-    $player.Assemble($GameDir, $RunDir, $Waves, !$NoPointer, [bool]$Resume, [bool]$SkipStand, $channel)
+    $player.Assemble($GameDir, $RunDir, $Waves, [bool]$Resume, [bool]$SkipStand, $channel)
     if ($player.InstalledBuild -ne $player.Build) {
         Write-Warning (("Slotbound build {0} is newer than catalog {1}. Continuing with runtime checks. " +
                        "An incompatible screen, save or transaction will stop this run.") -f $player.InstalledBuild, $player.Build)

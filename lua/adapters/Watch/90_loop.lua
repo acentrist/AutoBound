@@ -42,7 +42,7 @@ love.run=function(...)
    local ready,why=pcall(W.status,"loading the native title",true)
    if not ready then W.failed(why);return loop end
    wrapped=function(...)
-      if W.pointer then W.drawWithPointer(draw,...)else draw(...)end
+      draw(...)
       if not W.done then
          local ok,err=pcall(drive)
          if not ok then

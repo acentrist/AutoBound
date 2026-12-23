@@ -450,15 +450,15 @@ function placeLastUnit(change)
    end)
    assert(t.placed[W.id(u)]and not W.place(t))
 end
-local pointer
+local aimedUnit
 local function pick(field,donor,sym,x,y)
    assert(donor==field.rosterUnits[2]and sym==donor.sym)
    return {ref=field.rosterUnits[y==200 and 2 or 1]}
 end
 package.loaded["src.game.combat"]={absorb_target={
    pick=pick,aim=function(...)
-      pointer=pick(...).ref
-      return {ref=pointer}
+      aimedUnit=pick(...).ref
+      return {ref=aimedUnit}
    end}}
 function b:rosterSpriteHit(host,sym,x,y)return host.sym==sym and y==198 end
 function b:clampToRosterArea(x,y)return math.max(234,math.min(394,x)),math.max(174,math.min(244,y))end
@@ -523,7 +523,7 @@ function mergeByDrag(wrong)
          package.loaded["src.game.combat"].absorb_target.pick=function()return {ref=victim}end
       end
       function b:dropRoster(u)
-         assert(u==victim and pointer==host and u.x==308 and u.y==200 and host.x==300 and host.y==200)
+         assert(u==victim and aimedUnit==host and u.x==308 and u.y==200 and host.x==300 and host.y==200)
          u._held=false
       end
    end
@@ -557,7 +557,7 @@ function mergeByDrag(wrong)
       else victim.absorbLocked=true end
    end
    act("absorb_drag",400,function()
-      assert(pointer==host)
+      assert(aimedUnit==host)
       local m={absorber=host,victim=victim,pending={id=W.member(victim).signature},
                preview={maxSlots=5,action={kind="insert",slot=1}},confirmRect=rect(440)}
       if wrong==true then m.victim=host end

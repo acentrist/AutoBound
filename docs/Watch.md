@@ -24,14 +24,6 @@ Move the pointer normally to see the game's tooltips and imprints. During this l
 * **F8** pauses automation and restores manual input. **F9** rechecks the current screen and resumes in the same game. A defeat, a configured wave limit or a failed action check ends the session.
 * Other gameplay keyboard, mouse button, wheel, touch and controller events are ignored. The filter applies only while AutoBound is playing in this game process.
 
-### Following the pointer
-
-During preparation, the pointer follows the selected controls. It moves from the donor to the recipient for an absorption and stays at the last target between actions. A short gold ring marks activation. AutoBound uses only Slotbound's loaded cursor image, aligned by its hotspot. Some frames have a cursor on a canvas, others draw it directly to the window, and some omit it. While guiding, AutoBound defers draws of that exact image and draws it once over the finished frame. If the image is unavailable the game draws normally. Windows cursor movement and simulated mouse input are never needed.
-
-Move your mouse to inspect an item or a character. The visual guide yields to you for two seconds after the last movement. Hover and tooltips continue to follow the physical mouse. The guide stays off in battle. Launch with `AutoBound.cmd -NoPointer` to disable it for a session.
-
-The [renderer](../lua/adapters/Watch/05_pointer.lua) maps the current control's focus point into the game viewport. It skips a missing or out-of-bounds point and leaves the controller timing alone.
-
 ## How the session works
 
 The [driver](../lua/adapters/Watch) runs after a normal game draw. It reads the active controller context, locates enabled targets and checks them again on a later frame. It dispatches the game's named actions or activates a rendered control through the controller bridge. A few controls need a game-local point, such as a right-click on an inventory icon or a selected reel cell. It never moves your Windows cursor or queues simulated LÖVE mouse events.

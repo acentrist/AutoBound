@@ -42,7 +42,7 @@ namespace AutoBound
             return !Path.IsPathRooted(relative) && relative != ".." && !relative.StartsWith(".." + Path.DirectorySeparatorChar);
         }
 
-        public void Assemble(string game, string run, int waves, bool pointer, bool resume, bool skipStand, string pipe)
+        public void Assemble(string game, string run, int waves, bool resume, bool skipStand, string pipe)
         {
             game = Path.GetFullPath(game);
             run = Path.GetFullPath(run);
@@ -52,7 +52,7 @@ namespace AutoBound
             InstalledBuild = build;
             var settings = new Dictionary<string, object>
             {
-                ["waves"] = waves, ["build"] = build, ["pointer"] = pointer, ["resume"] = resume,
+                ["waves"] = waves, ["build"] = build, ["resume"] = resume,
                 ["skipStand"] = skipStand, ["controls"] = inputs.Int("controls"), ["absorption"] = "individual"
             };
             if (!string.IsNullOrEmpty(pipe))
