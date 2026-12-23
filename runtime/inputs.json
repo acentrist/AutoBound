@@ -669,12 +669,17 @@
     {
       "name": "Menus/00_catalog.lua",
       "path": "lua/policy/Menus/00_catalog.lua",
-      "sha256": "fc2c17d22613a2f1afe2b9011657b00968a3f8b4a8dffd27ec05c101cc081ba2"
+      "sha256": "cbd3cf900648b7ac672d7d9ac81878f4c8a7b8fd7ae10df31d314fb49ea46f16"
     },
     {
       "name": "Menus/10_offers.lua",
       "path": "lua/policy/Menus/10_offers.lua",
-      "sha256": "abcb5da359596cf38cbc64831762b4be4d4f5131d46aff03a00328a2d163d44e"
+      "sha256": "dd423318e1b5be3643cfc7b542800d02f6409329a8de970d0eb1f38e7f3314bd"
+    },
+    {
+      "name": "Menus/11_shop.lua",
+      "path": "lua/policy/Menus/11_shop.lua",
+      "sha256": "249d40576ee222d4181b0c30bb573792cc7a71d3e368e0d1d17ea48761e5dc29"
     },
     {
       "name": "Menus/12_omen.lua",
@@ -764,7 +769,7 @@
     {
       "name": "Watch/30_menus.lua",
       "path": "lua/adapters/Watch/30_menus.lua",
-      "sha256": "3511932ee5d3320a6b00927a5b314ae2c001165fbfdd9bd27a235caab5f537cf"
+      "sha256": "2dd529b62b0371e46d7982d414ef3559c21e093c089001093416c7f65694b7c8"
     },
     {
       "name": "Watch/35_preparation.lua",

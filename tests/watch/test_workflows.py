@@ -55,7 +55,7 @@ class Workflows(unittest.TestCase):
         out = self.play("rerollShop")
         self.assertEqual(out["shop_essence"], 5)
         self.assertEqual(out["actions"], 4)
-        self.assertIn("Bought " + sources()["items_stage1"]["51"]["name_en"] + " Lv1 | 6 Essence left", self.progress)
+        self.assertIn("Bought " + sources()["items_stage1"]["51"]["name_en"] + " Lv1 | 7 Essence left", self.progress)
 
     def test_current_unwanted_or_sold_shop_stock_can_stay_closed(self):
         for state in ("unchanged", "sold"):

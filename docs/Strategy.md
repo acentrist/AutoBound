@@ -165,7 +165,7 @@ At W1200 the Ash + Royal boss began with 3.301 × 10²² HP after Majesty. At 41
 | W1400 | 2,537.5 s | 76,216.3 s | 1,948.7 s |
 | W1500 | 12,741.3 s | 2,605,034.5 s | 9,343.4 s |
 
-The projections integrate overtime through its ceiling. They assume stationary pre-overtime damage, the same boss and hosts, uninterrupted survival and contact, and four ordinary followers. No W1300 or W1500 victory is asserted. Keep a separate branch for mechanics that scale with **enemy HP** or multiply damage more than once against a lone target. A fixed attack bonus can only delay this bottleneck.
+The projections integrate overtime through its ceiling. They assume stationary pre-overtime damage, the same boss and hosts, uninterrupted survival and contact, and four ordinary followers. The projection is separate from the [visible W1300–1450 trial](Speed.md#late-wave-timing). Keep a separate branch for mechanics that scale with **enemy HP** or multiply damage more than once against a lone target. A fixed attack bonus can only delay this bottleneck.
 
 ### Test the model on a team earned from W1
 

@@ -47,44 +47,44 @@ core,45,Spore Shroom,other machine,,blast
 core,46,Arsonist's Lighter,other machine,,blast
 core,47,Powder Keg,other machine,,blast
 core,48,Burstberry,other machine,,blast
-item,01,Sturdy Fist,reserve slot,,2 / 3 / 4
-item,02,Sturdy Shield,conditional,,2 / 3 / 4
-item,03,First Aid,conditional,,2 / 3 / 4
+item,01,Sturdy Fist,reserve slot,6,2 / 3 / 4
+item,02,Sturdy Shield,reserve slot,3,2 / 3 / 4
+item,03,First Aid,skip,,2 / 3 / 4
 item,04,Broken Shield,skip,,2 / 3 / 4
 item,05,Hunter’s Lens,skip,,2 / 3 / 4
-item,06,Frontline Armor,conditional,,2 / 3 / 4
-item,07,Dust Cloak,conditional,,2 / 3 / 4
+item,06,Frontline Armor,skip,,2 / 3 / 4
+item,07,Dust Cloak,skip,,2 / 3 / 4
 item,08,Cursed Mushroom,skip,,2 / 3 / 4
 item,09,Vanguard Drum,skip,,2 / 3 / 4
 item,10,Ankle Trap,skip,,2 / 3 / 4
-item,11,Healing Spring,conditional,,4 / 6
-item,14,Oath Helm,skip,,4 / 6
-item,15,Scatter Scope,reserve slot,,4 / 6
-item,16,Solitary Oath,conditional,,4 / 6
+item,11,Healing Spring,skip,,4 / 6
+item,14,Oath Helm,reserve slot,8,4 / 6
+item,15,Scatter Scope,reserve slot,4,4 / 6
+item,16,Solitary Oath,skip,,4 / 6
 item,17,Ricochet Stone,skip,,4 / 6
 item,18,Tense String,skip,,4 / 6
 item,20,Command Banner,skip,,4 / 6
 item,23,Overflowing Chalice,skip,,7
 item,24,Guardian Totem,skip,,7
-item,25,Guardian Blades,conditional,,7
+item,25,Guardian Blades,skip,,7
 item,27,Tunnel,skip,,7
 item,28,Reaper’s Hourglass,skip,,7
 item,29,Wooden Watchtower,skip,,7
-item,31,Warrior Manual,conditional,,3 / 4 / 5
-item,32,Archer Manual,reserve slot,,3 / 4 / 5
-item,33,Spearman Manual,conditional,,3 / 4 / 5
-item,34,Mage Manual,conditional,,3 / 4 / 5
-item,35,Cavalry Manual,conditional,,3 / 4 / 5
-item,36,Duelist Manual,conditional,,3 / 4 / 5
+item,31,Warrior Manual,skip,,3 / 4 / 5
+item,32,Archer Manual,reserve slot,5,3 / 4 / 5
+item,33,Spearman Manual,skip,,3 / 4 / 5
+item,34,Mage Manual,skip,,3 / 4 / 5
+item,35,Cavalry Manual,skip,,3 / 4 / 5
+item,36,Duelist Manual,skip,,3 / 4 / 5
 item,37,Shield Manual,skip,,4 / 6
 item,38,Rapid Fire Manual,skip,,4 / 6
 item,40,Magic Circle,skip,,4 / 6
-item,44,Necklace of Unity,reserve slot,,10
+item,44,Necklace of Unity,reserve slot,7,10
 item,45,Peddler’s Pack,skip,,10
-item,48,Burning Heart,reserve slot,,10
+item,48,Burning Heart,reserve slot,1,10
 item,49,Rockfall,skip,,2 / 3 / 4
 item,50,Escape Cloak,skip,,2 / 3 / 4
-item,51,Decoy Dummy,reserve slot,,4 / 6
+item,51,Decoy Dummy,reserve slot,2,4 / 6
 item,52,Branching Bloom,skip,,4 / 6
 item,53,Hunting Mask,skip,,7
 item,54,Guardian Golem,skip,,10

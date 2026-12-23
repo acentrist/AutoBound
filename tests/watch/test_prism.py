@@ -162,7 +162,7 @@ class Prism(unittest.TestCase):
     def test_scope_replaces_the_shared_reload_in_new_runs(self):
         self.vm.execute("""
         for i=1,6 do trained()end
-        local hand={cards={{id="38",cost=4,available=true},{id="15",cost=4,available=true}},
+        local hand={held=E.menus.offers.targets,cards={{id="38",cost=4,available=true},{id="15",cost=4,available=true}},
                     price=1,step=4,order=1,essence=10}
         local c=v.context
         local buy=F.shop(hand,v.units,c)
@@ -204,7 +204,7 @@ class Prism(unittest.TestCase):
         for i=1,6 do trained()end
         local c=v.context
         c.gear={["01"]=3,["02"]=3,["51"]=2,["11"]=2,["15"]=2,["32"]=3,["44"]=1}
-        local hand={cards={{id="07",cost=1,available=true}},price=1,step=1,order=10,essence=42}
+        local hand={held=E.menus.offers.targets,cards={{id="07",cost=1,available=true}},price=1,step=1,order=10,essence=42}
         assert(F.shop(hand,v.units,c).kind=="leave")
         c.gear["48"]=1
         assert(F.shop(hand,v.units,c).kind=="leave")
@@ -220,7 +220,7 @@ class Prism(unittest.TestCase):
         for i=1,6 do trained()end
         local c=v.context
         c.gear={["01"]=3,["02"]=3,["51"]=2,["11"]=2,["38"]=2,["32"]=3,["44"]=1}
-        local hand={cards={{id="48",cost=8,available=true},{id="07",cost=1,available=true}},
+        local hand={held=E.menus.offers.targets,cards={{id="48",cost=8,available=true},{id="07",cost=1,available=true}},
                     price=1,step=4,order=1,essence=10}
         assert(F.shop(hand,v.units,c).kind=="leave"and hand.cards[2].available)
         for i=1,4 do v.units[#v.units+1]={id=8+i,follower=true}end
@@ -229,4 +229,13 @@ class Prism(unittest.TestCase):
         c.pressure=false
         local buy=F.shop(hand,v.units,c)
         assert(buy.kind=="buy"and buy.id=="48"and buy.pos==1)
+        c.gear["14"],c.gear["11"]=2,nil
+        hand.heartUnlocked=false
+        hand.step=1
+        assert(F.shop(hand,v.units,c).kind=="leave")
+        hand.heartUnlocked=true
+        c.wave=100
+        assert(F.shop(hand,v.units,c).kind=="leave")
+        c.wave=101
+        assert(F.shop(hand,v.units,c).id=="48")
         """)

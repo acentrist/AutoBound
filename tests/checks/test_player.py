@@ -325,7 +325,7 @@ class LiveControls(unittest.TestCase):
               tapKey("f8")
               clickWindow(400)
            elseif paused and n==paused+1900 then
-              assert(#ui._itemPurchased==1 and jungsu==2 and spinCount==1 and ui._shopMode)
+              assert(#ui._itemPurchased==1 and jungsu==12 and spinCount==1 and ui._shopMode)
               tapKey("f9");resumed=true
            elseif resumed then manualInput=false end
         end

@@ -32,7 +32,7 @@ class MenuCatalog(unittest.TestCase):
         config, _ = menus.compile_menus(menus.sources())
         self.assertEqual(config["offers"]["targets"], "26 15 07 04 12 22 19 27".split())
         self.assertEqual(config["offers"]["other"], "39 23 20 30 31 18 13 11 16 08 36".split())
-        self.assertEqual(config["offers"]["items"], "51 02 03 06 07 01 11 16 25 31 32 33 34 35 36 15".split())
+        self.assertEqual(config["offers"]["items"], "48 51 02 15 32 01 44 14".split())
         self.assertEqual(config["spares"], "29 14 38 28 05 33 40 34 35 24 17 06 03 01 09 21 02 25 37 32".split())
         self.assertEqual(config["manual"], ["12", "04", "07", "26"])
 
@@ -412,7 +412,15 @@ class Decisions(unittest.TestCase):
               local b={}
               for _,u in ipairs(p.field.units)do if u.form then b[u.id]=u.form end end
               local ctx=V.context(p.field.wave,p.field.gear,p.field.pressure,b)
+              p.input.held=e.held
               a=F.shop(p.input,p.field.units,ctx)
+              local budget,complete=F.shopBudget(p.input.essence,e.held)
+              if a.kind=="buy"then
+                 assert(p.input.cards[a.pos].cost<=budget)
+                 assert(M.items[a.id].action=="reserve slot")
+              elseif a.kind=="reroll"then
+                 assert(complete or p.input.free)
+              end
            end
            for _,k in ipairs({"kind","id","pos","discard"})do
               if a[k]~=p.action[k]then
@@ -440,11 +448,11 @@ class Decisions(unittest.TestCase):
                 if event["kind"] == "request" and x["kind"] in (
                     "core_select", "core_skip", "core_defer", "core_reroll", "shop_buy", "shop_reroll", "door"
                 ):
+                    x["held"] = held
                     if x["kind"] == "door":
                         # Old journal did not save the full door context. Check early rewards only.
                         if x["wave"] > 150:
                             continue
-                        x["held"] = held
                     same = self.vm.read_json("checkAction", x)
                     results[x["kind"].split("_")[0], same] += 1
                     if not same and x["kind"] == "door":
@@ -455,7 +463,7 @@ class Decisions(unittest.TestCase):
                         windows.add(x["wave"])
         self.assertEqual((saved, len(windows)), (280, 21))
         self.assertEqual(results, {("core", True): 54, ("core", False): 112,
-                                   ("shop", True): 75, ("shop", False): 78,
+                                   ("shop", False): 153,
                                    ("door", True): 3, ("door", False): 8})
         self.assertEqual(alternatives, {"gold": 6, "essence": 2})
 
@@ -489,7 +497,7 @@ class Decisions(unittest.TestCase):
         v.price,v.spent,v.essence=2,11,25
         assert(F.core(v).id=="15")
         v.held={"18","26","30","16","20","23","27","19"}
-        assert(F.core(v).discard=="16")
+        assert(F.core(v).discard=="16"and v.held[1]=="18"and v.held[8]=="19")
         v.cards={"01","02","03"};v.price=30
         assert(F.core(v).kind=="skip")
         v.cards[1]="41"
@@ -498,9 +506,100 @@ class Decisions(unittest.TestCase):
         assert(F.core(v).kind=="skip")
         """)
 
+    def test_all_item_levels_and_core_subsets(self):
+        catalog = menus.sources()["items_stage1"]
+        self.vm.execute("""
+        function checkPurchases(all)
+           local roster={}
+           local function add(owner,list)
+              roster[#roster+1]={symbol="A",grade="prism",owner=owner,imprints=list,level=30}
+           end
+           add("A09",{{id="overlord",level=3}})
+           for i=1,4 do
+              add("A09",{{id="blind",level=1},{id="earthquake",level=1}})
+              roster[#roster+1]={follower=true}
+           end
+           local target={}
+           for _,id in ipairs(M.offers.items)do target[id]=true end
+           local c=V.context(151,{})
+           local hand={step=2,price=1,free=false,held=M.offers.targets}
+           local n=0
+           for id,prices in pairs(all)do
+              for lv,cost in ipairs(prices)do
+                 n=n+1
+                 c.gear={[id]=lv>1 and lv-1 or nil}
+                 local card={id=id,level=lv-1,cost=cost,available=true}
+                 hand.cards={card}
+                 hand.essence=cost-1
+                 assert(F.shop(hand,roster,c).kind=="leave")
+                 hand.essence=cost
+                 local choice=F.shop(hand,roster,c)
+                 if target[id]then
+                    assert(choice.kind=="buy"and choice.id==id and choice.pos==1,id)
+                 else assert(choice.kind=="leave",id)end
+                 card.available=false
+                 assert(F.shop(hand,roster,c).kind=="leave")
+              end
+           end
+           assert(n==91)
+           -- A contract or a reserve can fill the eighth slot without completing the build.
+           c.gear={}
+           local v={step=1,price=1,free=false,cards={{id="11",available=true,cost=1}}}
+           for mask=0,255 do
+              v.held={}
+              for i,id in ipairs(M.offers.targets)do
+                 if math.floor(mask/2^(i-1))%2==1 then table.insert(v.held,id)end
+              end
+              if #v.held==7 then table.insert(v.held,"10")end
+              v.essence=100
+              assert(F.shop(v,roster,c).kind==(mask==255 and "reroll"or"leave"))
+              for amount=0,26 do
+                 local budget,ready=F.shopBudget(amount,v.held)
+                 assert(ready==(mask==255))
+                 assert(budget==(ready and amount or math.max(0,amount-12)))
+              end
+           end
+        end
+        """)
+        self.vm.call("checkPurchases", {k: v["prices"] for k, v in catalog.items()})
+
+    def test_shop_redraw_and_purchase_thresholds(self):
+        self.vm.execute("""
+        local c=V.context(21,{})
+        local v={held={"10","26"},price=1,free=false,step=1,essence=100,
+                 cards={{id="11",available=true,cost=1}}}
+        assert(F.shop(v,{},c).kind=="leave")
+        v.free=true
+        assert(F.shop(v,{},c).kind=="reroll")
+        v.essence=12
+        assert(F.shop(v,{},c).kind=="leave")
+        v.free=false
+        v.cards[2]={id="02",cost=3,available=true}
+        v.essence=14
+        assert(F.shop(v,{},c).kind=="leave")
+        v.cards[3]={id="02",cost=2,available=true}
+        assert(F.shop(v,{},c).pos==3)
+        v.cards[2].cost=2
+        assert(F.shop(v,{},c).pos==2)
+        v.held=M.offers.targets
+        v.cards[2],v.cards[3]=nil,nil
+        v.price=2
+        v.essence=11
+        assert(F.shop(v,{},c).kind=="leave")
+        v.essence=12
+        assert(F.shop(v,{},c).kind=="reroll")
+        v.step=2
+        assert(F.shop(v,{},c).kind=="leave")
+        v.step=1
+        v.price=3
+        assert(F.shop(v,{},c).kind=="leave")
+        v.held={"26","26"}
+        assert(not pcall(F.shop,v,{},c))
+        """)
+
     def test_all_gear_pairs_with_capacity(self):
         self.vm.execute("""
-        local v={cards={},step=1,order=7,price=2,essence=25,free=false,hammer=true}
+        local v={cards={},step=1,held=M.offers.targets,price=2,essence=25,free=false}
         local c=V.context(151,{})
         local function pick(x,y)
            v.cards={{id=x,available=true,cost=2},{id=y,available=true,cost=2}}

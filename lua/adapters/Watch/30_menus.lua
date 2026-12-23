@@ -184,8 +184,10 @@ local function refreshing()
    return anim and anim.phase and anim.phase~="idle"
 end
 local function offer(t)
-   return {cards=shopCards(),order=coreSelectionsMade+1,step=t.shopStep or 1,essence=jungsu,
-           price=ui._itemRerollCost,free=not not ui._freeRerollPending,hammer=W.equipped(Core.HammerOfFate)}
+   local up=package.loaded["src.ui.upgrade"]
+   local unlocked=not (up and up.isContentUnlocked)or up.isContentUnlocked("item",Expedition.menus.itemIds.BurningHeart)
+   return {cards=shopCards(),held=W.inventory(),step=t.shopStep or 1,essence=jungsu,
+           price=ui._itemRerollCost,free=not not ui._freeRerollPending,heartUnlocked=unlocked}
 end
 local function decide(v)
    local f,c=W.field()
@@ -236,7 +238,7 @@ function W.shop(t)
       if Expedition.menus.items[item.id].max>item.level then maxed=false end
    end
    if not ui._shopMode then
-      if used==itemSlots and maxed or jungsu<2 and not ui._freeRerollPending or canStay(t)then
+      if used==itemSlots and maxed or F.shopBudget(jungsu,W.inventory())==0 or canStay(t)then
          t.shopped=true
          return false
       end
@@ -266,7 +268,7 @@ function W.shop(t)
       return {essence=jungsu,id=a.id,level=it and W.level(a.id)}
    end,function()
       return ui._shopMode and not refreshing()and jungsu==v.essence and W.json(shopCards())==W.json(v.cards)
-             and v.price==ui._itemRerollCost and v.free==(not not ui._freeRerollPending)
+             and v.price==ui._itemRerollCost and v.free==(not not ui._freeRerollPending)and held(v.held)
    end)
 end
 end

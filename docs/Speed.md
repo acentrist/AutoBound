@@ -10,9 +10,35 @@ The console reports the last sampled combat time divided by real battle time. Pr
 
 ## Late-wave timing
 
-The visible trial uses an isolated Stage 1 profile with real spins, transfers, menu choices, recruitment and battle settlement. It starts at W1300 with a supplied team. Each gatekeeper can outgrow the followers even when the player sustains its target speed. At around 415.65 battle seconds, overtime reaches its 1 billion damage multiplier limit. After the limit, a fresh recruit's attack grows by a factor of 1.018 per wave against 1.036 for enemy HP. Their ratio doubles roughly every 40 waves, assuming the same opponents, bonuses and recruit ages.
+The [per-wave table](../output/stage1-27477013/expeditions/late_game_timing.csv) covers two isolated starts on build 27477013. Both used the visible game with a 100× target and the native 3× setting. Preparation, spins, training, menu decisions, recruitment, combat and settlement ran in the game. Both starts supplied eight paid units, four previously recruited enemies, the initial levels, equipment, map and economy. They do not establish a W1 clear.
 
-For three-card core offers, measure from the first observed hand or accepted redraw to the first selection, redraw or skip request. The original median was 1.067 s across 13 offers. With the individual reveal clocks accelerated, the median was 0.051 s across 31 offers. Selection still waits for Slotbound to finish revealing the cards.
+The first lineup used Rapid Fire Manual and Earthquake 1. It won W1300–1351 in 433.98 seconds with 7 HP. We stopped W1352 after all four followers had fallen and the last two enemies were barely losing health. The last full sample is a lower bound on elapsed time. Exclude that row from win and defeat counts.
+
+The second lineup used Scatter Scope and Earthquake 5 on the six support Seraphs and Phantom. It cleared all 151 waves from W1300 through W1450 with 7 base HP in **27 min 39 s**. The median wave cost 8.90 s, the 95th percentile 22.28 s, and median preparation 0.94 s. Combat advanced at 78.24× overall. This run still carried Healing Spring. See the [item review](Equipment.md) for its replacement. The runs had independent draws and did not face the same W1352 enemies.
+
+| Waves | Median prep s | Median total s | Mean total s | Slowest s | Median game s |
+|---|---:|---:|---:|---:|---:|
+| 1300–1324 | 0.94 | 6.75 | 6.87 | 8.69 | 494 |
+| 1325–1349 | 0.91 | 6.97 | 8.80 | 25.31 | 497 |
+| 1350–1374 | 0.93 | 7.52 | 8.65 | 21.33 | 533 |
+| 1375–1399 | 0.94 | 9.24 | 12.02 | 55.28 | 723 |
+| 1400–1424 | 0.98 | 10.54 | 13.01 | 32.33 | 817 |
+| 1425–1449 | 0.95 | 15.48 | 15.82 | 29.98 | 1,209 |
+
+The four Orc Arch Shamans show the effect of running out of overtime growth. The damage multiplier reaches 1 billion after about 415.65 battle seconds. At the same recruit age, attack grows by 1.018 per wave against 1.036 for enemy HP. The ratio doubles about every 40 waves. Recruits delivered over 99.99% of the logged damage to each of these four bosses. A flat damage bonus buys time and leaves the growth rates unchanged.
+
+| Gate | Total wall s | Game s | Boss HP left at cap | Game s after cap |
+|---|---:|---:|---:|---:|
+| W1300 | 6.75 | 507.6 | 83.26% | 92.0 |
+| W1350 | 9.00 | 745.1 | 94.93% | 329.5 |
+| W1400 | 15.02 | 1,277.5 | 97.96% | 861.9 |
+| W1450 | 29.24 | 2,699.3 | 99.27% | 2,283.6 |
+
+Grimwolf Orc waves can also cost real time while adding less to the battle clock. At W1390 the run saw 87 enemies including summons and spent 55.28 s on the wave. At W1420 it saw 115 enemies and spent 32.33 s. The least protected enemy constrains update size, and each update processes more actors. In the [detached comparisons](../output/stage1-27477013/expeditions/late_comparisons.csv), accelerating past up to three uncovered enemies cut one W1390 host time from 28.60 to 23.18 s but increased game time with at least one uncontrolled enemy from 418 to 1,011 s. That risk is excluded from the player.
+
+For three-card core offers, measure from the first observed hand or accepted redraw to the first selection, redraw or skip request. The median fell from 1.067 s over 13 offers to 0.051 s over 31 offers. A further 44 offers during the revised late start had a median of 0.048 s. Every card still completed its reveal before selection.
+
+The CSV uses native settlement duration, preparation and battle wall clocks and first observed boss HP at or after 415.7 game seconds. Follower minima use living actors from periodic observations plus available loss events. A recruit can lose its roster index but remain alive until settlement. The earlier run has coarser sampling. A base HP of 7 can coexist with individual ally deaths.
 
 ## Historical fixed-step experiments
 

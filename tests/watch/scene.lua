@@ -112,7 +112,7 @@ local function press(x,y,button)
    elseif x==300 then
       ui._shopMode=not ui._shopMode
    elseif x==400 then
-      assert(ui._shopMode and jungsu==5)
+      assert(ui._shopMode and jungsu==15)
       ui._itemPurchased={{id="51",level=1}}
       jungsu=jungsu-3
       b._shopDiscountUsed=true;ui._itemShopPurchased[1]=true
@@ -195,7 +195,8 @@ function testFrames()
             package.loaded["src.game.achievements"].onWaveEnd({victory=true})
          end
          battlefield.mode="spin";battle=nil
-         jungsu=5;spinsInWave=0;paidSpinsInWave=0;spinsLeft=1
+         -- The next shop can spend three after reserving twelve for the core hand.
+         jungsu=15;spinsInWave=0;paidSpinsInWave=0;spinsLeft=1
          ui._equippedCoreRects={}
       end
       loop()

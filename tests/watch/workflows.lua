@@ -157,7 +157,12 @@ function everyOpeningHand()
    end
    assert(total==9139 and temporary==1140)
 end
+local function completeKit()
+   for i,id in ipairs(E.menus.offers.targets)do equip(i,id)end
+end
 function rerollShop()
+   completeKit()
+   jungsu=12
    local t={}
    ui._shopMode=false;ui._itemShopPurchased={};ui._itemRerollCost=2
    ui._itemOffers={{id="24",maxLevel=1,prices={5}}}
@@ -167,11 +172,11 @@ function rerollShop()
    act("shop_open",295,function()ui._shopMode=true end)
    assert(W.shop(t))
    act("shop_reroll",300,function()
-      jungsu=9;ui._itemOffers={{id="51",maxLevel=2,prices={4,6}}}
+      jungsu=jungsu-2;ui._itemOffers={{id="51",maxLevel=2,prices={4,6}}}
    end)
    assert(W.shop(t))
    act("shop_buy",310,function()
-      jungsu=6;ui._itemShopPurchased[1]=true
+      jungsu=jungsu-3;ui._itemShopPurchased[1]=true
       ui._itemPurchased={{id="51",level=1}};b._shopDiscountUsed=true
    end)
    assert(W.shop(t))
@@ -179,6 +184,8 @@ function rerollShop()
    assert(t.shopped and not W.shop(t))
 end
 function previewShop(change)
+   completeKit()
+   jungsu=12
    -- Re-read the current page before every visit, even when its cycle did
    -- not change. Only the actual shop can sell an item or roll new stock.
    local t={}

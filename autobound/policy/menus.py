@@ -16,7 +16,7 @@ from autobound.workspace import LUA, OUTPUT
 
 TABLE = LUA / "policy/Menus/00_catalog.lua"
 EXPORT = DEFAULT / "menus.csv"
-MENU_FILES = ("Menus/00_catalog.lua", "Menus/10_offers.lua", "Menus/12_omen.lua",
+MENU_FILES = ("Menus/00_catalog.lua", "Menus/10_offers.lua", "Menus/11_shop.lua", "Menus/12_omen.lua",
               "Menus/14_imprints.lua", "Menus/16_supply.lua", "Menus/20_nudge.lua", "Menus/30_hammer.lua")
 
 
@@ -57,10 +57,10 @@ MANUAL = [Core.OldCrown, Core.BanStamp, Core.X2, Core.HammerOfFate]
 SPARES = ("JokerGrin TornNote GreedyPearl ChaliceGreed CoinSack ResonoscopeChain GoldenCrest SpareBattery "
           "ReboundAxis MagicLamp Copycap LuckyNail TwinCherries TwistedBell GreedyTail CrookedFang "
           "DoubleLedger TricksterCube CycleBell EchoShell").split()
-ITEMS = ("DecoyDummy SturdyShield FirstAid FrontlineArmor DustCloak SturdyFist HealingSpring SolitaryOath "
-         "CrownOfBlades WarriorTraining ArcherTraining SpearmanTraining MageTraining CavalryTraining "
-         "DuelistTraining ScatterScope").split()
-KEEP = {"SturdyFist", "ArcherTraining", "ScatterScope", "NecklaceOfUnity", "BurningHeart", "DecoyDummy"}
+# Order applies to an eligible card, including an upgrade. The order also
+# resolves which slots to keep when an earlier purchase occupies a slot.
+ITEMS = ("BurningHeart DecoyDummy SturdyShield ScatterScope ArcherTraining "
+         "SturdyFist NecklaceOfUnity OathHelm").split()
 # Sanctum guarantees Rare or better. Gambit has the next best Legendary+ chance.
 STAND = {"SanctumStone": "17", "GambitStone": "15", "BlessingStone": "14", "MileStone": "08",
          "RiftStone": "09", "BreezeStone": "02", "OriginStone": "01"}
@@ -124,14 +124,17 @@ def compile_menus(data):
         cores[k] = kind
         record("core", k, core["name_en"], kind, rank, core.get("machine", "both"))
 
-    conditional = set(ITEMS)
-    require(conditional | KEEP <= item_ids.keys(), "Unknown gear")
+    require(len(ITEMS) == len(set(ITEMS)) == stage1.ITEM_SLOTS, "Expected one target per item slot")
+    require(set(ITEMS) <= item_ids.keys(), "Unknown gear")
     for k, item in sorted(data["items_stage1"].items()):
         name = item["key"]
-        action = "reserve slot" if name in KEEP else "conditional" if name in conditional else "skip"
+        rank = ITEMS.index(name) + 1 if name in ITEMS else None
+        action = "reserve slot" if rank else "skip"
         inventory[k] = dict(max=item["maxLevel"], action=action)
         require(len(item["prices"]) == item["maxLevel"], "Price levels changed for " + k)
-        record("item", k, item["name_en"], action, detail=" / ".join(map(str, item["prices"])))
+        if rank:
+            inventory[k]["prices"] = item["prices"]
+        record("item", k, item["name_en"], action, rank or "", " / ".join(map(str, item["prices"])))
 
     for k, stone in sorted(data["stones"].items()):
         rates = {grade: round(chance * 10000) for grade, chance in stone["probs"].items()}
@@ -155,6 +158,7 @@ def compile_menus(data):
     config = dict(targets=TARGETS, other=RESERVES, items=[item_ids[k] for k in ITEMS], seek=True, redraw=12)
     return dict(cores=cores, offers=config, items=inventory, stones=stones, hosts=hosts, weights=weights,
                 coreIds=core_ids, manual=MANUAL, spares=spares,
+                itemIds={k: item_ids[k] for k in ("BurningHeart", "ScatterScope", "RapidFireManual")},
                 stand={key: rank for rank, key in enumerate(STAND_ORDER, 1)},
                 coreSlots=stage1.CORE_SLOTS, itemSlots=stage1.ITEM_SLOTS,
                 contractCost=stage1.CONTRACT_COST, x2Surcharge=stage1.X2_SURCHARGE,

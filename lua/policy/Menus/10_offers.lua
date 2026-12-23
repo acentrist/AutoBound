@@ -48,101 +48,40 @@ function F.manual(v,plan,ready,pending)
    return result
 end
 
+-- A full inventory can still include the starting contract or a temporary passive.
+function F.coresReady(held)
+   local seen,n={},0
+   for _,k in ipairs(held or {})do
+      known(k)
+      assert(not seen[k],"Duplicate equipped core")
+      seen[k]=true
+      if M.cores[k]=="target"then n=n+1 end
+   end
+   assert(not held or #held<=M.coreSlots,"Unexpected core capacity")
+   return n==#M.offers.targets,seen
+end
+
 function F.core(v)
    assert(#v.held<=M.coreSlots and #v.cards==3 and integer(v.price)and integer(v.essence)
           and integer(v.spent)and integer(v.free)and integer(v.order)and v.order>0
           and integer(v.attempt)and v.attempt>0,"Incomplete core offer")
-   local copy,seen=T.copy(v),{}
-   local complete=0
-   copy.held={}
-   for i,k in ipairs(v.held)do
-      known(k);assert(not seen[k],"Duplicate equipped core")
-      copy.held[i],seen[k]=k,true
-      if M.cores[k]=="target"then complete=complete+1 end
-   end
+   local copy=T.copy(v)
+   local complete,seen=F.coresReady(v.held)
+   copy.held=T.copy(v.held)
    -- Break ties between expendable cores by ID. Never reorder the visible hand.
    table.sort(copy.held)
    for _,k in ipairs(v.cards)do
       known(k);assert(not seen[k],"Duplicate or already equipped offer")
       seen[k]=true
    end
-   if complete==#M.offers.targets then return {kind="skip"}end
+   if complete then return {kind="skip"}end
    local a=C.core(M.offers,copy)
    if a.kind=="reroll"then assert(v.price>0 or v.free>0,"Missing free reroll")end
    return a
 end
 
--- Keep room for the team's permanent equipment. Burning Heart is the
--- last high-risk purchase, once followers and control are established.
-local kit={}
-for id,item in pairs(M.items)do if item.action=="reserve slot"then kit[id]=true end end
-local scope,rapid,heart="15","38","48"
-function F.shop(v,units,c)
-   local n,upgrade=0,false
-   for id,rank in pairs(c.gear)do
-      n=n+1
-      local item=assert(M.items[id],"Unknown item")
-      assert(integer(rank)and rank>=1 and rank<=item.max,"Unexpected gear level")
-      if item.action~="skip"and rank<item.max then upgrade=true end
-   end
-   assert(n<=M.itemSlots and integer(v.essence)and integer(v.step)and v.step>=1 and integer(v.price)
-          and integer(v.order)and #v.cards>0,"Incomplete shop offer")
-   local copy=T.copy(v)
-   copy.cards={}
-   for i,x in ipairs(v.cards)do
-      local catalog=assert(M.items[x.id],"Unknown shop item")
-      local level=c.gear[x.id]or 0
-      assert(type(x.available)=="boolean"and (not x.available or integer(x.cost))
-             and (x.level==nil or x.level==level),"Stale shop card")
-      local item=T.copy(x)
-      item.available=x.available and level<catalog.max and (level>0 or n<M.itemSlots)and catalog.action~="skip"
-      copy.cards[i]=item
-   end
-   if v.step>10 then return {kind="leave"}end
-   local missing=0
-   for id in pairs(kit)do
-      if not c.gear[id]and not (id==scope and c.gear[rapid])then missing=missing+1 end
-   end
-   local line=F.line(units)
-   local stable=c.wave>100 and not c.pressure and line.followers==4 and line.dual>=4 and line.overlord>=3
-   -- Avoid paid redraws for a full kit, or for a reserved Burning Heart
-   -- slot before the formation is ready. This also covers legacy gear.
-   if not upgrade and (n==M.itemSlots or n==M.itemSlots-1 and missing==1 and not c.gear[heart]and not stable)then
-      return {kind="leave"}
-   end
-   local pick
-   for i,card in ipairs(copy.cards)do
-      if card.available then
-         local id=card.id
-         if not c.gear[id]and not kit[id]and M.itemSlots-n<=missing then card.available=false end
-         -- Do not buy a second targeting item on a pre-existing save.
-         -- Scatter Scope spreads Blind without a shared reload interval.
-         if id==scope and c.gear[rapid]then card.available=false end
-         if card.available and v.essence>=card.cost then
-            if id==heart and stable then return {kind="buy",pos=i,id=id}end
-            if id==scope and c.wave>30 and not c.pressure and not pick then pick=i end
-         end
-      end
-   end
-   if pick then return {kind="buy",pos=pick,id=scope}end
-   local field={}
-   for i,u in ipairs(units)do field[i]=T.copy(u)end
-   return V.shop(M.offers,copy,field,c)
-end
-
 local reward={core=1,gold=2,essence=3,fate=4}
 local supplied={gold=1,essence=2,core=3,fate=4}
-local function rewards(held)
-   local seen,n={},0
-   for _,k in ipairs(held or {})do
-      known(k)
-      assert(not seen[k],"Duplicate core at door")
-      seen[k]=true
-      if M.cores[k]=="target"then n=n+1 end
-   end
-   assert(not held or #held<=M.coreSlots,"Unexpected core capacity")
-   return n==#M.offers.targets and supplied or reward
-end
 -- Several Seraphs can share the field. Count the recruiter once, and
 -- include every other trained archer when evaluating control coverage.
 function F.line(units)
@@ -181,7 +120,7 @@ local function better(a,b,low,ready)
 end
 function F.door(cards,wave,units,held)
    local options,low={},math.huge
-   local order=rewards(held)
+   local order=F.coresReady(held)and supplied or reward
    for i,x in ipairs(cards)do
       local rank=assert(order[x.reward],"Unknown door reward")
       local a,b=assert(M.hosts[x.body],"Unknown host"),assert(M.hosts[x.gear],"Unknown host")
