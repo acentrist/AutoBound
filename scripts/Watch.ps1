@@ -142,7 +142,7 @@ try {
     }
     $since = Get-Date
     if ($Resume) { Write-Host 'Opening your Stage 1 Endless save.' }
-    else { Write-Host 'Resuming Stage 1 Endless if a save exists. Otherwise starting at W1.' }
+    else { Write-Host 'Starting a new Stage 1 Endless run. If prompted, click Yes to replace your save or No to cancel.' }
     Write-Host 'Slotbound handles saves, achievements and leaderboards.'
     if (!$Resume) {
         if ($SkipStand) { Write-Host 'Skipping the opening Stone stand.' }

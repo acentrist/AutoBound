@@ -2,7 +2,7 @@
 
 ## Start and stop
 
-See the [player guide](Player.md) for setup and launch options. [AutoBound.cmd](../AutoBound.cmd) resumes the Stage 1 Endless save or starts at W1 if the slot is empty. [Resume.cmd](../Resume.cmd) requires a save. Both use your normal profile. The separate [practice](Practice.md) and [expedition](Expedition.md) drivers run isolated experiments.
+See the [player guide](Player.md) for setup and launch options. [AutoBound.cmd](../AutoBound.cmd) starts at W1. Pass `-Resume` or use [Resume.cmd](../Resume.cmd) to load a Stage 1 Endless save. Both use your normal profile. The separate [practice](Practice.md) and [expedition](Expedition.md) drivers run isolated experiments.
 
 The launcher checks [update compatibility](Player.md#updates) and allows one session per Slotbound installation. It refuses to start over an active game or another loader. **Ctrl+C** or **Q** in the terminal ends automation without closing Slotbound. Closing the terminal has the same effect.
 
@@ -10,9 +10,9 @@ AutoBound removes its temporary `winmm.dll` after Slotbound exits. If cleanup wa
 
 ## Native saves
 
-Resume follows Play, Endless, Stage 1 and the save button. It skips rate-ups and the initial Stone stand. The [resume adapter](../lua/adapters/Watch/07_resume.lua) checks the stage, Nudge machine and wave limit before selecting a slot. It compares the restored wave, map seed, HP, balances and roster with that selection before issuing a field command. If a spin has already occurred this wave, it keeps the live counter and skips the opening purchases. Unit IDs are local to the current launch. An incompatible save stops automation. Once detected, a save must still match at selection. A disappearing save cannot trigger a fresh start.
+Resume follows Play, Endless, Stage 1 and the save button. It skips rate-ups and the initial Stone stand. The [resume adapter](../lua/adapters/Watch/07_resume.lua) checks the stage, Nudge machine and wave limit before selecting a slot. It compares the restored wave, map seed, HP, balances and roster with that selection before issuing a field command. If a spin has already occurred this wave, it keeps the live counter and skips the opening purchases. Unit IDs are local to the current launch. If the save is missing, incompatible or changes before selection, `-Resume` stops automation.
 
-The game controls saving and end-of-run processing. If a save appears after the final check and the game asks about replacing it, AutoBound waits for you. **Yes** starts over. **No** preserves the save and gives you manual control. Press **F9** to check the menu again.
+The game controls saving and end-of-run processing. When starting a new run with an existing save, AutoBound waits for your choice. **Yes** replaces the save and starts at W1. **No** preserves the save and gives you manual control. Pressing **F9** retries the new run and asks again.
 
 Slotbound shares its confirmation panel between quitting and replacing a save. The Stage 1 Endless save prompt suspends the menu timeout. The launcher also waits indefinitely during this prompt and manual control, even while the game is minimized.
 

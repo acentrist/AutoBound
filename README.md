@@ -13,10 +13,16 @@ cd AutoBound
 .\AutoBound.cmd
 ```
 
-- **AutoBound.cmd** resumes your Stage 1 Endless save automatically. An empty slot starts W1.
-- **Resume.cmd** or **`-Resume`** requires a save. Both modes stop on an incompatible save.
-- **`-Fast`** (default) targets 100×. **`-Normal`** shows the in-game cursor and keeps your selected battle speed.
-- To [record the last few waves](docs/Player.md#record-the-last-few-waves), use `.\AutoBound.cmd -Normal`.
+| Command | Speed | Existing save | Empty slot |
+|---|---|---|---|
+| `.\AutoBound.cmd` | Fast | Wait for Yes / No | Start W1 |
+| `.\AutoBound.cmd -Normal` | Normal | Wait for Yes / No | Start W1 |
+| `.\AutoBound.cmd -Resume` | Fast | Resume | Stop |
+| `.\AutoBound.cmd -Normal -Resume` | Normal | Resume | Stop |
+
+- **Yes** replaces the save and starts W1. **No** keeps the save and returns control to you.
+- `-Fast` (default) targets 100×. `-Normal` shows the cursor and uses the selected in-game speed.
+- `-Resume` requires a compatible Stage 1 Endless save. [Record the last few waves](docs/Player.md#record-the-last-few-waves).
 
 ## Controls
 

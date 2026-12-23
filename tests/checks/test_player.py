@@ -103,10 +103,10 @@ class LiveControls(unittest.TestCase):
         end
         """)
 
-    def test_both_modes_auto_resume_without_sending_yes_or_starting_over(self):
+    def test_resume_in_both_modes_loads_the_late_save_without_starting_over(self):
         for speed in (1, 100):
             with self.subTest(speed=speed):
-                program, _, _ = assemble.compose(1598, speed=speed)
+                program, _, _ = assemble.compose(1598, speed=speed, resume=True)
                 self.play("""
                 makeNativeSave()
                 nativeSave.wave=1598
@@ -118,11 +118,8 @@ class LiveControls(unittest.TestCase):
                 end
                 """, program=program)
 
-    def test_auto_resume_cannot_replace_a_changed_or_incompatible_save(self):
+    def test_resume_stops_if_the_save_changes_on_the_menu(self):
         for change, detail in [
-            ("nativeSave.state.machine='blast'", "Nudge"),
-            ("nativeSave.wave=3", "past the requested"),
-            ("nativeSave.state.battlefield.baseHP=0", "Incomplete"),
             ("function duringPlay()if hasStatus('Opening Stage')then nativeSave=nil end end", "No Stage 1"),
             ("function duringPlay()if hasStatus('Opening Stage')then nativeSave.wave=1 end end", "save changed"),
         ]:
@@ -132,16 +129,40 @@ class LiveControls(unittest.TestCase):
                    assert(not battlefield and not actions[70]and not actions[75]and not actions[80])
                    assert(not nativeClicks and not mainmenu.exitConfirm.active)
                 end
-                """, reason="blocked", detail=detail)
+                """, resume=True, reason="blocked", detail=detail)
 
-    def test_resume_loads_the_native_save_once(self):
-        self.play("""
-        makeNativeSave()
-        function afterStop(calls,actions)
-           assert(actions[75]==1 and not actions[70]and not actions[80])
-           assert(calls.wave==1 and spinCount==1 and battlefield.wave.id==2)
-        end
-        """, resume=True)
+    def test_both_modes_start_at_w1_and_only_prompt_for_an_existing_save(self):
+        for speed in (1, 100):
+            program, _, _ = assemble.compose(1, speed=speed)
+            for has_save in (False, True):
+                with self.subTest(speed=speed, has_save=has_save):
+                    self.play("hasSave=" + lua_value(has_save) + """
+                    if hasSave then makeNativeSave()end
+                    function duringPlay(n)
+                       local c=mainmenu.exitConfirm
+                       if c.active and n>c.ready+20 then
+                          assert(hasSave and hasStatus("Click Yes")and not nativeClicks and not battlefield)
+                          clickWindow(720)
+                       end
+                    end
+                    function afterStop(calls,actions)
+                       assert(actions[70]==1 and actions[80]==1 and not actions[75]and not actions[720])
+                       if hasSave then assert(nativeClicks[720]==1)
+                       else assert(not nativeClicks and not hasStatus("Click Yes"))end
+                       assert(calls.wave==1 and battlefield.wave.id==1)
+                    end
+                    """, program=program)
+
+    def test_both_modes_stop_if_resume_has_no_save(self):
+        for speed in (1, 100):
+            with self.subTest(speed=speed):
+                program, _, _ = assemble.compose(2, speed=speed, resume=True)
+                self.play("""
+                function afterStop(calls,actions)
+                   assert(not battlefield and not actions[70]and not actions[75]and not actions[80])
+                   assert(not nativeClicks and not mainmenu.exitConfirm.active)
+                end
+                """, program=program, reason="blocked", detail="No Stage 1 Endless save found")
 
     def test_mid_wave_resume_keeps_spins_and_skips_opening_purchases(self):
         self.play("""
@@ -186,7 +207,7 @@ class LiveControls(unittest.TestCase):
         for on_release in (False, True):
             with self.subTest(on_release=on_release):
                 self.play("clickOnRelease=" + lua_value(on_release) + """
-                saveAtNewGameClick()
+                makeNativeSave()
                 maxFrames=3900
                 local clock,away=love.timer.getTime,0
                 love.timer.getTime=function()return clock()+away end
@@ -219,7 +240,7 @@ class LiveControls(unittest.TestCase):
                        "c.newRun.difficulty=1", "c.newRun.endless=false"):
             with self.subTest(change=change):
                 self.play("""
-                saveAtNewGameClick()
+                makeNativeSave()
                 function duringPlay()
                    local c=mainmenu.exitConfirm
                    if not c.active then return end
@@ -241,25 +262,29 @@ class LiveControls(unittest.TestCase):
         end
         """, reason="blocked", detail="No receipt for menu_difficulty / diff2")
 
-    def test_no_preserves_a_late_save_and_f9_rescans_the_menu(self):
+    def test_no_cancels_without_reopening_or_touching_the_save(self):
         self.play("""
-        saveAtNewGameClick()
-        local saved,cancelled
+        makeNativeSave()
+        local saved=nativeSave
+        local cancelled
         function duringPlay(n)
            if not cancelled and mainmenu.exitConfirm.active and n>mainmenu.exitConfirm.ready then
-              saved=nativeSave;cancelled=n;manualInput=true;clickWindow(760)
+              cancelled=n;manualInput=true;clickWindow(760)
            elseif cancelled and n==cancelled+120 then
               assert(hasStatus("New run cancelled")and hasStatus("Manual control"))
               assert(nativeSave==saved and not mainmenu.exitConfirm.active and not battlefield)
               assert(nativeClicks[760]==1 and not nativeClicks[720])
-              tapKey("f9");manualInput=false
+              tapKey("f9")
+           elseif cancelled and mainmenu.exitConfirm.active and n>mainmenu.exitConfirm.ready then
+              assert(hasStatus("AutoBound resumed"))
+              manualInput=false;clickWindow(720)
            end
         end
         function afterStop(calls,actions)
-           assert(nativeClicks[760]==1 and not nativeClicks[720]and not actions[720])
-           assert(actions[70]==1 and actions[75]==1 and not actions[80]and calls.wave==1)
+           assert(nativeClicks[760]==1 and nativeClicks[720]==1 and not actions[720])
+           assert(actions[70]==2 and not actions[75]and actions[80]==1 and calls.wave==1)
         end
-        """)
+        """, waves=1)
 
     def test_saved_final_forms_need_no_promotion_history(self):
         program, _, _ = assemble.compose(resume=True)
@@ -310,15 +335,15 @@ class LiveControls(unittest.TestCase):
         program, _, _ = assemble.compose()
         program = program.removesuffix("return true\n") + 'Watch.pipe="fixture"'
         self.play("""
-        saveAtNewGameClick()
-        local saved
+        makeNativeSave()
+        local saved=nativeSave
         local lost,frame
         local pipe={flush=function()return true end,close=function()end}
         function pipe:write(line)
            if lost then return nil,"closed"end
            if line:find("Click Yes",1,true)then
               assert(line:find("[choice] ",1,true)==1)
-              saved=nativeSave;lost=frame
+              lost=frame
            end
            return true
         end
@@ -380,7 +405,7 @@ class LiveControls(unittest.TestCase):
 
     def test_manual_yes_then_f9_rejoins_at_machine_selection(self):
         self.play("""
-        saveAtNewGameClick()
+        makeNativeSave()
         local paused
         function duringPlay(n)
            if not paused and mainmenu.exitConfirm.active and n>mainmenu.exitConfirm.ready then
@@ -552,7 +577,7 @@ exit 0
     @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
     def test_console_pipe_and_cleanup_in_an_isolated_library(self):
         output = self.play_in_fixture(setup="""
-        saveAtNewGameClick()
+        makeNativeSave()
         function duringPlay(n)
            local c=mainmenu.exitConfirm
            if c.active and n>c.ready+30 then clickWindow(720)end
