@@ -19,11 +19,13 @@ function Expand-AutoBoundLovely($ZipPath,$Destination) {
 function Get-Process($Name) {
     if ($Name -eq 'steam') { return $true }
     $signal = Join-Path $PSScriptRoot 'running'
-    if ($Name -eq 'Slotbound' -and (Test-Path -LiteralPath $signal)) {
+    # The fake game can exit between checking the marker and reading its timestamp.
+    $running = Get-Item -LiteralPath $signal -ErrorAction SilentlyContinue
+    if ($Name -eq 'Slotbound' -and $running) {
         $process = [pscustomobject]@{
             Path=Join-Path $PSScriptRoot 'steamapps\common\Slotbound\Slotbound.exe'
             HasExited=$false
-            StartTime=(Get-Item -LiteralPath $signal).CreationTime
+            StartTime=$running.CreationTime
             Signal=$signal
         }
         $process | Add-Member -MemberType ScriptMethod -Name WaitForExit -Value {
