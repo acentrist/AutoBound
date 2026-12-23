@@ -36,6 +36,28 @@ class MenuCatalog(unittest.TestCase):
         self.assertEqual(config["spares"], "29 14 38 28 05 33 40 34 35 24 17 06 03 01 09 21 02 25 37 32".split())
         self.assertEqual(config["manual"], ["12", "04", "07", "26"])
 
+    def test_equipment_export_keeps_engineer_bonuses_out_of_shop_prices(self):
+        catalog = menus.sources()
+        order = menus.compile_menus(catalog)[0]["offers"]["items"]
+        rows = menus.equipment_levels(catalog["items_stage1"], order)
+        self.assertEqual(Counter(row["action"] for row in rows),
+                         {"buy": 8, "upgrade": 9, "skip": 74, "bonus": 42})
+        self.assertEqual(sum(row["essence"] for row in rows if row["action"] in ("buy", "upgrade")), 80)
+        for row in rows:
+            item = catalog["items_stage1"][row["id"]]
+            self.assertNotIn(".png}", row["effect"])
+            if row["action"] == "bonus":
+                self.assertEqual(row["level"], item["maxLevel"] + 1)
+                self.assertEqual(row["essence"], "")
+                self.assertEqual(row["engineers"], 2 if item["type"] == "BATTLE" else 3)
+                self.assertEqual(json.loads(row["scaled_fields"]), item["gearLevel"])
+            else:
+                self.assertEqual(row["essence"], item["prices"][row["level"] - 1])
+                self.assertEqual(row["engineers"], "")
+                self.assertEqual(row["action"] == "skip", row["id"] not in order)
+        self.assertEqual([json.loads(row["scaled_fields"])["hpRatio"] for row in rows if row["id"] == "51"],
+                         [0.35, 0.5, 0.65])
+
     def test_changed_or_ambiguous_catalog_identities_stop_compilation(self):
         for group, code, key in (("cores", "26", "UnknownHammer"), ("stones", "17", "UnknownStone"),
                                  ("items_stage1", "51", "SturdyShield")):

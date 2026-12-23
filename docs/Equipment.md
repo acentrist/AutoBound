@@ -1,6 +1,6 @@
 # Stage 1 equipment
 
-[Shop policy](../lua/policy/Menus/11_shop.lua) · [IDs, priority and prices](../output/stage1-27477013/roster/menus.csv) · [Full catalog](../output/build-27477013-a7026c71322c/items_stage1.json) · [Combat measurements](../output/stage1-27477013/expeditions/late_comparisons.csv)
+[Shop policy](../lua/policy/Menus/11_shop.lua) · [IDs, priority and prices](../output/stage1-27477013/roster/menus.csv) · [Levels and effects](../output/stage1-27477013/roster/equipment_levels.csv) · [Full catalog](../output/build-27477013-a7026c71322c/items_stage1.json) · [Combat measurements](../output/stage1-27477013/expeditions/late_comparisons.csv)
 
 ## Buying rule
 
@@ -12,7 +12,9 @@
 
 ## Fixed eight
 
-The number in the first column breaks ties between offers. A lower row can be bought immediately when earlier rows are unavailable. Prices list the base Essence charge for each level. Every equipped target is upgraded to its normal purchase limit.
+Use the first affordable target on the displayed page. Reaching all eight purchase caps takes eight first purchases and nine upgrades for **80 Essence** before discounts or refreshes.
+
+The [per-level export](../output/stage1-27477013/roster/equipment_levels.csv) covers all 42 items. Its 91 shop rows describe the purchase action, unlock node, base cost and English effect. The 42 bonus rows have no price. They describe the extra effective level from two distinct Engineers for battle items or three for training items. The `scaled_fields` column includes numbers missing from the descriptions, such as the Dummy's 35%, 50% and 65% HP ratios. Regenerate with `python -B -m autobound menus --write` after reviewing the catalog.
 
 | Order | ID | Target | Prices | Reason at maximum level |
 |---:|---|---|---|---|
