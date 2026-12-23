@@ -11,13 +11,14 @@ Two private Stage 1 Endless expeditions through W1000 are [verified](../output/s
 | 3. Decisions and distance | Endurance 6101 won W1–1400 with HP7. The sealed capture passed 1,514,828 checks and replay of 30,785 intakes. The [late supply rule](Menus.md#after-recruitment) covers 1,023 spare cases on the reference formation. | The operator stopped during W1401. The later rule has separate offline coverage. |
 | 4. Practice | The callback-based Nudge session won W1–151 at 7 HP with 3,908 confirmed actions. | It cannot verify pointer input or manual speed changes. |
 | 5. Organization | The package separates pure decisions, game adapters, reports and tests. Launchers and tools now run from a single checkout. | [Full export validation](Catalog.md#working-with-a-full-mechanics-capture) runs separately after a new collection. |
-| 6. Visible play | The earlier [watch driver](Watch.md) won W1–151 in one visible session at 7 HP with 8,511 confirmed actions, 12 doors, 1,474 placements and no shield use. | The shorter waits and private checkpoints were checked separately. The W1000 results come from simulation. |
+| 6. Visible play | The earlier [watch driver](Watch.md) won W1–151 in one visible session at 7 HP with 8,511 confirmed actions, 12 doors, 1,474 placements and no shield use. | This historical test predates the accelerated player. |
 | 7. Individual absorption | [42 paired measurements](Absorption.md) on a protected roster compared individual and held actions. Individual conversions took about half a second. | The player uses single transfers. Group actions and new locks were retired. |
 | 8. Historical private continuation | Separate processes restored W3 and W6 saves, including a protected unit. A W40 save retained a pending door. The packaged player restored W57 with four followers and won W58–65 at 7 HP. | Report the two segments separately. The last test ended at its configured limit. A game over never launches a second attempt. |
+| 9. Accelerated play | The [visible Watch run](Speed.md#continuous-run) cleared W1000 in 1 h 00 min 24 s and W1270 in 1 h 28 min 47 s with 7 HP, no breaches and no shield use. | One isolated launch with the starting upgrades and no saving or submission. W1271 lost all followers and reached the diagnostic limit without an outcome. |
 
 ## Remaining verification
 
-The next live milestone is a single uninterrupted W1–1000 session on the current checkout. The player will run this separately. Use the [console](Watch.md#console-progress) and the game screen to observe the wave, HP and stop reason. A resume starts a separate segment. Never add wins from different launches to certify a continuous run.
+The isolated Watch run leaves ordinary save writes, external reporting and other random starts untested. Use the [console](Watch.md#console-progress) and the game screen to observe the wave, HP and stop reason. A resume starts a separate segment. Never add wins from different launches to certify a continuous run.
 
 See [visible session history](VisibleRuns.md) for earlier tests and [the player checks](../tests/checks/test_player.py) for offline coverage of native resume and control handoff. Current play leaves saving and end-of-run processing to Slotbound.
 

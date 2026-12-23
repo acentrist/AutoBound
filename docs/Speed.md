@@ -8,6 +8,32 @@ The [clock](../lua/adapters/Watch/80_clock.lua) samples Hammer and Nudge at 60 H
 
 The console reports the last sampled combat time divided by real battle time. Preparation covers the interval from the preceding settlement to the next admission. It includes shopping, spins, selection and absorption. Menu startup is separate. F8 stops acceleration, and F9 starts a new time budget without catching up.
 
+## Continuous run
+
+The [wave records](../output/stage1-27477013/expeditions/continuous_run.csv) follow one uninterrupted Stage 1 Endless start on build 27477013. The visible game used Watch at a 100× target with the 3× battle setting. It began at W1 with the starting profile's upgrades on an isolated copy. The test harness recorded events, disabled saving and reporting, and set a stopping wave. The player source before and after the inserted observer matched the assembled player. There were no supplied combatants or skipped outcomes. This timing test does not measure Steam submissions or normal save writes.
+
+**W1–1000 took 1 h 00 min 24 s**, including startup. Every wave had one battle request, one victory event and a settlement at 7 HP. There were zero breaches and zero shield uses. The paid lineup had a fallen fighter at six settlements. The count covers the state at settlement, so a fighter who revived earlier does not appear in it.
+
+* 63,776 accepted actions included 22,170 individual intakes. The median wave took 3.53 s and the 95th percentile took 5.50 s.
+* Combat advanced 190,522 battle seconds in 2,759 wall seconds, averaging 69.05×. Preparation took another 861 s. The session passed W408 at 15 min 46 s.
+* Phantom arrived at W5 and the recruiting Seraph at W11. Four followers entered at W58. All eight target cores were equipped by W75. The first paid shop redraw was at W76. The fixed eight items reached their purchase caps by W166.
+* All six support archers met their training targets by W426. Phantom reached Earthquake 5 at W501. W1000 entered with Phantom, seven Seraphs and four followers. The lead Seraph was LV59,551.
+
+The same start cleared **W1270 in 1 h 28 min 47 s** at 7 HP. Eclipse entered at W1003 and completed training at W1095. Frankenstein entered at W1096 and reached Blind 5 and Earthquake 5 at W1134. Five support archers remained. The run recorded 81,842 accepted actions through W1270. This includes 28,419 individual intakes. No shield was spent and no enemy breached the base.
+
+| Gatekeeper | Battle s | Wall s including prep | HP left at the overtime cap | Recruits' share of boss hits by damage |
+|---|---:|---:|---:|---:|
+| W1000 | 364.70 | 5.12 | Already dead | 99.999985% |
+| W1150 | 408.19 | 5.55 | Already dead | 99.999973% |
+| W1200 | 420.22 | 5.66 | 16.47% | 99.999992% |
+| W1250 | 451.47 | 5.93 | 66.32% | >99.999999% |
+
+In W1200–1270, 36 of 71 fights lasted past the overtime cap. Of 912.5 battle seconds beyond it, about 613.3 seconds fell in the final single-target intervals. The estimate ends at the last living sample of the final enemy. It starts at the latest of the cap, its first sighting and any other enemy's last sighting alive or attributed hit. Sampling and settlement make this approximate. The enemy count at the cap excludes later spawns.
+
+**W1271 remains unresolved.** The [last observations](../output/stage1-27477013/expeditions/unfinished_1271.csv) show four living recruits at 212.59 battle seconds and none at 412.77. At 612.81 s two enemies remained. Their centers stayed about 62–63.5 units apart in the remaining samples, outside the [measured Transfer range](Strategy.md) of 36. Over the next 4,005 battle seconds the Orc Berserker lost only 0.0010 percentage points of HP and the Orc Axe Raider about 0.000019. The observer ended the test after 4,500 battle seconds with no living follower in the preceding 1,000. The visible player has no such cutoff. A real run can stall with living archers but insufficient damage. Neither a defeat nor a clear was recorded. The 68 pending actions and partial battle time are excluded.
+
+The table joins each admission to its battle event, timing, action counts and settlement by wave. Boss HP is measured after opening effects. The damage columns start at W950 and use positive damage callbacks on tracked enemies with overkill subtracted. The boss column excludes other targets. The recorded shares measure attributed hit amounts and can differ from the change in floating-point HP. Empty cells indicate unavailable or inapplicable measurements. The follower DPS estimate divides entry ATK by attack period and sums across recruits before defense and uptime.
+
 ## Late-wave timing
 
 The [per-wave table](../output/stage1-27477013/expeditions/late_game_timing.csv) covers two isolated starts on build 27477013. Both used the visible game with a 100× target and the native 3× setting. Preparation, spins, training, menu decisions, recruitment, combat and settlement ran in the game. Both starts supplied eight paid units, four previously recruited enemies, the initial levels, equipment, map and economy. They do not establish a W1 clear.

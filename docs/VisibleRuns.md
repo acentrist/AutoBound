@@ -2,6 +2,10 @@
 
 These development sessions used several revisions. [Project status](Plan.md) distinguishes them from the simulation records. [Watch](Watch.md) describes the current controls and native save behavior.
 
+## Accelerated player
+
+The [continuous timing record](Speed.md#continuous-run) covers the current equipment rule and a fresh W1 start in a separate profile. It includes all 1,270 victories through W1270. The observer stopped at W1271 after all four followers fell and the remaining attacks barely moved the two enemies’ HP. The earlier tests below used other player revisions.
+
 ## Visible play checks
 
 On Steam build 27477013, `AutoBound.cmd -Waves 1 -SkipStand` skipped the opening Stone purchase and cleared W1 at 7 HP. After a restart, `Resume.cmd -Waves 2` loaded the game's W2 save with one unit. AutoBound equipped Echo Mirror, transferred Volley and completed a promotion to Veteran. W2 ended at 7 HP. Both launches stopped at the requested wave and removed the temporary loader after normal exit.
