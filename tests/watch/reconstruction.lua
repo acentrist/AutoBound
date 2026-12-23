@@ -72,6 +72,12 @@ local function selection(r)
    if not nextOne then return "defer"end
    W.checkDonor(team,nextOne)
    assert(nextOne.victim~=nextOne.receiver and not team.keep[nextOne.victim])
+   if team.prism then
+      assert(team.hero.owner=="W09"and team.seraph.grade=="prism"and team.seraph.symbol=="A")
+      assert(team.keep[team.seraph.id]=="seraph"and team.keep[team.hero.id]=="carry")
+      assert(team.keep[nextOne.receiver]and team.free>=0)
+      if nextOne.victim~=original.victim or nextOne.receiver~=original.receiver then return "prism"end
+   end
    if nextOne.victim==original.victim then return "same"end
    assert(view.seal and not team.context.pressure and team.target=="D")
    local saving=team.saved.D and team.saved.D.id==original.victim

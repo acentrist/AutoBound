@@ -43,13 +43,14 @@ $digest = (Get-FileHash -LiteralPath $code).Hash.ToLowerInvariant()
 $patchDigest = (Get-FileHash -LiteralPath $patch).Hash.ToLowerInvariant()
 if ($digest -cne $manifest.program -or $patchDigest -cne $manifest.patch -or
     $manifest.mode -cne 'watch' -or $manifest.options.waves -ne 3 -or
-    $manifest.options.resume -or $manifest.options.ContainsKey('pipe') -or
+    $manifest.options.speed -ne 100 -or $manifest.options.resume -or $manifest.options.ContainsKey('pipe') -or
     !$manifest.files.ContainsKey('Watch/01_session.lua') -or
     !$manifest.files.ContainsKey('Watch/02_events.lua') -or
     !$manifest.files.ContainsKey('Watch/04_input.lua') -or
     !$manifest.files.ContainsKey('Watch/07_resume.lua') -or
     !$manifest.files.ContainsKey('Watch/08_manual.lua') -or
     !$manifest.files.ContainsKey('Watch/48_separate.lua') -or
+    !$manifest.files.ContainsKey('Watch/80_clock.lua') -or
     ($manifest.files.Keys -match '^Watch/\d+_(journal|guard|checkpoint|continuation|layout)\.lua$|^Replay/') -or
     $manifest.options.absorption -cne 'individual' -or $manifest.options.ContainsKey('bulk') -or
     ($manifest.files.Keys -match 'hold\.lua$|hold_evidence\.lua$') -or
@@ -60,9 +61,9 @@ if ($digest -cne $manifest.program -or $patchDigest -cne $manifest.patch -or
 [pscustomobject]@{Name='watch'; Build=$manifest.options.build; SHA256=$digest}
 
 $single = Join-Path $OutDir 'resume'
-& (Join-Path $PSScriptRoot 'Watch.ps1') -GameDir $GameDir -RunDir $single -Waves 3 -AssembleOnly -Resume
+& (Join-Path $PSScriptRoot 'Watch.ps1') -GameDir $GameDir -RunDir $single -Waves 3 -AssembleOnly -Resume -Speed 1
 $options = Get-Content -LiteralPath (Join-Path $single 'manifest.json') -Raw | ConvertFrom-Json -AsHashtable
-if (!$options.options.resume -or $options.options.absorption -ne 'individual' -or
+if (!$options.options.resume -or $options.options.speed -ne 1 -or $options.options.absorption -ne 'individual' -or
     $options.program -eq $digest -or $options.options.waves -ne 3 -or
     $options.program -ne (Get-FileHash -LiteralPath (Join-Path $single 'mods/AutoBound/watch.lua')).Hash) {
     throw 'Unexpected resume setting.'

@@ -83,8 +83,8 @@ local function screen()
             s.diffAppearProg and (s.diffAppearProg[2]or 0)<1 then return "difficulty"end
          assert(s.selectedStage==1 and s.endless,"Expected Stage 1 Endless confirmation")
          if W.resume then
-            W.resumeShown=W.resumeShown or W.time()
-            if W.time()<W.resumeShown+W.pacing.menuSettle then return "difficulty"end
+            W.resumeShown=W.resumeShown or W.clock()
+            if W.clock()<W.resumeShown+W.pacing.menuSettle then return "difficulty"end
             W.validateResume(m)
             return "difficulty","save"
          end

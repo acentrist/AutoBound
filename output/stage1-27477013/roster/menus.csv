@@ -59,7 +59,7 @@ item,09,Vanguard Drum,skip,,2 / 3 / 4
 item,10,Ankle Trap,skip,,2 / 3 / 4
 item,11,Healing Spring,conditional,,4 / 6
 item,14,Oath Helm,skip,,4 / 6
-item,15,Scatter Scope,skip,,4 / 6
+item,15,Scatter Scope,reserve slot,,4 / 6
 item,16,Solitary Oath,conditional,,4 / 6
 item,17,Ricochet Stone,skip,,4 / 6
 item,18,Tense String,skip,,4 / 6
@@ -77,9 +77,9 @@ item,34,Mage Manual,conditional,,3 / 4 / 5
 item,35,Cavalry Manual,conditional,,3 / 4 / 5
 item,36,Duelist Manual,conditional,,3 / 4 / 5
 item,37,Shield Manual,skip,,4 / 6
-item,38,Rapid Fire Manual,conditional,,4 / 6
+item,38,Rapid Fire Manual,skip,,4 / 6
 item,40,Magic Circle,skip,,4 / 6
-item,44,Necklace of Unity,conditional,,10
+item,44,Necklace of Unity,reserve slot,,10
 item,45,Peddler’s Pack,skip,,10
 item,48,Burning Heart,reserve slot,,10
 item,49,Rockfall,skip,,2 / 3 / 4

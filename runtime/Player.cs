@@ -42,17 +42,18 @@ namespace AutoBound
             return !Path.IsPathRooted(relative) && relative != ".." && !relative.StartsWith(".." + Path.DirectorySeparatorChar);
         }
 
-        public void Assemble(string game, string run, int waves, bool resume, bool skipStand, string pipe)
+        public void Assemble(string game, string run, int waves, int speed, bool resume, bool skipStand, string pipe)
         {
             game = Path.GetFullPath(game);
             run = Path.GetFullPath(run);
             Check(waves >= 0 && waves <= 9999, "Invalid wave horizon");
+            Check(speed >= 1 && speed <= 1000, "Invalid speed target");
             Check(!Inside(game, run) && !Directory.Exists(run) && !File.Exists(run), "Use a fresh, separate run folder");
             var (build, filesOnDisk) = Installation.Inspect(game, inputs);
             InstalledBuild = build;
             var settings = new Dictionary<string, object>
             {
-                ["waves"] = waves, ["build"] = build, ["resume"] = resume,
+                ["waves"] = waves, ["build"] = build, ["speed"] = speed, ["resume"] = resume,
                 ["skipStand"] = skipStand, ["controls"] = inputs.Int("controls"), ["absorption"] = "individual"
             };
             if (!string.IsNullOrEmpty(pipe))

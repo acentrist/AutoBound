@@ -1,9 +1,9 @@
--- Keep the native loop, timers and update frequency. Observe one completed draw per frame.
+-- Keep the native event loop and render every frame. Only batch updates during automation.
 do
 local function drive()
    W.frame=W.frame+1
    local now=W.time()
-   W.frameTime=W.previous and now-W.previous or 1/60
+   W.frameTime=not W.fast and W.previous and now-W.previous or 1/60
    W.previous=now
    if W.manualFrame then
       if W.manualFrame()then return end
@@ -12,27 +12,30 @@ local function drive()
    if not W.readyAt then
       if phase~="menu"then return W.wait("fresh title",30)end
       if W.onTitle then W.onTitle()end
-      W.readyAt=W.time()+6.5
+      W.readyAt=W.clock()+6.5
    end
    W.check()
-   if W.time()<W.readyAt then return end
+   if W.clock()<W.readyAt then return end
    if W.inspect then
       W.present("title")
-      if W.time()>W.readyAt+.5 then W.finish("inspected")end
+      if W.clock()>W.readyAt+.5 then W.finish("inspected")end
       return
    end
    if W.started then W.observe()
    elseif W.waitForChoice()then return end
-   if W.done or W.poll()then return end
+   if W.done then return end
+   if W.poll()and (not W.fast or W.pending)then return end
    if not W.started then W.title()
    else W.drive()end
+   if W.fast and W.pending then W.poll()end
 end
 local original=assert(love.run)
 love.run=function(...)
    local loop=original(...)
    local draw=assert(love.draw)
-   local wrapped
+   local wrapped,restore
    function W.detach()
+      if restore then restore()end
       if love.draw==wrapped then love.draw=draw end
       love.run=original
    end
@@ -50,6 +53,7 @@ love.run=function(...)
          end
       end
    end
+   restore=W.batchUpdates()
    love.draw=wrapped
    return loop
 end

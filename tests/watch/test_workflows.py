@@ -114,6 +114,14 @@ class Workflows(unittest.TestCase):
             with self.subTest(fault=fault):
                 self.assertEqual(self.play("torchNudge", fault, text)["actions"], 0)
 
+    def test_paid_spin_can_cost_zero_with_stacked_discounts(self):
+        report = self.play("stackedDiscount")
+        self.assertEqual(report["spin_gold"], 0)
+        self.assertEqual(report["transactions"], {"spin": 1})
+        for case in ("waiver", "stale", "double"):
+            with self.subTest(case=case):
+                self.assertEqual(self.play("stackedDiscount", case, "Paid spin mismatch")["actions"], 0)
+
     def test_checked_spin_waits_for_counters_without_spending_twice(self):
         report = self.play("deferredSpin")
         self.assertEqual(report["transactions"], {"spin": 1})

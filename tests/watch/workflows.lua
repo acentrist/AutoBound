@@ -243,6 +243,20 @@ function spinStone()
    slot.spin.active=false;slot.result.checked=true;slot.result.isStoneSpin=true
    assert(W.finishSpin(t) and not t.active and t.spins==0 and not t.assist)
 end
+function stackedDiscount(change)
+   local t={spins=0,armed={},plan={target="W",bet=1,ban={}}}
+   ui._spinPrice=0
+   assert(W.spin(t))
+   act("spin",360,function()
+      slot.spin.active=true
+      lastSpinWasPaid=change~="waiver"
+      lastPaidSpinCost=change=="stale"and 100 or 0
+      paidSpinsInWave=change=="double"and 2 or 1
+   end)
+   slot.spin.active=false;slot.result.checked=true
+   spinCount=1;spinsLeft=0;spinsInWave=1
+   assert(W.finishSpin(t)and not t.active and t.spins==1)
+end
 function deferredSpin(change)
    local t={spins=0,armed={},plan={target="W",bet=1,ban={}}}
    spinCost=100;spinsLeft=6;spinCount=14

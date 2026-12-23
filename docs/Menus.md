@@ -12,10 +12,10 @@ A given observation and set of enabled actions give one choice. This is a determ
 | Initial and later core offers | Prefer Hammer of Fate, Bloodline Seal, X2, Ban Stamp, Old Crown, Wildcard, Black Note and Witch's Torch in that order. Save free redraws on the first offer. Until choice six seek Hammer when missing. After that seek any target. Cap at 12 attempts and 12 paid Essence per offer. |
 | Full core inventory | Skip when all eight targets are equipped and a Skip button exists. Otherwise keep the best eight by the same ordering. Replace a lower priority only after checking that the deferred offer and the held core still match. |
 | No Skip button | If redraws are exhausted and no priority card is available, fill a free slot using the [temporary core order](../autobound/policy/menus.py). With eight held, use the [visible Back option](../lua/policy/Menus/18_opening.lua) and verify the pending hand and unchanged selection count. |
-| Ban Stamp | Keep the existing ban order during the transition. With Seraph and at least five Advanced or Rare archers all carrying Blind 5, sort by descending nominal weight. Retain the existing order for equal weights. Never ban the target, a Joker or an absent symbol. |
+| Ban Stamp | Keep the existing ban order during the transition. With a recruiting Seraph and at least five other archers (Advanced, Rare or Prism) all carrying Blind 5, sort by descending nominal weight. Retain the existing order for equal weights. Never ban the target, a Joker or an absent symbol. |
 | Hire, class, trait, awakening | Use the existing [promotion policy](../lua/policy/Endurance/15_prompts.lua). Account for front and back line coverage, the actual class, paid capacity, protected branches, zero and two-slot offers, locked cards and each owner's awakening pool. |
 | Imprint | Keep the role priorities and the opening solver's requested replacement. When multiple held marks have no priority, evaluate the recipient after each legal replacement. Resolve equal estimates by removing the lowest level and then the first ID. |
-| Shop | Preserve missing slots for items 01, 32, 48 and 51. Use current costs, ownership and upgrade caps. Keep cash for early core offers unless a protective purchase takes priority. Delay Burning Heart until after W100 with four followers, at least four dual archers, Overlord 3 or better and no pressure. Exit when all eight slots are fully upgraded. |
+| Shop | Reserve slots for Sturdy Fist, Scatter Scope, Archer Manual, Necklace of Unity, Burning Heart and Decoy Dummy. An existing Rapid Fire Manual takes the Scope slot. Use current costs, ownership and upgrade caps. Keep cash for early core offers unless a protective purchase takes priority. Delay Burning Heart until after W100 with four followers, at least four dual archers, Overlord 3 or better and no pressure. Exit when all eight slots are fully upgraded. |
 | Multiple completed Stones | Order by opportunities at the required grade. Favor Advanced for Blind, Legendary for Earthquake and Prism for the primary carries and Overlord. Count the choices offered by Omen and the multiple summons of Twin and Constellation separately. Use grade quality, promotion rank and ID to break ties. These counts rank opportunities and do not estimate the chance of at least one exact class. |
 | Door | Prefer Core, Gold and Essence while collecting cores. Once all eight targets are equipped, order the rewards Gold, Essence and Core. Exclude Fate. From W150 with the complete line, minimize HP divided by the sum of attack and the lowest eligible attack. Count distinct host effects once. Break equal host costs by the current reward order and then ordered host IDs. |
 | Equal options | Use stable IDs and retain the original physical card index. Unsupported items, unknown effects, incompatible machines and missing legal doors fail the policy check. |
@@ -44,9 +44,9 @@ On this build, the 64 ordered host pairs give 29 distinct HP and attack pairs. T
 
 ### Omen choices
 
-[Omen](../lua/policy/Menus/12_omen.lua) offers three possible bodies and grants one. Keep Prism and Legendary ahead of the lower grades. Among Prisms, prefer a missing W, a missing A, D for capacity through Overlord 3, W for Majesty, then D for Overlord 5. Count stored Prism D when assessing the shortage. A Legendary W supplies Earthquake.
+[Omen](../lua/policy/Menus/12_omen.lua) offers three possible bodies and grants one. Keep Prism and Legendary ahead of the lower grades. Among Prisms, prefer a missing W, a missing A, D for capacity through Overlord 3, W for Majesty, D for Overlord 5 and A to complete the Seraph line. Count stored Prism D when assessing the shortage. A Legendary W supplies Earthquake.
 
-Once a Phantom reaches LV95, favor an Advanced A while any Advanced or Rare archer still lacks Blind 5, and build toward five archers. If the Prism A is present, check Execute 5, Transfer 4 and Relentless 5 in that order. The next choice uses the ordinary grade and symbol order. For identical families prefer Concentration, Lunchbox, extra Essence or Gold, an ordinary trait and finally Heavyweight. The picker records the physical card, checks its lock and confirms a revealed trait on the granted body.
+From Phantom LV95, count the Advanced and Rare archers until the second Prism A arrives. Then look for Blind 5 and Earthquake 5 on the Prism supports. Identify the recruiting Seraph by Overlord level before checking body level. For that unit, check Execute 5, Transfer 4 and Relentless 5 in order. The next choice uses the ordinary grade and symbol order. For identical families prefer Concentration, Lunchbox, extra Essence or Gold, an ordinary trait and finally Heavyweight. The picker records the physical card, checks its lock and confirms a revealed trait on the granted body.
 
 On 54 earlier expedition hands, using the opening roster with the same three revealed families changed nine choices from the Endurance grade and symbol order. One changed to Advanced A, six to Normal M and two to Normal D. These comparisons reuse historical hands, including related starts. They measure a changed decision, not its impact on later offers or survival. The tests permute all 4,495 distinct three-family subsets in four different lineups and compare all 32 × 32 trait pairs on a single family.
 
@@ -104,6 +104,18 @@ The original planner can turn a W order into a D order after allocating archer s
 The [Watch allocation](../lua/policy/Intake/05_roster.lua) looks for a spare untrained Normal or Advanced D when the recruitment order lacks a reserve. Prefer lower slot cost, then Normal. Try free capacity first. Only while the team is ready and outside pressure, a sixth or seventh archer at the bottom of the existing value order can yield its slot. That archer must have no Earthquake. At least five archers with eight combined levels of Blind must remain. This decision requires an actual matching donor. The next first-spin transfer still uses the individual prompt. The allocator recomputes the team after each confirmed transfer.
 
 ## After recruitment
+
+The [visible player](../lua/policy/Intake/10_prism.lua) keeps Phantom and assigns the strongest Overlord owner to recruiting. Once Phantom reaches LV95 and two Prism A bodies are available, it can keep up to six more Prism archers. A trained line on a resumed save keeps up to four controllers until replacements have both control marks. An unused slot can hold one Bloodline donor.
+
+| Role | Targets |
+|---|---|
+| Lead Seraph | Overlord 3 for four followers, Majesty 5, Overlord 5, Execute 5, Transfer 4 and Relentless 5 |
+| Other Seraphs | Spread Earthquake 1 first. Complete Blind 5, Relentless 5, Volley 5 and Transfer 4. Finish Earthquake 5 when the line is full. |
+| Phantom | Keep the opening carry. Add a backup Majesty and raise Earthquake to 5 when available. |
+
+Transfer 4 spreads 40% to two neighbors. Level 5 spreads 30% to three. Once the planned recipients reach 4, send surplus Normal M donors to Phantom. See [late-wave measurements](Speed.md#late-wave-timing).
+
+### Earlier lineups
 
 The [supply rule](../lua/policy/Menus/16_supply.lua) checks each retained archer after the original planner reaches support. Seek W until every archer has Earthquake, then A until each has Blind 5. Finish Seraph in order with D for Execute 5, M for Transfer 4 and D for Relentless 5. Return to A for support. Recompute after every change. Bloodline can use a spare donor only. These are targets for legal spins within the current budget. The policy never waits indefinitely for a particular draw.
 

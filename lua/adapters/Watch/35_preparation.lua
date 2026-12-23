@@ -37,25 +37,48 @@ local function stoneCards(t)
    end
    return result,keys
 end
+-- In fast mode the same quest object and the game's useCard callback
+-- are available on the field. The displayed Stone panel is draw-dependent.
+local function fieldCards(t,stone)
+   local quest=assert(package.loaded["src.game.quest"])
+   local cards,keys={},{}
+   for i=1,3 do
+      local d=stone.cardStone(ui,i)
+      if d then
+         local key=ui._stoneQuests and ui._stoneQuests[d.key]
+         local q=key and quest.get(key)
+         local eligible=stone.isBoughtCard(ui,i)or q and q.completed and not q.failed
+         local ready=eligible and ui._ownedStones[i]==0 and not t.stones[i]
+         cards[#cards+1]={id=d.id,ready=not not ready}
+         keys[#keys+1]=i
+      end
+   end
+   return cards,keys
+end
 function W.stone(t)
    if t.stone then
       if ui._stoneActivated and ui._stoneActivated.phase=="active"then return W.spin(t,t.stone)end
       return W.wait("Stone activation")
    end
    local stone=assert(package.loaded["src.game.stone"])
+   local direct=W.fast and not ui._stoneMode and stone.cardStone and stone.useCard and stone.isBoughtCard
    if not ui._stoneMode then
       if stone.readyCount(ui)==0 then return false end
       if not stone.canActivate(ui,W.b,slot)then return W.wait("Stone available")end
+   end
+   if not ui._stoneMode and not direct then
+      if not W.sectionReady()then return W.wait("Stone section cooldown")end
       W.present("Stone entry")
       return W.issue("stone_open","section_stone",{open=true},function()
          if ui._stoneMode and ui._stoneQuestCardHitAreas then
-            t.stoneReady=W.time()+.4
+            t.stoneReady=W.clock()+.4
             return {open=true}
          end
       end,function()return not ui._stoneMode and stone.readyCount(ui)>0 end)
    end
-   if t.stoneReady and W.time()<t.stoneReady then return true end
-   local cards,keys=stoneCards(t)
+   if t.stoneReady and W.clock()<t.stoneReady then return true end
+   local read=direct and fieldCards or stoneCards
+   local cards,keys=read(t,stone)
    if #cards==0 then return W.wait("Stone cards")end
    local objective="foundation"
    if #W.b.rosterUnits>0 and W.grid()then
@@ -67,14 +90,20 @@ function W.stone(t)
    W.present("stone")
    local index=keys[pos]
    local credits=freeSpinCredits
+   local function claim()
+      local card=assert(stone.cardStone(ui,index))
+      assert(card.id==cards[pos].id and stone.useCard(index,card),"Stone activation refused")
+   end
    return W.issue("stone","stonequest"..index,{id=cards[pos].id,pos=index,credits=credits,task=objective},function()
       if not ui._stoneMode and freeSpinCredits==credits+1 then
          t.stones[index]=true;t.stone=cards[pos].id
          return {id=t.stone,credits=freeSpinCredits}
       end
    end,function()
-      local now=stoneCards(t)
-      return ui._stoneMode and W.json(cards)==W.json(now)and freeSpinCredits==credits
-   end)
+      local now,indices=read(t,stone)
+      local available=direct and not ui._stoneMode and stone.canActivate(ui,W.b,slot)
+      return (available or not direct and ui._stoneMode)and indices[pos]==index
+         and W.json(cards)==W.json(now)and freeSpinCredits==credits
+   end,nil,nil,direct and claim)
 end
 end

@@ -1,8 +1,21 @@
--- Advance a single observed stage per render. No second game loop.
+-- Observe game settlement before preparing the next wave.
 do
 local Core=Expedition.menus.coreIds
--- Speed belongs to the player. Read only what the current frame exposes.
--- Missing telemetry must never interrupt play or trigger a click.
+-- Read the game clock at update frequency. Some builds clear it before
+-- drawing the post-battle field. Ignore unavailable timing information.
+function W.sampleBattle()
+   local seconds=W.b._waveTimeAcc
+   if W.timing and type(seconds)=="number"and seconds>W.timing.game and seconds<math.huge then
+      W.timing.game=seconds
+   end
+end
+local function speedReport()
+   local m=W.timing
+   if not m then return ""end
+   local elapsed=W.time()-W.startedBattle
+   if elapsed<=0 or m.game<=0 then return ""end
+   return (" | %.1fs in %.2fs (%.1fx)"):format(m.game,elapsed,m.game/elapsed)
+end
 local function battle()
    local current=W.b.battleFastForwardLevel
    if W.b.battleFastForward==false then current=1 end
@@ -12,11 +25,14 @@ local function battle()
       W.observedSpeed=current
       W.record("speed",{native=current,observed=true})
    end
-   W.status(current=="unknown"and "battle"or "battle "..current.."x",changed)
+   W.sampleBattle()
+   local label=current=="unknown"and "battle"or "battle (native "..current.."x)"
+   W.status(label..(changed and ""or speedReport()),changed)
 end
 local function admit()
    local b=W.b
    W.present("start battle")
+   if W.fast and not __slotCanStartBattleNow()then return W.wait("battle admission")end
    local v,team,raw=W.view()
    if #v.units==0 then return W.wait("a deployed fighter")end
    assert(v.used<=W.limit and b.wave.id==W.closed and not b.imprintModal and not b.classSelect
@@ -34,6 +50,7 @@ local function admit()
       assert(b.wave.id==W.wave,"Battle number changed")
       W.inBattle=W.wave
       W.startedBattle=W.time()
+      if W.fast then W.timing={game=0,prep=W.preparingSince and W.startedBattle-W.preparingSince}end
       W.shield=shield
       local ids,entered,atEntry
       ids,W.paid,entered,atEntry=W.admission(v.units)
@@ -41,7 +58,10 @@ local function admit()
       W.line=("slots %d/%d | Phantom %d | Seraph %d | Overlord %d | followers %d | dual archers %d"):format(
          line.paid,W.limit,line.phantom,line.seraph,line.overlord,line.followers,line.dual)
       return {wave=b.wave.id,hp=b.baseHP,ids=ids,fighters=#W.paid,lineup=line,atEntry=atEntry}
-   end,function()return b.mode=="spin"and not W.spinning()and #b.rosterUnits==#v.units end,15)
+   end,function()return b.mode=="spin"and not W.spinning()and #b.rosterUnits==#v.units end,15,nil,function()
+      assert(__slotCanStartBattleNow(),"Battle no longer available")
+      __slotRequestManualBattleStart(true)
+   end)
 end
 local function settle()
    local b=W.b
@@ -67,7 +87,11 @@ local function settle()
                       elapsed=W.time()-W.startedBattle,terminal=terminal})
    W.notice=nil
    W.closed=W.wave;W.inBattle=nil;W.turn=nil;W.paid=nil;W.dropped=false
-   W.status((result and (result.victory and "won"or "lost")or "finished").." - "..outcome,true)
+   local prep=W.timing and W.timing.prep
+   local cost=prep and (" | prep %.2fs"):format(prep)or ""
+   W.status((result and (result.victory and "won"or "lost")or "finished").." - "..outcome..cost..speedReport(),true)
+   W.timing=nil
+   W.preparingSince=W.time()
    W.line=nil
    W.observedSpeed=nil
    if terminal then W.finish("defeat");return end
@@ -110,6 +134,7 @@ function W.drive()
    local intro=scrollIntroAnim
    if intro and intro.slideState and intro.slideState~="done"then return W.wait("intro")end
    if not W.turn then
+      W.preparingSince=W.preparingSince or W.time()
       W.turn={phase="stones",spins=0,stones={},armed={},placed={}}
       W.record("state",{begin=W.wave,gold=coins,essence=jungsu,hp=W.hp})
       W.present("preparation")

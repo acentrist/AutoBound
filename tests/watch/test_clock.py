@@ -1,0 +1,270 @@
+"""Exercise the shipped update hook with a deterministic LÖVE clock."""
+import unittest
+from pathlib import Path
+
+from autobound.core.luajit import LuaState
+from autobound.watch import assemble
+from tests.watch.test_scene import DLL
+
+
+@unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
+class BatchClock(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.program = assemble.compose()[0].removesuffix("return true\n") + "_G.W=Watch"
+
+    def setUp(self):
+        self.vm = self.enterContext(LuaState(DLL))
+        self.vm.execute(Path(__file__).with_name("scene.lua").read_text(encoding="utf8"))
+        self.vm.execute("""
+            now,ticks,cost,log=0,0,0,{}
+            love.timer.getTime=function()return now end
+            up=package.loaded["src.ui.upgrade"]
+            original=function()return 1 end
+            up.getBattleSpeedMultiplier=original
+            function simulate(dt)
+               ticks=ticks+1
+               now=now+cost
+               local rate=up.getBattleSpeedMultiplier()
+               log[ticks]={dt=dt,rate=rate}
+               if onUpdate then onUpdate(dt,rate)end
+            end
+            love.update=simulate
+            function launch(rate)
+               W.speed=rate or 100
+               W.output=function()end
+               love.run()
+               W.readyAt=0
+            end
+            function combat(wave,seconds)
+               phase="spin"
+               battlefield={baseHP=7,stage=1,mode="battle",endless={seed=22},wave={id=wave},
+                            _waveTimeAcc=seconds,battleFastForwardLevel=3,battleFastForward=true}
+               W.started=true
+               W.b=battlefield
+               W.inBattle=wave
+               W.wave=wave
+               W.hp=7
+               W.timing={game=seconds}
+               W.startedBattle=now
+               W.paid={}
+            end
+        """)
+        self.vm.execute(self.program)
+
+    def test_native_speed_does_not_replace_update(self):
+        self.vm.execute("""
+            launch(1)
+            assert(not W.fast and love.update==simulate)
+            love.update(.007)
+            assert(ticks==1 and log[1].dt==.007)
+            W.finish("operator")
+            assert(love.update==simulate)
+        """)
+
+    def test_time_budget_and_no_catchup_after_minimizing(self):
+        self.vm.execute("""
+            launch()
+            cost=.011
+            love.update(.016)
+            assert(ticks==3 and log[1].dt==1/60)
+            cost=0
+            love.update(30)
+            assert(ticks>250 and ticks<=303)
+            local before=ticks
+            love.update(0)
+            assert(ticks==before)
+        """)
+
+    def test_prompt_manual_control_and_pause_revert_to_real_time(self):
+        self.vm.execute("""
+            launch()
+            local function once()
+               local n=ticks
+               love.update(.013)
+               assert(ticks==n+1 and log[ticks].dt==.013 and log[ticks].rate==1)
+            end
+            mainmenu.exitConfirm.active=true
+            once()
+            mainmenu.exitConfirm.active=false
+            W.prompt={}
+            once()
+            W.prompt=nil
+            love.handlers.keypressed("f8","f8",false)
+            once()
+            love.draw()
+            assert(W.manual)
+            once()
+            love.handlers.keypressed("f9","f9",false)
+            love.draw()
+            assert(not W.manual)
+            love.update(.01)
+            assert(ticks>50)
+            combat(1200,40)
+            ui.pauseOverlayState={active=true}
+            once()
+            ui.pauseOverlayState=nil
+            love.keyboard.isDown=function(key)return key=="f8"end
+            once()
+        """)
+
+    def test_rate_is_local_to_late_combat_and_restored_on_error(self):
+        self.vm.execute("""
+            launch()
+            combat(5,90)
+            love.update(.01)
+            assert(ticks>1 and log[1].rate==1 and log[1].dt==1/60)
+            combat(1500,0)
+            love.update(.01)
+            assert(log[ticks].rate==1 and log[ticks].dt==1/60)
+            battlefield._waveTimeAcc=120
+            battlefield.enemies={{hp=5,blindT=30}}
+            love.update(.02)
+            assert(log[ticks].rate>1 and log[ticks].dt<=.1)
+            assert(up.getBattleSpeedMultiplier==original and battlefield.battleFastForwardLevel==3)
+            function onUpdate()error("native failure")end
+            local ok,why=pcall(love.update,.02)
+            assert(not ok and why:find("native failure",1,true))
+            assert(W.done and up.getBattleSpeedMultiplier==original and love.update==simulate)
+        """)
+
+    def test_late_battle_rechecks_fresh_threats_inside_the_same_frame(self):
+        self.vm.execute("""
+            launch()
+            combat(1350,40)
+            local boss={hp=500,blindT=15}
+            local add={hp=0,blindT=0}
+            battlefield.enemies={boss,add}
+            function onUpdate()
+               if ticks==1 then add.hp=2 end
+               if ticks==2 then add.hp=0;boss.blindT=3 end
+               if ticks==3 then boss.blindT=5 end
+               if ticks==4 then boss.blindT=0 end
+            end
+            love.update(.03)
+            assert(log[1].dt==.1 and log[1].rate==3)
+            assert(log[2].dt==1/60 and log[2].rate==1)
+            assert(log[3].dt==3/60 and log[3].rate==1)
+            assert(log[4].dt==.1 and log[4].rate==1)
+            assert(log[5].dt==1/60 and log[5].rate==1)
+            assert(up.getBattleSpeedMultiplier==original)
+        """)
+
+    def test_first_settlement_yields_to_render_and_never_restarts_on_defeat(self):
+        self.vm.execute("""
+            launch()
+            combat(1300,82)
+            function onUpdate()
+               battlefield.gameOver=true
+               battlefield.baseHP=0
+               battlefield._waveResolvedVictory=false
+            end
+            love.update(.05)
+            assert(ticks==1 and W.inBattle and not W.done)
+            assert(up.getBattleSpeedMultiplier==original)
+            love.draw()
+            assert(W.done and not W.inBattle and W.closed==1300 and W.hp==0)
+            assert(love.update==simulate and W.accepted==0)
+        """)
+
+    def test_delayed_receipt_never_sends_again_or_throttles_every_frame(self):
+        self.vm.execute("""
+            launch()
+            combat(300,12)
+            battlefield.mode="spin"
+            W.inBattle=nil
+            local calls=0
+            W.issue("absorb_mode","absorb",{enabled=true},function()
+               if ticks>=10 then return {enabled=true}end
+            end,nil,nil,nil,function()calls=calls+1 end)
+            W.poll()
+            assert(calls==1 and W.pending.up)
+            love.update(.02)
+            -- A batch may continue after a roster receipt to let the game
+            -- finish updating its spin eligibility before the next draw.
+            assert(W.accepted==1 and calls==1 and not W.pending and ticks>10)
+            -- Promotions have a delayed, draw-dependent receipt.
+            W.pending={name="promote",up=W.frame}
+            love.update(.02)
+            local n=ticks
+            love.update(.02)
+            assert(ticks>n+10)
+        """)
+
+    def test_stun_accelerates_crowds_but_does_not_cover_gate_casts(self):
+        self.vm.execute("""
+            launch()
+            combat(1301,40)
+            local a={hp=5,blindT=0,stunT=10}
+            local b={hp=4,blindT=10,stunT=0}
+            battlefield.enemies={a,b}
+            function onUpdate()
+               if ticks==1 then a.stunT=2 end
+               if ticks==2 then a.stunT=1 end
+               if ticks==3 then a.stunT=0 end
+               if ticks==4 then W.wave=1350;a.stunT=60 end
+            end
+            love.update(.05)
+            assert(log[1].dt==.1 and log[1].rate==3)
+            assert(log[2].dt==.1 and log[2].rate==2)
+            assert(log[3].dt==.1 and log[3].rate==1)
+            assert(log[4].dt==.05 and log[4].rate==1)
+            assert(log[5].dt==1/60 and log[5].rate==1)
+        """)
+
+    def test_only_the_unfinished_three_card_reveal_uses_simulated_time(self):
+        self.vm.execute("""
+            launch()
+            combat(10,0)
+            W.inBattle=nil
+            battlefield.mode="spin"
+            local right={done=false,started=30}
+            local h={active=true,offers={{},{},{}},right=right,mid={done=true,started=28}}
+            ui._coreSelect=h
+            ui._shopModeLockUntil=33
+            love.update(.02)
+            assert(math.abs(30-right.started-W.clock()*.99)<.000001)
+            assert(not right.done and h.mid.started==28 and ui._shopModeLockUntil==33 and not W.pending)
+            right.started=35
+            W.manual=true
+            love.update(.02)
+            W.manual=nil
+            right.done=true
+            love.update(.02)
+            right.done=false
+            h.mode="detail"
+            love.update(.02)
+            h.mode=nil
+            h.offers[3]=nil
+            love.update(.02)
+            assert(right.started==35)
+            h.offers[3]={}
+            love.update(.02)
+            assert(right.started<34 and not right.done)
+        """)
+
+    def test_spin_yields_until_a_native_update_after_the_last_intake(self):
+        self.vm.execute("""
+            launch()
+            combat(49,0)
+            battlefield.mode="spin"
+            W.inBattle=nil
+            local t={lastIntake=W.clock()}
+            local checked=0
+            W.grid=function()checked=checked+1 end
+            assert(W.spin(t,false)and W.waitLabel=="settling absorption")
+            assert(checked==0 and not W.pending)
+            love.update(.01)
+            assert(W.spin(t,false)and W.waitLabel=="reel display")
+            assert(checked==1 and not W.pending)
+        """)
+
+    def test_section_cooldown_is_a_wall_clock_deadline(self):
+        self.vm.execute("""
+            launch()
+            ui._shopModeLockUntil=.4
+            love.update(.02)
+            assert(W.clock()>.4 and not W.sectionReady())
+            now=.4
+            assert(W.sectionReady())
+        """)

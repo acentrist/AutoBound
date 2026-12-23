@@ -1,6 +1,6 @@
 # AutoBound
 
-Plays one Stage 1 Endless run in Slotbound on Windows, from core selection and shopping to spins, upgrades and formation.
+AutoBound plays one Stage 1 Endless run in Slotbound on Windows. It picks cores, shops, spins, trains the team and runs each battle until defeat or manual takeover.
 
 ## Run
 
@@ -15,16 +15,17 @@ cd AutoBound
 
 - **AutoBound.cmd** starts a new run. Click **Yes** to replace an existing save or **No** to cancel.
 - **Resume.cmd** loads your Stage 1 Endless save.
+- Both launchers target **100×**. Actual speed varies. Use `-Speed 1` for normal game timing.
 
 ## Controls
 
-- **F8** — Pause automation and play manually.
+- **F8** — Play manually at normal speed.
 - **F9** — Resume automation in the same game.
 - **Ctrl+C** or **Q** in the terminal — End automation and leave Slotbound open.
 
 ## Develop
 
-Use Python 3.11+ for development. [Player guide](docs/Player.md) · [Architecture](docs/Architecture.md) · [Game data](docs/Catalog.md)
+Use Python 3.11+ for development. [Player guide](docs/Player.md) · [Architecture](docs/Architecture.md) · [Game data](docs/Catalog.md) · [Timing](docs/Speed.md#late-wave-timing)
 
 ```powershell
 python -m autobound player-inputs --write

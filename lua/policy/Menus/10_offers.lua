@@ -72,11 +72,18 @@ function F.core(v)
    return a
 end
 
+-- Keep room for the team's permanent equipment. Burning Heart is the
+-- last high-risk purchase, once followers and control are established.
+local kit={}
+for id,item in pairs(M.items)do if item.action=="reserve slot"then kit[id]=true end end
+local scope,rapid,heart="15","38","48"
 function F.shop(v,units,c)
-   local n=0
+   local n,upgrade=0,false
    for id,rank in pairs(c.gear)do
       n=n+1
-      assert(integer(rank)and rank>=1 and rank<=assert(M.items[id],"Unknown item").max,"Unexpected gear level")
+      local item=assert(M.items[id],"Unknown item")
+      assert(integer(rank)and rank>=1 and rank<=item.max,"Unexpected gear level")
+      if item.action~="skip"and rank<item.max then upgrade=true end
    end
    assert(n<=M.itemSlots and integer(v.essence)and integer(v.step)and v.step>=1 and integer(v.price)
           and integer(v.order)and #v.cards>0,"Incomplete shop offer")
@@ -92,6 +99,32 @@ function F.shop(v,units,c)
       copy.cards[i]=item
    end
    if v.step>10 then return {kind="leave"}end
+   local missing=0
+   for id in pairs(kit)do
+      if not c.gear[id]and not (id==scope and c.gear[rapid])then missing=missing+1 end
+   end
+   local line=F.line(units)
+   local stable=c.wave>100 and not c.pressure and line.followers==4 and line.dual>=4 and line.overlord>=3
+   -- Avoid paid redraws for a full kit, or for a reserved Burning Heart
+   -- slot before the formation is ready. This also covers legacy gear.
+   if not upgrade and (n==M.itemSlots or n==M.itemSlots-1 and missing==1 and not c.gear[heart]and not stable)then
+      return {kind="leave"}
+   end
+   local pick
+   for i,card in ipairs(copy.cards)do
+      if card.available then
+         local id=card.id
+         if not c.gear[id]and not kit[id]and M.itemSlots-n<=missing then card.available=false end
+         -- Do not buy a second targeting item on a pre-existing save.
+         -- Scatter Scope spreads Blind without a shared reload interval.
+         if id==scope and c.gear[rapid]then card.available=false end
+         if card.available and v.essence>=card.cost then
+            if id==heart and stable then return {kind="buy",pos=i,id=id}end
+            if id==scope and c.wave>30 and not c.pressure and not pick then pick=i end
+         end
+      end
+   end
+   if pick then return {kind="buy",pos=pick,id=scope}end
    local field={}
    for i,u in ipairs(units)do field[i]=T.copy(u)end
    return V.shop(M.offers,copy,field,c)
@@ -110,16 +143,32 @@ local function rewards(held)
    assert(not held or #held<=M.coreSlots,"Unexpected core capacity")
    return n==#M.offers.targets and supplied or reward
 end
+-- Several Seraphs can share the field. Count the recruiter once, and
+-- include every other trained archer when evaluating control coverage.
+function F.line(units)
+   local r={followers=0,dual=0,overlord=0,capped=0,open=0}
+   for _,u in ipairs(units)do
+      if u.follower then r.followers=r.followers+1
+      elseif u.owner=="A09"then
+         local n=u.imprints and P.count(u,"overlord")or 0
+         if not r.leader or n>r.overlord or n==r.overlord and (u.level or 0)>(r.leader.level or 0)then
+            r.leader,r.overlord=u,n
+         end
+      end
+   end
+   for _,u in ipairs(units)do
+      if u~=r.leader and u.symbol=="A"and (u.grade=="advanced"or u.grade=="rare"or u.grade=="prism")then
+         local blind=P.count(u,"blind")
+         if blind>0 and P.count(u,"earthquake")>0 then r.dual=r.dual+1 end
+         if blind==5 then r.capped=r.capped+1 else r.open=r.open+1 end
+      end
+   end
+   return r
+end
 local function late(wave,units)
    if wave<150 then return false end
-   local n,dual,leader=0,0,0
-   for _,u in ipairs(units)do
-      if u.follower then n=n+1
-      elseif u.owner=="A09"then leader=P.count(u,"overlord")
-      elseif u.symbol=="A"and (u.grade=="advanced"or u.grade=="rare")
-         and P.count(u,"blind")>0 and P.count(u,"earthquake")>0 then dual=dual+1 end
-   end
-   return n>=4 and dual>=4 and leader>=3
+   local r=F.line(units)
+   return r.followers>=4 and r.dual>=4 and r.overlord>=3
 end
 local function better(a,b,low,ready)
    if ready then
@@ -153,7 +202,7 @@ end
 -- When more than one quest has completed, prioritize the grade needed now.
 -- Multiple summons and Omen alternatives count as opportunities, not guarantees.
 local need={archers="advanced",blind="advanced",earthquake="legendary",aura="legendary",
-            execute="rare",transfer="normal",relentless="normal",
+            execute="rare",transfer="normal",relentless="normal",volley="normal",
             recruits="prism",first_recruit="prism",seraph="prism",foundation="prism",power="prism",support="prism"}
 function F.stone(cards,task)
    local best,score,id
@@ -175,15 +224,8 @@ end
 -- Then remove the largest ordinary weight available, retaining the original
 -- tie order. C.arm still excludes the target and symbols absent from the grid.
 function F.stamp(order,units)
-   local seraph,capped,open=false,0,0
-   for _,u in ipairs(units)do
-      if u.owner=="A09"then seraph=true
-      elseif u.symbol=="A"and (u.grade=="advanced"or u.grade=="rare")then
-         if P.count(u,"blind")==5 then capped=capped+1
-         else open=open+1 end
-      end
-   end
-   local ready=seraph and capped>=5 and open==0
+   local r=F.line(units)
+   local ready=r.leader~=nil and r.capped>=5 and r.open==0
    local copy,positions={},{}
    for i,key in ipairs(order)do
       assert(M.weights[key] and not positions[key],"Unexpected Ban Stamp list")

@@ -1,4 +1,4 @@
-"""Compose the screen adapter for one session in the normal render loop."""
+"""Compose the screen adapter for one session."""
 from __future__ import annotations
 
 import re
@@ -19,7 +19,7 @@ from autobound.workspace import source_file
 
 TOML = "Watch/lovely.toml"
 PILOT = (*BASE_POLICY, "Pivot/10_route.lua", *VANGUARD, PRIORITIES, *LONG_POLICY, *MENU_FILES,
-         "Menus/18_opening.lua", "Formation/10_spacing.lua", "Intake/05_roster.lua")
+         "Menus/18_opening.lua", "Formation/10_spacing.lua", "Intake/05_roster.lua", "Intake/10_prism.lua")
 PLATFORM = ("Watch/00_context.lua", "Watch/01_session.lua", "Watch/02_events.lua", "Watch/04_input.lua",
             "Watch/07_resume.lua", "Watch/08_manual.lua")
 PLAYER_ROUTES = {name: route for name, route in ROUTES.items() if name not in ("absorb_lock", "menu_confirm")}
@@ -27,7 +27,7 @@ CONTROLS = (
     "Watch/10_title.lua", "Watch/20_field.lua", "Watch/30_menus.lua",
     "Watch/35_preparation.lua", "Watch/40_spins.lua", "Watch/42_nudge.lua",
     "Watch/45_protection.lua", "Watch/46_classes.lua", "Watch/47_drag.lua",
-    "Watch/48_separate.lua", "Watch/50_roster.lua", "Watch/60_turn.lua", "Watch/90_loop.lua",
+    "Watch/48_separate.lua", "Watch/50_roster.lua", "Watch/60_turn.lua", "Watch/80_clock.lua", "Watch/90_loop.lua",
 )
 DEFAULT_GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Slotbound")
 
@@ -65,10 +65,11 @@ def reviewed_tables():
     return book, labels(menus, awakenings, imprints), final_classes
 
 
-def compose(waves=0, *, resume=False, skip_stand=False):
+def compose(waves=0, *, speed=100, resume=False, skip_stand=False):
     require(type(waves) is int and 0 <= waves <= 9999, "Invalid wave horizon")
+    require(type(speed) is int and 1 <= speed <= 1000, "Invalid speed target")
     require(all(type(x) is bool for x in (resume, skip_stand)), "Invalid player settings")
-    options = dict(waves=waves, build=BUILD, resume=resume,
+    options = dict(waves=waves, build=BUILD, speed=speed, resume=resume,
                    skipStand=skip_stand, controls=CONTROLS_VERSION, absorption="individual")
     sources = ((name, source_file(name)) for name in (*PILOT, *PLATFORM, *CONTROLS))
     return program(options, sources, PLAYER_ROUTES)
@@ -91,11 +92,11 @@ def program(options, sources, routes, setup=()):
     return "\n".join(text), options, parts
 
 
-def assemble(game, folder, waves=0, *, resume=False, skip_stand=False):
+def assemble(game, folder, waves=0, *, speed=100, resume=False, skip_stand=False):
     """Validate all artifacts and compile the full chunk without running it."""
     game = Path(game).resolve(strict=True)
     files = installed(game)
-    program, settings, pieces = compose(waves, resume=resume, skip_stand=skip_stand)
+    program, settings, pieces = compose(waves, speed=speed, resume=resume, skip_stand=skip_stand)
     with LuaState(game / "lua51.dll") as vm:
         vm.execute("function checkWatch(s) assert(loadstring(s,'@watch.lua')) end")
         vm.call("checkWatch", program)

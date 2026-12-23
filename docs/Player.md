@@ -12,12 +12,14 @@ AutoBound plays one Stage 1 Endless run on Windows. Slotbound handles saves, ach
 
 1. Double-click **AutoBound.cmd** for a new run or **Resume.cmd** to load a save. The first launch downloads and checks Lovely 0.10.0.
    If Slotbound asks to replace your save, click **Yes** to start over or **No** to cancel. There is no time limit and no need to press F8.
-2. Keep the terminal open while AutoBound plays. It shows the wave, HP, purchases, formation and elapsed time. AutoBound keeps no separate saves or play reports.
-3. Move the mouse to inspect a character or item. Use the game's button or shortcut to select 1×, 2× or 3× in battle. Other gameplay commands are ignored during automation.
+2. Leave the terminal open. It shows wave, HP, purchases, lineup and elapsed time. At settlement, `prep` is real preparation time. A battle reading of `500s in 6.25s (80x)` means 500 seconds on the battle clock took 6.25 real seconds.
+3. Hover to inspect a character or item. The in-game 1×, 2× and 3× controls remain available.
+
+The default speed target is 100×. AutoBound runs multiple game updates between draws. Crowds, summons and gaps in enemy control can reduce the rate. Larger steps can change random draws and battle outcomes. Use `-Speed 1` for the game's own timing. See [battle speed](Speed.md) for measurements.
 
 ## Stop and resume
 
-- **F8** pauses AutoBound. Slotbound keeps running and accepts manual input.
+- **F8** suspends automation and acceleration. Slotbound keeps running and accepts manual input.
 - **F9** resumes AutoBound in the same game. Finish any drag or selection first. If the console asks you to wait, press F9 again when the field is ready.
 - **Ctrl+C** or **Q** in the terminal ends automation and leaves Slotbound open. Closing the terminal also ends automation. Use F8 if you want to resume with F9.
 - Defeat, reaching the wave limit or a failed action check ends automation. AutoBound never starts a second run.
@@ -28,7 +30,7 @@ Slotbound decides when to save. F8 does not force a save. **Resume.cmd** selects
 
 ## Absorption and shopping
 
-AutoBound selects one donor at a time. It keeps the main Phantom, Seraph and assigned defenders and support. When several Prism warriors arrive together, it keeps the trained one first and uses combat value to break level ties.
+AutoBound selects one donor at a time. It keeps Phantom and the Seraph with the strongest Overlord imprint. Up to six additional Seraphs supply Blind and Earthquake. See the [formation rules](Menus.md#after-recruitment). When several Prism warriors arrive together, it keeps the trained one first and uses combat value to break level ties.
 
 AutoBound skips locked donors and leaves every lock in place. If the roster is over capacity and no safe donor remains, it gives you control. Free enough slots or unlock a spare, then press **F9**.
 
@@ -44,6 +46,8 @@ Run these commands in PowerShell from the repository root.
 
 | Command | Result |
 |---|---|
+| `.\AutoBound.cmd -Speed 1` | Run using the selected in-game speed. |
+| `.\Resume.cmd -Speed 50` | Resume with a 50× target. The range is 1–1000. |
 | `.\AutoBound.cmd -Waves 3` | Start at W1 and return control after W3. |
 | `.\AutoBound.cmd -Waves 1 -SkipStand` | Start a new run and play W1 without buying a Stone with Originite. This can still replace your save. |
 | `.\Resume.cmd -Waves 10` | Continue through W10. The limit is the final wave number across all launches. |

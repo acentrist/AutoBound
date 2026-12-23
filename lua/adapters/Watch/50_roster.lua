@@ -7,7 +7,15 @@ local function mode(enabled)
    W.present(enabled and "absorb on"or "absorb off")
    W.issue("absorb_mode","absorb",{enabled=enabled},function()
       if (not not b.absorbMode)==enabled then return {enabled=enabled}end
-   end,function()return not b.imprintModal and (not not b.absorbMode)~=enabled end)
+   end,function()
+      return not b.imprintModal and not b.classSelect and not b.awakeningModal
+         and not uiLocked and b.mode=="spin"and (not not b.absorbMode)~=enabled
+   end,nil,nil,function()
+      -- This flag selects how the next drop is interpreted. It does not
+      -- consume a donor. The game's picker, preview and drop still must agree.
+      for _,u in ipairs(b.rosterUnits)do assert(not u._held,"Unit already held")end
+      b.absorbMode=enabled
+   end)
    return true
 end
 local function contains(u)
@@ -58,23 +66,27 @@ function W.imprint(t)
    if not m then return W.wait("imprint panel")end
    assert(m==q.modal and m.victim==q.donor and m.absorber==q.host,"Imprint pair changed")
    W.present("imprint "..(q.action or "normal"))
-   local effect=q.info.effect
-   local slot=q.index or (m.preview.action or {}).slot
-   local targets=W.targets()
-   local prefix="imprint_"..effect
-   local id=slot and prefix.."_"..slot or prefix
-   -- Convert is numbered by its position in the button list. It is not
-   -- attached to an occupied slot. Match only the individual button.
-   if effect=="convert"then
-      id=nil
-      for _,v in ipairs(targets)do
-         if type(v.id)=="string"and v.id:match("^imprint_convert_%d+$")then
-            assert(not id,"Ambiguous conversion")
-            id=v.id
+   local function button()
+      local effect=q.info.effect
+      local slot=q.index or (m.preview.action or {}).slot
+      local targets=W.targets()
+      local prefix="imprint_"..effect
+      local id=slot and prefix.."_"..slot or prefix
+      -- Convert is numbered by its position in the button list. It is not
+      -- attached to an occupied slot. Match only the individual button.
+      if effect=="convert"then
+         id=nil
+         for _,v in ipairs(targets)do
+            if type(v.id)=="string"and v.id:match("^imprint_convert_%d+$")then
+               assert(not id,"Ambiguous conversion")
+               id=v.id
+            end
          end
       end
+      if id and W.find(id,targets)then return id end
    end
-   if not id or not W.find(id,targets)then return W.wait("imprint button "..(id or prefix))end
+   local id=W.fast and "imprint"or button()
+   if not id then return W.wait("imprint button "..q.info.effect)end
    W.issue("intake",id,q.info,function()
       if W.b.imprintModal or #W.b.rosterUnits~=q.count-1 then return end
       assert(contains(q.host)and not contains(q.donor),"Wrong roster removal")
@@ -82,6 +94,7 @@ function W.imprint(t)
       assert(q.expected.level==after.level and W.json(q.expected.imprints)==W.json(after.imprints),
              "Intake yield changed")
       t.intake=nil
+      if W.fast then t.lastIntake=W.clock()end
       if q.info.reason=="reserve"then t.redeemed=true end
       return {id=after.id,level=after.level,count=q.count-1,marks=after.imprints}
    end,function()
@@ -89,7 +102,14 @@ function W.imprint(t)
              and W.knownId(m.victim)==q.info.victim and W.knownId(m.absorber)==q.info.receiver
              and not m.victim.absorbLocked and contains(m.victim)and contains(m.absorber)
              and #W.b.rosterUnits==q.count and m.pending and m.pending.id==q.info.signature
-             and m.preview and m.preview.maxSlots==q.capacity
+             and m.preview and m.preview.maxSlots==q.capacity and not W.b._imprintModalResolve
+   end,nil,nil,function()
+      -- Use the same native resolution as the game's imprint panel. The
+      -- previously verified preview owns both objects and the chosen slot.
+      local b=W.b
+      b.imprintModal=nil
+      b._imprintModalResolve={victim=q.donor,absorber=q.host,slot=q.index or m.chosenSlot,action=q.action}
+      b:dropRoster(q.donor)
    end)
    return true
 end
@@ -99,7 +119,7 @@ function W.train(t,deploy)
          if mode(false)then return true end
          return W.separateReceiver(t.separate)
       end
-      if W.time()<t.separate.readyAt then return W.wait("receiver landing")end
+      if W.clock()<t.separate.readyAt then return W.wait("receiver landing")end
    end
    local v,team,raw=W.view()
    local a,reserve

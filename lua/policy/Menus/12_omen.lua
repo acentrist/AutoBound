@@ -3,21 +3,30 @@
 do
 local F,C,P=Expedition.pilot,Expedition.choices,Expedition.policy
 local function state(units)
-   local s={archers=0,blind=0,earthquake=0,stored=0}
+   local s={archers=0,blind=0,earthquake=0,stored=0,prisms=0}
+   -- A support can outlevel the recruiter. Use the same Overlord owner
+   -- as the shop and doors. An unpromoted first Prism still counts.
+   local leader=F.line(units).leader
    for _,u in ipairs(units)do
-      if not u.follower then
-         if u.grade=="prism"then
-            if u.symbol=="A"and (not s.a or u.level>s.a.level)then s.a=u
-            elseif u.symbol=="W"and (not s.w or u.level>s.w.level)then s.w=u
-            elseif u.symbol=="D"then s.stored=s.stored+1 end
-         elseif u.symbol=="A"and (u.grade=="advanced"or u.grade=="rare")then
-            s.archers=s.archers+1
-            if P.count(u,"blind")<5 then s.blind=s.blind+1 end
-            if P.count(u,"earthquake")==0 then s.earthquake=s.earthquake+1 end
-         end
+      if not u.follower and u.grade=="prism"then
+         if u.symbol=="A"then
+            s.prisms=s.prisms+1
+            if not s.a or u.level>s.a.level then s.a=u end
+         elseif u.symbol=="W"and (not s.w or u.level>s.w.level)then s.w=u
+         elseif u.symbol=="D"then s.stored=s.stored+1 end
       end
    end
+   s.a=leader or s.a
    s.ready=s.w and s.w.owner=="W09"and s.w.level>=95
+   local prism=s.ready and s.prisms>=2
+   for _,u in ipairs(units)do
+      if not u.follower and u~=s.a and u.symbol=="A"and
+         (prism and u.grade=="prism"or not prism and (u.grade=="advanced"or u.grade=="rare"))then
+         s.archers=s.archers+1
+         if P.count(u,"blind")<5 then s.blind=s.blind+1 end
+         if P.count(u,"earthquake")<(prism and 5 or 1)then s.earthquake=s.earthquake+1 end
+      end
+   end
    s.capacity=P.count(s.a,"overlord")+s.stored
    return s
 end
@@ -29,6 +38,7 @@ local function need(s,x)
       if sym=="D"and s.capacity<3 then return 94,"follower capacity"end
       if sym=="W"and s.a and P.count(s.a,"majesty")<5 then return 93,"majesty"end
       if sym=="D"and s.capacity<5 then return 92,"overlord"end
+      if s.ready and sym=="A"and s.prisms<7 then return 91,"support"end
       return 90,"prism"
    end
    if grade=="legendary"then
@@ -37,7 +47,7 @@ local function need(s,x)
    end
    if s.ready and sym=="A"then
       if grade=="advanced"and s.blind>0 then return 70,"blind"end
-      if (grade=="advanced"or grade=="rare")and s.archers<5 then return 69,"archer"end
+      if s.prisms<2 and (grade=="advanced"or grade=="rare")and s.archers<5 then return 69,"archer"end
    end
    if s.ready and s.a then
       if sym=="D"and grade=="rare"and P.count(s.a,"execute")<5 then return 65,"execute"end

@@ -26,7 +26,7 @@ Move the pointer normally to see the game's tooltips and imprints. During this l
 
 ## How the session works
 
-The [driver](../lua/adapters/Watch) runs after a normal game draw. It reads the active controller context, locates enabled targets and checks them again on a later frame. It dispatches the game's named actions or activates a rendered control through the controller bridge. A few controls need a game-local point, such as a right-click on an inventory icon or a selected reel cell. It never moves your Windows cursor or queues simulated LÖVE mouse events.
+The [driver](../lua/adapters/Watch) checks the active screen after each draw. It calls native actions and observes the result before issuing another command. The [update loop](../lua/adapters/Watch/80_clock.lua) can also read reel stops and finish a sequence of roster changes between draws. A few controls need a game-local point, such as a right-click on an inventory icon or a selected reel cell. It never moves your Windows cursor or queues simulated LÖVE mouse events.
 
 | Screen | What you should see | What confirms the operation |
 |---|---|---|
@@ -36,7 +36,7 @@ The [driver](../lua/adapters/Watch) runs after a normal game draw. It reads the 
 | Preparation | Claim eligible Stones, hire early and visit the shop for purchases, redraws or uncertain stock. | Purchases require the displayed item, its new level and the expected Essence balance. AutoBound returns to the field before a spin. |
 | Reels | Activate eligible manual cores, choose a visible symbol, spin, stop Hammer reels when armed and evaluate Nudge. | The game reports the charge, counters, individual stops and resulting board. A Stone spin spends its credit separately. |
 | Roster | Select a donor, lift it, overlap the recipient, drop it and use the imprint dialog. Place the retained fighters. | The preview must match both units, signature and slot capacity. The receipt must match the donor removal, level and every resulting mark. |
-| Battle | The native battle runs with the player's chosen speed. | The driver observes the admitted actors, HP, shield and wave result. It sends no battle controls and never sets or restores speed. |
+| Battle | The game resolves each fight at the requested pace when possible. | The driver checks the admitted actors, HP, shield and wave result. The speed selector stays at your chosen setting. |
 
 Each operation requires a receipt before the next one. If a single absorption grants several awakenings, the driver waits for each available hand, even when the field briefly reappears between them. An unexpected screen, changed hand or unverified payment stops play. The driver does not repeat a purchase on timeout. Stopping while holding a unit returns it to its original position and clears the hold.
 
@@ -84,6 +84,6 @@ If a menu appears stuck, check the latest console line. **Not ready for** means 
 
 Use `-LovelyZip` for a local copy of the pinned archive. Use `-GameDir` or `-SteamExe` to override library discovery. For offline checks, `-AssembleOnly` compiles the player without launching Steam or installing a DLL. Pass `-RunDir` with that switch to choose a fresh output directory.
 
-During battle, the console shows paid slots, Phantom and Seraph levels, Overlord level, followers and archers with both Blind and Earthquake. The admission count excludes any retiring boss follower. If several Seraphs are present, Overlord refers to the highest-level Seraph, with roster order breaking ties. A zero level indicates that the final class is absent.
+During battle, the console shows paid slots, Phantom and Seraph levels, Overlord level, followers and archers with both Blind and Earthquake. The admission count excludes any retiring boss follower. The lead Seraph has the highest Overlord level, with unit level breaking ties. Other Seraphs can contribute to the control count. A zero level indicates that the final class is absent.
 
 The console labels special waves. Waves ending in 5 are Judgement. Waves ending in 0 have a boss. Gatekeepers start at W100 and recur every 50 waves. In the [breach tests](Mechanics.md#entry-progress-and-defeat), a breach on a multiple of five took the base to zero HP.

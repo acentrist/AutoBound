@@ -7,6 +7,7 @@ function W.pause(reason)
    local p=W.pending
    if p and p.up and p.name=="menu_resume"then W.resumed=true end
    W.manual=true
+   W.preparingSince,W.timing=nil,nil
    W.pending,W.prompt,W.stopKey,W.resumeKey=nil,nil,nil,nil
    W.status(reason.." | Manual control | Press F9 to resume AutoBound",true)
 end
@@ -73,11 +74,11 @@ local function resume()
       assert(not a.pick,"Close the rate-up picker first")
       W.favorites,W.standChecked,W.resumeShown=nil,nil,nil
       -- A manually accepted dialog briefly exposes the old stage controls.
-      if W.readyAt then W.readyAt=math.max(W.readyAt,W.time()+W.pacing.menuSettle)end
+      if W.readyAt then W.readyAt=math.max(W.readyAt,W.clock()+W.pacing.menuSettle)end
    else
       assert(phase=="spin"or battlefield and battlefield.mode=="battle","Wait for the field")
       resumeField()
-      W.readyAt=W.time()
+      W.readyAt=W.clock()
    end
    if W.done then return end
    W.clearInput()

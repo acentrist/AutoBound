@@ -32,7 +32,7 @@ class MenuCatalog(unittest.TestCase):
         config, _ = menus.compile_menus(menus.sources())
         self.assertEqual(config["offers"]["targets"], "26 15 07 04 12 22 19 27".split())
         self.assertEqual(config["offers"]["other"], "39 23 20 30 31 18 13 11 16 08 36".split())
-        self.assertEqual(config["offers"]["items"], "51 02 03 06 07 01 11 16 25 31 32 33 34 35 36 38".split())
+        self.assertEqual(config["offers"]["items"], "51 02 03 06 07 01 11 16 25 31 32 33 34 35 36 15".split())
         self.assertEqual(config["spares"], "29 14 38 28 05 33 40 34 35 24 17 06 03 01 09 21 02 25 37 32".split())
         self.assertEqual(config["manual"], ["12", "04", "07", "26"])
 
@@ -455,7 +455,7 @@ class Decisions(unittest.TestCase):
                         windows.add(x["wave"])
         self.assertEqual((saved, len(windows)), (280, 21))
         self.assertEqual(results, {("core", True): 54, ("core", False): 112,
-                                   ("shop", True): 78, ("shop", False): 75,
+                                   ("shop", True): 75, ("shop", False): 78,
                                    ("door", True): 3, ("door", False): 8})
         self.assertEqual(alternatives, {"gold": 6, "essence": 2})
 

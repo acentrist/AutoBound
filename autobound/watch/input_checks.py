@@ -312,8 +312,10 @@ def confirm(name, info, receipt):
                 and receipt["active"] is True and receipt["gold"] == info["gold"] - c - extra >= 0,
                 "Spin charge mismatch")
         credit = info["credits"] > 0
-        require(receipt["credits"] == info["credits"] - int(credit) and (not credit or c == 0)
-                and receipt["paid"] == info["paid"] + int(c > 0)
+        discounted = receipt.get("zeroPaid", False)
+        require(type(discounted) is bool and (not discounted or not credit and c == 0)
+                and receipt["credits"] == info["credits"] - int(credit) and (not credit or c == 0)
+                and receipt["paid"] == info["paid"] + int(c > 0 or discounted)
                 and (bool(info.get("stone")) == (name == "stone_spin"))
                 and (name != "stone_spin" or credit and not extra), "Spin counter mismatch")
     elif name == "hammer_stop":

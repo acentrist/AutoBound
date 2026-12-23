@@ -21,7 +21,7 @@ function W.door()
    W.present("door")
    local b=W.b
    local m=b.awakeningModal
-   if not m or not m.doors or m.t and m.t<W.pacing.reveal then return W.wait("door reveal")end
+   if not m or not m.doors or not W.fast and m.t and m.t<W.pacing.reveal then return W.wait("door reveal")end
    local function read()
       local offer=b.endless.doorOffer
       local cards={}
@@ -48,6 +48,11 @@ function W.door()
    end,function()
       return b.awakeningModal==m and W.json(read())==W.json(cards)and depth==b.endless.doorDepth
           and held(inventory)and gold==coins and essence==jungsu
+   end,nil,nil,function()
+      local selected=assert(package.loaded["src.game.endless"].chooseDoor(b,pos))
+      assert(selected.reward==reward,"Door reward changed")
+      if b.awakeningModal==m then b.awakeningModal=nil end
+      assert(__slotEndlessDoorReward(selected),"Door reward declined")
    end)
 end
 local function swap(r,h,active)
@@ -207,12 +212,17 @@ local function canStay(t)
    W.record("state",{shopSkipped={cycle=ui._itemOfferCycleId,offer=v}})
    return true
 end
+-- The sections share an absolute LÖVE deadline even after the wave ends.
+function W.sectionReady()
+   return love.timer.getTime()>=(ui._shopModeLockUntil or 0)
+end
 local function toggle(open,t)
    W.present(open and "shop entry"or "shop exit")
+   if not W.sectionReady()then return W.wait("shop section cooldown")end
    local p=open and "section_shop"or "section_battlefield"
    return W.issue(open and "shop_open"or "shop_close",p,{open=open},function()
       if (not not ui._shopMode)==open and (not open or (ui._itemOffers and #ui._itemOffers>0))then
-         t.shopReady=W.time()+.12
+         t.shopReady=W.clock()+.12
          if not open then t.shopped=true end
          return {open=open}
       end
@@ -232,7 +242,7 @@ function W.shop(t)
       end
       return toggle(true,t)
    end
-   if t.shopReady and W.time()<t.shopReady then return true end
+   if t.shopReady and W.clock()<t.shopReady then return true end
    if refreshing()then return W.wait("shop refresh")end
    W.present("shop")
    local v=offer(t)
@@ -252,7 +262,7 @@ function W.shop(t)
          if v.free and ui._freeRerollPending then return end
          if W.json(shopCards())==W.json(v.cards) and ui._itemRerollCost==v.price and not v.free then return end
       end
-      t.shopStep=v.step+1;t.shopReady=W.time()+.10
+      t.shopStep=v.step+1;t.shopReady=W.clock()+.10
       return {essence=jungsu,id=a.id,level=it and W.level(a.id)}
    end,function()
       return ui._shopMode and not refreshing()and jungsu==v.essence and W.json(shopCards())==W.json(v.cards)

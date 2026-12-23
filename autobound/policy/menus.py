@@ -59,8 +59,8 @@ SPARES = ("JokerGrin TornNote GreedyPearl ChaliceGreed CoinSack ResonoscopeChain
           "DoubleLedger TricksterCube CycleBell EchoShell").split()
 ITEMS = ("DecoyDummy SturdyShield FirstAid FrontlineArmor DustCloak SturdyFist HealingSpring SolitaryOath "
          "CrownOfBlades WarriorTraining ArcherTraining SpearmanTraining MageTraining CavalryTraining "
-         "DuelistTraining RapidFireManual").split()
-KEEP = {"SturdyFist", "ArcherTraining", "BurningHeart", "DecoyDummy"}
+         "DuelistTraining ScatterScope").split()
+KEEP = {"SturdyFist", "ArcherTraining", "ScatterScope", "NecklaceOfUnity", "BurningHeart", "DecoyDummy"}
 # Sanctum guarantees Rare or better. Gambit has the next best Legendary+ chance.
 STAND = {"SanctumStone": "17", "GambitStone": "15", "BlessingStone": "14", "MileStone": "08",
          "RiftStone": "09", "BreezeStone": "02", "OriginStone": "01"}
@@ -124,7 +124,7 @@ def compile_menus(data):
         cores[k] = kind
         record("core", k, core["name_en"], kind, rank, core.get("machine", "both"))
 
-    conditional = set(ITEMS) | {"NecklaceOfUnity"}
+    conditional = set(ITEMS)
     require(conditional | KEEP <= item_ids.keys(), "Unknown gear")
     for k, item in sorted(data["items_stage1"].items()):
         name = item["key"]

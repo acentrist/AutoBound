@@ -1,6 +1,20 @@
 # Measuring battle speed
 
-## Pauses within a fixed update loop
+## Visible player
+
+Both launchers target 100× by default. Set `-Speed` to an integer from 1 to 1000. At 1, AutoBound leaves the update loop alone. At higher targets it calls the game's update function several times per draw and returns to the event loop after about 30 ms of work. The target applies to the total battle rate, including the selected in-game speed. Time spent rendering and waiting for new controls still counts toward real elapsed time.
+
+The [clock](../lua/adapters/Watch/80_clock.lua) samples Hammer and Nudge at 60 Hz in game time. It lets the active core card use elapsed game time for its reveal. The renderer still finishes each card and the selection still needs a receipt. Combat begins with small steps. Later steps depend on the shortest remaining Blind or stun on living enemies, with stricter checks for Gatekeepers. The game decides every hit, death and outcome.
+
+The console reports the last sampled combat time divided by real battle time. Preparation covers the interval from the preceding settlement to the next admission. It includes shopping, spins, selection and absorption. Menu startup is separate. F8 stops acceleration, and F9 starts a new time budget without catching up.
+
+## Late-wave timing
+
+The visible trial uses an isolated Stage 1 profile with real spins, transfers, menu choices, recruitment and battle settlement. It starts at W1300 with a supplied team. Each gatekeeper can outgrow the followers even when the player sustains its target speed. At around 415.65 battle seconds, overtime reaches its 1 billion damage multiplier limit. After the limit, a fresh recruit's attack grows by a factor of 1.018 per wave against 1.036 for enemy HP. Their ratio doubles roughly every 40 waves, assuming the same opponents, bonuses and recruit ages.
+
+For three-card core offers, measure from the first observed hand or accepted redraw to the first selection, redraw or skip request. The original median was 1.067 s across 13 offers. With the individual reveal clocks accelerated, the median was 0.051 s across 31 offers. Selection still waits for Slotbound to finish revealing the cards.
+
+## Historical fixed-step experiments
 
 The [isolated contacts](../output/stage1-27477013/experiments/pauses-27477013-29b8bba929af/pauses.json) pair normal skills with disabled casting at W1 and W1000. Blood Price and Blood Rampage each caused five stopped updates per cast. Condemning Strike, Assault Strike and Frenzied Assault caused four. Judgments Radiance caused seven. None of the muted contacts stopped the clock. A shorter duration alone cannot establish the cause in older runs.
 
@@ -8,7 +22,7 @@ The combined Vanguard and Pivot collector supplies one 1/60 second update at a t
 
 **The expedition runs without a frame wait.** Slotbound's private battlefield receives one 1/60 second update at a time. The in-game 1×, 2× and 3× button and the measured ratio of battle time to wall time are different quantities. The button can request more work per update. Only a shorter wall time for the same work helps reach W1000 sooner.
 
-## Measure an actual run
+### Expedition timing
 
 The verified Hammer 947 clear spent 15,524.57 of 15,604 seconds in combat. The 4,232 paid and free spin actions took 60.85 seconds. At a fixed 1/60 input step the whole attempt averaged 12.04×. Reaching 100× with those outcomes would take roughly 6,595 battle updates per second, up from 764.
 

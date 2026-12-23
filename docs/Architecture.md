@@ -43,18 +43,20 @@ For example, [the private session](../lua/capture/Lab/98_journey.lua) creates a 
 |---|---|---|
 | [Expedition](Expedition.md) | A detached run inside Slotbound uses supplied research, a draw label, game handlers, direct placement and controlled selection. | The chosen decisions and the installed combat engine produced that particular path. Animation delays and physical clicks are outside this test. |
 | [Practice](Practice.md) | The game loads the active profile. A driver dispatches callbacks and can set up interactions directly. | The observed transactions and battles settled with those unlocks. A blocked mouse click can still go undetected. |
-| [Watch](Watch.md) | The adapter resolves controls from the current screen and calls the native controller or roster selection methods during preparation. Speed is read-only. | The game displays the menus and settles actions and battles at normal render timing. |
+| [Watch](Watch.md) | The adapter resolves controls from the current screen and calls the native controller or roster selection methods during preparation. The player batches native updates between draws. | The game displays the menus and settles each operation and battle. The step size affects draw consumption and combat outcomes. |
 | [Replay](../autobound/policy/policy_replay.py) | A separate LuaJIT state recomputes decisions from archived inputs. Python checks the ledger. | Replay checks consistency without running a second battle. It cannot determine whether another draw would win. |
 
 The visible player leaves saves, achievements and leaderboard processing to Slotbound. The practice and expedition tools retain their isolation. Internal observations can include the current reel strips. The checkout uses the installed game files.
 
 ### Following a visible transaction
 
-The [draw hook](../lua/adapters/Watch/90_loop.lua) observes the current state. It then settles the previous operation or asks the active screen for a new one. Only one operation can be outstanding. The [controller dispatcher](../lua/adapters/Watch/02_events.lua) checks the active section, current control and action-specific preconditions on a later frame. Purchases need a visible shop offer. Roster moves have separate lift, overlap and drop steps. The game's controller bridge can translate a rendered target into its internal press and release handlers. The launcher generates no OS pointer input.
+The [draw hook](../lua/adapters/Watch/90_loop.lua) observes the current state. It then settles the previous operation or asks the active screen for a new one. Only one operation can be outstanding. The [controller dispatcher](../lua/adapters/Watch/02_events.lua) checks the active section, control and action-specific preconditions before dispatch. Purchases need a visible shop offer. Roster moves have separate lift, overlap and drop steps. The game's controller bridge can translate a rendered target into its internal press and release handlers. The launcher generates no OS pointer input.
 
 The [player tests](../tests/checks/test_player.py) run the assembled Lua against a deterministic screen fixture. They check handler identity, normal and resumed entry, single-run termination and control handoff. The launcher test connects LuaJIT to a real named pipe while simulating Steam and the game process.
 
 The [historical fixtures](../tests/watch/replay.py) exercise receipt checks with the same decision and screen modules. Their file writers, profile isolation and private slot restoration live under `tests/`. The [journal verifier](../autobound/watch/receipts.py) remains available for archived sessions through `python -m autobound watch --progress` and `--verify`. The player does not load any of those modules.
+
+The [clock](../lua/adapters/Watch/80_clock.lua) wraps `love.update` while automation owns the controls. It limits wall time per batch and samples enemy control after each step. During a large battle step, a temporary speed getter applies only to that update. The selected 1×, 2× or 3× setting stays intact. A save prompt, pause or manual takeover discards accumulated time. Reel and roster receipts can resolve inside a batch. Other actions yield to a new draw for updated controls.
 
 The [turn driver](../lua/adapters/Watch/60_turn.lua) decides which screen can act next. Each adapter waits for the game to confirm its own operation.
 

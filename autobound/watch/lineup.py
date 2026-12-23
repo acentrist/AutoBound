@@ -69,6 +69,8 @@ def inspect(info, receipt):
             "Roster at admission changed")
     entered = []
     costs = followers = dual = phantom = seraph = overlord = 0
+    leader = None
+    controls = set()
     for u in roster:
         if u.get("follower"):
             if u.get("boss") and u.get("leaves") == wave:
@@ -85,11 +87,14 @@ def inspect(info, receipt):
             if u.get("owner") == "W09":
                 phantom = max(phantom, u["level"])
             elif u.get("owner") == "A09":
-                if u["level"] > seraph:
-                    seraph, overlord = u["level"], marks.get("overlord", 0)
-            elif u["symbol"] == "A" and u["grade"] in ("advanced", "rare"):
-                dual += int("blind" in marks and "earthquake" in marks)
+                rank = marks.get("overlord", 0)
+                if (rank, u["level"]) > (overlord, seraph):
+                    leader, seraph, overlord = u["id"], u["level"], rank
+            if (u.get("symbol") == "A" and u["grade"] in ("advanced", "rare", "prism")
+                    and "blind" in marks and "earthquake" in marks):
+                controls.add(u["id"])
         entered.append(u["id"])
+    dual = len(controls - {leader})
     require(entered == ids and len(ids)-followers == receipt["fighters"], "Wrong admission identities")
     require(costs == info["paid"] <= PAID_SLOTS, "Unexpected slot use")
     expected = dict(phantom=phantom, seraph=seraph, overlord=overlord, followers=followers, dual=dual, paid=costs)

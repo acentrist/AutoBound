@@ -4,6 +4,8 @@ W.frame,W.closed,W.wave,W.accepted=0,0,0,0
 W.start=love.timer.getTime()
 W.muted={}
 function W.time()return love.timer.getTime()-W.start end
+-- UI readiness uses simulated seconds. Timeouts and progress always use wall time.
+function W.clock()return W.simTime or W.time()end
 local function quote(s)
    return '"'..s:gsub('[%z\1-\31\\"]',function(c)
       if c=='"'then return '\\"'elseif c=='\\'then return '\\\\'end

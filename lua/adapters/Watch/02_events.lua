@@ -1,12 +1,12 @@
--- Each command is tied to one screen and one native interaction. Resolve
--- controls again on a later draw. A late receipt never resends a purchase.
+-- Each command is tied to one screen and one native interaction. Check
+-- the outcome again after a native update. A late receipt never resends a purchase.
 do
--- Wall time in seconds. Always recheck on a later draw, even for a Hammer stop.
+-- Pacing in seconds. Transaction deadlines always use wall time.
 local pacing={field=.08,shop=.08,stones=.08,modal=.12,intake=.095,menu=.18,menuSettle=.6,
               frameCap=.04,timeout=12,spinTimeout=90,dragStep=.06,reveal=2.2}
 W.pacing=pacing
 local function inputDelay(name,control)
-   if control.via=="hammer"then return 0 end
+   if W.fast or control.via=="hammer"then return 0 end
    if name=="intake"then return pacing.intake end
    return pacing[control.screen]or pacing.menu
 end
@@ -37,6 +37,7 @@ end
 local function locate(c,p)
    local screen,ctx=W.surface()
    if screen~=c.screen then return end
+   if c.via=="native"then return true end
    if c.via=="hammer"then return slot.spin and slot.spin.active end
    if c.via=="symbol"then return ui._manualCoreTargetingKey and lastLayout and lastLayout.grid end
    local targets=Controller.bridge.targets(ctx)or {}
@@ -65,7 +66,9 @@ local function point(r)
 end
 local function deliver(p,r)
    local c=p.control
-   if c.via=="action"then
+   if c.via=="native"then
+      p.invoke()
+   elseif c.via=="action"then
       Controller.runAction(c.command)
    elseif c.via=="hammer"then
       assert(slot:canHammerFateStop(p.info.col) and slot:requestHammerFateStop(p.info.col),"Hammer stop refused")
@@ -89,7 +92,7 @@ local function deliver(p,r)
    end
    return "activate",true
 end
-function W.issue(name,id,details,ack,guard,timeout,ready)
+function W.issue(name,id,details,ack,guard,timeout,ready,invoke)
    W.check()
    assert(not W.inBattle and not (W.b and W.b.mode=="battle")and name~="speed","Combat input is disabled")
    assert(not W.done and not W.inspect and not W.pending and type(ack)=="function","Input not permitted")
@@ -98,6 +101,10 @@ function W.issue(name,id,details,ack,guard,timeout,ready)
    local route=assert(W.routes[name],"Unknown action "..name)
    local screen=route.screen
    local c={id=id,screen=screen,via=route.via,command=route.command}
+   if W.fast and invoke then
+      c.via="native";c.command=nil
+      if name=="stone"then c.screen="field"end
+   end
    local target=locate(c,{info=details,name=name})
    if not target then return W.wait(screen.." / "..id)end
    -- A resumed field can list all eight cores while their toolbar is
@@ -108,10 +115,10 @@ function W.issue(name,id,details,ack,guard,timeout,ready)
    end
    if icon and not visible(target)then return W.wait("equipped core in view")end
    local now=W.time()
-   local imprint=name=="intake"
+   local imprint=name=="intake"and c.via~="native"
    local delay=inputDelay(name,c)
    local p={id=W.accepted+1,name=name,control=c,info=details,start=W.frame,issued=now,delay=delay,
-            last=now,imprint=imprint,icon=icon,sliding=imprint and not visible(target),
+            last=now,invoke=invoke,imprint=imprint,icon=icon,sliding=imprint and not visible(target),
             deadline=now+(timeout or pacing.timeout),guard=guard,ready=ready,ack=ack}
    W.pending=p
    W.record("request",{action=p.id,name=name,control=c,info=details})
@@ -137,11 +144,11 @@ function W.poll()
       end
    elseif W.time()>p.deadline then
       error("Not ready for "..p.name.." / "..p.control.id)
-   elseif W.frame>p.start then
+   elseif W.fast or W.frame>p.start then
       -- A single slow draw cannot stand
       -- in for the native animation. Observe several consecutive frames.
       local now=W.time()
-      p.delay=p.delay-math.min(pacing.frameCap,now-p.last)
+      p.delay=W.fast and 0 or p.delay-math.min(pacing.frameCap,now-p.last)
       p.last=now
       -- Sliding controls can still be listed outside the viewport.
       if p.sliding then
@@ -150,7 +157,6 @@ function W.poll()
          p.sliding=nil;p.delay=inputDelay(p.name,p.control)
       end
       if p.delay>0 then return true end
-      W.check(true)
       assert(not W.inBattle and not (W.b and W.b.mode=="battle"),"Battle already underway")
       if p.guard then assert(p.guard(),"Stale control for "..p.name)end
       if p.ready and not p.ready()then return true end
@@ -163,6 +169,7 @@ function W.poll()
       assert(target,"Lost control "..p.control.id.." for "..p.name)
       if p.icon then assert(W.coreButton(p.info.id)==p.control.id,"Equipped core changed")end
       if (p.imprint or p.icon)and not visible(target)then p.sliding=true;return true end
+      W.check(true)
       local step,done=deliver(p,target)
       if not step then
          if p.control.via=="roster"and not p.held then return true end

@@ -85,8 +85,8 @@ class Reconstruction(unittest.TestCase):
         self.assertEqual(counts["plan"], 151)
         self.assertEqual(counts["battle"], 151)
         self.assertEqual(counts["intake"], 2433)
-        # Cover all intakes, including late upgrades and both allocation changes.
-        expected = dict(same=1562, reserveD=205, recruits=586, defer=0, reserve=80)
+        # A second Prism A can change either end of an intake in a historical hand.
+        expected = dict(same=1264, prism=298, reserveD=205, recruits=586, defer=0, reserve=80)
         self.assertEqual({key: counts[key] for key in expected}, expected)
         self.assertEqual(counts["retired"], 0)
         self.assertEqual(counts["replace"], 14)

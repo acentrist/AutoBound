@@ -97,6 +97,9 @@ local function arm(t,v)
    return true
 end
 function W.spin(t,stone)
+   -- A full jackpot can leave the spin button visible during the
+   -- final transfer. Never dispatch a second spin in that same update.
+   if t.lastIntake and W.clock()<=t.lastIntake then return W.wait("settling absorption")end
    local grid=W.grid()
    if not grid then return W.wait("reel display")end
    local v={grid=grid,price=W.price(),gold=coins,n=spinsInWave+1,left=spinsLeft,credit=freeSpinCredits>0}
@@ -112,7 +115,10 @@ function W.spin(t,stone)
       local cost=v.gold-coins-extra
       assert(cost>=0 and cost<=v.price and (not v.credit or cost==0),"Unexpected spin charge")
       assert(freeSpinCredits==credits-(v.credit and 1 or 0),"Spin credit mismatch")
-      assert(paidSpinsInWave==paid+(cost>0 and 1 or 0),"Paid spin mismatch")
+      -- Stacked discounts can reduce an ordinary paid spin to zero.
+      -- Unlike a free credit or a waiver it still increments the paid counter.
+      local discounted=cost==0 and not v.credit and lastSpinWasPaid==true and lastPaidSpinCost==0
+      assert(paidSpinsInWave==paid+((cost>0 or discounted)and 1 or 0),"Paid spin mismatch")
       if cost>0 and lastPaidSpinCost~=nil then
          assert(lastPaidSpinCost==cost,"Charge differs from displayed payment")
       end
@@ -122,7 +128,7 @@ function W.spin(t,stone)
       if t.armed[Core.HammerOfFate]then t.hammered=true end
       t.commands=nil;t.quote=nil
       t.active=current;t.armed={};t.stone=nil
-      return {gold=coins,credits=freeSpinCredits,paid=paidSpinsInWave,active=true,cost=cost,extra=extra}
+      return {gold=coins,credits=freeSpinCredits,paid=paidSpinsInWave,active=true,cost=cost,extra=extra,zeroPaid=discounted or nil}
    end,function()
       return not W.spinning()and coins==v.gold and spinCount==total and freeSpinCredits==credits
          and W.grid()==grid and spinsInWave+1==v.n and spinsLeft==v.left and W.price()==v.price

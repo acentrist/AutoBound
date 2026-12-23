@@ -1,0 +1,189 @@
+-- The opening solver still chooses and levels the first Phantom. After
+-- that, build the back line from actual Prism A drops. Keep the older
+-- allocation for formations that have not reached that transition.
+do
+local F,P,V,T=Expedition.pilot,Expedition.policy,Expedition.vanguard,Expedition.transfer
+local roster,absorb=F.roster,V.absorb
+local level=P.count
+local function ready(u)
+   return level(u,"blind")>0 and level(u,"earthquake")>0
+end
+local function earlier(a,b)
+   if a.level~=b.level then return a.level>b.level end
+   if T.cost(a)~=T.cost(b)then return T.cost(a)<T.cost(b)end
+   return a.id<b.id
+end
+local function preferLeader(a,b)
+   local x,y=level(a,"overlord"),level(b,"overlord")
+   if x~=y then return x>y end
+   return earlier(a,b)
+end
+-- Six support slots leave the Phantom and the lead Seraph on an eight-slot
+-- field. Keep four trained controllers during the transition from older saves.
+local maxSupport,minimumControl=6,4
+local recruit={"overlord","majesty","execute","relentless","transfer"}
+local support={"blind","earthquake","relentless","volley","transfer"}
+local phantom={"majesty","earthquake","lifesteal","relentless","transfer","volley"}
+-- Spread Earthquake first. Raise it to L5 once the back line is in
+-- place to shorten the cooldown from seven seconds to six. Stop Transfer
+-- at L4 for 40% per neighbour. L5 spreads 30% to three targets instead.
+local wanted={blind=5,earthquake=5,relentless=5,volley=5,transfer=4}
+local primary={overlord=5,majesty=5,execute=5,relentless=5,transfer=4}
+local function preferSupport(a,b)
+   if ready(a)~=ready(b)then return ready(a)end
+   local x=level(a,"blind")+level(a,"earthquake")
+   local y=level(b,"blind")+level(b,"earthquake")
+   if x~=y then return x>y end
+   if T.cost(a)~=T.cost(b)then return T.cost(a)<T.cost(b)end
+   return earlier(a,b)
+end
+local function needs(u,key)
+   -- Previously trained High Elves can keep their two control marks.
+   -- A third mark would displace one of them.
+   if u.grade=="prism"or key=="blind"then return level(u,key)<wanted[key]end
+   return key=="earthquake"and level(u,key)==0
+end
+local function goal(t)
+   local leader=t.seraph
+   local capacity=level(leader,"overlord")
+   if capacity<3 then return "D",capacity==0 and "first_recruit"or "recruits"end
+   if level(leader,"majesty")<primary.majesty then return "W","aura"end
+   if #t.archers<maxSupport-1 and t.free>0 then return "A","seraph"end
+   for _,u in ipairs(t.archers)do
+      if level(u,"earthquake")==0 then return "W","earthquake"end
+   end
+   if capacity<primary.overlord then return "D","power"end
+   if level(leader,"execute")<primary.execute then return "D","execute"end
+   if level(leader,"transfer")<primary.transfer then return "M","transfer"end
+   if level(leader,"relentless")<primary.relentless then return "D","relentless"end
+   for _,u in ipairs(t.archers)do
+      if needs(u,"blind")then return "A","blind"end
+      if needs(u,"relentless")then return "D","relentless"end
+   end
+   for _,u in ipairs(t.archers)do
+      if needs(u,"volley")then return "A","volley"end
+      if needs(u,"transfer")then return "M","transfer"end
+   end
+   if #t.archers>=maxSupport or t.free==0 then
+      for _,u in ipairs(t.archers)do
+         if u.grade=="prism"and needs(u,"earthquake")then return "W","earthquake"end
+      end
+      if level(t.hero,"earthquake")<wanted.earthquake then return "W","earthquake"end
+   end
+   return "A","support"
+end
+
+local function keep(t,u,role)
+   if T.cost(u)>t.free then return false end
+   t.keep[u.id]=role
+   t.free=t.free-T.cost(u)
+   return true
+end
+local function reserve(t)
+   local best
+   for _,u in ipairs(t.paid)do
+      if not t.keep[u.id]and u.symbol==t.target and u.level==1 and u.rank==1 and #u.imprints==0
+         and (u.grade=="normal"or u.grade=="advanced")and T.cost(u)<=t.free then
+         if not best or T.cost(u)<T.cost(best)or T.cost(u)==T.cost(best)
+            and u.grade=="normal"and best.grade~="normal"then best=u end
+      end
+   end
+   if best then keep(t,best,"seal");t.saved[t.target]=best end
+end
+
+function F.roster(v)
+   local t=roster(v)
+   if not t.late or not t.ready or t.hero.owner~="W09"or not t.seraph then return t end
+   local group={}
+   for _,u in ipairs(t.paid)do
+      if u.symbol=="A"and u.grade=="prism"then group[#group+1]=u end
+   end
+   if #group<2 then return t end
+   table.sort(group,preferLeader)
+   local leader=table.remove(group,1)
+   if T.cost(leader)+T.cost(t.hero)>v.limit then return t end
+   local previous=t.archers
+   t.prism=true
+   t.seraph=leader
+   t.saved,t.keep,t.free,t.archers={},{},v.limit,{}
+   keep(t,t.hero,"carry")
+   keep(t,leader,"seraph")
+   table.sort(group,preferSupport)
+   -- Never trade a developed line for six level-one bodies on resume.
+   -- A trained controller remains until its replacement has a partner.
+   local mature=0
+   for _,u in ipairs(previous)do if ready(u)then mature=mature+1 end end
+   local trained=0
+   for _,u in ipairs(group)do if ready(u)then trained=trained+1 end end
+   local stay=math.min(mature,math.max(0,minimumControl-trained))
+   local function add(u)
+      if #t.archers<maxSupport and not t.keep[u.id]and keep(t,u,"support")then
+         t.archers[#t.archers+1]=u
+         return true
+      end
+   end
+   for _,u in ipairs(previous)do
+      if stay>0 and ready(u)and add(u)then stay=stay-1 end
+   end
+   for _,u in ipairs(group)do
+      if #t.archers>=maxSupport-1 and not ready(u)then break end
+      add(u)
+   end
+   t.target,t.task=goal(t)
+   if t.task=="support"then
+      for _,u in ipairs(group)do add(u)end
+      t.target,t.task=goal(t)
+   end
+   if v.seal and t.task~="support"then reserve(t)end
+   -- During a conversion from an older lineup the remaining slot can
+   -- train a second Prism without giving up a reserved Bloodline donor.
+   if mature>0 and t.free>0 then
+      for _,u in ipairs(group)do add(u)end
+   end
+   for _,u in ipairs(previous)do
+      if ready(u)or u.rank>1 then add(u)end
+   end
+   return t
+end
+
+local function choose(t,tag)
+   local leader=t.seraph
+   if primary[tag]and level(leader,tag)<primary[tag]then return leader,recruit end
+   if wanted[tag]then
+      local best
+      for _,u in ipairs(t.archers)do
+         if needs(u,tag)
+            and (not best or level(u,tag)<level(best,tag)or level(u,tag)==level(best,tag)and earlier(u,best))then
+            best=u
+         end
+      end
+      if best then return best,support end
+   end
+   if tag=="majesty"and level(t.hero,tag)==0 or tag=="earthquake"and level(t.hero,tag)<wanted.earthquake then
+      return t.hero,phantom
+   end
+   if leader.level<95 or tag=="overlord"or tag=="timeless"or tag=="chain"then return leader,recruit end
+   for _,u in ipairs(t.archers)do
+      if u.grade=="prism"and u.rank<3 then return u,support end
+   end
+   if tag=="transfer"or tag=="lifesteal"then return t.hero,phantom end
+   return leader,recruit
+end
+
+function V.absorb(v,t,donor,deploy)
+   if not t.prism then return absorb(v,t,donor,deploy)end
+   if not donor and not deploy and v.used<=v.limit then return end
+   local victim
+   for _,u in ipairs(t.paid)do
+      local role=t.keep[u.id]
+      if donor==u.id and (not role or role=="seal")or not donor and not role then
+         if not victim or u.level<victim.level or u.level==victim.level and u.id<victim.id then victim=u end
+      end
+   end
+   if not victim then return end
+   local receiver,order=choose(t,victim.signature)
+   assert(receiver~=victim and t.keep[receiver.id],"Missing retained receiver")
+   return {victim=victim.id,receiver=receiver.id,imprints=order,
+           reason=donor and "reserve"or deploy and "train"or"capacity"}
+end
+end

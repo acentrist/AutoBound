@@ -2,6 +2,7 @@
 [CmdletBinding(PositionalBinding=$false)]
 param(
     [ValidateRange(0,9999)][int]$Waves = 0,
+    [ValidateRange(1,1000)][int]$Speed = 100,
     [string]$GameDir,
     [string]$SteamExe,
     [string]$LovelyZip,
@@ -89,7 +90,7 @@ try {
         }
         $channel = $id
     }
-    $player.Assemble($GameDir, $RunDir, $Waves, [bool]$Resume, [bool]$SkipStand, $channel)
+    $player.Assemble($GameDir, $RunDir, $Waves, $Speed, [bool]$Resume, [bool]$SkipStand, $channel)
     if ($player.InstalledBuild -ne $player.Build) {
         Write-Warning (("Slotbound build {0} is newer than catalog {1}. Continuing with runtime checks. " +
                        "An incompatible screen, save or transaction will stop this run.") -f $player.InstalledBuild, $player.Build)
@@ -138,6 +139,7 @@ try {
         if ($SkipStand) { Write-Host 'Skipping the opening Stone stand.' }
         else { Write-Host 'Stone purchases use Originite from your profile.' }
     }
+    if ($Speed -gt 1) { Write-Host "Target speed $($Speed)x. Actual speed depends on the encounter and your PC." }
     Write-Host 'In Slotbound, press F8 for manual control or F9 to resume AutoBound.'
     Write-Host 'Press Ctrl+C or Q here to stop AutoBound and leave Slotbound open.'
     Start-Process -FilePath $SteamExe -WindowStyle Hidden -ArgumentList @('-applaunch',[string]$player.SteamId,'--disable-console','--mod-dir',('"'+$mods+'"'))

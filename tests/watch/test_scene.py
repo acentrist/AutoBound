@@ -25,9 +25,10 @@ class WatchBoundary(unittest.TestCase):
         program, _, _ = assemble.compose()
         self.assertEqual(tuple(re.findall(r"^-- (Watch/\S+\.lua)$", program, re.M)), modules)
 
-    def test_only_screen_scoped_controller_calls(self):
+    def test_only_reviewed_game_calls(self):
         program, cfg, files = assemble.compose()
         self.assertEqual(cfg["waves"], 0)
+        self.assertEqual(cfg["speed"], 100)
         self.assertEqual(cfg["absorption"], "individual")
         self.assertNotIn("bulk", cfg)
         for key in ("Controller.padHeld", "imprint_absorbAll", "bulk_intake", "_absorbHold", "Expedition.hold"):
@@ -35,18 +36,36 @@ class WatchBoundary(unittest.TestCase):
         self.assertFalse(cfg["resume"])
         self.assertNotIn("Expedition/24_hammer.lua", files)
         self.assertTrue(all(not k.startswith(("Practice/", "Lab/", "Clock/", "Sprint/")) for k in files))
-        for pattern in (r"\blove\.(mousepressed|update|mousemoved|keypressed|mousereleased)\b",
+        for pattern in (r"\blove\.(mousepressed|mousemoved|keypressed|mousereleased)\b",
                         r"love\.timer\.(?!getTime)", r"math\.random", r"\bdebug\.", r"hitTest",
-                        r"__slotRequest", r"battleFastForward(?:Level)?\s*=[^=]",
+                        r"\b(?:gameOver|baseHP|_waveResolvedVictory|_waveTimeAcc|_waveEnemyBreached)\s*=[^=]",
+                        r"\b(?:b|battlefield)\.wave\.id\s*=[^=]", r"battleFastForward(?:Level)?\s*=[^=]",
                         r"(?i)fastforward(?:button)?rect", r'W\.(?:click|issue)\("speed"',
-                        r"love\.event\.push", r"_imprintModalResolve", r"(?m)^\s*(?:coins|jungsu)\s*=[^=]", r"love\.mouse\.", r"setPosition\("):
+                        r"love\.event\.push", r"\b(?:endBattle|onWaveEnd|beginBattle)\s*\(", r"(?m)^\s*(?:coins|jungsu)\s*=[^=]", r"love\.mouse\.", r"setPosition\("):
             self.assertIsNone(re.search(pattern, program), pattern)
         self.assertEqual(program.count("Controller.runAction("), 1)
+        reviewed = {"love.update": "Watch/80_clock.lua",
+                    "getBattleSpeedMultiplier": "Watch/80_clock.lua",
+                    "_imprintModalResolve": "Watch/50_roster.lua",
+                    "__slotRequest": "Watch/60_turn.lua",
+                    ":nudgeColumn(": "Watch/42_nudge.lua",
+                    "stone.useCard(": "Watch/35_preparation.lua"}
+        for token, expected in reviewed.items():
+            self.assertEqual([name for name in files if token in source_file(name).read_text(encoding="utf8")],
+                             [expected], token)
+        self.assertEqual(program.count("__slotRequestManualBattleStart(true)"), 1)
         self.assertEqual(set(re.findall(r"\b(?:b|slot):([a-zA-Z]+)\(", program)), {
-            "requestHammerFateStop", "canHammerFateStop", "setRosterHeld", "beginRosterLift",
+            "requestHammerFateStop", "canHammerFateStop", "nudgeColumn", "setRosterHeld", "beginRosterLift",
             "clampToRosterArea", "dropRoster", "isNudging", "rosterSpriteHit", "areRosterSpritesTouching",
         })
         self.assertEqual(program.count("u.x,u.y=x,y"), 1)
+
+    def test_speed_setting(self):
+        for value in (1, 20, 100, 200, 1000):
+            self.assertEqual(assemble.compose(speed=value)[1]["speed"], value)
+        for value in (-1, 0, False, True, 2.5, 1001, "50"):
+            with self.assertRaisesRegex(ValueError, "speed"):
+                assemble.compose(speed=value)
 
     def test_invalid_horizon(self):
         for n in (-1, 10000, 3.5, True):

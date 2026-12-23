@@ -52,7 +52,7 @@ local function unchanged(p,t,a)
    local now=available(p,a.col)
    if not now or W.json(now)~=watch.state then p.available=nil;return end
    local frames=W.frame-p.up
-   local elapsed=W.time()-watch.at
+   local elapsed=W.clock()-watch.at
    if frames<W.profile.nudgeMinFrames or elapsed<W.profile.nudgeMinSeconds then return end
    assert(W.json(W.field())==watch.field,"Field changed after unused Nudge")
    t.nudgeSkipped=true
@@ -131,12 +131,12 @@ function W.assist(t)
          or #W.b.rosterSymbols~=#W.b.rosterUnits or not __slotCanPrepareBattlefieldNow()then
          stable=nil;return false
       end
-      stable=stable or W.time()
-      if W.time()-stable<.12 then return false end
+      stable=stable or W.clock()
+      if W.clock()-stable<.12 then return false end
       W.pending.nudgeBefore=W.nudgeState()
       local before=available(W.pending,a.col)
       if before then
-         W.pending.available={before=before,state=W.json(before),at=W.time(),field=W.json(W.field())}
+         W.pending.available={before=before,state=W.json(before),at=W.clock(),field=W.json(W.field())}
       end
       return true
    end
@@ -144,7 +144,17 @@ function W.assist(t)
    W.issue("nudge",points[a.direction*a.col],info,function()return nudgeResult(view,a,t)end,function()
       return grid==W.grid()and ui._nudgeUsedWaveId~=W.wave and spinsInWave==info.index
          and spinCount==info.total and paidSpinsInWave==info.paid
-   end,40,ready)
+   end,40,ready,function()
+      -- The controller can swallow a shift on the last board. Use the
+      -- slot's native operation, recording the spend only on admission.
+      assert(W.find(points[a.direction*a.col])and not slot:isNudging(),"Nudge unavailable")
+      local ok=slot:nudgeColumn(a.col,{waveId=W.wave,spentNudge=true,direction=a.direction,cycle=false})
+      if ok then
+         ui._nudgeUsedWaveId=W.wave
+         ui._nudgeUsedSpinWaveId=W.wave
+         ui._nudgeUsedSpinIndex=info.index
+      end
+   end)
    return true
 end
 end

@@ -25,7 +25,10 @@ local function selectUnit(m)
          assert(not cards[pos].trait or trait==cards[pos].trait,"Wrong recruit trait")
          return {id=member.id,grade=member.grade,symbol=member.symbol,trait=trait}
       end
-   end,function()return W.b.classSelect==m and m.options[pos].mercCandidate==selected end)
+   end,function()return W.b.classSelect==m and m.options[pos].mercCandidate==selected end,nil,nil,function()
+      assert(not m.options[pos].locked and m.onMercContractSelect(selected)~=false,"Recruit declined")
+      if W.b.classSelect==m then W.b.classSelect=nil end
+   end)
    return true
 end
 local function promote(m)
@@ -86,7 +89,7 @@ function W.classes()
    assert(not m.doors,"Unexpected door")
    -- Like class cards, the game's controller lists these targets from
    -- t=0. The reveal still ignores selection at that point.
-   if m.t and m.t<W.pacing.reveal then return W.wait("awakening reveal")end
+   if not W.fast and m.t and m.t<W.pacing.reveal then return W.wait("awakening reveal")end
    W.present("awakening")
    local unit
    for _,u in ipairs(b.rosterUnits)do
@@ -110,7 +113,11 @@ function W.classes()
          assert(#applied==before.awakened+1 and applied[#applied]==chosen,"Wrong awakening granted")
          return {id=W.id(unit),choice=applied[#applied],stage=#applied}
       end
-   end,function()return b.awakeningModal==m and cards[pos]==chosen end)
+   end,function()return b.awakeningModal==m and cards[pos]==chosen end,nil,nil,function()
+      local api=assert(package.loaded["src.game.awakening"])
+      assert(api.available(b,unit)and api.choose(unit,chosen),"Awakening declined")
+      if b.awakeningModal==m then b.awakeningModal=nil end
+   end)
    return true
 end
 end

@@ -669,17 +669,17 @@
     {
       "name": "Menus/00_catalog.lua",
       "path": "lua/policy/Menus/00_catalog.lua",
-      "sha256": "a0e1e61755674b8e32ef3adfe8bb6aa3d3bf3636ccb1a435956c4ae808da0e26"
+      "sha256": "fc2c17d22613a2f1afe2b9011657b00968a3f8b4a8dffd27ec05c101cc081ba2"
     },
     {
       "name": "Menus/10_offers.lua",
       "path": "lua/policy/Menus/10_offers.lua",
-      "sha256": "94a8ff86be6528328a6984be5f19f65d35839bb0545dcf6c9b25aaf1ad3da3cc"
+      "sha256": "abcb5da359596cf38cbc64831762b4be4d4f5131d46aff03a00328a2d163d44e"
     },
     {
       "name": "Menus/12_omen.lua",
       "path": "lua/policy/Menus/12_omen.lua",
-      "sha256": "dfec0b5779121f2df28e7cfb69b30673497bd2dd2658609f217d1d12fb805626"
+      "sha256": "1884d392910253642047f8fc9d09038b870ded7fece44000137346e8bf2ad215"
     },
     {
       "name": "Menus/14_imprints.lua",
@@ -717,9 +717,14 @@
       "sha256": "c5fd3c572b9197e79bc6083c838495d57d719951f5cc119bc2ca5e96c539d420"
     },
     {
+      "name": "Intake/10_prism.lua",
+      "path": "lua/policy/Intake/10_prism.lua",
+      "sha256": "776d48766dad7fb8e043e4569e46fd32a53670072f5433f70c49ad34380d2222"
+    },
+    {
       "name": "Watch/00_context.lua",
       "path": "lua/adapters/Watch/00_context.lua",
-      "sha256": "5c7b30e5c4566d2173878e44a6cead363d642639989caba43854366e92d27338"
+      "sha256": "3af7fca2e212f7e433bfeb9d46a41f90c35441ae1e79755eb8ec737887ed4065"
     },
     {
       "name": "Watch/01_session.lua",
@@ -729,7 +734,7 @@
     {
       "name": "Watch/02_events.lua",
       "path": "lua/adapters/Watch/02_events.lua",
-      "sha256": "3673bbd2ad4e53011099ca321d435e6fc230c8e87c91c8d30c2a39e19b32dc7f"
+      "sha256": "96dfff1a97c0cd58467d9e763175e9bd58d3e4c56c3bcf00f9ab48fd73431cde"
     },
     {
       "name": "Watch/04_input.lua",
@@ -744,37 +749,37 @@
     {
       "name": "Watch/08_manual.lua",
       "path": "lua/adapters/Watch/08_manual.lua",
-      "sha256": "dc671fbdfd5d71f7c8c8ee0b6d3341bdcef71e0f391c51a111adc93a01c20158"
+      "sha256": "909175ab0eec36968f7d17e8cad82ed1acc6da4b8bdbaff0f8a9e9edaf8ee04a"
     },
     {
       "name": "Watch/10_title.lua",
       "path": "lua/adapters/Watch/10_title.lua",
-      "sha256": "968c907b63288743a27db3bbaae6af0c411d595b921eccc5d45158db0dceaedd"
+      "sha256": "a767506183ed189f42aaf89678fbf425b6665a479b4176af237d34651a224c20"
     },
     {
       "name": "Watch/20_field.lua",
       "path": "lua/adapters/Watch/20_field.lua",
-      "sha256": "7eda7ef521b33d411132017ee7237c5aa4fc4f7ad445f9962176d7facdc9ac2e"
+      "sha256": "a021751455efe059605736a3d6455a7eee4c503831114fe29925a505595fb9cd"
     },
     {
       "name": "Watch/30_menus.lua",
       "path": "lua/adapters/Watch/30_menus.lua",
-      "sha256": "3d37d6ba5ac56f98c301d3b21aea6fdac1781c2ceb2d7375cc443ee7a11ff60a"
+      "sha256": "3511932ee5d3320a6b00927a5b314ae2c001165fbfdd9bd27a235caab5f537cf"
     },
     {
       "name": "Watch/35_preparation.lua",
       "path": "lua/adapters/Watch/35_preparation.lua",
-      "sha256": "ed5c43ab128afb73698a338e2cfa5ada0700d8081dc238cdef97e4eb2563162f"
+      "sha256": "78712c6bc27caf371d80a4ddc2bf81545f151f61474a81397cd9e1e7f11dac9e"
     },
     {
       "name": "Watch/40_spins.lua",
       "path": "lua/adapters/Watch/40_spins.lua",
-      "sha256": "894b72bd745f62b58567d7b3a3351d2f409f7438e9c3750d39634bd5ac8aeed3"
+      "sha256": "b8d337f74ef3f53f2e299edd7fc6cf48251b58c67ac5ccb6804be961d1125fad"
     },
     {
       "name": "Watch/42_nudge.lua",
       "path": "lua/adapters/Watch/42_nudge.lua",
-      "sha256": "81d4dae1424353d59ae4bd82c255b8b5d9934dadeafea6f57620359424351523"
+      "sha256": "766f1d28fa65937459e238ac1544431308d032037c1a38d31eecde6fba81a004"
     },
     {
       "name": "Watch/45_protection.lua",
@@ -784,32 +789,37 @@
     {
       "name": "Watch/46_classes.lua",
       "path": "lua/adapters/Watch/46_classes.lua",
-      "sha256": "aef66a2af2f86aa29be42093ea258f54e3abe1cd360bb79605448284a15e18e6"
+      "sha256": "e82b62037ed9fb8fc6fa0736e1765813dacab963c33e264178a4cbcfa380ecab"
     },
     {
       "name": "Watch/47_drag.lua",
       "path": "lua/adapters/Watch/47_drag.lua",
-      "sha256": "28e32e521689b87e9823e541fbbce9c514a79881129f112a397e548af1479af3"
+      "sha256": "6b1d543a3072a0b471b00a03260722a9a9dc5ea08fb863f9590e67f01934edcc"
     },
     {
       "name": "Watch/48_separate.lua",
       "path": "lua/adapters/Watch/48_separate.lua",
-      "sha256": "4f08bab5ee07fd87a412169d2f5e8bbbe82f58fa599550b0dc78211fc42d1cf4"
+      "sha256": "b1ee9018b90b71c4d2e37ba27e41a4b9e52140a79e977e3c1c6d3289c255dc52"
     },
     {
       "name": "Watch/50_roster.lua",
       "path": "lua/adapters/Watch/50_roster.lua",
-      "sha256": "d35530ecf371db9cb6799c4233b549b192ade5abca1cd285d4ef10cb0e508f38"
+      "sha256": "0303116db7bdc22f5fc3d336385948105ceca9646ebabf4322ce6d1f1a345a8c"
     },
     {
       "name": "Watch/60_turn.lua",
       "path": "lua/adapters/Watch/60_turn.lua",
-      "sha256": "846eb4a687409d264cbe11d4303c23e52a6a305b5f56eefa4c851d9729e9e0f7"
+      "sha256": "0c11a708ec79b406a8e4762fd14d8305925fb9f22f76e47420c60821dff4ff0f"
+    },
+    {
+      "name": "Watch/80_clock.lua",
+      "path": "lua/adapters/Watch/80_clock.lua",
+      "sha256": "c9fcaa8c1311703634ec79f9b44939edcb4ca14408d04372df12d16dfd819fa9"
     },
     {
       "name": "Watch/90_loop.lua",
       "path": "lua/adapters/Watch/90_loop.lua",
-      "sha256": "86251e58a048262ce36d5dcabd6c0b76973aeb3d6d61cfc25a17dc5c6ac8fe8c"
+      "sha256": "6f573eb8afb305d4d74b02973e47f1a05de01f2199b3889b74c651eb4e33330f"
     }
   ]
 }

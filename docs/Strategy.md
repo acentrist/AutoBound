@@ -1,8 +1,10 @@
 # Stage 1 Endless · How to turn enemy growth into damage
 
+The [visible player](Menus.md#after-recruitment) builds around Phantom and a recruiting Seraph, with room for six additional Seraphs. See [late-wave timing](Speed.md#late-wave-timing) for measured preparation, battle times and control failures.
+
 **Slotbound 1.0.5 · Steam build 27477013 · LÖVE 11.5**
 
-**For the current W1 route, see the [expedition guide](Expedition.md) and [measured results](../output/stage1-27477013/expeditions/Results.md).** This earlier combat study tested a supplied roster with one Seraph to recruit enemies and seven High Elves to disable them. A single Prism recipient can hold all five recruiting and finishing imprints. Four more Prisms become donors. The other seven fighters each use just two imprint slots.
+**For the historical W1 route, see the [expedition guide](Expedition.md) and [measured results](../output/stage1-27477013/expeditions/Results.md).** This earlier combat study tested a supplied roster with one Seraph to recruit enemies and seven High Elves to disable them. A single Prism recipient can hold all five recruiting and finishing imprints. Four more Prisms become donors. The other seven fighters each use just two imprint slots.
 
 The opening and the finish need different solutions. From W1, the best observed starting policy [concentrated levels on one fighter](Opening.md), eventually a Phantom. During the transition to the late team, protect the Seraph until it lands killing blows. Put the resulting followers in front on the next wave. They inherit enemy attack and use no paid slots. Keep replacing them as the waves rise. The most valuable scarce resource in this plan is a Prism **D**, which supplies Overlord.
 

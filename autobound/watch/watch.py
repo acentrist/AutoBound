@@ -17,15 +17,16 @@ def main():
     mode.add_argument("--progress", type=Path, help="Check a historical or interrupted journal without writing files")
     parser.add_argument("--game", type=Path, default=DEFAULT_GAME)
     parser.add_argument("--waves", type=int, default=0, help="Final wave number. 0 continues until defeat or a stop request")
+    parser.add_argument("--speed", type=int, default=100, help="Target update rate during automation. 1 keeps native timing")
     parser.add_argument("--resume", action="store_true", help="Select the Stage 1 Endless save in the game")
     parser.add_argument("--skip-stand", action="store_true", help="Skip the opening Stone purchase")
     args = parser.parse_args()
     if args.assemble:
-        info = assemble(args.game, args.assemble, args.waves,
+        info = assemble(args.game, args.assemble, args.waves, speed=args.speed,
                         resume=args.resume, skip_stand=args.skip_stand)
         print(f"Verified build {info['options']['build']} and compiled the input driver.")
     else:
-        require(not (args.waves or args.resume or args.skip_stand),
+        require(not (args.waves or args.speed != 100 or args.resume or args.skip_stand),
                 "Launch settings do not apply to replay")
         if args.progress:
             print(json.dumps(audit(args.progress, progress=True), ensure_ascii=True, indent=2))

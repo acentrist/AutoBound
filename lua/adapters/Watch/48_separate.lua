@@ -63,7 +63,7 @@ function W.separateReceiver(r)
              "Receiver placement missed")
       -- A visible toggle was ignored 0.33 s after disabling absorption.
       -- Give this exceptional placement a full landing before enabling it.
-      r.readyAt=W.time()+1.2
+      r.readyAt=W.clock()+1.2
       return {id=W.id(u),x=u.x,y=u.y}
    end,function()
       return not W.b.absorbMode and not W.b.imprintModal and snapshot()==r.state
@@ -71,7 +71,7 @@ function W.separateReceiver(r)
    return true
 end
 function W.checkRetry(r,host,donor,info)
-   assert(r.host==host and r.donor==donor and r.readyAt and W.time()>=r.readyAt and unchanged(r)
+   assert(r.host==host and r.donor==donor and r.readyAt and W.clock()>=r.readyAt and unchanged(r)
           and r.intent==W.json(info),"Absorption changed after separating receiver")
 end
 function W.checkSeparation(r,name,info)

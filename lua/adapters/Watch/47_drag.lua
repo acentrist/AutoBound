@@ -82,7 +82,7 @@ function W.moveUnit(p)
       b:setRosterHeld(u,true)
       b:beginRosterLift(u)
       p.move="lift";p.delay=W.pacing.dragStep
-      return "lift",false
+      if not W.fast then return "lift",false end
    end
    assert(p.held==u,"Held unit changed")
    assert(u._held~=false,"Roster hold lost")
@@ -99,7 +99,7 @@ function W.moveUnit(p)
    else
       move(u,b:clampToRosterArea(v.x,v.y))
    end
-   if p.move=="lift"then
+   if not W.fast and p.move=="lift"then
       p.move="overlap";p.delay=W.pacing.dragStep
       return "move",false
    end

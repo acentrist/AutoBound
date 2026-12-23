@@ -49,6 +49,44 @@ class LiveControls(unittest.TestCase):
         end
         """)
 
+    def test_accelerated_updates_dispatch_once_and_keep_the_game_loop(self):
+        self.play("""
+        local frames,updates,battles,hires=0,0,0,0
+        local function update(dt)
+           updates=updates+1
+           if not battlefield then return end
+           local b=battlefield
+           if b.classSelect then
+              local m=b.classSelect
+              m.onMercContractSelect=function(u)
+                 assert(u==m.options[1].mercCandidate)
+                 hires=hires+1
+                 Controller.clickAt(200)
+              end
+           end
+           if b.mode=="battle"then b._waveTimeAcc=(b._waveTimeAcc or 0)+dt end
+        end
+        love.update=update
+        function __slotCanStartBattleNow()
+           return battlefield.mode=="spin"and spinsLeft==0 and not slot.spin.active
+        end
+        function __slotRequestManualBattleStart(pressed)
+           assert(pressed and __slotCanStartBattleNow())
+           battles=battles+1
+           Controller.clickAt(800)
+           battlefield._waveTimeAcc=0
+        end
+        function duringPlay()
+           frames=frames+1
+           love.update(1/60)
+        end
+        function afterStop(calls,actions)
+           assert(calls.wave==2 and spinCount==2 and battles==2 and hires==1)
+           assert(actions[80]==1 and actions[400]==1 and #ui._itemPurchased==1)
+           assert(updates>frames*5 and love.update==update and hasStatus("native 3x"))
+        end
+        """)
+
     def test_resume_loads_the_native_save_once(self):
         self.play("""
         makeNativeSave()
@@ -547,7 +585,7 @@ exit 0
     @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
     def test_player_resume_flag_selects_native_slot_and_rejects_old_paths(self):
         self.shell(r"""
-& $watch -AssembleOnly -RunDir 'next run' -Resume -Waves 2
+& $watch -AssembleOnly -RunDir 'next run' -Resume -Waves 2 -Speed 1
 foreach ($name in 'latest', 'original') {
     $rejected = $false
     try { & $watch -AssembleOnly -RunDir unused -Resume $name }
@@ -556,7 +594,7 @@ foreach ($name in 'latest', 'original') {
 }
 """)
         run = self.work / "next run"
-        expected, settings, _ = assemble.compose(2, resume=True)
+        expected, settings, _ = assemble.compose(2, resume=True, speed=1)
         code = run / "mods/AutoBound/watch.lua"
         self.assertEqual(code.read_bytes(), expected.encode())
         self.assertEqual(load(run / "manifest.json")["options"], settings)
