@@ -117,6 +117,9 @@ def check(stage, library):
     elif files["study"] == "pauses":
         from autobound.studies.pauses import config
         count = config(files)
+    elif files["study"] == "scaling":
+        from autobound.studies.scaling import config
+        count = config(files)
     elif files["study"] == "pulses":
         from autobound.studies.pulses import config
         count = config(files)

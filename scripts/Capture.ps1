@@ -7,7 +7,7 @@ param(
     [string]$OutDir = (Join-Path (Split-Path -Parent $PSScriptRoot) 'output'),
     [string]$Previous,
     [switch]$WithMechanics,
-    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo','sprint','openingcase','relaycase','atlas','effects','counterplay','practice','synergy','pauses','pulses')][string]$Study,
+    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo','sprint','openingcase','relaycase','atlas','effects','counterplay','practice','synergy','pauses','pulses','scaling')][string]$Study,
     [ValidateRange(0,9999)][int]$PracticeWaves=0,
     [ValidateRange(1,120)][int]$PracticeSteps=1,
     [ValidateSet('pivot','vanguard','vanguardpivot','endurance')][string]$PracticePolicy='pivot',
@@ -38,7 +38,7 @@ if ($Study -eq 'tempo' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'T
 if (($Study -eq 'sprint') -ne $PSBoundParameters.ContainsKey('BattleClock')) {
     throw 'Use -BattleClock only with -Study sprint. A sprint requires an explicit clock.'
 }
-if ($Study -in 'openingcase','relaycase','effects','counterplay','synergy','pauses','pulses' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Supplied cases use fixed schedules.'}
+if ($Study -in 'openingcase','relaycase','effects','counterplay','synergy','pauses','pulses','scaling' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Supplied cases use fixed schedules.'}
 if ($Study -eq 'atlas' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'The roster study has no campaign schedule.'}
 $instrumented = $Study -in 'expedition','sprint','openingcase','relaycase','counterplay'
 $vanguard = $RunSpec -cmatch '(^|,)vanguard:'
@@ -58,7 +58,7 @@ if ($pivot -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^pivot:\d+:\d+
 if ($vanguard -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^vanguard:\d+:\d+(,vanguard:\d+:\d+)*$')) {
     throw 'Use a separate fixed-clock expedition for Vanguard.'
 }
-$standalone = $instrumented -or $Study -in 'tempo','atlas','effects','practice','synergy','pauses','pulses'
+$standalone = $instrumented -or $Study -in 'tempo','atlas','effects','practice','synergy','pauses','pulses','scaling'
 $collectLab = $WithMechanics -or $Study
 $GameDir=(Resolve-Path -LiteralPath $GameDir).Path
 $gameExe=Join-Path $GameDir 'Slotbound.exe'
@@ -104,7 +104,7 @@ if ($standalone) {
     } elseif ($Study -eq 'tempo') {
         $files['spec']=$TempoSpec
         $files['wave']=$TempoWave
-    } elseif ($Study -notin 'openingcase','relaycase','atlas','effects','counterplay','synergy','pauses','pulses') { $files['spec']=$RunSpec }
+    } elseif ($Study -notin 'openingcase','relaycase','atlas','effects','counterplay','synergy','pauses','pulses','scaling') { $files['spec']=$RunSpec }
     if ($Study -eq 'sprint') { $files['clock']=$BattleClock }
     $files['battle_limit']=$BattleLimit
 }
@@ -290,14 +290,18 @@ if ($collectLab) {
         } elseif ($Study -and $part.Name -eq '99_run.lua') {
             $common=@(Get-AutoBoundLua 'Strategy')
             if (!$common -or $common[0].Name -ne '00_setup.lua') {throw 'Missing strategy setup'}
-            $folder=@{openings='Opening'; tactics='Tactics'; gatekeeper='Gatekeeper'; upgrades='Upgrades'; tempo='Tempo'; effects='Effects'; synergy='Synergy'; pauses='Pauses'; pulses='Pulses'}[$Study]
+            $folder=@{openings='Opening'; tactics='Tactics'; gatekeeper='Gatekeeper'; upgrades='Upgrades'; tempo='Tempo'; effects='Effects'; synergy='Synergy'; pauses='Pauses'; pulses='Pulses'; scaling='Scaling'}[$Study]
             if ($Study -eq 'tempo') { "local Tempo={spec='$TempoSpec',wave=$TempoWave,limit=$BattleLimit}" }
             $extra=@()
             if ($folder) {
                 $extra=@(Get-AutoBoundLua $folder)
                 if (!$extra) {throw "Missing $folder sources"}
             }
-            if ($Study -in 'synergy','pulses') {
+            if ($Study -eq 'scaling') {
+                # Retain the two admission checks before Strategy resets the suite registry.
+                'local scalingReaders={stages=assert(suites.awakening_parameters),gates=assert(suites.awakening_gate)}'
+            }
+            if ($Study -in 'synergy','pulses','scaling') {
                 $ordered=@($common[0],(Get-Item -LiteralPath (Get-AutoBoundSource 'Effects/10_contact.lua'))) + $extra
             } elseif ($Study -in 'effects','pauses') {
                 $ordered=@($common[0]) + $extra

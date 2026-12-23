@@ -31,6 +31,7 @@ foreach ($name in 'evaluation','vanguard','pivot','vanguardpivot') {
 Test-AutoBoundProgram 'endurance' @{Study='expedition'; RunSpec='endurance:6101:1700'; BattleLimit=1000000}
 Test-AutoBoundProgram 'practice' @{Study='practice'; PracticeWaves=3; PracticePolicy='endurance'; PracticeSteps=1}
 Test-AutoBoundProgram 'atlas' @{Study='atlas'}
+Test-AutoBoundProgram 'scaling' @{Study='scaling'}
 
 # The ordinary-input version is assembled by its own entry point. Recheck
 # its provenance here so this test also covers execution outside the repo.

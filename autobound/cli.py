@@ -15,7 +15,7 @@ TOOLS = {
     "campaign": "expedition expedition_store",
     "reports": "campaign_report scaling_index",
     "strategy": "stage_strategy outlook priorities materials supply hammer_odds",
-    "studies": "atlas clock_review counterplay effects openingcase pauses practice pulses relaycase sprint synergy tempo",
+    "studies": "atlas clock_review counterplay effects openingcase pauses practice pulses relaycase scaling sprint synergy tempo",
 }
 COMMANDS = {name: f"autobound.{group}.{name}" for group, names in TOOLS.items() for name in names.split()}
 

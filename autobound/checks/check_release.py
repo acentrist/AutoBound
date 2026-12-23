@@ -23,6 +23,7 @@ from autobound.studies import (
     private_study,
     pulses,
     relaycase,
+    scaling,
     sprint,
     synergy,
     tempo,
@@ -37,7 +38,7 @@ CONDITIONAL = ("gates.csv", "evaluation.csv", "orders.csv", "donor_path.csv", "g
                "endurance_timing.csv")
 POLICIES = policy_replay.POLICIES
 STUDIES = (tempo, sprint, openingcase, relaycase, atlas, effects, counterplay,
-           synergy, practice, pauses, pulses, clock_review)
+           synergy, practice, pauses, pulses, scaling, clock_review)
 
 
 def experiment_folders(root):
