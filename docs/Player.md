@@ -10,12 +10,19 @@ AutoBound plays one Stage 1 Endless run on Windows. Slotbound handles saves, ach
 
 ## Play
 
-1. Double-click **AutoBound.cmd** for a new run or **Resume.cmd** to load a save. The first launch downloads and checks Lovely 0.10.0.
-   If Slotbound asks to replace your save, click **Yes** to start over or **No** to cancel. There is no time limit and no need to press F8.
+1. Double-click **AutoBound.cmd**. The first launch downloads and checks Lovely 0.10.0. AutoBound checks Stage 1 Endless and selects the saved run before the overwrite prompt. An empty slot starts W1. An incompatible save stops automation.
 2. Leave the terminal open. It shows wave, HP, purchases, lineup and elapsed time. At settlement, `prep` is real preparation time. A battle reading of `500s in 6.25s (80x)` means 500 seconds on the battle clock took 6.25 real seconds.
 3. Hover to inspect a character or item. The in-game 1×, 2× and 3× controls remain available.
 
-The default speed target is 100×. AutoBound runs multiple game updates between draws. Crowds, summons and gaps in enemy control can reduce the rate. Larger steps can change random draws and battle outcomes. Use `-Speed 1` for the game's own timing. See [battle speed](Speed.md) for measurements.
+Both launchers accept `-Fast` (default) and `-Normal`. Fast mode targets 100× by running multiple game updates between draws. Crowds, summons and gaps in enemy control can reduce the rate. Larger steps can change random draws and battle outcomes. See [battle speed](Speed.md) for measurements.
+
+### Record the last few waves
+
+1. Run `.\AutoBound.cmd -Fast -Waves 1597` to hand control back after W1597. The limit counts from W1.
+2. Return to the main menu without retiring. Check the saved wave and close Slotbound normally.
+3. Start recording and run `.\AutoBound.cmd -Normal`. Add `-Resume` to stop if the save is missing.
+
+Normal mode (`-Speed 1`) shows the cursor moving to buttons, fighters and imprint choices. It leaves menus, reels and battles at the game's own pace. You can select 1×, 2× or 3× in combat. Moving your mouse restores the regular cursor for two seconds. AutoBound never moves your Windows pointer.
 
 ## Stop and resume
 
@@ -26,7 +33,7 @@ The default speed target is 100×. AutoBound runs multiple game updates between 
 
 Close Slotbound when ready. AutoBound removes its temporary loader after the game exits, even if the terminal has already closed. If cleanup was interrupted, the next launch checks and removes its own leftover file. Other loaders are left in place.
 
-Slotbound decides when to save. F8 does not force a save. **Resume.cmd** selects the Stage 1 Endless save in the game menu. It requires a Nudge run. If the slot is missing or incompatible, automation stops. The launcher leaves older AutoBound checkpoints in `runs/` untouched and cannot resume them.
+Slotbound decides when to save. F8 does not force a save. **Resume.cmd** is shorthand for **AutoBound.cmd -Resume**. It requires a Stage 1 Endless save with Nudge. If the save is missing or incompatible, automation stops. The launcher leaves older AutoBound checkpoints in `runs/` untouched and cannot resume them.
 
 ### If a battle stops progressing
 
@@ -52,10 +59,12 @@ Run these commands in PowerShell from the repository root.
 
 | Command | Result |
 |---|---|
-| `.\AutoBound.cmd -Speed 1` | Run using the selected in-game speed. |
+| `.\AutoBound.cmd -Fast -Resume` | Continue a save at a 100× target. |
+| `.\AutoBound.cmd -Normal -Resume` | Continue with visible controls and the selected game speed. |
+| `.\Resume.cmd -Normal` | Same as `.\AutoBound.cmd -Normal -Resume`. |
 | `.\Resume.cmd -Speed 50` | Resume with a 50× target. The range is 1–1000. |
-| `.\AutoBound.cmd -Waves 3` | Start at W1 and return control after W3. |
-| `.\AutoBound.cmd -Waves 1 -SkipStand` | Start a new run and play W1 without buying a Stone with Originite. This can still replace your save. |
+| `.\AutoBound.cmd -Waves 3` | Play through W3 and return control. A later save stops this command. |
+| `.\AutoBound.cmd -SkipStand` | Skip the Stone stand on a fresh start. Resuming always skips the stand. |
 | `.\Resume.cmd -Waves 10` | Continue through W10. The limit is the final wave number across all launches. |
 
 ## Updates

@@ -13,9 +13,10 @@ cd AutoBound
 .\AutoBound.cmd
 ```
 
-- **AutoBound.cmd** starts a new run. Click **Yes** to replace an existing save or **No** to cancel.
-- **Resume.cmd** loads your Stage 1 Endless save.
-- Both launchers target **100×**. Actual speed varies. Use `-Speed 1` for normal game timing.
+- **AutoBound.cmd** resumes your Stage 1 Endless save automatically. An empty slot starts W1.
+- **Resume.cmd** or **`-Resume`** requires a save. Both modes stop on an incompatible save.
+- **`-Fast`** (default) targets 100×. **`-Normal`** shows the in-game cursor and keeps your selected battle speed.
+- To [record the last few waves](docs/Player.md#record-the-last-few-waves), use `.\AutoBound.cmd -Normal`.
 
 ## Controls
 

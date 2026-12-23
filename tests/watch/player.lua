@@ -83,6 +83,16 @@ function makeNativeSave()
                    rosterSymbols={"W"}},economy={coins=250,jungsu=5,freeSpinCredits=0,spinsLeft=1}}}
 end
 
+-- Model a save that appears after the last menu check, as the game
+-- processes the new-run button. Only this race can open an overwrite prompt.
+function saveAtNewGameClick()
+   local click=Controller.clickAt
+   Controller.clickAt=function(x,...)
+      if x==70 then makeNativeSave()end
+      return click(x,...)
+   end
+end
+
 function injectTestInput(n)
    untouched()
    if love.draw==draw then return end

@@ -49,6 +49,22 @@ class LiveControls(unittest.TestCase):
         end
         """)
 
+    def test_normal_mode_leaves_the_game_clock_and_speed_controls_alone(self):
+        program, _, _ = assemble.compose(waves=2, speed=1)
+        self.play("""
+        local function native()end
+        love.update=native
+        changeManually=true
+        function duringPlay()
+           assert(love.update==native)
+        end
+        function afterStop(calls,actions)
+           assert(calls.wave==2 and calls.hover>0 and actions[40]==1)
+           assert(spinCount==2 and #ui._itemPurchased==1)
+           assert(battlefield.battleFastForwardLevel==2 and hasStatus("prep "))
+        end
+        """, program=program)
+
     def test_accelerated_updates_dispatch_once_and_keep_the_game_loop(self):
         self.play("""
         local frames,updates,battles,hires=0,0,0,0
@@ -86,6 +102,37 @@ class LiveControls(unittest.TestCase):
            assert(updates>frames*5 and love.update==update and hasStatus("native 3x"))
         end
         """)
+
+    def test_both_modes_auto_resume_without_sending_yes_or_starting_over(self):
+        for speed in (1, 100):
+            with self.subTest(speed=speed):
+                program, _, _ = assemble.compose(1598, speed=speed)
+                self.play("""
+                makeNativeSave()
+                nativeSave.wave=1598
+                function afterStop(calls,actions)
+                   assert(actions[75]==1 and not actions[70]and not actions[80])
+                   assert(not actions[720]and not nativeClicks and not hasStatus("Click Yes"))
+                   assert(hasStatus("Opening Stage 1 Endless save at W1598"))
+                   assert(calls.wave==1 and spinCount==1 and battlefield.wave.id==1598)
+                end
+                """, program=program)
+
+    def test_auto_resume_cannot_replace_a_changed_or_incompatible_save(self):
+        for change, detail in [
+            ("nativeSave.state.machine='blast'", "Nudge"),
+            ("nativeSave.wave=3", "past the requested"),
+            ("nativeSave.state.battlefield.baseHP=0", "Incomplete"),
+            ("function duringPlay()if hasStatus('Opening Stage')then nativeSave=nil end end", "No Stage 1"),
+            ("function duringPlay()if hasStatus('Opening Stage')then nativeSave.wave=1 end end", "save changed"),
+        ]:
+            with self.subTest(change=change):
+                self.play("makeNativeSave();" + change + """
+                function afterStop(calls,actions)
+                   assert(not battlefield and not actions[70]and not actions[75]and not actions[80])
+                   assert(not nativeClicks and not mainmenu.exitConfirm.active)
+                end
+                """, reason="blocked", detail=detail)
 
     def test_resume_loads_the_native_save_once(self):
         self.play("""
@@ -139,7 +186,7 @@ class LiveControls(unittest.TestCase):
         for on_release in (False, True):
             with self.subTest(on_release=on_release):
                 self.play("clickOnRelease=" + lua_value(on_release) + """
-                makeNativeSave()
+                saveAtNewGameClick()
                 maxFrames=3900
                 local clock,away=love.timer.getTime,0
                 love.timer.getTime=function()return clock()+away end
@@ -172,7 +219,7 @@ class LiveControls(unittest.TestCase):
                        "c.newRun.difficulty=1", "c.newRun.endless=false"):
             with self.subTest(change=change):
                 self.play("""
-                makeNativeSave()
+                saveAtNewGameClick()
                 function duringPlay()
                    local c=mainmenu.exitConfirm
                    if not c.active then return end
@@ -194,29 +241,25 @@ class LiveControls(unittest.TestCase):
         end
         """, reason="blocked", detail="No receipt for menu_difficulty / diff2")
 
-    def test_no_cancels_without_reopening_or_touching_the_save(self):
+    def test_no_preserves_a_late_save_and_f9_rescans_the_menu(self):
         self.play("""
-        makeNativeSave()
-        local saved=nativeSave
-        local cancelled
+        saveAtNewGameClick()
+        local saved,cancelled
         function duringPlay(n)
            if not cancelled and mainmenu.exitConfirm.active and n>mainmenu.exitConfirm.ready then
-              cancelled=n;manualInput=true;clickWindow(760)
+              saved=nativeSave;cancelled=n;manualInput=true;clickWindow(760)
            elseif cancelled and n==cancelled+120 then
               assert(hasStatus("New run cancelled")and hasStatus("Manual control"))
               assert(nativeSave==saved and not mainmenu.exitConfirm.active and not battlefield)
               assert(nativeClicks[760]==1 and not nativeClicks[720])
-              tapKey("f9")
-           elseif cancelled and mainmenu.exitConfirm.active and n>mainmenu.exitConfirm.ready then
-              assert(hasStatus("AutoBound resumed"))
-              manualInput=false;clickWindow(720)
+              tapKey("f9");manualInput=false
            end
         end
         function afterStop(calls,actions)
-           assert(nativeClicks[760]==1 and nativeClicks[720]==1 and not actions[720])
-           assert(actions[70]==2 and not actions[75]and actions[80]==1 and calls.wave==1)
+           assert(nativeClicks[760]==1 and not nativeClicks[720]and not actions[720])
+           assert(actions[70]==1 and actions[75]==1 and not actions[80]and calls.wave==1)
         end
-        """, waves=1)
+        """)
 
     def test_saved_final_forms_need_no_promotion_history(self):
         program, _, _ = assemble.compose(resume=True)
@@ -267,15 +310,15 @@ class LiveControls(unittest.TestCase):
         program, _, _ = assemble.compose()
         program = program.removesuffix("return true\n") + 'Watch.pipe="fixture"'
         self.play("""
-        makeNativeSave()
-        local saved=nativeSave
+        saveAtNewGameClick()
+        local saved
         local lost,frame
         local pipe={flush=function()return true end,close=function()end}
         function pipe:write(line)
            if lost then return nil,"closed"end
            if line:find("Click Yes",1,true)then
               assert(line:find("[choice] ",1,true)==1)
-              lost=frame
+              saved=nativeSave;lost=frame
            end
            return true
         end
@@ -337,7 +380,7 @@ class LiveControls(unittest.TestCase):
 
     def test_manual_yes_then_f9_rejoins_at_machine_selection(self):
         self.play("""
-        makeNativeSave()
+        saveAtNewGameClick()
         local paused
         function duringPlay(n)
            if not paused and mainmenu.exitConfirm.active and n>mainmenu.exitConfirm.ready then
@@ -509,7 +552,7 @@ exit 0
     @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
     def test_console_pipe_and_cleanup_in_an_isolated_library(self):
         output = self.play_in_fixture(setup="""
-        makeNativeSave()
+        saveAtNewGameClick()
         function duringPlay(n)
            local c=mainmenu.exitConfirm
            if c.active and n>c.ready+30 then clickWindow(720)end
@@ -581,6 +624,25 @@ exit 0
            assert(calls.wave==1 and spinCount==1 and actions[80]==1)
         end
         """, program=program)
+
+    @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
+    def test_launch_modes_match_the_assembled_player(self):
+        self.shell(r"""
+& $watch -AssembleOnly -RunDir video -Normal -Waves 2
+& $watch -AssembleOnly -RunDir fast -Fast -Waves 2 -Resume
+foreach ($flags in @(@{Fast=$true;Normal=$true},@{Normal=$true;Speed=2},@{Fast=$true;Speed=1})) {
+    $rejected = $false
+    try { & $watch -AssembleOnly -RunDir unused @flags }
+    catch { $rejected = $true }
+    if (!$rejected -or (Test-Path -LiteralPath unused)) { throw 'Conflicting speed choices accepted' }
+}
+""")
+        for folder, speed, resume in [("video", 1, False), ("fast", 100, True)]:
+            run = self.work / folder
+            expected, settings, _ = assemble.compose(2, speed=speed, resume=resume)
+            self.assertEqual((run / "mods/AutoBound/watch.lua").read_bytes(), expected.encode())
+            self.assertEqual(load(run / "manifest.json")["options"], settings)
+            LiveControls().play("makeNativeSave()" if resume else "", program=expected)
 
     @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
     def test_player_resume_flag_selects_native_slot_and_rejects_old_paths(self):

@@ -7,12 +7,21 @@ param(
     [string]$SteamExe,
     [string]$LovelyZip,
     [string]$RunDir,
+    [switch]$Fast,
+    [switch]$Normal,
     [switch]$Resume,
     [switch]$SkipStand,
     [switch]$AssembleOnly
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+
+if ($Fast -and $Normal) { throw 'Choose either -Fast or -Normal.' }
+if ($Normal) {
+    if ($PSBoundParameters.ContainsKey('Speed') -and $Speed -ne 1) { throw '-Normal uses the in-game speed.' }
+    $Speed = 1
+}
+if ($Fast -and $Speed -eq 1) { throw 'Use -Normal for the in-game speed.' }
 
 function Assert-SlotboundClosed {
     if (Get-Process -Name Slotbound -ErrorAction SilentlyContinue) {
@@ -133,13 +142,14 @@ try {
     }
     $since = Get-Date
     if ($Resume) { Write-Host 'Opening your Stage 1 Endless save.' }
-    else { Write-Host 'Starting Stage 1 Endless. If prompted, click Yes to replace your save or No to cancel.' }
+    else { Write-Host 'Resuming Stage 1 Endless if a save exists. Otherwise starting at W1.' }
     Write-Host 'Slotbound handles saves, achievements and leaderboards.'
     if (!$Resume) {
         if ($SkipStand) { Write-Host 'Skipping the opening Stone stand.' }
-        else { Write-Host 'Stone purchases use Originite from your profile.' }
+        else { Write-Host 'On a new run, Stone purchases use Originite from your profile.' }
     }
-    if ($Speed -gt 1) { Write-Host "Target speed $($Speed)x. Actual speed depends on the encounter and your PC." }
+    if ($Speed -gt 1) { Write-Host "Fast mode. Target speed $($Speed)x. Actual speed depends on the encounter and your PC." }
+    else { Write-Host 'Normal mode. Showing the in-game cursor and using the selected battle speed.' }
     Write-Host 'In Slotbound, press F8 for manual control or F9 to resume AutoBound.'
     Write-Host 'Press Ctrl+C or Q here to stop AutoBound and leave Slotbound open.'
     Start-Process -FilePath $SteamExe -WindowStyle Hidden -ArgumentList @('-applaunch',[string]$player.SteamId,'--disable-console','--mod-dir',('"'+$mods+'"'))

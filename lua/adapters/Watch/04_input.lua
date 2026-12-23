@@ -33,6 +33,13 @@ function W.filterInput(guard)
    function W.clearInput()
       mouse,keys=nil,{}
    end
+   local motion=handlers.mousemoved
+   if W.pointer and motion then
+      guard(handlers,"mousemoved",function(x,y,dx,dy,...)
+         if dx~=0 or dy~=0 then W.inspectUntil=W.time()+2 end
+         return motion(x,y,dx,dy,...)
+      end)
+   end
    guard(handlers,"mousepressed",function(x,y,button,touch,...)
       if button==1 then mouse=nil end
       if W.prompt and button==1 and not touch then

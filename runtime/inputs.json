@@ -749,17 +749,22 @@
     {
       "name": "Watch/02_events.lua",
       "path": "lua/adapters/Watch/02_events.lua",
-      "sha256": "96dfff1a97c0cd58467d9e763175e9bd58d3e4c56c3bcf00f9ab48fd73431cde"
+      "sha256": "d5685c0caae4c8d610274af4d33f0a4607ac5ac36e5f2de9dbcf5a443c0ac60b"
     },
     {
       "name": "Watch/04_input.lua",
       "path": "lua/adapters/Watch/04_input.lua",
-      "sha256": "ae692f7d2ef67e51ccd63e41945ec3c403248c88a47980a199d8e19859b38a8f"
+      "sha256": "315023e08b16b1e80aba98fc20950251d5a6aa5ff5ffe670263f81dd2fa7d3f1"
+    },
+    {
+      "name": "Watch/05_pointer.lua",
+      "path": "lua/adapters/Watch/05_pointer.lua",
+      "sha256": "ed8e078d3ecd789863ee6c4b1b7b27440e1d063e5b4976bcb7c725952cf03272"
     },
     {
       "name": "Watch/07_resume.lua",
       "path": "lua/adapters/Watch/07_resume.lua",
-      "sha256": "fb7ddf31669cc4330fa22b1566124ec4f6083edd416d71bf1e4036d15db81392"
+      "sha256": "969e66b8b6dd5664716615b14b96b17b00a11c46846a4062f96f4364f3ce4480"
     },
     {
       "name": "Watch/08_manual.lua",
@@ -769,7 +774,7 @@
     {
       "name": "Watch/10_title.lua",
       "path": "lua/adapters/Watch/10_title.lua",
-      "sha256": "a767506183ed189f42aaf89678fbf425b6665a479b4176af237d34651a224c20"
+      "sha256": "cbe34ff6630472604b1de870e78ef9241f3fe027d5d833dc41b0eb4d031e30a7"
     },
     {
       "name": "Watch/20_field.lua",
@@ -824,7 +829,7 @@
     {
       "name": "Watch/60_turn.lua",
       "path": "lua/adapters/Watch/60_turn.lua",
-      "sha256": "b990bf8284d80237eb66c256c5f423547293426475bde3f0404d87927dce2988"
+      "sha256": "bf5f771c7611ec3c0fea1da948a559969d4d7146212d27c8a4e7154f6bc4a8db"
     },
     {
       "name": "Watch/80_clock.lua",
@@ -834,7 +839,7 @@
     {
       "name": "Watch/90_loop.lua",
       "path": "lua/adapters/Watch/90_loop.lua",
-      "sha256": "6f573eb8afb305d4d74b02973e47f1a05de01f2199b3889b74c651eb4e33330f"
+      "sha256": "d5a2b2309def3be4443a43e663718f95fa11105c3c3e3feec37584b183386cc9"
     }
   ]
 }

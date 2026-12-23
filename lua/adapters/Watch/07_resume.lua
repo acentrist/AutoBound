@@ -10,9 +10,8 @@ local function roster(units)
    end
    return W.json(rows)
 end
-function W.validateResume(menu)
+function W.validateResume(menu,save)
    assert(menu.isEndlessWindow(),"Expected the Endless save menu")
-   local save=menu.getRunSave(1)
    assert(type(save)=="table","No Stage 1 Endless save found")
    local state=save.state
    assert(save.version==1 and save.stage==1 and save.difficulty==3 and state and state.machine=="nudge"
@@ -27,7 +26,13 @@ function W.validateResume(menu)
                  essence=money.jungsu,units=roster(field.rosterUnits)}
    if selected then
       assert(W.json(choice)==W.json(selected),"Stage 1 save changed before selection")
-   else selected=choice end
+   else
+      -- After detecting a save, never fall back to a fresh start if it
+      -- disappears or changes while the difficulty panel is open.
+      selected=choice
+      W.resume=true
+      W.status(("Opening Stage 1 Endless save at W%d"):format(save.wave),true)
+   end
 end
 function W.startContinuation()
    local b,s=assert(battlefield),assert(selected)

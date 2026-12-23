@@ -140,4 +140,4 @@ Clone the repository into a new directory, including the tracked data under `out
 .\AutoBound.cmd -AssembleOnly -Waves 3
 ```
 
-This checks the installed build and compiles the visible driver without opening Steam, downloading Lovely or installing a loader. The output folder contains the generated Lua, Lovely patch and manifest. Add `-Resume` to compile the program that selects the game’s Stage 1 save.
+This checks the installed build and compiles the visible driver without opening Steam, downloading Lovely or installing a loader. The output folder contains the generated Lua, Lovely patch and manifest. The default player checks for a Stage 1 save automatically. Add `-Resume` to require one.

@@ -18,7 +18,7 @@ def main():
     parser.add_argument("--game", type=Path, default=DEFAULT_GAME)
     parser.add_argument("--waves", type=int, default=0, help="Final wave number. 0 continues until defeat or a stop request")
     parser.add_argument("--speed", type=int, default=100, help="Target update rate during automation. 1 keeps native timing")
-    parser.add_argument("--resume", action="store_true", help="Select the Stage 1 Endless save in the game")
+    parser.add_argument("--resume", action="store_true", help="Require a Stage 1 Endless save and stop if it is missing")
     parser.add_argument("--skip-stand", action="store_true", help="Skip the opening Stone purchase")
     args = parser.parse_args()
     if args.assemble:

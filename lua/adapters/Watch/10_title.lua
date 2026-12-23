@@ -82,12 +82,16 @@ local function screen()
          if s.diffClosing or not idle(s)or math.abs(s.diffY or 0)>.5 or
             s.diffAppearProg and (s.diffAppearProg[2]or 0)<1 then return "difficulty"end
          assert(s.selectedStage==1 and s.endless,"Expected Stage 1 Endless confirmation")
-         if W.resume then
-            W.resumeShown=W.resumeShown or W.clock()
-            if W.clock()<W.resumeShown+W.pacing.menuSettle then return "difficulty"end
-            W.validateResume(m)
+         -- The save button is a sibling of new game. Yes on the next
+         -- panel would replace this run. Check again just before dispatch.
+         W.resumeShown=W.resumeShown or W.clock()
+         if W.clock()<W.resumeShown+W.pacing.menuSettle then return "difficulty"end
+         local save=m.getRunSave(1)
+         if W.resume or save then
+            W.validateResume(m,save)
             return "difficulty","save"
          end
+         if W.find("save")then return "difficulty"end
          return "difficulty","diff2"
       end
       if not idle(s)or (s.pageSlideT or 0)>0 or math.abs(s.y or 0)>.5 then return "stage"end

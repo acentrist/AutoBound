@@ -48,6 +48,7 @@ if ($digest -cne $manifest.program -or $patchDigest -cne $manifest.patch -or
     !$manifest.files.ContainsKey('Watch/01_session.lua') -or
     !$manifest.files.ContainsKey('Watch/02_events.lua') -or
     !$manifest.files.ContainsKey('Watch/04_input.lua') -or
+    !$manifest.files.ContainsKey('Watch/05_pointer.lua') -or
     !$manifest.files.ContainsKey('Watch/07_resume.lua') -or
     !$manifest.files.ContainsKey('Watch/08_manual.lua') -or
     !$manifest.files.ContainsKey('Watch/48_separate.lua') -or
@@ -62,7 +63,7 @@ if ($digest -cne $manifest.program -or $patchDigest -cne $manifest.patch -or
 [pscustomobject]@{Name='watch'; Build=$manifest.options.build; SHA256=$digest}
 
 $single = Join-Path $OutDir 'resume'
-& (Join-Path $PSScriptRoot 'Watch.ps1') -GameDir $GameDir -RunDir $single -Waves 3 -AssembleOnly -Resume -Speed 1
+& (Join-Path $PSScriptRoot 'Watch.ps1') -GameDir $GameDir -RunDir $single -Waves 3 -AssembleOnly -Resume -Normal
 $options = Get-Content -LiteralPath (Join-Path $single 'manifest.json') -Raw | ConvertFrom-Json -AsHashtable
 if (!$options.options.resume -or $options.options.speed -ne 1 -or $options.options.absorption -ne 'individual' -or
     $options.program -eq $digest -or $options.options.waves -ne 3 -or
