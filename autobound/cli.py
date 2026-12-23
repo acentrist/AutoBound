@@ -13,7 +13,7 @@ TOOLS = {
     "catalog": "browse analyze measure compare database query replay report review",
     "policy": "roster_index finite_choices menus reels vanguard projection policy_replay roster_replay",
     "campaign": "expedition expedition_store",
-    "reports": "campaign_report",
+    "reports": "campaign_report scaling_index",
     "strategy": "stage_strategy outlook priorities materials supply hammer_odds",
     "studies": "atlas clock_review counterplay effects openingcase pauses practice pulses relaycase sprint synergy tempo",
 }
