@@ -82,6 +82,6 @@ function q.marks(emit,c)
          emit("blast/"..w.."/"..i,blast,c,w,v[1],v[2],0)
       end
    end
-   emit("blast/1000/4",blast,c,1000,1e15,416)
+   emit("blast/1000/4",blast,c,1000,1000,1e15,416)
 end
 end

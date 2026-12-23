@@ -20,6 +20,9 @@ SOURCES = ("Lab/41_awakening_parameters.lua", "Strategy/00_setup.lua", "Effects/
            "Scaling/10_fixture.lua", "Scaling/20_prism.lua", "Scaling/30_card.lua",
            "Scaling/40_marks.lua", "Scaling/50_returns.lua", "Scaling/60_routes.lua",
            "Scaling/70_souls.lua", "Scaling/90_study.lua")
+# The first capture passed a missing argument to the late explosion control.
+# Keep that input auditable, but never interpret it as a 416-second trial.
+EARLY_MARK_DRIVER = "0cbcba1df8b1d376f0a0393b048ba3d7880894942684dc69bd11ab8121ba597f"
 OUTPUTS = ("scaling.json", "contacts.csv", "contrasts.csv", "awakening_stages.csv", "periodic_damage.csv")
 SETTINGS = {
     "reference": (1e8, 6e7, 1000),
@@ -164,12 +167,14 @@ def schedule():
                     ownerAttack=1000, choices=keys if active else ())
 
 
-def config(files):
+def config(files, *, replay=False):
     require(files["study"] == "scaling" and files["build"] == "27477013", "Unexpected build or study")
     require(not ({"spec", "clock"} & files.keys()) and
             not any(k.startswith(("Expedition/", "Tempo/", "Sprint/", "Clock/")) for k in files),
             "Supplied contacts use a fixed schedule outside campaigns")
     for key in SOURCES:
+        if replay and key == "Scaling/40_marks.lua" and files.get(key) == EARLY_MARK_DRIVER:
+            continue
         require(files.get(key) == digest(source_file(key)), "Changed contact source " + key)
     return len(dict(schedule()))
 
@@ -246,6 +251,10 @@ def contact(label, r):
     hp, left = r["start"], max(0, r["final"])
     raw = events(r, "inputs", "owner")
     by_owner = events(r, "hits", "owner")
+    indirect = [e for e in raw if e.get("awakeningDamage") and e.get("indirect")]
+    ticks = Counter(x["tick"] for x in r["inputs"])
+    delta = {x["tick"]: x["loss"] for x in r["losses"]}
+    isolated = [delta.get(e["tick"], 0) for e in indirect if ticks[e["tick"]] == 1]
     condition = label.split("/", 1)[0]
     item = dict(case=label, wave=r.get("wave", 1000), owner=r.get("owner", "J02" if condition == "card"
                 else "W09" if condition == "blast" else "A09"),
@@ -258,6 +267,8 @@ def contact(label, r):
                 max_hp=r["maximum"], start_hp=hp, final_hp=r["final"], hp_lost=float(hp)-float(left),
                 hp_fraction_lost=(float(hp)-float(left))/r["maximum"],
                 owner_inputs=len(raw), owner_raw_peak=peak(raw), owner_raw_total=total(raw),
+                indirect_inputs=len(indirect), indirect_peak=peak(indirect),
+                indirect_isolated=len(isolated), indirect_peak_loss=max(isolated, default=None),
                 owner_defended_peak=peak(events(r, "defended", "owner")),
                 owner_hits=len(by_owner), owner_hit_peak=peak(by_owner), owner_hit_total=total(by_owner),
                 ally_hit_peak=peak(events(r, "hits", "partner")),
@@ -336,35 +347,61 @@ def hp_contrast(group):
     return summary
 
 
-def validate(raw):
+def exclusions(raw, early_marks):
+    """Set aside incomplete comparisons without assigning a zero to an untested effect."""
+    rejected = {}
+    if early_marks:
+        key = "blast/1000/4"
+        row = raw[key]
+        require(row.get("time") is None and row.get("maximum") == 416 and row.get("ownerHp") == 1e15,
+                "Unexpected original explosion control")
+        rejected[key] = "Missing clock argument and swapped HP inputs"
+    # The Heavy Cavalry deployment in this build sometimes has no active
+    # skill. Discard the entire matched set when the binding is absent.
+    for wave in (1, 1000):
+        keys = [f"class/H01/1/{wave}/{k}" for k in ("reference", "both_hp", "attack")]
+        if any(not raw[k]["skills"] for k in keys):
+            for k in keys:
+                require(raw[k]["owner"] == "H01" and not raw[k]["skills"] and
+                        not events(raw[k], "casts", "owner"), "Mixed Heavy Cavalry deployment")
+                rejected[k] = "Crushing Slam missing from deployed skill list"
+    return rejected
+
+
+def validate(raw, *, early_marks=False):
     expected = dict(schedule())
     require(raw.keys() == expected.keys(), "Incomplete schedule " + str(sorted(raw.keys() ^ expected.keys())[:5]))
+    rejected = exclusions(raw, early_marks)
     batches = defaultdict(dict)
     rows = []
     for label, spec in expected.items():
         r = raw[label]
+        if label in rejected:
+            continue
         validate_trace(label, r, spec)
         rows.append(contact(label, r))
         if label.startswith(("prism/", "class/", "form/")):
             key, setting = label.rsplit("/", 1)
             batches[key][setting] = r
     contrasts = [dict(group=label.split("/")[0], **hp_contrast(arms)) for label, arms in batches.items()]
-    return rows, contrasts
+    return rows, contrasts, rejected
 
 
 def analyze(folder):
     files, info, raw = private_study.load_capture(folder, "scaling")
-    config(files)
+    config(files, replay=True)
     require(raw.keys() == {"contacts", "stages", "gates"}, "Missing measured awakening stages")
     stages, checks = stage_table(raw["stages"], raw["gates"])
-    contacts, contrasts = validate(raw["contacts"])
+    contacts, contrasts, excluded = validate(
+        raw["contacts"], early_marks=files["Scaling/40_marks.lua"] == EARLY_MARK_DRIVER)
     pulses = [pulse_summary(k, r) for k, r in sorted(raw["contacts"].items())
               if k.startswith(("mark/poison/", "mark/ruin/"))]
     exposed = [r for r in contrasts if r["inputs"] and r["aligned"]]
     observed = {(r["unit"], k) for r in contrasts if r["group"] == "prism"
                 for k in r["shared_queries"].split()}
     info.update(eligible_for_clear=False, count=len(contacts),
-                groups=dict(Counter(k.split("/")[0] for k in raw["contacts"])),
+                captured=len(raw["contacts"]), excluded=excluded,
+                groups=dict(Counter(x["case"].split("/")[0] for x in contacts)),
                 awakening_rows=len(stages), stage_readings=sum(x["owner_count"] for x in stages),
                 stage_checks=checks["checks"], gates=len(raw["gates"]),
                 contrasts=len(contrasts), prism_contrasts=sum(r["group"] == "prism" for r in contrasts),

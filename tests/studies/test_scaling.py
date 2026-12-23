@@ -196,6 +196,27 @@ class Interpretation(unittest.TestCase):
         row = s.contact("rounding", r)
         self.assertEqual((row["owner_hit_total"], row["hp_lost"]), (1000, 0))
 
+    def test_no_skill_and_wrong_clock_are_never_negative_results(self):
+        arms = {f"class/H01/1/{w}/{x}": dict(owner="H01", skills={}, casts={})
+                for w in (1, 1000) for x in ("reference", "both_hp", "attack")}
+        arms["blast/1000/4"] = dict(maximum=416, ownerHp=1e15)
+        self.assertEqual(len(s.exclusions(arms, True)), 7)
+        self.assertEqual(len(s.exclusions(arms, False)), 6)
+        arms["class/H01/1/1000/attack"]["skills"] = ["crushing_slam"]
+        with self.assertRaisesRegex(ValueError, "Mixed Heavy Cavalry"):
+            s.exclusions(arms, True)
+
+    def test_indirect_comparison_requires_a_single_input(self):
+        r = sample("reference", [("owner", 140, 15), ("owner", 400, 16), ("partner", 100, 16)])
+        r["losses"] = [dict(tick=15, loss=139), dict(tick=16, loss=500)]
+        for a in r["inputs"][:2]:
+            a.update(awakeningDamage=True, indirect=True)
+        report = s.contact("card/archer/near/416", r)
+        self.assertEqual(report["indirect_inputs"], 2)
+        self.assertEqual(report["indirect_isolated"], 1)
+        self.assertEqual(report["indirect_peak"], 400)
+        self.assertEqual(report["indirect_peak_loss"], 139)
+
     def test_reject_incomplete_or_mismatched_contacts(self):
         r = sample("reference", [("owner", 1000, 15)])
         s.validate_trace("probe", r, {"choices": (), "wave": 1})
