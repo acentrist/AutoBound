@@ -28,6 +28,12 @@ Close Slotbound when ready. AutoBound removes its temporary loader after the gam
 
 Slotbound decides when to save. F8 does not force a save. **Resume.cmd** selects the Stage 1 Endless save in the game menu. It requires a Nudge run. If the slot is missing or incompatible, automation stops. The launcher leaves older AutoBound checkpoints in `runs/` untouched and cannot resume them.
 
+### If a battle stops progressing
+
+The terminal shows living followers, living enemies and the combined HP of those enemies as a percentage of their combined maximum. A kill or a new spawn can change the percentage.
+
+**Possible stall** means no followers were seen and each remaining enemy's HP changed by less than 0.01 percentage points across samples for at least 300 battle seconds after the first 420. AutoBound keeps playing. To retry, press **F8**, return to the main menu without retiring, close Slotbound and run `.\Resume.cmd`. The latest game save determines where you resume. Enemy groups can change on reload.
+
 ## Absorption and shopping
 
 AutoBound selects one donor at a time. It keeps Phantom and the Seraph with the strongest Overlord imprint. Up to six additional Seraphs supply Blind and Earthquake. After W1000 two [Engineers](Menus.md#two-engineers-after-w1000) can take support slots to strengthen battle items. When several Prism warriors arrive together, it keeps the trained one first and uses combat value to break level ties.

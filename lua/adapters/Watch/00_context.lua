@@ -60,6 +60,56 @@ function W.present(label)
    W.enter(label)
    W.status(label)
 end
+-- Sample only when a console line is due. A recruit can keep fighting after
+-- losing its roster slot. Settlement also clears the entire actor list.
+local overtime,quietSeconds,minimumChange=420,300,0.0001
+local baseline
+local function battleProgress()
+   local b=W.b
+   if not W.inBattle or W.manual or not b or b.mode~="battle"or b.gameOver then
+      baseline=nil
+      return ""
+   end
+   local followers,count,hp,capacity=0,0,0,0
+   for _,u in ipairs(b.allies or {})do
+      if u.isShadowMinion and u.alive and (u.hp or 0)>0 then followers=followers+1 end
+   end
+   local fractions,known={},true
+   for _,e in ipairs(b.enemies or {})do
+      if (e.hp or 0)>0 then
+         count=count+1
+         if (e.maxhp or 0)>0 and e.maxhp<math.huge and e.hp<math.huge then
+            hp,capacity=hp+e.hp,capacity+e.maxhp
+            fractions[e]=e.hp/e.maxhp
+         else known=false end
+      end
+   end
+   local line=(" | followers %d | enemies %d"):format(followers,count)
+   if not known or count==0 or capacity>=math.huge or hp>=math.huge then
+      baseline=nil
+      return line
+   end
+   line=line..(" | enemy HP %.3f%%"):format(hp/capacity*100)
+   -- Damage ramps up for the first ~416 battle seconds. Compare each
+   -- survivor with the same actor so a spawn or a kill resets the window.
+   local seconds=b._waveTimeAcc or 0
+   if followers>0 or seconds<overtime then
+      baseline=nil
+      return line
+   end
+   if baseline then
+      for e,fraction in pairs(fractions)do
+         local prior=baseline.fractions[e]
+         if not prior or math.abs(fraction-prior)>=minimumChange then baseline=nil;break end
+      end
+   end
+   if not baseline or baseline.count~=count or seconds<baseline.since or baseline.wave~=W.wave then
+      baseline={wave=W.wave,since=seconds,count=count,fractions=fractions}
+   elseif seconds-baseline.since>=quietSeconds then
+      line=line.." | Possible stall: no followers and little HP change. Press F8 to take control."
+   end
+   return line
+end
 function W.status(task,force)
    local now=W.time()
    W.task=task
@@ -70,7 +120,7 @@ function W.status(task,force)
    elseif W.wave>0 and W.wave%10==0 then encounter=" Boss"
    elseif W.wave%10==5 then encounter=" Judgement"end
    W.output(("W%d%s | HP %s | %s | %d action%s | %ds%s"):format(
-        W.wave,encounter,tostring(W.hp or "-"),task,W.accepted,W.accepted==1 and ""or "s",
+        W.wave,encounter,tostring(W.hp or "-"),task..battleProgress(),W.accepted,W.accepted==1 and ""or "s",
         now,W.line and " | "..W.line or ""))
 end
 -- Only name a purchase or promotion once the game has confirmed it.

@@ -150,6 +150,72 @@ class BatchClock(unittest.TestCase):
             assert(up.getBattleSpeedMultiplier==original)
         """)
 
+    def test_battle_status_counts_living_actors_and_excludes_dead_enemies(self):
+        self.vm.execute("""
+            launch(1)
+            combat(1209,10)
+            local follower={isShadowMinion=true,alive=true,hp=10}
+            battlefield.allies={follower,{alive=true,hp=5},{isShadowMinion=true,alive=false,hp=10}}
+            battlefield.enemies={{hp=40,maxhp=80},{hp=20,maxhp=120},{hp=0,maxhp=900}}
+            local line
+            W.output=function(msg)line=msg end
+            W.drive()
+            assert(line:find("followers 1 | enemies 2 | enemy HP 30.000%",1,true))
+            follower.hp=0
+            battlefield.enemies[2].hp=0
+            now=now+3
+            W.drive()
+            assert(line:find("followers 0 | enemies 1 | enemy HP 50.000%",1,true))
+            assert(not line:find("stall"))
+            battlefield.enemies[1].maxhp=nil
+            now=now+3
+            W.drive()
+            assert(line:find("enemies 1")and not line:find("enemy HP"))
+            battlefield.mode="spin"
+            W.status("finished",true)
+            assert(not line:find("followers"))
+        """)
+
+    def test_stall_warning_follows_each_enemy_without_interrupting_play(self):
+        self.vm.execute("""
+            launch()
+            combat(1271,0)
+            local a,b={hp=94054,maxhp=100000},{hp=91973,maxhp=100000}
+            battlefield.enemies={a,b}
+            local line
+            W.output=function(msg)line=msg end
+            local function sample(seconds,warning)
+               battlefield._waveTimeAcc=seconds
+               now=now+3
+               W.drive()
+               assert((line:find("Possible stall",1,true)~=nil)==warning,line)
+               assert(W.inBattle==1271 and W.accepted==0 and not W.manual and not W.done)
+            end
+            sample(12,false)
+            sample(412,false)
+            sample(612,false)
+            a.hp=a.hp-.1
+            sample(813,false)
+            sample(1013,true)
+            a.hp=a.hp-100
+            b.hp=b.hp+100
+            sample(1016,false) -- Same total HP, different actors taking damage.
+            battlefield.enemies[1]={hp=a.hp,maxhp=a.maxhp}
+            sample(1400,false)
+            sample(1701,true)
+            battlefield.allies={{isShadowMinion=true,alive=true,hp=5}}
+            sample(1800,false)
+            battlefield.allies={}
+            sample(2200,false)
+            W.pause("Testing manual control")
+            assert(not line:find("Possible stall"))
+            W.manual=nil
+            sample(2700,false)
+            sample(3001,true)
+            battlefield.enemies={}
+            sample(3004,false)
+        """)
+
     def test_first_settlement_yields_to_render_and_never_restarts_on_defeat(self):
         self.vm.execute("""
             launch()

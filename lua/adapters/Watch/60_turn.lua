@@ -55,8 +55,8 @@ local function admit()
       local ids,entered,atEntry
       ids,W.paid,entered,atEntry=W.admission(v.units)
       local line=W.lineup(entered)
-      W.line=("slots %d/%d | Phantom %d | Seraph %d | Overlord %d | followers %d | dual archers %d"):format(
-         line.paid,W.limit,line.phantom,line.seraph,line.overlord,line.followers,line.dual)
+      W.line=("slots %d/%d | Phantom %d | Seraph %d | Overlord %d | dual archers %d"):format(
+         line.paid,W.limit,line.phantom,line.seraph,line.overlord,line.dual)
       return {wave=b.wave.id,hp=b.baseHP,ids=ids,fighters=#W.paid,lineup=line,atEntry=atEntry}
    end,function()return b.mode=="spin"and not W.spinning()and #b.rosterUnits==#v.units end,15,nil,function()
       assert(__slotCanStartBattleNow(),"Battle no longer available")
