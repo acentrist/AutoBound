@@ -16,6 +16,7 @@ Use the setup and build recorded in each study when interpreting its numbers. Ol
 
 | Subject | Evidence |
 |---|---|
+| Late damage | [Prism, awakenings and percentage damage](Scaling.md) |
 | Rules and interactions | [Mechanics](Mechanics.md) · [Status effects](Effects.md) |
 | Opening and transition | [Opening study](Opening.md) · [Early losses](OpeningAudit.md) |
 | Recruitment and combat | [Strategy comparisons](Strategy.md) · [Donor costs](Materials.md) |

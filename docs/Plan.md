@@ -26,7 +26,7 @@ See [visible session history](VisibleRuns.md) for earlier tests and [the player 
 
 Keep Phantom alongside Seraph when both fit. In [three supplied transfer cases](Evaluation.md) absorption was slower and cost more lives. Use the [155 measured forms](Vanguard.md) to fill temporary roles. Build Seraph's Overlord and supply Earthquake to the archers missing it first. Preserve Blind and stun coverage. Give late damage over time low priority. A full team of Prisms is unnecessary for the proven route.
 
-Late HP grows by 3.6% per wave and enemy attack by 1.8%. Even renewed followers face roughly twice the work per attack every 40 waves. [Combat](Speed.md) took 99.49% of the baseline run. Check faster damage against the same safety measures. Test equipment availability, purchase cost and door effects before assuming an isolated improvement can be acquired in time. Avoid broad combinations of minor variations.
+Late HP grows by 3.6% per wave and enemy attack by 1.8%. The [Prism and awakening study](Scaling.md) found no repeatable percentage hit against a lone late gatekeeper. Even renewed followers face roughly twice the work per attack every 40 waves. [Combat](Speed.md) took 99.49% of the baseline run. Check faster damage against the same safety measures. Test equipment availability, purchase cost and door effects before assuming an isolated improvement can be acquired in time. Avoid broad combinations of minor variations.
 
 ## Investigation and maintenance
 

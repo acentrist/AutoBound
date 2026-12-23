@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "study": "scaling",
+  "build": "27477013",
+  "revision": "d6540cc0993a533283fb6f3c27c9b9d2dec0e20e",
+  "game": {
+    "catalog_sha256": "f3fd3a33818b1c5e7819f3b14a8ca5f9abbd66434fe9e84be83719d9133265e3",
+    "hotfix": 0,
+    "love": "11.5",
+    "luajit": "LuaJIT 2.1.1700008891",
+    "schema": 2,
+    "stage": 1,
+    "version": "1.0.5"
+  },
+  "program": "f7fde2764d2aab17f4679ab7e12ac7f0389f2b428e0de12bda051a5a7a8792fa",
+  "stream": "6f927b1e35ae287635c584e2ace6f8e4960f9b0e733dd73ae5c670b882e6b845",
+  "eligible_for_clear": false,
+  "count": 1701,
+  "captured": 1708,
+  "excluded": {
+    "blast/1000/4": "Missing clock argument and swapped HP inputs",
+    "class/H01/1/1/reference": "Crushing Slam missing from deployed skill list",
+    "class/H01/1/1/both_hp": "Crushing Slam missing from deployed skill list",
+    "class/H01/1/1/attack": "Crushing Slam missing from deployed skill list",
+    "class/H01/1/1000/reference": "Crushing Slam missing from deployed skill list",
+    "class/H01/1/1000/both_hp": "Crushing Slam missing from deployed skill list",
+    "class/H01/1/1000/attack": "Crushing Slam missing from deployed skill list"
+  },
+  "groups": {
+    "prism": 600,
+    "class": 330,
+    "form": 378,
+    "card": 50,
+    "route": 48,
+    "soul": 32,
+    "mark": 149,
+    "execute": 8,
+    "blast": 6,
+    "limit": 60,
+    "return": 40
+  },
+  "awakening_rows": 531,
+  "stage_readings": 2097,
+  "stage_checks": 11819,
+  "gates": 38,
+  "contrasts": 356,
+  "prism_contrasts": 120,
+  "aligned": 354,
+  "aligned_with_damage": 354,
+  "aligned_equal": 354,
+  "queried_prism_pairs": 51,
+  "same_loss": 354
+}

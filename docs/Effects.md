@@ -8,6 +8,8 @@ All 42 Stage 1 items have one more localized effect text than ordinary purchase 
 
 ## What can keep up with HP growth?
 
+See the [late damage study](Scaling.md) for the Prism comparisons, Poison rounding, return hits and the single-target limit.
+
 **Keep the control line and recruit fresh followers.** The successful Stage 1 path kept Poison 3 on Phantom. At W1000 the [estimated pulse](../output/stage1-27477013/expeditions/poison_pulses.csv) was 23,571 against 1.675 × 10¹⁹ HP. Even L5 would yield about 29,464 before other modifiers. The Orc Veterans dealt more than 99.999% of entry HP. Effects that increase their damage or let them keep attacking can be valuable. No tested recurring ailment kept a constant fraction of enemy HP at late waves.
 
 | Mechanism | Where to get it | What it can do | Limitation |

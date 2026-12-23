@@ -1,0 +1,357 @@
+group,unit,skills,wave,stage,choices,target,helper,casts,inputs,raw_total,aligned,same_amounts,shared_queries,exact_hp_loss,fraction_per_window,both_hp_ratio,max_hp_ratio,current_hp_ratio,attack_ratio
+prism,A09,celestial_return,1,0,,Goblin,W02,0,13,13000.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,A09,celestial_return,1000,0,,Orc Arch Shaman,W02,0,13,13000.0,1,1,,1,0.0,1.0,1.0576923076923077,1.0,2.0
+prism,A09,celestial_return,1,3,A01 A02 A04,Goblin,W02,0,13,18200.0,1,1,A02 A04,1,0.0,1.0,1.0,1.0,2.0
+prism,A09,celestial_return,1000,3,A01 A02 A04,Orc Arch Shaman,W02,0,13,18200.0,1,1,A02 A04,1,0.0,1.0,1.0576923076923077,1.0,2.0
+prism,A09,celestial_return,1,3,A05 A07 A08,Goblin,W02,0,13,13000.0,1,1,A08,1,0.0,1.0,1.0,1.0,2.0
+prism,A09,celestial_return,1000,3,A05 A07 A08,Orc Arch Shaman,W02,0,13,13000.0,1,1,A07 A08,1,0.0,1.0,1.0576923076923077,1.0,2.0
+prism,A09,celestial_return,1,3,A09 A12 A24,Goblin,W02,0,11,13750.0,1,1,A09,1,0.0,1.0,1.0,1.0,2.0
+prism,A09,celestial_return,1000,3,A09 A12 A24,Orc Arch Shaman,W02,0,11,13750.0,1,1,A09,1,0.0,1.0,1.0546909090909091,1.0,2.0
+prism,A09,celestial_return,1,3,A12 A24 A25,Goblin,W02,0,13,14820.000000000004,1,1,A25,1,0.0,1.0,1.0,1.0,2.0
+prism,A09,celestial_return,1000,3,A12 A24 A25,Orc Arch Shaman,W02,0,13,14820.000000000004,1,1,A25,1,0.0,1.0,1.0576923076923075,1.0,2.0
+prism,A10,eclipse_snipe,1,0,,Goblin,W02,1,8,10000.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,A10,eclipse_snipe,1000,0,,Orc Arch Shaman,W02,1,8,10000.0,1,1,,1,0.0,1.0,1.03,1.0,2.0
+prism,A10,eclipse_snipe,1,3,A01 A02 A04,Goblin,W02,1,8,12800.0,1,1,A02 A04,1,0.0,1.0,1.0,1.0,2.0
+prism,A10,eclipse_snipe,1000,3,A01 A02 A04,Orc Arch Shaman,W02,1,8,12800.0,1,1,A02 A04,1,0.0,1.0,1.0328125,1.0,2.0
+prism,A10,eclipse_snipe,1,3,A05 A07 A08,Goblin,W02,1,8,10000.0,1,1,A08,1,0.0,1.0,1.0,1.0,2.0
+prism,A10,eclipse_snipe,1000,3,A05 A07 A08,Orc Arch Shaman,W02,1,8,10000.0,1,1,A07 A08,1,0.0,1.0,1.03,1.0,2.0
+prism,A10,eclipse_snipe,1,3,A09 A12 A14,Goblin,W02,1,8,12230.0,1,1,A09 A14,1,0.0,1.0,1.0,1.0,2.0
+prism,A10,eclipse_snipe,1000,3,A09 A12 A14,Orc Arch Shaman,W02,1,8,12230.0,1,1,A09 A14,1,0.0,1.0,1.0461161079313164,1.0,2.0
+prism,A10,eclipse_snipe,1,3,A14 A26 A27,Goblin,W02,1,8,12220.0,1,1,A14,1,0.0,1.0,1.0,1.0,2.0
+prism,A10,eclipse_snipe,1000,3,A14 A26 A27,Orc Arch Shaman,W02,1,8,12220.0,1,1,A14,1,0.0,1.0,1.0245499181669395,1.0,2.0
+prism,D09,absolute_judgment,1,0,,Goblin,W02,1,11,14500.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,D09,absolute_judgment,1000,0,,Orc Arch Shaman,W02,1,11,14500.0,1,1,,1,0.0,1.0,1.0413793103448277,1.0,2.0
+prism,D09,absolute_judgment,1,3,D01 D02 D03,Goblin,W02,1,11,17500.0,1,1,D01 D03,1,0.0,1.0,1.0,1.0,2.0
+prism,D09,absolute_judgment,1000,3,D01 D02 D03,Orc Arch Shaman,W02,1,11,17850.0,1,1,D01 D02 D03,1,0.0,1.0,1.0457142857142858,1.0,2.0
+prism,D09,absolute_judgment,1,3,D04 D05 D06,Goblin,W02,1,20,17140.0,1,1,D04 D05,1,0.0,1.0,1.0,1.0,2.0
+prism,D09,absolute_judgment,1000,3,D04 D05 D06,Orc Arch Shaman,W02,1,20,17140.0,1,1,D04 D05,1,0.0,1.0,1.0392065344224037,1.0,2.0
+prism,D09,absolute_judgment,1,3,D08 D10 D11,Goblin,W02,1,11,15500.0,1,1,D08,1,0.0,1.0,1.0,1.0,2.0
+prism,D09,absolute_judgment,1000,3,D08 D10 D11,Orc Arch Shaman,W02,1,11,15500.0,1,1,D08,1,0.0,1.0,1.0425806451612902,1.0,2.0
+prism,D09,absolute_judgment,1,3,D12 D24 D25,Goblin,W02,1,11,15400.0,1,1,D24,1,0.0,1.0,1.0,1.0,2.0
+prism,D09,absolute_judgment,1000,3,D12 D24 D25,Orc Arch Shaman,W02,1,11,15400.0,1,1,D24,1,0.0,1.0,1.0389610389610389,1.0,2.0
+prism,D10,doom_resonance,1,0,,Goblin,W02,1,7,8000.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,D10,doom_resonance,1000,0,,Orc Arch Shaman,W02,1,7,8000.0,1,1,,1,0.0,1.0,1.0375,1.0,2.0
+prism,D10,doom_resonance,1,3,D01 D02 D03,Goblin,W02,1,7,9560.0,1,1,D01 D03,1,0.0,1.0,1.0,1.0,2.0
+prism,D10,doom_resonance,1000,3,D01 D02 D03,Orc Arch Shaman,W02,1,7,9560.0,1,1,D01 D03,1,0.0,1.0,1.0786610878661087,1.0,2.0
+prism,D10,doom_resonance,1,3,D04 D05 D06,Goblin,W02,1,13,9680.0,1,1,D04 D05,1,0.0,1.0,1.0,1.0,2.0
+prism,D10,doom_resonance,1000,3,D04 D05 D06,Orc Arch Shaman,W02,1,13,9680.0,1,1,D04 D05,1,0.0,1.0,1.034710743801653,1.0,2.0
+prism,D10,doom_resonance,1,3,D08 D10 D11,Goblin,W02,1,7,8600.0,1,1,D08,1,0.0,1.0,1.0,1.0,2.0
+prism,D10,doom_resonance,1000,3,D08 D10 D11,Orc Arch Shaman,W02,1,7,8600.0,1,1,D08,1,0.0,1.0,1.0383720930232558,1.0,2.0
+prism,D10,doom_resonance,1,3,D12 D26 D27,Goblin,W02,1,7,8500.0,1,1,D26,1,0.0,1.0,1.0,1.0,2.0
+prism,D10,doom_resonance,1000,3,D12 D26 D27,Orc Arch Shaman,W02,1,7,8500.0,1,1,D26,1,0.0,1.0,1.035294117647059,1.0,2.0
+prism,H09,elderwood_prison,1,0,,Goblin,A01,1,11,11400.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,H09,elderwood_prison,1000,0,,Orc Arch Shaman,A01,1,11,11400.0,1,1,,1,0.0,1.0,1.0394736842105263,1.0,2.0
+prism,H09,elderwood_prison,1,3,H01 H02 H03,Goblin,A01,1,11,11400.0,1,1,H01,1,0.0,1.0,1.0,1.0,2.0
+prism,H09,elderwood_prison,1000,3,H01 H02 H03,Orc Arch Shaman,A01,1,11,11400.0,1,1,H01,1,0.0,1.0,1.0394736842105263,1.0,2.0
+prism,H09,elderwood_prison,1,3,H04 H05 H07,Goblin,A01,1,11,12400.0,1,1,H07,1,0.0,1.0,1.0,1.0,2.0
+prism,H09,elderwood_prison,1000,3,H04 H05 H07,Orc Arch Shaman,A01,1,11,14400.0,1,1,H04 H07,1,0.0,1.0,1.040625,1.0,2.0
+prism,H09,elderwood_prison,1,3,H08 H09 H10,Goblin,A01,1,11,12000.0,1,1,H08 H10,1,0.0,1.0,1.0,1.0,2.0
+prism,H09,elderwood_prison,1000,3,H08 H09 H10,Orc Arch Shaman,A01,1,11,11700.0,1,1,H08 H10,1,0.0,1.0,1.0384615384615385,1.0,2.0
+prism,H09,elderwood_prison,1,3,H15 H24 H25,Goblin,A01,1,11,11200.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,H09,elderwood_prison,1000,3,H15 H24 H25,Orc Arch Shaman,A01,1,11,11200.0,1,1,,1,0.0,1.0,1.0401785714285714,1.0,2.0
+prism,H10,temporal_assault,1,0,,Goblin,A01,1,15,16400.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,H10,temporal_assault,1000,0,,Orc Arch Shaman,A01,1,15,16400.0,1,1,,1,0.0,1.0,1.0365853658536586,1.0,2.0
+prism,H10,temporal_assault,1,3,H01 H02 H03,Goblin,A01,1,15,16400.0,1,1,H01,1,0.0,1.0,1.0,1.0,2.0
+prism,H10,temporal_assault,1000,3,H01 H02 H03,Orc Arch Shaman,A01,1,15,16400.0,1,1,H01,1,0.0,1.0,1.0365853658536586,1.0,2.0
+prism,H10,temporal_assault,1,3,H04 H05 H07,Goblin,A01,1,15,17800.0,1,1,H07,1,0.0,1.0,1.0,1.0,2.0
+prism,H10,temporal_assault,1000,3,H04 H05 H07,Orc Arch Shaman,A01,1,15,20600.0,1,1,H04 H07,1,0.0,1.0,1.0378640776699029,1.0,2.0
+prism,H10,temporal_assault,1,3,H08 H09 H10,Goblin,A01,1,15,17600.0,1,1,H08 H10,1,0.0,1.0,1.0,1.0,2.0
+prism,H10,temporal_assault,1000,3,H08 H09 H10,Orc Arch Shaman,A01,1,15,17000.0,1,1,H08 H10,1,0.0,1.0,1.0176470588235293,1.0,2.0
+prism,H10,temporal_assault,1,3,H13 H26 H27,Goblin,A01,1,15,16700.0,1,1,H13 H27,1,0.0,1.0,1.0,1.0,2.0
+prism,H10,temporal_assault,1000,3,H13 H26 H27,Orc Arch Shaman,A01,1,15,16700.0,1,1,H13 H27,1,0.0,1.0,1.035928143712575,1.0,2.0
+prism,M09,prophetic_mirror,1,0,,Goblin,A01,1,13,12400.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,M09,prophetic_mirror,1000,0,,Orc Arch Shaman,A01,1,13,12400.0,1,1,,1,0.0,1.0,1.0362903225806452,1.0,2.0
+prism,M09,prophetic_mirror,1,3,M01 M02 M03,Goblin,A01,1,13,12400.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,M09,prophetic_mirror,1000,3,M01 M02 M03,Orc Arch Shaman,A01,1,13,12400.0,1,1,,1,0.0,1.0,1.0362903225806452,1.0,2.0
+prism,M09,prophetic_mirror,1,3,M04 M05 M06,Goblin,A01,1,13,12400.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,M09,prophetic_mirror,1000,3,M04 M05 M06,Orc Arch Shaman,A01,1,13,12400.0,1,1,,1,0.0,1.0,1.0362903225806452,1.0,2.0
+prism,M09,prophetic_mirror,1,3,M10 M12 M16,Goblin,A01,1,13,12520.0,1,1,M10 M12,1,0.0,1.0,1.0,1.0,2.0
+prism,M09,prophetic_mirror,1000,3,M10 M12 M16,Orc Arch Shaman,A01,1,13,12520.0,1,1,M10 M12,1,0.0,1.0,1.0359424920127795,1.0,2.0
+prism,M09,prophetic_mirror,1,3,M17 M33 M34,Goblin,A01,2,13,14200.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,M09,prophetic_mirror,1000,3,M17 M33 M34,Orc Arch Shaman,A01,2,13,14200.0,1,1,,1,0.0,1.0,1.0316901408450705,1.0,2.0
+prism,M10,legion_of_the_dead,1,0,,Goblin,A01,0,15,9154.5,1,1,,1,0.0,1.0,1.0,1.0,1.9831230542356217
+prism,M10,legion_of_the_dead,1000,0,,Orc Arch Shaman,A01,0,14,9111.0,1,1,,1,0.0,1.0,1.0510372077708265,1.0,1.9878169245966415
+prism,M10,legion_of_the_dead,1,3,M01 M02 M03,Goblin,A01,0,15,9154.5,1,1,,1,0.0,1.0,1.0,1.0,1.9831230542356217
+prism,M10,legion_of_the_dead,1000,3,M01 M02 M03,Orc Arch Shaman,A01,0,14,9111.0,1,1,,1,0.0,1.0,1.0510372077708265,1.0,1.9878169245966415
+prism,M10,legion_of_the_dead,1,3,M05 M06 M19,Goblin,A01,0,15,9154.5,1,1,,1,0.0,1.0,1.0,1.0,1.9831230542356217
+prism,M10,legion_of_the_dead,1000,3,M05 M06 M19,Orc Arch Shaman,A01,0,14,9111.0,1,1,,1,0.0,1.0,1.0510372077708265,1.0,1.9878169245966415
+prism,M10,legion_of_the_dead,1,3,M20 M22 M23,Goblin,A01,0,18,9233.02,1,1,M20 M22,1,0.0,1.0,1.0,1.0,1.974762320454196
+prism,M10,legion_of_the_dead,1000,3,M20 M22 M23,Orc Arch Shaman,A01,0,18,9233.02,1,1,M20 M22,1,0.0,1.0,1.0519591639571884,1.0,1.974762320454196
+prism,M10,legion_of_the_dead,1,3,M24 M35 M36,Goblin,A01,0,15,9172.26,1,1,M36,1,0.0,1.0,1.0,1.0,1.9812194595443215
+prism,M10,legion_of_the_dead,1000,3,M24 M35 M36,Orc Arch Shaman,A01,0,14,9128.76,1,1,M36,1,0.0,1.0,1.0515119249492813,1.0,1.9858951270490184
+prism,S09,celestial_arsenal,1,0,,Goblin,A01,1,15,16000.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,S09,celestial_arsenal,1000,0,,Orc Arch Shaman,A01,1,15,16000.0,1,1,,1,0.0,1.0,1.046875,1.0,2.0
+prism,S09,celestial_arsenal,1,3,S01 S03 S04,Goblin,A01,1,15,16000.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,S09,celestial_arsenal,1000,3,S01 S03 S04,Orc Arch Shaman,A01,1,15,16000.0,1,1,,1,0.0,1.0,1.046875,1.0,2.0
+prism,S09,celestial_arsenal,1,3,S06 S07 S08,Goblin,A01,1,15,16000.0,1,1,,1,0.0,1.0,1.0,1.24375,2.0
+prism,S09,celestial_arsenal,1000,3,S06 S07 S08,Orc Arch Shaman,A01,1,15,16000.0,1,1,,1,0.0,1.0,1.046875,1.24375,2.0
+prism,S09,celestial_arsenal,1,3,S09 S10 S11,Goblin,A01,1,15,16000.0,1,1,S09,1,0.0,1.0,1.0,1.0,2.0
+prism,S09,celestial_arsenal,1000,3,S09 S10 S11,Orc Arch Shaman,A01,1,15,16000.0,1,1,S09,1,0.0,1.0,1.046875,1.0,2.0
+prism,S09,celestial_arsenal,1,3,S12 S24 S25,Goblin,A01,1,15,16650.0,1,1,S24 S25,1,0.0,1.0,1.0,1.0,2.0
+prism,S09,celestial_arsenal,1000,3,S12 S24 S25,Orc Arch Shaman,A01,1,15,16650.0,1,1,S24 S25,1,0.0,1.0,1.045045045045045,1.0,2.0
+prism,S10,peerless_spear,1,0,,Goblin,A01,1,9,10500.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,S10,peerless_spear,1000,0,,Orc Arch Shaman,A01,1,9,10500.0,1,1,,1,0.0,1.0,1.042857142857143,1.0,2.0
+prism,S10,peerless_spear,1,3,S01 S03 S04,Goblin,A01,1,9,10500.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,S10,peerless_spear,1000,3,S01 S03 S04,Orc Arch Shaman,A01,1,9,10500.0,1,1,,1,0.0,1.0,1.042857142857143,1.0,2.0
+prism,S10,peerless_spear,1,3,S05 S06 S07,Goblin,A01,1,9,10500.0,1,1,S05,1,0.0,1.0,1.0,1.3,2.0
+prism,S10,peerless_spear,1000,3,S05 S06 S07,Orc Arch Shaman,A01,1,9,10500.0,1,1,,1,0.0,1.0,1.042857142857143,1.3,2.0
+prism,S10,peerless_spear,1,3,S08 S09 S11,Goblin,A01,1,9,10500.0,1,1,S09,1,0.0,1.0,1.0,1.0,2.0
+prism,S10,peerless_spear,1000,3,S08 S09 S11,Orc Arch Shaman,A01,1,9,10500.0,1,1,S09,1,0.0,1.0,1.042857142857143,1.0,2.0
+prism,S10,peerless_spear,1,3,S12 S26 S27,Goblin,A01,1,9,13500.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,S10,peerless_spear,1000,3,S12 S26 S27,Orc Arch Shaman,A01,1,9,13500.0,1,1,,1,0.0,1.0,1.0333333333333334,1.0,2.0
+prism,W09,flash_barrage,1,0,,Goblin,A01,2,22,26000.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,W09,flash_barrage,1000,0,,Orc Arch Shaman,A01,2,22,26000.0,1,1,,1,0.0,1.0,1.0576923076923077,1.0,2.0
+prism,W09,flash_barrage,1,3,W01 W02 W03,Goblin,A01,2,22,26000.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,W09,flash_barrage,1000,3,W01 W02 W03,Orc Arch Shaman,A01,2,22,26000.0,1,1,,1,0.0,1.0,1.0576923076923077,1.0,2.0
+prism,W09,flash_barrage,1,3,W04 W05 W06,Goblin,A01,2,22,28000.0,1,1,W05,1,0.0,1.0,1.0,1.0,2.0
+prism,W09,flash_barrage,1000,3,W04 W05 W06,Orc Arch Shaman,A01,2,22,28000.0,1,1,W05,1,0.0,1.0,1.0573214285714285,1.0,2.0
+prism,W09,flash_barrage,1,3,W09 W10 W11,Goblin,A01,2,22,26000.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,W09,flash_barrage,1000,3,W09 W10 W11,Orc Arch Shaman,A01,2,22,26000.0,1,1,,1,0.0,1.0,1.0576923076923077,1.0,2.0
+prism,W09,flash_barrage,1,3,W12 W27 W28,Goblin,A01,2,22,29720.0,1,1,W28,1,0.0,1.0,1.2018842530282638,1.0,2.0
+prism,W09,flash_barrage,1000,3,W12 W27 W28,Orc Arch Shaman,A01,2,22,29720.0,1,1,W28,1,0.0,1.0,1.272341857335128,1.0,2.0
+prism,W10,grail_swordfall,1,0,,Goblin,A01,1,12,11700.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,W10,grail_swordfall,1000,0,,Orc Arch Shaman,A01,1,12,11700.0,1,1,,1,0.0,1.0,1.0512820512820513,1.0,2.0
+prism,W10,grail_swordfall,1,3,W01 W02 W03,Goblin,A01,1,12,11700.0,1,1,,1,0.0,1.0,1.0,1.0,2.0
+prism,W10,grail_swordfall,1000,3,W01 W02 W03,Orc Arch Shaman,A01,1,12,11700.0,1,1,,1,0.0,1.0,1.0512820512820513,1.0,2.0
+prism,W10,grail_swordfall,1,3,W05 W06 W09,Goblin,A01,1,12,12800.0,1,1,W05,1,0.0,1.0,1.0,1.0,2.0
+prism,W10,grail_swordfall,1000,3,W05 W06 W09,Orc Arch Shaman,A01,1,12,12800.0,1,1,W05,1,0.0,1.0,1.0515625,1.0,2.0
+prism,W10,grail_swordfall,1,3,W10 W11 W12,Goblin,A01,1,12,11700.0,1,1,,1,0.0,1.0,1.2820512820512822,1.0,2.0
+prism,W10,grail_swordfall,1000,3,W10 W11 W12,Orc Arch Shaman,A01,1,12,11700.0,1,1,,1,0.0,1.0,1.3487179487179488,1.0,2.0
+prism,W10,grail_swordfall,1,3,W18 W29 W30,Goblin,A01,1,12,11700.0,1,1,W18,1,0.0,1.0,1.0,1.0,2.0
+prism,W10,grail_swordfall,1000,3,W18 W29 W30,Orc Arch Shaman,A01,1,12,11700.0,1,1,W18,1,0.0,1.0,1.0512820512820513,1.0,2.0
+class,A01,triple_shot,1,3,A11 A01 A02,Goblin,W02,2,14,16240.0,1,1,A11 A02,1,0.0,1.0,,,2.0
+class,A01,triple_shot,1000,3,A11 A01 A02,Orc Arch Shaman,W02,2,14,16240.0,1,1,A11 A02,1,0.0,1.0,,,2.0
+class,A02,headshot,1,3,A13 A01 A02,Goblin,W02,2,14,18000.0,1,1,A13 A02,1,0.0,1.0,,,2.0
+class,A02,headshot,1000,3,A13 A01 A02,Orc Arch Shaman,W02,2,14,18000.0,1,1,A13 A02,1,0.0,1.0,,,2.0
+class,A03,gale_bow,1,3,A01 A02 A04,Goblin,W02,2,20,24700.0,1,1,A02 A04,1,0.0,1.0,,,2.0
+class,A03,gale_bow,1000,3,A01 A02 A04,Orc Arch Shaman,W02,2,20,24580.0,1,1,A02 A04,1,0.0,1.0,,,2.0
+class,A04,deadly_bullet,1,3,A01 A02 A04,Goblin,W02,2,8,13030.0,1,1,A02 A04,1,0.0,1.0,,,2.0
+class,A04,deadly_bullet,1000,3,A01 A02 A04,Orc Arch Shaman,W02,2,8,13030.0,1,1,A02 A04,1,0.0,1.0,,,2.0
+class,A05,shatter_cannon,1,3,A16 A17 A01,Goblin,W02,2,7,8600.0,1,1,A16 A17,1,0.0,1.0,,,2.0
+class,A05,shatter_cannon,1000,3,A16 A17 A01,Orc Arch Shaman,W02,2,7,8600.0,1,1,A16 A17,1,0.0,1.0,,,2.0
+class,A06,concussion_bomb,1,3,A15 A18 A19,Goblin,W02,2,6,5500.0,1,1,A15 A18,1,0.0,1.0,,,2.0
+class,A06,concussion_bomb,1000,3,A15 A18 A19,Orc Arch Shaman,W02,2,6,5500.0,1,1,A15 A18,1,0.0,1.0,,,2.0
+class,A07,twilight_barrage,1,3,A20 A21 A01,Goblin,W02,1,14,13756.0,1,1,A20 A21,1,0.0,1.0,,,2.0
+class,A07,twilight_barrage,1000,3,A20 A21 A01,Orc Arch Shaman,W02,1,18,16780.0,1,1,A20 A21,1,0.0,1.0,,,2.0
+class,A08,devouring_arrow,1,3,A22 A23 A01,Goblin,W02,1,6,7400.0,1,1,A22 A23,1,0.0,1.0,,,2.0
+class,A08,devouring_arrow,1000,3,A22 A23 A01,Orc Arch Shaman,W02,1,6,7400.0,1,1,A22 A23,1,0.0,1.0,,,2.0
+class,D01,emperors_roar,1,3,D01 D02 D03,Goblin,W02,1,9,13280.0,1,1,D01 D03,1,0.0,1.0,,,2.0
+class,D01,emperors_roar,1000,3,D01 D02 D03,Orc Arch Shaman,W02,1,9,13630.0,1,1,D01 D02 D03,1,0.0,1.0,,,2.0
+class,D02,earth_crush,1,3,D14 D01 D02,Goblin,W02,2,11,13400.0,1,1,D14 D01,1,0.0,1.0,,,2.0
+class,D02,earth_crush,1000,3,D14 D01 D02,Orc Arch Shaman,W02,2,11,13400.0,1,1,D14 D01,1,0.0,1.0,,,2.0
+class,D03,root_drain,1,3,D13 D01 D02,Goblin,W02,2,11,11800.0,1,1,D01,1,0.0,1.0,,,2.0
+class,D03,root_drain,1000,3,D13 D01 D02,Orc Arch Shaman,W02,2,11,12150.0,1,1,D01 D02,1,0.0,1.0,,,2.0
+class,D04,overload_discharge,1,3,D01 D02 D03,Goblin,W02,2,9,10720.0,1,1,D01 D03,1,0.0,1.0,,,2.0
+class,D04,overload_discharge,1000,3,D01 D02 D03,Orc Arch Shaman,W02,2,9,11070.0,1,1,D01 D02 D03,1,0.0,1.0,,,2.0
+class,D05,judgments_radiance,1,3,D15 D16 D17,Goblin,W02,1,10,11520.0,1,1,D15 D17,1,0.0,1.0,,,2.0
+class,D05,judgments_radiance,1000,3,D15 D16 D17,Orc Arch Shaman,W02,1,10,11340.0,1,1,D15 D17,1,0.0,1.0,,,2.0
+class,D06,glacial_shatter,1,3,D18 D19 D01,Goblin,W02,1,13,14240.0,1,1,D18 D19 D01,1,0.0,1.0,,,2.0
+class,D06,glacial_shatter,1000,3,D18 D19 D01,Orc Arch Shaman,W02,1,13,14240.0,1,1,D18 D19 D01,1,0.0,1.0,,,2.0
+class,D07,titans_gaze,1,3,D20 D21 D01,Goblin,W02,0,8,10080.0,1,1,D21 D01,1,0.0,1.0,,,2.0
+class,D07,titans_gaze,1000,3,D20 D21 D01,Orc Arch Shaman,W02,0,8,10080.0,1,1,D21 D01,1,0.0,1.0,,,2.0
+class,D08,soul_severance,1,3,D22 D23 D01,Goblin,W02,1,10,12800.0,1,1,D23 D01,1,0.0,1.0,,,2.0
+class,D08,soul_severance,1000,3,D22 D23 D01,Orc Arch Shaman,W02,1,10,12800.0,1,1,D23 D01,1,0.0,1.0,,,2.0
+class,H02,blood_rampage,1,3,H11 H01 H02,Goblin,A01,2,12,14400.0,1,1,H11 H01,1,0.0,1.0,,,2.0
+class,H02,blood_rampage,1000,3,H11 H01 H02,Orc Arch Shaman,A01,2,12,14400.0,1,1,H11 H01,1,0.0,1.0,,,2.0
+class,H03,assault_barrier,1,3,H01 H02 H03,Goblin,A01,2,11,11000.0,1,1,H01,1,0.0,1.0,,,2.0
+class,H03,assault_barrier,1000,3,H01 H02 H03,Orc Arch Shaman,A01,2,11,11000.0,1,1,H01,1,0.0,1.0,,,2.0
+class,H04,frenzied_assault,1,3,H01 H02 H03,Goblin,A01,2,11,12600.0,1,1,H01,1,0.0,1.0,,,2.0
+class,H04,frenzied_assault,1000,3,H01 H02 H03,Orc Arch Shaman,A01,2,11,12600.0,1,1,H01,1,0.0,1.0,,,2.0
+class,H05,wild_stampede,1,3,H16 H17 H01,Goblin,A01,1,8,8760.0,1,1,H16 H01,1,0.0,1.0,,,2.0
+class,H05,wild_stampede,1000,3,H16 H17 H01,Orc Arch Shaman,A01,1,9,9660.0,0,1,H16 H17 H01,1,,1.0,,,2.0
+class,H06,wings_of_victory,1,3,H12 H14 H18,Goblin,A01,1,12,12000.0,1,1,H14 H18,1,0.0,1.0,,,2.0
+class,H06,wings_of_victory,1000,3,H12 H14 H18,Orc Arch Shaman,A01,1,12,12000.0,1,1,H18,1,0.0,1.0,,,2.0
+class,H06,wings_of_victory,1,3,H19 H01 H02,Goblin,A01,0,12,12000.0,1,1,H01,1,0.0,1.0,,,2.0
+class,H06,wings_of_victory,1000,3,H19 H01 H02,Orc Arch Shaman,A01,0,12,12000.0,1,1,H01,1,0.0,1.0,,,2.0
+class,H07,cataclysm_flurry,1,3,H20 H21 H01,Goblin,A01,0,12,10080.0,1,1,H21 H01,1,0.0,1.0,,,2.0
+class,H07,cataclysm_flurry,1000,3,H20 H21 H01,Orc Arch Shaman,A01,0,12,10080.0,1,1,H21 H01,1,0.0,1.0,,,2.0
+class,H08,crescent_requital,1,3,H22 H23 H01,Goblin,A01,1,10,10000.0,1,1,H23 H01,1,0.0,1.0,,,2.0
+class,H08,crescent_requital,1000,3,H22 H23 H01,Orc Arch Shaman,A01,1,10,10000.0,1,1,H23 H01,1,0.0,1.0,,,2.0
+class,J01,mass_charm two_faced_card,1,3,J01 J02 J04,Goblin,A01,1,9,5040.4,1,1,J01 J02 J04,0,0.0,1.0,,,1.9919847631140386
+class,J01,mass_charm two_faced_card,1000,3,J01 J02 J04,Orc Arch Shaman,A01,0,17,9048.8,1,1,J02 J04,0,0.0,1.0,,,1.9946070197153214
+class,J01,mass_charm two_faced_card,1,3,J05 J06 J07,Goblin,A01,1,5,5000.0,1,1,J05,1,0.0,1.0,,,2.0
+class,J01,mass_charm two_faced_card,1000,3,J05 J06 J07,Orc Arch Shaman,A01,0,9,9000.0,1,1,J05,1,0.0,1.0,,,2.0
+class,J01,mass_charm two_faced_card,1,3,J08 J09 J10,Goblin,A01,1,5,5000.0,1,1,J08,1,0.0,1.0,,,2.0
+class,J01,mass_charm two_faced_card,1000,3,J08 J09 J10,Orc Arch Shaman,A01,0,9,9000.0,1,1,,1,0.0,1.0,,,2.0
+class,J01,mass_charm two_faced_card,1,3,J11 J12 J01,Goblin,A01,1,6,6000.0,1,1,J12 J01,1,0.0,1.0,,,2.0
+class,J01,mass_charm two_faced_card,1000,3,J11 J12 J01,Orc Arch Shaman,A01,1,8,8200.0,1,1,J11,1,0.0,1.0,,,2.0
+class,J02,ferret_express two_faced_card,1,3,J13 J14 J15,Goblin,A01,1,8,8000.0,1,1,J13,1,0.0,1.0,,,2.0
+class,J02,ferret_express two_faced_card,1000,3,J13 J14 J15,Orc Arch Shaman,A01,1,8,8000.0,1,1,J13,1,0.0,1.0,,,2.0
+class,J02,ferret_express two_faced_card,1,3,J16 J01 J02,Goblin,A01,1,8,8000.0,1,1,J01 J02,1,0.0,1.0,,,2.0
+class,J02,ferret_express two_faced_card,1000,3,J16 J01 J02,Orc Arch Shaman,A01,1,8,8000.0,1,1,J02,1,0.0,1.0,,,2.0
+class,M01,arcane_core,1,3,M08 M11 M01,Goblin,A01,2,20,12800.0,1,1,M08 M11,1,0.0,1.0,,,2.0
+class,M01,arcane_core,1000,3,M08 M11 M01,Orc Arch Shaman,A01,2,20,12800.0,1,1,M08 M11,1,0.0,1.0,,,2.0
+class,M02,healing_sanctuary,1,3,M13 M14 M15,Goblin,A01,2,6,6000.0,1,1,M15,1,0.0,1.0,,,2.0
+class,M02,healing_sanctuary,1000,3,M13 M14 M15,Orc Arch Shaman,A01,2,6,6000.0,1,1,M15,1,0.0,1.0,,,2.0
+class,M02,healing_sanctuary,1,3,M18 M01 M02,Goblin,A01,2,6,6000.0,1,1,M18,1,0.0,1.0,,,2.0
+class,M02,healing_sanctuary,1000,3,M18 M01 M02,Orc Arch Shaman,A01,2,6,6000.0,1,1,M18,1,0.0,1.0,,,2.0
+class,M03,binding_circle,1,3,M01 M02 M03,Goblin,A01,2,14,13800.0,1,1,,1,0.0,1.0,,,2.0
+class,M03,binding_circle,1000,3,M01 M02 M03,Orc Arch Shaman,A01,2,14,13800.0,1,1,,1,0.0,1.0,,,2.0
+class,M04,mountain_roar,1,3,M01 M02 M03,Goblin,A01,1,7,6300.0,1,1,,1,0.0,1.0,,,2.0
+class,M04,mountain_roar,1000,3,M01 M02 M03,Orc Arch Shaman,A01,1,7,6300.0,1,1,,1,0.0,1.0,,,2.0
+class,M05,triple_tide,1,3,M25 M26 M01,Goblin,A01,2,11,11210.0,1,1,M26,1,0.0,1.0,,,2.0
+class,M05,triple_tide,1000,3,M25 M26 M01,Orc Arch Shaman,A01,2,11,11210.0,1,1,M26,1,0.0,1.0,,,2.0
+class,M06,flame_descent,1,3,M27 M28 M01,Goblin,A01,1,22,8913.0,1,1,M27 M28,1,0.0,1.0,,,1.983956019297655
+class,M06,flame_descent,1000,3,M27 M28 M01,Orc Arch Shaman,A01,1,22,8913.0,1,1,M27 M28,1,0.0,1.0,,,1.983956019297655
+class,M07,arcane_unleashing,1,3,M29 M30 M01,Goblin,A01,1,12,13920.0,1,1,M29 M30,1,0.0,1.0,,,2.0
+class,M07,arcane_unleashing,1000,3,M29 M30 M01,Orc Arch Shaman,A01,1,12,13920.0,1,1,M29 M30,1,0.0,1.0,,,2.0
+class,M08,soul_feast,1,3,M31 M32 M01,Goblin,A01,2,12,15200.0,1,1,,1,0.0,1.0,,,2.0
+class,M08,soul_feast,1000,3,M31 M32 M01,Orc Arch Shaman,A01,2,12,15200.0,1,1,,1,0.0,1.0,,,2.0
+class,S01,impact_strike,1,3,S01 S03 S04,Goblin,A01,2,11,12400.0,1,1,,1,0.0,1.0,,,2.0
+class,S01,impact_strike,1000,3,S01 S03 S04,Orc Arch Shaman,A01,2,11,12400.0,1,1,,1,0.0,1.0,,,2.0
+class,S02,savage_slash,1,3,S14 S01 S03,Goblin,A01,2,25,15670.0,1,1,S14,1,0.0,1.0,,,2.0
+class,S02,savage_slash,1000,3,S14 S01 S03,Orc Arch Shaman,A01,2,25,15670.0,1,1,S14,1,0.0,1.0,,,2.0
+class,S03,ironwall_challenge,1,3,S13 S01 S03,Goblin,A01,2,13,12450.0,1,1,S13,1,0.0,1.0,,,2.0
+class,S03,ironwall_challenge,1000,3,S13 S01 S03,Orc Arch Shaman,A01,2,13,12450.0,1,1,S13,1,0.0,1.0,,,2.0
+class,S04,berserk_axe,1,3,S01 S03 S04,Goblin,A01,1,11,11600.0,1,1,,1,0.0,1.0,,,2.0
+class,S04,berserk_axe,1000,3,S01 S03 S04,Orc Arch Shaman,A01,1,11,11600.0,1,1,,1,0.0,1.0,,,2.0
+class,S05,crushing_counter,1,3,S16 S17 S01,Goblin,A01,2,7,8300.0,1,1,,1,0.0,1.0,,,2.0
+class,S05,crushing_counter,1000,3,S16 S17 S01,Orc Arch Shaman,A01,2,7,8300.0,1,1,,1,0.0,1.0,,,2.0
+class,S06,spear_cyclone,1,3,S15 S18 S19,Goblin,A01,2,20,12900.0,1,1,S15 S19,1,0.0,1.0,,,2.0
+class,S06,spear_cyclone,1000,3,S15 S18 S19,Orc Arch Shaman,A01,2,20,12900.0,1,1,S15 S19,1,0.0,1.0,,,2.0
+class,S07,execution_chain,1,3,S20 S21 S01,Goblin,A01,2,17,12400.0,1,1,S20,1,0.0,1.0,,,2.0
+class,S07,execution_chain,1000,3,S20 S21 S01,Orc Arch Shaman,A01,2,17,13210.0,1,1,S20 S21,1,0.0,1.0,,,2.0
+class,S08,spectral_return,1,3,S22 S23 S01,Goblin,A01,1,10,9800.0,1,1,S22,1,0.0,1.0,,,2.0
+class,S08,spectral_return,1000,3,S22 S23 S01,Orc Arch Shaman,A01,1,10,9800.0,1,1,S22,1,0.0,1.0,,,2.0
+class,W01,counter_stance,1,3,W13 W01 W02,Goblin,A01,2,9,9000.0,1,1,,1,0.0,1.0,,,2.0
+class,W01,counter_stance,1000,3,W13 W01 W02,Orc Arch Shaman,A01,2,9,9000.0,1,1,,1,0.0,1.0,,,2.0
+class,W02,storm_blade,1,3,W14 W17 W01,Goblin,A01,2,18,18600.0,1,1,W14,1,0.0,1.0,,,2.0
+class,W02,storm_blade,1000,3,W14 W17 W01,Orc Arch Shaman,A01,2,18,18600.0,1,1,W14,1,0.0,1.0,,,2.0
+class,W03,guardblade,1,3,W01 W02 W03,Goblin,A01,2,12,12000.0,1,1,,1,0.0,1.0,,,2.0
+class,W03,guardblade,1000,3,W01 W02 W03,Orc Arch Shaman,A01,2,12,12000.0,1,1,,1,0.0,1.0,,,2.0
+class,W04,beast_kick,1,3,W01 W02 W03,Goblin,A01,2,13,13200.0,1,1,,1,0.0,1.0,,,2.0
+class,W04,beast_kick,1000,3,W01 W02 W03,Orc Arch Shaman,A01,2,13,13200.0,1,1,,1,0.0,1.0,,,2.0
+class,W05,guardian_oath,1,3,W19 W20 W01,Goblin,A01,2,11,11000.0,1,1,W19 W20,1,0.0,1.0,,,2.0
+class,W05,guardian_oath,1000,3,W19 W20 W01,Orc Arch Shaman,A01,2,11,11000.0,1,1,W19 W20,1,0.0,1.0,,,2.0
+class,W06,combustion_blast,1,3,W16 W21 W22,Goblin,A01,2,23,18280.0,1,1,W21 W22,1,0.0,1.0,,,2.0
+class,W06,combustion_blast,1000,3,W16 W21 W22,Orc Arch Shaman,A01,2,23,18280.0,1,1,W21 W22,1,0.0,1.0,,,2.0
+class,W07,arcane_collapse,1,3,W23 W24 W01,Goblin,A01,2,15,14500.0,1,1,W24,1,0.0,1.0,,,2.0
+class,W07,arcane_collapse,1000,3,W23 W24 W01,Orc Arch Shaman,A01,2,15,14500.0,1,1,W24,1,0.0,1.0,,,2.0
+class,W08,ruin_tremor,1,3,W15 W25 W26,Goblin,A01,0,6,6000.0,1,1,W15,1,0.0,1.0,,,2.0
+class,W08,ruin_tremor,1000,3,W15 W25 W26,Orc Arch Shaman,A01,0,6,6000.0,1,1,W15,1,0.0,1.0,,,2.0
+form,A/advanced/2.1,shackle_arrow,1,0,,Goblin,W02,2,15,15400.0,1,1,,1,0.0,1.0,,,2.0
+form,A/advanced/2.1,shackle_arrow,1000,0,,Orc Arch Shaman,W02,2,15,15400.0,1,1,,1,0.0,1.0,,,2.0
+form,A/advanced/2.2,piercing_bullet,1,0,,Goblin,W02,2,7,7400.0,1,1,,1,0.0,1.0,,,2.0
+form,A/advanced/2.2,piercing_bullet,1000,0,,Orc Arch Shaman,W02,2,7,7400.0,1,1,,1,0.0,1.0,,,2.0
+form,A/legendary/2.1,arrow_rain,1,0,,Goblin,W02,1,11,10700.0,1,1,,1,0.0,1.0,,,2.0
+form,A/legendary/2.1,arrow_rain,1000,0,,Orc Arch Shaman,W02,1,13,12100.0,1,1,,1,0.0,1.0,,,2.0
+form,A/legendary/2.2,hollow_arrow,1,0,,Goblin,W02,1,6,6700.0,1,1,,1,0.0,1.0,,,2.0
+form,A/legendary/2.2,hollow_arrow,1000,0,,Orc Arch Shaman,W02,1,6,6700.0,1,1,,1,0.0,1.0,,,2.0
+form,A/normal/2.1,twin_bolt,1,0,,Goblin,W02,2,12,11200.0,1,1,,1,0.0,1.0,,,2.0
+form,A/normal/2.1,twin_bolt,1000,0,,Orc Arch Shaman,W02,2,12,11200.0,1,1,,1,0.0,1.0,,,2.0
+form,A/normal/2.2,precision_shot,1,0,,Goblin,W02,2,11,12600.0,1,1,,1,0.0,1.0,,,2.0
+form,A/normal/2.2,precision_shot,1000,0,,Orc Arch Shaman,W02,2,11,12600.0,1,1,,1,0.0,1.0,,,2.0
+form,A/prism/2.1,salvation_arrow,1,0,,Goblin,W02,0,12,12000.0,1,1,,1,0.0,1.0,,,2.0
+form,A/prism/2.1,salvation_arrow,1000,0,,Orc Arch Shaman,W02,0,12,12000.0,1,1,,1,0.0,1.0,,,2.0
+form,A/prism/2.2,chain_snipe,1,0,,Goblin,W02,2,9,11800.0,1,1,,1,0.0,1.0,,,2.0
+form,A/prism/2.2,chain_snipe,1000,0,,Orc Arch Shaman,W02,2,9,11800.0,1,1,,1,0.0,1.0,,,2.0
+form,A/rare/2.1,suppressive_round,1,0,,Goblin,W02,2,8,9000.0,1,1,,1,0.0,1.0,,,2.0
+form,A/rare/2.1,suppressive_round,1000,0,,Orc Arch Shaman,W02,2,8,9000.0,1,1,,1,0.0,1.0,,,2.0
+form,A/rare/2.2,timed_keg,1,0,,Goblin,W02,2,5,5100.0,1,1,,1,0.0,1.0,,,2.0
+form,A/rare/2.2,timed_keg,1000,0,,Orc Arch Shaman,W02,2,5,5100.0,1,1,,1,0.0,1.0,,,2.0
+form,D/advanced/2.1,life_sap,1,0,,Goblin,W02,2,10,10300.0,1,1,,1,0.0,1.0,,,2.0
+form,D/advanced/2.1,life_sap,1000,0,,Orc Arch Shaman,W02,2,10,10300.0,1,1,,1,0.0,1.0,,,2.0
+form,D/advanced/2.2,volt_saw,1,0,,Goblin,W02,2,11,12000.0,1,1,,1,0.0,1.0,,,2.0
+form,D/advanced/2.2,volt_saw,1000,0,,Orc Arch Shaman,W02,2,11,12000.0,1,1,,1,0.0,1.0,,,2.0
+form,D/legendary/2.1,shrink_ray,1,0,,Goblin,W02,0,9,10200.0,1,1,,1,0.0,1.0,,,2.0
+form,D/legendary/2.1,shrink_ray,1000,0,,Orc Arch Shaman,W02,0,9,10200.0,1,1,,1,0.0,1.0,,,2.0
+form,D/legendary/2.2,reapers_dance,1,0,,Goblin,W02,2,10,10600.0,1,1,,1,0.0,1.0,,,2.0
+form,D/legendary/2.2,reapers_dance,1000,0,,Orc Arch Shaman,W02,2,10,10600.0,1,1,,1,0.0,1.0,,,2.0
+form,D/normal/2.1,blood_surge,1,0,,Goblin,W02,2,13,11800.0,1,1,,1,0.0,1.0,,,2.0
+form,D/normal/2.1,blood_surge,1000,0,,Orc Arch Shaman,W02,2,13,11800.0,1,1,,1,0.0,1.0,,,2.0
+form,D/normal/2.2,piercing_thrust,1,0,,Goblin,W02,2,11,11400.0,1,1,,1,0.0,1.0,,,2.0
+form,D/normal/2.2,piercing_thrust,1000,0,,Orc Arch Shaman,W02,2,11,11400.0,1,1,,1,0.0,1.0,,,2.0
+form,D/prism/2.1,heavens_judgment,1,0,,Goblin,W02,1,11,14000.0,1,1,,1,0.0,1.0,,,2.0
+form,D/prism/2.1,heavens_judgment,1000,0,,Orc Arch Shaman,W02,1,11,14000.0,1,1,,1,0.0,1.0,,,2.0
+form,D/prism/2.2,rupturing_descent,1,0,,Goblin,W02,1,8,8800.0,1,1,,1,0.0,1.0,,,2.0
+form,D/prism/2.2,rupturing_descent,1000,0,,Orc Arch Shaman,W02,1,8,8800.0,1,1,,1,0.0,1.0,,,2.0
+form,D/rare/2.1,condemning_strike,1,0,,Goblin,W02,2,10,11600.0,1,1,,1,0.0,1.0,,,2.0
+form,D/rare/2.1,condemning_strike,1000,0,,Orc Arch Shaman,W02,2,10,11600.0,1,1,,1,0.0,1.0,,,2.0
+form,D/rare/2.2,frost_spike,1,0,,Goblin,W02,2,12,12200.0,1,1,,1,0.0,1.0,,,2.0
+form,D/rare/2.2,frost_spike,1000,0,,Orc Arch Shaman,W02,2,12,12200.0,1,1,,1,0.0,1.0,,,2.0
+form,H/advanced/2.1,assault_guard,1,0,,Goblin,A01,2,12,12600.0,1,1,,1,0.0,1.0,,,2.0
+form,H/advanced/2.1,assault_guard,1000,0,,Orc Arch Shaman,A01,2,12,12600.0,1,1,,1,0.0,1.0,,,2.0
+form,H/advanced/2.2,assault_strike,1,0,,Goblin,A01,2,10,11200.0,1,1,,1,0.0,1.0,,,2.0
+form,H/advanced/2.2,assault_strike,1000,0,,Orc Arch Shaman,A01,2,10,11200.0,1,1,,1,0.0,1.0,,,2.0
+form,H/legendary/2.1,nightmare_flurry,1,0,,Goblin,A01,0,11,10000.0,0,0,,1,,1.0,,,2.0
+form,H/legendary/2.1,nightmare_flurry,1000,0,,Orc Arch Shaman,A01,0,12,10000.0,1,1,,1,0.0,1.0,,,2.0
+form,H/legendary/2.2,moonlit_memory,1,0,,Goblin,A01,1,9,9000.0,1,1,,1,0.0,1.0,,,2.0
+form,H/legendary/2.2,moonlit_memory,1000,0,,Orc Arch Shaman,A01,1,9,9000.0,1,1,,1,0.0,1.0,,,2.0
+form,H/normal/2.1,ground_slam,1,0,,Goblin,A01,2,13,11400.0,1,1,,1,0.0,1.0,,,2.0
+form,H/normal/2.1,ground_slam,1000,0,,Orc Arch Shaman,A01,2,13,11400.0,1,1,,1,0.0,1.0,,,2.0
+form,H/normal/2.2,blood_price,1,0,,Goblin,A01,2,12,14000.0,1,1,,1,0.0,1.0,,,2.0
+form,H/normal/2.2,blood_price,1000,0,,Orc Arch Shaman,A01,2,12,14000.0,1,1,,1,0.0,1.0,,,2.0
+form,H/prism/2.1,bramble_prison,1,0,,Goblin,A01,2,13,13400.0,1,1,,1,0.0,1.0,,,2.0
+form,H/prism/2.1,bramble_prison,1000,0,,Orc Arch Shaman,A01,2,13,13400.0,1,1,,1,0.0,1.0,,,2.0
+form,H/prism/2.2,dimensional_duel,1,0,,Goblin,A01,1,15,16000.0,1,1,,1,0.0,1.0,,,2.0
+form,H/prism/2.2,dimensional_duel,1000,0,,Orc Arch Shaman,A01,1,15,16000.0,1,1,,1,0.0,1.0,,,2.0
+form,H/rare/2.1,call_of_the_plains,1,0,,Goblin,A01,1,7,7200.0,1,1,,1,0.0,1.0,,,2.0
+form,H/rare/2.1,call_of_the_plains,1000,0,,Orc Arch Shaman,A01,1,7,7200.0,1,1,,1,0.0,1.0,,,2.0
+form,H/rare/2.2,victory_signal,1,0,,Goblin,A01,0,12,12000.0,1,1,,1,0.0,1.0,,,2.0
+form,H/rare/2.2,victory_signal,1000,0,,Orc Arch Shaman,A01,0,12,12000.0,1,1,,1,0.0,1.0,,,2.0
+form,Joker/special/1,two_faced_card,1,0,,Goblin,A01,2,8,8000.0,1,1,,1,0.0,1.0,,,2.0
+form,Joker/special/1,two_faced_card,1000,0,,Orc Arch Shaman,A01,2,8,8000.0,1,1,,1,0.0,1.0,,,2.0
+form,Joker/special/2.1,charm two_faced_card,1,0,,Goblin,A01,2,5,5000.0,1,1,,1,0.0,1.0,,,2.0
+form,Joker/special/2.1,charm two_faced_card,1000,0,,Orc Arch Shaman,A01,0,9,9000.0,1,1,,1,0.0,1.0,,,2.0
+form,Joker/special/2.2,ferret_courier two_faced_card,1,0,,Goblin,A01,1,9,9000.0,1,1,,1,0.0,1.0,,,2.0
+form,Joker/special/2.2,ferret_courier two_faced_card,1000,0,,Orc Arch Shaman,A01,1,9,9000.0,1,1,,1,0.0,1.0,,,2.0
+form,M/advanced/2.1,binding_bolt,1,0,,Goblin,A01,2,12,12500.0,1,1,,1,0.0,1.0,,,2.0
+form,M/advanced/2.1,binding_bolt,1000,0,,Orc Arch Shaman,A01,2,12,12500.0,1,1,,1,0.0,1.0,,,2.0
+form,M/advanced/2.2,savage_tusk,1,0,,Goblin,A01,1,9,7200.0,1,1,,1,0.0,1.0,,,2.0
+form,M/advanced/2.2,savage_tusk,1000,0,,Orc Arch Shaman,A01,1,9,7200.0,1,1,,1,0.0,1.0,,,2.0
+form,M/legendary/2.1,abyssal_ray,1,0,,Goblin,A01,1,11,9800.0,1,1,,1,0.0,1.0,,,2.0
+form,M/legendary/2.1,abyssal_ray,1000,0,,Orc Arch Shaman,A01,1,11,9800.0,1,1,,1,0.0,1.0,,,2.0
+form,M/legendary/2.2,life_siphon,1,0,,Goblin,A01,2,11,12200.0,1,1,,1,0.0,1.0,,,2.0
+form,M/legendary/2.2,life_siphon,1000,0,,Orc Arch Shaman,A01,2,11,12200.0,1,1,,1,0.0,1.0,,,2.0
+form,M/normal/2.1,arcane_orb,1,0,,Goblin,A01,2,9,9200.0,1,1,,1,0.0,1.0,,,2.0
+form,M/normal/2.1,arcane_orb,1000,0,,Orc Arch Shaman,A01,2,9,9200.0,1,1,,1,0.0,1.0,,,2.0
+form,M/normal/2.2,healing_field,1,0,,Goblin,A01,2,6,6000.0,1,1,,1,0.0,1.0,,,2.0
+form,M/normal/2.2,healing_field,1000,0,,Orc Arch Shaman,A01,2,6,6000.0,1,1,,1,0.0,1.0,,,2.0
+form,M/prism/2.1,spell_echo,1,0,,Goblin,A01,1,10,10000.0,1,1,,1,0.0,1.0,,,2.0
+form,M/prism/2.1,spell_echo,1000,0,,Orc Arch Shaman,A01,1,10,10000.0,1,1,,1,0.0,1.0,,,2.0
+form,M/prism/2.2,call_of_the_dead,1,0,,Goblin,A01,0,15,10072.0,1,1,,1,0.0,1.0,,,1.9928514694201747
+form,M/prism/2.2,call_of_the_dead,1000,0,,Orc Arch Shaman,A01,0,15,10072.0,1,1,,1,0.0,1.0,,,1.9928514694201747
+form,M/rare/2.1,cleansing_wave,1,0,,Goblin,A01,2,10,10200.0,1,1,,1,0.0,1.0,,,2.0
+form,M/rare/2.1,cleansing_wave,1000,0,,Orc Arch Shaman,A01,2,10,10200.0,1,1,,1,0.0,1.0,,,2.0
+form,M/rare/2.2,flame_call,1,0,,Goblin,A01,1,19,8084.0,1,1,,1,0.0,1.0,,,1.9896091044037605
+form,M/rare/2.2,flame_call,1000,0,,Orc Arch Shaman,A01,1,19,8084.0,1,1,,1,0.0,1.0,,,1.9896091044037605
+form,S/advanced/2.1,guardian_challenge,1,0,,Goblin,A01,2,12,12000.0,1,1,,1,0.0,1.0,,,2.0
+form,S/advanced/2.1,guardian_challenge,1000,0,,Orc Arch Shaman,A01,2,12,12000.0,1,1,,1,0.0,1.0,,,2.0
+form,S/advanced/2.2,battle_cry,1,0,,Goblin,A01,2,9,9000.0,1,1,,1,0.0,1.0,,,2.0
+form,S/advanced/2.2,battle_cry,1000,0,,Orc Arch Shaman,A01,2,9,9000.0,1,1,,1,0.0,1.0,,,2.0
+form,S/legendary/2.1,chain_spear,1,0,,Goblin,A01,2,11,12000.0,1,1,,1,0.0,1.0,,,2.0
+form,S/legendary/2.1,chain_spear,1000,0,,Orc Arch Shaman,A01,2,11,12000.0,1,1,,1,0.0,1.0,,,2.0
+form,S/legendary/2.2,spectral_rush,1,0,,Goblin,A01,1,9,9300.0,1,1,,1,0.0,1.0,,,2.0
+form,S/legendary/2.2,spectral_rush,1000,0,,Orc Arch Shaman,A01,1,9,9300.0,1,1,,1,0.0,1.0,,,2.0
+form,S/normal/2.1,down_strike,1,0,,Goblin,A01,2,12,12800.0,1,1,,1,0.0,1.0,,,2.0
+form,S/normal/2.1,down_strike,1000,0,,Orc Arch Shaman,A01,2,12,12800.0,1,1,,1,0.0,1.0,,,2.0
+form,S/normal/2.2,bleeding_strike,1,0,,Goblin,A01,2,25,13200.0,1,1,,1,0.0,1.0,,,2.0
+form,S/normal/2.2,bleeding_strike,1000,0,,Orc Arch Shaman,A01,2,25,13200.0,1,1,,1,0.0,1.0,,,2.0
+form,S/prism/2.1,rift_arsenal,1,0,,Goblin,A01,2,13,13800.0,1,1,,1,0.0,1.0,,,2.0
+form,S/prism/2.1,rift_arsenal,1000,0,,Orc Arch Shaman,A01,2,13,13800.0,1,1,,1,0.0,1.0,,,2.0
+form,S/prism/2.2,lance_extension,1,0,,Goblin,A01,2,9,10500.0,1,1,,1,0.0,1.0,,,2.0
+form,S/prism/2.2,lance_extension,1000,0,,Orc Arch Shaman,A01,2,9,10500.0,1,1,,1,0.0,1.0,,,2.0
+form,S/rare/2.1,burst_thrust,1,0,,Goblin,A01,2,11,11400.0,1,1,,1,0.0,1.0,,,2.0
+form,S/rare/2.1,burst_thrust,1000,0,,Orc Arch Shaman,A01,2,11,11400.0,1,1,,1,0.0,1.0,,,2.0
+form,S/rare/2.2,collision_drive,1,0,,Goblin,A01,2,11,11600.0,1,1,,1,0.0,1.0,,,2.0
+form,S/rare/2.2,collision_drive,1000,0,,Orc Arch Shaman,A01,2,11,11600.0,1,1,,1,0.0,1.0,,,2.0
+form,W/advanced/2.1,guard_thrust,1,0,,Goblin,A01,2,14,14400.0,1,1,,1,0.0,1.0,,,2.0
+form,W/advanced/2.1,guard_thrust,1000,0,,Orc Arch Shaman,A01,2,14,14400.0,1,1,,1,0.0,1.0,,,2.0
+form,W/advanced/2.2,heavy_kick,1,0,,Goblin,A01,2,16,16000.0,1,1,,1,0.0,1.0,,,2.0
+form,W/advanced/2.2,heavy_kick,1000,0,,Orc Arch Shaman,A01,2,16,16000.0,1,1,,1,0.0,1.0,,,2.0
+form,W/legendary/2.1,spellblade_vortex,1,0,,Goblin,A01,2,14,14800.0,1,1,,1,0.0,1.0,,,2.0
+form,W/legendary/2.1,spellblade_vortex,1000,0,,Orc Arch Shaman,A01,2,14,14800.0,1,1,,1,0.0,1.0,,,2.0
+form,W/legendary/2.2,shadow_harvest,1,0,,Goblin,A01,0,11,11000.0,1,1,,1,0.0,1.0,,,2.0
+form,W/legendary/2.2,shadow_harvest,1000,0,,Orc Arch Shaman,A01,0,11,11000.0,1,1,,1,0.0,1.0,,,2.0
+form,W/normal/2.1,guard_stance,1,0,,Goblin,A01,2,12,12000.0,1,1,,1,0.0,1.0,,,2.0
+form,W/normal/2.1,guard_stance,1000,0,,Orc Arch Shaman,A01,2,12,12000.0,1,1,,1,0.0,1.0,,,2.0
+form,W/normal/2.2,blade_wave,1,0,,Goblin,A01,2,16,16000.0,1,1,,1,0.0,1.0,,,2.0
+form,W/normal/2.2,blade_wave,1000,0,,Orc Arch Shaman,A01,2,16,16000.0,1,1,,1,0.0,1.0,,,2.0
+form,W/prism/2.1,flash_slash,1,0,,Goblin,A01,2,15,15500.0,1,1,,1,0.0,1.0,,,2.0
+form,W/prism/2.1,flash_slash,1000,0,,Orc Arch Shaman,A01,2,15,15500.0,1,1,,1,0.0,1.0,,,2.0
+form,W/prism/2.2,guardian_swordfall,1,0,,Goblin,A01,2,12,11600.0,1,1,,1,0.0,1.0,,,2.0
+form,W/prism/2.2,guardian_swordfall,1000,0,,Orc Arch Shaman,A01,2,12,11600.0,1,1,,1,0.0,1.0,,,2.0
+form,W/rare/2.1,holy_barrier,1,0,,Goblin,A01,2,11,11000.0,1,1,,1,0.0,1.0,,,2.0
+form,W/rare/2.1,holy_barrier,1000,0,,Orc Arch Shaman,A01,2,11,11000.0,1,1,,1,0.0,1.0,,,2.0
+form,W/rare/2.2,flame_eruption,1,0,,Goblin,A01,2,18,14800.0,1,1,,1,0.0,1.0,,,2.0
+form,W/rare/2.2,flame_eruption,1000,0,,Orc Arch Shaman,A01,2,18,14800.0,1,1,,1,0.0,1.0,,,2.0
