@@ -65,6 +65,38 @@ The [periodic measurements](../output/stage1-27477013/experiments/scaling-274770
 
 This describes the sampled health ranges. A different remaining HP, modifier or target can change rounding. W1100 is the first sampled zero in this series.
 
+## Growth traits
+
+[Eight detached boss tests](../output/stage1-27477013/expeditions/growth_traits.csv) started with eight paid fighters, one Soul Split and zero followers. For Calculated Luck, the harness sent one new winning line per event to the native Nudge handler. For Combat Experience, it set the lead's kill count. The counters are favorable inputs. No run earned them during this test.
+
+| Lead or formation | W1400 outcome | W1600 boss HP removed by about 825 battle seconds |
+|---|---|---|
+| No growth trait | Lost at 166.47 s | Lost at 166.47 s |
+| Calculated Luck | 1,200 events, +600% ATK. Won in 770.39 s, HP 7 | 1,600 events, +800% ATK. Removed 0.12811% |
+| Combat Experience | 3,600 kills, +360% basic damage. Won in 967.46 s, HP 7 | 3,700 kills, +370% basic damage. Removed 0.06180% |
+| Equal levels on six Prism archers | — | LV14,320 each. Removed 0.01884% |
+| Crescent Queen replacing Phantom | — | Under 0.000001%. No soul within 36 units |
+
+All surviving W1600 cases ended at the observation limit. The equal-level test rebuilt promotions and used Range Pressure, Long Reach and Focus Fire on all six archers, changing awakening history as well. In an earlier trial the no-growth team survived the window and removed 0.01355%. Movement and early deaths can change the result. Four fresh followers removed 1.84–1.98% in the earlier windows.
+
+Both [traits](../output/build-27477013-a7026c71322c/traits.json) come from the single spawn roll. A separate 4,096-draw sample using the game's Prism A spawn context with all unlocks produced 127 Calculated Luck and 359 Combat Experience options. Calculated Luck requires its unlock. Combat Experience requires a basic attack. The [player](Menus.md#after-recruitment) uses these as tie-breakers. It keeps investing in a trained lead and preserves recruitment.
+
+## Beyond W1600
+
+The [W1620–1622 record](../output/stage1-27477013/expeditions/late_route_1620.csv) follows a single battlefield across three consecutive fights. Start with the W1400 formation above, including one Soul Split holder. Weaken the W1619 enemies and supply last hits to acquire four ordinary recruits, then use normal enemy HP, movement, damage, combat clocks and victory conditions from W1620 onward. Use label 217 for setup and 9551 at each measured admission. Restore the supplied paid positions on admission. The harness takes rewards and favors Gold at the door. It does no shopping, spinning or training between these fights. This fixture predates the final role priorities. Awakening rolls and Phantom’s unfinished imprints differ from the [target formation](Menus.md#after-recruitment). This tests late combat in isolation. It does not establish a W1 run or a leaderboard result.
+
+| Wave | Hosts | Battle seconds | Wall seconds | Base HP | Roster followers at settlement |
+|---|---|---:|---:|---:|---:|
+| W1620 | sand / shadow | 29,162.08 | 229.28 | 7 | 4 |
+| W1621 | venom / sand | 52,560.75 | 404.19 | 7 | 4 |
+| W1622 | venom / sand | 14,163.62 | 120.53 | 7 | 4 |
+
+The boss at W1620 took 29,162 battle seconds. The clipped damage credited to followers was equivalent to 94.5% of its starting HP. Some damage paths bypass that callback. This measures the scale of follower damage. Some HP loss cannot be attributed.
+
+W1621 took longer. The first nonempty sample showed three active followers. At update 60,060 of 60,065 a new Orc Berserker appeared on the roster. Four followers entered W1622. The recorded ratios use the sum of current HP over the sum of maximum HP for **living bodies**. Killing a low-health enemy can raise this ratio. A jump from 10.1% with two enemies to 37.8% with one does not establish healing. Sample counts are active followers in combat. Settlement counts are roster entries.
+
+A recruit of the same type from 40 waves earlier has about 49% of the fresh recruit's base attack under the measured growth rule. Preserve the real last-hit route through Overlord and Execute. More Overlord owners still [share the same four places](Strategy.md). The [older continuous run](../output/stage1-27477013/expeditions/continuous_run.csv) entered every fight from W1100 through W1270 with four followers, then lost them in W1271. The main uncertainty is how often the team can keep or replenish them.
+
 ## The late-wave constraint
 
 A constant bonus can help a run survive without closing the growth gap. For otherwise identical enemies, the ratio of HP to fresh follower ATK grows by `1.036 / 1.018` each wave. Once overtime reaches its ceiling of 1 billion at about 415.65 battle seconds, the work left per swing doubles every 39.55 waves. A 10% bonus offsets about 5.4 waves, a doubling offsets 39.55 and 5.77× offsets about 100. Enemy type, host, follower age, movement, uptime and damage reduction also matter. This calculation measures relative work. It cannot predict an exact clear time.
