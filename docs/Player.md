@@ -30,13 +30,13 @@ Slotbound decides when to save. F8 does not force a save. **Resume.cmd** selects
 
 ## Absorption and shopping
 
-AutoBound selects one donor at a time. It keeps Phantom and the Seraph with the strongest Overlord imprint. Up to six additional Seraphs supply Blind and Earthquake. See the [formation rules](Menus.md#after-recruitment). When several Prism warriors arrive together, it keeps the trained one first and uses combat value to break level ties.
+AutoBound selects one donor at a time. It keeps Phantom and the Seraph with the strongest Overlord imprint. Up to six additional Seraphs supply Blind and Earthquake. After W1000 two [Engineers](Menus.md#two-engineers-after-w1000) can take support slots to strengthen battle items. When several Prism warriors arrive together, it keeps the trained one first and uses combat value to break level ties.
 
 AutoBound skips locked donors and leaves every lock in place. If the roster is over capacity and no safe donor remains, it gives you control. Free enough slots or unlock a spare, then press **F9**.
 
 You can hover during a transfer. AutoBound checks both units and the imprint before confirming, then verifies the level, marks and removal. A mismatch stops play.
 
-The player also checks the current shop stock, sold slots, budget, discounts and redraws before opening the store. It stays on the field when a known current offer needs no action. It opens the store to check uncertain stock and for every purchase or redraw.
+Until all eight target cores are equipped, AutoBound keeps 12 Essence for cores and skips paid shop redraws. It buys and upgrades only the [eight selected items](Equipment.md). It checks stock, sold slots, the budget, discounts and redraws before opening the store. It stays on the field when a known current offer needs no action. It opens the store to check uncertain stock and for every purchase or redraw.
 
 If the game leaves a Nudge button enabled and unused after a click, AutoBound can skip that optional assist for the rest of the wave. It verifies the control, board, counters, team and balances first. It never tries a second click to force a shift.
 

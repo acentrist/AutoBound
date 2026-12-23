@@ -39,7 +39,7 @@ local function promote(m)
    end
    local before=W.member(u)
    local f,c=W.field()
-   local pos=V.promotion(before,cards,f.units,c)
+   local pos=Expedition.pilot.promotion(before,cards,f.units,c,W.turn and W.turn.promotion)
    local rank=assert(m.targetRank)
    assert(before.rank+1==rank and not cards[pos].locked,"Invalid promotion")
    local branch=assert(c.classes[before.id],"Unknown branch")

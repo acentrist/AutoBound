@@ -674,7 +674,7 @@
     {
       "name": "Menus/10_offers.lua",
       "path": "lua/policy/Menus/10_offers.lua",
-      "sha256": "dd423318e1b5be3643cfc7b542800d02f6409329a8de970d0eb1f38e7f3314bd"
+      "sha256": "335bccf1a5b6bb2d7aebcde91606bfd9233c4d9caa43f554a9cab5c7bb58fa17"
     },
     {
       "name": "Menus/11_shop.lua",
@@ -724,7 +724,12 @@
     {
       "name": "Intake/10_prism.lua",
       "path": "lua/policy/Intake/10_prism.lua",
-      "sha256": "776d48766dad7fb8e043e4569e46fd32a53670072f5433f70c49ad34380d2222"
+      "sha256": "4d0c59b78115d4b7855b953a619675ecf0ddf196decbf38661a19d5d9af92bdd"
+    },
+    {
+      "name": "Intake/15_specialists.lua",
+      "path": "lua/policy/Intake/15_specialists.lua",
+      "sha256": "713e56783b15ec6952aa45c74d0b77d314f01aa614d5c8e130a3e978c2af9b71"
     },
     {
       "name": "Watch/00_context.lua",
@@ -754,7 +759,7 @@
     {
       "name": "Watch/08_manual.lua",
       "path": "lua/adapters/Watch/08_manual.lua",
-      "sha256": "909175ab0eec36968f7d17e8cad82ed1acc6da4b8bdbaff0f8a9e9edaf8ee04a"
+      "sha256": "bb17f9d6440aaab0b891a07cf1d2d589724e38027549bede252e282c2981352f"
     },
     {
       "name": "Watch/10_title.lua",
@@ -764,7 +769,7 @@
     {
       "name": "Watch/20_field.lua",
       "path": "lua/adapters/Watch/20_field.lua",
-      "sha256": "a021751455efe059605736a3d6455a7eee4c503831114fe29925a505595fb9cd"
+      "sha256": "5d2a2bb913a703aa0b0cfc6f2c5be96a56f7918f37f25f623dc7d114829b05be"
     },
     {
       "name": "Watch/30_menus.lua",
@@ -794,7 +799,7 @@
     {
       "name": "Watch/46_classes.lua",
       "path": "lua/adapters/Watch/46_classes.lua",
-      "sha256": "e82b62037ed9fb8fc6fa0736e1765813dacab963c33e264178a4cbcfa380ecab"
+      "sha256": "c9e90fc038228ac49064e93524dc26d2913fdeb58936f0869518f00b16b9d414"
     },
     {
       "name": "Watch/47_drag.lua",
@@ -809,7 +814,7 @@
     {
       "name": "Watch/50_roster.lua",
       "path": "lua/adapters/Watch/50_roster.lua",
-      "sha256": "0303116db7bdc22f5fc3d336385948105ceca9646ebabf4322ce6d1f1a345a8c"
+      "sha256": "f9d0c49a5bb67edb0e47a8ea1c7606ab5a4664120c5f565c5ec9cf84c30c305b"
     },
     {
       "name": "Watch/60_turn.lua",

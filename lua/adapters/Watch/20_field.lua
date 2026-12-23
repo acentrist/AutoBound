@@ -22,6 +22,7 @@ function W.member(u)
    for i,m in ipairs(u.imprints or {})do v.imprints[i]={id=m.id,level=m.level}end
    for i,m in ipairs(u.randomOptions or {})do v.traits[i]={id=m.id,value=(m.variant or {}).value}end
    v.signature=T.signature(v)
+   if u.absorbLocked then v.locked=true end
    if v.rank>=2 then
       local observed=B.classes[u.subclassKey]or B.classes[u.subclass]
       assert(not observed or not W.branches[id]or observed==W.branches[id],"Selected class changed")

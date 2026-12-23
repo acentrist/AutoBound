@@ -61,7 +61,7 @@ local function resumeField()
       -- Rebuild the plan from live stock, units and spin counters. Preserve
       -- the current wave's spending limits and completed one-shot decisions.
       W.turn={phase=ui._shopMode and "shop"or "stones",spins=spinsInWave or 0,
-              stones=t.stones or {},armed={},placed={},hired=t.hired,shopStep=t.shopStep,
+              stones=t.stones or {},armed={},placed={},hired=t.hired,shopStep=t.shopStep,promotion=t.promotion,
               shopped=not ui._shopMode and t.shopped,banned=t.banned,hammered=t.hammered,
               nudgeSkipped=t.nudgeSkipped and ui._nudgeUsedWaveId~=W.wave,redeemed=t.redeemed}
    end

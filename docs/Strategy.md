@@ -1,6 +1,6 @@
 # Stage 1 Endless · How to turn enemy growth into damage
 
-The [visible player](Menus.md#after-recruitment) builds around Phantom and a recruiting Seraph, with room for six additional Seraphs. See [late-wave timing](Speed.md#late-wave-timing) for measured preparation, battle times and control failures.
+The [visible player](Menus.md#after-recruitment) builds around Phantom and a recruiting Seraph, with room for six additional Seraphs. After W1000 a trained team can replace two supports with [Engineers](Menus.md#two-engineers-after-w1000) to improve battle items. The final formation keeps five support archers. See [late-wave timing](Speed.md#late-wave-timing) for measured preparation, battle times and control failures.
 
 **Slotbound 1.0.5 · Steam build 27477013 · LÖVE 11.5**
 

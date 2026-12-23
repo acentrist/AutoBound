@@ -25,7 +25,7 @@ cd AutoBound
 
 ## Develop
 
-Use Python 3.11+ for development. [Player guide](docs/Player.md) · [Architecture](docs/Architecture.md) · [Game data](docs/Catalog.md) · [Timing](docs/Speed.md#late-wave-timing)
+Use Python 3.11+ for development. [Player guide](docs/Player.md) · [Architecture](docs/Architecture.md) · [Game data](docs/Catalog.md) · [Equipment](docs/Equipment.md) · [Timing](docs/Speed.md#late-wave-timing)
 
 ```powershell
 python -m autobound player-inputs --write

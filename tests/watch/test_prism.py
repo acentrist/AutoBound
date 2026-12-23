@@ -19,11 +19,13 @@ class Prism(unittest.TestCase):
         F,V,T=E.pilot,E.vanguard,E.transfer
         function mark(id,n)return {id=id,level=n or 5}end
         function add(sym,grade,owner,lv,list,cost)
-           local u={id=#v.units+1,symbol=sym,grade=grade,level=lv or 1,rank=owner and 3 or 1,
+           local id=1
+           for _,u in ipairs(v.units)do id=math.max(id,u.id+1)end
+           local u={id=id,symbol=sym,grade=grade,level=lv or 1,rank=owner and 3 or 1,
                     owner=owner,awakened=owner and 1 or 0,traits={},imprints=list or {}}
            if cost==0 then u.traits={{id="14"}}elseif cost==2 then u.traits={{id="32"}}end
            u.signature=T.signature(u)
-           v.units[u.id]=u
+           table.insert(v.units,u)
            v.used=v.used+T.cost(u)
            return u
         end
@@ -41,6 +43,26 @@ class Prism(unittest.TestCase):
            phantom=add("W","prism","W09",711,{mark("majesty"),mark("earthquake")})
            lead=add("A","prism","A09",310,
                {mark("overlord"),mark("majesty"),mark("execute"),mark("transfer",4),mark("relentless")})
+        end
+        function settled(heavy)
+           field()
+           if heavy then phantom.traits={{id="32"}};v.used=v.used+1 end
+           for i=1,heavy and 5 or 6 do trained(35+i)end
+           for i=1,4 do table.insert(v.units,{id=#v.units+1,follower=true})end
+           v.wave=1001
+           v.context=V.context(v.wave,{},false,{})
+           for _,id in ipairs(E.menus.offers.items)do v.context.gear[id]=E.menus.items[id].max end
+        end
+        function cardsFor(u)
+           local cards={}
+           for id,code in pairs(E.book.classes)do
+              if E.book.forms[code].parent==T.form(u).code then
+                 table.insert(cards,{class=id,trait="07",locked=false})
+              end
+           end
+           assert(#cards==2)
+           table.sort(cards,function(a,b)return E.book.classes[a.class]<E.book.classes[b.class]end)
+           return cards
         end
         field()
         """)
@@ -238,4 +260,170 @@ class Prism(unittest.TestCase):
         assert(F.shop(hand,v.units,c).kind=="leave")
         c.wave=101
         assert(F.shop(hand,v.units,c).id=="48")
+        """)
+
+    def test_late_exchanges_are_one_for_one_and_keep_four_trained_archers(self):
+        self.vm.execute("""
+        for _,heavy in ipairs({false,true})do
+           settled(heavy)
+           local new={}
+           local second=heavy and {"A","rare","demolitionist","A06"}or {"D","advanced","frankenstein","D04"}
+           for i,stage in ipairs({{"A","prism","eclipse","A10"},second})do
+              local sym,grade,task,owner=unpack(stage)
+              local t=F.roster(v)
+              assert(t.task==task and t.target==sym and not t.exchange,task.." / "..t.task)
+              assert(F.supply(v,t).task==task)
+              assert(F.stone({{id="04",ready=true}},task)==1)
+              local x=add(sym,grade)
+              local duplicate=add(sym,grade)
+              t=F.roster(v)
+              local a=V.absorb(v,t,nil,false)
+              assert(t.exchange and t.keep[x.id]=="support"and not t.keep[duplicate.id])
+              assert(#t.archers>=4 and t.free==0)
+              assert(a.receiver==x.id and a.victim==2+i and a.branch)
+              assert(not V.absorb(v,t,x.id,false)and not V.absorb(v,t,a.victim,false))
+              for _,u in ipairs(new)do assert(t.keep[u.id]=="support")end
+              local senior=v.units[3]
+              assert(senior.id==a.victim)
+              local promoted=T.apply(x,senior)
+              local hand=cardsFor(x)
+              local request={id=x.id,branch=a.branch}
+              assert(F.promotion(promoted,hand,v.units,v.context,request)==2)
+              assert(v.context.classes[x.id]==request.branch)
+              local final=T.promoted(T.promoted(promoted,a.branch),E.book.owners[owner])
+              assert(final.owner==owner)
+              table.remove(v.units)
+              v.units[#v.units]=final
+              table.remove(v.units,3)
+              v.used=v.used-2
+              table.insert(new,final)
+              t=F.roster(v)
+              assert(t.keep[x.id]=="support"and not t.exchange and t.task=="earthquake")
+              local goal={blind=5,earthquake=5}
+              if i==1 then goal.relentless,goal.volley,goal.transfer=5,5,4
+              elseif heavy then goal.relentless=5 end
+              for _,mat in ipairs({{"W","legendary"},{"A","advanced"},{"D","normal"},
+                                    {"A","normal"},{"M","normal"}})do
+                 local d=add(unpack(mat))
+                 local n=goal[d.signature]or 0
+                 for j=1,n do
+                    t=F.roster(v)
+                    a=V.absorb(v,t,d.id,false)
+                    assert(a and a.receiver==x.id,task.."/"..d.signature.."/"..j)
+                    local op,slot=F.imprint(final,d,a.imprints,v.context)
+                    local moved=T.apply(final,d,op,slot)
+                    final.level,final.imprints=moved.level,moved.imprints
+                 end
+                 table.remove(v.units)
+                 v.used=v.used-1
+              end
+              for key,n in pairs(goal)do assert(T.mark(final,key)==n,key)end
+              assert(#final.imprints==T.capacity(final)and T.mark(final,"timeless")==0)
+              local first=table.remove(v.units,heavy and 8-i or 9-i)
+              assert(first.follower)
+              v.context.pressure=true
+              t=F.roster(v)
+              assert(t.keep[x.id]=="support"and not t.search and not t.exchange)
+              v.context.pressure=false
+              table.insert(v.units,heavy and 8-i or 9-i,first)
+           end
+           local t=F.roster(v)
+           assert(t.keep[lead.id]=="seraph"and t.keep[phantom.id]=="carry")
+           assert(#t.archers==5 and #t.controllers==(heavy and 5 or 6))
+           add("H","rare")
+           assert(not F.roster(v).exchange and t.task=="support"and not t.search)
+        end
+        """)
+
+    def test_wait_for_real_slot_budget_gear_and_an_unlocked_branch(self):
+        self.vm.execute("""
+        settled()
+        local heavy=add("A","prism",nil,1,nil,2)
+        assert(not F.roster(v).exchange)
+        local nextOne=add("A","prism")
+        local t=F.roster(v)
+        assert(t.exchange and t.exchange.receiver==nextOne.id)
+        local req={id=nextOne.id,branch=t.exchange.branch}
+        local cards=cardsFor(nextOne)
+        cards[2].locked=true
+        assert(F.promotion(nextOne,cards,v.units,v.context,req)==1)
+        cards[2].locked=false
+        assert(F.promotion(heavy,cards,v.units,v.context,req)==1)
+        assert(F.promotion(nextOne,{cards[2],cards[1]},v.units,v.context,req)==1)
+        local function retained()
+           local team=F.roster(v)
+           assert(not team.exchange and team.keep[3]and not team.keep[nextOne.id])
+        end
+        v.context.wave=1000;retained()
+        v.context.wave=1001;v.context.pressure=true;retained()
+        v.context.pressure=false;v.context.boss=true;retained()
+        v.context.boss=false;v.context.judgement=true;retained()
+        v.context.judgement=false;v.context.gear["48"]=nil;retained()
+        v.context.gear["48"]=1;v.units[3].locked=true;retained()
+        v.units[3].locked=nil;v.units[9].leaves=1001;retained()
+        v.units[9].leaves=nil;v.units[3].imprints[1].level=4;retained()
+        v.units[3].imprints[1].level=5;nextOne.locked=true;retained()
+        nextOne.locked=nil
+        assert(F.roster(v).exchange)
+        """)
+
+    def test_rebuild_an_incomplete_line_without_consuming_a_trained_engineer(self):
+        self.vm.execute("""
+        settled()
+        local eclipse=v.units[3]
+        eclipse.owner="A10"
+        local engineer=v.units[4]
+        engineer.owner,engineer.symbol,engineer.grade="D04","D","advanced"
+        engineer.signature=nil
+        engineer.signature=T.signature(engineer)
+        engineer.imprints={mark("blind"),mark("earthquake")}
+        local archer=table.remove(v.units,5)
+        v.used=v.used-1
+        local t=F.roster(v)
+        assert(t.task=="seraph"and t.free==1 and not t.exchange)
+        assert(t.keep[engineer.id]and t.keep[eclipse.id]and #t.archers==4)
+        assert(not V.absorb(v,t,nil,true))
+        local pending=add("A","prism")
+        local rider=add("H","rare")
+        t=F.roster(v)
+        assert(t.keep[pending.id]and t.keep[engineer.id]and not t.exchange)
+        assert(V.absorb(v,t,nil,false).victim==rider.id)
+        pending.owner,pending.rank,pending.imprints="A09",3,archer.imprints
+        t=F.roster(v)
+        assert(not t.exchange and not t.keep[rider.id]and t.keep[engineer.id]and #t.archers==5)
+        """)
+
+    def test_mastery_and_galaxy_stones_cannot_evict_a_veteran(self):
+        self.vm.execute("""
+        -- W1372 produced a Mastery Stone Hussar with the second Engineer at EQ4.
+        for _,stage in ipairs({{"A","prism","A10"},{"D","advanced","D04"},
+                                 {"A","rare","A06"},{"H","rare","H06"}})do
+           for _,rank in ipairs({2,3})do
+              local heavy=stage[3]=="A06"
+              settled(heavy)
+              if stage[3]~="A10"then v.units[3].owner="A10"end
+              if stage[1]=="H"then
+                 local d=v.units[4]
+                 d.owner,d.symbol,d.grade="D04","D","advanced"
+                 d.signature=nil
+                 d.signature=T.signature(d)
+                 d.imprints={mark("blind"),mark("earthquake",4)}
+              end
+              local extra=add(stage[1],stage[2],stage[3],18)
+              if rank==2 then
+                 extra.rank,extra.level,extra.owner=2,8,nil
+                 extra.form=E.book.forms[E.book.owners[stage[3]]].parent
+              end
+              local t=F.roster(v)
+              assert(not t.exchange and not t.keep[extra.id])
+              for i=1,heavy and 7 or 8 do assert(t.keep[i])end
+              local a=V.absorb(v,t,nil,false)
+              assert(a.victim==extra.id and t.keep[a.receiver])
+              if rank==3 then
+                 extra.imprints={mark("blind",1)}
+                 t=F.roster(v)
+                 assert(not t.keep[extra.id]and V.absorb(v,t,nil,true).victim==extra.id)
+              end
+           end
+        end
         """)

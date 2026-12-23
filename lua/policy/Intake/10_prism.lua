@@ -37,39 +37,54 @@ local function preferSupport(a,b)
    if T.cost(a)~=T.cost(b)then return T.cost(a)<T.cost(b)end
    return earlier(a,b)
 end
+-- Older archers can keep both control marks. A third mark would
+-- displace one of them. The two lower-grade Engineers have distinct limits.
+local legacy={blind=5,earthquake=1}
+local short={D04={blind=5,earthquake=5},A06={blind=5,earthquake=5,relentless=5}}
+local function targets(u)
+   if u.grade=="prism"then return wanted end
+   return short[u.owner]or legacy
+end
 local function needs(u,key)
-   -- Previously trained High Elves can keep their two control marks.
-   -- A third mark would displace one of them.
-   if u.grade=="prism"or key=="blind"then return level(u,key)<wanted[key]end
-   return key=="earthquake"and level(u,key)==0
+   local n=targets(u)[key]
+   return n and level(u,key)<n
+end
+function F.trained(u,leader)
+   if u.rank~=3 then return false end
+   for key,n in pairs(leader and primary or targets(u))do
+      if level(u,key)<n then return false end
+   end
+   return true
 end
 local function goal(t)
+   local line=t.controllers or t.archers
    local leader=t.seraph
    local capacity=level(leader,"overlord")
    if capacity<3 then return "D",capacity==0 and "first_recruit"or "recruits"end
    if level(leader,"majesty")<primary.majesty then return "W","aura"end
-   if #t.archers<maxSupport-1 and t.free>0 then return "A","seraph"end
-   for _,u in ipairs(t.archers)do
+   if (t.controllers or #line<maxSupport-1)and t.free>0 then return "A","seraph"end
+   for _,u in ipairs(line)do
       if level(u,"earthquake")==0 then return "W","earthquake"end
    end
    if capacity<primary.overlord then return "D","power"end
    if level(leader,"execute")<primary.execute then return "D","execute"end
    if level(leader,"transfer")<primary.transfer then return "M","transfer"end
    if level(leader,"relentless")<primary.relentless then return "D","relentless"end
-   for _,u in ipairs(t.archers)do
+   for _,u in ipairs(line)do
       if needs(u,"blind")then return "A","blind"end
       if needs(u,"relentless")then return "D","relentless"end
    end
-   for _,u in ipairs(t.archers)do
+   for _,u in ipairs(line)do
       if needs(u,"volley")then return "A","volley"end
       if needs(u,"transfer")then return "M","transfer"end
    end
-   if #t.archers>=maxSupport or t.free==0 then
-      for _,u in ipairs(t.archers)do
-         if u.grade=="prism"and needs(u,"earthquake")then return "W","earthquake"end
+   if #line>=maxSupport or t.free==0 then
+      for _,u in ipairs(line)do
+         if needs(u,"earthquake")then return "W","earthquake"end
       end
       if level(t.hero,"earthquake")<wanted.earthquake then return "W","earthquake"end
    end
+   if t.search then return t.search.symbol,t.search.task end
    return "A","support"
 end
 
@@ -109,6 +124,15 @@ function F.roster(v)
    keep(t,t.hero,"carry")
    keep(t,leader,"seraph")
    table.sort(group,preferSupport)
+   t.controllers=F.supportPlan(t,group,minimumControl,maxSupport)
+   if t.controllers then
+      for _,u in ipairs(t.controllers)do
+         assert(keep(t,u,"support"))
+         if u.symbol=="A"then t.archers[#t.archers+1]=u end
+      end
+      t.target,t.task=goal(t)
+      return t
+   end
    -- Never trade a developed line for six level-one bodies on resume.
    -- A trained controller remains until its replacement has a partner.
    local mature=0
@@ -147,11 +171,12 @@ function F.roster(v)
 end
 
 local function choose(t,tag)
+   local line=t.controllers or t.archers
    local leader=t.seraph
    if primary[tag]and level(leader,tag)<primary[tag]then return leader,recruit end
    if wanted[tag]then
       local best
-      for _,u in ipairs(t.archers)do
+      for _,u in ipairs(line)do
          if needs(u,tag)
             and (not best or level(u,tag)<level(best,tag)or level(u,tag)==level(best,tag)and earlier(u,best))then
             best=u
@@ -163,7 +188,7 @@ local function choose(t,tag)
       return t.hero,phantom
    end
    if leader.level<95 or tag=="overlord"or tag=="timeless"or tag=="chain"then return leader,recruit end
-   for _,u in ipairs(t.archers)do
+   for _,u in ipairs(line)do
       if u.grade=="prism"and u.rank<3 then return u,support end
    end
    if tag=="transfer"or tag=="lifesteal"then return t.hero,phantom end
@@ -173,6 +198,12 @@ end
 function V.absorb(v,t,donor,deploy)
    if not t.prism then return absorb(v,t,donor,deploy)end
    if not donor and not deploy and v.used<=v.limit then return end
+   local swap=t.exchange
+   if swap and donor==swap.victim then return end
+   if swap and not donor and not t.keep[swap.victim]then
+      return {victim=swap.victim,receiver=swap.receiver,imprints=support,
+              reason=deploy and "train"or "capacity",branch=swap.branch}
+   end
    local victim
    for _,u in ipairs(t.paid)do
       local role=t.keep[u.id]

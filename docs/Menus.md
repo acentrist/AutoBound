@@ -112,8 +112,21 @@ The [visible player](../lua/policy/Intake/10_prism.lua) keeps Phantom and assign
 | Lead Seraph | Overlord 3 for four followers, Majesty 5, Overlord 5, Execute 5, Transfer 4 and Relentless 5 |
 | Other Seraphs | Spread Earthquake 1 first. Complete Blind 5, Relentless 5, Volley 5 and Transfer 4. Finish Earthquake 5 when the line is full. |
 | Phantom | Keep the opening carry. Add a backup Majesty and raise Earthquake to 5 when available. |
+| Eclipse | As for a support Seraph. Wait for all five target marks before another exchange. |
+| Frankenstein | Blind 5 and Earthquake 5 in the two available slots. |
+| Demolitionist | Blind 5, Earthquake 5 and Relentless 5. |
 
 Transfer 4 spreads 40% to two neighbors. Level 5 spreads 30% to three. Once the planned recipients reach 4, send surplus Normal M donors to Phantom. See [late-wave measurements](Speed.md#late-wave-timing).
+
+### Two Engineers after W1000
+
+The [late formation](../lua/policy/Intake/15_specialists.lua) waits until W1001 or later, all eight target items are maxed, four followers can stay and the field is outside pressure, boss and Judgement waves. The lead needs all five target marks. Phantom needs Earthquake 5. The starting supports must be fully trained, single-slot Seraphs.
+
+1. Wait for a fresh, unlocked, single-slot Prism A. Train it as **Eclipse**.
+2. Keep five archer supports in the final line. With six support slots, recruit an Advanced D for **Frankenstein**. With five, use a Rare A for **Demolitionist**. Other budgets keep the previous allocation.
+3. Each candidate must be on the field before the last veteran in the support order can be traded. A lock on that veteran postpones the trade. Its projected inheritance must take the new body directly to the final class threshold. The actual hand still has to offer the requested subclass. Advance to the second exchange only after the first unit finishes training.
+
+A promotion request belongs to one recipient. The formation reserves every trained Seraph before counting Engineers, including on resume. A rank-two Mastery pick or an unmarked Galaxy pick cannot displace one. After an interruption, retain established Engineers and refill a missing archer before another exchange. See the [equipment comparisons](Equipment.md#equipment-and-support-classes) and [regression tests](../tests/watch/test_prism.py).
 
 ### Earlier lineups
 

@@ -19,7 +19,8 @@ from autobound.workspace import source_file
 
 TOML = "Watch/lovely.toml"
 PILOT = (*BASE_POLICY, "Pivot/10_route.lua", *VANGUARD, PRIORITIES, *LONG_POLICY, *MENU_FILES,
-         "Menus/18_opening.lua", "Formation/10_spacing.lua", "Intake/05_roster.lua", "Intake/10_prism.lua")
+         "Menus/18_opening.lua", "Formation/10_spacing.lua", "Intake/05_roster.lua", "Intake/10_prism.lua",
+         "Intake/15_specialists.lua")
 PLATFORM = ("Watch/00_context.lua", "Watch/01_session.lua", "Watch/02_events.lua", "Watch/04_input.lua",
             "Watch/07_resume.lua", "Watch/08_manual.lua")
 PLAYER_ROUTES = {name: route for name, route in ROUTES.items() if name not in ("absorb_lock", "menu_confirm")}

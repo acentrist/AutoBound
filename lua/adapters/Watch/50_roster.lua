@@ -49,7 +49,7 @@ local function intake(t,a,raw,team,reserve)
       assert(m.preview and m.preview.maxSlots==T.capacity(before),"Imprint capacity changed")
       t.separate=nil
       t.intake={host=host,donor=donor,action=action,index=index,expected=expected,count=count,modal=m,
-                info=intent,capacity=m.preview.maxSlots}
+                info=intent,capacity=m.preview.maxSlots,branch=a.branch}
       return {receiver=before.id,victim=victim.id,signature=m.pending.id}
    end,function()
       return W.b.absorbMode and W.knownId(donor)==intent.victim and W.knownId(host)==intent.receiver
@@ -93,6 +93,7 @@ function W.imprint(t)
       local after=W.member(q.host)
       assert(q.expected.level==after.level and W.json(q.expected.imprints)==W.json(after.imprints),
              "Intake yield changed")
+      if q.branch then t.promotion={id=after.id,branch=q.branch}end
       t.intake=nil
       if W.fast then t.lastIntake=W.clock()end
       if q.info.reason=="reserve"then t.redeemed=true end

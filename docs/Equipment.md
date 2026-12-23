@@ -57,8 +57,8 @@ Skip all purchases and upgrades in this table. The effect describes the ordinary
 | 31 | Warrior Manual | +18% warrior HP protects Phantom alone in the intended formation. |
 | 33 | Spearman Manual | +18% spearman ATK. No permanent spearman. |
 | 34 | Mage Manual | +15% mage ATK and +12% attack speed. No permanent mage. |
-| 35 | Cavalry Manual | +12% cavalry HP and ATK. No permanent cavalry. Even an experimental Hussar showed no clear gate gain from it. |
-| 36 | Duelist Manual | +18% duelist ATK. No permanent duelist. |
+| 35 | Cavalry Manual | +12% cavalry HP and ATK. The selected line has no cavalry. The experimental Hussar showed no clear gate gain from this item. |
+| 36 | Duelist Manual | +18% duelist ATK benefits Frankenstein in the six-slot support line. He supplies Engineer synergy and control. Recruits deal the gate damage. |
 | 37 | Shield Manual | Warriors take 18% less damage for six seconds after first engagement. Narrower than Sturdy Shield. |
 | 38 | Rapid Fire Manual | +120% archer speed for three seconds followed by two seconds of reload. Prefer the continuous spread of Blind from Scatter Scope. |
 | 40 | Magic Circle | Local 30% mage cooldown cut and 10% more incoming damage. No permanent mage. |
@@ -75,6 +75,8 @@ Skip all purchases and upgrades in this table. The effect describes the ordinary
 In a fresh isolated W1–300 run, all eight core slots were occupied at W31. The final target arrived at W51. The [shop receipts](../output/stage1-27477013/expeditions/shop_purchases.csv) show ten purchases for 41 Essence before then. Each left at least 12 and there were no paid item redraws. The first paid redraw happened on W51. Seven more purchases cost 38, and 58 redraws cost 86. Seven items were maxed at W87. Buying the Heart at W127 completed the set. There were no more shop charges through W300.
 
 All 300 battles ended with 7 base HP. This run took 608.64 s at a 100× target. The game accepted 1,093 ordinary spins, 49 Stone spins and 6,049 individual intakes. The Phantom occupied two slots, leaving room for the recruiter and five other Seraphs. This is one acquisition path. The [policy tests](../tests/policy/test_menus.py) also cover all 91 purchasable levels, all 256 subsets of the target cores and a contract occupying the eighth slot.
+
+In a [second fresh run](../output/stage1-27477013/expeditions/continuous_shop.csv), the slots filled on W39. Ban Stamp completed the set on W75. Before that, 13 purchases spent 49 Essence and kept at least 12. The first paid refresh was W76. The remaining four purchases cost 30, with 83 paid refreshes for 124. Seven items were maxed at W92. Burning Heart completed the set on W166, leaving 696 Essence.
 
 ## Which effects changed a fight?
 
@@ -96,3 +98,18 @@ Two distinct Engineers improve battle equipment beyond its purchase cap. Earlier
 | Both plus Winged Hussar | 959.97 | 479.04 | 2 / 0 |
 
 The gate comparison uses `engineer_pair`. The ordinary comparison averages the four `field_engineers` labels per lineup. Three substitutions saved 21.1% on the gate and cost 2.3% on average in those ordinary fights. A fourth substitution with a different Engineer pair reached 941.59 s on the gate but left only two supporting Seraphs. At W1390 the six-Seraph and three-substitution formations saw 69 and 45 enemies respectively, including summons. Their times cannot establish a matched speedup. None of these effects removes the [late growth gap](Speed.md#late-wave-timing).
+
+### Why stop at two replacements?
+
+In one supplied W1300 start, the first two Engineers arrived through regular transfers. At W1372 a Mastery Stone produced a rank-two Hussar. An earlier policy immediately treated him as a retained specialist. A maxed Seraph went into the lead instead. All four followers fell between 169.9 and 177.7 battle seconds and base HP went from 7 to 0. Replaying the intake with the corrected policy kept all five trained support archers and selected the unplanned Hussar as donor. This verifies the decision alone.
+
+The [W1372 comparison](../output/stage1-27477013/expeditions/engineer_crowd.csv) uses a supplied W1350 roster, the chosen equipment and the same seven enemy types as the failed wave, including two Warg Orcs. All four formations saw the same enemy and follower groups across three draw labels. Starting positions, traits and later rolls can affect the outcome. This study uses fully trained replacements.
+
+| Supports replacing Seraphs | Wins | Mean game s over all three wins | Followers lost |
+|---|---:|---:|---:|
+| None | 3/3 | 577.07 | 0 |
+| Eclipse and Frankenstein | 3/3 | 501.56 | 0 |
+| Eclipse and Demolitionist | 3/3 | 514.69 | 0 |
+| Eclipse, Frankenstein and Winged Hussar | 2/3 | — | 4 |
+
+The third switch was the fastest of these on the gate, but even a trained Hussar line lost all four followers on label 9557. The [player](Menus.md#two-engineers-after-w1000) stops at two distinct Engineers and retains five support archers. Use Frankenstein with six support slots. Demolitionist keeps the fifth archer when only five slots are available. This table compares six-slot teams. It does not measure the five-slot case.
