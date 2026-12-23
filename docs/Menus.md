@@ -128,6 +128,12 @@ The [late formation](../lua/policy/Intake/15_specialists.lua) waits until W1001 
 
 A promotion request belongs to one recipient. The formation reserves every trained Seraph before counting Engineers, including on resume. A rank-two Mastery pick or an unmarked Galaxy pick cannot displace one. After an interruption, retain established Engineers and refill a missing archer before another exchange. See the [equipment comparisons](Equipment.md#equipment-and-support-classes) and [regression tests](../tests/watch/test_prism.py).
 
+### One Soul Split after both Engineers
+
+Once the lead, controllers and both Engineers finish training and the field is full, seek Legendary S on spins and prefer it over a spare Prism in an Omen hand. Replace Volley on the support Seraph with the lowest stable ID. Keep Blind 5, Earthquake 5, Relentless 5 and Transfer 4. Continue on the same Seraph until Soul Split 5, including after a resume. The lead keeps Execute and Overlord. Eclipse keeps Volley. Return to support after the fifth copy.
+
+The [moving-boss study](Scaling.md#moving-targets-and-fresh-followers) compares one and two holders, with and without recruits. A soul can give Transfer a nearby target even when only one enemy remains.
+
 ### Earlier lineups
 
 The [supply rule](../lua/policy/Menus/16_supply.lua) checks each retained archer after the original planner reaches support. Seek W until every archer has Earthquake, then A until each has Blind 5. Finish Seraph in order with D for Execute 5, M for Transfer 4 and D for Relentless 5. Return to A for support. Recompute after every change. Bloodline can use a spare donor only. These are targets for legal spins within the current budget. The policy never waits indefinitely for a particular draw.

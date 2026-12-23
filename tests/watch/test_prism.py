@@ -331,8 +331,58 @@ class Prism(unittest.TestCase):
            assert(t.keep[lead.id]=="seraph"and t.keep[phantom.id]=="carry")
            assert(#t.archers==5 and #t.controllers==(heavy and 5 or 6))
            add("H","rare")
-           assert(not F.roster(v).exchange and t.task=="support"and not t.search)
+           assert(not F.roster(v).exchange and t.task=="soul_split"and not t.search)
+           assert(t.split.owner=="A09"and t.split~=lead and t.keep[t.split.id]=="support")
+           assert(F.supply(v,t).target=="S"and F.stone({{id="04",ready=true}},t.task)==1)
         end
+        """)
+
+    def test_split_replaces_only_one_volley_and_keeps_the_recipient_on_resume(self):
+        self.vm.execute("""
+        settled()
+        local first,eclipse,partner=v.units[3],v.units[7],v.units[8]
+        eclipse.owner="A10"
+        partner.owner,partner.symbol,partner.grade="D04","D","advanced"
+        partner.signature=nil
+        partner.signature=T.signature(partner)
+        partner.imprints={mark("blind"),mark("earthquake",4)}
+        local d=add("S","legendary")
+        assert(d.signature=="soul_split"and not F.roster(v).split)
+        local cards={{sym="A",grade="prism"},{sym="S",grade="legendary"}}
+        assert(F.omen(cards,v.units,F.roster(v).task)==1)
+        partner.imprints[2].level=5
+        for n=1,5 do
+           local t=F.roster(v)
+           assert(t.split==first and t.keep[first.id]=="support"and not t.exchange)
+           assert(t.task=="soul_split"and t.target=="S"and F.supply(v,t).donor==d.id)
+           local pos,why=F.omen(cards,v.units,t.task)
+           assert(pos==2 and why=="soul_split")
+           cards[2].locked=true
+           assert(F.omen(cards,v.units,t.task)==1)
+           cards[2].locked=false
+           local a=V.absorb(v,t,d.id,false)
+           assert(a.receiver==first.id and a.victim==d.id)
+           local op,i=F.imprint(first,d,a.imprints,v.context)
+           if n==1 then assert(op=="replace"and first.imprints[i].id=="volley")
+           else assert(not op and not i)end
+           local nextUnit=T.apply(first,d,op,i)
+           first.level,first.imprints=nextUnit.level,nextUnit.imprints
+           assert(T.mark(first,"soul_split")==n and T.mark(first,"volley")==0)
+           assert(F.trained(first)and T.mark(first,"transfer")==4)
+           if n==1 then
+              first.id,v.units[4].id=v.units[4].id,first.id
+              for j=12,9,-1 do table.remove(v.units,j)end
+           end
+        end
+        local t=F.roster(v)
+        assert(not t.split and t.task=="support"and t.keep[first.id]=="support")
+        assert(F.omen(cards,v.units,t.task)==1)
+        assert(V.absorb(v,t,d.id,false).receiver==lead.id)
+        local arrow=add("A","normal")
+        t=F.roster(v)
+        assert(V.absorb(v,t,arrow.id,false).receiver~=first.id)
+        assert(t.keep[partner.id]and t.keep[eclipse.id]and T.mark(eclipse,"volley")==5)
+        assert(T.mark(lead,"overlord")==5 and #t.archers==5)
         """)
 
     def test_wait_for_real_slot_budget_gear_and_an_unlocked_branch(self):

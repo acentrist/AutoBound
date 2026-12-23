@@ -23,11 +23,16 @@ end
 local maxSupport,minimumControl=6,4
 local recruit={"overlord","majesty","execute","relentless","transfer"}
 local support={"blind","earthquake","relentless","volley","transfer"}
+local splitOrder={"blind","earthquake","relentless","transfer","soul_split"}
 local phantom={"majesty","earthquake","lifesteal","relentless","transfer","volley"}
 -- Spread Earthquake first. Raise it to L5 once the back line is in
 -- place to shorten the cooldown from seven seconds to six. Stop Transfer
 -- at L4 for 40% per neighbour. L5 spreads 30% to three targets instead.
 local wanted={blind=5,earthquake=5,relentless=5,volley=5,transfer=4}
+-- A single Soul Split rank already replaces Volley on a trained support.
+-- Count that Seraph as a veteran through all four subsequent upgrades.
+local splitMinimum={blind=5,earthquake=5,relentless=5,soul_split=1,transfer=4}
+local splitMax=5
 local primary={overlord=5,majesty=5,execute=5,relentless=5,transfer=4}
 local function preferSupport(a,b)
    if ready(a)~=ready(b)then return ready(a)end
@@ -42,6 +47,10 @@ end
 local legacy={blind=5,earthquake=1}
 local short={D04={blind=5,earthquake=5},A06={blind=5,earthquake=5,relentless=5}}
 local function targets(u)
+   if u.owner=="A09"and level(u,"soul_split")>0 and level(u,"volley")==0 then
+      for key,n in pairs(splitMinimum)do if level(u,key)<n then return wanted end end
+      return splitMinimum
+   end
    if u.grade=="prism"then return wanted end
    return short[u.owner]or legacy
 end
@@ -55,6 +64,25 @@ function F.trained(u,leader)
       if level(u,key)<n then return false end
    end
    return true
+end
+-- A single rear Seraph supplies a secondary target for the recruiter's
+-- Transfer. Commit only after both Engineers and all controllers are ready.
+-- Keep the same holder on resume, even if its level or roster order changes.
+local function splitReceiver(t)
+   if not t.controllers or t.exchange or t.search or t.free~=0 then return end
+   local eclipse,partner,first,holder
+   for _,u in ipairs(t.controllers)do
+      if not F.trained(u)then return end
+      if u.owner=="A10"then eclipse=true
+      elseif u.owner=="D04"or u.owner=="A06"then partner=true
+      elseif u.owner=="A09"then
+         if level(u,"soul_split")>0 then
+            if level(u,"soul_split")>=splitMax then return end
+            holder=holder or u
+         elseif not first or u.id<first.id then first=u end
+      end
+   end
+   if eclipse and partner then return holder or first end
 end
 local function goal(t)
    local line=t.controllers or t.archers
@@ -85,6 +113,8 @@ local function goal(t)
       if level(t.hero,"earthquake")<wanted.earthquake then return "W","earthquake"end
    end
    if t.search then return t.search.symbol,t.search.task end
+   t.split=splitReceiver(t)
+   if t.split then return "S","soul_split"end
    return "A","support"
 end
 
@@ -174,6 +204,7 @@ local function choose(t,tag)
    local line=t.controllers or t.archers
    local leader=t.seraph
    if primary[tag]and level(leader,tag)<primary[tag]then return leader,recruit end
+   if tag=="soul_split"and t.split then return t.split,splitOrder end
    if wanted[tag]then
       local best
       for _,u in ipairs(line)do

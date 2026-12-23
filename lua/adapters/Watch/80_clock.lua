@@ -92,7 +92,8 @@ local function tripleSpeed()return 3 end
 local function coverage(b)
    local least,stun,living=math.huge,math.huge,0
    for _,enemy in ipairs(b.enemies or {})do
-      if (enemy.hp or 0)>0 then
+      -- A detached soul receives damage but cannot attack.
+      if not enemy.isSoulSplit and (enemy.hp or 0)>0 then
          local blind=enemy.blindT or 0
          least=math.min(least,blind)
          stun=math.min(stun,math.max(blind,enemy.stunT or 0))

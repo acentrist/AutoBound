@@ -30,8 +30,11 @@ local function state(units)
    s.capacity=P.count(s.a,"overlord")+s.stored
    return s
 end
-local function need(s,x)
+local function need(s,x,task)
    local sym,grade=x.sym,x.grade
+   -- The final lineup has no open seat for another Prism. Prefer the
+   -- missing signature only when the roster planner requested it.
+   if task=="soul_split"and sym=="S"and grade=="legendary"then return 97,"soul_split"end
    if grade=="prism"then
       if sym=="W"and not s.w then return 96,"first W"end
       if sym=="A"and not s.a then return 95,"first A"end
@@ -65,7 +68,7 @@ local function better(x,y)
    if a~=b then return a<b end
    return (x.trait or "")<(y.trait or "")
 end
-function F.omen(cards,units)
+function F.omen(cards,units,task)
    local s=state(units)
    local pos,top,why
    for i,x in ipairs(cards)do
@@ -75,7 +78,7 @@ function F.omen(cards,units)
             local n=tonumber(x.trait)
             assert(n and n>=1 and n<=32 and ("%02d"):format(n)==x.trait,"Unknown Omen trait")
          end
-         local score,reason=need(s,x)
+         local score,reason=need(s,x,task)
          if not pos or score>top or score==top and better(x,cards[pos])then
             pos,top,why=i,score,reason
          end

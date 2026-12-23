@@ -96,7 +96,7 @@ function W.stone(t)
    end
    return W.issue("stone","stonequest"..index,{id=cards[pos].id,pos=index,credits=credits,task=objective},function()
       if not ui._stoneMode and freeSpinCredits==credits+1 then
-         t.stones[index]=true;t.stone=cards[pos].id
+         t.stones[index]=true;t.stone=cards[pos].id;t.stoneTask=objective
          return {id=t.stone,credits=freeSpinCredits}
       end
    end,function()

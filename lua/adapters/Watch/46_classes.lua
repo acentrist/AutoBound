@@ -9,7 +9,8 @@ local function selectUnit(m)
    end
    local f,c=W.field()
    local pos,reason
-   if m.stonePick then pos,reason=Expedition.pilot.omen(cards,f.units)
+   if m.stonePick then
+      pos,reason=Expedition.pilot.omen(cards,f.units,W.turn and W.turn.stoneTask)
    else pos=V.hire(cards,f.units,c)end
    local name=m.stonePick and "omen"or "hire_pick"
    W.present(name)

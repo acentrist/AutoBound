@@ -4,7 +4,7 @@ Slotbound 1.0.5 · build 27477013. This study uses detached battles. The [contin
 
 ## Decision
 
-Keep the current player formation. **No sustained percentage hit on a single late gatekeeper stood out.** The game produced a large return hit with two nearby enemies. It did not appear on a lone gatekeeper or at long range. This does not justify dropping a control imprint or a follower from the current team.
+**Keep the recruiting Seraph and add Soul Split to one trained support.** No sustained percentage hit on a single late gatekeeper stood out. A moving boss can come within Transfer range of its detached soul. That interaction substantially improved damage in some encounters. [Moving targets and fresh followers](#moving-targets-and-fresh-followers) explains why the fixed-position experiment missed it.
 
 **Across all 120 Prism comparisons**, multiplying current and maximum enemy HP by 100 kept the measured attack inputs identical and left the enemy's absolute HP loss unchanged. Across 356 class comparisons, 354 matched hit timing, actor and flags, and all 354 had identical amounts. Two others had equal totals but a different event sequence. Two Joker pairs differed in HP loss by less than 0.000002 due to the precision of the recorded numbers. These comparisons include unawakened units and legal hands with every Prism choice, including both exclusive choices for each final class. Only 51 of the 141 equipped Prism class and effect pairs had a parameter lookup in both matched arms. Conditional effects can remain idle.
 
@@ -13,7 +13,7 @@ Keep the current player formation. **No sustained percentage hit on a single lat
 | Mechanism | Observation | Implication |
 |---|---|---|
 | Chain, Volley and Transfer | With 1,000 ATK at 416 seconds, a second enemy 24 units away allowed a return hit of 4.32 × 10¹⁹ on the first. In 560 updates it lost 2.592% of a supplied 10²² HP. At distance 96 or against the solo gate, the first target lost about 1.092 × 10¹³ HP, equal to Volley alone on the gate. | A large hit in a crowd. The percentage is specific to this HP input. The [unfinished W1271](Speed.md#continuous-run) pair stayed well apart. |
-| Soul Split | The detached soul appeared. The Overlord recruit produced identical HP loss with and without the mark in all four paired windows, including W1400 and W1600. Chain could strike the soul, but the lone boss saw no second overtime amplification. | No solution to the single-target slowdown in these windows. |
+| Soul Split | The [stationary test](../lua/studies/Scaling/70_souls.lua) held the boss at x = 455. The first detached soul appeared at x = 501. Recruits produced identical HP loss in four paired windows, including W1400 and W1600. | The horizontal gap of 46 already exceeded the measured Transfer radius of 36. This comparison cannot rule out closer encounters. |
 | J04 Support Card III | Next to a paid archer, six indirect shots at the cap used 60 billion per shot after a 600 billion hit. Each removed about 60 billion. No such requests appeared alongside the recruited unit. | No second application of overtime. |
 | W09 Counterblow and J06 Return to Sender III | At W1400 the supplied 10³⁰ HP actors returned up to 6.025 × 10²⁰ and 9.414 × 10²⁰. The same 100,000 HP actors produced zero indirect returns in all five late-wave cases for each effect. | The effects require qualifying hits and did not rescue a unit facing lethal damage. |
 | Counter Stance | With 100,000 HP, forced readiness and the clock at its cap, the W1000 target lost 6.483% during the window. W1400 lost 0.00648% and W1600 lost 0.000179%. | The returned attack falls behind HP. |
@@ -22,6 +22,34 @@ Keep the current player formation. **No sustained percentage hit on a single lat
 | Majesty 5 | The [earlier paired tests](Mechanics.md#paired-imprints-and-revival-timing) show a strongest-only reduction to 55% HP. Changes to the strongest owner preserve the current fraction. | Keep the existing reduction. Additional holders cannot repeatedly remove 45%. |
 
 The archer and warrior are the paid partners in the Support Card controls. The other partner was recruited on the previous wave. The cards and reflections are measured using indirect damage inputs and isolated HP deltas, since some of these bypass the ordinary hit callback. Tests that requested a different enemy ATK in the return fixture did not reliably change incoming damage. Use the recorded inputs and native wave comparisons instead.
+
+## Moving targets and fresh followers
+
+The [W1503 Deep Cave post](https://www.reddit.com/r/slotbound/comments/1yoqi8b/not_1_but_ill_settle_for_3_using_tech_i/) suggested checking Shadow Clone, crowd control and Soul Split together. The [Endless guide](https://slotbound.net/endless) and [imprint guide](https://slotbound.net/imprints) supplied other leads. The comparisons below use the installed game. They do not recreate the poster's full roster or manual interventions.
+
+[26 detached battles](../output/stage1-27477013/expeditions/soul_split.csv) used map 1677408962, draw label 9551, eight paid fighters and the [eight items](Equipment.md#fixed-eight). The W1372 input came from W1350 and the later inputs from W1400. The main Seraph at W1400 was LV85,738. The setup supplied trained marks, Eclipse and Frankenstein. Combat used the game's movement, cooldowns and damage. Cutoffs record the last observation. Only a game result counts as a win or loss.
+
+| Wave | Followers at entry | Control | One split | Two splits |
+|---|---|---|---|---|
+| W1372 | Four | Won in 532 s | Won in 477 s | Won in 476 s |
+| W1372 | Zero | 54.3% left | 42.8% left | 23.2% left |
+| W1400 | Four | Won in 1,059 s | Won in 865 s | Won in 817 s |
+| W1400 | Zero | Under 0.000001% removed | 26.40% removed | Lost after 945 s |
+
+Times are battle seconds. Every win in this table preserved 7 base HP. The zero-entry observations end near 1,150 s unless the base falls first. W1372 measures remaining aggregate enemy HP relative to its observed peak. W1400 measures boss HP directly. The W1372 wins took 5.20, 5.40 and 5.28 wall seconds. A shorter battle can still take longer to compute.
+
+* **One rear Seraph.** Replace Volley with Soul Split 5 on support 3. At W1400 without followers the soul was within range in 628 of 1,274 updates with both targets alive. Removing Transfer from everyone reduced the loss to under 0.000001%. Giving the mark to Eclipse instead barely moved the bar in its window. A second holder on support 5 improved one win but lost one test with no recruits. Keep one for now. The casts, gaps and update sizes can vary.
+* **Clones and Bloodbath.** In trial 103 the lead had Bloodbath +8% and the fourth Orc Veteran already had +4%. Giving the four remaining Volley archers Shadow Clone grew the number of distinct allied bodies seen from 13 to 345. The peak boss hit from the fourth recruit in each shared 100-second window from 420 through 799 stayed identical. Clone expiry offered no evidence of cumulative attack growth. In a separate drop check, the same donor opened the imprint panel on a paid Seraph but produced no panel on an Orc Veteran.
+* **W1600.** With four recruits obtained from a weakened W1599 setup, the control, one split and one split with Ruin + Chain removed **1.86%, 1.98% and 1.84%** of boss HP by approximately 825 s. With no recruits, one split removed **0.01355%**. The W1599 recruits rolled different traits. The small differences between four-recruit teams cannot establish a winner. Keeping four effective attackers mattered far more than the tested mark swaps.
+
+### Reading the trial labels
+
+Trial 99 counted souls in the clock's threat check. Later trials exclude them. The soul columns count updates, not seconds. The first test substituted an Eclipse with the visible LV12,345 hand of Shadow Clone 5, Execute 2, Transfer 5, Earthquake 5 and Relentless 5. Losing Majesty changed the initial HP. Compare that hand only within its own group.
+
+* `split` swaps one Volley for Soul Split. `archer` moves that change to Eclipse. `pair` adds a second holder. `nospread` removes all Transfer marks.
+* `clone` replaces remaining support Volleys with Shadow Clone. `push double` replaces Transfer on two supports with Knockback and Soul Split. `blood` supplies the lead trait.
+* `ruin chain` and `mainclone chain` replace Execute and Relentless on the lead. These tests give up the ordinary-wave finisher. Boss-only performance would need to justify that cost.
+* The W1599 setup supplied last hits to the leader. The W1600 clock, enemy HP and damage were unmodified by the setup. A common draw label does not guarantee matching recruits, timing or movement.
 
 ### Poison and the HP display
 

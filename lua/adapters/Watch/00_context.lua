@@ -76,7 +76,8 @@ local function battleProgress()
    end
    local fractions,known={},true
    for _,e in ipairs(b.enemies or {})do
-      if (e.hp or 0)>0 then
+      -- A temporary soul shares the body's damage. Count the body once.
+      if not e.isSoulSplit and (e.hp or 0)>0 then
          count=count+1
          if (e.maxhp or 0)>0 and e.maxhp<math.huge and e.hp<math.huge then
             hp,capacity=hp+e.hp,capacity+e.maxhp

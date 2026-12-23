@@ -674,7 +674,7 @@
     {
       "name": "Menus/10_offers.lua",
       "path": "lua/policy/Menus/10_offers.lua",
-      "sha256": "335bccf1a5b6bb2d7aebcde91606bfd9233c4d9caa43f554a9cab5c7bb58fa17"
+      "sha256": "7d05f09fffe8e82bab2bc77396b0a135c4d2616c836535ea9c728acd5b146beb"
     },
     {
       "name": "Menus/11_shop.lua",
@@ -684,7 +684,7 @@
     {
       "name": "Menus/12_omen.lua",
       "path": "lua/policy/Menus/12_omen.lua",
-      "sha256": "1884d392910253642047f8fc9d09038b870ded7fece44000137346e8bf2ad215"
+      "sha256": "faea048e0a80f7f7e1f0f54a2a2dffea050b5be521b96005b2b92a4aa43a5ef6"
     },
     {
       "name": "Menus/14_imprints.lua",
@@ -724,7 +724,7 @@
     {
       "name": "Intake/10_prism.lua",
       "path": "lua/policy/Intake/10_prism.lua",
-      "sha256": "4d0c59b78115d4b7855b953a619675ecf0ddf196decbf38661a19d5d9af92bdd"
+      "sha256": "cf667c21c7da0100da9dd5bda080f1cb31494aa51fccc1c016886911c5e85924"
     },
     {
       "name": "Intake/15_specialists.lua",
@@ -734,7 +734,7 @@
     {
       "name": "Watch/00_context.lua",
       "path": "lua/adapters/Watch/00_context.lua",
-      "sha256": "f93afb7b07a3225e1e219db7d606e1bda4fe84cdcdae2eeea7aa3b2f5870d01b"
+      "sha256": "50c3f2f7c219b68718fd27fde020defab41668a453ae9c72750fe24b0cdd216f"
     },
     {
       "name": "Watch/01_session.lua",
@@ -779,7 +779,7 @@
     {
       "name": "Watch/35_preparation.lua",
       "path": "lua/adapters/Watch/35_preparation.lua",
-      "sha256": "78712c6bc27caf371d80a4ddc2bf81545f151f61474a81397cd9e1e7f11dac9e"
+      "sha256": "0e51158369a4ad50c446a7940f467634a4d64349afa608e2d19a0ab33fb43ab8"
     },
     {
       "name": "Watch/40_spins.lua",
@@ -799,7 +799,7 @@
     {
       "name": "Watch/46_classes.lua",
       "path": "lua/adapters/Watch/46_classes.lua",
-      "sha256": "c9e90fc038228ac49064e93524dc26d2913fdeb58936f0869518f00b16b9d414"
+      "sha256": "a67f4b11ba57a7b15f7bf9c29f45961e597fbff453b0ff8b426687267aca90dc"
     },
     {
       "name": "Watch/47_drag.lua",
@@ -824,7 +824,7 @@
     {
       "name": "Watch/80_clock.lua",
       "path": "lua/adapters/Watch/80_clock.lua",
-      "sha256": "c6dd480a619cceaf484a16c47bfa877da2b2794f915fb4addffbe71f283650a9"
+      "sha256": "72232184045aa8a203f062b61cf613c3479384808cc311cfd3d02cd69129b450"
     },
     {
       "name": "Watch/90_loop.lua",

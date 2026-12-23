@@ -196,7 +196,9 @@ class BatchClock(unittest.TestCase):
             sample(612,false)
             a.hp=a.hp-.1
             sample(813,false)
+            battlefield.enemies[3]={isSoulSplit=true,hp=100000,maxhp=100000}
             sample(1013,true)
+            battlefield.enemies[3]=nil
             a.hp=a.hp-100
             b.hp=b.hp+100
             sample(1016,false) -- Same total HP, different actors taking damage.
@@ -276,6 +278,22 @@ class BatchClock(unittest.TestCase):
             assert(log[3].dt==.1 and log[3].rate==1)
             assert(log[4].dt==1/60 and log[4].rate==1)
             assert(log[5].dt==1/60 and log[5].rate==1)
+        """)
+
+    def test_temporary_soul_is_not_a_second_threat_or_another_health_bar(self):
+        self.vm.execute("""
+            launch()
+            combat(1400,480)
+            local body={hp=30,maxhp=100,blindT=13}
+            battlefield.enemies={body,{hp=100,maxhp=100,isSoulSplit=true}}
+            local line
+            W.output=function(msg)line=msg end
+            W.status("battle",true)
+            assert(line:find("enemies 1 | enemy HP 30.000%",1,true),line)
+            function onUpdate()body.blindT=0 end
+            love.update(.01)
+            assert(log[1].dt==.1 and log[1].rate==3)
+            assert(log[2].dt==1/60 and log[2].rate==1)
         """)
 
     def test_late_crowd_uses_fine_steps_only_during_gaps_in_control(self):

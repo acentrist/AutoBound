@@ -19,7 +19,7 @@ See the [late damage study](Scaling.md) for the Prism comparisons, Poison roundi
 | Poison | Advanced M imprint | Nominally 2% at L5 every half second. | One shared stack. After W150 the game reduces the fraction by the inverse of enemy HP growth. |
 | Ruin | Prism H imprint | Repeated damage based on its owner's ATK. | Personal attack progression cannot track the HP exponent. |
 | Overlord | Prism D imprint | Acquires enemy ATK before Majesty. Fresh ordinary recruits get a 1.5 factor at L5. | The growth factor of 1.018 still trails HP growth of 1.036. |
-| Transfer | Normal M imprint | Uses damage already dealt and can receive the overtime multiplier twice. | Needs neighbors. Soul Split did not reproduce this gain on a lone gatekeeper. |
+| Transfer | Normal M imprint | Uses damage already dealt and can receive the overtime multiplier twice. | Needs a neighbor within 36 units. A [detached soul](Scaling.md#moving-targets-and-fresh-followers) can provide one even against a single moving boss. |
 | Deadly Bullet | Deadeye, branch of Advanced A | At W1000 a marked foe took 15% more from follower basics. | Class skill. The donor imprint is Blind. Damage depends on mark uptime. |
 | Blind, Earthquake, Timeless | Advanced A, Legendary W, Prism A | Limit enemy action even as attack rises. | Early hits, boss casts, summons and source cooldowns matter. |
 
