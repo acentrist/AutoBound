@@ -481,6 +481,68 @@ class Prism(unittest.TestCase):
 
         """)
 
+    def test_phantom_chains_after_the_second_engineer_and_soul_split(self):
+        self.vm.execute("""
+        settled()
+        local split,eclipse,partner=v.units[3],v.units[7],v.units[8]
+        eclipse.owner="A10"
+        partner.owner,partner.symbol,partner.grade="D04","D","advanced"
+        partner.signature=nil
+        partner.signature=T.signature(partner)
+        partner.imprints={mark("blind"),mark("earthquake")}
+        phantom.imprints={mark("lifesteal"),mark("majesty"),mark("earthquake"),
+                          mark("transfer"),mark("volley")}
+        local arrow=add("A","rare")
+        local crown=add("W","prism")
+        local function intake(d)
+           local team=F.roster(v)
+           return V.absorb(v,team,d.id,false)
+        end
+        assert(arrow.signature=="chain" and intake(arrow).receiver==lead.id)
+        split.imprints[4]=mark("soul_split",4)
+        assert(intake(arrow).receiver==lead.id)
+        split.imprints[4].level=5
+        lead.imprints[2].level=4
+        assert(intake(arrow).receiver==lead.id and intake(crown).receiver==lead.id)
+        lead.imprints[2].level=5
+        phantom.imprints[4].level=3
+        assert(intake(arrow).receiver==lead.id)
+        phantom.imprints[4].level=4
+        phantom.imprints[5]=mark("poison")
+        assert(intake(arrow).receiver==lead.id)
+        phantom.imprints[5]=mark("volley")
+        local copies={arrow}
+        for n=2,5 do copies[n]=add("A","rare")end
+        for n=1,5 do
+           local arrow=copies[n]
+           local a=intake(arrow)
+           assert(a.receiver==phantom.id)
+           local op,i=F.imprint(phantom,arrow,a.imprints,v.context)
+           if n==1 then assert(op=="replace" and i==2)else assert(not op and not i)end
+           local after=T.apply(phantom,arrow,op,i)
+           phantom.level,phantom.imprints=after.level,after.imprints
+           for j,u in ipairs(v.units)do
+              if u==arrow then table.remove(v.units,j);v.used=v.used-1;break end
+           end
+           assert(T.mark(phantom,"chain")==n and T.mark(phantom,"majesty")==0)
+           for _,name in ipairs({"lifesteal","earthquake","volley"})do
+              assert(T.mark(phantom,name)==5)
+           end
+           assert(intake(crown).receiver==lead.id)
+           assert(T.mark(lead,"majesty")==5 and T.mark(lead,"transfer")==4)
+        end
+        assert(intake(add("A","rare")).receiver==lead.id)
+        local mage=add("M","normal")
+        local a=intake(mage)
+        assert(a.receiver==phantom.id and T.mark(phantom,"transfer")==4)
+        local op,i=F.imprint(phantom,mage,a.imprints,v.context)
+        phantom.imprints=T.apply(phantom,mage,op,i).imprints
+        assert(T.mark(phantom,"transfer")==5 and T.mark(phantom,"chain")==5)
+        -- Losing the complete status on resume must not reinstall the aura.
+        partner.imprints[2].level=4
+        assert(not F.roster(v).complete and intake(crown).receiver==lead.id)
+        """)
+
     def test_wait_for_real_slot_budget_gear_and_an_unlocked_branch(self):
         self.vm.execute("""
         settled()

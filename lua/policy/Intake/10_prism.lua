@@ -40,9 +40,10 @@ local recruit={"overlord","majesty","execute","relentless","transfer"}
 local support={"blind","earthquake","relentless","volley","transfer"}
 local splitOrder={"blind","earthquake","relentless","transfer","soul_split"}
 local phantom={"majesty","earthquake","lifesteal","relentless","transfer","volley"}
--- After the last specialist has finished, use spare copies to complete
--- the W1620 Phantom hand. It is the safe destination for excess Normal M.
+-- Keep the backup aura through the transition. A trained Phantom can
+-- trade it for Chain once Seraph supplies the full aura on its own.
 local reserveHand={"majesty","earthquake","lifesteal","transfer","volley"}
+local crowdHand={"earthquake","lifesteal","transfer","volley","chain"}
 local reserveTarget={majesty=5,earthquake=5,lifesteal=5,transfer=5,volley=5}
 -- Spread Earthquake first. Raise it to L5 once the back line is in
 -- place to shorten the cooldown from seven seconds to six. Stop Transfer
@@ -53,6 +54,10 @@ local wanted={blind=5,earthquake=5,relentless=5,volley=5,transfer=4}
 local splitMinimum={blind=5,earthquake=5,relentless=5,soul_split=1,transfer=4}
 local splitMax=5
 local primary={overlord=5,majesty=5,execute=5,relentless=5,transfer=4}
+local function crowdReady(hero)
+   return level(hero,"earthquake")==wanted.earthquake and level(hero,"transfer")>=4
+      and level(hero,"volley")>0 and level(hero,"lifesteal")>0
+end
 local function preferSupport(a,b)
    if ready(a)~=ready(b)then return ready(a)end
    local x=level(a,"blind")+level(a,"earthquake")
@@ -241,6 +246,14 @@ local function choose(t,tag)
       end
       if best then return best,support end
    end
+   local chain=level(t.hero,"chain")
+   if tag=="chain"and chain<5 and t.complete and crowdReady(t.hero)then
+      return t.hero,crowdHand
+   end
+   -- Reconstruct the choice from the actual hand after a resume. Surplus
+   -- Prism W donors must not alternate the fifth slot back to Majesty.
+   local trainedChain=chain>0 and crowdReady(t.hero)
+   if tag=="majesty"and trainedChain then return leader,recruit end
    if tag=="majesty"and level(t.hero,tag)==0 or tag=="earthquake"and level(t.hero,tag)<wanted.earthquake then
       return t.hero,phantom
    end
@@ -250,7 +263,7 @@ local function choose(t,tag)
    end
    if t.complete then
       if tag=="transfer"or reserveTarget[tag]and level(t.hero,tag)<reserveTarget[tag]then
-         return t.hero,reserveHand
+         return t.hero,trainedChain and crowdHand or reserveHand
       end
    elseif tag=="transfer"or tag=="lifesteal"then return t.hero,phantom end
    return leader,recruit

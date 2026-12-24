@@ -113,7 +113,7 @@ All imprints below target level 5 unless marked **4**. For each awakening, take 
 
 | Member | Count | Final imprints | Awakening priority |
 |---|---:|---|---|
-| Phantom | 1 | Majesty, Earthquake, Lifesteal, Transfer, Volley | Crowd Guard → Front Guard → Gathered Afterimages → Twin Flash |
+| Phantom | 1 | Earthquake, Lifesteal, Transfer, Volley, Chain | Crowd Guard → Front Guard → Gathered Afterimages → Twin Flash |
 | Lead Seraph | 1 | Overlord, Majesty, Execute, Relentless, Transfer **4** | Long Reach → Range Pressure → Focus Fire → Hymn of the Living → Return Ward |
 | Control Seraph | 3 or 2 | Blind, Earthquake, Relentless, Volley, Transfer **4** | Long Reach → Range Pressure → Return Ward → Hymn of the Living → Focus Fire |
 | Soul Split Seraph | 1 | Blind, Earthquake, Relentless, Soul Split, Transfer **4** | Same as control Seraph |
@@ -142,6 +142,12 @@ A promotion request belongs to one recipient. The formation reserves every train
 Once the lead, controllers and both Engineers finish training and the field is full, seek Legendary S on spins and prefer it over a spare Prism in an Omen hand. Replace Volley on the support Seraph with the lowest stable ID. Keep Blind 5, Earthquake 5, Relentless 5 and Transfer 4. Continue on the same Seraph until Soul Split 5, including after a resume. The lead keeps Execute and Overlord. Eclipse keeps Volley. Return to support after the fifth copy.
 
 The [moving-boss study](Scaling.md#moving-targets-and-fresh-followers) compares one and two holders, with and without recruits. A soul can give Transfer a nearby target even when only one enemy remains.
+
+### Phantom against summons
+
+Keep the second Majesty through training. Once both Engineers and Soul Split 5 are ready, the lead has Majesty 5 and Phantom has Earthquake 5, Transfer 4 or higher, Lifesteal and Volley, use a spare Rare A to replace Phantom’s Majesty with Chain. Upgrade Chain to 5 with later copies. Check the actual marks on resume and keep Chain when another Prism W arrives.
+
+Only the [strongest Majesty applies](Mechanics.md#paired-imprints-and-revival-timing). The trade gives Phantom extra hits when enemies cluster, at the cost of the backup aura if the recruiting Seraph falls. Chain needs a second target. See the [W1540 comparisons](Scaling.md#phantom-against-grimwolf-orc-at-w1540) for the effect on boss HP and summons.
 
 ### Earlier lineups
 

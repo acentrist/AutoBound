@@ -42,6 +42,21 @@ Times are battle seconds. Every win in this table preserved 7 base HP. The zero-
 * **Clones and Bloodbath.** In trial 103 the lead had Bloodbath +8% and the fourth Orc Veteran already had +4%. Giving the four remaining Volley archers Shadow Clone grew the number of distinct allied bodies seen from 13 to 345. The peak boss hit from the fourth recruit in each shared 100-second window from 420 through 799 stayed identical. Clone expiry offered no evidence of cumulative attack growth. In a separate drop check, the same donor opened the imprint panel on a paid Seraph but produced no panel on an Orc Veteran.
 * **W1600.** With four recruits obtained from a weakened W1599 setup, the control, one split and one split with Ruin + Chain removed **1.86%, 1.98% and 1.84%** of boss HP by approximately 825 s. With no recruits, one split removed **0.01355%**. The W1599 recruits rolled different traits. The small differences between four-recruit teams cannot establish a winner. Keeping four effective attackers mattered far more than the tested mark swaps.
 
+### Phantom against Grimwolf Orc at W1540
+
+In [two paired windows](../output/stage1-27477013/expeditions/phantom_chain.csv), replacing Phantom's spare Majesty 5 with Chain 5 roughly doubled its own recorded hit damage. The effect on boss HP and the number of summons varied. The lead Seraph kept Majesty 5, Execute and Overlord.
+
+| Four followers from | Phantom mark | Phantom raw damage | Boss HP removed | Enemies left | Wall seconds |
+|---|---|---:|---:|---:|---:|
+| W1400 fixture | Majesty | 4.81 × 10²³ | 0.135% | 25 | 16.77 |
+| W1400 fixture | Chain | 1.09 × 10²⁴ | 0.227% | 35 | 26.04 |
+| W1539 setup | Majesty | 4.24 × 10²³ | 2.249% | 31 | 15.75 |
+| W1539 setup | Chain | 8.68 × 10²³ | 2.114% | 27 | 16.44 |
+
+Each window ends just after 510 battle seconds. The W1400 fixture supplied the paid team with two Engineers, one Soul Split and a fully trained Phantom hand. Map 1677408962, draw label 9551 and Frost/Blood were fixed. For the second pair, the lead took last hits in a weakened W1539 setup. Both W1540 arms used copies of the same four recruits, including their traits. No follower died. Movement and spawns could diverge. The two pairs used different follower types as well as different recruitment waves.
+
+Raw damage sums Phantom's hit events against enemies other than detached souls. It can include overkill. Boss HP loss measures the entire team. These are detached observations that exclude rendering. Neither pair establishes a faster clear or an end to the buildup of summons.
+
 ### Reading the trial labels
 
 Trial 99 counted souls in the clock's threat check. Later trials exclude them. The soul columns count updates, not seconds. The first test substituted an Eclipse with the visible LV12,345 hand of Shadow Clone 5, Execute 2, Transfer 5, Earthquake 5 and Relentless 5. Losing Majesty changed the initial HP. Compare that hand only within its own group.
