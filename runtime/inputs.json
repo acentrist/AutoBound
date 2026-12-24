@@ -824,7 +824,7 @@
     {
       "name": "Watch/50_roster.lua",
       "path": "lua/adapters/Watch/50_roster.lua",
-      "sha256": "f9d0c49a5bb67edb0e47a8ea1c7606ab5a4664120c5f565c5ec9cf84c30c305b"
+      "sha256": "ac4b780adb33550bb1c0ae52c153c9eb0da4998d5af9b6c0dd3b0bd20bb08825"
     },
     {
       "name": "Watch/60_turn.lua",

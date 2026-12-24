@@ -165,11 +165,16 @@ function W.place(t)
       local u=assert(raw[row.id])
       if not t.placed[row.id]and ((u.x-x)^2+(u.y-y)^2)>skipDistance^2 then
          W.present("placement")
-         local ox,oy=u.x,u.y
+         local ox,oy,count=u.x,u.y,#W.b.rosterUnits
          local info={id=row.id,role=row.role,x=x,y=y,nominal=nominal[i]}
          W.issue("place","roster",info,function()
-            if u.x==ox and u.y==oy then return end
-            assert(contains(u)and not W.b.imprintModal and (u.x-x)^2+(u.y-y)^2<=area.radius^2,"Placement missed")
+            -- A crowded drop can settle at the original point. Verify the
+            -- released unit and its final distance, even if it did not move.
+            assert(contains(u)and #W.b.rosterUnits==count and not W.b.absorbMode
+                   and not W.b.imprintModal,"Roster changed during placement")
+            local near=(u.x-x)^2+(u.y-y)^2<=area.radius^2
+            if u._held or (not near and u.x==ox and u.y==oy)then return end
+            assert(near,"Placement missed")
             t.placed[row.id]=true
             return {id=row.id,x=u.x,y=u.y}
          end,function()return contains(u)and not W.b.absorbMode end)

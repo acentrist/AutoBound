@@ -459,6 +459,26 @@ function placeLastUnit(change)
       if u._held or change=="hidden"then return {{id="ready"}}end
       return old()
    end
+   if change=="settled"or change=="outside"or change=="lost"or change=="imprint"then
+      local v,team=W.view()
+      local target=W.formation(v,team)[1]
+      u.x,u.y=target.x,target.y-(change=="outside"and 16 or 3.0035)
+      local ox,oy=u.x,u.y
+      function b:dropRoster(selected)
+         assert(selected==u and u._held and u.x==target.x and u.y==target.y)
+         u.x,u.y,u._held=ox,oy,false
+         if change=="lost"then b.rosterUnits={}end
+         if change=="imprint"then b.imprintModal={}end
+      end
+      assert(W.place(t))
+      for i=1,20 do
+         step()
+         if not W.pending then break end
+      end
+      if W.pending then seconds=seconds+15;step()end
+      assert(t.placed[W.id(u)]and not W.place(t))
+      return
+   end
    assert(W.place(t))
    if change=="hidden"then assert(not W.pending and not u._held);return end
    for i=1,12 do if u._held then break end;step()end

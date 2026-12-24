@@ -189,6 +189,13 @@ class Workflows(unittest.TestCase):
             with self.subTest(step=step):
                 self.assertEqual(self.play("placeLastUnit", step, error)["actions"], 0)
 
+    def test_unchanged_landing_still_requires_a_safe_final_position(self):
+        self.assertEqual(self.play("placeLastUnit", "settled")["transactions"], {"place": 1})
+        for case, error in [("outside", "No receipt for place"), ("lost", "Roster changed"),
+                            ("imprint", "Roster changed")]:
+            with self.subTest(case=case):
+                self.assertEqual(self.play("placeLastUnit", case, error)["actions"], 0)
+
     def test_intake(self):
         result = self.play("mergeByDrag")
         self.assertEqual(result["actions"], 3)
