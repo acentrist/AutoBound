@@ -66,11 +66,16 @@ def reviewed_tables():
     return book, labels(menus, awakenings, imprints), final_classes
 
 
-def compose(waves=0, *, speed=100, resume=False, skip_stand=False):
+def compose(waves=0, *, speed=None, resume=False, skip_stand=False):
     require(type(waves) is int and 0 <= waves <= 9999, "Invalid wave horizon")
+    # Omitted speed selects fast controls on the game clock. An explicit
+    # speed of 1 keeps the legacy Normal (visible cursor) option.
+    fast = speed != 1
+    if speed is None:
+        speed = 1
     require(type(speed) is int and 1 <= speed <= 1000, "Invalid speed target")
     require(all(type(x) is bool for x in (resume, skip_stand)), "Invalid player settings")
-    options = dict(waves=waves, build=BUILD, speed=speed, resume=resume,
+    options = dict(waves=waves, build=BUILD, speed=speed, fast=fast, resume=resume,
                    skipStand=skip_stand, controls=CONTROLS_VERSION, absorption="individual")
     sources = ((name, source_file(name)) for name in (*PILOT, *PLATFORM, *CONTROLS))
     return program(options, sources, PLAYER_ROUTES)
@@ -93,7 +98,7 @@ def program(options, sources, routes, setup=()):
     return "\n".join(text), options, parts
 
 
-def assemble(game, folder, waves=0, *, speed=100, resume=False, skip_stand=False):
+def assemble(game, folder, waves=0, *, speed=None, resume=False, skip_stand=False):
     """Validate all artifacts and compile the full chunk without running it."""
     game = Path(game).resolve(strict=True)
     files = installed(game)

@@ -3,7 +3,7 @@ do
 local function drive()
    W.frame=W.frame+1
    local now=W.time()
-   W.frameTime=not W.fast and W.previous and now-W.previous or 1/60
+   W.frameTime=not W.simTime and W.previous and now-W.previous or 1/60
    W.previous=now
    if W.manualFrame then
       if W.manualFrame()then return end
@@ -27,7 +27,8 @@ local function drive()
    if W.poll()and (not W.fast or W.pending)then return end
    if not W.started then W.title()
    else W.drive()end
-   if W.fast and W.pending then W.poll()end
+   -- Re-read a selected save on the next frame before opening it.
+   if W.fast and W.pending and W.pending.name~="menu_resume"then W.poll()end
 end
 local original=assert(love.run)
 love.run=function(...)

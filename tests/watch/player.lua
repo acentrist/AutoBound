@@ -9,6 +9,7 @@ local services={
    ["src.save"]={save=count("save")},
    ["src.game.achievements"]={onWaveEnd=count("wave"),unlock=count("unlock"),update=count("update")},
    ["src.game.run_report"]={publish=count("publish")},
+   ["src.leaderboard"]={status=count("status"),submit=count("submit")},
    ["src.game.endless"]={noteDefeat=count("defeat"),setSlot=count("set"),clearSlot=count("clear"),
       markTribesSeen=count("seen"),slot=function(i)if i==1 then return nativeSave end end,
       slots=function()return {nativeSave}end}
@@ -107,9 +108,10 @@ function afterTestDraw(n)
       package.loaded["src.save"].save()
       package.loaded["src.game.achievements"].update()
       package.loaded["src.game.run_report"].publish()
+      package.loaded["src.leaderboard"].submit()
       package.loaded["src.game.endless"].noteDefeat()
       __slotRunCheckpointTick()
-      assert(calls.save==1 and calls.update==1 and calls.publish==1 and calls.defeat==1 and calls.tick==1)
+      assert(calls.save==1 and calls.update==1 and calls.publish==1 and calls.submit==1 and calls.defeat==1 and calls.tick==1)
       return true
    end
 end

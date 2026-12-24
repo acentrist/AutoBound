@@ -103,8 +103,12 @@ local function press(x,y,button)
    elseif x==100 then
       assert(button==2 and b.wave.id==0)
       coins=coins-200
-      b.classSelect={onMercContractSelect=refuse,options={{mercCandidate={sym="W",grade="normal"}}},
-                     cardRects={rect(200)}}
+      local merc={sym="W",grade="normal"}
+      b.classSelect={options={{mercCandidate=merc}},cardRects={rect(200)},
+                     onMercContractSelect=function(selected)
+                        assert(selected==merc)
+                        press(200)
+                     end}
    elseif x==200 then
       b.rosterUnits={{x=394,y=209,sym="W",grade="normal",absorbLV=1,rank=1}}
       b.rosterSymbols={"W"}
@@ -163,6 +167,13 @@ local function targets(context)
 end
 Controller={bridge={detect=detect,targets=targets},clickAt=press,
    runAction=function(name)press(assert(({shop=300,spin=500,battle=800})[name]))end}
+function __slotCanStartBattleNow()
+   return battlefield.mode=="spin"and spinsLeft==0 and not slot.spin.active
+end
+function __slotRequestManualBattleStart(pressed)
+   assert(pressed and __slotCanStartBattleNow())
+   press(800)
+end
 handleManualCoreInventoryRightClick=function(x,y,b)press(x,y,b);return true end
 function testFrames()
    local loop=love.run()

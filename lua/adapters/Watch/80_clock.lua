@@ -1,5 +1,5 @@
--- One LÖVE event loop, multiple native updates per draw. Keep the next
--- frame close enough for recording, physical input and launcher disconnects.
+-- Explicit speed targets only. Fast controls and the visible cursor both
+-- use the original LÖVE clock by default.
 do
 local tick=1/60
 local budget=.030
@@ -145,7 +145,6 @@ local function stepFor(combat)
 end
 function W.batchUpdates()
    if (W.speed or 1)==1 or not love.update then return end
-   W.fast=true
    W.simTime=0
    local update=love.update
    local credit=0

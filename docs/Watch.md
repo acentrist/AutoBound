@@ -26,7 +26,7 @@ In `-Normal` mode the [cursor](../lua/adapters/Watch/05_pointer.lua) follows con
 
 ## How the session works
 
-The [driver](../lua/adapters/Watch) checks the active screen after each draw. It calls native actions and observes the result before issuing another command. The [update loop](../lua/adapters/Watch/80_clock.lua) can also read reel stops and finish a sequence of roster changes between draws. A few controls need a game-local point, such as a right-click on an inventory icon or a selected reel cell. It never moves your Windows cursor or queues simulated LÖVE mouse events.
+The [driver](../lua/adapters/Watch) checks the active screen after each draw. It calls native actions and observes the result before issuing another command. Fast mode skips cursor delays. Both modes use the original game clock unless you explicitly [accelerate updates](Speed.md#leaderboard-results). A few controls need a game-local point, such as a right-click on an inventory icon or a selected reel cell. The driver never moves your Windows cursor or queues simulated LÖVE mouse events.
 
 | Screen | What you should see | What confirms the operation |
 |---|---|---|

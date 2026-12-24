@@ -52,12 +52,22 @@ class BatchClock(unittest.TestCase):
         """)
         self.vm.execute(self.program)
 
-    def test_native_speed_does_not_replace_update(self):
+    def test_fast_controls_keep_the_native_clock_by_default(self):
         self.vm.execute("""
-            launch(1)
-            assert(not W.fast and love.update==simulate)
+            assert(W.speed==1)
+            launch(W.speed)
+            assert(W.fast and not W.pointer and W.simTime==nil and love.update==simulate)
+            local card={started=40,done=false}
+            ui._coreSelect={active=true,offers={1,2,3},left=card}
+            W.started=true
             love.update(.007)
-            assert(ticks==1 and log[1].dt==.007)
+            assert(ticks==1 and log[1].dt==.007 and card.started==40)
+            ui._coreSelect=nil
+            combat(1540,120)
+            battlefield.enemies={{hp=8,blindT=20}}
+            love.update(.033)
+            assert(ticks==2 and log[2].dt==.033 and log[2].rate==1)
+            assert(up.getBattleSpeedMultiplier==original and W.clock()==now)
             W.finish("operator")
             assert(love.update==simulate)
         """)

@@ -2,7 +2,7 @@
 [CmdletBinding(PositionalBinding=$false)]
 param(
     [ValidateRange(0,9999)][int]$Waves = 0,
-    [ValidateRange(1,1000)][int]$Speed = 100,
+    [ValidateRange(1,1000)][int]$Speed = 1,
     [string]$GameDir,
     [string]$SteamExe,
     [string]$LovelyZip,
@@ -17,11 +17,10 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
 if ($Fast -and $Normal) { throw 'Choose either -Fast or -Normal.' }
-if ($Normal) {
-    if ($PSBoundParameters.ContainsKey('Speed') -and $Speed -ne 1) { throw '-Normal uses the in-game speed.' }
-    $Speed = 1
-}
-if ($Fast -and $Speed -eq 1) { throw 'Use -Normal for the in-game speed.' }
+if ($Normal -and $Speed -ne 1) { throw '-Normal uses the in-game speed.' }
+# Preserve the original -Speed 1 alias for -Normal. Both input modes now
+# run on the native clock unless an accelerated target is explicitly requested.
+$fastControls = !$Normal -and ($Fast -or !$PSBoundParameters.ContainsKey('Speed') -or $Speed -gt 1)
 
 function Assert-SlotboundClosed {
     if (Get-Process -Name Slotbound -ErrorAction SilentlyContinue) {
@@ -99,7 +98,7 @@ try {
         }
         $channel = $id
     }
-    $player.Assemble($GameDir, $RunDir, $Waves, $Speed, [bool]$Resume, [bool]$SkipStand, $channel)
+    $player.Assemble($GameDir, $RunDir, $Waves, $Speed, $fastControls, [bool]$Resume, [bool]$SkipStand, $channel)
     if ($player.InstalledBuild -ne $player.Build) {
         Write-Warning (("Slotbound build {0} is newer than catalog {1}. Continuing with runtime checks. " +
                        "An incompatible screen, save or transaction will stop this run.") -f $player.InstalledBuild, $player.Build)
@@ -148,7 +147,10 @@ try {
         if ($SkipStand) { Write-Host 'Skipping the opening Stone stand.' }
         else { Write-Host 'On a new run, Stone purchases use Originite from your profile.' }
     }
-    if ($Speed -gt 1) { Write-Host "Fast mode. Target speed $($Speed)x. Actual speed depends on the encounter and your PC." }
+    if ($Speed -gt 1) {
+        Write-Warning "Accelerated game clock ($($Speed)x target). Runs can end as Not ranked. Omit -Speed to keep the game clock."
+    }
+    elseif ($fastControls) { Write-Host 'Fast mode. Quick controls and the selected in-game battle speed.' }
     else { Write-Host 'Normal mode. Showing the in-game cursor and using the selected battle speed.' }
     Write-Host 'In Slotbound, press F8 for manual control or F9 to resume AutoBound.'
     Write-Host 'Press Ctrl+C or Q here to stop AutoBound and leave Slotbound open.'

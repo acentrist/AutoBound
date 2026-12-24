@@ -11,10 +11,12 @@ AutoBound plays one Stage 1 Endless run on Windows. Slotbound handles saves, ach
 ## Play
 
 1. Run **AutoBound.cmd** to start at W1. If a save exists, click **Yes** to replace it or **No** to cancel and take control. Use **AutoBound.cmd -Resume** to load a save. The first launch downloads and checks Lovely 0.10.0.
-2. Leave the terminal open. It shows wave, HP, purchases, lineup and elapsed time. At settlement, `prep` is real preparation time. A battle reading of `500s in 6.25s (80x)` means 500 seconds on the battle clock took 6.25 real seconds.
+2. Leave the terminal open. It shows wave, HP, purchases, lineup and elapsed time. At settlement, `prep` is real preparation time. A reading of `28s in 10s (2.8x)` means 28 battle seconds took 10 real seconds.
 3. Hover to inspect a character or item. The in-game 1×, 2× and 3× controls remain available.
 
-Both launchers accept `-Fast` (default) and `-Normal`. Fast mode targets 100× by running multiple game updates between draws. Crowds, summons and gaps in enemy control can reduce the rate. Larger steps can change random draws and battle outcomes. See [battle speed](Speed.md) for measurements.
+Both launchers use the game clock. **Fast** (default) acts as soon as controls are ready and uses direct game actions where available. **Normal** shows the cursor moving between controls.
+
+For a leaderboard run, omit `-Speed` from the start. The old 100× setting is available with `-Speed 100` for experiments. Accelerating the game clock can affect combat and leave the result [Not ranked](Speed.md#leaderboard-results). The leaderboard tests all started at W1.
 
 ### Record the last few waves
 
@@ -22,7 +24,7 @@ Both launchers accept `-Fast` (default) and `-Normal`. Fast mode targets 100× b
 2. Return to the main menu without retiring. Check the saved wave and close Slotbound normally.
 3. Start recording and run `.\AutoBound.cmd -Normal -Resume` to continue at the selected in-game speed.
 
-Normal mode (`-Speed 1`) shows the cursor moving to buttons, fighters and imprint choices. It leaves menus, reels and battles at the game's own pace. You can select 1×, 2× or 3× in combat. Moving your mouse restores the regular cursor for two seconds. AutoBound never moves your Windows pointer.
+In Normal mode, moving your mouse restores the regular cursor for two seconds. AutoBound never moves your Windows pointer.
 
 ## Stop and resume
 
@@ -59,10 +61,10 @@ Run these commands in PowerShell from the repository root.
 
 | Command | Result |
 |---|---|
-| `.\AutoBound.cmd -Fast -Resume` | Continue a save at a 100× target. |
+| `.\AutoBound.cmd -Fast -Resume` | Continue a save with quick inputs at the selected game speed. |
 | `.\AutoBound.cmd -Normal -Resume` | Continue with visible controls and the selected game speed. |
 | `.\Resume.cmd -Normal` | Same as `.\AutoBound.cmd -Normal -Resume`. |
-| `.\Resume.cmd -Speed 50` | Resume with a 50× target. The range is 1–1000. |
+| `.\AutoBound.cmd -Speed 100` | Start an accelerated experiment. Targets range from 2 to 1000. |
 | `.\AutoBound.cmd -Waves 3` | Start at W1 and return control after W3. Confirm before replacing an existing save. |
 | `.\AutoBound.cmd -SkipStand` | Skip the Stone stand on a fresh start. Resuming always skips the stand. |
 | `.\Resume.cmd -Waves 10` | Continue through W10. The limit is the final wave number across all launches. |

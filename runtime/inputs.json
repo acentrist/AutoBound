@@ -759,7 +759,7 @@
     {
       "name": "Watch/05_pointer.lua",
       "path": "lua/adapters/Watch/05_pointer.lua",
-      "sha256": "ed8e078d3ecd789863ee6c4b1b7b27440e1d063e5b4976bcb7c725952cf03272"
+      "sha256": "088de501e77455916db1488e55aaf04b151a520144e80a1d39f64497f28ac5e3"
     },
     {
       "name": "Watch/07_resume.lua",
@@ -834,12 +834,12 @@
     {
       "name": "Watch/80_clock.lua",
       "path": "lua/adapters/Watch/80_clock.lua",
-      "sha256": "72232184045aa8a203f062b61cf613c3479384808cc311cfd3d02cd69129b450"
+      "sha256": "1a06d94ca4d09a59e0d70031aea5918de4ee7d474c8bc1eb62f884523faa1550"
     },
     {
       "name": "Watch/90_loop.lua",
       "path": "lua/adapters/Watch/90_loop.lua",
-      "sha256": "d5a2b2309def3be4443a43e663718f95fa11105c3c3e3feec37584b183386cc9"
+      "sha256": "f6ecf80a8c57e5a247d361f70937b94f7a6d1e7519f752da39e8b07525ba8037"
     }
   ]
 }

@@ -55,5 +55,7 @@ function Start-Process($FilePath,$WindowStyle,$ArgumentList,$WorkingDirectory) {
 }
 # The first closed-game check runs before the launcher loads Lovely.
 . .\Lovely.ps1
-& .\Watch.ps1 -GameDir $game -SteamExe $steam -LovelyZip $steam -Waves 2 -Resume:([bool]$resume)
+$options = @{}
+if ($null -ne $speed) { $options.Speed = $speed }
+& .\Watch.ps1 -GameDir $game -SteamExe $steam -LovelyZip $steam -Waves 2 -Resume:([bool]$resume) @options
 exit $LASTEXITCODE

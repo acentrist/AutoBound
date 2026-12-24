@@ -13,7 +13,7 @@ cd AutoBound
 .\AutoBound.cmd
 ```
 
-| Command | Speed | Existing save | Empty slot |
+| Command | Controls | Existing save | Empty slot |
 |---|---|---|---|
 | `.\AutoBound.cmd` | Fast | Wait for Yes / No | Start W1 |
 | `.\AutoBound.cmd -Normal` | Normal | Wait for Yes / No | Start W1 |
@@ -21,12 +21,13 @@ cd AutoBound
 | `.\AutoBound.cmd -Normal -Resume` | Normal | Resume | Stop |
 
 - **Yes** replaces the save and starts W1. **No** keeps the save and returns control to you.
-- `-Fast` (default) targets 100×. `-Normal` shows the cursor and uses the selected in-game speed.
+- `-Fast` (default) uses quick inputs. `-Normal` shows the cursor. Both use the in-game 1×–3× battle speed.
+- For leaderboard runs, omit `-Speed`. The old `-Speed 100` setting can end in [Not ranked](docs/Speed.md#leaderboard-results).
 - `-Resume` requires a compatible Stage 1 Endless save. [Record the last few waves](docs/Player.md#record-the-last-few-waves).
 
 ## Controls
 
-- **F8** — Play manually at normal speed.
+- **F8** — Take manual control.
 - **F9** — Resume automation in the same game.
 - **Ctrl+C** or **Q** in the terminal — End automation and leave Slotbound open.
 

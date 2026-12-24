@@ -27,7 +27,7 @@ class LiveControls(unittest.TestCase):
         if program is None:
             program, _, _ = assemble.compose(waves=waves, resume=resume)
         for value in ("watch.jsonl", "checkpoint", "privateSlot", "src.save", "src.game.achievements",
-                      "src.game.run_report", "love.filesystem", "love.event.quit", "os.rename", "W.file(",
+                      "src.game.run_report", "src.leaderboard", "love.filesystem", "love.event.quit", "os.rename", "W.file(",
                       "blocked.json", "result.json", "setSlot", "noteDefeat", "absorb_lock", "menu_confirm"):
             self.assertNotIn(value, program)
         with LuaState(test_scene.DLL) as vm:
@@ -49,23 +49,27 @@ class LiveControls(unittest.TestCase):
         end
         """)
 
-    def test_normal_mode_leaves_the_game_clock_and_speed_controls_alone(self):
-        program, _, _ = assemble.compose(waves=2, speed=1)
-        self.play("""
-        local function native()end
-        love.update=native
-        changeManually=true
-        function duringPlay()
-           assert(love.update==native)
-        end
-        function afterStop(calls,actions)
-           assert(calls.wave==2 and calls.hover>0 and actions[40]==1)
-           assert(spinCount==2 and #ui._itemPurchased==1)
-           assert(battlefield.battleFastForwardLevel==2 and hasStatus("prep "))
-        end
-        """, program=program)
+    def test_fast_and_normal_leave_the_game_clock_and_speed_controls_alone(self):
+        for speed in (None, 1):
+            with self.subTest(speed=speed):
+                program, _, _ = assemble.compose(waves=2, speed=speed)
+                self.play("""
+                local function native()end
+                love.update=native
+                changeManually=true
+                function duringPlay()
+                   assert(love.update==native)
+                end
+                function afterStop(calls,actions)
+                   assert(calls.wave==2 and calls.hover>0 and actions[40]==1)
+                   assert(spinCount==2 and #ui._itemPurchased==1)
+                   assert(battlefield.battleFastForwardLevel==2 and hasStatus("prep "))
+                   for level=1,3 do assert(hasStatus("native "..level.."x"))end
+                end
+                """, program=program)
 
     def test_accelerated_updates_dispatch_once_and_keep_the_game_loop(self):
+        program, _, _ = assemble.compose(waves=2, speed=100)
         self.play("""
         local frames,updates,battles,hires=0,0,0,0
         local function update(dt)
@@ -101,10 +105,10 @@ class LiveControls(unittest.TestCase):
            assert(actions[80]==1 and actions[400]==1 and #ui._itemPurchased==1)
            assert(updates>frames*5 and love.update==update and hasStatus("native 3x"))
         end
-        """)
+        """, program=program)
 
     def test_resume_in_both_modes_loads_the_late_save_without_starting_over(self):
-        for speed in (1, 100):
+        for speed in (None, 1, 100):
             with self.subTest(speed=speed):
                 program, _, _ = assemble.compose(1598, speed=speed, resume=True)
                 self.play("""
@@ -119,20 +123,21 @@ class LiveControls(unittest.TestCase):
                 """, program=program)
 
     def test_resume_stops_if_the_save_changes_on_the_menu(self):
-        for change, detail in [
-            ("function duringPlay()if hasStatus('Opening Stage')then nativeSave=nil end end", "No Stage 1"),
-            ("function duringPlay()if hasStatus('Opening Stage')then nativeSave.wave=1 end end", "save changed"),
-        ]:
-            with self.subTest(change=change):
-                self.play("makeNativeSave();" + change + """
-                function afterStop(calls,actions)
-                   assert(not battlefield and not actions[70]and not actions[75]and not actions[80])
-                   assert(not nativeClicks and not mainmenu.exitConfirm.active)
-                end
-                """, resume=True, reason="blocked", detail=detail)
+        for speed in (None, 1, 100):
+            program, _, _ = assemble.compose(2, speed=speed, resume=True)
+            for change, detail in [("nativeSave=nil", "No Stage 1"), ("nativeSave.wave=1", "save changed")]:
+                with self.subTest(speed=speed, change=change):
+                    self.play(f"""
+                    makeNativeSave()
+                    function duringPlay()if hasStatus('Opening Stage')then {change} end end
+                    function afterStop(calls,actions)
+                       assert(not battlefield and not actions[70]and not actions[75]and not actions[80])
+                       assert(not nativeClicks and not mainmenu.exitConfirm.active)
+                    end
+                    """, program=program, reason="blocked", detail=detail)
 
     def test_both_modes_start_at_w1_and_only_prompt_for_an_existing_save(self):
-        for speed in (1, 100):
+        for speed in (None, 1, 100):
             program, _, _ = assemble.compose(1, speed=speed)
             for has_save in (False, True):
                 with self.subTest(speed=speed, has_save=has_save):
@@ -154,7 +159,7 @@ class LiveControls(unittest.TestCase):
                     """, program=program)
 
     def test_both_modes_stop_if_resume_has_no_save(self):
-        for speed in (1, 100):
+        for speed in (None, 1, 100):
             with self.subTest(speed=speed):
                 program, _, _ = assemble.compose(2, speed=speed, resume=True)
                 self.play("""
@@ -511,7 +516,7 @@ $watch = Join-Path $env:AUTOBOUND_ROOT 'scripts\Watch.ps1'
             self.assertEqual(child.returncode, 0, message)
             return message
 
-    def play_in_fixture(self, resume=False, close_tab=False, setup=""):
+    def play_in_fixture(self, resume=False, close_tab=False, setup="", speed=None):
         library = self.work / "steamapps"
         game = library / "common/Slotbound"
         game.mkdir(parents=True)
@@ -521,6 +526,7 @@ $watch = Join-Path $env:AUTOBOUND_ROOT 'scripts\Watch.ps1'
         shutil.copyfile(assemble.DEFAULT_GAME.parents[1] / f"appmanifest_{app}.acf", library / f"appmanifest_{app}.acf")
         ready = self.work / "ready"
         start = "$resume = $" + str(resume).lower() + "\n"
+        start += "$speed = " + ("$null" if speed is None else str(int(speed))) + "\n"
         with self.start_shell(start + r"& (Join-Path $env:AUTOBOUND_ROOT 'tests\checks\player_process.ps1')") as child:
             try:
                 deadline = time.monotonic() + 20
@@ -585,9 +591,17 @@ exit 0
         """)
         self.assertIn("Replace the save? Click Yes", output)
         self.assertIn("New run confirmed", output)
+        self.assertIn("Fast mode. Quick controls", output)
+        self.assertNotIn("Accelerated game clock", output)
         self.assertNotIn("[choice]", output)
         for line in ("Stage 1 Endless", "W1 | HP 7", "Bought ", "Stopped (horizon) at W2", "Cleanup will run automatically."):
             self.assertIn(line, output)
+
+    @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
+    def test_explicit_acceleration_warns_before_play(self):
+        output = self.play_in_fixture(speed=100)
+        self.assertIn("Accelerated game clock (100x target)", output)
+        self.assertLess(output.index("Not ranked"), output.index("W1 | HP 7"))
 
     @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
     def test_closing_the_tab_still_cleans_up_after_game_exit(self):
@@ -655,14 +669,17 @@ exit 0
         self.shell(r"""
 & $watch -AssembleOnly -RunDir video -Normal -Waves 2
 & $watch -AssembleOnly -RunDir fast -Fast -Waves 2 -Resume
-foreach ($flags in @(@{Fast=$true;Normal=$true},@{Normal=$true;Speed=2},@{Fast=$true;Speed=1})) {
+& $watch -AssembleOnly -RunDir quick -Fast -Speed 1 -Waves 2
+& $watch -AssembleOnly -RunDir accelerated -Speed 100 -Waves 2
+foreach ($flags in @(@{Fast=$true;Normal=$true},@{Normal=$true;Speed=2})) {
     $rejected = $false
     try { & $watch -AssembleOnly -RunDir unused @flags }
     catch { $rejected = $true }
     if (!$rejected -or (Test-Path -LiteralPath unused)) { throw 'Conflicting speed choices accepted' }
 }
 """)
-        for folder, speed, resume in [("video", 1, False), ("fast", 100, True)]:
+        for folder, speed, resume in [("video", 1, False), ("fast", None, True),
+                                      ("quick", None, False), ("accelerated", 100, False)]:
             run = self.work / folder
             expected, settings, _ = assemble.compose(2, speed=speed, resume=resume)
             self.assertEqual((run / "mods/AutoBound/watch.lua").read_bytes(), expected.encode())

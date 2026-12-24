@@ -43,7 +43,7 @@ For example, [the private session](../lua/capture/Lab/98_journey.lua) creates a 
 |---|---|---|
 | [Expedition](Expedition.md) | A detached run inside Slotbound uses supplied research, a draw label, game handlers, direct placement and controlled selection. | The chosen decisions and the installed combat engine produced that particular path. Animation delays and physical clicks are outside this test. |
 | [Practice](Practice.md) | The game loads the active profile. A driver dispatches callbacks and can set up interactions directly. | The observed transactions and battles settled with those unlocks. A blocked mouse click can still go undetected. |
-| [Watch](Watch.md) | The adapter resolves controls from the current screen and calls the native controller or roster selection methods during preparation. The player batches native updates between draws. | The game displays the menus and settles each operation and battle. The step size affects draw consumption and combat outcomes. |
+| [Watch](Watch.md) | The adapter resolves controls from the current screen and calls the native controller or roster selection methods during preparation. | The game displays the menus and settles each operation and battle. Fast and Normal use the original game clock by default. |
 | [Replay](../autobound/policy/policy_replay.py) | A separate LuaJIT state recomputes decisions from archived inputs. Python checks the ledger. | Replay checks consistency without running a second battle. It cannot determine whether another draw would win. |
 
 The visible player leaves saves, achievements and leaderboard processing to Slotbound. The practice and expedition tools retain their isolation. Internal observations can include the current reel strips. The checkout uses the installed game files.
@@ -56,7 +56,9 @@ The [player tests](../tests/checks/test_player.py) run the assembled Lua against
 
 The [historical fixtures](../tests/watch/replay.py) exercise receipt checks with the same decision and screen modules. Their file writers, profile isolation and private slot restoration live under `tests/`. The [journal verifier](../autobound/watch/receipts.py) remains available for archived sessions through `python -m autobound watch --progress` and `--verify`. The player does not load any of those modules.
 
-The [clock](../lua/adapters/Watch/80_clock.lua) wraps `love.update` while automation owns the controls. It limits wall time per batch and samples enemy control after each step. During a large battle step, a temporary speed getter applies only to that update. The selected 1×, 2× or 3× setting stays intact. A save prompt, pause or manual takeover discards accumulated time. Reel and roster receipts can resolve inside a batch. Other actions yield to a new draw for updated controls.
+Input pacing and the game clock are independent. `Watch.fast` enables direct actions and removes cursor delays. Fast and Normal both pass through the original `love.update` and its time step. When resuming, the dispatcher rechecks the selected save on the next frame before opening it.
+
+Only `-Speed` above 1 enables the [experimental clock](../lua/adapters/Watch/80_clock.lua). It wraps `love.update`, limits wall time per batch and samples enemy control after each step. A temporary speed getter can apply during one late battle update. A prompt, pause or manual takeover discards accumulated time. Reel and roster receipts can resolve inside a batch. This changes the [time recorded by Slotbound](Speed.md#leaderboard-results).
 
 The [turn driver](../lua/adapters/Watch/60_turn.lua) decides which screen can act next. Each adapter waits for the game to confirm its own operation.
 

@@ -2,11 +2,27 @@
 
 ## Visible player
 
-Both launchers use `-Fast` by default, targeting 100×. Use `-Normal` to show the cursor and keep the original game clock. Set `-Speed` to an integer from 1 to 1000. At 1, AutoBound leaves the update loop alone. At higher targets it calls the game's update function several times per draw and returns to the event loop after about 30 ms of work. The target applies to the total battle rate, including the selected in-game speed. Time spent rendering and waiting for new controls still counts toward real elapsed time.
+Both launchers default to **Fast**. Fast skips cursor delays and uses direct game actions where available. **Normal** shows the cursor. Both use the original `love.update`, including its time step, and leave combat at the selected 1×, 2× or 3×.
+
+The console divides the last sampled battle time by real time spent in battle. Preparation covers shopping, spins, selection and absorption between battles. Menu startup is separate.
+
+## Leaderboard results
+
+On Steam build 27477013, two runs reached W153 with quick controls and retired during combat. Both produced a local score of 15,300. The old Fast mode advanced the battle clock several times per frame and the result was **Not ranked**. With the original game clock, the board updated to W153 and still showed W153 after a restart.
+
+| Controls | Game clock | Retire during | Battle seconds | Real battle seconds | Ratio | Global board |
+|---|---|---:|---:|---:|---:|---|
+| Normal | Original | W152 | 2,341.0 | 843.6 | 2.78× | W152 |
+| Fast | 100× target | W153 | 2,634.5 | 80.9 | 32.56× | Stayed at W152 |
+| Fast | Original | W153 | 2,013.6 | 728.6 | 2.76× | W153 |
+
+All three runs started at W1 on the same profile with 3× selected and the opening Stone stand skipped. Slotbound handled reporting. The wave sequence, HP, input times and score were internally consistent in all three local reports. The Fast runs took about 3 and 83 minutes respectively, including preparation. Random draws differed and the results panel gave no reason code for **Not ranked**. These observations do not establish a server rule or guarantee that another run will rank.
+
+## Experimental acceleration
+
+An explicit `-Speed 2` through `-Speed 1000` runs multiple game updates between draws and returns to the event loop after about 30 ms of work. The target includes the selected in-game speed. Larger steps can change random draws and combat outcomes. F8 stops acceleration and F9 starts a new time budget without catching up. For compatibility, `-Speed 1` alone selects Normal. Use `-Fast` for quick inputs on the original clock.
 
 The [clock](../lua/adapters/Watch/80_clock.lua) samples Hammer and Nudge at 60 Hz in game time. It lets the active core card use elapsed game time for its reveal. The renderer still finishes each card and the selection still needs a receipt. Combat begins with small steps. Later steps depend on the shortest remaining Blind or stun on living enemies, with stricter checks for Gatekeepers. From W1001, during a non-Gatekeeper fight with multiple enemies, the clock uses 1/60 s inputs whenever any living enemy has less than one second of both Blind and stun remaining. The previous input was 3/60 s during those gaps after the opening. The clock checks again on the next update. A detached soul can take damage but cannot attack. It does not count toward the control check, living enemy count or remaining enemy HP in the stall warning. This leaves the speed target unchanged. The game decides every hit, death and outcome. See the [follower protection comparison](Equipment.md#protecting-followers).
-
-The console reports the last sampled combat time divided by real battle time. Preparation covers the interval from the preceding settlement to the next admission. It includes shopping, spins, selection and absorption. Menu startup is separate. F8 stops acceleration, and F9 starts a new time budget without catching up.
 
 ## Continuous run
 

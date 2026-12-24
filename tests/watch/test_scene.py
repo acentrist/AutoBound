@@ -28,7 +28,8 @@ class WatchBoundary(unittest.TestCase):
     def test_only_reviewed_game_calls(self):
         program, cfg, files = assemble.compose()
         self.assertEqual(cfg["waves"], 0)
-        self.assertEqual(cfg["speed"], 100)
+        self.assertEqual(cfg["speed"], 1)
+        self.assertTrue(cfg["fast"])
         self.assertEqual(cfg["absorption"], "individual")
         self.assertNotIn("bulk", cfg)
         for key in ("Controller.padHeld", "imprint_absorbAll", "bulk_intake", "_absorbHold", "Expedition.hold"):
@@ -62,7 +63,9 @@ class WatchBoundary(unittest.TestCase):
 
     def test_speed_setting(self):
         for value in (1, 20, 100, 200, 1000):
-            self.assertEqual(assemble.compose(speed=value)[1]["speed"], value)
+            options = assemble.compose(speed=value)[1]
+            self.assertEqual(options["speed"], value)
+            self.assertEqual(options["fast"], value != 1)
         for value in (-1, 0, False, True, 2.5, 1001, "50"):
             with self.assertRaisesRegex(ValueError, "speed"):
                 assemble.compose(speed=value)
