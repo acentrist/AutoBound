@@ -23,11 +23,31 @@ All runs started at W1 on the same profile with 3× selected and the opening Sto
 
 The wave sequence, HP, input order and score were internally consistent. After the uninterrupted W154 test, the personal best still read W153 on the results board and after restarting Slotbound. Draws varied and the results screen gave no reason code. The observations do not identify a leaderboard rule.
 
+### Results below the personal best
+
+Normal controls later recorded a public best of W969 while the local best remained W1540. Three subsequent runs used Fast controls on the same profile with 3× selected. Each won nine battles and retired during W10 for 1,000 points. The public best stayed at W969.
+
+| Update clock | Prep | Elapsed in battle | Battle clock | Total played | Result panel |
+|---|---:|---:|---:|---:|---|
+| Original | 167.3 s | 26.4 s | 68.9 s | 193.7 s | Existing rank |
+| 100× target | 4.9 s | 2.9 s | 68.6 s | 7.8 s | Not ranked |
+| 100× repeat | 5.3 s | 3.1 s | 69.1 s | 8.4 s | Not ranked |
+
+W10 reproduced the display difference. The existing rank alone cannot confirm acceptance of a lower score. The panel displays **Not ranked** for several states. On the repeat, the client changed from `sending` to `not_ranked` with no explanation.
+
 ### Which clock advances
 
 Slotbound keeps separate session, preparation and combat times. In isolated W1 tests, the player waited about two real seconds before battle without issuing any actions. The session timer advanced by 2.00 s with Normal controls, 2.01 s with Fast controls, 200.90 s with whole-game acceleration and 199.90 s with preparation-only acceleration. In each case the timer increment matched the sum of the time steps passed to the game's update function.
 
 The saved run report updated its elapsed time at settlement. For example, after the preparation-only W1 test it recorded 3.2 s of preparation and 2.9 s of combat, while the session timer showed 216.17 s. This difference can arise before the first battle. The short tests ended locally without submitting a result.
+
+On an idle W1 board, the player alternated between original updates, a 100× target and original updates. Over three intervals of about 1.5 real seconds each, the session timer advanced by 1.51 s, 150.00 s and 1.51 s. Starting with accelerated updates gave 150.80 s, 1.50 s and 150.00 s. In separate tests with the pause menu open before Retire, the combat clock stopped while elapsed battle time continued to accumulate.
+
+In an isolated 100× run through W20, the session timer reached 1,080.18 s and the report recorded 17.85 s of play. All 40 battle boundaries matched an independent elapsed clock. Subtracting timestamps rounded to tenths of a second reproduced every preparation and battle duration. This can produce a zero duration for a short interval. Both accelerated W10 reports above had positive durations for every battle.
+
+### Local report checks
+
+Across 18 completed reports, 3,493 wave entries and 115,344 input events passed checks for battle starts, event order, HP continuity, elapsed totals and score arithmetic. Re-encoding the saved reports with Slotbound's JSON encoder preserved all 181,100 scalar values and their types. These local checks did not observe the network requests or establish why a run received its rank status.
 
 ## Experimental acceleration
 
