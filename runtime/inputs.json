@@ -837,9 +837,14 @@
       "sha256": "1a06d94ca4d09a59e0d70031aea5918de4ee7d474c8bc1eb62f884523faa1550"
     },
     {
+      "name": "Watch/85_ranking.lua",
+      "path": "lua/adapters/Watch/85_ranking.lua",
+      "sha256": "9e55356f7990ac5a3038defda09ea18d9d3965d6712b9a395b91d9e1a8027e7a"
+    },
+    {
       "name": "Watch/90_loop.lua",
       "path": "lua/adapters/Watch/90_loop.lua",
-      "sha256": "f6ecf80a8c57e5a247d361f70937b94f7a6d1e7519f752da39e8b07525ba8037"
+      "sha256": "6b8901e2e94340a4eb65d432c118258f25c4fb00df2528094ff1396bdb1685e9"
     }
   ]
 }

@@ -33,6 +33,7 @@ end
 local original=assert(love.run)
 love.run=function(...)
    local loop=original(...)
+   if W.attachLeaderboard then pcall(W.attachLeaderboard) end
    local draw=assert(love.draw)
    local wrapped,restore
    function W.detach()

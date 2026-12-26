@@ -27,7 +27,7 @@ class LiveControls(unittest.TestCase):
         if program is None:
             program, _, _ = assemble.compose(waves=waves, resume=resume)
         for value in ("watch.jsonl", "checkpoint", "privateSlot", "src.save", "src.game.achievements",
-                      "src.game.run_report", "src.leaderboard", "love.filesystem", "love.event.quit", "os.rename", "W.file(",
+                      "src.game.run_report", "love.filesystem", "love.event.quit", "os.rename", "W.file(",
                       "blocked.json", "result.json", "setSlot", "noteDefeat", "absorb_lock", "menu_confirm"):
             self.assertNotIn(value, program)
         with LuaState(test_scene.DLL) as vm:

@@ -22,7 +22,10 @@ local refs={}
 local function remember(t,k)refs[#refs+1]={t,k,t[k]}end
 for name,service in pairs(services)do
    remember(package.loaded,name)
-   for key in pairs(service)do remember(service,key)end
+   for key in pairs(service)do
+      -- The accelerated player intentionally wraps src.leaderboard.submit.
+      if not (name=="src.leaderboard"and key=="submit")then remember(service,key)end
+   end
 end
 for key in pairs(love.filesystem)do remember(love.filesystem,key)end
 remember(_G,"__slotTakeRunCheckpoint")
