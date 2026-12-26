@@ -16,7 +16,7 @@ AutoBound plays one Stage 1 Endless run on Windows. Slotbound handles saves, ach
 
 Both launchers use the game clock. **Fast** (default) acts as soon as controls are ready and uses direct game actions where available. **Normal** shows the cursor moving between controls.
 
-For a leaderboard run, omit `-Speed` from the start. The old 100× setting is available with `-Speed 100` for experiments. Accelerating the game clock can affect combat and leave the result [Not ranked](Speed.md#leaderboard-results). The leaderboard tests all started at W1.
+For a leaderboard run, omit `-Speed` from the start. Both control modes have recorded a new public best on the original game clock. The experimental `-Speed 100` option accelerates the game clock. The [accelerated runs](Speed.md#leaderboard-results) ended **Not ranked**. Resuming at normal speed has not been shown to change that outcome.
 
 ### Record the last few waves
 

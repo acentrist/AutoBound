@@ -8,15 +8,26 @@ The console divides the last sampled battle time by real time spent in battle. P
 
 ## Leaderboard results
 
-On Steam build 27477013, two runs reached W153 with quick controls and retired during combat. Both produced a local score of 15,300. The old Fast mode advanced the battle clock several times per frame and the result was **Not ranked**. With the original game clock, the board updated to W153 and still showed W153 after a restart.
+On Steam build 27477013, two W153 runs with Fast controls each scored 15,300 locally. Only the run using the original game clock updated Open Forest Global. All accelerated runs in this comparison ended **Not ranked**.
 
-| Controls | Game clock | Retire during | Battle seconds | Real battle seconds | Ratio | Global board |
-|---|---|---:|---:|---:|---:|---|
-| Normal | Original | W152 | 2,341.0 | 843.6 | 2.78× | W152 |
-| Fast | 100× target | W153 | 2,634.5 | 80.9 | 32.56× | Stayed at W152 |
-| Fast | Original | W153 | 2,013.6 | 728.6 | 2.76× | W153 |
+| Controls | Clock | Retire at | Prep (real s) | Combat (real s) | Battle clock (s) | Combat rate | Personal best on Global |
+|---|---|---:|---:|---:|---:|---:|---|
+| Normal | Original | W152 | 5,651.7 | 843.6 | 2,341.0 | 2.78× | W150 → W152 |
+| Fast | 100× target | W153 | 103.7 | 80.9 | 2,634.5 | 32.56× | Stayed W152 |
+| Fast | Original | W153 | 4,224.2 | 728.6 | 2,013.6 | 2.76× | W152 → W153 |
+| Fast | Fixed steps, 100× target | W154 | 221.5 | 178.9 | 2,530.2 | 14.14× | Stayed W153 |
+| Fast | Prep only, resumed at W39 | W154 | 257.4 | 799.5 | 2,215.8 | 2.77× | Stayed W153 |
+| Fast | Prep only, uninterrupted | W154 | 306.5 | 933.2 | 2,598.3 | 2.78× | Stayed W153 |
 
-All three runs started at W1 on the same profile with 3× selected and the opening Stone stand skipped. Slotbound handled reporting. The wave sequence, HP, input times and score were internally consistent in all three local reports. The Fast runs took about 3 and 83 minutes respectively, including preparation. Random draws differed and the results panel gave no reason code for **Not ranked**. These observations do not establish a server rule or guarantee that another run will rank.
+All runs started at W1 on the same profile with 3× selected and the opening Stone stand skipped. Each used Retire during combat. Slotbound handled reporting. The last three rows used test builds with 1/60 s steps during acceleration. They left the battle speed getter and core card timestamps untouched. The final two accelerated preparation only, with the game's original frame time in battle. These variants are not launcher options.
+
+The wave sequence, HP, input order and score were internally consistent. After the uninterrupted W154 test, the personal best still read W153 on the results board and after restarting Slotbound. Draws varied and the results screen gave no reason code. The observations do not identify a leaderboard rule.
+
+### Which clock advances
+
+Slotbound keeps separate session, preparation and combat times. In isolated W1 tests, the player waited about two real seconds before battle without issuing any actions. The session timer advanced by 2.00 s with Normal controls, 2.01 s with Fast controls, 200.90 s with whole-game acceleration and 199.90 s with preparation-only acceleration. In each case the timer increment matched the sum of the time steps passed to the game's update function.
+
+The saved run report updated its elapsed time at settlement. For example, after the preparation-only W1 test it recorded 3.2 s of preparation and 2.9 s of combat, while the session timer showed 216.17 s. This difference can arise before the first battle. The short tests ended locally without submitting a result.
 
 ## Experimental acceleration
 

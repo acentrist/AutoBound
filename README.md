@@ -22,7 +22,7 @@ cd AutoBound
 
 - **Yes** replaces the save and starts W1. **No** keeps the save and returns control to you.
 - `-Fast` (default) uses quick inputs. `-Normal` shows the cursor. Both use the in-game 1×–3× battle speed.
-- For leaderboard runs, omit `-Speed`. The old `-Speed 100` setting can end in [Not ranked](docs/Speed.md#leaderboard-results).
+- For leaderboard runs, omit `-Speed`. Every [accelerated test](docs/Speed.md#leaderboard-results) ended **Not ranked**.
 - `-Resume` requires a compatible Stage 1 Endless save. [Record the last few waves](docs/Player.md#record-the-last-few-waves).
 
 ## Controls

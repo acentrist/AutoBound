@@ -72,6 +72,8 @@ See [the paired timing study](Absorption.md) for the measured cost of both appro
 
 ### Placement spacing
 
+After a drop, the fighter can settle back at its starting point. The player accepts that position once the fighter is released within 15 pixels of the target. The same fighter must still be present, the roster count must be unchanged, and both absorption mode and the imprint dialog must be closed.
+
 In the original simulation Seraph and a support archer can stand five virtual pixels apart. A follower can be ten pixels from Phantom. The input driver keeps the original assignments and [separates the targets](../lua/policy/Formation/10_spacing.lua) before a drag. Starting with the front line, it compares positions on a two-pixel grid within 15 pixels of the original target. It first seeks 18 pixels of clearance to previously assigned positions, then minimizes squared displacement plus squared shortfalls to the remaining targets. With no clear position it uses the largest available gap. Identical coordinates use role and roster ID to break ties.
 
 The offline check included W1–1000 from Hammer 947 and Endurance 6101, W1–151 from ten VanguardPivot starts and W1–151 from the callback practice journal. Of those 3,661 formations, 3,332 had a pair closer than 18 pixels, including 21 with identical positions. All 39,198 proposed positions stayed within 12.17 pixels of their references, each pair was at least 18 pixels apart and reversing the input kept the target for each ID. The [fixture](../tests/watch/test_spacing.py) includes an exact overlap and the full late formation. This spacing helps distinguish individual units. It cannot prove sprite visibility or predict victory.
