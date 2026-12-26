@@ -28,7 +28,8 @@ CONTROLS = (
     "Watch/10_title.lua", "Watch/20_field.lua", "Watch/30_menus.lua",
     "Watch/35_preparation.lua", "Watch/40_spins.lua", "Watch/42_nudge.lua",
     "Watch/45_protection.lua", "Watch/46_classes.lua", "Watch/47_drag.lua",
-    "Watch/48_separate.lua", "Watch/50_roster.lua", "Watch/60_turn.lua", "Watch/80_clock.lua", "Watch/90_loop.lua",
+    "Watch/48_separate.lua", "Watch/50_roster.lua", "Watch/60_turn.lua", "Watch/80_clock.lua",
+    "Watch/85_ranking.lua", "Watch/90_loop.lua",
 )
 DEFAULT_GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Slotbound")
 
