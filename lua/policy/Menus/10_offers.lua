@@ -80,8 +80,17 @@ function F.core(v)
    return a
 end
 
-local reward={core=1,gold=2,essence=3,fate=4}
-local supplied={gold=1,essence=2,core=3,fate=4}
+-- Intake, Omen and spin planning share the same recruitment requirements.
+F.recruitLevels={overlord=5,majesty=5,execute=5,relentless=5,transfer=4}
+-- Recognize the full set of protected marks, in any slot order.
+function F.quakeLead(u)
+   if not u or u.owner~="A09"or not u.imprints or P.count(u,"earthquake")==0 then return false end
+   for key,n in pairs(F.recruitLevels)do
+      if key~="relentless"and P.count(u,key)<n then return false end
+   end
+   return true
+end
+
 -- Several Seraphs can share the field. Count the recruiter once, and
 -- include every other trained archer when evaluating control coverage.
 function F.line(units)
@@ -109,6 +118,8 @@ local function late(wave,units)
    local r=F.line(units)
    return r.followers>=4 and r.dual>=4 and r.overlord>=3
 end
+local reward={core=1,gold=2,essence=3,fate=4}
+local supplied={gold=1,essence=2,core=3,fate=4}
 local function better(a,b,low,ready)
    if ready then
       local x,y=a.hp*(low+b.atk),b.hp*(low+a.atk)
@@ -140,7 +151,7 @@ end
 
 -- When more than one quest has completed, prioritize the grade needed now.
 -- Multiple summons and Omen alternatives count as opportunities, not guarantees.
-local need={eclipse="prism",frankenstein="advanced",demolitionist="rare",soul_split="legendary",
+local need={eclipse="prism",frankenstein="advanced",demolitionist="rare",soul_split="legendary",lead_quake="legendary",
             archers="advanced",blind="advanced",earthquake="legendary",aura="legendary",
             execute="rare",transfer="normal",relentless="normal",volley="normal",
             recruits="prism",first_recruit="prism",seraph="prism",foundation="prism",power="prism",support="prism"}

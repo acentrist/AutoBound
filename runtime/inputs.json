@@ -674,7 +674,7 @@
     {
       "name": "Menus/10_offers.lua",
       "path": "lua/policy/Menus/10_offers.lua",
-      "sha256": "7d05f09fffe8e82bab2bc77396b0a135c4d2616c836535ea9c728acd5b146beb"
+      "sha256": "e30122b9899401c24bfe9bf3fea48db2ed21cb585805f9460a62709ee3fed314"
     },
     {
       "name": "Menus/11_shop.lua",
@@ -684,7 +684,7 @@
     {
       "name": "Menus/12_omen.lua",
       "path": "lua/policy/Menus/12_omen.lua",
-      "sha256": "43bc2b6f10f62729eef9c80ae8a3cf9d1f08bded6eaed8bf76cd0fbef8f2cd88"
+      "sha256": "22fef2dba19bee079e8e8009f1e69418c7cee4b27fb8eecd2963f9aa3362f4ac"
     },
     {
       "name": "Menus/14_imprints.lua",
@@ -694,7 +694,7 @@
     {
       "name": "Menus/16_supply.lua",
       "path": "lua/policy/Menus/16_supply.lua",
-      "sha256": "fabc1642d2852c22c7ff26cce762f6fc44685177f7efcb22a201f3d36bd1868a"
+      "sha256": "3f0d097c39ba95feceacf35ac13ad4ff065493a87b01445914d7464628b22bf2"
     },
     {
       "name": "Menus/20_nudge.lua",
@@ -724,7 +724,7 @@
     {
       "name": "Intake/10_prism.lua",
       "path": "lua/policy/Intake/10_prism.lua",
-      "sha256": "992e4cc326746d0d4d0d249fa8ca01f49fef71f6483a62a40fb52767a19483d8"
+      "sha256": "999a7bb96184e8582f35ba6c3d600121f81230ff98b4e455ba13350a87592606"
     },
     {
       "name": "Intake/15_specialists.lua",

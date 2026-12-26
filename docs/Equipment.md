@@ -122,3 +122,28 @@ The [W1372 comparison](../output/stage1-27477013/expeditions/follower_protection
 * **Timing.** The same stressed formation kept all four followers with the fixed eight when the input step fell from 3/60 s to 1/60 s during gaps in crowd control. The player keeps five support archers. With Eclipse and Frankenstein, three paired comparisons of the two clocks each ended with four followers and 7 base HP. Mean time with a living enemy neither stunned nor blinded fell from 3.37 to 2.66 battle seconds. Mean wall time was 4.90 and 4.88 seconds respectively. Only two pairs needed the smaller step. These samples do not establish a win rate or a speed gain.
 
 The player retains the existing items. It uses the smaller step in [late crowds](Speed.md#visible-player). Losing all followers can still stall a run. The [console warning](Player.md#if-a-battle-stops-progressing) leaves the player in control of whether to retry.
+
+### Earthquake on the lead
+
+One run lost base HP on W1326, W1329 and W1337. Each settlement recorded 16 allied deaths. The record lacks individual death order, follower positions and imprint levels. It cannot identify which unit fell first.
+
+The [battle samples](../output/stage1-27477013/expeditions/lead_earthquake.csv) compare Relentless 5 with [Earthquake on the recruiting Seraph](Menus.md#earthquake-on-the-recruiting-seraph). Both use a supplied two-Engineer team, Phantom with Chain 5, one Soul Split 5 and four Orc Veterans. Exposure counts battle seconds with at least one living enemy free of Blind, stun and time stop. Detached souls are excluded. Active followers are sampled just before settlement or cutoff. The roster can still list recruits who fell in combat.
+
+| Test | Relentless 5 | Earthquake 5 |
+|---|---:|---:|
+| W1326–1337 consecutive wins at 7 HP | 12/12 | 12/12 |
+| Total battle seconds | 5,564.4 | 5,754.2 |
+| Total exposure in battle seconds | 82.1 | 40.4 |
+| Front line without Earthquake, four followers still active | 3/6 | 6/6 |
+| Front line without Earthquake, wins before cutoff | 4/6 | 6/6 |
+
+Each consecutive series starts with five Legendary W and two Normal D donors. The old policy converted all seven. The new policy used the five W donors to replace Relentless and upgrade Earthquake. Both carried the roster forward through the same doors with no further spins. W1330 alone accounts for most of the exposure difference. Individual fights can take longer.
+
+The six paired stress tests remove Earthquake from Phantom and Frankenstein while retaining both bodies and the Engineer bonus. Two W1337 controls reached the observation limit with no active followers. Their outcomes are unknown. Three additional tests with Earthquake 1 on the lead kept four followers. These detached tests measure a risk under reduced control. They cannot establish the cause of the recorded defeat or a win rate from W1.
+
+Two [training runs](../output/stage1-27477013/expeditions/lead_training.csv) included ordinary spins, Hammer, Nudge and individual absorption. Each started from a separate supplied formation with the other roles trained. The harness used fixed draw labels and restored starting positions before each battle. It omitted Stones and shopping and favored gold at doors.
+
+* W1251–1291 started with Relentless 5. Across 246 spins and 965 absorptions, the five Legendary W donors arrived on W1252, W1260, W1276, W1283 and W1291. The next objective returned to support.
+* W1326–1337 started with a single Legendary W supplied before combat. Another arrived on W1335 during 72 spins and 278 absorptions. The lead finished at Earthquake 2.
+
+Both runs kept 7 base HP and four active followers through every fight. Neither recorded an allied death.

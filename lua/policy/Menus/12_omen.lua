@@ -2,6 +2,7 @@
 -- assume that a card will roll a particular trait or be a successful donor.
 do
 local F,C,P=Expedition.pilot,Expedition.choices,Expedition.policy
+local primary=F.recruitLevels
 -- Both traits are spawn-only. A candidate never justifies waiting for a
 -- second draw, or replacing a Seraph after training has begun.
 local growth={["23"]=2,["24"]=1} -- Calculated Luck, Combat Experience
@@ -41,12 +42,13 @@ local function need(s,x,task)
    -- The final lineup has no open seat for another Prism. Prefer the
    -- missing signature only when the roster planner requested it.
    if task=="soul_split"and sym=="S"and grade=="legendary"then return 97,"soul_split"end
+   if task=="lead_quake"and sym=="W"and grade=="legendary"then return 97,"lead_quake"end
    if grade=="prism"then
       if sym=="W"and not s.w then return 96,"first W"end
       if sym=="A"and not s.a then return 95,"first A"end
       if sym=="D"and s.capacity<3 then return 94,"follower capacity"end
-      if sym=="W"and s.a and P.count(s.a,"majesty")<5 then return 93,"majesty"end
-      if sym=="D"and s.capacity<5 then return 92,"overlord"end
+      if sym=="W"and s.a and P.count(s.a,"majesty")<primary.majesty then return 93,"majesty"end
+      if sym=="D"and s.capacity<primary.overlord then return 92,"overlord"end
       if s.ready and sym=="A"and s.prisms<7 then return 91,"support"end
       return 90,"prism"
    end
@@ -59,9 +61,10 @@ local function need(s,x,task)
       if s.prisms<2 and (grade=="advanced"or grade=="rare")and s.archers<5 then return 69,"archer"end
    end
    if s.ready and s.a then
-      if sym=="D"and grade=="rare"and P.count(s.a,"execute")<5 then return 65,"execute"end
-      if sym=="M"and grade=="normal"and P.count(s.a,"transfer")<4 then return 64,"transfer"end
-      if sym=="D"and grade=="normal"and P.count(s.a,"relentless")<5 then return 63,"relentless"end
+      if sym=="D"and grade=="rare"and P.count(s.a,"execute")<primary.execute then return 65,"execute"end
+      if sym=="M"and grade=="normal"and P.count(s.a,"transfer")<primary.transfer then return 64,"transfer"end
+      if sym=="D"and grade=="normal"and P.count(s.a,"relentless")<primary.relentless
+         and (task=="relentless"or not F.quakeLead(s.a))then return 63,"relentless"end
    end
    return 0,"grade"
 end

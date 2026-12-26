@@ -543,6 +543,122 @@ class Prism(unittest.TestCase):
         assert(not F.roster(v).complete and intake(crown).receiver==lead.id)
         """)
 
+    def test_early_earthquake_does_not_skip_recruiter_training(self):
+        self.vm.execute("""
+        settled()
+        lead.imprints[5]=mark("earthquake",1)
+        -- All four core marks can be present on an earlier team. An
+        -- incidental fifth mark must not start the late transition.
+        local early=F.roster(v)
+        assert(not early.leadQuake and early.task=="relentless")
+        local donor=add("D","normal")
+        local a=V.absorb(v,F.roster(v),donor.id,false)
+        local op,slot=F.imprint(lead,donor,a.imprints,v.context)
+        assert(a.receiver==lead.id and op=="replace"and slot==5)
+        assert(table.remove(v.units)==donor)
+        v.used=v.used-T.cost(donor)
+        phantom.imprints={mark("chain"),mark("earthquake"),mark("lifesteal"),mark("volley"),mark("transfer")}
+        for i=1,4 do
+           local x=lead.imprints[i]
+           local target=x.level
+           x.level=target-1
+           assert(not F.quakeLead(lead))
+           assert(not F.roster(v).leadQuake)
+           x.level=target
+        end
+        assert(F.quakeLead(lead))
+        -- A resumed hand may already have Transfer 5 or different slot order.
+        lead.imprints[4].level=5
+        lead.imprints[2],lead.imprints[5]=lead.imprints[5],lead.imprints[2]
+        assert(F.quakeLead(lead)and not F.trained(lead,true))
+        assert(F.roster(v).task=="lead_quake")
+        """)
+
+    def test_recruiter_adds_earthquake_after_chain_and_keeps_it_on_resume(self):
+        self.vm.execute("""
+        for _,heavy in ipairs({false,true})do
+           settled(heavy)
+           local last=heavy and 7 or 8
+           local soul,eclipse,partner=v.units[3],v.units[last-1],v.units[last]
+           eclipse.owner="A10"
+           partner.owner,partner.grade=heavy and "A06"or "D04",heavy and "rare"or "advanced"
+           partner.symbol=heavy and "A"or "D"
+           partner.signature=nil
+           partner.signature=T.signature(partner)
+           partner.imprints={mark("earthquake"),mark("blind")}
+           if heavy then partner.imprints[3]=mark("relentless")end
+           soul.imprints[4]=mark("soul_split")
+           phantom.imprints={mark("chain",4),mark("earthquake"),mark("lifesteal"),mark("volley"),mark("transfer")}
+           local function intake(d)
+              local t=F.roster(v)
+              assert(t.seraph==lead and t.keep[lead.id]=="seraph")
+              local a=V.absorb(v,t,d.id,false)
+              assert(a.receiver==lead.id and a.victim==d.id)
+              local action,slot=F.imprint(lead,d,a.imprints,v.context)
+              local out,effect=T.apply(lead,d,action,slot)
+              lead.level,lead.imprints=out.level,out.imprints
+              assert(T.mark(lead,"overlord")==5 and T.mark(lead,"execute")==5)
+              assert(T.mark(lead,"majesty")==5 and T.mark(lead,"transfer")==4)
+              assert(table.remove(v.units)==d)
+              v.used=v.used-T.cost(d)
+              return effect.kind,slot
+           end
+           -- The final Phantom upgrade must still have priority.
+           assert(intake(add("W","legendary"))=="convert")
+           assert(T.mark(lead,"relentless")==5 and F.trained(lead,true))
+           phantom.imprints[1].level=5
+           soul.imprints[4].level=4
+           assert(F.roster(v).task=="soul_split")
+           assert(intake(add("W","legendary"))=="convert")
+           soul.imprints[4].level=5
+           for n=1,5 do
+              local t=F.roster(v)
+              assert(t.complete and t.task=="lead_quake"and t.target=="W")
+              assert(F.supply(v,t).task=="lead_quake")
+              local cards={{sym="A",grade="prism"},{sym="W",grade="legendary"}}
+              assert(F.omen(cards,v.units,t.task)==2)
+              cards[2].locked=true
+              assert(F.omen(cards,v.units,t.task)==1)
+              local _,oldSlot=T.mark(lead,"relentless")
+              local effect,slot=intake(add("W","legendary"))
+              if n==1 then assert(effect=="replace"and slot==oldSlot)else assert(effect=="upgrade")end
+              assert(T.mark(lead,"earthquake")==n and T.mark(lead,"relentless")==0)
+              assert(F.trained(lead,true)==(n==5))
+              -- A partially restored roster can take an earlier goal branch.
+              -- It must not put Relentless back on the recruiter.
+              if n==1 then
+                 local saved=eclipse.imprints[1]
+                 eclipse.imprints[1]=mark("poison")
+                 assert(not F.roster(v).complete)
+                 assert(intake(add("D","normal"))=="convert")
+                 eclipse.imprints[1]=saved
+              end
+              assert(intake(add("D","normal"))=="convert")
+              assert(T.mark(lead,"earthquake")==n and T.mark(lead,"relentless")==0)
+           end
+           local plan=F.supply(v,F.roster(v))
+           assert(plan.task=="support"and plan.target=="A")
+           assert(intake(add("W","legendary"))=="convert")
+           -- Every surplus signature must preserve both final hands, even
+           -- when another Normal M would force Transfer on the lead to 5.
+           for key,root in pairs(E.book.families)do
+              local form=E.book.forms[root]
+              local d=add(form.symbol,form.grade)
+              local t=F.roster(v)
+              local a=V.absorb(v,t,nil,true)
+              assert(a.victim==d.id and t.keep[lead.id]and t.keep[phantom.id],key)
+              local host=d.signature=="transfer"and phantom or lead
+              assert(a.receiver==host.id,key)
+              local op,slot=F.imprint(host,d,a.imprints,v.context)
+              local out,effect=T.apply(host,d,op,slot)
+              assert(effect.kind=="convert"and out.level>host.level,key)
+              assert(table.remove(v.units)==d)
+              v.used=v.used-T.cost(d)
+           end
+           assert(T.mark(soul,"soul_split")==5 and T.mark(phantom,"chain")==5)
+        end
+        """)
+
     def test_wait_for_real_slot_budget_gear_and_an_unlocked_branch(self):
         self.vm.execute("""
         settled()

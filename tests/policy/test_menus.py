@@ -701,7 +701,7 @@ class Decisions(unittest.TestCase):
            for y in pairs(M.stones)do
               if x~=y then
                  local a,b={id=x,ready=true},{id=y,ready=true}
-                 for _,task in ipairs({"foundation","archers","earthquake","seraph","recruits","first_recruit",
+                 for _,task in ipairs({"foundation","archers","earthquake","lead_quake","seraph","recruits","first_recruit",
                                        "aura","blind","power","support","execute","transfer","relentless"})do
                     assert(F.stone({a,b},task)~=F.stone({b,a},task))
                     assert(F.stone({a,{id=y,ready=false}},task)==1)

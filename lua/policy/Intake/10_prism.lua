@@ -37,6 +37,7 @@ end
 -- field. Keep four trained controllers during the transition from older saves.
 local maxSupport,minimumControl=6,4
 local recruit={"overlord","majesty","execute","relentless","transfer"}
+local quakeHand={"overlord","majesty","execute","earthquake","transfer"}
 local support={"blind","earthquake","relentless","volley","transfer"}
 local splitOrder={"blind","earthquake","relentless","transfer","soul_split"}
 local phantom={"majesty","earthquake","lifesteal","relentless","transfer","volley"}
@@ -53,7 +54,7 @@ local wanted={blind=5,earthquake=5,relentless=5,volley=5,transfer=4}
 -- Count that Seraph as a veteran through all four subsequent upgrades.
 local splitMinimum={blind=5,earthquake=5,relentless=5,soul_split=1,transfer=4}
 local splitMax=5
-local primary={overlord=5,majesty=5,execute=5,relentless=5,transfer=4}
+local primary=F.recruitLevels
 local function crowdReady(hero)
    return level(hero,"earthquake")==wanted.earthquake and level(hero,"transfer")>=4
       and level(hero,"volley")>0 and level(hero,"lifesteal")>0
@@ -84,6 +85,7 @@ local function needs(u,key)
 end
 function F.trained(u,leader)
    if u.rank~=3 then return false end
+   if leader and F.quakeLead(u)then return level(u,"earthquake")==wanted.earthquake end
    for key,n in pairs(leader and primary or targets(u))do
       if level(u,key)<n then return false end
    end
@@ -113,6 +115,10 @@ end
 local function goal(t)
    local line=t.controllers or t.archers
    local leader=t.seraph
+   -- Early transfers can fill an open slot with Earthquake. A completed
+   -- Chain distinguishes the late hand from that incidental mark.
+   local chained=level(t.hero,"chain")==5
+   t.leadQuake=chained and F.quakeLead(leader)
    local capacity=level(leader,"overlord")
    if capacity<3 then return "D",capacity==0 and "first_recruit"or "recruits"end
    if level(leader,"majesty")<primary.majesty then return "W","aura"end
@@ -123,7 +129,7 @@ local function goal(t)
    if capacity<primary.overlord then return "D","power"end
    if level(leader,"execute")<primary.execute then return "D","execute"end
    if level(leader,"transfer")<primary.transfer then return "M","transfer"end
-   if level(leader,"relentless")<primary.relentless then return "D","relentless"end
+   if not t.leadQuake and level(leader,"relentless")<primary.relentless then return "D","relentless"end
    for _,u in ipairs(line)do
       if needs(u,"blind")then return "A","blind"end
       if needs(u,"relentless")then return "D","relentless"end
@@ -141,6 +147,10 @@ local function goal(t)
    if t.search then return t.search.symbol,t.search.task end
    t.split,t.complete=splitReceiver(t)
    if t.split then return "S","soul_split"end
+   -- Keep the original recruitment and Phantom transitions. Only then
+   -- add an independent ranged stun in case both melee sources fall.
+   if t.complete and chained and crowdReady(t.hero)then t.leadQuake=true end
+   if t.leadQuake and level(leader,"earthquake")<wanted.earthquake then return "W","lead_quake"end
    return "A","support"
 end
 
@@ -234,7 +244,10 @@ end
 local function choose(t,tag)
    local line=t.controllers or t.archers
    local leader=t.seraph
-   if primary[tag]and level(leader,tag)<primary[tag]then return leader,recruit end
+   local hand=t.leadQuake and quakeHand or recruit
+   if primary[tag]and level(leader,tag)<primary[tag]and not (tag=="relentless"and t.leadQuake)then
+      return leader,hand
+   end
    if tag=="soul_split"and t.split then return t.split,splitOrder end
    if wanted[tag]then
       local best
@@ -253,11 +266,11 @@ local function choose(t,tag)
    -- Reconstruct the choice from the actual hand after a resume. Surplus
    -- Prism W donors must not alternate the fifth slot back to Majesty.
    local trainedChain=chain>0 and crowdReady(t.hero)
-   if tag=="majesty"and trainedChain then return leader,recruit end
+   if tag=="majesty"and trainedChain then return leader,hand end
    if tag=="majesty"and level(t.hero,tag)==0 or tag=="earthquake"and level(t.hero,tag)<wanted.earthquake then
       return t.hero,phantom
    end
-   if leader.level<95 or tag=="overlord"or tag=="timeless"or tag=="chain"then return leader,recruit end
+   if leader.level<95 or tag=="overlord"or tag=="timeless"or tag=="chain"then return leader,hand end
    for _,u in ipairs(line)do
       if u.grade=="prism"and u.rank<3 then return u,support end
    end
@@ -266,7 +279,7 @@ local function choose(t,tag)
          return t.hero,trainedChain and crowdHand or reserveHand
       end
    elseif tag=="transfer"or tag=="lifesteal"then return t.hero,phantom end
-   return leader,recruit
+   return leader,hand
 end
 
 function V.absorb(v,t,donor,deploy)

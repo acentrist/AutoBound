@@ -46,7 +46,9 @@ On this build, the 64 ordered host pairs give 29 distinct HP and attack pairs. T
 
 [Omen](../lua/policy/Menus/12_omen.lua) offers three possible bodies and grants one. Keep Prism and Legendary ahead of the lower grades. Among Prisms, prefer a missing W, a missing A, D for capacity through Overlord 3, W for Majesty, D for Overlord 5 and A to complete the Seraph line. Count stored Prism D when assessing the shortage. A Legendary W supplies Earthquake.
 
-From Phantom LV95, count the Advanced and Rare archers until the second Prism A arrives. Then look for Blind 5 and Earthquake 5 on the Prism supports. Identify the recruiting Seraph by Overlord level before checking body level. For that unit, check Execute 5, Transfer 4 and Relentless 5 in order. The next choice uses the ordinary grade and symbol order. For identical families prefer Concentration, Lunchbox, extra Essence or Gold, an ordinary trait and finally Heavyweight. The picker records the physical card, checks its lock and confirms a revealed trait on the granted body.
+From Phantom LV95, count the Advanced and Rare archers until the second Prism A arrives. Then look for Blind 5 and Earthquake 5 on the Prism supports. Identify the recruiting Seraph by Overlord level before checking body level. Train Execute 5, Transfer 4 and Relentless 5 in order. Two late objectives take priority over a surplus Prism. Choose Legendary S for [Soul Split](#one-soul-split-after-both-engineers) or Legendary W for [the lead's Earthquake](#earthquake-on-the-recruiting-seraph) while that objective is active.
+
+For identical families prefer Concentration, Lunchbox, extra Essence or Gold, an ordinary trait and finally Heavyweight. The picker records the physical card, checks its lock and confirms a revealed trait on the granted body.
 
 On 54 earlier expedition hands, using the opening roster with the same three revealed families changed nine choices from the Endurance grade and symbol order. One changed to Advanced A, six to Normal M and two to Normal D. These comparisons reuse historical hands, including related starts. They measure a changed decision, not its impact on later offers or survival. The tests permute all 4,495 distinct three-family subsets in four different lineups and compare all 32 × 32 trait pairs on a single family.
 
@@ -114,7 +116,7 @@ All imprints below target level 5 unless marked **4**. For each awakening, take 
 | Member | Count | Final imprints | Awakening priority |
 |---|---:|---|---|
 | Phantom | 1 | Earthquake, Lifesteal, Transfer, Volley, Chain | Crowd Guard → Front Guard → Gathered Afterimages → Twin Flash |
-| Lead Seraph | 1 | Overlord, Majesty, Execute, Relentless, Transfer **4** | Long Reach → Range Pressure → Focus Fire → Hymn of the Living → Return Ward |
+| Lead Seraph | 1 | Overlord, Majesty, Execute, Earthquake, Transfer **4** | Long Reach → Range Pressure → Focus Fire → Hymn of the Living → Return Ward |
 | Control Seraph | 3 or 2 | Blind, Earthquake, Relentless, Volley, Transfer **4** | Long Reach → Range Pressure → Return Ward → Hymn of the Living → Focus Fire |
 | Soul Split Seraph | 1 | Blind, Earthquake, Relentless, Soul Split, Transfer **4** | Same as control Seraph |
 | Eclipse | 1 | Blind, Earthquake, Relentless, Volley, Transfer **4** | Long Reach → Range Pressure → Focus Fire |
@@ -148,6 +150,12 @@ The [moving-boss study](Scaling.md#moving-targets-and-fresh-followers) compares 
 Keep the second Majesty through training. Once both Engineers and Soul Split 5 are ready, the lead has Majesty 5 and Phantom has Earthquake 5, Transfer 4 or higher, Lifesteal and Volley, use a spare Rare A to replace Phantom’s Majesty with Chain. Upgrade Chain to 5 with later copies. Check the actual marks on resume and keep Chain when another Prism W arrives.
 
 Only the [strongest Majesty applies](Mechanics.md#paired-imprints-and-revival-timing). The trade gives Phantom extra hits when enemies cluster, at the cost of the backup aura if the recruiting Seraph falls. Chain needs a second target. See the [W1540 comparisons](Scaling.md#phantom-against-grimwolf-orc-at-w1540) for the effect on boss HP and summons.
+
+### Earthquake on the recruiting Seraph
+
+Keep Relentless through recruitment and training. Once the full line has both trained Engineers, Soul Split 5 and Phantom’s Chain 5, target W on spins. Prefer Legendary W in Omen and favor Stones with more Legendary draws. The first match replaces Relentless on the lead. Keep Overlord, Majesty, Execute and Transfer intact. Resume from the observed marks and return to A after Earthquake 5.
+
+The lead trades its stacking attack speed bonus for another chance to stun every enemy from range. This helps protect the followers when the front line loses control. Some fights take longer. See the [late battle comparison](Equipment.md#earthquake-on-the-lead).
 
 ### Earlier lineups
 

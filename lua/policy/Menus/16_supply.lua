@@ -3,6 +3,7 @@
 -- to manufacture a Bloodline donor. Earlier policies remain replayable.
 do
 local F,P,V=Expedition.pilot,Expedition.policy,Expedition.vanguard
+local primary=F.recruitLevels
 local function remaining(t)
    for _,u in ipairs(t.archers)do
       if P.count(u,"earthquake")==0 then return "W","earthquake"end
@@ -10,9 +11,9 @@ local function remaining(t)
    for _,u in ipairs(t.archers)do
       if P.count(u,"blind")<5 then return "A","blind"end
    end
-   if P.count(t.seraph,"execute")<5 then return "D","execute"end
-   if P.count(t.seraph,"transfer")<4 then return "M","transfer"end
-   if P.count(t.seraph,"relentless")<5 then return "D","relentless"end
+   if P.count(t.seraph,"execute")<primary.execute then return "D","execute"end
+   if P.count(t.seraph,"transfer")<primary.transfer then return "M","transfer"end
+   if not t.leadQuake and P.count(t.seraph,"relentless")<primary.relentless then return "D","relentless"end
 end
 
 function F.supply(view,team)
