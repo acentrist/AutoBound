@@ -152,7 +152,7 @@ end
 -- When more than one quest has completed, prioritize the grade needed now.
 -- Multiple summons and Omen alternatives count as opportunities, not guarantees.
 local need={eclipse="prism",frankenstein="advanced",demolitionist="rare",soul_split="legendary",lead_quake="legendary",
-            archers="advanced",blind="advanced",earthquake="legendary",aura="legendary",
+            archers="advanced",blind="advanced",bash="advanced",earthquake="legendary",aura="legendary",
             execute="rare",transfer="normal",relentless="normal",volley="normal",
             recruits="prism",first_recruit="prism",seraph="prism",foundation="prism",power="prism",support="prism"}
 function F.stone(cards,task)

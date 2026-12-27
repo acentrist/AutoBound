@@ -1,6 +1,6 @@
 # Stage 1 Endless · How to turn enemy growth into damage
 
-The [current formation](Menus.md#after-recruitment) keeps Phantom, concentrates levels on a recruiting Seraph and protects four shared followers. After W1000, train [two Engineers](Menus.md#two-engineers-after-w1000) for the equipment bonus. Then replace Volley with Soul Split on one rear Seraph to create a second target for Transfer. See the [W1620–1622 combat test](Scaling.md#beyond-w1600) and the [earlier continuous run](Speed.md#continuous-run).
+The [current formation](Menus.md#after-recruitment) keeps Phantom, concentrates levels on a recruiting Seraph and protects four shared followers. After W1000, train [two Engineers](Menus.md#two-engineers-after-w1000) for the equipment bonus. One rear Seraph uses Soul Split to create a second target for Transfer. After Phantom learns Chain 5, train the lead in Earthquake and the other control Seraphs in [Bash to suppress summons](Scaling.md#stopping-grimwolf-summons). See the [W1620–1622 combat test](Scaling.md#beyond-w1600) and the [earlier continuous run](Speed.md#continuous-run).
 
 **Slotbound 1.0.5 · Steam build 27477013 · LÖVE 11.5**
 

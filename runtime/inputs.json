@@ -674,7 +674,7 @@
     {
       "name": "Menus/10_offers.lua",
       "path": "lua/policy/Menus/10_offers.lua",
-      "sha256": "e30122b9899401c24bfe9bf3fea48db2ed21cb585805f9460a62709ee3fed314"
+      "sha256": "2d32ea4bb41d9ccaa52f8fc5b40d3735f4a6a192d8106aa50740fbea1b5405e3"
     },
     {
       "name": "Menus/11_shop.lua",
@@ -684,7 +684,7 @@
     {
       "name": "Menus/12_omen.lua",
       "path": "lua/policy/Menus/12_omen.lua",
-      "sha256": "22fef2dba19bee079e8e8009f1e69418c7cee4b27fb8eecd2963f9aa3362f4ac"
+      "sha256": "008aaaaa4bb7e015e1608a7b81dcdadaa2c335402302c4a733cdba06be96cc7f"
     },
     {
       "name": "Menus/14_imprints.lua",
@@ -724,7 +724,7 @@
     {
       "name": "Intake/10_prism.lua",
       "path": "lua/policy/Intake/10_prism.lua",
-      "sha256": "999a7bb96184e8582f35ba6c3d600121f81230ff98b4e455ba13350a87592606"
+      "sha256": "fb899c11a1ab2c958e2acfd0e78df9802066b73212b6ca6b10516c2c4eef20a5"
     },
     {
       "name": "Intake/15_specialists.lua",
@@ -739,7 +739,7 @@
     {
       "name": "Watch/00_context.lua",
       "path": "lua/adapters/Watch/00_context.lua",
-      "sha256": "50c3f2f7c219b68718fd27fde020defab41668a453ae9c72750fe24b0cdd216f"
+      "sha256": "2be84beba403c8cfc2399097a16c7924a35f05e1071d3ff60add17eb80fc97ac"
     },
     {
       "name": "Watch/01_session.lua",

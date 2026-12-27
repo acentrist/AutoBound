@@ -75,10 +75,12 @@ local function battleProgress()
       if u.isShadowMinion and u.alive and (u.hp or 0)>0 then followers=followers+1 end
    end
    local fractions,known={},true
+   local bosses,boss=0,nil
    for _,e in ipairs(b.enemies or {})do
       -- A temporary soul shares the body's damage. Count the body once.
       if not e.isSoulSplit and (e.hp or 0)>0 then
          count=count+1
+         if e.isBoss then bosses,boss=bosses+1,e end
          if (e.maxhp or 0)>0 and e.maxhp<math.huge and e.hp<math.huge then
             hp,capacity=hp+e.hp,capacity+e.maxhp
             fractions[e]=e.hp/e.maxhp
@@ -91,8 +93,15 @@ local function battleProgress()
       return line
    end
    line=line..(" | enemy HP %.3f%%"):format(hp/capacity*100)
+   if bosses==1 then
+      line=line..(" | boss HP %.3f%%"):format(fractions[boss]*100)
+      if boss.kind then line=line.." ("..tostring(boss.kind)..")"end
+      -- Grimwolf's summons change the combined percentage even when
+      -- the boss has stopped taking damage. Track that actor separately.
+      count,fractions=1,{[boss]=fractions[boss]}
+   end
    -- Damage ramps up for the first ~416 battle seconds. Compare each
-   -- survivor with the same actor so a spawn or a kill resets the window.
+   -- tracked actor with its own fraction at the start of the window.
    local seconds=b._waveTimeAcc or 0
    if followers>0 or seconds<overtime then
       baseline=nil

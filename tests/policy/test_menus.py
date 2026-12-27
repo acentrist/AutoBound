@@ -701,7 +701,7 @@ class Decisions(unittest.TestCase):
            for y in pairs(M.stones)do
               if x~=y then
                  local a,b={id=x,ready=true},{id=y,ready=true}
-                 for _,task in ipairs({"foundation","archers","earthquake","lead_quake","seraph","recruits","first_recruit",
+                 for _,task in ipairs({"foundation","archers","earthquake","lead_quake","bash","seraph","recruits","first_recruit",
                                        "aura","blind","power","support","execute","transfer","relentless"})do
                     assert(F.stone({a,b},task)~=F.stone({b,a},task))
                     assert(F.stone({a,{id=y,ready=false}},task)==1)
@@ -711,6 +711,7 @@ class Decisions(unittest.TestCase):
         end
         local x,y={id="15",ready=true},{id="21",ready=true}
         assert(F.stone({x,y},"archers")==1 and F.stone({x,y},"seraph")==2)
+        assert(F.stone({x,y},"bash")==1)
         local units={{owner="A09",imprints={{id="overlord",level=3}}}}
         for i=1,4 do
            units[#units+1]={follower=true}

@@ -39,9 +39,9 @@ Slotbound decides when to save. F8 does not force a save. **Resume.cmd** is shor
 
 ### If a battle stops progressing
 
-The terminal shows living followers, living enemies and the combined HP of those enemies as a percentage of their combined maximum. A kill or a new spawn can change the percentage.
+The terminal shows living followers, living enemies and their combined `enemy HP`. A kill or a new spawn can change that percentage. When one boss is alive, `boss HP` shows its own remaining health and the boss name. Both readings exclude detached souls.
 
-**Possible stall** means no followers were seen and each remaining enemy's HP changed by less than 0.01 percentage points across samples for at least 300 battle seconds after the first 420. AutoBound keeps playing. To retry, press **F8**, return to the main menu without retiring, close Slotbound and run `.\Resume.cmd`. The latest game save determines where you resume. Enemy groups can change on reload.
+**Possible stall** appears after at least 300 battle seconds with no followers and less than 0.01 percentage points of HP change across samples. Monitoring starts at 420 battle seconds. With one boss, the warning tracks that boss even as summons arrive or die. Otherwise it tracks each living enemy. AutoBound keeps playing. To retry, press **F8**, return to the main menu without retiring, close Slotbound and run `.\Resume.cmd`. The latest game save determines where you resume. Enemy groups can change on reload.
 
 ## Absorption and shopping
 

@@ -53,6 +53,21 @@ class Prism(unittest.TestCase):
            v.context=V.context(v.wave,{},false,{})
            for _,id in ipairs(E.menus.offers.items)do v.context.gear[id]=E.menus.items[id].max end
         end
+        function specialists(heavy)
+           settled(heavy)
+           local last=heavy and 7 or 8
+           local soul,eclipse,partner=v.units[3],v.units[last-1],v.units[last]
+           eclipse.owner="A10"
+           partner.owner,partner.grade=heavy and "A06"or "D04",heavy and "rare"or "advanced"
+           partner.symbol=heavy and "A"or "D"
+           partner.signature=nil
+           partner.signature=T.signature(partner)
+           partner.imprints={mark("earthquake"),mark("blind")}
+           if heavy then partner.imprints[3]=mark("relentless")end
+           soul.imprints[4]=mark("soul_split")
+           phantom.imprints={mark("chain"),mark("earthquake"),mark("lifesteal"),mark("volley"),mark("transfer")}
+           return soul,eclipse,partner
+        end
         function cardsFor(u)
            local cards={}
            for id,code in pairs(E.book.classes)do
@@ -577,18 +592,8 @@ class Prism(unittest.TestCase):
     def test_recruiter_adds_earthquake_after_chain_and_keeps_it_on_resume(self):
         self.vm.execute("""
         for _,heavy in ipairs({false,true})do
-           settled(heavy)
-           local last=heavy and 7 or 8
-           local soul,eclipse,partner=v.units[3],v.units[last-1],v.units[last]
-           eclipse.owner="A10"
-           partner.owner,partner.grade=heavy and "A06"or "D04",heavy and "rare"or "advanced"
-           partner.symbol=heavy and "A"or "D"
-           partner.signature=nil
-           partner.signature=T.signature(partner)
-           partner.imprints={mark("earthquake"),mark("blind")}
-           if heavy then partner.imprints[3]=mark("relentless")end
-           soul.imprints[4]=mark("soul_split")
-           phantom.imprints={mark("chain",4),mark("earthquake"),mark("lifesteal"),mark("volley"),mark("transfer")}
+           local soul,eclipse=specialists(heavy)
+           phantom.imprints[1].level=4
            local function intake(d)
               local t=F.roster(v)
               assert(t.seraph==lead and t.keep[lead.id]=="seraph")
@@ -604,11 +609,12 @@ class Prism(unittest.TestCase):
               return effect.kind,slot
            end
            -- The final Phantom upgrade must still have priority.
+           assert(not F.roster(v).bash and intake(add("W","advanced"))=="convert")
            assert(intake(add("W","legendary"))=="convert")
            assert(T.mark(lead,"relentless")==5 and F.trained(lead,true))
            phantom.imprints[1].level=5
            soul.imprints[4].level=4
-           assert(F.roster(v).task=="soul_split")
+           assert(F.roster(v).task=="soul_split"and not F.roster(v).bash)
            assert(intake(add("W","legendary"))=="convert")
            soul.imprints[4].level=5
            for n=1,5 do
@@ -636,10 +642,42 @@ class Prism(unittest.TestCase):
               assert(intake(add("D","normal"))=="convert")
               assert(T.mark(lead,"earthquake")==n and T.mark(lead,"relentless")==0)
            end
-           local plan=F.supply(v,F.roster(v))
-           assert(plan.task=="support"and plan.target=="A")
            assert(intake(add("W","legendary"))=="convert")
-           -- Every surplus signature must preserve both final hands, even
+           assert(F.supply(v,F.roster(v)).task=="bash")
+        end
+        """)
+
+    def test_bash_replaces_only_volley_and_finishes_both_slot_budgets(self):
+        self.vm.execute("""
+        for _,heavy in ipairs({false,true})do
+           local soul,eclipse,partner=specialists(heavy)
+           lead.imprints[5]=mark("earthquake")
+           for i=4,heavy and 5 or 6 do
+              local host=v.units[i]
+              for n=1,5 do
+                 local d=add("W","advanced")
+                 local t=F.roster(v)
+                 local plan=F.supply(v,t)
+                 assert(plan.task=="bash"and plan.target=="W"and plan.donor==d.id)
+                 assert(t.bash==host and t.keep[host.id]=="support"and t.complete)
+                 local a=V.absorb(v,t,d.id,false)
+                 assert(a.receiver==host.id and a.victim==d.id and d.signature=="bash")
+                 local op,slot=F.imprint(host,d,a.imprints,v.context)
+                 if n==1 then assert(op=="replace"and host.imprints[slot].id=="volley")
+                 else assert(not op and not slot)end
+                 local after=T.apply(host,d,op,slot)
+                 host.level,host.imprints=after.level,after.imprints
+                 assert(F.trained(host)and T.mark(host,"bash")==n and T.mark(host,"volley")==0)
+                 assert(T.mark(host,"transfer")==4 and T.mark(host,"blind")==5)
+                 assert(T.mark(host,"earthquake")==5 and T.mark(host,"relentless")==5)
+                 assert(table.remove(v.units)==d)
+                 v.used=v.used-T.cost(d)
+              end
+           end
+           local plan=F.supply(v,F.roster(v))
+           assert(plan.task=="support"and plan.target=="A"and not F.roster(v).bash)
+           assert(T.mark(eclipse,"volley")==5 and F.trained(partner))
+           -- Every surplus signature must preserve the final hands, even
            -- when another Normal M would force Transfer on the lead to 5.
            for key,root in pairs(E.book.families)do
               local form=E.book.forms[root]
@@ -657,6 +695,46 @@ class Prism(unittest.TestCase):
            end
            assert(T.mark(soul,"soul_split")==5 and T.mark(phantom,"chain")==5)
         end
+        """)
+
+    def test_bash_uses_surplus_w_and_resumes_on_the_same_support(self):
+        self.vm.execute("""
+        local soul,eclipse,partner=specialists(false)
+        local a,b=v.units[4],v.units[5]
+        local cards={{sym="A",grade="prism"},{sym="W",grade="advanced"},{sym="W",grade="legendary"}}
+        local donor=add("W","advanced")
+        local t=F.roster(v)
+        assert(t.task=="lead_quake"and F.omen(cards,v.units,t.task)==3)
+        local intake=V.absorb(v,t,nil,true)
+        assert(intake.receiver==a.id and intake.victim==donor.id)
+        local op,slot=F.imprint(a,donor,intake.imprints,v.context)
+        a.imprints=T.apply(a,donor,op,slot).imprints
+        assert(table.remove(v.units)==donor)
+        v.used=v.used-T.cost(donor)
+        lead.imprints[5]=mark("earthquake")
+        -- A resume can renumber the fighters and lose all four recruits.
+        a.id,b.id=b.id,a.id
+        a.imprints[1],a.imprints[4]=a.imprints[4],a.imprints[1]
+        for i=12,9,-1 do assert(table.remove(v.units,i).follower)end
+        t=F.roster(v)
+        assert(t.task=="bash"and t.bash==a and t.keep[a.id]and t.keep[b.id])
+        local pos,why=F.omen(cards,v.units,t.task)
+        assert(pos==2 and why=="bash")
+        cards[2].locked=true
+        assert(F.omen(cards,v.units,t.task)==1)
+        local volley=add("A","normal")
+        assert(V.absorb(v,F.roster(v),volley.id,false).receiver==lead.id)
+        -- Missing control on another support takes priority without undoing Bash.
+        eclipse.imprints[1].level=4
+        t=F.roster(v)
+        assert(t.task=="earthquake"and not t.bash and t.keep[a.id])
+        eclipse.imprints[1].level=5
+        assert(F.roster(v).bash==a)
+        soul.imprints[4]=mark("volley")
+        a.id,soul.id=soul.id,a.id
+        t=F.roster(v)
+        assert(t.task=="soul_split"and t.split~=a and not t.bash)
+        assert(t.keep[partner.id]and t.keep[eclipse.id]and t.keep[a.id])
         """)
 
     def test_wait_for_real_slot_budget_gear_and_an_unlocked_branch(self):

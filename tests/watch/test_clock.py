@@ -228,6 +228,39 @@ class BatchClock(unittest.TestCase):
             sample(3004,false)
         """)
 
+    def test_stalled_boss_is_visible_through_new_summons(self):
+        self.vm.execute("""
+            launch()
+            combat(1570,420)
+            local boss={kind="Grimwolf Orc",isBoss=true,hp=400,maxhp=1000}
+            local soul={isSoulSplit=true,isBoss=true,hp=1000,maxhp=1000}
+            battlefield.enemies={boss,soul}
+            local line
+            W.output=function(msg)line=msg end
+            local function sample(at,warn)
+               battlefield._waveTimeAcc=at
+               now=now+3
+               W.drive()
+               assert((line:find("Possible stall",1,true)~=nil)==warn,line)
+               assert(not W.manual and not W.done and W.accepted==0)
+            end
+            sample(420,false)
+            battlefield.enemies[3]={hp=500,maxhp=500}
+            sample(570,false)
+            assert(line:find("enemies 2 | enemy HP 60.000% | boss HP 40.000% (Grimwolf Orc)",1,true),line)
+            battlefield.enemies[4]={hp=500,maxhp=500}
+            sample(720,true)
+            assert(line:find("enemy HP 70.000% | boss HP 40.000%",1,true),line)
+            boss.hp=399
+            sample(730,false)
+            battlefield.enemies[1]={isBoss=true,hp=399,maxhp=1000}
+            sample(1040,false) -- a different boss, even at the same HP
+            sample(1340,true)
+            battlefield.enemies[1].hp=0
+            sample(1350,false)
+            assert(not line:find("boss HP"))
+        """)
+
     def test_first_settlement_yields_to_render_and_never_restarts_on_defeat(self):
         self.vm.execute("""
             launch()

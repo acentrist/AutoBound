@@ -57,6 +57,32 @@ Each window ends just after 510 battle seconds. The W1400 fixture supplied the p
 
 Raw damage sums Phantom's hit events against enemies other than detached souls. It can include overkill. Boss HP loss measures the entire team. These are detached observations that exclude rendering. Neither pair establishes a faster clear or an end to the buildup of summons.
 
+### Stopping Grimwolf summons
+
+The W1570 defeat ended with 16 allied deaths. The last observation showed zero followers and 195 enemies. On this map W1570 is a sudden-death Grimwolf Orc fight. A separate one-fighter test ended at 0 base HP after that fighter died, with no breach. The original record lacks the order of deaths and the boss's own HP.
+
+In a 43.7-second close-contact check, Grimwolf summoned 16 wolves with no control and 16 with continuous Blind. Continuous stun and time stop each yielded zero wolves. The boss skill callback still ran under stun, so we counted the wolves that actually appeared. Bash 5 has an 18% chance on attack to stun for 1.3 seconds, with a two-second internal cooldown.
+
+The [detached battles](../output/stage1-27477013/expeditions/grimwolf_bash.csv) used a supplied two-Engineer roster with Chain, one Soul Split and Earthquake on the lead. [Bash replaces Volley](Menus.md#bash-on-the-control-seraphs) on the other three support Seraphs. These W1570 windows show wolf counts.
+
+| Draw label | Battle seconds | Volley | Three Bash |
+|---|---:|---:|---:|
+| 9551 | 450 | 10 | 0 |
+| 9557 | 535 | 18 | 0 |
+| 9573 | 450 | 16 | 0 |
+
+On 9557, using smaller updates near stun expiry still allowed 18 wolves. Replacing two Volleys with Timeless allowed four. Two Bash holders also prevented summons in both 450-second windows. Three give the full formation an additional source of stun if one archer falls.
+
+**Completed battles.** Three Bash holders cleared W1540 in 5,535 battle seconds and two standalone W1570 fights in 6,790 and 6,992. A separate test used the live intake policy with 15 supplied Advanced W donors. Three replacements and 12 upgrades produced Bash 5 on all three supports. W1569 cleared in 9,971 seconds. The same team went straight into W1570 and won in 8,285 seconds.
+
+**Two-slot Phantom.** With Demolitionist in place of Frankenstein, the two remaining control Seraphs allowed 26 wolves in a 450-second window with Volley. After ten Advanced W absorptions, both had Bash 5 and the team cleared W1570 in 7,053 seconds. All five completed Grimwolf battles with Bash ended with zero wolves, zero allied deaths, four active followers and 7 base HP.
+
+**Tradeoffs.** Both lineups cleared W1337 and W1565. The Bash team took 12 fewer battle seconds at W1337 and 233 more at W1565. A separate W1569 test with supplied marks reached the wall-time cutoff with one enemy left. These few battles cannot establish an average speedup or a win rate.
+
+At W1600, Volley and Bash removed 2.39% and 2.43% of Orc Arch Shaman's HP in 825 battle seconds. That pair used copies of the same four recruits after an earlier setup supplied none to one team. At W1630, Grimwolf summoned 16 wolves with Volley and none with Bash in 450 seconds. Both tests ended at the observation limit.
+
+The harness recruited four followers from a weakened preceding wave, kept the measured enemies at their native stats and ran the accelerated combat schedule without rendering. The sequence recruited before W1569 only. Equal draw labels can still produce different follower traits. Wall seconds exclude setup and rendering. The CSV marks unfinished observations as `window` or `wall`. Boss free time counts seconds after the first ten without stun or time stop, including time under Blind.
+
 ### Reading the trial labels
 
 Trial 99 counted souls in the clock's threat check. Later trials exclude them. The soul columns count updates, not seconds. The first test substituted an Eclipse with the visible LV12,345 hand of Shadow Clone 5, Execute 2, Transfer 5, Earthquake 5 and Relentless 5. Losing Majesty changed the initial HP. Compare that hand only within its own group.

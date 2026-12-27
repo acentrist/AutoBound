@@ -40,6 +40,7 @@ local recruit={"overlord","majesty","execute","relentless","transfer"}
 local quakeHand={"overlord","majesty","execute","earthquake","transfer"}
 local support={"blind","earthquake","relentless","volley","transfer"}
 local splitOrder={"blind","earthquake","relentless","transfer","soul_split"}
+local bashOrder={"blind","earthquake","relentless","transfer","bash"}
 local phantom={"majesty","earthquake","lifesteal","relentless","transfer","volley"}
 -- Keep the backup aura through the transition. A trained Phantom can
 -- trade it for Chain once Seraph supplies the full aura on its own.
@@ -49,11 +50,10 @@ local reserveTarget={majesty=5,earthquake=5,lifesteal=5,transfer=5,volley=5}
 -- Spread Earthquake first. Raise it to L5 once the back line is in
 -- place to shorten the cooldown from seven seconds to six. Stop Transfer
 -- at L4 for 40% per neighbour. L5 spreads 30% to three targets instead.
-local wanted={blind=5,earthquake=5,relentless=5,volley=5,transfer=4}
--- A single Soul Split rank already replaces Volley on a trained support.
--- Count that Seraph as a veteran through all four subsequent upgrades.
-local splitMinimum={blind=5,earthquake=5,relentless=5,soul_split=1,transfer=4}
-local splitMax=5
+local control={blind=5,earthquake=5,relentless=5,transfer=4}
+local wanted=T.copy(control)
+wanted.volley=5
+local finalLevel=5
 local primary=F.recruitLevels
 local function crowdReady(hero)
    return level(hero,"earthquake")==wanted.earthquake and level(hero,"transfer")>=4
@@ -72,9 +72,11 @@ end
 local legacy={blind=5,earthquake=1}
 local short={D04={blind=5,earthquake=5},A06={blind=5,earthquake=5,relentless=5}}
 local function targets(u)
-   if u.owner=="A09"and level(u,"soul_split")>0 and level(u,"volley")==0 then
-      for key,n in pairs(splitMinimum)do if level(u,key)<n then return wanted end end
-      return splitMinimum
+   -- The first copy replaces Volley. Keep the veteran through upgrades
+   -- and on resume, even if the other supports have been reordered.
+   if u.owner=="A09"and level(u,"volley")==0 and (level(u,"soul_split")>0 or level(u,"bash")>0)then
+      for key,n in pairs(control)do if level(u,key)<n then return wanted end end
+      return control
    end
    if u.grade=="prism"then return wanted end
    return short[u.owner]or legacy
@@ -104,13 +106,27 @@ local function splitReceiver(t)
       elseif u.owner=="A09"then
          if level(u,"soul_split")>0 then
             if not holder or level(u,"soul_split")>level(holder,"soul_split")then holder=u end
-         elseif not first or u.id<first.id then first=u end
+         elseif level(u,"volley")>0 and (not first or u.id<first.id)then first=u end
       end
    end
    if eclipse and partner then
-      if holder and level(holder,"soul_split")>=splitMax then return nil,true end
+      if holder and level(holder,"soul_split")>=finalLevel then return nil,true end
       return holder or first
    end
+end
+-- Blind alone leaves Grimwolf free to summon. Finish each remaining
+-- Seraph's on-hit stun before trading the next Volley. Eclipse keeps it.
+local function bashReceiver(line)
+   local best,rank
+   for _,u in ipairs(line)do
+      if u.owner=="A09"and level(u,"soul_split")==0 then
+         local n=level(u,"bash")
+         if n<finalLevel and (not best or n>rank or n==rank and u.id<best.id)then
+            best,rank=u,n
+         end
+      end
+   end
+   return best
 end
 local function goal(t)
    local line=t.controllers or t.archers
@@ -149,8 +165,13 @@ local function goal(t)
    if t.split then return "S","soul_split"end
    -- Keep the original recruitment and Phantom transitions. Only then
    -- add an independent ranged stun in case both melee sources fall.
-   if t.complete and chained and crowdReady(t.hero)then t.leadQuake=true end
+   if t.complete and chained and crowdReady(t.hero)then
+      t.leadQuake=true
+      -- Advanced W and Legendary W can train different fighters on one spin.
+      t.bash=bashReceiver(t.controllers)
+   end
    if t.leadQuake and level(leader,"earthquake")<wanted.earthquake then return "W","lead_quake"end
+   if t.bash then return "W","bash"end
    return "A","support"
 end
 
@@ -249,6 +270,7 @@ local function choose(t,tag)
       return leader,hand
    end
    if tag=="soul_split"and t.split then return t.split,splitOrder end
+   if tag=="bash"and t.bash then return t.bash,bashOrder end
    if wanted[tag]then
       local best
       for _,u in ipairs(line)do

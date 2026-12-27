@@ -16,7 +16,7 @@ A given observation and set of enabled actions give one choice. This is a determ
 | Hire, class, trait, awakening | Validate each hand with the [catalog policy](../lua/policy/Endurance/15_prompts.lua). Apply [role priorities](#after-recruitment) to legal cards. Respect protected branches, paid capacity and locked cards. |
 | Imprint | Keep the role priorities and the opening solver's requested replacement. When multiple held marks have no priority, evaluate the recipient after each legal replacement. Resolve equal estimates by removing the lowest level and then the first ID. |
 | Shop | Keep the [eight fixed targets](Equipment.md) and upgrade only those items. While any target core is missing, protect 12 Essence and decline all paid shop redraws. Once the core set is complete, allow one opening refresh per wave for up to 2 Essence if the balance still covers the most expensive eligible next purchase. |
-| Multiple completed Stones | Order by opportunities at the required grade. Favor Advanced for Blind, Legendary for Earthquake and Prism for the primary carries and Overlord. Count the choices offered by Omen and the multiple summons of Twin and Constellation separately. Use grade quality, promotion rank and ID to break ties. These counts rank opportunities and do not estimate the chance of at least one exact class. |
+| Multiple completed Stones | Order by opportunities at the required grade. Favor Advanced for Blind or Bash, Legendary for Earthquake and Prism for the primary carries and Overlord. Count the choices offered by Omen and the multiple summons of Twin and Constellation separately. Use grade quality, promotion rank and ID to break ties. These counts rank opportunities and do not estimate the chance of at least one exact class. |
 | Door | Prefer Core, Gold and Essence while collecting cores. Once all eight targets are equipped, order the rewards Gold, Essence and Core. Exclude Fate. From W150 with the complete line, minimize HP divided by the sum of attack and the lowest eligible attack. Count distinct host effects once. Break equal host costs by the current reward order and then ordered host IDs. |
 | Equal options | Use stable IDs and retain the original physical card index. Unsupported items, unknown effects, incompatible machines and missing legal doors fail the policy check. |
 
@@ -46,7 +46,7 @@ On this build, the 64 ordered host pairs give 29 distinct HP and attack pairs. T
 
 [Omen](../lua/policy/Menus/12_omen.lua) offers three possible bodies and grants one. Keep Prism and Legendary ahead of the lower grades. Among Prisms, prefer a missing W, a missing A, D for capacity through Overlord 3, W for Majesty, D for Overlord 5 and A to complete the Seraph line. Count stored Prism D when assessing the shortage. A Legendary W supplies Earthquake.
 
-From Phantom LV95, count the Advanced and Rare archers until the second Prism A arrives. Then look for Blind 5 and Earthquake 5 on the Prism supports. Identify the recruiting Seraph by Overlord level before checking body level. Train Execute 5, Transfer 4 and Relentless 5 in order. Two late objectives take priority over a surplus Prism. Choose Legendary S for [Soul Split](#one-soul-split-after-both-engineers) or Legendary W for [the lead's Earthquake](#earthquake-on-the-recruiting-seraph) while that objective is active.
+From Phantom LV95, count the Advanced and Rare archers until the second Prism A arrives. Then look for Blind 5 and Earthquake 5 on the Prism supports. Identify the recruiting Seraph by Overlord level before checking body level. Train Execute 5, Transfer 4 and Relentless 5 in order. When the corresponding late objective is active, prefer Legendary S for [Soul Split](#one-soul-split-after-both-engineers), Legendary W for [the lead's Earthquake](#earthquake-on-the-recruiting-seraph) or Advanced W for [Bash](#bash-on-the-control-seraphs) over a spare Prism.
 
 For identical families prefer Concentration, Lunchbox, extra Essence or Gold, an ordinary trait and finally Heavyweight. The picker records the physical card, checks its lock and confirms a revealed trait on the granted body.
 
@@ -117,7 +117,7 @@ All imprints below target level 5 unless marked **4**. For each awakening, take 
 |---|---:|---|---|
 | Phantom | 1 | Earthquake, Lifesteal, Transfer, Volley, Chain | Crowd Guard → Front Guard → Gathered Afterimages → Twin Flash |
 | Lead Seraph | 1 | Overlord, Majesty, Execute, Earthquake, Transfer **4** | Long Reach → Range Pressure → Focus Fire → Hymn of the Living → Return Ward |
-| Control Seraph | 3 or 2 | Blind, Earthquake, Relentless, Volley, Transfer **4** | Long Reach → Range Pressure → Return Ward → Hymn of the Living → Focus Fire |
+| Control Seraph | 3 or 2 | Blind, Earthquake, Relentless, Bash, Transfer **4** | Long Reach → Range Pressure → Return Ward → Hymn of the Living → Focus Fire |
 | Soul Split Seraph | 1 | Blind, Earthquake, Relentless, Soul Split, Transfer **4** | Same as control Seraph |
 | Eclipse | 1 | Blind, Earthquake, Relentless, Volley, Transfer **4** | Long Reach → Range Pressure → Focus Fire |
 | Frankenstein | 1 or 0 | Blind, Earthquake | Impact Guard → Ranged Guard → Back to Back |
@@ -153,9 +153,17 @@ Only the [strongest Majesty applies](Mechanics.md#paired-imprints-and-revival-ti
 
 ### Earthquake on the recruiting Seraph
 
-Keep Relentless through recruitment and training. Once the full line has both trained Engineers, Soul Split 5 and Phantom’s Chain 5, target W on spins. Prefer Legendary W in Omen and favor Stones with more Legendary draws. The first match replaces Relentless on the lead. Keep Overlord, Majesty, Execute and Transfer intact. Resume from the observed marks and return to A after Earthquake 5.
+Keep Relentless through recruitment and training. Once the full line has both trained Engineers, Soul Split 5 and Phantom’s Chain 5, target W on spins. Prefer Legendary W in Omen and favor Stones with more Legendary draws until Earthquake 5. The first match replaces Relentless on the lead. Keep Overlord, Majesty, Execute and Transfer intact.
 
 The lead trades its stacking attack speed bonus for another chance to stun every enemy from range. This helps protect the followers when the front line loses control. Some fights take longer. See the [late battle comparison](Equipment.md#earthquake-on-the-lead).
+
+### Bash on the control Seraphs
+
+During the same W spins, use Advanced W to replace Volley on each remaining control Seraph. Finish one at a time. Pick the highest unfinished Bash level first, then the lowest fighter ID. Read the marks again after each absorption and on resume. Preserve Blind 5, Earthquake 5, Relentless 5 and Transfer 4. Leave the Soul Split holder and both Engineers alone.
+
+Once the lead has Earthquake 5, prefer Advanced W in Omen and favor Advanced draws until every control Seraph has Bash 5. Then return to A. The extra stuns can [prevent Grimwolf from summoning wolves](Scaling.md#stopping-grimwolf-summons).
+
+In a [detached training run](../output/stage1-27477013/expeditions/bash_training.csv), a supplied team with the lead already trained used Hammer, Nudge and 125 individual absorptions. The 15 Advanced W donors arrived over 36 spins from W1252 through W1257. W1258 targeted A and kept all three Bash marks at level 5. A separate run without Hammer and with the default ban order found four donors in 72 spins. Both runs skipped Stones and shopping. Draws vary.
 
 ### Earlier lineups
 

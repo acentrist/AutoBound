@@ -1,0 +1,34 @@
+study,wave,label,boss,hand,battle_s,wall_s,result,base_hp,followers_in,followers_last,ally_deaths,wolves,peak_enemies,boss_free_after_10s,boss_hp_removed_pct
+short,1570,9557,Grimwolf Orc,volley,535.03,12.02,window,7,4,4,,18,19,124.04,2.0584
+short,1570,9557,Grimwolf Orc,volley_fine_steps,535.27,33.1,window,7,4,4,,18,19,112.812,2.231
+short,1570,9557,Grimwolf Orc,two_timeless,535.1,5.12,window,7,4,4,,4,5,3.635,0.9029
+short,1570,9557,Grimwolf Orc,three_bash,535.09,4.56,window,7,4,4,,0,1,0,2.115
+battle,1570,9557,Grimwolf Orc,three_bash,6789.88,48.16,won,7,4,4,0,0,1,0,100
+short,1570,9551,Grimwolf Orc,volley,450.77,5.85,window,7,4,4,,10,11,121.023,0.771
+short,1570,9551,Grimwolf Orc,three_bash,450.69,3.39,window,7,4,4,,0,1,0,0.821
+short,1570,9551,Grimwolf Orc,two_bash,450.36,3.48,window,7,4,4,,0,1,0,0.816
+short,1570,9573,Grimwolf Orc,volley,450.03,9.8,window,7,4,4,,16,17,114.725,0.8242
+short,1570,9573,Grimwolf Orc,three_bash,450.77,3.49,window,7,4,4,,0,1,0,0.781
+short,1570,9573,Grimwolf Orc,two_bash,450.83,3.54,window,7,4,4,,0,1,0,0.7882
+battle,1540,9573,Grimwolf Orc,three_bash,5535.06,36.9,won,7,4,4,0,0,1,1.14,100
+short,1569,9561,,volley,550.08,6.61,window,7,4,4,,,6,,
+short,1569,9561,,three_bash,550.07,6.0,window,7,4,4,,,6,,
+battle,1337,9561,,volley,519.89,5.8,won,7,4,4,0,,5,,
+battle,1337,9561,,three_bash,507.99,5.45,won,7,4,4,0,,5,,
+short,1565,9561,,volley,550.57,6.43,window,7,4,4,,,6,,
+short,1565,9561,,three_bash,550.52,6.41,window,7,4,4,,,6,,
+short,1580,9561,Howl Orc,volley,550.03,4.16,window,7,4,4,,,1,166.08,1.8089
+short,1580,9561,Howl Orc,three_bash,550.33,4.29,window,7,4,4,,,1,0,2.2197
+battle,1565,9561,,volley,5842.03,58.71,won,7,4,4,0,,6,,
+battle,1565,9561,,three_bash,6074.56,57.2,won,7,4,4,0,,6,,
+battle,1569,9561,,volley,10420.09,98.56,won,7,4,4,0,,6,,
+battle,1569,9561,,three_bash,10960.33,125.21,wall,7,4,4,,,6,,
+battle,1570,9573,Grimwolf Orc,three_bash,6992.13,76.14,won,7,4,4,0,0,1,0,100
+sequence,1569,9561,,three_bash,9970.94,132.28,won,7,4,4,0,,6,,
+sequence,1570,9551,Grimwolf Orc,three_bash,8284.55,90.69,won,7,4,4,0,0,1,0,100
+compact_window,1570,9557,Grimwolf Orc,volley,450.08,59.53,window,7,4,4,,26,27,117.275,0.7541
+compact,1570,9557,Grimwolf Orc,two_bash,7053.38,82.78,won,7,4,4,0,0,1,0,100
+short,1630,9551,Grimwolf Orc,volley,450.04,21.18,window,7,4,4,,16,17,84.59,0.1674
+short,1630,9551,Grimwolf Orc,three_bash,450.67,5.61,window,7,4,4,,0,1,0,0.1598
+matched_window,1600,9551,Orc Arch Shaman,volley,825.41,10.48,window,7,4,4,,,1,295.26,2.3915
+matched_window,1600,9551,Orc Arch Shaman,three_bash,825.28,7.84,window,7,4,4,,,1,0,2.4337

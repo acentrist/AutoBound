@@ -43,6 +43,7 @@ local function need(s,x,task)
    -- missing signature only when the roster planner requested it.
    if task=="soul_split"and sym=="S"and grade=="legendary"then return 97,"soul_split"end
    if task=="lead_quake"and sym=="W"and grade=="legendary"then return 97,"lead_quake"end
+   if task=="bash"and sym=="W"and grade=="advanced"then return 97,"bash"end
    if grade=="prism"then
       if sym=="W"and not s.w then return 96,"first W"end
       if sym=="A"and not s.a then return 95,"first A"end
