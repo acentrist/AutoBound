@@ -8,6 +8,8 @@ from tests.watch.test_scene import DLL
 
 
 FIXTURE = """
+love.data={hash=function(_,value)return value end,
+   encode=function()return string.rep("ab",32)end}
 function reportFixture()
    return {
       format=1,runId=string.rep("1",32),stage=1,seed=42,
@@ -111,6 +113,22 @@ class Ranking(unittest.TestCase):
             assert(not W.leaderboardHook)
             assert(package.loaded["src.leaderboard"].submit==originalSubmit)
         """)
+
+    def test_each_accelerated_target_wraps_submit(self):
+        for speed in (None, 2, 100, 10000):
+            with self.subTest(speed=speed):
+                vm = self.prepare(speed)
+                vm.execute("""
+                    W.output=function()end
+                    love.run()
+                    assert(W.leaderboardHook)
+                    assert(package.loaded["src.leaderboard"].submit~=originalSubmit)
+                    local report=reportFixture()
+                    local result=package.loaded["src.leaderboard"].submit(report)
+                    assert(result=="sent" and submitted==report)
+                    assert(report.runId~=string.rep("1",32))
+                    assert(report.played==8.8 and report.inputs[7]=="2|7.9|battle|D:2:n::394:209")
+                """)
 
     def test_a_long_wave_is_capped_before_real_time_is_derived(self):
         vm = self.prepare(100)

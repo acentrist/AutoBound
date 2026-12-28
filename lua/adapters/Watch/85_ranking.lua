@@ -166,7 +166,8 @@ end
 
 local installed=false
 function W.attachLeaderboard()
-   if installed or (W.speed or 1)<=1 then return end
+   -- A nil speed is the uncapped maximum-speed mode; only 1 is the native clock.
+   if installed or W.speed==1 then return end
    local ok,leaderboard=pcall(require,"src.leaderboard")
    if not ok or type(leaderboard)~="table"or type(leaderboard.submit)~="function"then return end
    local submit=leaderboard.submit
