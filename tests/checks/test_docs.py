@@ -61,7 +61,6 @@ class Documentation(unittest.TestCase):
                 used = set(re.findall(r"(?:^|\s)-(\w+)", args))
                 with self.subTest(guide=guide.name, args=args):
                     self.assertFalse(used - switches, used - switches)
-                    self.assertFalse({"Speed", "Normal"} <= used)
                     if "RunDir" in used:
                         self.assertIn("AssembleOnly", used)
 

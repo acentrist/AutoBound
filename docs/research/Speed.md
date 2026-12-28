@@ -2,7 +2,7 @@
 
 ## Visible player
 
-[Current launch options](../Player.md#choosing-a-pace) separate cursor display from game updates. Earlier measurements call the quick controls **Fast** and the visible cursor **Normal**. The clock column identifies whether those controls used acceleration.
+The [current launcher](../Player.md#choosing-a-pace) uses quick controls only when accelerating the game. Earlier experiments varied these settings independently. **Fast** means quick controls and **Normal** means a visible cursor. The clock column records the acceleration used.
 
 The console divides battle time by wall time in combat. Preparation includes shopping, spins, selection and absorption. Startup is separate.
 

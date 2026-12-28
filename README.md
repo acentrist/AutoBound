@@ -16,7 +16,7 @@ Set-Location AutoBound
 
 Keep Steam running. If Slotbound is open, exit it first. AutoBound launches the game through Steam and loads Lovely automatically.
 
-Run either command below from the `AutoBound` folder. Both target **100× speed**. Keep the terminal open to monitor progress.
+Run these commands from the `AutoBound` folder. Keep the terminal open to monitor progress.
 
 ### Start at wave 1
 
@@ -35,7 +35,10 @@ Run either command below from the `AutoBound` folder. Both target **100× speed*
 
 If there’s no compatible save, AutoBound stops.
 
-For a visible cursor and the usual 1×–3× battle speed, replace `-Speed 100` with `-Normal` in either command.
+### Speed
+
+- Both examples target **100× speed** and skip the cursor animation.
+- Omit `-Speed 100` to show the cursor and use the in-game 1×–3× speed. Run `.\AutoBound.cmd` to start or `.\AutoBound.cmd -Resume` to continue.
 
 ## Controls
 

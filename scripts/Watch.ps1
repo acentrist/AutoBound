@@ -7,15 +7,12 @@ param(
     [string]$SteamExe,
     [string]$LovelyZip,
     [string]$RunDir,
-    [switch]$Normal,
     [switch]$Resume,
     [switch]$SkipStand,
     [switch]$AssembleOnly
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-
-if ($Normal -and $PSBoundParameters.ContainsKey('Speed')) { throw 'Choose either -Normal or -Speed.' }
 
 function Assert-SlotboundClosed {
     if (Get-Process -Name Slotbound -ErrorAction SilentlyContinue) {
@@ -69,7 +66,7 @@ try {
         }
         $channel = $id
     }
-    $player.Assemble($GameDir, $RunDir, $Waves, $Speed, (!$Normal), [bool]$Resume, [bool]$SkipStand, $channel)
+    $player.Assemble($GameDir, $RunDir, $Waves, $Speed, [bool]$Resume, [bool]$SkipStand, $channel)
     if ($player.InstalledBuild -ne $player.Build) {
         Write-Warning (("Slotbound build {0} is newer than catalog {1}. Continuing with runtime checks. " +
                        "An incompatible screen, save or transaction will stop this run.") -f $player.InstalledBuild, $player.Build)
@@ -122,7 +119,6 @@ try {
     if ($Speed -gt 1) {
         Write-Warning "Accelerated game clock ($($Speed)x target). Runs can end as Not ranked. Omit -Speed to keep the game clock."
     }
-    elseif (!$Normal) { Write-Host 'Quick controls with the selected in-game battle speed.' }
     else { Write-Host 'Normal mode. Showing the in-game cursor and using the selected battle speed.' }
     Write-Host 'In Slotbound, press F8 for manual control or F9 to resume AutoBound.'
     Write-Host 'Press Ctrl+C or Q here to stop AutoBound and leave Slotbound open.'

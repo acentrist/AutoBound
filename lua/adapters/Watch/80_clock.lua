@@ -1,5 +1,4 @@
--- Explicit speed targets only. Fast controls and the visible cursor both
--- use the original LÖVE clock by default.
+-- Accelerated sessions batch game updates between draws.
 do
 local tick=1/60
 local budget=.030
@@ -144,7 +143,7 @@ local function stepFor(combat)
    return battleStep,3
 end
 function W.batchUpdates()
-   if (W.speed or 1)==1 or not love.update then return end
+   if not W.fast or not love.update then return end
    W.simTime=0
    local update=love.update
    local credit=0

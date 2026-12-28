@@ -19,7 +19,7 @@ def source(name):
 
 @cache
 def program(waves=0):
-    chunk, _, _ = assemble.compose(waves=waves, normal=True)
+    chunk, _, _ = assemble.compose(waves=waves)
     body, marker, tail = chunk.rpartition("return true\n")
     assert marker and not tail
     return body + "TestWatch=Watch;TestExpedition=Expedition\n"

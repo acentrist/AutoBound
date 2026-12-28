@@ -11,7 +11,10 @@ from tests.watch.fixture import DLL
 class BatchClock(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.program = assemble.compose()[0].removesuffix("return true\n") + "_G.W=Watch"
+        cls.programs = {
+            speed: assemble.compose(speed=speed)[0].removesuffix("return true\n") + "_G.W=Watch"
+            for speed in (1, 2, 100, 1000)
+        }
 
     def setUp(self):
         self.vm = self.enterContext(LuaState(DLL))
@@ -30,12 +33,6 @@ class BatchClock(unittest.TestCase):
                if onUpdate then onUpdate(dt,rate)end
             end
             love.update=simulate
-            function launch(rate)
-               W.speed=rate or 100
-               W.output=function()end
-               love.run()
-               W.readyAt=0
-            end
             function combat(wave,seconds)
                phase="spin"
                battlefield={baseHP=7,stage=1,mode="battle",endless={seed=22},wave={id=wave},
@@ -50,13 +47,21 @@ class BatchClock(unittest.TestCase):
                W.paid={}
             end
         """)
-        self.vm.execute(self.program)
 
-    def test_fast_controls_keep_the_native_clock_by_default(self):
+    def launch(self, speed=100):
+        self.vm.execute(self.programs[speed])
         self.vm.execute("""
-            assert(W.speed==1)
-            launch(W.speed)
-            assert(W.fast and not W.pointer and W.simTime==nil and love.update==simulate)
+            W.output=function()end
+            love.run()
+            W.readyAt=0
+        """)
+
+    def test_default_clock_keeps_the_cursor_and_native_updates(self):
+        self.launch(1)
+        self.vm.execute("""
+            assert(W.speed==1 and not W.fast and W.pointer)
+            assert(W.simTime==nil and love.update==simulate)
+            assert(W.pointerStats)
             local card={started=40,done=false}
             ui._coreSelect={active=true,offers={1,2,3},left=card}
             W.started=true
@@ -72,9 +77,16 @@ class BatchClock(unittest.TestCase):
             assert(love.update==simulate)
         """)
 
+    def test_acceleration_enables_direct_input_without_the_cursor(self):
+        for speed in (2, 100, 1000):
+            with self.subTest(speed=speed), LuaState(DLL) as vm:
+                vm.execute(Path(__file__).with_name("scene.lua").read_text(encoding="utf8"))
+                vm.execute(self.programs[speed])
+                vm.execute("assert(W.fast and not W.pointer and not W.pointerStats)")
+
     def test_time_budget_and_no_catchup_after_minimizing(self):
+        self.launch()
         self.vm.execute("""
-            launch()
             cost=.011
             love.update(.016)
             assert(ticks==3 and log[1].dt==1/60)
@@ -87,8 +99,8 @@ class BatchClock(unittest.TestCase):
         """)
 
     def test_prompt_manual_control_and_pause_revert_to_real_time(self):
+        self.launch()
         self.vm.execute("""
-            launch()
             local function once()
                local n=ticks
                love.update(.013)
@@ -119,8 +131,8 @@ class BatchClock(unittest.TestCase):
         """)
 
     def test_rate_is_local_to_late_combat_and_restored_on_error(self):
+        self.launch()
         self.vm.execute("""
-            launch()
             combat(5,90)
             love.update(.01)
             assert(ticks>1 and log[1].rate==1 and log[1].dt==1/60)
@@ -139,8 +151,8 @@ class BatchClock(unittest.TestCase):
         """)
 
     def test_late_battle_rechecks_fresh_threats_inside_the_same_frame(self):
+        self.launch()
         self.vm.execute("""
-            launch()
             combat(1350,40)
             local boss={hp=500,blindT=15}
             local add={hp=0,blindT=0}
@@ -161,8 +173,8 @@ class BatchClock(unittest.TestCase):
         """)
 
     def test_battle_status_counts_living_actors_and_excludes_dead_enemies(self):
+        self.launch(1)
         self.vm.execute("""
-            launch(1)
             combat(1209,10)
             local follower={isShadowMinion=true,alive=true,hp=10}
             battlefield.allies={follower,{alive=true,hp=5},{isShadowMinion=true,alive=false,hp=10}}
@@ -187,8 +199,8 @@ class BatchClock(unittest.TestCase):
         """)
 
     def test_stall_warning_follows_each_enemy_without_interrupting_play(self):
+        self.launch()
         self.vm.execute("""
-            launch()
             combat(1271,0)
             local a,b={hp=94054,maxhp=100000},{hp=91973,maxhp=100000}
             battlefield.enemies={a,b}
@@ -229,8 +241,8 @@ class BatchClock(unittest.TestCase):
         """)
 
     def test_stalled_boss_is_visible_through_new_summons(self):
+        self.launch()
         self.vm.execute("""
-            launch()
             combat(1570,420)
             local boss={kind="Grimwolf Orc",isBoss=true,hp=400,maxhp=1000}
             local soul={isSoulSplit=true,isBoss=true,hp=1000,maxhp=1000}
@@ -262,8 +274,8 @@ class BatchClock(unittest.TestCase):
         """)
 
     def test_first_settlement_yields_to_render_and_never_restarts_on_defeat(self):
+        self.launch()
         self.vm.execute("""
-            launch()
             combat(1300,82)
             function onUpdate()
                battlefield.gameOver=true
@@ -279,8 +291,8 @@ class BatchClock(unittest.TestCase):
         """)
 
     def test_delayed_receipt_never_sends_again_or_throttles_every_frame(self):
+        self.launch()
         self.vm.execute("""
-            launch()
             combat(300,12)
             battlefield.mode="spin"
             W.inBattle=nil
@@ -303,8 +315,8 @@ class BatchClock(unittest.TestCase):
         """)
 
     def test_stun_accelerates_crowds_but_does_not_cover_gate_casts(self):
+        self.launch()
         self.vm.execute("""
-            launch()
             combat(1301,40)
             local a={hp=5,blindT=0,stunT=10}
             local b={hp=4,blindT=10,stunT=0}
@@ -324,8 +336,8 @@ class BatchClock(unittest.TestCase):
         """)
 
     def test_temporary_soul_is_not_a_second_threat_or_another_health_bar(self):
+        self.launch()
         self.vm.execute("""
-            launch()
             combat(1400,480)
             local body={hp=30,maxhp=100,blindT=13}
             battlefield.enemies={body,{hp=100,maxhp=100,isSoulSplit=true}}
@@ -340,8 +352,8 @@ class BatchClock(unittest.TestCase):
         """)
 
     def test_late_crowd_uses_fine_steps_only_during_gaps_in_control(self):
+        self.launch()
         self.vm.execute("""
-            launch()
             combat(999,40)
             local loose={hp=1,stunT=.99}
             battlefield.enemies={{hp=5,blindT=15},loose}
@@ -360,8 +372,8 @@ class BatchClock(unittest.TestCase):
         """)
 
     def test_only_the_unfinished_three_card_reveal_uses_simulated_time(self):
+        self.launch()
         self.vm.execute("""
-            launch()
             combat(10,0)
             W.inBattle=nil
             battlefield.mode="spin"
@@ -391,8 +403,8 @@ class BatchClock(unittest.TestCase):
         """)
 
     def test_spin_yields_until_a_native_update_after_the_last_intake(self):
+        self.launch()
         self.vm.execute("""
-            launch()
             combat(49,0)
             battlefield.mode="spin"
             W.inBattle=nil
@@ -407,8 +419,8 @@ class BatchClock(unittest.TestCase):
         """)
 
     def test_section_cooldown_is_a_wall_clock_deadline(self):
+        self.launch()
         self.vm.execute("""
-            launch()
             ui._shopModeLockUntil=.4
             love.update(.02)
             assert(W.clock()>.4 and not W.sectionReady())

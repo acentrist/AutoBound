@@ -1,5 +1,5 @@
 -- A visual trace of one controller request. The pointer never supplies input.
-W.pointer=W.speed==1 and not W.fast
+W.pointer=not W.fast
 if W.pointer then
 local current
 local stats={targets=0,missing=0,native=0,sprite=0,errors=0}

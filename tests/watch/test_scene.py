@@ -27,7 +27,7 @@ class WatchBoundary(unittest.TestCase):
         program, cfg, files = assemble.compose()
         self.assertEqual(cfg["waves"], 0)
         self.assertEqual(cfg["speed"], 1)
-        self.assertTrue(cfg["fast"])
+        self.assertNotIn("fast", cfg)
         self.assertNotIn("absorption", cfg)
         self.assertNotIn("controls", cfg)
         self.assertNotIn("bulk", cfg)
@@ -61,15 +61,12 @@ class WatchBoundary(unittest.TestCase):
         self.assertEqual(program.count("u.x,u.y=x,y"), 1)
 
     def test_speed_setting(self):
-        for value in (1, 20, 100, 200, 1000):
+        self.assertEqual(assemble.compose(), assemble.compose(speed=1))
+        for value in (1, 2, 20, 100, 200, 1000):
             options = assemble.compose(speed=value)[1]
             self.assertEqual(options["speed"], value)
-            self.assertTrue(options["fast"])
-        self.assertFalse(assemble.compose(normal=True)[1]["fast"])
-        for value in (1, 100):
-            with self.assertRaisesRegex(ValueError, "normal controls"):
-                assemble.compose(normal=True, speed=value)
-        for value in (-1, 0, False, True, 2.5, 1001, "50"):
+            self.assertNotIn("fast", options)
+        for value in (None, -1, 0, False, True, 2.5, 1001, "50"):
             with self.assertRaisesRegex(ValueError, "speed"):
                 assemble.compose(speed=value)
 

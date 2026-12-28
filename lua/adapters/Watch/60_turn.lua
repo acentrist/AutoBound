@@ -50,7 +50,7 @@ local function admit()
       assert(b.wave.id==W.wave,"Battle number changed")
       W.inBattle=W.wave
       W.startedBattle=W.time()
-      if W.fast or W.pointer then W.timing={game=0,prep=W.preparingSince and W.startedBattle-W.preparingSince}end
+      W.timing={game=0,prep=W.preparingSince and W.startedBattle-W.preparingSince}
       W.shield=shield
       local ids,entered,atEntry
       ids,W.paid,entered,atEntry=W.admission(v.units)

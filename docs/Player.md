@@ -16,11 +16,10 @@ From the checkout root, run this command to start at W1.
 
 ## Choosing a pace
 
-- `-Speed 100` targets 100× across preparation and combat. Crowded battles can run much slower. Accelerated runs can change the timing reported for a run. Ranking is not guaranteed.
-- `-Normal` shows the in-game cursor and uses the selected 1×, 2× or 3× battle speed. Moving your mouse temporarily restores the regular cursor. The Windows pointer stays under your control.
-- Omitting both options gives quick inputs on the game's clock. `-Speed 1` has the same effect.
+- By default, AutoBound shows the in-game cursor and respects the selected 1×, 2× or 3× battle speed. Moving your mouse temporarily restores the regular cursor. The Windows pointer stays under your control.
+- Add `-Speed 100` to skip cursor movement and target 100× across preparation and combat. Crowded battles can run much slower. Acceleration can change run timing. Ranking is not guaranteed.
 
-Use one pace option per launch. `-Speed` accepts integers from 1 to 1000. You can hover to inspect units and use the in-game speed controls. AutoBound filters other gameplay inputs while it has control.
+`-Speed` accepts integers from 1 to 1000. A value of 1 uses the default controls. Values of 2 or higher enable acceleration. In either mode, you can hover to inspect units and use the in-game speed controls. AutoBound filters other gameplay inputs while it has control.
 
 ## Stop and resume
 
@@ -33,7 +32,7 @@ Use one pace option per launch. `-Speed` accepts integers from 1 to 1000. You ca
 
 1. Run `.\AutoBound.cmd -Speed 100 -Waves 1597`. Add `-Resume` if you already have a save. The limit is the final wave number, so both commands stop after clearing W1597.
 2. Return to the main menu without retiring. Check the saved wave and close Slotbound.
-3. Start recording and run `.\AutoBound.cmd -Normal -Resume`.
+3. Start recording and run `.\AutoBound.cmd -Resume`.
 
 `-Waves` accepts 1 through 9999. Omit it or use `0` to play without a limit. A save already past the limit stops the launch.
 
