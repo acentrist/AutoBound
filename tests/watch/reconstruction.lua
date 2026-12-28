@@ -60,7 +60,7 @@ local function selection(r)
    local view,team=load(r.input)
    if r.reason=="reserve"then
       local requested=r.victim.id
-      local a=assert(V.absorb(view,team,requested,false))
+      local a=assert(E.pilot.absorb(view,team,requested,false))
       W.checkDonor(team,a,requested)
       return
    end
@@ -68,7 +68,7 @@ local function selection(r)
    local historical=TestPivot(old)
    local original=assert(V.absorb(view,historical,nil,deploy))
    assert(original.victim==r.victim.id and original.receiver==r.before.id)
-   local nextOne=V.absorb(view,team,nil,deploy)
+   local nextOne=E.pilot.absorb(view,team,nil,deploy)
    if not nextOne then return "defer"end
    W.checkDonor(team,nextOne)
    assert(nextOne.victim~=nextOne.receiver and not team.keep[nextOne.victim])

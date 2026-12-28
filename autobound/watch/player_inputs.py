@@ -23,8 +23,7 @@ def inputs():
     source = load(roster_index.DEFAULT / roster_index.SOURCE)
     game = {key: source["game"][key] for key in GAME_FILES}
     require(match_build(dict(build=profile.BUILD, **game)).name == source["catalog"], "Wrong player catalog")
-    files = [dict(name=name, **asset(source_file(name)))
-             for name in (*assemble.PILOT, *assemble.PLATFORM, *assemble.CONTROLS)]
+    files = [dict(name=name, **asset(source_file(name))) for name in assemble.SOURCES]
     require(len(files) == len({part["name"] for part in files}), "Duplicate player source")
     return dict(schema=3, app=STEAM_ID, build=profile.BUILD, game=game, dataHeader="SBDAT008",
                 mod=profile.MOD, patch=asset(source_file(assemble.TOML)), sources=files,

@@ -1,7 +1,7 @@
 -- Apply the same eligibility rules before scoring and again on the
 -- original field before any input. A reserve only authorizes its own ID.
 do
-local V,T=Expedition.vanguard,Expedition.transfer
+local F,V,T=Expedition.pilot,Expedition.vanguard,Expedition.transfer
 local function blocked(team,id,reason,reserve)
    local role=team.keep[id]
    local hero=team.hero
@@ -42,6 +42,6 @@ function W.rankIntake(v,team,raw,deploy)
       if not excluded[id]and (blocked(team,id)or raw[id].absorbLocked
          or v.used>v.limit and T.cost(u)==0)then excluded[id]=true end
    end
-   return V.absorb(v,pool,nil,deploy)
+   return F.absorb(v,pool,nil,deploy)
 end
 end

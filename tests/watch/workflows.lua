@@ -523,7 +523,7 @@ function protectedTransfer(variant)
    elseif variant=="wrong_reserve"then bad=archer;t.plan={target="D",donor=W.id(d),bet=2}
    elseif variant=="locked"then h.absorbLocked=true;b.absorbMode=true end
    W.limit=3
-   function E.vanguard.absorb(v,team,requested)
+   function E.pilot.absorb(v,team,requested)
       if bad==archer then assert(team.keep[W.id(archer)]=="support")end
       return {victim=W.id(bad),receiver=W.id(d),reason=requested and "reserve"or "capacity"}
    end

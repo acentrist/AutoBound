@@ -126,7 +126,7 @@ function W.train(t,deploy)
    local a,reserve
    if not deploy and not t.redeemed and t.spins+1==t.plan.bet then
       reserve=W.reserveDonor(team,raw,t.plan)
-      if reserve then a=V.absorb(v,team,reserve,false)end
+      if reserve then a=F.absorb(v,team,reserve,false)end
       if not a then t.redeemed=true end
    end
    if not a and (deploy or v.used>v.limit)then

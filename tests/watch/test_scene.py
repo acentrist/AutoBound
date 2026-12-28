@@ -11,11 +11,17 @@ from tests.watch.validation import receipts
 
 
 class WatchBoundary(unittest.TestCase):
-    def test_all_watch_modules_are_assembled_once_in_order(self):
-        modules = tuple("Watch/" + path.name for path in sorted(source_file("Watch").glob("*.lua")))
-        self.assertEqual((*assemble.PLATFORM, *assemble.CONTROLS), modules)
-        program, _, _ = assemble.compose()
-        self.assertEqual(tuple(re.findall(r"^-- (Watch/\S+\.lua)$", program, re.M)), modules)
+    def test_all_live_modules_are_assembled_once(self):
+        program, _, parts = assemble.compose()
+        self.assertEqual(tuple(parts), assemble.SOURCES)
+        assembled = re.findall(r"^-- (\S+/\S+\.lua)$", program, re.M)
+        self.assertEqual(tuple(assembled), assemble.SOURCES)
+        for group in ("Watch", "Menus", "Intake", "Formation"):
+            with self.subTest(group=group):
+                files = sorted(source_file(group).glob("*.lua"))
+                expected = [f"{group}/{path.name}" for path in files]
+                actual = [name for name in assembled if name.startswith(group + "/")]
+                self.assertEqual(actual, expected)
 
     def test_only_reviewed_game_calls(self):
         program, cfg, files = assemble.compose()

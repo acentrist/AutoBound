@@ -66,9 +66,9 @@ class Bloodline(unittest.TestCase):
            for i=3,7 do assert(t.keep[i]=="support")end
            local order=E.pilot.supply(v,t)
            assert(order.donor==reserve.id and order.target=="D")
-           local a=V.absorb(v,t,V.redeem(t,order),false)
+           local a=E.pilot.absorb(v,t,V.redeem(t,order),false)
            assert(a.victim==reserve.id and a.reason=="reserve")
-           local nextDonor=V.absorb(v,t,nil,false)
+           local nextDonor=E.pilot.absorb(v,t,nil,false)
            assert(nextDonor.victim==9 and nextDonor.receiver==seraph.id)
         end
         """)

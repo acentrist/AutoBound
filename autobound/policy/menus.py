@@ -17,8 +17,11 @@ from autobound.workspace import LUA, OUTPUT
 TABLE = LUA / "policy/Menus/00_catalog.lua"
 EXPORT = DEFAULT / "menus.csv"
 EQUIPMENT = DEFAULT / "equipment_levels.csv"
-MENU_FILES = ("Menus/00_catalog.lua", "Menus/10_offers.lua", "Menus/11_shop.lua", "Menus/12_omen.lua",
-              "Menus/14_imprints.lua", "Menus/16_supply.lua", "Menus/20_nudge.lua", "Menus/30_hammer.lua")
+MENU_FILES = (
+    "Menus/00_catalog.lua", "Menus/05_objectives.lua", "Menus/10_offers.lua",
+    "Menus/11_shop.lua", "Menus/12_omen.lua", "Menus/14_imprints.lua",
+    "Menus/16_supply.lua", "Menus/18_opening.lua", "Menus/20_nudge.lua", "Menus/30_hammer.lua",
+)
 
 
 @unique

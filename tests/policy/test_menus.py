@@ -695,14 +695,62 @@ class Decisions(unittest.TestCase):
         for i in range(0, len(hands), 100):
             self.vm.call("weighDoors", hands[i:i+100])
 
+    def test_training_goals_resolve_to_known_families_and_marks(self):
+        self.vm.execute("""
+        local B=Expedition.book
+        local signatures={lead_quake="earthquake",soul_split="soul_split",bash="bash"}
+        for task,goal in pairs(F.objectives)do
+           local symbol,name=F.target(task)
+           assert(symbol==goal.symbol and name==task,task)
+           local family=symbol.."/"..goal.grade
+           local form=assert(B.forms[B.families[family]],task)
+           if goal.owner then assert(B.forms[B.owners[goal.owner]].family==family,task)end
+           if signatures[task] then
+              assert(form.signature==signatures[task],task)
+              local pos,reason=F.omen({{sym="A",grade="prism"},{sym=symbol,grade=goal.grade}},{},task)
+              assert(pos==2 and reason==task,task)
+              signatures[task]=nil
+           else
+              assert(not goal.preferOmen,task)
+           end
+        end
+        assert(not next(signatures))
+        assert(F.objectives.aura.symbol=="W" and F.objectives.aura.grade=="legendary")
+        for _,goals in ipairs({F.controlLevels,F.recruitLevels})do
+           for mark,level in pairs(goals)do assert(B.imprints[mark][level],mark)end
+        end
+        assert(not pcall(F.target,"unknown"))
+        assert(not pcall(F.stone,{},"unknown"))
+        """)
+
+    def test_stone_ties_use_quality_then_rank_then_id(self):
+        self.vm.execute("""
+        local function stone(draws,rare,prism,rank)
+           return {draws=draws,rank=rank,rates={
+              normal=100-rare-prism,advanced=0,rare=rare,legendary=0,prism=prism}}
+        end
+        M.stones={
+           a=stone(1,19,81,5), b=stone(2,10,0,5), c=stone(1,20,1,1),
+           d=stone(1,20,1,2), e=stone(1,20,1,2),
+        }
+        local function pick(x,y)
+           local cards={{id=x,ready=true},{id=y,ready=true}}
+           return cards[F.stone(cards,"execute")].id
+        end
+        for _,pair in ipairs({{"b","a"},{"c","b"},{"d","c"},{"d","e"}})do
+           local first,second=pair[1],pair[2]
+           assert(pick(first,second)==first and pick(second,first)==first)
+        end
+        assert(F.stone({{id="d",ready=false}},"execute")==nil)
+        """)
+
     def test_stones_and_all_host_pairs(self):
         self.vm.execute("""
         for x in pairs(M.stones)do
            for y in pairs(M.stones)do
               if x~=y then
                  local a,b={id=x,ready=true},{id=y,ready=true}
-                 for _,task in ipairs({"foundation","archers","earthquake","lead_quake","bash","seraph","recruits","first_recruit",
-                                       "aura","blind","power","support","execute","transfer","relentless"})do
+                 for task in pairs(F.objectives)do
                     assert(F.stone({a,b},task)~=F.stone({b,a},task))
                     assert(F.stone({a,{id=y,ready=false}},task)==1)
                  end

@@ -19,8 +19,8 @@ from autobound.workspace import source_file
 
 TOML = "Watch/lovely.toml"
 PILOT = (*BASE_POLICY, "Pivot/10_route.lua", *VANGUARD, PRIORITIES, *LONG_POLICY, *MENU_FILES,
-         "Menus/18_opening.lua", "Formation/10_spacing.lua", "Intake/05_roster.lua", "Intake/10_prism.lua",
-         "Intake/15_specialists.lua", "Intake/20_roles.lua")
+         "Formation/10_spacing.lua", "Intake/05_roster.lua", "Intake/08_training.lua",
+         "Intake/10_prism.lua", "Intake/12_absorb.lua", "Intake/15_specialists.lua", "Intake/20_roles.lua")
 PLATFORM = ("Watch/00_context.lua", "Watch/01_session.lua", "Watch/02_events.lua", "Watch/04_input.lua",
             "Watch/05_pointer.lua", "Watch/07_resume.lua", "Watch/08_manual.lua")
 CONTROLS = (
@@ -30,6 +30,7 @@ CONTROLS = (
     "Watch/48_separate.lua", "Watch/50_roster.lua", "Watch/60_turn.lua", "Watch/80_clock.lua",
     "Watch/85_ranking.lua", "Watch/90_loop.lua",
 )
+SOURCES = (*PILOT, *PLATFORM, *CONTROLS)
 DEFAULT_GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Slotbound")
 
 
@@ -75,14 +76,14 @@ def compose(waves=0, *, speed=None, normal=False, resume=False, skip_stand=False
     require(type(speed) is int and 1 <= speed <= 1000, "Invalid speed target")
     options = dict(waves=waves, build=BUILD, speed=speed, fast=not normal, resume=resume,
                    skipStand=skip_stand)
-    sources = ((name, source_file(name)) for name in (*PILOT, *PLATFORM, *CONTROLS))
     book, names, final_classes = reviewed_tables()
     text = ["local Expedition={}", "Expedition.deployment=" + lua_value(asdict(FIELD)),
             "local Watch=" + lua_value(options), "Watch.profile=" + lua_value(adapter_profile()),
             "Watch.routes=" + lua_value(ROUTES), "Watch.labels=" + lua_value(names),
             "Watch.finalClasses=" + lua_value(final_classes)]
     parts = {}
-    for name, source in sources:
+    for name in SOURCES:
+        source = source_file(name)
         if name == VANGUARD[0]:
             text.append("Expedition.book=" + lua_value(book))
         parts[name] = digest(source)

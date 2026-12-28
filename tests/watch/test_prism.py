@@ -168,10 +168,10 @@ class Prism(unittest.TestCase):
         local t=F.roster(v)
         assert(t.prism and t.hero==phantom and t.seraph==lead and #t.archers==6)
         assert(t.free==0 and t.task=="support")
-        local a=V.absorb(v,t,nil,false)
+        local a=F.absorb(v,t,nil,false)
         assert(a.receiver==lead.id and a.victim==9)
         for _,u in ipairs(line)do assert(t.keep[u.id]=="support")end
-        for i=1,8 do assert(not V.absorb(v,t,i,false))end
+        for i=1,8 do assert(not F.absorb(v,t,i,false))end
         for i=1,4 do v.units[#v.units+1]={id=20+i,follower=true}end
         local l=F.line(v.units)
         assert(l.leader==lead and l.dual==6 and l.followers==4 and l.overlord==5)
@@ -211,8 +211,8 @@ class Prism(unittest.TestCase):
         assert(t.prism and t.seraph==lead and t.task=="first_recruit"and t.target=="D")
         assert(t.keep[free.id]and t.keep[heavy.id]and t.free==0 and t.saved.D==d)
         local plan=F.supply(v,t)
-        assert(plan.donor==d.id and not V.absorb(v,t,nil,true))
-        local a=V.absorb(v,t,V.redeem(t,plan),false)
+        assert(plan.donor==d.id and not F.absorb(v,t,nil,true))
+        local a=F.absorb(v,t,V.redeem(t,plan),false)
         assert(a.victim==d.id and a.receiver==lead.id and a.reason=="reserve")
         """)
 
@@ -244,7 +244,7 @@ class Prism(unittest.TestCase):
            local d=add(sym,grade)
            local t=F.roster(v)
            assert(t.target==sym and t.task==task,task.."/"..t.task)
-           local a=V.absorb(v,t,d.id,false)
+           local a=F.absorb(v,t,d.id,false)
            assert(a.victim==d.id and a.receiver==u.id,key)
            table.insert(u.imprints,pos,removed)
            table.remove(v.units)
@@ -261,15 +261,15 @@ class Prism(unittest.TestCase):
         local d=add("W","legendary")
         local t=F.roster(v)
         assert(t.target=="W"and t.task=="earthquake")
-        assert(V.absorb(v,t,nil,true).receiver==a.id)
+        assert(F.absorb(v,t,nil,true).receiver==a.id)
         m.level=2
         table.insert(a.imprints,1,m)
         t=F.roster(v)
-        assert(V.absorb(v,t,nil,true).receiver==b.id)
+        assert(F.absorb(v,t,nil,true).receiver==b.id)
         m.level=5;b.imprints[1].level=5
         phantom.imprints[2].level=4
         t=F.roster(v)
-        assert(t.task=="earthquake"and V.absorb(v,t,nil,true).receiver==phantom.id)
+        assert(t.task=="earthquake"and F.absorb(v,t,nil,true).receiver==phantom.id)
         phantom.imprints[2].level=5
         assert(F.roster(v).task=="support")
         """)
@@ -370,11 +370,11 @@ class Prism(unittest.TestCase):
               local x=add(sym,grade)
               local duplicate=add(sym,grade)
               t=F.roster(v)
-              local a=V.absorb(v,t,nil,false)
+              local a=F.absorb(v,t,nil,false)
               assert(t.exchange and t.keep[x.id]=="support"and not t.keep[duplicate.id])
               assert(#t.archers>=4 and t.free==0)
               assert(a.receiver==x.id and a.victim==2+i and a.branch)
-              assert(not V.absorb(v,t,x.id,false)and not V.absorb(v,t,a.victim,false))
+              assert(not F.absorb(v,t,x.id,false)and not F.absorb(v,t,a.victim,false))
               for _,u in ipairs(new)do assert(t.keep[u.id]=="support")end
               local senior=v.units[3]
               assert(senior.id==a.victim)
@@ -401,7 +401,7 @@ class Prism(unittest.TestCase):
                  local n=goal[d.signature]or 0
                  for j=1,n do
                     t=F.roster(v)
-                    a=V.absorb(v,t,d.id,false)
+                    a=F.absorb(v,t,d.id,false)
                     assert(a and a.receiver==x.id,task.."/"..d.signature.."/"..j)
                     local op,slot=F.imprint(final,d,a.imprints,v.context)
                     local moved=T.apply(final,d,op,slot)
@@ -453,7 +453,7 @@ class Prism(unittest.TestCase):
            cards[2].locked=true
            assert(F.omen(cards,v.units,t.task)==1)
            cards[2].locked=false
-           local a=V.absorb(v,t,d.id,false)
+           local a=F.absorb(v,t,d.id,false)
            assert(a.receiver==first.id and a.victim==d.id)
            local op,i=F.imprint(first,d,a.imprints,v.context)
            if n==1 then assert(op=="replace"and first.imprints[i].id=="volley")
@@ -470,10 +470,10 @@ class Prism(unittest.TestCase):
         local t=F.roster(v)
         assert(not t.split and t.task=="support"and t.keep[first.id]=="support")
         assert(F.omen(cards,v.units,t.task)==1)
-        assert(V.absorb(v,t,d.id,false).receiver==lead.id)
+        assert(F.absorb(v,t,d.id,false).receiver==lead.id)
         local arrow=add("A","normal")
         t=F.roster(v)
-        assert(V.absorb(v,t,arrow.id,false).receiver~=first.id)
+        assert(F.absorb(v,t,arrow.id,false).receiver~=first.id)
         assert(t.keep[partner.id]and t.keep[eclipse.id]and T.mark(eclipse,"volley")==5)
         assert(T.mark(lead,"overlord")==5 and #t.archers==5)
         assert(t.complete)
@@ -483,7 +483,7 @@ class Prism(unittest.TestCase):
         for _,pair in ipairs({{"A","normal"},{"M","normal"},{"W","prism"}})do
            local extra=add(pair[1],pair[2])
            t=F.roster(v)
-           local intake=V.absorb(v,t,extra.id,false)
+           local intake=F.absorb(v,t,extra.id,false)
            assert(intake.receiver==phantom.id and t.complete)
            local op,slot=F.imprint(phantom,extra,intake.imprints,v.context)
            if extra.signature=="volley"then
@@ -511,7 +511,7 @@ class Prism(unittest.TestCase):
         local crown=add("W","prism")
         local function intake(d)
            local team=F.roster(v)
-           return V.absorb(v,team,d.id,false)
+           return F.absorb(v,team,d.id,false)
         end
         assert(arrow.signature=="chain" and intake(arrow).receiver==lead.id)
         split.imprints[4]=mark("soul_split",4)
@@ -567,7 +567,7 @@ class Prism(unittest.TestCase):
         local early=F.roster(v)
         assert(not early.leadQuake and early.task=="relentless")
         local donor=add("D","normal")
-        local a=V.absorb(v,F.roster(v),donor.id,false)
+        local a=F.absorb(v,F.roster(v),donor.id,false)
         local op,slot=F.imprint(lead,donor,a.imprints,v.context)
         assert(a.receiver==lead.id and op=="replace"and slot==5)
         assert(table.remove(v.units)==donor)
@@ -597,7 +597,7 @@ class Prism(unittest.TestCase):
            local function intake(d)
               local t=F.roster(v)
               assert(t.seraph==lead and t.keep[lead.id]=="seraph")
-              local a=V.absorb(v,t,d.id,false)
+              local a=F.absorb(v,t,d.id,false)
               assert(a.receiver==lead.id and a.victim==d.id)
               local action,slot=F.imprint(lead,d,a.imprints,v.context)
               local out,effect=T.apply(lead,d,action,slot)
@@ -660,7 +660,7 @@ class Prism(unittest.TestCase):
                  local plan=F.supply(v,t)
                  assert(plan.task=="bash"and plan.target=="W"and plan.donor==d.id)
                  assert(t.bash==host and t.keep[host.id]=="support"and t.complete)
-                 local a=V.absorb(v,t,d.id,false)
+                 local a=F.absorb(v,t,d.id,false)
                  assert(a.receiver==host.id and a.victim==d.id and d.signature=="bash")
                  local op,slot=F.imprint(host,d,a.imprints,v.context)
                  if n==1 then assert(op=="replace"and host.imprints[slot].id=="volley")
@@ -683,7 +683,7 @@ class Prism(unittest.TestCase):
               local form=E.book.forms[root]
               local d=add(form.symbol,form.grade)
               local t=F.roster(v)
-              local a=V.absorb(v,t,nil,true)
+              local a=F.absorb(v,t,nil,true)
               assert(a.victim==d.id and t.keep[lead.id]and t.keep[phantom.id],key)
               local host=d.signature=="transfer"and phantom or lead
               assert(a.receiver==host.id,key)
@@ -705,7 +705,7 @@ class Prism(unittest.TestCase):
         local donor=add("W","advanced")
         local t=F.roster(v)
         assert(t.task=="lead_quake"and F.omen(cards,v.units,t.task)==3)
-        local intake=V.absorb(v,t,nil,true)
+        local intake=F.absorb(v,t,nil,true)
         assert(intake.receiver==a.id and intake.victim==donor.id)
         local op,slot=F.imprint(a,donor,intake.imprints,v.context)
         a.imprints=T.apply(a,donor,op,slot).imprints
@@ -723,7 +723,7 @@ class Prism(unittest.TestCase):
         cards[2].locked=true
         assert(F.omen(cards,v.units,t.task)==1)
         local volley=add("A","normal")
-        assert(V.absorb(v,F.roster(v),volley.id,false).receiver==lead.id)
+        assert(F.absorb(v,F.roster(v),volley.id,false).receiver==lead.id)
         -- Missing control on another support takes priority without undoing Bash.
         eclipse.imprints[1].level=4
         t=F.roster(v)
@@ -784,12 +784,12 @@ class Prism(unittest.TestCase):
         local t=F.roster(v)
         assert(t.task=="seraph"and t.free==1 and not t.exchange)
         assert(t.keep[engineer.id]and t.keep[eclipse.id]and #t.archers==4)
-        assert(not V.absorb(v,t,nil,true))
+        assert(not F.absorb(v,t,nil,true))
         local pending=add("A","prism")
         local rider=add("H","rare")
         t=F.roster(v)
         assert(t.keep[pending.id]and t.keep[engineer.id]and not t.exchange)
-        assert(V.absorb(v,t,nil,false).victim==rider.id)
+        assert(F.absorb(v,t,nil,false).victim==rider.id)
         pending.owner,pending.rank,pending.imprints="A09",3,archer.imprints
         t=F.roster(v)
         assert(not t.exchange and not t.keep[rider.id]and t.keep[engineer.id]and #t.archers==5)
@@ -819,12 +819,12 @@ class Prism(unittest.TestCase):
               local t=F.roster(v)
               assert(not t.exchange and not t.keep[extra.id])
               for i=1,heavy and 7 or 8 do assert(t.keep[i])end
-              local a=V.absorb(v,t,nil,false)
+              local a=F.absorb(v,t,nil,false)
               assert(a.victim==extra.id and t.keep[a.receiver])
               if rank==3 then
                  extra.imprints={mark("blind",1)}
                  t=F.roster(v)
-                 assert(not t.keep[extra.id]and V.absorb(v,t,nil,true).victim==extra.id)
+                 assert(not t.keep[extra.id]and F.absorb(v,t,nil,true).victim==extra.id)
               end
            end
         end
