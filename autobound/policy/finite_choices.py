@@ -5,6 +5,7 @@ import argparse
 from itertools import combinations
 from pathlib import Path
 
+from autobound.core.luajit import lua_value
 from autobound.core.records import load, require
 from autobound.policy.roster_index import (
     DEFAULT,
@@ -12,7 +13,6 @@ from autobound.policy.roster_index import (
     csv_file,
     hash_object,
     load_book,
-    lua_value,
 )
 from autobound.workspace import PROJECT, source_file
 

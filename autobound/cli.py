@@ -1,14 +1,14 @@
 """Run one AutoBound tool from the source checkout."""
 import argparse
-import json
 import runpy
 import sys
 
-from autobound.workspace import OUTPUT, lua_sources
+from autobound.workspace import OUTPUT
 
 # Keep the command surface explicit. Journal paths never select executable modules.
 TOOLS = {
     "watch": "watch player_inputs",
+    "capture": "assemble_capture",
     "checks": "check_release expedition_preflight",
     "catalog": "browse analyze measure compare database query replay report review",
     "policy": "roster_index finite_choices menus reels vanguard projection policy_replay roster_replay",
@@ -33,9 +33,6 @@ def main():
         parser.print_help()
         return
     key = sys.argv[1].replace("-", "_")
-    if key == "lua_sources" and len(sys.argv) == 2:
-        print(json.dumps(lua_sources(), ensure_ascii=True))
-        return
     if key not in COMMANDS:
         parser.error(f"Unknown command {sys.argv[1]!r}. Use --help for available commands.")
     args = sys.argv[2:]

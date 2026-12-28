@@ -11,14 +11,14 @@ from autobound.core.records import digest, load, require, write
 from autobound.policy import roster_index
 from autobound.policy.finite_choices import check_orders
 from autobound.policy.menus import MENU_FILES, check_menus
-from autobound.policy.program import BASE_POLICY, LONG_POLICY, PRIORITIES, VANGUARD
+from autobound.policy.program import BASE_POLICY, LONG_POLICY, PRIORITIES, ROUTE, VANGUARD
 from autobound.policy.stage1 import FIELD
 from autobound.watch.controls import ROUTES
 from autobound.watch.profile import BUILD, MOD, adapter_profile
 from autobound.workspace import source_file
 
 TOML = "Watch/lovely.toml"
-PILOT = (*BASE_POLICY, "Pivot/10_route.lua", *VANGUARD, PRIORITIES, *LONG_POLICY, *MENU_FILES,
+PILOT = (*BASE_POLICY, ROUTE, *VANGUARD, PRIORITIES, *LONG_POLICY, *MENU_FILES,
          "Formation/10_spacing.lua", "Intake/05_roster.lua", "Intake/08_training.lua",
          "Intake/10_prism.lua", "Intake/12_absorb.lua", "Intake/15_specialists.lua", "Intake/20_roles.lua")
 PLATFORM = ("Watch/00_context.lua", "Watch/01_session.lua", "Watch/02_events.lua", "Watch/04_input.lua",

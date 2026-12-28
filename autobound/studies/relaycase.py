@@ -10,7 +10,7 @@ from autobound.core.records import digest, load, require, write, write_csv
 from autobound.core.validation import Checks
 from autobound.mechanics.journey import road
 from autobound.policy.policy_replay import observations
-from autobound.policy.roster_index import hash_object, load_book, lua_value
+from autobound.policy.roster_index import hash_object, load_book
 from autobound.reports import handoff
 from autobound.studies import openingcase, private_study
 from autobound.workspace import source_file
@@ -84,14 +84,6 @@ def config(files):
             files["battle_limit"]==108000,"Rescaled branch")
     verify_supply(load(SOURCE))
     return len(DESIGN)
-
-
-def embedded(path):
-    data=load(SOURCE)
-    verify_supply(data)
-    with path.open("x",encoding="utf-8",newline="\n") as out:
-        out.write("Expedition.sample="+lua_value(data)+"\n")
-
 
 
 def verify_supply(data):
@@ -284,13 +276,11 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder",type=Path)
     mode=p.add_mutually_exclusive_group()
-    for flag in ("archive","derive","lua"):
+    for flag in ("archive","derive"):
         mode.add_argument("--"+flag,action="store_true")
     args=p.parse_args()
     if args.derive:
         export_source(args.folder)
-    elif args.lua:
-        embedded(args.folder)
     elif args.archive:
         print(private_study.archive(args.folder,analyze,OUTPUTS))
     else:

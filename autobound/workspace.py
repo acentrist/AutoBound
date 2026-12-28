@@ -33,8 +33,8 @@ def _index():
             group = path.parent.name
             register(group + "/" + path.name, path)
             groups.setdefault(group, set()).add(path.parent)
-    # Only unsplit groups have a physical directory. Expedition assembly
-    # enumerates the keys so policy and simulator files retain their old order.
+    # Only unsplit groups have a physical directory. lua_group() orders
+    # modules by logical name when policy and simulator files share a group.
     for group, dirs in groups.items():
         if len(dirs) == 1:
             register(group, next(iter(dirs)))
@@ -57,6 +57,9 @@ def logical_name(path: Path) -> str:
     return key
 
 
-def lua_sources() -> dict[str, str]:
-    """PowerShell and Python use the same source names and physical files."""
-    return {k: str(v) for k, v in _index().items() if v.is_relative_to(LUA)}
+def lua_group(name: str) -> tuple[str, ...]:
+    """Logical order also covers groups split across policy and simulation."""
+    names = tuple(sorted(key for key in _index() if key.startswith(name + "/") and key.endswith(".lua")))
+    if not names:
+        raise ValueError(f"No Lua sources in {name}")
+    return names

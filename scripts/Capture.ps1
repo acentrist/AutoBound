@@ -7,17 +7,18 @@ param(
     [string]$OutDir = (Join-Path (Split-Path -Parent $PSScriptRoot) 'output'),
     [string]$Previous,
     [switch]$WithMechanics,
-    [ValidateSet('strategy','openings','tactics','gatekeeper','upgrades','materials','expedition','tempo','sprint','openingcase','relaycase','atlas','effects','counterplay','practice','synergy','pauses','pulses','scaling')][string]$Study,
-    [ValidateRange(0,9999)][int]$PracticeWaves=0,
-    [ValidateRange(1,120)][int]$PracticeSteps=1,
-    [ValidateSet('pivot','vanguard','vanguardpivot','endurance')][string]$PracticePolicy='pivot',
-    [ValidatePattern('^(?:get|step|native|jit):[0-9]+(?:\.[0-9]+)?$')][string]$BattleClock,
-    [ValidatePattern('^(?:(?:get|step|native|profile|jit):[0-9]+(?:\.[0-9]+)?)(?:,(?:get|step|native|profile|jit):[0-9]+(?:\.[0-9]+)?)*$')]
-    [string]$TempoSpec = 'get:1,get:1,native:2,native:3,get:3,get:8,step:3,step:8,step:12,profile:1',
-    [ValidateRange(1,1000)][int]$TempoWave = 581,
-    [ValidatePattern('^[a-z][a-z0-9]*:[0-9]{1,9}:[0-9]{1,4}(,[a-z][a-z0-9]*:[0-9]{1,9}:[0-9]{1,4})*$')]
-    [string]$RunSpec = 'focus:137:90',
-    [ValidateRange(1,1000000)][int]$BattleLimit = 108000,
+    [ValidateSet('strategy', 'openings', 'tactics', 'gatekeeper', 'upgrades', 'materials',
+                 'expedition', 'tempo', 'sprint', 'openingcase', 'relaycase', 'atlas', 'effects',
+                 'counterplay', 'practice', 'synergy', 'pauses', 'pulses', 'scaling')]
+    [string]$Study,
+    [int]$PracticeWaves,
+    [int]$PracticeSteps,
+    [string]$PracticePolicy,
+    [string]$BattleClock,
+    [string]$TempoSpec,
+    [int]$TempoWave,
+    [string]$RunSpec,
+    [int]$BattleLimit,
     [switch]$AssembleOnly,
     [string]$PreviousStudy,
     [string]$PreviousMechanics,
@@ -27,39 +28,11 @@ param(
 $ErrorActionPreference='Stop'
 if ($Study -and $WithMechanics) {throw 'Choose either -Study or -WithMechanics'}
 if ($PreviousStudy -and !$Study) {throw 'Use -Study with -PreviousStudy'}
-if ($Study -ne 'practice' -and ($PSBoundParameters.ContainsKey('PracticeWaves') -or $PSBoundParameters.ContainsKey('PracticeSteps') -or $PSBoundParameters.ContainsKey('PracticePolicy'))) {
-    throw 'Practice settings require -Study practice.'
-}
-if ($Study -eq 'practice' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Practice uses the running game settings.'}
-if ($Study -ne 'tempo' -and ($PSBoundParameters.ContainsKey('TempoSpec') -or $PSBoundParameters.ContainsKey('TempoWave'))) {
-    throw 'Timing experiments require -Study tempo. Expedition clocks are fixed.'
-}
-if ($Study -eq 'tempo' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Tempo uses a supplied fixture, not a run schedule.'}
-if (($Study -eq 'sprint') -ne $PSBoundParameters.ContainsKey('BattleClock')) {
-    throw 'Use -BattleClock only with -Study sprint. A sprint requires an explicit clock.'
-}
-if ($Study -in 'openingcase','relaycase','effects','counterplay','synergy','pauses','pulses','scaling' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'Supplied cases use fixed schedules.'}
-if ($Study -eq 'atlas' -and $PSBoundParameters.ContainsKey('RunSpec')) {throw 'The roster study has no campaign schedule.'}
-$instrumented = $Study -in 'expedition','sprint','openingcase','relaycase','counterplay'
-$vanguard = $RunSpec -cmatch '(^|,)vanguard:'
-$pivot = $RunSpec -cmatch '(^|,)pivot:'
-$combined = $RunSpec -cmatch '(^|,)vanguardpivot:'
-$extended = $RunSpec -cmatch '(^|,)endurance:'
-if ($extended -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^endurance:\d+:\d+(,endurance:\d+:\d+)*$')) {
-    throw 'Use a separate fixed-clock expedition for Endurance.'
-}
-if ($extended -and !$PSBoundParameters.ContainsKey('BattleLimit')) { $BattleLimit=600000 }
-if ($combined -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^vanguardpivot:\d+:\d+(,vanguardpivot:\d+:\d+)*$')) {
-    throw 'Use a separate fixed-clock expedition for Vanguard with Pivot.'
-}
-if ($pivot -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^pivot:\d+:\d+(,pivot:\d+:\d+)*$')) {
-    throw 'Use a separate fixed-clock expedition for Pivot.'
-}
-if ($vanguard -and ($Study -ne 'expedition' -or $RunSpec -cnotmatch '^vanguard:\d+:\d+(,vanguard:\d+:\d+)*$')) {
-    throw 'Use a separate fixed-clock expedition for Vanguard.'
-}
-$standalone = $instrumented -or $Study -in 'tempo','atlas','effects','practice','synergy','pauses','pulses','scaling'
+if ($PreviousMechanics -and !$WithMechanics) {throw 'Use -WithMechanics with -PreviousMechanics'}
+$kind = if ($Study) { $Study.ToLowerInvariant() } elseif ($WithMechanics) { 'mechanics' } else { 'catalog' }
+$standalone = $Study -and $kind -notin 'strategy','openings','tactics','gatekeeper','upgrades','materials'
 $collectLab = $WithMechanics -or $Study
+if ($standalone -and ($PreviousStudy -or $Previous)) {throw 'Compare the traces offline.'}
 $GameDir=(Resolve-Path -LiteralPath $GameDir).Path
 $gameExe=Join-Path $GameDir 'Slotbound.exe'
 $loader=Join-Path $GameDir 'winmm.dll'
@@ -79,264 +52,32 @@ if (!$AssembleOnly) {
     if (Test-Path -LiteralPath $loader) {throw 'Existing winmm.dll. Nothing was changed. Use a clean game folder.'}
 }
 . (Join-Path $PSScriptRoot 'Workspace.ps1')
-. (Join-Path $PSScriptRoot 'CaptureSources.ps1')
-$build=Get-CatalogBuild
-$files=[ordered]@{}
-foreach ($name in 'Slotbound.exe','Slotbound.dat','love.dll','lua51.dll') {
-    $files[$name]=(Get-FileHash -LiteralPath (Join-Path $GameDir $name) -Algorithm SHA256).Hash.ToLowerInvariant()
-}
-$stage=Join-Path ([IO.Path]::GetTempPath()) ('Slotbound-Catalog-'+[guid]::NewGuid().ToString('N'))
-if ($standalone) {
+$build = Get-CatalogBuild
+
+# Keep the same output layout for standalone experiments and catalog captures.
+# An explicitly named offline check can also retain its assembly for inspection.
+if ($standalone -or ($AssembleOnly -and $PSBoundParameters.ContainsKey('OutDir'))) {
     if (!$PSBoundParameters.ContainsKey('OutDir') -or (Test-Path -LiteralPath $OutDir)) {
         throw 'Use a fresh -OutDir for this capture.'
     }
-    if ($PreviousStudy -or $Previous) {throw 'Compare the traces offline.'}
-    $OutDir=[System.IO.Path]::GetFullPath($OutDir, (Get-Location).Path)
-    $stage=Join-Path $OutDir 'capture'
-    $revision=git -C $AutoBoundRoot rev-parse --verify HEAD 2>$null
-    $files['revision']=if ($LASTEXITCODE) {'unversioned'} else {$revision}
-    $files['study']=$Study
-    $files['build']=$build
-    if ($Study -eq 'practice') {
-        $files['waves']=$PracticeWaves
-        $files['steps']=$PracticeSteps
-        $files['policy']=$PracticePolicy.ToLowerInvariant()
-    } elseif ($Study -eq 'tempo') {
-        $files['spec']=$TempoSpec
-        $files['wave']=$TempoWave
-    } elseif ($Study -notin 'openingcase','relaycase','atlas','effects','counterplay','synergy','pauses','pulses','scaling') { $files['spec']=$RunSpec }
-    if ($Study -eq 'sprint') { $files['clock']=$BattleClock }
-    $files['battle_limit']=$BattleLimit
-}
-$mods=Join-Path $stage 'mods'
-$catalog=Join-Path $mods 'Catalog'
-[void][IO.Directory]::CreateDirectory($catalog)
-Write-Output "Capture workspace: $stage"
-foreach ($name in 'lovely.toml','observe.lua') {
-    $src=Get-AutoBoundSource "Catalog\$name"
-    Copy-Item -LiteralPath $src -Destination $catalog
-    $files[$name]=(Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash.ToLowerInvariant()
-}
-if ($Study -ne 'practice') {
-    # Mute the normal title's save-on-exit as well as the detached recorder.
-    # Put this in the staged boot payload so the scheduled collector stays byte-identical.
-    $manifest=Join-Path $catalog 'lovely.toml'
-    $manifestText=[IO.File]::ReadAllText($manifest)
-    $guardPath=Get-AutoBoundSource 'Practice/00_before.lua'
-    $guard=[IO.File]::ReadAllText($guardPath)
-    $entry='pcall(require, "stage1_catalog")'
-    if ($manifestText.Split($entry,[StringSplitOptions]::None).Count -ne 2 -or $guard.Contains("'''")) {
-        throw 'Unexpected boot guard template'
-    }
-    $payload="do`n"+$guard+"`nend`n"+$entry
-    [IO.File]::WriteAllText($manifest,$manifestText.Replace($entry,$payload),[Text.UTF8Encoding]::new($false))
-    $files['boot_guard']=(Get-FileHash -LiteralPath $guardPath).Hash.ToLowerInvariant()
-    # Legacy study analyzers compare the original template to the repository.
-    # Name the actual guarded launch separately for catalog-paired studies.
-    $key=if ($standalone) {'lovely.toml'} else {'staged_lovely'}
-    $files[$key]=(Get-FileHash -LiteralPath $manifest).Hash.ToLowerInvariant()
-}
-if ($collectLab) {
-    $lab=Get-AutoBoundSource 'Lab'
-    $parts=@(Get-ChildItem -LiteralPath $lab -File -Filter '*.lua' | Sort-Object Name)
-    if ($parts[0].Name -ne '00_setup.lua' -or $parts[-1].Name -ne '99_run.lua') {throw 'Incomplete Lab sources'}
-    # Keep the Lab byte-identical for earlier replays. Apply expedition hooks
-    # only in this new capture, including when OutDir is inside a Git checkout.
-    if ($instrumented) {
-        $overlay=Join-Path $stage 'driver'
-        $overlayLab=Join-Path $overlay 'Lab'
-        [void][IO.Directory]::CreateDirectory($overlayLab)
-        $changed='98_journey.lua','98_series.lua'
-        foreach ($name in $changed) {
-            [IO.File]::Copy((Join-Path $lab $name),(Join-Path $overlayLab $name),$false)
-        }
-        $patch=Get-AutoBoundSource 'Expedition\journey.patch'
-        $files['Expedition/journey.patch']=(Get-FileHash -LiteralPath $patch).Hash.ToLowerInvariant()
-        $ceiling=$env:GIT_CEILING_DIRECTORIES
-        try {
-            $env:GIT_CEILING_DIRECTORIES=$stage
-            & git -c core.autocrlf=false -C $overlay apply --no-index --whitespace=error --include=Lab/98_journey.lua --include=Lab/98_series.lua $patch
-            if ($LASTEXITCODE) {throw 'Expedition hooks do not match this Lab. Inspect the changed source.'}
-        } finally { $env:GIT_CEILING_DIRECTORIES=$ceiling }
-        $parts=@(foreach ($part in $parts) {
-            if ($changed -contains $part.Name) {
-                $new=Get-Item -LiteralPath (Join-Path $overlayLab $part.Name)
-                if ((Get-FileHash $new.FullName).Hash -eq (Get-FileHash $part.FullName).Hash) {throw 'Expedition hooks were not applied'}
-                $new
-            } else { $part }
-        })
-    }
-    $source=Join-Path $catalog 'observe.lua'
-    $observer=[IO.File]::ReadAllText($source)
-    $marker='pcall(collect)'
-    if (($observer.Split($marker,[StringSplitOptions]::None)).Count -ne 2) {throw 'Catalog entry point changed'}
-    if ($Study -eq 'practice') {
-        # Do not stage the simulator, its RNG or its test profile in the visible game.
-        $sections=@("local Run={waves=$PracticeWaves,steps=$PracticeSteps,policy='$($files['policy'])'}")
-        $practice=@(Get-AutoBoundLua 'Practice')
-        $sources=@('Lab/00_setup.lua','Lab/85_session_helpers.lua','Expedition/20_policy.lua',
-            'Expedition/22_choices.lua','Expedition/24_hammer.lua')
-        if ($PracticePolicy -ne 'vanguard') { $sources+='Pivot/10_route.lua' }
-        if ($PracticePolicy -ne 'pivot') {
-            $roster=Join-Path $stage 'roster.lua'
-            $null=& $python -B -X utf8 $AutoBoundCli roster-index --lua $roster
-            if ($LASTEXITCODE) {throw 'Invalid roster book.'}
-            $sources+='roster.lua','Roster/10_transfer.lua','Roster/20_field.lua','Roster/30_plan.lua','Roster/35_choices.lua'
-        }
-        if ($PracticePolicy -in 'vanguardpivot','endurance') { $sources+='Pivot/25_priorities.lua' }
-        if ($PracticePolicy -eq 'endurance') {
-            $sources+='Endurance/05_orders.lua','Endurance/10_policy.lua','Endurance/15_prompts.lua'
-        }
-        $sources+=@($practice | ForEach-Object { 'Practice/'+$_.Name })
-        foreach ($relative in $sources) {
-            $path=if ($relative -eq 'roster.lua') { $roster } else { Get-AutoBoundSource $relative }
-            $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
-            $code=[IO.File]::ReadAllText($path)
-            if ($relative -eq 'Practice/00_before.lua') {
-                $beforeRun=$code
-                continue
-            }
-            if ($relative -eq 'Lab/00_setup.lua') {
-                $code=$code.Substring(0,$code.IndexOf('local function area()'))+"`nlocal Expedition={}"
-            } elseif ($relative -eq 'Lab/85_session_helpers.lua') {
-                $code=$code.Substring(0,$code.IndexOf('local function privateHandler'))
-            } elseif ($relative -eq 'Expedition/24_hammer.lua') {
-                $code=$code.Substring(0,$code.IndexOf('function H.play('))+"end`n"
-            }
-            $sections+=$code
-        }
-    } else {
-    $sections=foreach ($part in $parts) {
-        if ($instrumented -and $part.Name -eq '99_run.lua') {
-            "local Expedition={spec='$RunSpec',battleLimit=$BattleLimit}"
-            $expedition=@(Get-AutoBoundLua 'Expedition')
-            if (!$expedition -or $expedition[-1].Name -ne '99_expedition.lua') {throw 'Incomplete expedition'}
-            foreach ($src in $expedition) {
-                $files["Expedition/"+$src.Name]=(Get-FileHash -LiteralPath $src.FullName).Hash.ToLowerInvariant()
-                $snippet=[IO.File]::ReadAllText($src.FullName)
-                if ($extended -and $src.Name -eq '99_expedition.lua') {
-                    $limit='cfg.waves<=1000'
-                    if ($snippet.Split($limit,[StringSplitOptions]::None).Count -ne 2) {
-                        throw 'Expedition horizon guard changed.'
-                    }
-                    $snippet=$snippet.Replace($limit,'cfg.waves<=Expedition.horizon')
-                }
-                $snippet
-            }
-            if ($pivot -or $combined -or $extended) {
-                $routing=@('Pivot/10_route.lua')
-                if ($pivot) { $routing+='Pivot/20_adapter.lua' }
-                foreach ($relative in $routing) {
-                    $path=Get-AutoBoundSource $relative
-                    $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
-                    [IO.File]::ReadAllText($path)
-                }
-            }
-            if ($vanguard -or $combined -or $extended) {
-                $roster=Join-Path $stage 'roster.lua'
-                $null=& $python -B -X utf8 $AutoBoundCli roster-index --lua $roster
-                if ($LASTEXITCODE) {throw 'Invalid roster book.'}
-                $files['roster.lua']=(Get-FileHash -LiteralPath $roster -Algorithm SHA256).Hash.ToLowerInvariant()
-                [IO.File]::ReadAllText($roster)
-                foreach ($relative in 'Roster/10_transfer.lua','Roster/20_field.lua','Roster/30_plan.lua',
-                                        'Roster/35_choices.lua','Roster/40_adapter.lua') {
-                    $path=Get-AutoBoundSource $relative
-                    $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
-                    [IO.File]::ReadAllText($path)
-                }
-            }
-            if ($combined -or $extended) {
-                $adapters=@('Pivot/25_priorities.lua','Pivot/30_vanguard.lua','Clock/10_receipts.lua')
-                if ($extended) {
-                    $adapters+='Endurance/05_orders.lua','Endurance/10_policy.lua',
-                               'Endurance/15_prompts.lua','Endurance/20_adapter.lua','Endurance/30_credits.lua'
-                }
-                foreach ($relative in $adapters) {
-                    $path=Get-AutoBoundSource $relative
-                    $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
-                    [IO.File]::ReadAllText($path)
-                }
-            }
-            if ($Study -in 'openingcase','relaycase','counterplay') {
-                $suiteDir=@{openingcase='OpeningCase';relaycase='Succession';counterplay='Counterplay'}[$Study]
-                $supply=Join-Path $stage 'supply.lua'
-                & $python -B -X utf8 $AutoBoundCli $Study $supply --lua
-                if ($LASTEXITCODE) {throw 'Invalid fixture inputs.'}
-                [IO.File]::ReadAllText($supply)
-                $inputs=@("$suiteDir/supply.json",'Succession/10_fixture.lua')
-                if ($Study -eq 'counterplay') {
-                    $inputs+='Strategy/00_setup.lua','Strategy/50_checkpoints.lua'
-                }
-                $inputs+="$suiteDir/90_cases.lua"
-                foreach ($relative in $inputs) {
-                    $path=Get-AutoBoundSource $relative
-                    $files[$relative]=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
-                    if ($relative.EndsWith('.lua')) { [IO.File]::ReadAllText($path) }
-                }
-            }
-            if ($Study -eq 'sprint') {
-                "local Tempo={clock='$BattleClock'}"
-                foreach ($relative in 'Tempo/00_rates.lua','Tempo/05_native.lua','Sprint/clock.lua') {
-                    $path=Get-AutoBoundSource $relative
-                    $files[$relative]=(Get-FileHash -LiteralPath $path).Hash.ToLowerInvariant()
-                    [IO.File]::ReadAllText($path)
-                }
-            }
-        } elseif ($Study -eq 'atlas' -and $part.Name -eq '99_run.lua') {
-            'do local forms,roster=assert(suites.branches),assert(suites.roster)'
-            'suites={atlas=function()return {branches=forms(),picker=roster()}end} end'
-        } elseif ($Study -eq 'materials' -and $part.Name -eq '99_run.lua') {
-            'suites={golden_delivery=assert(suites.golden_delivery),hammer_time=assert(suites.hammer_time)}'
-        } elseif ($Study -and $part.Name -eq '99_run.lua') {
-            $common=@(Get-AutoBoundLua 'Strategy')
-            if (!$common -or $common[0].Name -ne '00_setup.lua') {throw 'Missing strategy setup'}
-            $folder=@{openings='Opening'; tactics='Tactics'; gatekeeper='Gatekeeper'; upgrades='Upgrades'; tempo='Tempo'; effects='Effects'; synergy='Synergy'; pauses='Pauses'; pulses='Pulses'; scaling='Scaling'}[$Study]
-            if ($Study -eq 'tempo') { "local Tempo={spec='$TempoSpec',wave=$TempoWave,limit=$BattleLimit}" }
-            $extra=@()
-            if ($folder) {
-                $extra=@(Get-AutoBoundLua $folder)
-                if (!$extra) {throw "Missing $folder sources"}
-            }
-            if ($Study -eq 'scaling') {
-                # Retain the two admission checks before Strategy resets the suite registry.
-                'local scalingReaders={stages=assert(suites.awakening_parameters),gates=assert(suites.awakening_gate)}'
-            }
-            if ($Study -in 'synergy','pulses','scaling') {
-                $ordered=@($common[0],(Get-Item -LiteralPath (Get-AutoBoundSource 'Effects/10_contact.lua'))) + $extra
-            } elseif ($Study -in 'effects','pauses') {
-                $ordered=@($common[0]) + $extra
-            } elseif ($Study -eq 'tactics') {
-                if ($extra[0].Name -ne '00_reuse.lua') {throw 'Missing tactics setup'}
-                $ordered=@($extra[0]) + $common + @($extra | Select-Object -Skip 1)
-            } else {
-                $ordered=$common + $extra
-            }
-            foreach ($studyFile in $ordered) {
-                $relative=$studyFile.Directory.Name + '/' + $studyFile.Name
-                $files[$relative]=(Get-FileHash -LiteralPath $studyFile.FullName).Hash.ToLowerInvariant()
-                [IO.File]::ReadAllText($studyFile.FullName)
-            }
-        }
-        $files["Lab/"+$part.Name]=(Get-FileHash -LiteralPath $part.FullName).Hash.ToLowerInvariant()
-        [IO.File]::ReadAllText($part.FullName)
-    }
-    }
-    $observer=$observer.Replace($marker,'pcall(function() collect(); runLab() end)')
-    $program="local function runLab()`n"+($sections -join "`n")+"`nend`n"+$observer
-    if ($Study -eq 'practice') {
-        if (!$beforeRun) {throw 'Missing practice save isolation'}
-        $program=$beforeRun+"`n"+$program
-    }
-    [IO.File]::WriteAllText($source,$program,[Text.UTF8Encoding]::new($false))
-    $files['combined.lua']=(Get-FileHash -LiteralPath $source).Hash.ToLowerInvariant()
-}
-$meta=Join-Path $stage 'files.json'
-$files | ConvertTo-Json | Set-Content -LiteralPath $meta -Encoding utf8
-if ($standalone) {
-    & $python -B -X utf8 $AutoBoundCli expedition-preflight $stage (Join-Path $GameDir 'lua51.dll')
+    $OutDir = [IO.Path]::GetFullPath($OutDir, (Get-Location).Path)
+    $stage = Join-Path $OutDir 'capture'
 } else {
-    & $python -B -X utf8 $AutoBoundCli expedition-preflight --catalog $stage
+    $stage = Join-Path ([IO.Path]::GetTempPath()) ('Slotbound-Catalog-' + [guid]::NewGuid().ToString('N'))
 }
+$mods = Join-Path $stage 'mods'
+$meta = Join-Path $stage 'files.json'
+Write-Output "Capture workspace: $stage"
+
+# The Python builder owns defaults, policy dependencies and the preflight checks.
+$assembly = @('assemble-capture', $stage, '--game', $GameDir, '--build', $build, '--study', $kind)
+foreach ($name in 'PracticeWaves','PracticeSteps','PracticePolicy','BattleClock','TempoSpec','TempoWave','RunSpec','BattleLimit') {
+    if ($PSBoundParameters.ContainsKey($name)) {
+        $flag = '--' + ($name -creplace '([a-z])([A-Z])', '$1-$2').ToLowerInvariant()
+        $assembly += $flag, $PSBoundParameters[$name]
+    }
+}
+& $python -B -X utf8 $AutoBoundCli @assembly
 if ($LASTEXITCODE) {throw 'Capture preflight failed. The game folder has not been changed.'}
 if ($AssembleOnly) {return}
 . (Join-Path $PSScriptRoot 'Lovely.ps1')
@@ -389,7 +130,7 @@ function Save-CatalogReview([string]$Reason) {
 }
 if ($standalone) {
     if ($failure) {throw $failure}
-    & $python -B -X utf8 $AutoBoundCli $Study $OutDir
+    & $python -B -X utf8 $AutoBoundCli $kind $OutDir
     if ($LASTEXITCODE) {throw "Capture check failed. Logs retained in $OutDir"}
     return
 }
@@ -410,9 +151,11 @@ if ($LASTEXITCODE) {
     throw "Analysis failed. Raw snapshot is in $raw"
 }
 
-if ($Study) {
+if ($collectLab) {
     $catalogSHA=(Get-FileHash -LiteralPath $raw).Hash.ToLowerInvariant()
     $catalogDir=Join-Path $OutDir ("build-"+$build+"-"+$catalogSHA.Substring(0,12))
+}
+if ($Study) {
     $parser=if ($Study -eq 'materials') {'materials'} else {'stage-strategy'}
     $studyArgs=@('-B','-X','utf8',$AutoBoundCli,$parser,$complete,'--catalog',$catalogDir,'--out',$OutDir)
     if ($PreviousStudy) {$studyArgs+=@('--previous',$PreviousStudy)}
@@ -420,8 +163,6 @@ if ($Study) {
     if ($LASTEXITCODE) {throw "Strategy validation failed. Inputs retained in $stage"}
 }
 if ($WithMechanics) {
-    $catalogSHA=(Get-FileHash -LiteralPath $raw).Hash.ToLowerInvariant()
-    $catalogDir=Join-Path $OutDir ("build-"+$build+"-"+$catalogSHA.Substring(0,12))
     $labArgs=@('-B','-X','utf8',$AutoBoundCli,'measure',$complete,'--catalog',$catalogDir,'--out',$OutDir)
     if ($PreviousMechanics) {$labArgs+=@('--previous',$PreviousMechanics)}
     & $python @labArgs

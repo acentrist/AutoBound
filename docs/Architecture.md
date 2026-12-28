@@ -61,6 +61,12 @@ Use `--with-mechanics` only with a [full local capture](Catalog.md#working-with-
 
 The [Python assembler](../autobound/watch/assemble.py) and reproducible captures require a reviewed build. Use the [catalog refresh procedure](Catalog.md#refresh-after-an-update) to evaluate a new build.
 
+## Research captures
+
+[Capture.ps1](../scripts/Capture.ps1) handles the Steam installation and process lifetime. The [capture builder](../autobound/capture/assemble_capture.py) validates the schedule and the [collector](../autobound/capture/collector.py) stages Lua in a new directory. [Preflight](../autobound/checks/expedition_preflight.py) checks the resulting files before a launch. See [offline capture checks](Catalog.md#check-a-capture-without-launching-slotbound).
+
+[Policy layers](../autobound/policy/program.py) define the order shared by practice and simulation. Practice excludes detached battlefield adapters. Expedition hooks apply to copies of the two Lab sources in the new workspace. The [capture tests](../tests/checks/test_capture_build.py) compare generated programs with recorded study hashes.
+
 ## Replaying older results
 
 - [Expedition](Expedition.md) uses a detached battlefield inside Slotbound. The [simulator](../lua/simulator) supplies observations and actions. The game resolves combat.

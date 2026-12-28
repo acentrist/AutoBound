@@ -17,11 +17,12 @@ class PracticeConfig(unittest.TestCase):
     def test_adaptive_policies_use_only_the_decisions(self):
         import hashlib
 
-        from autobound.policy.roster_index import load_book, lua_value
+        from autobound.core.luajit import lua_value
+        from autobound.policy.roster_index import load_book
 
         digest_book = hashlib.sha256(("Expedition.book=" + lua_value(load_book()) + "\n").encode()).hexdigest()
         for policy in ("vanguard", "vanguardpivot", "endurance"):
-            parts = practice.decisions(policy)
+            parts = set(practice.decisions(policy))
             self.assertEqual("Pivot/10_route.lua" in parts, policy != "vanguard")
             self.assertEqual("Endurance/10_policy.lua" in parts, policy == "endurance")
             self.assertNotIn("Roster/40_adapter.lua", parts)
@@ -39,7 +40,7 @@ class PracticeConfig(unittest.TestCase):
     def test_no_profile_or_clock_in_the_visible_adapter(self):
         files = {"study": "practice", "waves": 0, "steps": 1, "build": "27477013"}
         for path in [
-            *(source_file(k) for k in practice.PARTS),
+            *(source_file(k) for k in practice.decisions("pivot")),
             *source_file("Practice").glob("*.lua"),
         ]:
             files[logical_name(path)] = digest(path)

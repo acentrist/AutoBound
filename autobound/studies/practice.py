@@ -14,34 +14,16 @@ from autobound.core.records import (
     require,
     write,
 )
-from autobound.policy.policy_replay import ENDURANCE, LONG_POLICY, PRIORITIES, VANGUARD
+from autobound.policy.program import ENDURANCE, POLICY, PRIORITIES, policy_layers
 from autobound.studies import private_study as study
 from autobound.workspace import logical_name, source_file
 
 OUTPUTS = ("practice.json",)
-PARTS = (
-    "Lab/00_setup.lua",
-    "Lab/85_session_helpers.lua",
-    "Expedition/20_policy.lua",
-    "Expedition/22_choices.lua",
-    "Expedition/24_hammer.lua",
-    "Pivot/10_route.lua",
-)
+PRACTICE_BASE = ("Lab/00_setup.lua", "Lab/85_session_helpers.lua", *POLICY)
 
 
 def decisions(policy):
-    require(policy in ("pivot", "vanguard", "vanguardpivot", "endurance"), "Unknown decision rules")
-    parts = set(PARTS)
-    if policy == "vanguard":
-        parts.remove("Pivot/10_route.lua")
-    if policy != "pivot":
-        parts.update(VANGUARD)
-        parts.add("roster.lua")
-    if policy in ("vanguardpivot", "endurance"):
-        parts.add(PRIORITIES)
-    if policy == "endurance":
-        parts.update(LONG_POLICY)
-    return parts
+    return (*PRACTICE_BASE, *policy_layers(policy, simulation=False))
 
 
 def config(files, *, launch=True):
@@ -65,7 +47,7 @@ def config(files, *, launch=True):
         for k in files
         if k.endswith(".lua") and k not in ("combined.lua", "observe.lua")
     }
-    rules = decisions(files.get("policy", "pivot"))
+    rules = set(decisions(files.get("policy", "pivot")))
     required = rules | {
         "Practice/00_before.lua",
         "Practice/00_session.lua",
@@ -92,7 +74,8 @@ def config(files, *, launch=True):
         if "roster.lua" in rules:
             from hashlib import sha256
 
-            from autobound.policy.roster_index import load_book, lua_value
+            from autobound.core.luajit import lua_value
+            from autobound.policy.roster_index import load_book
 
             expected = ("Expedition.book=" + lua_value(load_book()) + "\n").encode()
             require(files["roster.lua"] == sha256(expected).hexdigest(), "Roster book changed")

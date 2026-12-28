@@ -1,8 +1,5 @@
 """Keep path resolution and source provenance independent of working directory."""
 import ast
-import json
-import subprocess
-import sys
 import tempfile
 import unittest
 from importlib.util import find_spec
@@ -12,7 +9,7 @@ from autobound.checks.check_release import experiment_folders
 from autobound.cli import COMMANDS
 from autobound.core.records import digest, load
 from autobound.strategy.provenance import original_digest, same_snapshot
-from autobound.workspace import PROJECT, logical_name, lua_sources, source_file
+from autobound.workspace import LUA, PROJECT, logical_name, lua_group, source_file
 
 
 class Layout(unittest.TestCase):
@@ -27,23 +24,24 @@ class Layout(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Missing experiment manifest"):
                 list(experiment_folders(root))
 
-    def test_registered_commands_and_external_launcher(self):
+    def test_commands_resolve_to_their_registered_modules(self):
         for command, module in COMMANDS.items():
             with self.subTest(command=command):
                 self.assertEqual(Path(find_spec(module).origin), source_file(command + ".py"))
-        with tempfile.TemporaryDirectory() as tmp:
-            result = subprocess.run(
-                [sys.executable, "-B", "-X", "utf8", str(PROJECT / "ab.py"), "lua-sources"],
-                cwd=tmp, check=True, stdout=subprocess.PIPE,
-            )
-            self.assertEqual(json.loads(result.stdout), lua_sources())
-            self.assertEqual(list(Path(tmp).iterdir()), [])
 
     def test_versioned_lua_is_addressed_only_by_logical_name(self):
-        for key, path in lua_sources().items():
-            self.assertEqual(source_file(key), Path(path))
-            if Path(path).is_file():
-                self.assertEqual(logical_name(Path(path)), key)
+        keys = set()
+        for path in LUA.rglob("*"):
+            if path.is_file() and path.suffix in {".lua", ".json", ".toml", ".patch"}:
+                key = logical_name(path)
+                self.assertEqual(source_file(key), path)
+                self.assertNotIn(key, keys)
+                keys.add(key)
+        for group in ("Lab", "Expedition", "Strategy", "Practice"):
+            names = tuple(sorted(k for k in keys if k.startswith(group + "/") and k.endswith(".lua")))
+            self.assertEqual(lua_group(group), names)
+        with self.assertRaises(ValueError):
+            lua_group("unknown")
         for invalid in ("../config/pivot.json", "missing.py", "Lab/../README.md", str(PROJECT)):
             with self.subTest(name=invalid), self.assertRaises(ValueError):
                 source_file(invalid)

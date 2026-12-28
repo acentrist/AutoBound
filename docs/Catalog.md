@@ -154,6 +154,15 @@ The reference build is **27477013**, game **1.0.5**, Steam app **4459590**. The 
 | [constants](../output/build-27477013-a7026c71322c/constants.json), [upgrade labels](../output/build-27477013-a7026c71322c/upgrade_labels.json), [unlock links](../output/build-27477013-a7026c71322c/unlock_links.json) | Economy, growth, symbol weights, upgrade text and explicit unlock references | A label alone cannot establish whether a node is active. |
 | [function index](../output/build-27477013-a7026c71322c/function_index.json), [module tables](../output/build-27477013-a7026c71322c/module_tables.json) | 22 selected gameplay modules | Functions have names and type markers only. Function bodies, closures and execution order are outside this export. |
 
+## Check a capture without launching Slotbound
+
+```powershell
+$dest = Join-Path $env:TEMP ("AutoBound-Check-" + [guid]::NewGuid())
+.\scripts\Capture.ps1 -AssembleOnly -WithMechanics -OutDir $dest
+```
+
+The [builder](../autobound/capture/assemble_capture.py) checks the chosen options and writes the program, patch and source hashes under `$dest\capture`. Use a fresh destination. Omit `-WithMechanics` for the catalog alone, or replace it with `-Study` and a study name. The offline check reads the installed game files and leaves the game directory untouched.
+
 ## Refresh after an update
 
 Use PowerShell 7.2+ and Python 3.11+ on Windows. Steam must be running and Slotbound closed. Start in the project root.
@@ -181,7 +190,7 @@ This command fetches the pinned [Lovely v0.10.0 Windows archive](https://github.
 
 The mechanics tests run synchronously at the title screen. Leave the game alone until the process exits. They use private battlefields, local test callbacks and temporary in-memory substitutions. [The suite runner](../lua/capture/Lab/99_run.lua) disables dispatch to the Endless defeat recorder, achievement events and run reporting for the duration of the probes and gives the enemy decorators an empty discovery store. It restores the handlers on return or a caught Lua error. Normal Steam startup and shutdown still take place. The project does not inspect the player's save or verify the behavior of unrelated Steam services.
 
-The script refuses to replace an existing `winmm.dll` or interrupt a running game. It needs write access to the installed game's directory. Each run uses a fresh temporary mod directory, launches the game once through Steam, waits for an atomic snapshot, asks that test instance to close, then removes its own verified loader. It writes a new build folder and leaves the game closed. The scratch path printed at launch contains diagnostics. If startup fails, check `mods/status.txt` and `mods/lovely/log` under the printed path. A still-running process or a changed DLL can prevent removal. Follow the warning and check the file hash against the pinned digest in `.\scripts\Capture.ps1` before removing anything.
+The script refuses to replace an existing `winmm.dll` or interrupt a running game. It needs write access to the installed game's directory. Each run uses a fresh temporary mod directory, launches the game once through Steam, waits for an atomic snapshot, asks that test instance to close, then removes its own verified loader. It writes a new build folder and leaves the game closed. The scratch path printed at launch contains diagnostics. If startup fails, check `mods/status.txt` and `mods/lovely/log` under the printed path. A still-running process or a changed DLL can prevent removal. Follow the warning and check the file hash against [the pinned Lovely digest](../scripts/Lovely.ps1) before removing anything.
 
 The patch starts from the LÖVE 11.5 boot sequence. It schedules one collection after initialization and restores the original timer callback before collection. A direct text patch on this game's `main.lua` failed in testing because the runtime supplied LuaJIT bytecode. The working configuration targets the engine's text boot script. Catalog mode reads game definitions and query results. Lab mode also calls running Lua functions against declared inputs, including temporarily substituting callback environments and module-local state. The original game archive is unchanged. There is no UI driver.
 

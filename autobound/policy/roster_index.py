@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from autobound.catalog.build import GAME_FILES
-from autobound.core.luajit import lua_value, numeric
+from autobound.core.luajit import numeric
 from autobound.core.records import digest, load, require, write
 from autobound.mechanics import rules
 from autobound.workspace import PROJECT, source_file
@@ -186,7 +186,6 @@ def main():
     p.add_argument("--folder", type=Path, default=DEFAULT)
     p.add_argument("--import-mechanics", type=Path)
     p.add_argument("--catalog", type=Path)
-    p.add_argument("--lua", type=Path)
     a = p.parse_args()
     if a.import_mechanics:
         require(a.catalog and not (a.folder / SOURCE).exists(), "Use --catalog and a fresh folder")
@@ -194,12 +193,7 @@ def main():
         compile_book(src)
         a.folder.mkdir(parents=True, exist_ok=True)
         write(a.folder / SOURCE, src)
-    if a.lua:
-        book = load_book(a.folder)
-        with a.lua.open("x", encoding="utf-8", newline="\n") as out:
-            out.write("Expedition.book=" + lua_value(book) + "\n")
-    else:
-        book = build(load(a.folder / SOURCE), a.folder)
+    book = build(load(a.folder / SOURCE), a.folder)
     print(len(book["forms"]), "forms", len(book["skills"]), "skills", len(book["families"]), "signatures")
 
 

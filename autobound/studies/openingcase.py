@@ -10,7 +10,7 @@ from statistics import median
 from autobound.core.records import digest, load, require, write, write_csv
 from autobound.mechanics.journey import road
 from autobound.policy.policy_replay import observations
-from autobound.policy.roster_index import hash_object, lua_value
+from autobound.policy.roster_index import hash_object
 from autobound.studies import private_study
 from autobound.workspace import source_file
 
@@ -78,11 +78,8 @@ def config(files):
     return len(design())
 
 
-def embedded(file):
-    data=load(SOURCE)
-    require(data["labels"]==list(LABELS), "Wrong seeds")
-    with file.open("x",encoding="utf-8",newline="\n") as out:
-        out.write("Expedition.sample="+lua_value(data)+"\n")
+def verify_supply(data):
+    require(data["labels"] == list(LABELS), "Wrong seeds")
 
 
 def record(item, control):
@@ -172,16 +169,14 @@ def analyze(path):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
-    p.add_argument("--archive",action="store_true")
-    p.add_argument("--derive",action="store_true")
-    p.add_argument("--lua",action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--archive", action="store_true")
+    mode.add_argument("--derive", action="store_true")
     args=p.parse_args()
     if args.derive:
         require(not SOURCE.exists(),"Fixed supply already exists")
         SOURCE.parent.mkdir(parents=True,exist_ok=True)
         write(SOURCE,supply(args.folder))
-    elif args.lua:
-        embedded(args.folder)
     elif args.archive:
         print(private_study.archive(args.folder,analyze,OUTPUTS))
     else:

@@ -9,7 +9,6 @@ from pathlib import Path
 
 from autobound.core.records import digest, load, require, write, write_csv
 from autobound.policy.policy_replay import observations
-from autobound.policy.roster_index import lua_value
 from autobound.studies import private_study
 from autobound.workspace import source_file
 
@@ -351,16 +350,9 @@ def analyze(folder):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
-    mode = p.add_mutually_exclusive_group()
-    mode.add_argument("--lua", action="store_true")
-    mode.add_argument("--archive", action="store_true")
+    p.add_argument("--archive", action="store_true")
     args = p.parse_args()
-    if args.lua:
-        src = load(SOURCE)
-        verify_supply(src)
-        with args.folder.open("x", encoding="utf-8", newline="\n") as f:
-            f.write("Expedition.sample=" + lua_value(src) + "\n")
-    elif args.archive:
+    if args.archive:
         print(private_study.archive(args.folder, analyze, OUTPUTS))
     else:
         print(analyze(args.folder)["study_data"])
