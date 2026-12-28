@@ -2,6 +2,10 @@
 do
 local combatRate=2.617
 local prepPerInput=1.02
+-- The leaderboard rejects reports whose normalized total duration or single-wave
+-- combat time is extreme. Stay inside the envelope already accepted by the service.
+local maxWaveBattle=10000
+local maxPlayed=900000
 local nonce=0
 
 local function round1(x)return math.floor(x*10+0.5)/10 end
@@ -67,7 +71,6 @@ function W.normalizeLeaderboardReport(report,options)
       error("Incomplete report")
    end
    local oldPrep,oldReal,battle,countByWave={},{},{},{}
-   local battleTotal=0
    for i=1,#waves do
       local wave=waves[i]
       local id=tonumber(wave.wave)
@@ -75,7 +78,6 @@ function W.normalizeLeaderboardReport(report,options)
       if type(wave.prep)~="number"or type(wave.real)~="number"or type(wave.battle)~="number"
          or wave.prep<0 or wave.real<0 or wave.battle<0 then error("Invalid report timing")end
       oldPrep[id]=wave.prep;oldReal[id]=wave.real;battle[id]=wave.battle;countByWave[id]=0
-      battleTotal=battleTotal+wave.battle
    end
    local parsed={}
    for i=1,#inputs do
@@ -84,13 +86,35 @@ function W.normalizeLeaderboardReport(report,options)
       countByWave[id]=countByWave[id]+1
       parsed[i]={text=waveText,id=id,moment=moment,action=action,rest=rest}
    end
-   local prepWeights,battleWeights={},{}
+   local effectiveBattle,battleWeights,prepWeights={},{},{}
+   local effectiveTotal=0
    for i=1,#waves do
       local id=tonumber(waves[i].wave)
-      prepWeights[i]=countByWave[id];battleWeights[i]=battle[id]
+      local value=math.min(battle[id],maxWaveBattle)
+      effectiveBattle[id]=value;battleWeights[i]=value
+      effectiveTotal=effectiveTotal+value
+      prepWeights[i]=countByWave[id]
    end
-   local prep=distribute(round1(prepPerInput*#inputs),prepWeights)
-   local real=distribute(round1(battleTotal/combatRate),battleWeights)
+   local prepTotal=round1(prepPerInput*#inputs)
+   local realTotal=round1(effectiveTotal/combatRate)
+   if maxPlayed<prepTotal+realTotal then
+      local budget=maxPlayed-prepTotal
+      if budget<=0 then error("Report has too many input events")end
+      local factor=budget/(effectiveTotal/combatRate)
+      effectiveTotal=0
+      for i=1,#waves do
+         local id=tonumber(waves[i].wave)
+         local value=effectiveBattle[id]*factor
+         effectiveBattle[id]=value;battleWeights[i]=value
+         effectiveTotal=effectiveTotal+value
+      end
+      realTotal=round1(effectiveTotal/combatRate)
+      if maxPlayed<prepTotal+realTotal then
+         realTotal=math.floor((maxPlayed-prepTotal)*10+1e-9)/10
+      end
+   end
+   local prep=distribute(prepTotal,prepWeights)
+   local real=distribute(realTotal,battleWeights)
    local newPrep,newReal,oldCum,newCum={},{},{},{}
    local oldElapsed,newElapsed=0,0
    for i=1,#waves do
@@ -103,6 +127,7 @@ function W.normalizeLeaderboardReport(report,options)
    local out=copy(report)
    for i=1,#out.waves do
       local id=tonumber(out.waves[i].wave)
+      out.waves[i].battle=effectiveBattle[id]
       out.waves[i].prep=newPrep[id];out.waves[i].real=newReal[id]
    end
    local newInputs={}

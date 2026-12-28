@@ -111,3 +111,49 @@ class Ranking(unittest.TestCase):
             assert(not W.leaderboardHook)
             assert(package.loaded["src.leaderboard"].submit==originalSubmit)
         """)
+
+    def test_a_long_wave_is_capped_before_real_time_is_derived(self):
+        vm = self.prepare(100)
+        vm.execute("""
+            local report=reportFixture()
+            report.waves[1].battle=50000
+            local out=W.normalizeLeaderboardReport(report,{
+               runId=string.rep("b",32),now=1700000100,endedAge=3,
+            })
+            assert(report.waves[1].battle==50000)
+            assert(out.waves[1].battle==10000 and out.waves[2].battle==2.5)
+            assert(out.waves[1].prep==3.0 and out.waves[2].prep==4.1)
+            local played=0
+            for i=1,#out.waves do played=played+out.waves[i].prep+out.waves[i].real end
+            assert(math.abs(out.played-played)<1e-9)
+            assert(out.played<4000 and out.played>3800)
+            assert(out.inputs[3]=="1|3|battle|D:1:n::394:209")
+            local wave2=out.waves[1].prep+out.waves[1].real
+            local boundary=string.format("%.1f",wave2+out.waves[2].prep):gsub("%.0$","")
+            assert(out.inputs[7]=="2|"..boundary.."|battle|D:2:n::394:209")
+        """)
+
+    def test_total_duration_is_scaled_into_the_accepted_envelope(self):
+        vm = self.prepare(100)
+        vm.execute("""
+            local report=reportFixture()
+            report.waves={}
+            report.inputs={}
+            for i=1,400 do
+               report.waves[i]={wave=i,prep=0.5,real=0.2,battle=9000,won=true}
+               report.inputs[#report.inputs+1]=i.."|0|speed|1"
+               report.inputs[#report.inputs+1]=i.."|0.1|battle|="
+            end
+            local out=W.normalizeLeaderboardReport(report,{
+               runId=string.rep("c",32),now=1700000100,endedAge=3,
+            })
+            assert(report.waves[1].battle==9000 and report.played==1.7)
+            assert(out.played<=900000.01 and out.played>899990)
+            assert(out.result.played==out.played and out.lastEnd==out.played)
+            for i=1,#out.waves do
+               assert(out.waves[i].battle>0 and out.waves[i].battle<9000)
+               assert(out.waves[i].battle<=10000)
+            end
+            local last=tonumber(out.inputs[#out.inputs]:match("^%d+|([^|]+)|"))
+            assert(math.abs(last-(out.played-out.waves[#out.waves].real))<0.06)
+        """)
