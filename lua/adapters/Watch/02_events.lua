@@ -115,13 +115,14 @@ function W.issue(name,id,details,ack,guard,timeout,ready,invoke)
    end
    if icon and not visible(target)then return W.wait("equipped core in view")end
    local now=W.time()
-   local imprint=name=="intake"and c.via~="native"
+   -- Both panels publish their controls while sliding in from outside the view.
+   local slides=c.via=="target"and (name=="intake"or name=="menu_overwrite")
    local delay=inputDelay(name,c)
    local p={id=W.accepted+1,name=name,control=c,info=details,start=W.frame,issued=now,delay=delay,
-            last=now,invoke=invoke,imprint=imprint,icon=icon,sliding=imprint and not visible(target),
+            last=now,invoke=invoke,slides=slides,icon=icon,sliding=slides and not visible(target),
             deadline=now+(timeout or pacing.timeout),guard=guard,ready=ready,ack=ack}
    W.pending=p
-   if W.pointer then W.pointAt(p,target)end
+   if W.pointer and not p.sliding then W.pointAt(p,target)end
    W.record("request",{action=p.id,name=name,control=c,info=details})
    W.status(name)
    return true
@@ -170,7 +171,7 @@ function W.poll()
       end
       assert(target,"Lost control "..p.control.id.." for "..p.name)
       if p.icon then assert(W.coreButton(p.info.id)==p.control.id,"Equipped core changed")end
-      if (p.imprint or p.icon)and not visible(target)then p.sliding=true;return true end
+      if (p.slides or p.icon)and not visible(target)then p.sliding=true;return true end
       W.check(true)
       local step,done=deliver(p,target)
       if not step then

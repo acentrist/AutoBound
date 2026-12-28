@@ -28,6 +28,13 @@ local function confirmation(m)
    assert(rawequal(overwrite,run),"Save confirmation changed")
    return true
 end
+-- The menu accepts its own panel coordinates even while the Yes button is
+-- below the viewport. Its handler also closes the dialog and difficulty panel.
+local function confirmOverwrite()
+   local m=menu()
+   local r=assert(m.exitConfirm.rectYes,"Missing save confirmation button")
+   m._confirmPress(r.x+r.w*.5,r.y+r.h*.5)
+end
 local function entry(state,id)
    for i,v in ipairs(state.entries or {})do
       if v.id==id and not v.locked and not v.disabled then return i end
@@ -37,7 +44,13 @@ local function screen()
    if phase=="spin"then return "field"end
    if phase~="menu"then return "fade"end
    local m,flow=menu(),package.loaded["src.ui.flow"]
-   if confirmation(m)then return "overwrite","yes"end
+   if confirmation(m)then
+      if m.exitConfirm.leaving then return "overwrite"end
+      if m.exitConfirm.rectYes and type(m._confirmPress)=="function"then
+         return "overwrite","yes",confirmOverwrite
+      end
+      return "overwrite","yes"
+   end
    local a,e=flow.machine_select.state,flow.mode_select.state
    if shown(a)then
       if not idle(a)or (a.t or 0)<1.75 then return "nudge"end
@@ -178,7 +191,7 @@ local function prepare()
    end)
 end
 function W.title()
-   local label,id=screen()
+   local label,id,invoke=screen()
    if label=="field"then
       if not battlefield or not battlefield.endless or not ui or menuPlayTransition and menuPlayTransition.active then
          return W.wait("Nudge Stage 1 field")
@@ -208,6 +221,9 @@ function W.title()
          if label=="nudge"then W.nudgeChosen=true end
          return {screen=after}
       end
-   end,function()local current,control=screen();return current==label and control==id end,menuTimeout)
+   end,function()
+      local current,control=screen()
+      return current==label and control==id
+   end,menuTimeout,nil,invoke)
 end
 end

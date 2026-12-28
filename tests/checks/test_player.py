@@ -207,6 +207,48 @@ class LiveControls(unittest.TestCase):
         end
         """, waves=1)
 
+    def test_save_confirmation_starts_below_the_view_in_any_language(self):
+        for speed, handler in ((1, True), (10000, True), (None, True), (10000, False)):
+            with self.subTest(speed=speed, handler=handler):
+                program, _, _ = assemble.compose(1, speed=speed)
+                self.play("handler=" + lua_value(handler) + ";useNative=" + lua_value(handler and speed != 1) + """
+                makeNativeSave()
+                local c=mainmenu.exitConfirm
+                local targets,click=Controller.bridge.targets,Controller.clickAt
+                local direct,visible=0,0
+                function duringPlay(n)
+                   if not c.active or n<c.ready then return end
+                   c.prompt="保存データを上書きしますか？"
+                   -- The actual dialog first exposes Yes 54 units below the viewport.
+                   local y=n<c.ready+30 and ui.virtual.H+54 or ui.virtual.H-47
+                   c.rectYes={id="yes",x=241,y=y,w=40,h=20}
+                end
+                Controller.bridge.targets=function(ctx)
+                   local list=targets(ctx)
+                   if ctx=="confirm"and c.rectYes then list[1]=c.rectYes end
+                   return list
+                end
+                if handler then
+                   function mainmenu._confirmPress(x,y)
+                      assert(useNative and x==261 and y==ui.virtual.H+64)
+                      direct=direct+1
+                      click(720)
+                   end
+                end
+                Controller.clickAt=function(x,y,...)
+                   if c.active then
+                      assert(not useNative and x==261 and y==ui.virtual.H-37)
+                      visible=visible+1
+                      return click(720)
+                   end
+                   return click(x,y,...)
+                end
+                function afterStop(calls,actions)
+                   assert(direct+visible==1 and actions[720]==1 and not actions[760])
+                   assert(calls.wave==1 and battlefield.wave.id==1)
+                end
+                """, program=program)
+
     def test_physical_clicks_cannot_interfere_with_automatic_overwrite(self):
         for on_release in (False, True):
             with self.subTest(on_release=on_release):
