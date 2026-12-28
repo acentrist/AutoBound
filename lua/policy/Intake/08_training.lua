@@ -95,10 +95,10 @@ do
    function F.trainingTask(t)
       local line = t.controllers or t.archers
       local leader = t.seraph
-      -- Early transfers can fill an open slot with Earthquake. A completed
-      -- Chain distinguishes the late hand from that incidental mark.
+      -- Ignore incidental early Earthquakes. The five-seat line deliberately
+      -- trains the lead before the first exchange, well before Chain.
       local chained = level(t.hero, "chain") == finalLevel
-      t.leadQuake = chained and F.quakeLead(leader)
+      t.leadQuake = t.prepareLead or chained and F.quakeLead(leader)
       local capacity = level(leader, "overlord")
       if capacity < F.lineup.firstCapacity then
          return capacity == 0 and "first_recruit" or "recruits"
@@ -128,8 +128,7 @@ do
       if t.search then return t.search.task end
       t.split, t.complete = splitReceiver(t)
       if t.split then return "soul_split" end
-      -- Keep the original recruitment and Phantom transitions. Only then
-      -- add an independent ranged stun in case both melee sources fall.
+      -- Bash and the six-seat lead still wait for the full Phantom hand.
       if t.complete and chained and F.crowdReady(t.hero) then
          t.leadQuake = true
          -- Advanced W and Legendary W can train different fighters on one spin.

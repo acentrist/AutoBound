@@ -732,7 +732,7 @@
     {
       "name": "Intake/08_training.lua",
       "path": "lua/policy/Intake/08_training.lua",
-      "sha256": "e3e02bbc089f729bc82cdbd4879672403bc2f936301dcbcf52eb9affd3f07caa"
+      "sha256": "204f6a08c8be7a58d6138325f20776e3212c6193d4ea7cbea92328dea4cb49f7"
     },
     {
       "name": "Intake/10_prism.lua",
@@ -747,7 +747,7 @@
     {
       "name": "Intake/15_specialists.lua",
       "path": "lua/policy/Intake/15_specialists.lua",
-      "sha256": "f9f27883bd941b022dd48c6b5752604d3ebecbfb0d4665d752dbab7a96276e76"
+      "sha256": "a63a03dc6422308c0ea99edc6e748ef264e8d5d362ae9b672b2de4cd224e6c49"
     },
     {
       "name": "Intake/20_roles.lua",

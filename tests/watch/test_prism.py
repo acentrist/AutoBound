@@ -355,10 +355,74 @@ class Prism(unittest.TestCase):
         assert(F.shop(hand,v.units,c).id=="48")
         """)
 
+    def test_five_supports_train_the_lead_before_either_exchange(self):
+        self.vm.execute("""
+        for _,second in ipairs({false,true})do
+           settled(true)
+           if second then v.units[7].owner="A10"end
+           local candidate=add("A",second and "rare"or "prism")
+           for n=1,5 do
+              local donor=add("W","legendary")
+              local t=F.roster(v)
+              assert(not t.exchange and not t.search and not t.keep[candidate.id])
+              assert(t.keep[3]and t.task=="lead_quake"and F.supply(v,t).target=="W")
+              local a=F.absorb(v,t,donor.id,false)
+              assert(a.receiver==lead.id)
+              local op,slot=F.imprint(lead,donor,a.imprints,v.context)
+              local out=T.apply(lead,donor,op,slot)
+              lead.level,lead.imprints=out.level,out.imprints
+              assert(T.mark(lead,"earthquake")==n and F.quakeLead(lead))
+              assert(table.remove(v.units)==donor)
+              v.used=v.used-1
+              -- Rebuild from the field on a Judgement, without Chain or followers.
+              local follower=table.remove(v.units,8)
+              assert(follower.follower)
+              v.context.judgement=true
+              local normal=add("D","normal")
+              t=F.roster(v)
+              assert(t.leadQuake and not t.exchange)
+              a=F.absorb(v,t,normal.id,false)
+              assert(a.receiver==lead.id and F.imprint(lead,normal,a.imprints,v.context)=="convert")
+              assert(table.remove(v.units)==normal)
+              v.used=v.used-1
+              table.insert(v.units,8,follower)
+              v.context.judgement=false
+           end
+           local t=F.roster(v)
+           assert(t.exchange and t.exchange.receiver==candidate.id and t.task=="earthquake")
+           assert(t.leadQuake and not t.bash and not t.split)
+        end
+        """)
+
+    def test_keep_the_veteran_before_and_during_terminal_waves(self):
+        self.vm.execute("""
+        for _,heavy in ipairs({false,true})do
+           settled(heavy)
+           if heavy then lead.imprints[5]=mark("earthquake")end
+           v.units[7].owner="A10"
+           local candidate=heavy and add("A","rare")or add("D","advanced")
+           for wave=1023,1031 do
+              v.wave=wave
+              local gear=v.context.gear
+              v.context=V.context(wave)
+              v.context.gear=gear
+              local t=F.roster(v)
+              if wave==1024 or wave==1025 or wave==1029 or wave==1030 then
+                 assert(not t.exchange and not t.search and t.keep[3]and not t.keep[candidate.id])
+                 local a=F.absorb(v,t,nil,false)
+                 assert(a.victim==candidate.id and t.keep[a.receiver])
+              else
+                 assert(t.exchange and t.exchange.receiver==candidate.id)
+              end
+           end
+        end
+        """)
+
     def test_late_exchanges_are_one_for_one_and_keep_four_trained_archers(self):
         self.vm.execute("""
         for _,heavy in ipairs({false,true})do
            settled(heavy)
+           if heavy then lead.imprints[5]=mark("earthquake")end
            local new={}
            local second=heavy and {"A","rare","demolitionist","A06"}or {"D","advanced","frankenstein","D04"}
            for i,stage in ipairs({{"A","prism","eclipse","A10"},second})do

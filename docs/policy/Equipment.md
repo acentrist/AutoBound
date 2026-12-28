@@ -125,6 +125,12 @@ The player retains the existing items. It uses the smaller step in [late crowds]
 
 ### Earthquake on the lead
 
+In a five-support run, a trained Seraph went into a new Demolitionist on W1024. The new archer reached Blind 2 and entered W1025 Judgement without Earthquake. The number of archers carrying both marks fell from five to four. All four followers disappeared between 189.6 and 265.8 battle seconds. The wave ended in defeat. The record does not show which attacks killed them.
+
+The [W1025 comparison](../../output/stage1-27477013/expeditions/compact_earthquake.csv) tests the interval before the replacement learns Earthquake. It uses a supplied team with Phantom LV1081, recruiting Seraph LV60272, three trained support Seraphs, Eclipse and Demolitionist with Timeless 1 and Blind 2. Each pair used the same starting roster, four followers and six enemy spawns. Only the lead's Relentless 5 changed to Earthquake 5. The original run's exact traits, follower positions and random draws were unavailable.
+
+Both setups won all four trials at 7 base HP. Earthquake reduced the total time with at least one enemy free of Blind, stun and time stop from 33.49 to 13.59 battle seconds. Active followers at the last sample totaled 14 of 16 with Relentless and 16 of 16 with Earthquake. These results support [training the lead before a five-slot exchange](Lineup.md#two-engineers-after-w1000). They do not establish a win rate.
+
 One run lost base HP on W1326, W1329 and W1337. Each settlement recorded 16 allied deaths. The record lacks individual death order, follower positions and imprint levels. It cannot identify which unit fell first.
 
 The [battle samples](../../output/stage1-27477013/expeditions/lead_earthquake.csv) compare Relentless 5 with [Earthquake on the recruiting Seraph](Lineup.md#earthquake-on-the-recruiting-seraph). Both use a supplied two-Engineer team, Phantom with Chain 5, one Soul Split 5 and four Orc Veterans. Exposure counts battle seconds with at least one living enemy free of Blind, stun and time stop. Detached souls are excluded. Active followers are sampled just before settlement or cutoff. The roster can still list recruits who fell in combat.

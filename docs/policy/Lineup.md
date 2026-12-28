@@ -30,7 +30,9 @@ All imprints below target level 5 unless marked **4**. For each awakening, take 
 
 ## Two Engineers after W1000
 
-The [late formation](../../lua/policy/Intake/15_specialists.lua) waits until W1001 or later, all eight target items are maxed, four followers can stay and the field is outside pressure, boss and Judgement waves. The lead needs all five target marks. Phantom needs Earthquake 5. The starting supports must be fully trained, single-slot Seraphs.
+The [late formation](../../lua/policy/Intake/15_specialists.lua) starts at W1001 or later. Each exchange requires all eight items at their purchase caps, four followers who can stay, a trained lead and Earthquake 5 on Phantom. Start with fully trained, single-slot Seraphs. Postpone exchanges under pressure, on a boss or Judgement wave, and on the wave immediately before either encounter.
+
+With **five support slots**, train [Earthquake 5 on the lead](#earthquake-on-the-recruiting-seraph) before the first exchange. Check it again before the second. This keeps five ranged Earthquake users while a new Engineer waits for its first Legendary W. With **six support slots**, five trained supports remain during each exchange.
 
 1. Wait for a fresh, unlocked, single-slot Prism A. Train it as **Eclipse**.
 2. Keep five archer supports in the final line. With six support slots, recruit an Advanced D for **Frankenstein**. With five, use a Rare A for **Demolitionist**. Other budgets keep the previous allocation.
@@ -52,13 +54,15 @@ Only the [strongest Majesty applies](../mechanics/Combat.md#paired-imprints-and-
 
 ## Earthquake on the recruiting Seraph
 
-Keep Relentless through recruitment and training. Once the full line has both trained Engineers, Soul Split 5 and Phantom’s Chain 5, target W on spins. Prefer Legendary W in Omen and favor Stones with more Legendary draws until Earthquake 5. The first match replaces Relentless on the lead. Keep Overlord, Majesty, Execute and Transfer intact.
+Keep Relentless through recruitment. With five support slots, start the switch when the team qualifies for an Engineer exchange. With six, wait for both trained Engineers, Soul Split 5 and Phantom’s Chain 5.
+
+Target W on spins. Prefer Legendary W in Omen and favor Stones with more Legendary draws until Earthquake 5. The first match replaces Relentless on the lead. Keep Overlord, Majesty, Execute and Transfer intact.
 
 The lead trades its stacking attack speed bonus for another chance to stun every enemy from range. This helps protect the followers when the front line loses control. Some fights take longer. See the [late battle comparison](Equipment.md#earthquake-on-the-lead).
 
 ## Bash on the control Seraphs
 
-During the same W spins, use Advanced W to replace Volley on each remaining control Seraph. Finish one at a time. Pick the highest unfinished Bash level first, then the lowest fighter ID. Read the marks again after each absorption and on resume. Preserve Blind 5, Earthquake 5, Relentless 5 and Transfer 4. Leave the Soul Split holder and both Engineers alone.
+After both Engineers, Soul Split 5 and Phantom’s Chain 5, use Advanced W to replace Volley on each remaining control Seraph. Finish one at a time. Pick the highest unfinished Bash level first, then the lowest fighter ID. Read the marks again after each absorption and on resume. Preserve Blind 5, Earthquake 5, Relentless 5 and Transfer 4. Leave the Soul Split holder and both Engineers alone.
 
 Once the lead has Earthquake 5, prefer Advanced W in Omen and favor Advanced draws until every control Seraph has Bash 5. Then return to A. The extra stuns can [prevent Grimwolf from summoning wolves](../research/Scaling.md#stopping-grimwolf-summons).
 

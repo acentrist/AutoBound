@@ -22,10 +22,15 @@ do
    end
    local function safe(t)
       local c = t.context
+      -- A new Engineer can enter battle without either control mark.
+      -- Keep the veteran through the approach to a terminal wave.
+      local upcoming = V.context(c.wave + 1)
       if
          c.pressure
          or c.boss
          or c.judgement
+         or upcoming.boss
+         or upcoming.judgement
          or #t.followers ~= F.lineup.followers
          or not equipped(c)
       then
@@ -75,6 +80,8 @@ do
       end
       -- Keep five ranged supports at the end even when a carry costs two slots.
       local stages = seats == maxSupport and full or compact
+      -- Preserve an in-progress lead hand even on a resumed, unsafe field.
+      if stages == compact then t.prepareLead = F.quakeLead(t.seraph) end
       -- Reserve every trained Seraph before recognizing any new class.
       -- Only a confirmed exchange can free one of those seats.
       local veterans = {}
@@ -117,6 +124,12 @@ do
       if
          not F.trained(t.seraph, true) or P.count(t.hero, "earthquake") < F.controlLevels.earthquake
       then
+         return line
+      end
+      -- Five seats leave only four Earthquakes during retraining. Finish
+      -- the fifth ranged source on the lead before releasing either veteran.
+      if stages == compact and not t.prepareLead then
+         t.prepareLead = true
          return line
       end
       -- A fresh body can reach its final class from a single veteran. Keep
