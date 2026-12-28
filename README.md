@@ -1,41 +1,48 @@
 # AutoBound
 
-AutoBound plays one Stage 1 Endless run in Slotbound on Windows. It picks cores, shops, spins, trains the team and runs each battle until defeat or manual takeover.
+AutoBound automates **Stage 1 Endless** in Slotbound. It spins the reels, chooses cores, and buys items, then upgrades and deploys your team for each battle. It stops on defeat.
 
-## Run
+## Quick start
 
-- Install [PowerShell 7.2+](https://aka.ms/powershell) and check the [required unlocks](docs/Player.md#before-you-start).
-- Start Steam and close Slotbound.
+- Windows with [PowerShell 7.2 or later](https://aka.ms/powershell)
+- Slotbound installed through Steam with everything unlocked
+
+Clone the repository once in PowerShell.
 
 ```powershell
 git clone https://github.com/acentrist/AutoBound.git
-cd AutoBound
-.\AutoBound.cmd
+Set-Location AutoBound
 ```
 
-| Command | Controls | Existing save | Empty slot |
-|---|---|---|---|
-| `.\AutoBound.cmd` | Fast | Wait for Yes / No | Start W1 |
-| `.\AutoBound.cmd -Normal` | Normal | Wait for Yes / No | Start W1 |
-| `.\AutoBound.cmd -Resume` | Fast | Resume | Stop |
-| `.\AutoBound.cmd -Normal -Resume` | Normal | Resume | Stop |
+Keep Steam running. If Slotbound is open, exit it first. AutoBound launches the game through Steam and loads Lovely automatically.
 
-- **Yes** replaces the save and starts W1. **No** keeps the save and returns control to you.
-- `-Fast` (default) uses quick inputs. `-Normal` shows the cursor. Both use the in-game 1×–3× battle speed.
-- For leaderboard runs, omit `-Speed`. Every [accelerated test](docs/Speed.md#leaderboard-results) ended **Not ranked**.
-- `-Resume` requires a compatible Stage 1 Endless save. [Record the last few waves](docs/Player.md#record-the-last-few-waves).
+Run either command below from the `AutoBound` folder. Both target **100× speed**. Keep the terminal open to monitor progress.
+
+### Start at wave 1
+
+```powershell
+.\AutoBound.cmd -Speed 100
+```
+
+- If prompted, choose **Yes** to replace your save or **No** to cancel.
+- Stone purchases spend Originite from your profile. Add `-SkipStand` to skip them.
+
+### Continue a saved run
+
+```powershell
+.\AutoBound.cmd -Speed 100 -Resume
+```
+
+If there’s no compatible save, AutoBound stops.
+
+For a visible cursor and the usual 1×–3× battle speed, replace `-Speed 100` with `-Normal` in either command.
 
 ## Controls
 
-- **F8** — Take manual control.
-- **F9** — Resume automation in the same game.
-- **Ctrl+C** or **Q** in the terminal — End automation and leave Slotbound open.
+- **F8** in Slotbound pauses automation and gives you control.
+- **F9** resumes automation in the same session.
+- **Q** or **Ctrl+C** in the terminal stops AutoBound and leaves Slotbound open.
 
-## Develop
+## Development
 
-Use Python 3.11+ for development. [Player guide](docs/Player.md) · [Architecture](docs/Architecture.md) · [Game data](docs/Catalog.md) · [Equipment](docs/Equipment.md) · [Timing](docs/Speed.md#late-wave-timing)
-
-```powershell
-python -m autobound player-inputs --write
-python -m unittest discover -s tests -t . -q
-```
+Read [Architecture and verification](docs/Architecture.md), then find the relevant guide in the [documentation index](docs/README.md).
