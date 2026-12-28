@@ -13,7 +13,7 @@ class BatchClock(unittest.TestCase):
     def setUpClass(cls):
         cls.programs = {
             speed: assemble.compose(speed=speed)[0].removesuffix("return true\n") + "_G.W=Watch"
-            for speed in (1, 2, 100, 1000)
+            for speed in (None, 1, 2, 100, 1000, 10000)
         }
 
     def setUp(self):
@@ -78,11 +78,101 @@ class BatchClock(unittest.TestCase):
         """)
 
     def test_acceleration_enables_direct_input_without_the_cursor(self):
-        for speed in (2, 100, 1000):
+        for speed in (None, 2, 100, 1000, 10000):
             with self.subTest(speed=speed), LuaState(DLL) as vm:
                 vm.execute(Path(__file__).with_name("scene.lua").read_text(encoding="utf8"))
                 vm.execute(self.programs[speed])
                 vm.execute("assert(W.fast and not W.pointer and not W.pointerStats)")
+
+    def test_maximum_uses_available_time_and_rechecks_control(self):
+        self.launch(None)
+        self.vm.execute("""
+            combat(1350,40)
+            local boss={hp=5,blindT=15}
+            battlefield.enemies={boss}
+            cost=.011
+            function onUpdate()boss.blindT=0 end
+            love.update(.000001)
+            assert(ticks==3 and log[1].dt==.1 and log[1].rate==3)
+            assert(log[2].dt==1/60 and log[2].rate==1)
+            assert(up.getBattleSpeedMultiplier==original)
+            cost=.004
+            love.update(30)
+            assert(ticks==11)
+            cost=0
+            love.update(.016)
+            assert(ticks==12)
+            cost=.04
+            love.update(.016)
+            assert(ticks==13)
+        """)
+
+    def test_maximum_yields_for_a_draw_when_idle_and_during_confirmations(self):
+        self.launch(None)
+        self.vm.execute("""
+            cost=.0001
+            love.update(.01)
+            assert(ticks>=36 and ticks<40 and now<.01)
+            local function once()
+               local n=ticks
+               love.update(.012)
+               assert(ticks==n+1 and log[ticks].dt==.012)
+            end
+            mainmenu.exitConfirm.active=true
+            once()
+            mainmenu.exitConfirm.active=false
+            W.prompt={}
+            once()
+            W.prompt=nil
+            love.handlers.keypressed("f8","f8",false)
+            once()
+            love.draw()
+            assert(W.manual)
+            once()
+            love.handlers.keypressed("f9","f9",false)
+            love.draw()
+            assert(not W.manual)
+            combat(1200,3)
+            ui.pauseOverlayState={active=true}
+            once()
+            ui.pauseOverlayState=nil
+            cost=.011
+            local n=ticks
+            love.update(.016)
+            assert(ticks==n+3)
+        """)
+
+    def test_maximum_stops_at_defeat_and_restores_native_updates(self):
+        self.launch(None)
+        self.vm.execute("""
+            combat(1350,40)
+            battlefield.enemies={{hp=5,blindT=15}}
+            cost=.001
+            function onUpdate()
+               if ticks==4 then
+                  battlefield.gameOver=true
+                  battlefield.baseHP=0
+                  battlefield._waveResolvedVictory=false
+               end
+            end
+            love.update(.01)
+            assert(ticks==4 and not W.done and up.getBattleSpeedMultiplier==original)
+            love.draw()
+            assert(W.done and W.closed==1350 and W.hp==0 and not W.inBattle)
+            assert(love.update==simulate and W.accepted==0)
+            love.update(.013)
+            assert(ticks==5 and log[5].dt==.013 and log[5].rate==1)
+        """)
+
+    def test_large_numeric_target_still_obeys_its_quota(self):
+        self.launch(10000)
+        self.vm.execute("""
+            cost=.0001
+            love.update(.00001)
+            assert(ticks==6)
+            love.update(0)
+            assert(ticks==6)
+        """)
 
     def test_time_budget_and_no_catchup_after_minimizing(self):
         self.launch()

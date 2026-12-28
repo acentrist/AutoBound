@@ -70,7 +70,8 @@ def reviewed_tables():
 def compose(waves=0, *, speed=1, resume=False, skip_stand=False):
     require(type(waves) is int and 0 <= waves <= 9999, "Invalid wave horizon")
     require(all(type(x) is bool for x in (resume, skip_stand)), "Invalid player settings")
-    require(type(speed) is int and 1 <= speed <= 1000, "Invalid speed target")
+    # None means no fixed multiplier. The normal player always passes 1.
+    require(speed is None or (type(speed) is int and speed > 0), "Invalid speed target")
     options = dict(waves=waves, build=BUILD, speed=speed, resume=resume, skipStand=skip_stand)
     book, names, final_classes = reviewed_tables()
     text = ["local Expedition={}", "Expedition.deployment=" + lua_value(asdict(FIELD)),

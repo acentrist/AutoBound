@@ -2,7 +2,8 @@
 [CmdletBinding(PositionalBinding=$false)]
 param(
     [ValidateRange(0,9999)][int]$Waves = 0,
-    [ValidateRange(1,1000)][int]$Speed = 1,
+    [switch]$Speed,
+    [Parameter(Position=0)][string]$Multiplier,
     [string]$GameDir,
     [string]$SteamExe,
     [string]$LovelyZip,
@@ -13,6 +14,21 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+
+# PowerShell switches cannot take optional values. Only -Speed accepts a
+# positional number. An omitted switch uses the native clock, a bare one
+# leaves the target unset so the player can use the whole frame budget.
+$target = 1
+if ($PSBoundParameters.ContainsKey('Multiplier')) {
+    if (!$Speed -or $Multiplier -notmatch '^[0-9]+$' -or ![int]::TryParse($Multiplier, [ref]$target) -or $target -lt 1) {
+        $message = 'Use -Speed on its own or with a positive whole number, e.g. -Speed 100.'
+        if ($AssembleOnly) { throw $message }
+        [Console]::Error.WriteLine($message)
+        exit 1
+    }
+} elseif ($Speed) {
+    $target = $null
+}
 
 function Assert-SlotboundClosed {
     if (Get-Process -Name Slotbound -ErrorAction SilentlyContinue) {
@@ -66,7 +82,7 @@ try {
         }
         $channel = $id
     }
-    $player.Assemble($GameDir, $RunDir, $Waves, $Speed, [bool]$Resume, [bool]$SkipStand, $channel)
+    $player.Assemble($GameDir, $RunDir, $Waves, $target, [bool]$Resume, [bool]$SkipStand, $channel)
     if ($player.InstalledBuild -ne $player.Build) {
         Write-Warning (("Slotbound build {0} is newer than catalog {1}. Continuing with runtime checks. " +
                        "An incompatible screen, save or transaction will stop this run.") -f $player.InstalledBuild, $player.Build)
@@ -116,10 +132,12 @@ try {
         if ($SkipStand) { Write-Host 'Skipping the opening Stone stand.' }
         else { Write-Host 'On a new run, Stone purchases use Originite from your profile.' }
     }
-    if ($Speed -gt 1) {
-        Write-Warning "Accelerated game clock ($($Speed)x target). Runs can end as Not ranked. Omit -Speed to keep the game clock."
+    if ($target -eq 1) {
+        Write-Host 'Normal mode. Showing the in-game cursor and using the selected battle speed.'
+    } else {
+        $pace = if ($null -eq $target) { 'maximum speed' } else { "${target}x target" }
+        Write-Warning "Accelerated game clock ($pace). Runs can end as Not ranked. Omit -Speed to keep the game clock."
     }
-    else { Write-Host 'Normal mode. Showing the in-game cursor and using the selected battle speed.' }
     Write-Host 'In Slotbound, press F8 for manual control or F9 to resume AutoBound.'
     Write-Host 'Press Ctrl+C or Q here to stop AutoBound and leave Slotbound open.'
     Start-Process -FilePath $SteamExe -WindowStyle Hidden -ArgumentList @('-applaunch',[string]$player.SteamId,'--disable-console','--mod-dir',('"'+$mods+'"'))

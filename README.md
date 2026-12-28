@@ -21,7 +21,7 @@ Run these commands from the `AutoBound` folder. Keep the terminal open to monito
 ### Start at wave 1
 
 ```powershell
-.\AutoBound.cmd -Speed 100
+.\AutoBound.cmd -Speed
 ```
 
 - If prompted, choose **Yes** to replace your save or **No** to cancel.
@@ -30,15 +30,16 @@ Run these commands from the `AutoBound` folder. Keep the terminal open to monito
 ### Continue a saved run
 
 ```powershell
-.\AutoBound.cmd -Speed 100 -Resume
+.\AutoBound.cmd -Speed -Resume
 ```
 
 If there’s no compatible save, AutoBound stops.
 
 ### Speed
 
-- Both examples target **100× speed** and skip the cursor animation.
-- Omit `-Speed 100` to show the cursor and use the in-game 1×–3× speed. Run `.\AutoBound.cmd` to start or `.\AutoBound.cmd -Resume` to continue.
+- `-Speed` runs as fast as the PC allows while keeping the game visible.
+- `-Speed 100` targets 100×. Replace `100` with another positive integer to set a different target.
+- Omit `-Speed` to show the cursor and use the in-game 1×–3× speed.
 
 ## Controls
 

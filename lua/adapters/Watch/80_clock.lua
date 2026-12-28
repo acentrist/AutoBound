@@ -3,8 +3,15 @@ do
 local tick=1/60
 local budget=.030
 local maximumGap=.050
+-- Uncapped play uses the same steps as a high fixed target. It removes
+-- the multiplier quota, never the wall-clock deadline or combat checks.
+local uncapped=W.speed==nil
+local largeSteps=uncapped or W.speed>=60
+local allowBoost=uncapped or W.speed>=100
+local revealCredit=uncapped and 1 or 1-1/W.speed
 local function suspended()
    if W.done or W.manual or W.stopKey or W.prompt or not W.readyAt or love.keyboard.isDown("f8")then return true end
+   if W.b and W.b.gameOver then return true end
    if phase=="menu"then
       local menu=package.loaded["src.ui.mainmenu"]
       return menu and menu.exitConfirm and menu.exitConfirm.active
@@ -59,7 +66,7 @@ local function fieldTick(step)
    if h and h.active and h.mode~="detail"and h.offers and #h.offers==3 then
       local card=h.left and not h.left.done and h.left or h.mid and not h.mid.done and h.mid or h.right
       if card and card.done==false and type(card.started)=="number"then
-         card.started=math.max(0,card.started-step*(1-1/W.speed))
+         card.started=math.max(0,card.started-step*revealCredit)
       end
    end
    local p=W.pending
@@ -77,6 +84,14 @@ local function fieldTick(step)
       p.drawn=true
       return true
    end
+end
+
+-- Menu targets and the next purchase need a new draw. Avoid spending
+-- the entire CPU budget advancing an idle screen between two choices.
+local function readyToDraw()
+   if not W.started then return W.simTime>=W.readyAt end
+   if W.pending and W.pending.up and roster[W.pending.name]then return false end
+   return not uiLocked and not (slot and W.spinning())
 end
 
 -- Slotbound clamps incoming combat steps at 0.1s. Large steps cost
@@ -112,7 +127,7 @@ local function fieldStep()
    return 6*tick
 end
 local function stepFor(combat)
-   if W.speed<60 then return tick,1 end
+   if not largeSteps then return tick,1 end
    if not combat then return fieldStep(),1 end
    local seconds=W.b._waveTimeAcc or 0
    if W.wave<=openingEnd or seconds<2 then return tick,1 end
@@ -124,7 +139,7 @@ local function stepFor(combat)
    -- On an ordinary field, Earthquake can stun a crowd even though
    -- only one target is blind. Give fresh threats time to enter range.
    if W.wave%50~=0 and seconds>=3 and (living>1 or stun>=2)then
-      if W.speed>=100 then
+      if allowBoost then
          if stun>=8 then return battleStep,3 end
          if stun>=2 then return battleStep,2 end
       end
@@ -138,7 +153,7 @@ local function stepFor(combat)
    -- on the gate, even if the boss summons additional enemies.
    if blind<2 then return tick,1 end
    if blind<4 then return 3*tick,1 end
-   if blind<8 or W.speed<100 then return battleStep,1 end
+   if blind<8 or not allowBoost then return battleStep,1 end
    if blind<12 then return battleStep,2 end
    return battleStep,3
 end
@@ -170,18 +185,24 @@ function W.batchUpdates()
          credit=0
          return advance(dt,1)
       end
-      local start=W.time()
-      credit=math.min(credit+dt*W.speed,maximumGap*W.speed)
+      local last=W.time()
+      local deadline=last+budget
       local combat=W.inBattle
+      local redrawAt=uncapped and not combat and W.simTime+W.pacing.menuSettle
       local native=1
-      if combat and W.b.battleFastForward then
-         native=math.max(1,math.min(3,W.b.battleFastForwardLevel or 1))
+      if not uncapped then
+         credit=math.min(credit+dt*W.speed,maximumGap*W.speed)
+         if combat and W.b.battleFastForward then
+            native=math.max(1,math.min(3,W.b.battleFastForwardLevel or 1))
+         end
       end
       while true do
          local step,scale=stepFor(combat)
-         local cost=step*scale*native
-         if credit<cost then break end
-         credit=credit-cost
+         if not uncapped then
+            local cost=step*scale*native
+            if credit<cost then break end
+            credit=credit-cost
+         end
          advance(step,scale)
          if W.done then return end
          if combat then
@@ -192,7 +213,12 @@ function W.batchUpdates()
             if W.b.mode~="spin"or W.b.gameOver or W.b~=battlefield then break end
             if fieldTick(step)then break end
          end
-         if suspended()or W.time()-start>=budget then break end
+         if redrawAt and W.simTime>=redrawAt and readyToDraw()then break end
+         if suspended()then break end
+         local now=W.time()
+         -- With no multiplier quota, a stalled timer must still yield.
+         if now>=deadline or uncapped and now<=last then break end
+         last=now
       end
    end
    local function wrapped(dt)

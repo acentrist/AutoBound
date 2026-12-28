@@ -7,7 +7,7 @@ Use [Quick start](../README.md) for installation. AutoBound plays one Stage 1 En
 From the checkout root, run this command to start at W1.
 
 ```powershell
-.\AutoBound.cmd -Speed 100
+.\AutoBound.cmd -Speed
 ```
 
 - If Slotbound asks to replace a save, AutoBound waits for your click. **Yes** starts over. **No** cancels and gives you manual control.
@@ -16,10 +16,11 @@ From the checkout root, run this command to start at W1.
 
 ## Choosing a pace
 
-- By default, AutoBound shows the in-game cursor and respects the selected 1×, 2× or 3× battle speed. Moving your mouse temporarily restores the regular cursor. The Windows pointer stays under your control.
-- Add `-Speed 100` to skip cursor movement and target 100× across preparation and combat. Crowded battles can run much slower. Acceleration can change run timing. Ranking is not guaranteed.
+- **Maximum** — Use `-Speed` alone to run as fast as possible between draws. Add `-Resume` to continue a saved run.
+- **Fixed target** — Use `-Speed 100` for 100× or supply another positive integer, such as `-Speed 10000`. A higher target only helps when the PC has time for more updates.
+- **Normal** — Omit `-Speed` or use `-Speed 1` to show the cursor and use the selected 1×, 2× or 3× battle speed. Moving your mouse temporarily restores the regular cursor. The Windows pointer stays under your control.
 
-`-Speed` accepts integers from 1 to 1000. A value of 1 uses the default controls. Values of 2 or higher enable acceleration. In either mode, you can hover to inspect units and use the in-game speed controls. AutoBound filters other gameplay inputs while it has control.
+Accelerated play skips cursor animation. The terminal shows the actual battle speed, which can drop in crowded fights. Acceleration can change outcomes. Ranking is not guaranteed. You can hover to inspect units and use the in-game speed controls in all modes.
 
 ## Stop and resume
 
@@ -30,7 +31,7 @@ From the checkout root, run this command to start at W1.
 
 ### Record the last few waves
 
-1. Run `.\AutoBound.cmd -Speed 100 -Waves 1597`. Add `-Resume` if you already have a save. The limit is the final wave number, so both commands stop after clearing W1597.
+1. Run `.\AutoBound.cmd -Speed -Waves 1597`. Add `-Resume` if you already have a save. The limit is the final wave number, so both commands stop after clearing W1597.
 2. Return to the main menu without retiring. Check the saved wave and close Slotbound.
 3. Start recording and run `.\AutoBound.cmd -Resume`.
 

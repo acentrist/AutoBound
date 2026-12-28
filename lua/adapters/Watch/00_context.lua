@@ -1,6 +1,7 @@
 -- In-memory observations, pacing and English console messages.
 local W=Watch
-W.fast=W.speed>1
+-- 1 uses native controls. A nil target runs until the next draw is due.
+W.fast=W.speed~=1
 W.frame,W.closed,W.wave,W.accepted=0,0,0,0
 W.start=love.timer.getTime()
 W.muted={}

@@ -18,7 +18,7 @@ AutoBound separates decisions from game input. The Lua policy chooses an action 
 - **Offers and purchases** — Edit the [menu rules](../lua/policy/Menus) or the [catalog compiler](../autobound/policy/menus.py). For generated data, run `python -m autobound menus --write` and inspect the changed tables. [Menu tests](../tests/policy/test_menus.py) cover legal hands and tie breakers.
 - **Stage rules and opening state** — [Stage 1](../autobound/policy/stage1.py) defines geometry and machine limits. [The player profile](../autobound/watch/profile.py) defines starting resources, slots and Nudge observation limits.
 - **Screen behavior** — [Routes](../autobound/watch/controls.py) map actions to screens. [Watch](../lua/adapters/Watch) dispatches and checks the result. Keep waits and input handling here. [Workflow tests](../tests/watch/test_workflows.py) exercise delayed results and changed targets.
-- **Launch options** — Keep [Watch.ps1](../scripts/Watch.ps1), [Player.cs](../runtime/Player.cs) and [offline assembly](../autobound/watch/assemble.py) aligned. The [player tests](../tests/checks/test_player.py) compare launch modes and exercise the console with a temporary Steam library.
+- **Launch options** — Keep [Watch.ps1](../scripts/Watch.ps1), [Player.cs](../runtime/Player.cs) and [offline assembly](../autobound/watch/assemble.py) aligned. In the assembly manifest, `speed` is 1 for normal play, a positive integer above 1 for a fixed target or `null` for maximum speed. The [player tests](../tests/checks/test_player.py) compare launch modes and exercise the console with a temporary Steam library.
 
 ### Adding a Lua source
 
@@ -43,7 +43,7 @@ For a quick check of the player, run the relevant tests and compile a launch wit
 
 ```powershell
 python -m unittest -q tests.checks.test_docs tests.checks.test_layout tests.checks.test_player tests.policy.test_menus tests.watch.test_scene
-.\AutoBound.cmd -AssembleOnly -Speed 100 -Resume
+.\AutoBound.cmd -AssembleOnly -Speed -Resume
 ```
 
 For a broader check, verify the bundled evidence and compile the scheduled programs in a new directory.

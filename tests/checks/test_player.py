@@ -14,7 +14,7 @@ from autobound.watch import assemble, player_inputs
 from autobound.workspace import PROJECT
 from tests.watch import fixture
 
-CONTROL_MODES = ({}, {"speed": 100})
+CONTROL_MODES = ({}, {"speed": 100}, {"speed": None})
 
 
 class Inputs(unittest.TestCase):
@@ -68,10 +68,12 @@ class LiveControls(unittest.TestCase):
         """)
 
     def test_accelerated_updates_dispatch_once_and_keep_the_game_loop(self):
-        program, _, _ = assemble.compose(waves=2, speed=100)
-        self.play("""
+        setup = """
         local frames,updates,battles,hires=0,0,0,0
+        local clock,work=love.timer.getTime,0
+        love.timer.getTime=function()return clock()+work end
         local function update(dt)
+           work=work+.0002
            updates=updates+1
            if not battlefield then return end
            local b=battlefield
@@ -104,9 +106,13 @@ class LiveControls(unittest.TestCase):
            assert(actions[80]==1 and actions[400]==1 and #ui._itemPurchased==1)
            assert(updates>frames*5 and love.update==update and hasStatus("native 3x"))
         end
-        """, program=program)
+        """
+        for speed in (100, 10000, None):
+            with self.subTest(speed=speed):
+                program, _, _ = assemble.compose(waves=2, speed=speed)
+                self.play(setup, program=program)
 
-    def test_resume_in_both_modes_loads_the_late_save_without_starting_over(self):
+    def test_resume_in_all_modes_loads_the_late_save_without_starting_over(self):
         for mode in CONTROL_MODES:
             with self.subTest(mode=mode):
                 program, _, _ = assemble.compose(1598, resume=True, **mode)
@@ -135,7 +141,7 @@ class LiveControls(unittest.TestCase):
                     end
                     """, program=program, reason="blocked", detail=detail)
 
-    def test_both_modes_start_at_w1_and_only_prompt_for_an_existing_save(self):
+    def test_all_modes_start_at_w1_and_only_prompt_for_an_existing_save(self):
         for mode in CONTROL_MODES:
             program, _, _ = assemble.compose(1, **mode)
             for has_save in (False, True):
@@ -157,7 +163,7 @@ class LiveControls(unittest.TestCase):
                     end
                     """, program=program)
 
-    def test_both_modes_stop_if_resume_has_no_save(self):
+    def test_all_modes_stop_if_resume_has_no_save(self):
         for mode in CONTROL_MODES:
             with self.subTest(mode=mode):
                 program, _, _ = assemble.compose(2, resume=True, **mode)
@@ -525,7 +531,7 @@ $watch = Join-Path $env:AUTOBOUND_ROOT 'scripts\Watch.ps1'
         shutil.copyfile(assemble.DEFAULT_GAME.parents[1] / f"appmanifest_{app}.acf", library / f"appmanifest_{app}.acf")
         ready = self.work / "ready"
         start = "$resume = $" + str(resume).lower() + "\n"
-        start += "$speed = " + ("$null" if speed is None else str(int(speed))) + "\n"
+        start += "$speed = " + ("$null" if speed is None else f"'{speed}'") + "\n"
         with self.start_shell(start + r"& (Join-Path $env:AUTOBOUND_ROOT 'tests\checks\player_process.ps1')") as child:
             try:
                 deadline = time.monotonic() + 20
@@ -602,6 +608,11 @@ exit 0
         output = self.play_in_fixture(speed=100)
         self.assertIn("Accelerated game clock (100x target)", output)
         self.assertLess(output.index("Not ranked"), output.index("W1 | HP 7"))
+
+    @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
+    def test_maximum_speed_is_identified_in_the_console(self):
+        output = self.play_in_fixture(speed="max")
+        self.assertIn("Accelerated game clock (maximum speed)", output)
 
     @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
     def test_closing_the_tab_still_cleans_up_after_game_exit(self):
@@ -688,8 +699,11 @@ exit 0
 & $watch -AssembleOnly -RunDir default -Waves 2
 & $watch -AssembleOnly -RunDir native -Speed 1 -Waves 2
 & $watch -AssembleOnly -RunDir accelerated -Speed 100 -Waves 2
-& $watch -AssembleOnly -RunDir continued -Speed 100 -Waves 2 -Resume
-foreach ($flags in @(@{Fast=$true},@{Normal=$true},@{Speed=0},@{Speed=1001})) {
+& $watch -AssembleOnly -RunDir continued -Speed 10000 -Waves 2 -Resume
+& $watch -AssembleOnly -RunDir max -Waves 2 -Speed
+& $watch -AssembleOnly -RunDir later -Speed -Resume -Waves 2
+foreach ($flags in @(@{Fast=$true},@{Normal=$true},@{Speed=$true;Multiplier='0'},
+                     @{Speed=$true;Multiplier='-3'},@{Speed=$true;Multiplier='2.5'},@{Multiplier=25})) {
     $rejected = $false
     try { & $watch -AssembleOnly -RunDir unused @flags }
     catch { $rejected = $true }
@@ -697,7 +711,8 @@ foreach ($flags in @(@{Fast=$true},@{Normal=$true},@{Speed=0},@{Speed=1001})) {
 }
 """)
         for folder, speed, resume in [("default", 1, False), ("native", 1, False),
-                                      ("accelerated", 100, False), ("continued", 100, True)]:
+                                      ("accelerated", 100, False), ("continued", 10000, True),
+                                      ("max", None, False), ("later", None, True)]:
             run = self.work / folder
             expected, settings, _ = assemble.compose(2, speed=speed, resume=resume)
             self.assertEqual((run / "mods/AutoBound/watch.lua").read_bytes(), expected.encode())

@@ -11,7 +11,7 @@ The [frame loop](../lua/adapters/Watch/90_loop.lua) processes operator input bef
 - **Preparation** — [Preparation](../lua/adapters/Watch/35_preparation.lua) claims Stones, handles hiring and considers the [shop](../lua/adapters/Watch/30_menus.lua). A complete, current offer can be declined from the field. A redraw can change stock within the same two-wave cycle, so the player checks the actual cards again on entry. Every purchase needs the expected item level and Essence balance.
 - **Reels** — [Spins](../lua/adapters/Watch/40_spins.lua) check charges, credits, counters, Hammer stops and the resulting board. [Nudge](../lua/adapters/Watch/42_nudge.lua) also checks direction, unchanged reels and cells protected during a Witch's Torch reroll.
 - **Roster** — [Promotions and awakenings](../lua/adapters/Watch/46_classes.lua) can arrive in sequence. The driver waits through brief returns to the field between hands.
-- **Battle** — The game resolves combat. The adapter checks the admitted actors, HP, shield and result before beginning the next turn. [The clock](../lua/adapters/Watch/80_clock.lua) only accelerates updates for `-Speed` above 1.
+- **Battle** — The game resolves combat. The adapter checks the admitted actors, HP, shield and result before beginning the next turn. [The clock](../lua/adapters/Watch/80_clock.lua) batches updates when `-Speed` is present without a number or with a multiplier above 1.
 
 ### When Nudge appears to do nothing
 

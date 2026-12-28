@@ -53,7 +53,9 @@ Across 18 completed reports, 3,493 wave entries and 115,344 input events passed 
 
 ## Experimental acceleration
 
-With `-Speed` above 1, the player runs multiple game updates between draws. The target includes the selected battle speed. Larger steps can change random draws and combat outcomes. F8 stops acceleration. F9 starts a new time budget without catching up.
+The [update loop](../../lua/adapters/Watch/80_clock.lua) runs multiple game updates between draws. A numeric target above 1 accounts for the selected battle speed. Bare `-Speed` removes the numeric target and uses the time available until the next draw. Both paths yield after roughly 30 ms of update work or sooner at a screen transition or battle settlement. A single expensive update can exceed that budget. F8 stops acceleration. F9 resumes without catching up.
+
+The maximum setting uses the same combat step rules as a target of 100× or more. Larger steps can change random draws and combat outcomes. The measurements below used explicit clocks.
 
 The [clock](../../lua/adapters/Watch/80_clock.lua) samples Hammer and Nudge at 60 Hz in game time. It lets the active core card use elapsed game time for its reveal. The renderer still finishes each card and the selection still needs a receipt. Combat begins with small steps. Later steps depend on the shortest remaining Blind or stun on living enemies, with stricter checks for Gatekeepers. From W1001, during a non-Gatekeeper fight with multiple enemies, the clock uses 1/60 s inputs whenever any living enemy has less than one second of both Blind and stun remaining. The previous input was 3/60 s during those gaps after the opening. The clock checks again on the next update. A detached soul can take damage but cannot attack. It does not count toward the control check, living enemy count or remaining enemy HP in the stall warning. This leaves the speed target unchanged. The game decides every hit, death and outcome. See the [follower protection comparison](../policy/Equipment.md#protecting-followers).
 
