@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from autobound.cli import COMMANDS
 from autobound.core.records import digest, load
 from autobound.watch import assemble
 from autobound.workspace import PROJECT
@@ -31,6 +32,14 @@ class Checkout(unittest.TestCase):
             self.assertIn(flag, watch.stdout)
         for flag in ("--progress", "--verify"):
             self.assertNotIn(flag, watch.stdout)
+        self.assertFalse(list(self.outside.iterdir()))
+
+    def test_command_help_never_opens_an_experiment(self):
+        for name in COMMANDS:
+            with self.subTest(name=name):
+                result = self.cli(name.replace("_", "-"), "--help")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("usage:", result.stdout.lower())
         self.assertFalse(list(self.outside.iterdir()))
 
     def test_player_does_not_load_campaign_or_replay(self):

@@ -1,8 +1,8 @@
 """Verify and summarize a detached Stage 1 expedition from its original files."""
+import argparse
 import csv
 import json
 import math
-import sys
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
@@ -619,5 +619,14 @@ def inspect(folder, *, allow_unresolved=False, quiet=False):
     return report
 
 
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path, help="Expedition workspace containing capture/files.json")
+    args = parser.parse_args()
+    if not (args.folder / "capture/files.json").is_file():
+        parser.error("Choose an expedition workspace containing capture/files.json")
+    inspect(args.folder)
+
+
 if __name__ == "__main__":
-    inspect(sys.argv[1])
+    main()
