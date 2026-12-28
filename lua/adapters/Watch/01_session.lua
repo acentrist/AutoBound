@@ -33,13 +33,16 @@ function W.check(sending)
    end
 end
 
--- Detailed events are consumed only by the offline replay fixture.
+-- Tests can observe completed transactions without writing a player journal.
 function W.record()end
-function W.output(line)
+function W.output(line,event)
    if not W.pipe then return print(line)end
    if not pipe then pipe=assert(io.open([[\\.\pipe\]]..W.pipe,"wb"),"Launcher unavailable")end
-   -- While minimized, the game may stop drawing and sending progress.
-   if (W.prompt or W.manual)and not W.done and line~=""then line="[choice] "..line end
+   -- Console.ps1 reads the event tag. An empty line only checks connectivity.
+   if line~=""then
+      event=event or ((W.prompt or W.manual)and "choice"or "progress")
+      line="["..event.."] "..line:gsub("[\r\n]+"," ")
+   end
    assert(pipe:write(line,"\n"))
    assert(pipe:flush())
 end
@@ -53,7 +56,8 @@ function W.finish(reason,message)
    W.detach()
    if not ok then reason,message="blocked",W.explain(err)end
    local detail=message and " - "..message or ""
-   pcall(W.output,("Stopped (%s) at W%d%s"):format(reason,W.wave,detail))
+   local event=reason=="blocked"and "blocked"or "stop"
+   pcall(W.output,("Stopped (%s) at W%d%s"):format(reason,W.wave,detail),event)
    if pipe then pcall(pipe.close,pipe);pipe=nil end
 end
 function W.failed(err)

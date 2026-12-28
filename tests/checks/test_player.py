@@ -15,6 +15,9 @@ from autobound.workspace import PROJECT
 from tests.watch import test_scene
 
 
+CONTROL_MODES = ({}, {"normal": True}, {"speed": 100})
+
+
 class Inputs(unittest.TestCase):
     def test_player_inputs_match_the_reviewed_checkout(self):
         for path, expected in player_inputs.artifacts().items():
@@ -50,9 +53,9 @@ class LiveControls(unittest.TestCase):
         """)
 
     def test_fast_and_normal_leave_the_game_clock_and_speed_controls_alone(self):
-        for speed in (None, 1):
-            with self.subTest(speed=speed):
-                program, _, _ = assemble.compose(waves=2, speed=speed)
+        for mode in CONTROL_MODES[:2]:
+            with self.subTest(mode=mode):
+                program, _, _ = assemble.compose(waves=2, **mode)
                 self.play("""
                 local function native()end
                 love.update=native
@@ -108,9 +111,9 @@ class LiveControls(unittest.TestCase):
         """, program=program)
 
     def test_resume_in_both_modes_loads_the_late_save_without_starting_over(self):
-        for speed in (None, 1, 100):
-            with self.subTest(speed=speed):
-                program, _, _ = assemble.compose(1598, speed=speed, resume=True)
+        for mode in CONTROL_MODES:
+            with self.subTest(mode=mode):
+                program, _, _ = assemble.compose(1598, resume=True, **mode)
                 self.play("""
                 makeNativeSave()
                 nativeSave.wave=1598
@@ -123,10 +126,10 @@ class LiveControls(unittest.TestCase):
                 """, program=program)
 
     def test_resume_stops_if_the_save_changes_on_the_menu(self):
-        for speed in (None, 1, 100):
-            program, _, _ = assemble.compose(2, speed=speed, resume=True)
+        for mode in CONTROL_MODES:
+            program, _, _ = assemble.compose(2, resume=True, **mode)
             for change, detail in [("nativeSave=nil", "No Stage 1"), ("nativeSave.wave=1", "save changed")]:
-                with self.subTest(speed=speed, change=change):
+                with self.subTest(mode=mode, change=change):
                     self.play(f"""
                     makeNativeSave()
                     function duringPlay()if hasStatus('Opening Stage')then {change} end end
@@ -137,10 +140,10 @@ class LiveControls(unittest.TestCase):
                     """, program=program, reason="blocked", detail=detail)
 
     def test_both_modes_start_at_w1_and_only_prompt_for_an_existing_save(self):
-        for speed in (None, 1, 100):
-            program, _, _ = assemble.compose(1, speed=speed)
+        for mode in CONTROL_MODES:
+            program, _, _ = assemble.compose(1, **mode)
             for has_save in (False, True):
-                with self.subTest(speed=speed, has_save=has_save):
+                with self.subTest(mode=mode, has_save=has_save):
                     self.play("hasSave=" + lua_value(has_save) + """
                     if hasSave then makeNativeSave()end
                     function duringPlay(n)
@@ -159,9 +162,9 @@ class LiveControls(unittest.TestCase):
                     """, program=program)
 
     def test_both_modes_stop_if_resume_has_no_save(self):
-        for speed in (None, 1, 100):
-            with self.subTest(speed=speed):
-                program, _, _ = assemble.compose(2, speed=speed, resume=True)
+        for mode in CONTROL_MODES:
+            with self.subTest(mode=mode):
+                program, _, _ = assemble.compose(2, resume=True, **mode)
                 self.play("""
                 function afterStop(calls,actions)
                    assert(not battlefield and not actions[70]and not actions[75]and not actions[80])
@@ -591,9 +594,10 @@ exit 0
         """)
         self.assertIn("Replace the save? Click Yes", output)
         self.assertIn("New run confirmed", output)
-        self.assertIn("Fast mode. Quick controls", output)
+        self.assertIn("Quick controls with the selected", output)
         self.assertNotIn("Accelerated game clock", output)
-        self.assertNotIn("[choice]", output)
+        for tag in ("[choice]", "[progress]", "[stop]", "[blocked]"):
+            self.assertNotIn(tag, output)
         for line in ("Stage 1 Endless", "W1 | HP 7", "Bought ", "Stopped (horizon) at W2", "Cleanup will run automatically."):
             self.assertIn(line, output)
 
@@ -634,9 +638,27 @@ exit 0
         self.assertNotIn("Watch.ps1:", output)
         self.assertIn("Cleanup will run automatically.", output)
 
+    def test_console_uses_event_tags_even_if_the_wording_changes(self):
+        message = self.shell(r"""
+. (Join-Path $env:AUTOBOUND_ROOT 'scripts\Console.ps1')
+function Get-Process { param($Name) }
+$connected = [Threading.Tasks.Task]::CompletedTask
+foreach ($tag in 'stop','blocked') {
+    $text = "[choice] Waiting`n`n[progress] Stopped (blocked) in display text`n[$tag] Custom message`n"
+    $pipe = [IO.MemoryStream]::new([Text.Encoding]::UTF8.GetBytes($text))
+    $status = Wait-AutoBoundPlayer $pipe $connected 'unused' (Get-Date) $false
+    if ($status -ne $tag) { throw "Unexpected status $status" }
+}
+$rejected = $false
+try { Read-AutoBoundMessage 'Stopped (blocked) at W1' }
+catch { $rejected = $true }
+if (!$rejected) { throw 'Untagged display text treated as a signal' }
+""")
+        self.assertEqual(message.count("Custom message"), 2)
+
     def test_game_open_message_has_no_stack_trace(self):
-        for option, script in [("", "AutoBound.cmd"), ("-Resume", "Resume.cmd")]:
-            with self.subTest(script):
+        for option in ("", "-Resume"):
+            with self.subTest(option=option):
                 message = self.shell(r"""
 function Get-Process { param($Name) if ($Name -eq 'Slotbound') { return $true } }
 & $watch -GameDir '.\does-not-exist' """ + option + """
@@ -644,7 +666,7 @@ if ($LASTEXITCODE -ne 1) { throw 'Expected a closed-game check' }
 exit 0
 """)
                 self.assertIn("Slotbound is already running.", message)
-                self.assertIn("Close it, then run " + script + " again.", message)
+                self.assertIn("Close it, then run AutoBound.cmd again with the same options.", message)
                 self.assertIn("Lovely can load at startup.", message)
                 self.assertNotIn("Exception", message)
                 self.assertNotIn("Watch.ps1:", message)
@@ -668,20 +690,20 @@ exit 0
     def test_launch_modes_match_the_assembled_player(self):
         self.shell(r"""
 & $watch -AssembleOnly -RunDir video -Normal -Waves 2
-& $watch -AssembleOnly -RunDir fast -Fast -Waves 2 -Resume
-& $watch -AssembleOnly -RunDir quick -Fast -Speed 1 -Waves 2
+& $watch -AssembleOnly -RunDir quick -Waves 2 -Resume
+& $watch -AssembleOnly -RunDir native -Speed 1 -Waves 2
 & $watch -AssembleOnly -RunDir accelerated -Speed 100 -Waves 2
-foreach ($flags in @(@{Fast=$true;Normal=$true},@{Normal=$true;Speed=2})) {
+foreach ($flags in @(@{Fast=$true},@{Normal=$true;Speed=1},@{Normal=$true;Speed=2})) {
     $rejected = $false
     try { & $watch -AssembleOnly -RunDir unused @flags }
     catch { $rejected = $true }
     if (!$rejected -or (Test-Path -LiteralPath unused)) { throw 'Conflicting speed choices accepted' }
 }
 """)
-        for folder, speed, resume in [("video", 1, False), ("fast", None, True),
-                                      ("quick", None, False), ("accelerated", 100, False)]:
+        for folder, mode, resume in [("video", {"normal": True}, False), ("quick", {}, True),
+                                     ("native", {}, False), ("accelerated", {"speed": 100}, False)]:
             run = self.work / folder
-            expected, settings, _ = assemble.compose(2, speed=speed, resume=resume)
+            expected, settings, _ = assemble.compose(2, resume=resume, **mode)
             self.assertEqual((run / "mods/AutoBound/watch.lua").read_bytes(), expected.encode())
             self.assertEqual(load(run / "manifest.json")["options"], settings)
             LiveControls().play("makeNativeSave()" if resume else "", program=expected)
@@ -689,7 +711,7 @@ foreach ($flags in @(@{Fast=$true;Normal=$true},@{Normal=$true;Speed=2})) {
     @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
     def test_player_resume_flag_selects_native_slot_and_rejects_old_paths(self):
         self.shell(r"""
-& $watch -AssembleOnly -RunDir 'next run' -Resume -Waves 2 -Speed 1
+& $watch -AssembleOnly -RunDir 'next run' -Resume -Waves 2 -Normal
 foreach ($name in 'latest', 'original') {
     $rejected = $false
     try { & $watch -AssembleOnly -RunDir unused -Resume $name }
@@ -698,7 +720,7 @@ foreach ($name in 'latest', 'original') {
 }
 """)
         run = self.work / "next run"
-        expected, settings, _ = assemble.compose(2, resume=True, speed=1)
+        expected, settings, _ = assemble.compose(2, resume=True, normal=True)
         code = run / "mods/AutoBound/watch.lua"
         self.assertEqual(code.read_bytes(), expected.encode())
         self.assertEqual(load(run / "manifest.json")["options"], settings)

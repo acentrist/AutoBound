@@ -744,7 +744,7 @@
     {
       "name": "Watch/01_session.lua",
       "path": "lua/adapters/Watch/01_session.lua",
-      "sha256": "cba8fa9af6c1df900ffa724f46476cbf56d3905fcf822de8bb5328cc33be21de"
+      "sha256": "7d7afee9621e4fe845b462a6fb93e71b1649ec4880d34e72afdb9d582e65fd30"
     },
     {
       "name": "Watch/02_events.lua",

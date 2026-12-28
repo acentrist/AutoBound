@@ -8,7 +8,7 @@ $steam = Join-Path $PWD.Path 'steam.fixture'
 [IO.File]::WriteAllText($steam,'fixture')
 Copy-Item -LiteralPath $watch -Destination '.\Watch.ps1'
 Copy-Item -LiteralPath (Join-Path $env:AUTOBOUND_ROOT 'scripts\Cleanup.ps1') -Destination '.\Cleanup.ps1'
-foreach ($script in 'Player','Session') {
+foreach ($script in 'Player','Session','Console') {
     Set-Content -LiteralPath ".\$script.ps1" -Value ('. (Join-Path $env:AUTOBOUND_ROOT "scripts\' + $script + '.ps1")')
 }
 @'

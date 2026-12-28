@@ -7,7 +7,6 @@ param(
     [string]$SteamExe,
     [string]$LovelyZip,
     [string]$RunDir,
-    [switch]$Fast,
     [switch]$Normal,
     [switch]$Resume,
     [switch]$SkipStand,
@@ -16,16 +15,11 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
-if ($Fast -and $Normal) { throw 'Choose either -Fast or -Normal.' }
-if ($Normal -and $Speed -ne 1) { throw '-Normal uses the in-game speed.' }
-# Preserve the original -Speed 1 alias for -Normal. Both input modes now
-# run on the native clock unless an accelerated target is explicitly requested.
-$fastControls = !$Normal -and ($Fast -or !$PSBoundParameters.ContainsKey('Speed') -or $Speed -gt 1)
+if ($Normal -and $PSBoundParameters.ContainsKey('Speed')) { throw 'Choose either -Normal or -Speed.' }
 
 function Assert-SlotboundClosed {
     if (Get-Process -Name Slotbound -ErrorAction SilentlyContinue) {
-        $command = if ($Resume) { 'Resume.cmd' } else { 'AutoBound.cmd' }
-        [Console]::Error.WriteLine("Slotbound is already running. Close it, then run $command again.")
+        [Console]::Error.WriteLine("Slotbound is already running. Close it, then run AutoBound.cmd again with the same options.")
         [Console]::Error.WriteLine("AutoBound launches Slotbound through Steam so Lovely can load at startup.")
         exit 1
     }
@@ -36,31 +30,8 @@ if (!$AssembleOnly) {
 }
 
 . (Join-Path $PSScriptRoot 'Player.ps1')
-if (!$SteamExe) {
-    $steamHome = Get-ItemPropertyValue -LiteralPath 'HKCU:\Software\Valve\Steam' -Name SteamPath -ErrorAction SilentlyContinue
-    if (!$steamHome) { $steamHome = Join-Path ${env:ProgramFiles(x86)} 'Steam' }
-    $SteamExe = Join-Path $steamHome 'steam.exe'
-}
-if (!$GameDir) {
-    $root = Split-Path -Parent $SteamExe
-    $libraries = @($root)
-    $index = Join-Path $root 'steamapps\libraryfolders.vdf'
-    if (Test-Path -LiteralPath $index -PathType Leaf) {
-        foreach ($line in Get-Content -LiteralPath $index) {
-            if ($line -match '^\s*"path"\s+"([^"]+)"') { $libraries += $Matches[1].Replace('\\','\') }
-        }
-    }
-    foreach ($library in $libraries) {
-        $apps = Join-Path $library 'steamapps'
-        $candidate = Join-Path $apps 'common\Slotbound'
-        if ((Test-Path -LiteralPath (Join-Path $apps "appmanifest_$($player.SteamId).acf") -PathType Leaf) -and
-            (Test-Path -LiteralPath (Join-Path $candidate 'Slotbound.exe') -PathType Leaf)) {
-            $GameDir = $candidate
-            break
-        }
-    }
-    if (!$GameDir) { throw 'Slotbound was not found in the Steam libraries. Check the installation or specify -GameDir.' }
-}
+if (!$SteamExe) { $SteamExe = Get-AutoBoundSteam }
+if (!$GameDir) { $GameDir = Find-AutoBoundGame $SteamExe $player.SteamId }
 $GameDir = (Resolve-Path -LiteralPath $GameDir).Path
 $gameExe = Join-Path $GameDir 'Slotbound.exe'
 $loader = Join-Path $GameDir 'winmm.dll'
@@ -71,7 +42,7 @@ $RunDir = [IO.Path]::GetFullPath($RunDir, (Get-Location).Path)
 $session = $null
 $locked = $assembled = $installed = $cancelled = $blocked = $false
 $keyboard = $false
-$pipe = $reader = $launched = $null
+$pipe = $null
 try {
     $channel = ''
     if (!$AssembleOnly) {
@@ -98,7 +69,7 @@ try {
         }
         $channel = $id
     }
-    $player.Assemble($GameDir, $RunDir, $Waves, $Speed, $fastControls, [bool]$Resume, [bool]$SkipStand, $channel)
+    $player.Assemble($GameDir, $RunDir, $Waves, $Speed, (!$Normal), [bool]$Resume, [bool]$SkipStand, $channel)
     if ($player.InstalledBuild -ne $player.Build) {
         Write-Warning (("Slotbound build {0} is newer than catalog {1}. Continuing with runtime checks. " +
                        "An incompatible screen, save or transaction will stop this run.") -f $player.InstalledBuild, $player.Build)
@@ -122,7 +93,8 @@ try {
     }
     Expand-AutoBoundLovely -ZipPath $LovelyZip -Destination $localLoader
 
-    # Connect before launch. The pipe carries display text only and accepts one local user.
+    . (Join-Path $PSScriptRoot 'Console.ps1')
+    # Accept one connection from the current user before the game starts.
     $flags = [IO.Pipes.PipeOptions]::Asynchronous -bor [IO.Pipes.PipeOptions]::CurrentUserOnly
     $pipe = [IO.Pipes.NamedPipeServerStream]::new($channel, 'In', 1, 'Byte', $flags, 65536, 0)
     $connected = $pipe.WaitForConnectionAsync()
@@ -142,7 +114,7 @@ try {
     $since = Get-Date
     if ($Resume) { Write-Host 'Opening your Stage 1 Endless save.' }
     else { Write-Host 'Starting a new Stage 1 Endless run. If prompted, click Yes to replace your save or No to cancel.' }
-    Write-Host 'Slotbound handles saves, achievements and leaderboards.'
+    Write-Host 'Slotbound uses your own save and Steam profile.'
     if (!$Resume) {
         if ($SkipStand) { Write-Host 'Skipping the opening Stone stand.' }
         else { Write-Host 'On a new run, Stone purchases use Originite from your profile.' }
@@ -150,76 +122,15 @@ try {
     if ($Speed -gt 1) {
         Write-Warning "Accelerated game clock ($($Speed)x target). Runs can end as Not ranked. Omit -Speed to keep the game clock."
     }
-    elseif ($fastControls) { Write-Host 'Fast mode. Quick controls and the selected in-game battle speed.' }
+    elseif (!$Normal) { Write-Host 'Quick controls with the selected in-game battle speed.' }
     else { Write-Host 'Normal mode. Showing the in-game cursor and using the selected battle speed.' }
     Write-Host 'In Slotbound, press F8 for manual control or F9 to resume AutoBound.'
     Write-Host 'Press Ctrl+C or Q here to stop AutoBound and leave Slotbound open.'
     Start-Process -FilePath $SteamExe -WindowStyle Hidden -ArgumentList @('-applaunch',[string]$player.SteamId,'--disable-console','--mod-dir',('"'+$mods+'"'))
 
-    $lastProgress = [Diagnostics.Stopwatch]::StartNew()
-    $pollMs = 250
-    $titleTimeoutSeconds = 90
-    $progressTimeoutSeconds = 300
-    $choicePrefix = '[choice] '
-    $waitingForChoice = $false
-    $stopped = $false
-    while (!$stopped) {
-        Start-Sleep -Milliseconds $pollMs
-        while ($keyboard -and [Console]::KeyAvailable) {
-            $key = [Console]::ReadKey($true)
-            if ($key.Key -eq [ConsoleKey]::Q -or $key.KeyChar -eq [char]3 -or
-                ($key.Key -eq [ConsoleKey]::C -and $key.Modifiers -band [ConsoleModifiers]::Control)) {
-                $cancelled = $true
-                break
-            }
-        }
-        if ($cancelled) { break }
-        if (!$launched) {
-            $candidates = @(Get-Process -Name Slotbound -ErrorAction SilentlyContinue)
-            if ($candidates.Count -gt 1) { throw 'Multiple game processes. No process was selected.' }
-            if ($candidates.Count -eq 1) {
-                $candidate = $candidates[0]
-                if ($candidate.Path -ne $gameExe -or $candidate.StartTime -lt $since) { throw 'Unexpected game launch' }
-                $launched = $candidate
-            }
-        }
-        if (!$reader -and $connected.IsCompleted) {
-            [void]$connected.GetAwaiter().GetResult()
-            $reader = [IO.StreamReader]::new($pipe)
-            $line = $reader.ReadLineAsync()
-        }
-        while ($reader -and $line.IsCompleted) {
-            $message = $line.GetAwaiter().GetResult()
-            if ($null -eq $message) {
-                if ($launched -and !$launched.HasExited) { Write-Host 'The progress connection closed.' }
-                $stopped = $true
-                break
-            }
-            # An empty line is the adapter's connection check before an input.
-            if ($message.Length) {
-                $lastProgress.Restart()
-                $waitingForChoice = $message.StartsWith($choicePrefix, [StringComparison]::Ordinal)
-                if ($waitingForChoice) { $message = $message.Substring($choicePrefix.Length) }
-                Write-Host $message
-            }
-            if ($message.StartsWith('Stopped (')) {
-                $blocked = $message.StartsWith('Stopped (blocked)')
-                $stopped = $true
-                break
-            }
-            $line = $reader.ReadLineAsync()
-        }
-        if ($launched -and $launched.HasExited) {
-            if (!$reader) { throw 'Slotbound closed before AutoBound connected.' }
-            break
-        }
-        if (!$reader -and (Get-Date) -gt $since.AddSeconds($titleTimeoutSeconds)) {
-            throw 'Timed out waiting for Slotbound to load AutoBound.'
-        }
-        if (!$waitingForChoice -and $lastProgress.Elapsed.TotalSeconds -gt $progressTimeoutSeconds) {
-            throw 'No progress for five minutes. Disconnecting AutoBound.'
-        }
-    }
+    $outcome = Wait-AutoBoundPlayer $pipe $connected $gameExe $since $keyboard
+    $blocked = $outcome -eq 'blocked'
+    $cancelled = $outcome -eq 'cancelled'
 } catch {
     if ($AssembleOnly) { throw }
     [Console]::Error.WriteLine($_.Exception.Message)
@@ -228,7 +139,6 @@ try {
     try {
         if ($keyboard) { [Console]::TreatControlCAsInput = $originalMode }
         if ($pipe) { $pipe.Dispose() }
-        if ($reader) { $reader.Dispose() }
         if ($cancelled) { Write-Host 'AutoBound stopped.' }
         if ($installed) {
             if (Get-Process -Name Slotbound -ErrorAction SilentlyContinue) {

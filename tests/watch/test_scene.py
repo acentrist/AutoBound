@@ -65,7 +65,11 @@ class WatchBoundary(unittest.TestCase):
         for value in (1, 20, 100, 200, 1000):
             options = assemble.compose(speed=value)[1]
             self.assertEqual(options["speed"], value)
-            self.assertEqual(options["fast"], value != 1)
+            self.assertTrue(options["fast"])
+        self.assertFalse(assemble.compose(normal=True)[1]["fast"])
+        for value in (1, 100):
+            with self.assertRaisesRegex(ValueError, "normal controls"):
+                assemble.compose(normal=True, speed=value)
         for value in (-1, 0, False, True, 2.5, 1001, "50"):
             with self.assertRaisesRegex(ValueError, "speed"):
                 assemble.compose(speed=value)
