@@ -10,7 +10,7 @@ From the checkout root, run this command to start at W1.
 .\AutoBound.cmd -Speed
 ```
 
-- If Slotbound asks to replace a save, AutoBound waits for your click. **Yes** starts over. **No** cancels and gives you manual control.
+- Without `-Resume`, AutoBound automatically replaces your Stage 1 Endless save.
 - A new run can spend Originite on the opening Stone stand. Add `-SkipStand` to skip this purchase.
 - To load a save, add `-Resume`. AutoBound checks the Stage 1 Endless save, skips the opening purchases and stops if the save is missing or incompatible. It never falls back to a new run.
 

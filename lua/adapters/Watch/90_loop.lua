@@ -13,8 +13,7 @@ local function drive()
    end
    W.check()
    if W.clock()<W.readyAt then return end
-   if W.started then W.observe()
-   elseif W.waitForChoice()then return end
+   if W.started then W.observe()end
    if W.done then return end
    if W.poll()and (not W.fast or W.pending)then return end
    if not W.started then W.title()

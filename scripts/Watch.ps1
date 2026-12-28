@@ -126,7 +126,7 @@ try {
     }
     $since = Get-Date
     if ($Resume) { Write-Host 'Opening your Stage 1 Endless save.' }
-    else { Write-Host 'Starting a new Stage 1 Endless run. If prompted, click Yes to replace your save or No to cancel.' }
+    else { Write-Host 'Starting Stage 1 Endless at wave 1. This replaces any existing Stage 1 Endless save.' }
     Write-Host 'Slotbound uses your own save and Steam profile.'
     if (!$Resume) {
         if ($SkipStand) { Write-Host 'Skipping the opening Stone stand.' }

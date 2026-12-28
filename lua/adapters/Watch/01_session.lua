@@ -40,7 +40,7 @@ function W.output(line,event)
    if not pipe then pipe=assert(io.open([[\\.\pipe\]]..W.pipe,"wb"),"Launcher unavailable")end
    -- Console.ps1 reads the event tag. An empty line only checks connectivity.
    if line~=""then
-      event=event or ((W.prompt or W.manual)and "choice"or "progress")
+      event=event or (W.manual and "choice"or "progress")
       line="["..event.."] "..line:gsub("[\r\n]+"," ")
    end
    assert(pipe:write(line,"\n"))

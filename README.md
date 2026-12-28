@@ -18,14 +18,13 @@ Keep Steam running. If Slotbound is open, exit it first. AutoBound launches the 
 
 Run these commands from the `AutoBound` folder. Keep the terminal open to monitor progress.
 
-### Start at wave 1
+### Start at wave 1 (replaces your Stage 1 Endless save)
 
 ```powershell
 .\AutoBound.cmd -Speed
 ```
 
-- If prompted, choose **Yes** to replace your save or **No** to cancel.
-- Stone purchases spend Originite from your profile. Add `-SkipStand` to skip them.
+Stone purchases spend Originite from your profile. Add `-SkipStand` to skip them.
 
 ### Continue a saved run
 

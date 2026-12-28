@@ -108,6 +108,13 @@ class Scene(unittest.TestCase):
                    if e["kind"] == "accepted" and e["data"]["name"].startswith("menu_")]
         self.assertEqual(screens, ["endless", "stage", "difficulty", "nudge", "field"])
 
+    def test_overwrite_is_confirmed_between_difficulty_and_machine_selection(self):
+        report = self.session(waves=1, inputs="function mainmenu.getRunSave(stage)return stage==1 end")
+        self.assertEqual(report["transactions"]["menu_overwrite"], 1)
+        screens = [e["data"]["receipt"]["screen"] for e in self.events
+                   if e["kind"] == "accepted" and e["data"]["name"].startswith("menu_")]
+        self.assertEqual(screens, ["endless", "stage", "difficulty", "overwrite", "nudge", "field"])
+
     def test_game_over_ends_an_uncapped_run_once_without_restart(self):
         report = self.session(change=False, waves=0, inputs="""
             local entered

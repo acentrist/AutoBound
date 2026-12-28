@@ -42,13 +42,6 @@ function W.filterInput(guard)
    end
    guard(handlers,"mousepressed",function(x,y,button,touch,...)
       if button==1 then mouse=nil end
-      if W.prompt and button==1 and not touch then
-         local answer=allowed(W.answerAt,x,y)
-         if not answer then return blocked()end
-         mouse=W.prompt
-         mouse.answer=answer
-         return down(x,y,button,touch,...)
-      end
       if not allowed(speedButton,x,y,button,touch)then return blocked()end
       mouse=W.inBattle
       return down(x,y,button,touch,...)
@@ -57,12 +50,6 @@ function W.filterInput(guard)
       if button~=1 then return end
       local pressed=mouse
       mouse=nil
-      if pressed and pressed==W.prompt then
-         if not touch and allowed(W.answerAt,x,y)==pressed.answer then
-            return up(x,y,button,touch,...)
-         end
-         return
-      end
       if pressed and pressed==W.inBattle and allowed(speedButton,x,y,button,touch)then
          return up(x,y,button,touch,...)
       end

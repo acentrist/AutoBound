@@ -121,7 +121,7 @@ class LiveControls(unittest.TestCase):
                 nativeSave.wave=1598
                 function afterStop(calls,actions)
                    assert(actions[75]==1 and not actions[70]and not actions[80])
-                   assert(not actions[720]and not nativeClicks and not hasStatus("Click Yes"))
+                   assert(not actions[720]and not nativeClicks)
                    assert(hasStatus("Opening Stage 1 Endless save at W1598"))
                    assert(calls.wave==1 and spinCount==1 and battlefield.wave.id==1598)
                 end
@@ -141,24 +141,18 @@ class LiveControls(unittest.TestCase):
                     end
                     """, program=program, reason="blocked", detail=detail)
 
-    def test_all_modes_start_at_w1_and_only_prompt_for_an_existing_save(self):
+    def test_all_modes_start_at_w1_and_automatically_replace_an_existing_save(self):
         for mode in CONTROL_MODES:
             program, _, _ = assemble.compose(1, **mode)
             for has_save in (False, True):
                 with self.subTest(mode=mode, has_save=has_save):
                     self.play("hasSave=" + lua_value(has_save) + """
                     if hasSave then makeNativeSave()end
-                    function duringPlay(n)
-                       local c=mainmenu.exitConfirm
-                       if c.active and n>c.ready+20 then
-                          assert(hasSave and hasStatus("Click Yes")and not nativeClicks and not battlefield)
-                          clickWindow(720)
-                       end
-                    end
                     function afterStop(calls,actions)
-                       assert(actions[70]==1 and actions[80]==1 and not actions[75]and not actions[720])
-                       if hasSave then assert(nativeClicks[720]==1)
-                       else assert(not nativeClicks and not hasStatus("Click Yes"))end
+                       assert(actions[70]==1 and actions[80]==1 and not actions[75])
+                       assert(not actions[760]and not nativeClicks)
+                       if hasSave then assert(actions[720]==1)
+                       else assert(not actions[720])end
                        assert(calls.wave==1 and battlefield.wave.id==1)
                     end
                     """, program=program)
@@ -213,34 +207,23 @@ class LiveControls(unittest.TestCase):
         end
         """, waves=1)
 
-    def test_overwrite_requires_a_real_click_even_after_the_menu_timeout(self):
+    def test_physical_clicks_cannot_interfere_with_automatic_overwrite(self):
         for on_release in (False, True):
             with self.subTest(on_release=on_release):
                 self.play("clickOnRelease=" + lua_value(on_release) + """
                 makeNativeSave()
-                maxFrames=3900
-                local clock,away=love.timer.getTime,0
-                love.timer.getTime=function()return clock()+away end
-                local waiting,answered
+                local tried
                 function duringPlay(n)
-                   if not mainmenu.exitConfirm.active then return end
-                   waiting=waiting or n
-                   if n-waiting==20 then
-                      clickWindow(810)
-                      love.handlers.mousepressed(1480,120,2,false,1)
-                      love.handlers.mousereleased(1480,120,1,false,1)
-                      assert(mainmenu.exitConfirm.active and not nativeClicks)
-                      away=600 -- no draws while minimized
-                   elseif n-waiting==1900 then
-                      assert(hasStatus("Click Yes")and not nativeClicks)
-                      clickWindow(720)
-                      answered=true
+                   local c=mainmenu.exitConfirm
+                   if c.active and n>=c.ready then
                       clickWindow(760)
+                      clickWindow(720)
+                      tried=true
                    end
                 end
                 function afterStop(calls,actions)
-                   assert(answered and nativeClicks[720]==1 and not nativeClicks[760])
-                   assert(actions[70]==1 and not actions[720]and actions[80]==1 and not actions[75])
+                   assert(tried and not nativeClicks and not actions[760])
+                   assert(actions[70]==1 and actions[720]==1 and actions[80]==1 and not actions[75])
                    assert(calls.wave==1 and spinCount==1)
                 end
                 """, waves=1)
@@ -258,7 +241,7 @@ class LiveControls(unittest.TestCase):
                    clickWindow(720)
                 end
                 function afterStop(calls,actions)
-                   assert(actions[70]==1 and not nativeClicks and not battlefield)
+                   assert(actions[70]==1 and not actions[720]and not nativeClicks and not battlefield)
                 end
                 """, reason="blocked", detail="Unexpected new run confirmation")
 
@@ -268,33 +251,46 @@ class LiveControls(unittest.TestCase):
         local click=Controller.clickAt
         Controller.clickAt=function(x,...)if x~=70 then return click(x,...)end end
         function afterStop()
-           assert(not mainmenu.exitConfirm.active and not hasStatus("Click Yes")and not battlefield)
+           assert(not mainmenu.exitConfirm.active and not battlefield)
         end
         """, reason="blocked", detail="No receipt for menu_difficulty / diff2")
 
-    def test_no_cancels_without_reopening_or_touching_the_save(self):
+    def test_unexpected_overwrite_at_startup_is_not_accepted(self):
+        self.play("""
+        mainmenu.exitConfirm={active=true,action="newrun",newRun={stage=1,difficulty=3,endless=true}}
+        function afterStop(calls,actions)
+           assert(not next(actions)and not nativeClicks and not battlefield)
+        end
+        """, reason="blocked", detail="Unexpected save replacement")
+
+    def test_overwrite_stops_if_the_request_changes_before_delivery(self):
         self.play("""
         makeNativeSave()
-        local saved=nativeSave
-        local cancelled
         function duringPlay(n)
-           if not cancelled and mainmenu.exitConfirm.active and n>mainmenu.exitConfirm.ready then
-              cancelled=n;manualInput=true;clickWindow(760)
-           elseif cancelled and n==cancelled+120 then
-              assert(hasStatus("New run cancelled")and hasStatus("Manual control"))
-              assert(nativeSave==saved and not mainmenu.exitConfirm.active and not battlefield)
-              assert(nativeClicks[760]==1 and not nativeClicks[720])
-              tapKey("f9")
-           elseif cancelled and mainmenu.exitConfirm.active and n>mainmenu.exitConfirm.ready then
-              assert(hasStatus("AutoBound resumed"))
-              manualInput=false;clickWindow(720)
+           local c=mainmenu.exitConfirm
+           if c.active and n==c.ready+3 then
+              c.newRun={stage=1,difficulty=3,endless=true}
            end
         end
         function afterStop(calls,actions)
-           assert(nativeClicks[760]==1 and nativeClicks[720]==1 and not actions[720])
-           assert(actions[70]==2 and not actions[75]and actions[80]==1 and calls.wave==1)
+           assert(actions[70]==1 and not actions[720]and not nativeClicks and not battlefield)
         end
-        """, waves=1)
+        """, reason="blocked", detail="Save confirmation changed")
+
+    def test_missing_overwrite_receipt_does_not_repeat_yes(self):
+        self.play("""
+        makeNativeSave()
+        maxFrames=2700
+        local click=Controller.clickAt
+        local attempts=0
+        Controller.clickAt=function(x,...)
+           if x==720 then attempts=attempts+1;return end
+           return click(x,...)
+        end
+        function afterStop(calls,actions)
+           assert(attempts==1 and actions[70]==1 and not actions[80]and not battlefield)
+        end
+        """, reason="blocked", detail="No receipt for menu_overwrite / yes")
 
     def test_saved_final_forms_need_no_promotion_history(self):
         program, _, _ = assemble.compose(resume=True)
@@ -351,16 +347,16 @@ class LiveControls(unittest.TestCase):
         local pipe={flush=function()return true end,close=function()end}
         function pipe:write(line)
            if lost then return nil,"closed"end
-           if line:find("Click Yes",1,true)then
-              assert(line:find("[choice] ",1,true)==1)
+           if line:find("Replacing the existing Stage 1 save",1,true)then
+              assert(line:find("[progress] ",1,true)==1)
               lost=frame
            end
            return true
         end
         io.open=function()return pipe end
         function duringPlay(n)frame=n end
-        function afterStop()
-           assert(lost and frame-lost<=17)
+        function afterStop(calls,actions)
+           assert(lost and frame-lost<=17 and not actions[720])
            assert(mainmenu.exitConfirm.active and not nativeClicks and nativeSave==saved and not battlefield)
            clickWindow(760)
            assert(nativeClicks[760]==1 and not mainmenu.exitConfirm.active and nativeSave==saved)
@@ -378,6 +374,7 @@ class LiveControls(unittest.TestCase):
                 self.play("makeNativeSave();" + change + """
                 function afterStop(calls,actions)
                    assert(not battlefield and not actions[70]and not actions[75]and not actions[80])
+                   assert(not actions[720]and not nativeClicks)
                 end
                 """, resume=True, reason="blocked", detail=detail)
 
@@ -413,6 +410,24 @@ class LiveControls(unittest.TestCase):
         end
         """)
 
+    def test_f9_rechecks_an_unanswered_overwrite_after_manual_control(self):
+        self.play("""
+        makeNativeSave()
+        local paused
+        function duringPlay(n)
+           if not paused and mainmenu.exitConfirm.active then
+              paused=n;manualInput=true;tapKey("f8")
+           elseif paused and n==paused+40 then
+              assert(hasStatus("Manual control")and mainmenu.exitConfirm.active)
+              tapKey("f9")
+           elseif paused and n>paused+40 then manualInput=false end
+        end
+        function afterStop(calls,actions)
+           assert(paused and not nativeClicks and actions[720]==1 and actions[70]==1)
+           assert(hasStatus("AutoBound resumed")and calls.wave==1)
+        end
+        """, waves=1)
+
     def test_manual_yes_then_f9_rejoins_at_machine_selection(self):
         self.play("""
         makeNativeSave()
@@ -425,7 +440,7 @@ class LiveControls(unittest.TestCase):
            elseif paused and n>paused+3 then manualInput=false end
         end
         function afterStop(calls,actions)
-           assert(paused and nativeClicks[720]==1 and actions[70]==1 and actions[80]==1)
+           assert(paused and nativeClicks[720]==1 and not actions[720]and actions[70]==1 and actions[80]==1)
            assert(hasStatus("AutoBound resumed")and calls.wave==1)
         end
         """, waves=1)
@@ -560,7 +575,7 @@ exit 0
                     self.assertIn("Another AutoBound launcher", second)
                     name = source.parents[2].name.removeprefix("play-")
                     with open("\\\\.\\pipe\\" + name, "wb", buffering=0) as pipe:
-                        pipe.write(b"[choice] W0 | Replace the save? Click Yes or No\n")
+                        pipe.write(b"[choice] W0 | Manual control\n")
                         child.kill()
                         child.wait(timeout=5)
                         with self.assertRaises(OSError):
@@ -587,15 +602,10 @@ exit 0
 
     @unittest.skipUnless((assemble.DEFAULT_GAME / "Slotbound.dat").is_file(), "Needs Slotbound")
     def test_console_pipe_and_cleanup_in_an_isolated_library(self):
-        output = self.play_in_fixture(setup="""
-        makeNativeSave()
-        function duringPlay(n)
-           local c=mainmenu.exitConfirm
-           if c.active and n>c.ready+30 then clickWindow(720)end
-        end
-        """)
-        self.assertIn("Replace the save? Click Yes", output)
-        self.assertIn("New run confirmed", output)
+        output = self.play_in_fixture(setup="makeNativeSave()")
+        self.assertIn("Starting Stage 1 Endless at wave 1", output)
+        self.assertIn("Replacing the existing Stage 1 save", output)
+        self.assertNotIn("If prompted", output)
         self.assertIn("Showing the in-game cursor", output)
         self.assertNotIn("Accelerated game clock", output)
         for tag in ("[choice]", "[progress]", "[stop]", "[blocked]"):

@@ -6,6 +6,7 @@ from autobound.core.records import require
 SCREENS = {
     "menu": "menu_title",
     "mode": "menu_endless",
+    "confirm": "menu_overwrite",
     "stage": ("menu_stage menu_difficulty menu_resume menu_nudge menu_favorite_open menu_favorite_on "
               "menu_favorite_pick menu_favorite_page menu_stand"),
     "core": "core_select core_skip core_park core_defer core_reroll core_confirm core_discard",

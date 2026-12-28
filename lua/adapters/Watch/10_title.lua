@@ -9,52 +9,23 @@ local function idle(s)return not s.phase or s.phase=="idle"end
 local menuTimeout=25
 -- Slotbound reuses exitConfirm for quitting and replacing a save. The
 -- newRun payload identifies this particular request, even on the same panel.
-local function confirmation()
-   if phase~="menu"then return end
-   local c=menu().exitConfirm
+local overwrite
+local function confirmation(m)
+   local c=m.exitConfirm
    if not (c and c.active)then
       assert(W.surface()~="confirm","Unrecognized menu confirmation")
+      overwrite=nil
       return
    end
    local run=c.newRun
    assert(not W.resume and c.action=="newrun"and type(run)=="table"and
-          run.stage==1 and run.difficulty==3 and run.endless,"Unexpected new run confirmation")
-   return run
-end
-function W.answerAt(x,y)
-   if not W.prompt or confirmation()~=W.prompt.dialog then return end
-   local targets,screen=W.targets()
-   if screen~="confirm"then return end
-   local vx,vy=toVirtual(x,y)
-   local function inside(id)
-      local r=W.find(id,targets)
-      return r and vx>=r.x and vx<r.x+r.w and vy>=r.y and vy<r.y+r.h
+          run.stage==1 and run.difficulty==3 and run.endless==true,"Unexpected new run confirmation")
+   if not overwrite then
+      assert(W.stage=="difficulty","Unexpected save replacement")
+      overwrite=run
+      W.status("Replacing the existing Stage 1 save",true)
    end
-   local yes,no=inside("yes"),inside("no")
-   if yes and not no then return "yes"end
-   if no and not yes then return "no"end
-end
-function W.waitForChoice()
-   local dialog=confirmation()
-   local p=W.prompt
-   if dialog then
-      if not p then
-         W.prompt={dialog=dialog}
-         W.status("Replace the save? Click Yes to start a new run or No to cancel.",true)
-      else assert(p.dialog==dialog,"Save confirmation changed")end
-      return true
-   end
-   if not p then return false end
-   W.prompt=nil
-   if p.answer~="yes"then
-      W.pause("New run cancelled")
-      return true
-   end
-   -- Keep the delivered difficulty click until the machine screen arrives.
-   -- The user may have taken longer than the normal menu timeout.
-   W.waitSince=W.time()
-   if W.pending then W.pending.deadline=W.waitSince+menuTimeout end
-   W.status("New run confirmed",true)
+   assert(rawequal(overwrite,run),"Save confirmation changed")
    return true
 end
 local function entry(state,id)
@@ -66,6 +37,7 @@ local function screen()
    if phase=="spin"then return "field"end
    if phase~="menu"then return "fade"end
    local m,flow=menu(),package.loaded["src.ui.flow"]
+   if confirmation(m)then return "overwrite","yes"end
    local a,e=flow.machine_select.state,flow.mode_select.state
    if shown(a)then
       if not idle(a)or (a.t or 0)<1.75 then return "nudge"end
@@ -109,7 +81,7 @@ end
 -- Acknowledge the destination only when its own control has been drawn.
 local nextScreen={
    title={endless=true},endless={stage=true},stage={difficulty=true},
-   difficulty={nudge=true},nudge={field=true}
+   difficulty={nudge=true,overwrite=true},overwrite={nudge=true},nudge={field=true}
 }
 local function arrived(from)
    local name,id=screen()

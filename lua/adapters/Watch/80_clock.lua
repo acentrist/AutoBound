@@ -10,7 +10,7 @@ local largeSteps=uncapped or W.speed>=60
 local allowBoost=uncapped or W.speed>=100
 local revealCredit=uncapped and 1 or 1-1/W.speed
 local function suspended()
-   if W.done or W.manual or W.stopKey or W.prompt or not W.readyAt or love.keyboard.isDown("f8")then return true end
+   if W.done or W.manual or W.stopKey or not W.readyAt or love.keyboard.isDown("f8")then return true end
    if W.b and W.b.gameOver then return true end
    if phase=="menu"then
       local menu=package.loaded["src.ui.mainmenu"]

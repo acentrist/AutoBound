@@ -121,9 +121,6 @@ class BatchClock(unittest.TestCase):
             mainmenu.exitConfirm.active=true
             once()
             mainmenu.exitConfirm.active=false
-            W.prompt={}
-            once()
-            W.prompt=nil
             love.handlers.keypressed("f8","f8",false)
             once()
             love.draw()
@@ -188,7 +185,7 @@ class BatchClock(unittest.TestCase):
             assert(ticks==before)
         """)
 
-    def test_prompt_manual_control_and_pause_revert_to_real_time(self):
+    def test_confirmation_manual_control_and_pause_revert_to_real_time(self):
         self.launch()
         self.vm.execute("""
             local function once()
@@ -199,9 +196,6 @@ class BatchClock(unittest.TestCase):
             mainmenu.exitConfirm.active=true
             once()
             mainmenu.exitConfirm.active=false
-            W.prompt={}
-            once()
-            W.prompt=nil
             love.handlers.keypressed("f8","f8",false)
             once()
             love.draw()

@@ -139,7 +139,7 @@ local function decorate(g,image,x,y,scale,t)
 end
 function W.drawWithPointer(draw,...)
    local t=W.time()
-   if W.done or W.manual or W.prompt or W.inBattle then
+   if W.done or W.manual or W.inBattle then
       current=nil
       return draw(...)
    end

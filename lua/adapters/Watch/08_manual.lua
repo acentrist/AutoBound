@@ -8,7 +8,7 @@ function W.pause(reason)
    if p and p.up and p.name=="menu_resume"then W.resumed=true end
    W.manual=true
    W.preparingSince,W.timing=nil,nil
-   W.pending,W.prompt,W.stopKey,W.resumeKey=nil,nil,nil,nil
+   W.pending,W.stopKey,W.resumeKey=nil,nil,nil
    W.status(reason.." | Manual control | Press F9 to resume AutoBound",true)
 end
 
