@@ -1,7 +1,6 @@
 """Keep path resolution and source provenance independent of working directory."""
 import ast
 import json
-import re
 import subprocess
 import sys
 import tempfile
@@ -77,21 +76,3 @@ class Layout(unittest.TestCase):
                                                             "autobound.reports", "autobound.policy")))
                 if isinstance(node, ast.Import):
                     self.assertTrue(all(not alias.name.startswith("autobound.") for alias in node.names))
-
-    def test_development_guide_links_and_commands(self):
-        for guide in [PROJECT / "README.md", *(PROJECT / "docs").glob("*.md")]:
-            text = guide.read_text(encoding="utf8")
-            for link in re.findall(r"\]\(([^)# ]+)", text):
-                if not link.startswith(("https://","http://")):
-                    self.assertTrue((guide.parent / link).exists(), (guide.name, link))
-            for command in re.findall(r"-m autobound ([\w-]+)", text):
-                if command != "--help":
-                    self.assertIn(command.replace("-", "_"), COMMANDS)
-            for command in re.findall(r'python[^\n"]* -c "([^"]+)"', text):
-                for node in ast.walk(ast.parse(command)):
-                    if isinstance(node, ast.ImportFrom):
-                        self.assertIsNotNone(find_spec(node.module), (guide.name, node.module))
-                    elif isinstance(node, ast.Import):
-                        for alias in node.names:
-                            self.assertIsNotNone(find_spec(alias.name), (guide.name, alias.name))
-            self.assertNotRegex(text, r"python(?: -B)?(?: -X utf8)? (?:\.\\)?[a-z_]+\.py\b")

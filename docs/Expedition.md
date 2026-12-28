@@ -4,7 +4,7 @@ Read the [run report](../output/stage1-27477013/expeditions/Results.md) for outc
 
 ## What the simulation does
 
-The [Endurance policy](../lua/policy/Endurance/10_policy.lua) uses the combined Vanguard and Pivot decisions with three changes motivated by the opening traces and [damage tests](Effects.md).
+The [Endurance policy](../lua/policy/Endurance/10_policy.lua) uses the combined Vanguard and Pivot decisions with three changes motivated by the opening traces and [damage tests](research/Effects.md).
 
 * After obtaining Overlord, pursue Lv3 when two archers already have both control marks or W90 has arrived. Lv2 caps the team at three followers. Lv3 allows four. The first D still follows the original Pivot prerequisites.
 * Reserve space for Sturdy Fist, Archer Manual, Decoy Dummy and Burning Heart. Leave the other four slots flexible. Only buy Burning Heart after W100 with four followers, four archers with both marks, Overlord 3 or better and no recent warning from the paid formation. It gives up 20% of paid HP. The timing rule is a hypothesis to test in a continuous run.
@@ -12,7 +12,7 @@ The [Endurance policy](../lua/policy/Endurance/10_policy.lua) uses the combined 
 
 Only `endurance` accepts horizons through 9999. The default battle budget for that policy is 600,000 fixed updates. Use a new path, for example `.\scripts\Capture.ps1 -Study expedition -RunSpec endurance:6101:1500 -OutDir $fresh -TimeoutSeconds 72000`. A requested horizon is a limit. Report the final settled wave and reason separately. A later loss or operator stop leaves a fully audited W1000 milestone intact. The three milestone fields refer only to W1–1000. A truncated file has no certified result.
 
-See the [speed tests](Speed.md) for the difference between the in-game multiplier, time per update and wall time. Only the normal expedition clock is eligible for a clear.
+See the [speed tests](research/Speed.md) for the difference between the in-game multiplier, time per update and wall time. Only the normal expedition clock is eligible for a clear.
 
 The installed game supplies the rewards, changes to units, offers, combat and settlement. A temporary Lovely 0.10.0 collector enters through the LÖVE boot script. It constructs a detached Stage 1 run at the title screen. The experiment uses full research, difficulty 3, map seed 44, 550 Gold, 2 Essence, 7 base HP, eight paid slots, Merc Contract and two free core redraws. The first wave starts without units or gear. This setup does not measure the player's current unlocks.
 
@@ -101,9 +101,9 @@ This was one continuous start from W1 on Nudge. All 1,000 waves in the first int
 | W1000 | Seraph LV58,365, Phantom LV1,743 and six High Elves at LV16–27. All six had Blind 5 and Earthquake 1. Four followers recruited at W987, W988, W993 and W996 supplied 99.99932% of recorded gatekeeper damage. |
 | W1400 | Seraph LV83,627 and Phantom LV2,345 still shared the field with the same six High Elves. The four followers had joined at W1383, W1387, W1396 and W1399. Base HP remained at 7 with no shield activation in 1,400 victories. |
 
-At W1000 Seraph had Transfer 4 and Majesty, Relentless, Execute and Overlord at 5. Phantom kept Transfer 5, Majesty 1, Earthquake 1, Lifesteal 5 and Volley 5. No absorption of Phantom was needed. The two successful starts share some follower timings, but their draws, machine choices and training paths differ. Compare [elapsed times](Speed.md) separately from the damage shares.
+At W1000 Seraph had Transfer 4 and Majesty, Relentless, Execute and Overlord at 5. Phantom kept Transfer 5, Majesty 1, Earthquake 1, Lifesteal 5 and Volley 5. No absorption of Phantom was needed. The two successful starts share some follower timings, but their draws, machine choices and training paths differ. Compare [elapsed times](research/Speed.md) separately from the damage shares.
 
-The final imprint change on this run occurred at W195. The next 27,259 intakes mostly funded Seraph's growth. The later [supply policy](Menus.md#after-recruitment) targets a missing mark on each retained archer before converting surplus units. It was tested separately. The frozen expedition preserves its original decisions and the operator stop during W1401.
+The final imprint change on this run occurred at W195. The next 27,259 intakes mostly funded Seraph's growth. The later [supply policy](policy/Lineup.md#after-recruitment) targets a missing mark on each retained archer before converting surplus units. It was tested separately. The frozen expedition preserves its original decisions and the operator stop during W1401.
 
 ## Verify the package without launching Slotbound
 

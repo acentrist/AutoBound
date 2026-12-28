@@ -2,11 +2,13 @@
 
 ## Visible player
 
-Both launchers default to **Fast**. Fast skips cursor delays and uses direct game actions where available. **Normal** shows the cursor. Both use the original `love.update`, including its time step, and leave combat at the selected 1×, 2× or 3×.
+[Current launch options](../Player.md#choosing-a-pace) separate cursor display from game updates. Earlier measurements call the quick controls **Fast** and the visible cursor **Normal**. The clock column identifies whether those controls used acceleration.
 
-The console divides the last sampled battle time by real time spent in battle. Preparation covers shopping, spins, selection and absorption between battles. Menu startup is separate.
+The console divides battle time by wall time in combat. Preparation includes shopping, spins, selection and absorption. Startup is separate.
 
-## Leaderboard results
+## Historical clock comparisons
+
+The following observations predate subsequent changes to run reporting. They describe these sessions only.
 
 On Steam build 27477013, two W153 runs with Fast controls each scored 15,300 locally. Only the run using the original game clock updated Open Forest Global. All accelerated runs in this comparison ended **Not ranked**.
 
@@ -51,13 +53,13 @@ Across 18 completed reports, 3,493 wave entries and 115,344 input events passed 
 
 ## Experimental acceleration
 
-An explicit `-Speed 2` through `-Speed 1000` runs multiple game updates between draws and returns to the event loop after about 30 ms of work. The target includes the selected in-game speed. Larger steps can change random draws and combat outcomes. F8 stops acceleration and F9 starts a new time budget without catching up. For compatibility, `-Speed 1` alone selects Normal. Use `-Fast` for quick inputs on the original clock.
+With `-Speed` above 1, the player runs multiple game updates between draws. The target includes the selected battle speed. Larger steps can change random draws and combat outcomes. F8 stops acceleration. F9 starts a new time budget without catching up.
 
-The [clock](../lua/adapters/Watch/80_clock.lua) samples Hammer and Nudge at 60 Hz in game time. It lets the active core card use elapsed game time for its reveal. The renderer still finishes each card and the selection still needs a receipt. Combat begins with small steps. Later steps depend on the shortest remaining Blind or stun on living enemies, with stricter checks for Gatekeepers. From W1001, during a non-Gatekeeper fight with multiple enemies, the clock uses 1/60 s inputs whenever any living enemy has less than one second of both Blind and stun remaining. The previous input was 3/60 s during those gaps after the opening. The clock checks again on the next update. A detached soul can take damage but cannot attack. It does not count toward the control check, living enemy count or remaining enemy HP in the stall warning. This leaves the speed target unchanged. The game decides every hit, death and outcome. See the [follower protection comparison](Equipment.md#protecting-followers).
+The [clock](../../lua/adapters/Watch/80_clock.lua) samples Hammer and Nudge at 60 Hz in game time. It lets the active core card use elapsed game time for its reveal. The renderer still finishes each card and the selection still needs a receipt. Combat begins with small steps. Later steps depend on the shortest remaining Blind or stun on living enemies, with stricter checks for Gatekeepers. From W1001, during a non-Gatekeeper fight with multiple enemies, the clock uses 1/60 s inputs whenever any living enemy has less than one second of both Blind and stun remaining. The previous input was 3/60 s during those gaps after the opening. The clock checks again on the next update. A detached soul can take damage but cannot attack. It does not count toward the control check, living enemy count or remaining enemy HP in the stall warning. This leaves the speed target unchanged. The game decides every hit, death and outcome. See the [follower protection comparison](../policy/Equipment.md#protecting-followers).
 
 ## Continuous run
 
-The [wave records](../output/stage1-27477013/expeditions/continuous_run.csv) follow one uninterrupted Stage 1 Endless start on build 27477013. The visible game used Watch at a 100× target with the 3× battle setting. It began at W1 with the starting profile's upgrades on an isolated copy. The test harness recorded events, disabled saving and reporting, and set a stopping wave. The player source before and after the inserted observer matched the assembled player. There were no supplied combatants or skipped outcomes. This timing test does not measure Steam submissions or normal save writes.
+The [wave records](../../output/stage1-27477013/expeditions/continuous_run.csv) follow one uninterrupted Stage 1 Endless start on build 27477013. The visible game used Watch at a 100× target with the 3× battle setting. It began at W1 with the starting profile's upgrades on an isolated copy. The test harness recorded events, disabled saving and reporting, and set a stopping wave. The observer used the player assembly available for that test. There were no supplied combatants or skipped outcomes. This timing test does not measure Steam submissions or normal save writes.
 
 **W1–1000 took 1 h 00 min 24 s**, including startup. Every wave had one battle request, one victory event and a settlement at 7 HP. There were zero breaches and zero shield uses. The paid lineup had a fallen fighter at six settlements. The count covers the state at settlement, so a fighter who revived earlier does not appear in it.
 
@@ -77,17 +79,17 @@ The same start cleared **W1270 in 1 h 28 min 47 s** at 7 HP. Eclipse entered at 
 
 In W1200–1270, 36 of 71 fights lasted past the overtime cap. Of 912.5 battle seconds beyond it, about 613.3 seconds fell in the final single-target intervals. The estimate ends at the last living sample of the final enemy. It starts at the latest of the cap, its first sighting and any other enemy's last sighting alive or attributed hit. Sampling and settlement make this approximate. The enemy count at the cap excludes later spawns.
 
-**W1271 remains unresolved.** The [last observations](../output/stage1-27477013/expeditions/unfinished_1271.csv) show four living recruits at 212.59 battle seconds and none at 412.77. At 612.81 s two enemies remained. Their centers stayed about 62–63.5 units apart in the remaining samples, outside the [measured Transfer range](Strategy.md) of 36. Over the next 4,005 battle seconds the Orc Berserker lost only 0.0010 percentage points of HP and the Orc Axe Raider about 0.000019. The observer ended the test after 4,500 battle seconds with no living follower in the preceding 1,000. The visible player [warns about stalled damage](Player.md#if-a-battle-stops-progressing) and keeps fighting. A real run can stall with living archers but insufficient damage. Neither a defeat nor a clear was recorded. The 68 pending actions and partial battle time are excluded.
+**W1271 remains unresolved.** The [last observations](../../output/stage1-27477013/expeditions/unfinished_1271.csv) show four living recruits at 212.59 battle seconds and none at 412.77. At 612.81 s two enemies remained. Their centers stayed about 62–63.5 units apart in the remaining samples, outside the [measured Transfer range](Strategy.md) of 36. Over the next 4,005 battle seconds the Orc Berserker lost only 0.0010 percentage points of HP and the Orc Axe Raider about 0.000019. The observer ended the test after 4,500 battle seconds with no living follower in the preceding 1,000. The visible player [warns about stalled damage](../Player.md#if-a-battle-stops-progressing) and keeps fighting. A real run can stall with living archers but insufficient damage. Neither a defeat nor a clear was recorded. The 68 pending actions and partial battle time are excluded.
 
 The table joins each admission to its battle event, timing, action counts and settlement by wave. Boss HP is measured after opening effects. The damage columns start at W950 and use positive damage callbacks on tracked enemies with overkill subtracted. The boss column excludes other targets. The recorded shares measure attributed hit amounts and can differ from the change in floating-point HP. Empty cells indicate unavailable or inapplicable measurements. The follower DPS estimate divides entry ATK by attack period and sums across recruits before defense and uptime.
 
 ## Late-wave timing
 
-The [per-wave table](../output/stage1-27477013/expeditions/late_game_timing.csv) covers two isolated starts on build 27477013. Both used the visible game with a 100× target and the native 3× setting. Preparation, spins, training, menu decisions, recruitment, combat and settlement ran in the game. Both starts supplied eight paid units, four previously recruited enemies, the initial levels, equipment, map and economy. They do not establish a W1 clear.
+The [per-wave table](../../output/stage1-27477013/expeditions/late_game_timing.csv) covers two isolated starts on build 27477013. Both used the visible game with a 100× target and the native 3× setting. Preparation, spins, training, menu decisions, recruitment, combat and settlement ran in the game. Both starts supplied eight paid units, four previously recruited enemies, the initial levels, equipment, map and economy. They do not establish a W1 clear.
 
 The first lineup used Rapid Fire Manual and Earthquake 1. It won W1300–1351 in 433.98 seconds with 7 HP. We stopped W1352 after all four followers had fallen and the last two enemies were barely losing health. The last full sample is a lower bound on elapsed time. Exclude that row from win and defeat counts.
 
-The second lineup used Scatter Scope and Earthquake 5 on the six support Seraphs and Phantom. It cleared all 151 waves from W1300 through W1450 with 7 base HP in **27 min 39 s**. The median wave cost 8.90 s, the 95th percentile 22.28 s, and median preparation 0.94 s. Combat advanced at 78.24× overall. This run still carried Healing Spring. See the [item review](Equipment.md) for its replacement. The runs had independent draws and did not face the same W1352 enemies.
+The second lineup used Scatter Scope and Earthquake 5 on the six support Seraphs and Phantom. It cleared all 151 waves from W1300 through W1450 with 7 base HP in **27 min 39 s**. The median wave cost 8.90 s, the 95th percentile 22.28 s, and median preparation 0.94 s. Combat advanced at 78.24× overall. This run still carried Healing Spring. See the [item review](../policy/Equipment.md) for its replacement. The runs had independent draws and did not face the same W1352 enemies.
 
 | Waves | Median prep s | Median total s | Mean total s | Slowest s | Median game s |
 |---|---:|---:|---:|---:|---:|
@@ -107,7 +109,7 @@ The four Orc Arch Shamans show the effect of running out of overtime growth. The
 | W1400 | 15.02 | 1,277.5 | 97.96% | 861.9 |
 | W1450 | 29.24 | 2,699.3 | 99.27% | 2,283.6 |
 
-Grimwolf Orc waves can also cost real time while adding less to the battle clock. At W1390 the run saw 87 enemies including summons and spent 55.28 s on the wave. At W1420 it saw 115 enemies and spent 32.33 s. The least protected enemy constrains update size, and each update processes more actors. In the [detached comparisons](../output/stage1-27477013/expeditions/late_comparisons.csv), accelerating past up to three uncovered enemies cut one W1390 host time from 28.60 to 23.18 s but increased game time with at least one uncontrolled enemy from 418 to 1,011 s. That risk is excluded from the player.
+Grimwolf Orc waves can also cost real time while adding less to the battle clock. At W1390 the run saw 87 enemies including summons and spent 55.28 s on the wave. At W1420 it saw 115 enemies and spent 32.33 s. The least protected enemy constrains update size, and each update processes more actors. In the [detached comparisons](../../output/stage1-27477013/expeditions/late_comparisons.csv), accelerating past up to three uncovered enemies cut one W1390 host time from 28.60 to 23.18 s but increased game time with at least one uncontrolled enemy from 418 to 1,011 s. That risk is excluded from the player.
 
 For three-card core offers, measure from the first observed hand or accepted redraw to the first selection, redraw or skip request. The median fell from 1.067 s over 13 offers to 0.051 s over 31 offers. A further 44 offers during the revised late start had a median of 0.048 s. Every card still completed its reveal before selection.
 
@@ -115,9 +117,9 @@ The CSV uses native settlement duration, preparation and battle wall clocks and 
 
 ## Historical fixed-step experiments
 
-The [isolated contacts](../output/stage1-27477013/experiments/pauses-27477013-29b8bba929af/pauses.json) pair normal skills with disabled casting at W1 and W1000. Blood Price and Blood Rampage each caused five stopped updates per cast. Condemning Strike, Assault Strike and Frenzied Assault caused four. Judgments Radiance caused seven. None of the muted contacts stopped the clock. A shorter duration alone cannot establish the cause in older runs.
+The [isolated contacts](../../output/stage1-27477013/experiments/pauses-27477013-29b8bba929af/pauses.json) pair normal skills with disabled casting at W1 and W1000. Blood Price and Blood Rampage each caused five stopped updates per cast. Condemning Strike, Assault Strike and Frenzied Assault caused four. Judgments Radiance caused seven. None of the muted contacts stopped the clock. A shorter duration alone cannot establish the cause in older runs.
 
-The combined Vanguard and Pivot collector supplies one 1/60 second update at a time and records the hit stop timer before and after each stopped update. [Verification](../autobound/campaign/battle_clock.py) checks that the timer counts down to zero, the normal increments are 0.95/60 and the intervals sum to the duration reported by the game. Unexplained clock changes on a win fail the check. Older expeditions retain their original checks.
+The combined Vanguard and Pivot collector supplies one 1/60 second update at a time and records the hit stop timer before and after each stopped update. [Verification](../../autobound/campaign/battle_clock.py) checks that the timer counts down to zero, the normal increments are 0.95/60 and the intervals sum to the duration reported by the game. Unexplained clock changes on a win fail the check. Older expeditions retain their original checks.
 
 **The expedition runs without a frame wait.** Slotbound's private battlefield receives one 1/60 second update at a time. The in-game 1×, 2× and 3× button and the measured ratio of battle time to wall time are different quantities. The button can request more work per update. Only a shorter wall time for the same work helps reach W1000 sooner.
 
@@ -127,7 +129,7 @@ The verified Hammer 947 clear spent 15,524.57 of 15,604 seconds in combat. The 4
 
 Endurance 6101 reached the same W1000 boundary in 13,784.32 seconds, or 3 h 49 min 44 s. Combat used 13,682.12 seconds (99.26%). Spins took 69.95 seconds. Removing every noncombat delay would save at most 102.20 seconds in this simulator. A visible session includes the game's actual animations and input delays.
 
-The same run completed W1400 in 7 h 30 min 54 s. The W1400 gate alone took 1,528.31 battle seconds and 96,525 updates. Enemy HP continues to grow faster than a fresh recruit's attack. The overtime multiplier reached its ceiling during the W1200 gate. [Observed gate times](../output/stage1-27477013/expeditions/endurance_timing.csv) show why even uninterrupted victories do not demonstrate unlimited play. Watch leaves the native speed selector untouched.
+The same run completed W1400 in 7 h 30 min 54 s. The W1400 gate alone took 1,528.31 battle seconds and 96,525 updates. Enemy HP continues to grow faster than a fresh recruit's attack. The overtime multiplier reached its ceiling during the W1200 gate. [Observed gate times](../../output/stage1-27477013/expeditions/endurance_timing.csv) show why even uninterrupted victories do not demonstrate unlimited play. Watch leaves the native speed selector untouched.
 
 | W1–1000 only | Hammer 947 | Endurance 6101 |
 |---|---:|---:|
@@ -142,7 +144,7 @@ The same run completed W1400 in 7 h 30 min 54 s. The W1400 gate alone took 1,528
 
 The second run was 30 min 20 s shorter on the host. Its battle clock was only 3.8% shorter. Faster updates also mattered. The higher number of ally deaths deserves attention even though both bases stayed intact. This comparison changes machine, policy, draws, gear and computer load together. It cannot measure the isolated benefit of buying Burning Heart.
 
-Run `python -B -m autobound expedition-store --progress $dest` against a capture in progress. The `throughput` section covers only the fully written wave records. It excludes launching the game and reading the files back. For verified results see the [campaign report](../output/stage1-27477013/expeditions/Results.md#elapsed-time).
+Run `python -B -m autobound expedition-store --progress $dest` against a capture in progress. The `throughput` section covers only the fully written wave records. It excludes launching the game and reading the files back. For verified results see the [campaign report](../../output/stage1-27477013/expeditions/Results.md#elapsed-time).
 
 | Metric | Meaning |
 |---|---|
@@ -171,7 +173,7 @@ Read `native_levels_match` and the recorded per-wave clock in `sprint.csv` befor
 
 ## Compare clock paths in isolation
 
-This experiment uses the [supplied W581 roster](Strategy.md#build-the-five-prism-roster) on map 42, without followers at admission. The 101 bodies, gear and wave jump are intentional. Nothing in this experiment counts toward a continuous clear. Close the game before launching. Use the same requirements as [private expeditions](Expedition.md#make-another-private-capture).
+This experiment uses the [supplied W581 roster](Strategy.md#build-the-five-prism-roster) on map 42, without followers at admission. The 101 bodies, gear and wave jump are intentional. Nothing in this experiment counts toward a continuous clear. Close the game before launching. Use the same requirements as [private expeditions](../Expedition.md#make-another-private-capture).
 
 ```powershell
 $dest = Join-Path $env:TEMP ("autobound-tempo-" + [guid]::NewGuid().ToString("N"))
@@ -197,7 +199,7 @@ Check `level_matched`, the two control records, participants, foes, outcome, bas
 
 ## Results on build 27477013
 
-The [clock experiment](../output/stage1-27477013/experiments/tempo-27477013-7958b69d8329/timing.csv) changed the getter or input step. A numeric level alone failed the game's level readback. The [second experiment](../output/stage1-27477013/experiments/tempo-27477013-6b2817346bf5/timing.csv) set both the enabled flag and level on the detached battlefield. It confirmed both button levels and restored both fields. No preferences were written. The first reference differed from the two subsequent controls. The two warm observations agreed.
+The [clock experiment](../../output/stage1-27477013/experiments/tempo-27477013-7958b69d8329/timing.csv) changed the getter or input step. A numeric level alone failed the game's level readback. The [second experiment](../../output/stage1-27477013/experiments/tempo-27477013-6b2817346bf5/timing.csv) set both the enabled flag and level on the detached battlefield. It confirmed both button levels and restored both fields. No preferences were written. The first reference differed from the two subsequent controls. The two warm observations agreed.
 
 | W581 condition | Outer updates | Getter reads | Battle s | Wall s | Ratio | Draws |
 |---|---:|---:|---:|---:|---:|---:|
@@ -212,4 +214,4 @@ The [clock experiment](../output/stage1-27477013/experiments/tempo-27477013-7958
 
 Native 3 issued 25,104 nested updates. Its battle duration and draw count matched the warm controls, while the outer timestamps changed. Native 2 changed deaths and draws. Both input steps 8 and 12 advanced the encounter by 0.095 seconds per update. Both compiler trials matched the warm observations and saved about 4% of wall time. A single supplied fight cannot establish general equivalence.
 
-Three isolated W1 starts used Hammer 947 and a W25 horizon. [Reference](../output/stage1-27477013/experiments/sprint-27477013-b929e4eabaec/sprint.csv) and [native 3](../output/stage1-27477013/experiments/sprint-27477013-56ccd86d6439/sprint.csv) won all 25 at 29.37× and 37.84×. Different opening traits and battle lengths prevent a speedup estimate. [Getter 8](../output/stage1-27477013/experiments/sprint-27477013-d8f0836d0bb5/sprint.csv) shared the first two units and traits with native 3. By W1 settlement its public draw count already differed. It lost W8, W9 and W10. The recorded 325× includes long losing battles and cleanup. Keep exploratory clocks outside the campaign evidence.
+Three isolated W1 starts used Hammer 947 and a W25 horizon. [Reference](../../output/stage1-27477013/experiments/sprint-27477013-b929e4eabaec/sprint.csv) and [native 3](../../output/stage1-27477013/experiments/sprint-27477013-56ccd86d6439/sprint.csv) won all 25 at 29.37× and 37.84×. Different opening traits and battle lengths prevent a speedup estimate. [Getter 8](../../output/stage1-27477013/experiments/sprint-27477013-d8f0836d0bb5/sprint.csv) shared the first two units and traits with native 3. By W1 settlement its public draw count already differed. It lost W8, W9 and W10. The recorded 325× includes long losing battles and cleanup. Keep exploratory clocks outside the campaign evidence.

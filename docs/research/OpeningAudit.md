@@ -1,6 +1,6 @@
 # Stage 1 opening diagnostics
 
-[Each start](../output/stage1-27477013/expeditions/opening_starts.csv) has a separate row. [Each settled wave](../output/stage1-27477013/expeditions/opening_waves.csv) has one row through W25. Use `archive` and `run` to join them. Draw labels can repeat. An early defeat, a truncated control and a clean full opening should remain separate. Rebuild both tables with `python -B -m autobound campaign-report`. The release check regenerates them in a temporary directory.
+[Each start](../../output/stage1-27477013/expeditions/opening_starts.csv) has a separate row. [Each settled wave](../../output/stage1-27477013/expeditions/opening_waves.csv) has one row through W25. Use `archive` and `run` to join them. Draw labels can repeat. An early defeat, a truncated control and a clean full opening should remain separate. Rebuild both tables with `python -B -m autobound campaign-report`. The release check regenerates them in a temporary directory.
 
 ## What the counters mean
 
@@ -17,7 +17,7 @@ Receipt summaries cannot establish the result of a different decision. Branch te
 
 ## Which change rescued the archived openings?
 
-The [120 battles](../output/stage1-27477013/experiments/openingcase-27477013-3f69fc47748f/effects.csv) used the same twelve public draw labels for each arm. The [supply](../lua/studies/OpeningCase/supply.json) came from the W10 and W20 defeats. Each battle starts independently with its original HP, gear, cores and body grants. The two waves of each case are separate observations. The study omits the cost of surviving earlier encounters with the altered team.
+The [120 battles](../../output/stage1-27477013/experiments/openingcase-27477013-3f69fc47748f/effects.csv) used the same twelve public draw labels for each arm. The [supply](../../lua/studies/OpeningCase/supply.json) came from the W10 and W20 defeats. Each battle starts independently with its original HP, gear, cores and body grants. The two waves of each case are separate observations. The study omits the cost of surviving earlier encounters with the altered team.
 
 | Wave | Original field | Alternate training | Retire the first fighter |
 |---|---:|---:|---:|
@@ -30,4 +30,4 @@ At W9, two transfers moved Elf Soldier #6 from LV10 to LV14. At W10 the field ne
 
 In the second case, the original Sword Emperor #1 reached LV86 by W20. Diverting donors after W10 to Rare W #29 and deploying it at (394, 222) produced a Templar. Absorbing #1 added 17 levels at W20 but reduced median surviving bodies from five to two. Both alternatives preserved the starting 4 HP in all twelve W20 battles. The result supports training the second frontliner while the first still fits. It does not isolate position, class and level from one another.
 
-Use a fresh destination with `.\scripts\Capture.ps1 -Study openingcase` and run `python -B -m autobound openingcase $path --archive`. See [per-battle outcomes](../output/stage1-27477013/experiments/openingcase-27477013-3f69fc47748f/outcomes.csv).
+Use a fresh destination with `.\scripts\Capture.ps1 -Study openingcase` and run `python -B -m autobound openingcase $path --archive`. See [per-battle outcomes](../../output/stage1-27477013/experiments/openingcase-27477013-3f69fc47748f/outcomes.csv).

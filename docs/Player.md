@@ -1,78 +1,55 @@
-# AutoBound player guide
+# Player guide
 
-AutoBound plays one Stage 1 Endless run on Windows. Slotbound handles saves, achievements and leaderboard submissions. Stone purchases spend Originite from your game profile.
+Use [Quick start](../README.md) for installation. AutoBound plays one Stage 1 Endless run with Nudge. It assumes all upgrades are unlocked and uses your Slotbound save and Steam profile.
 
-## Before you start
+## Starting a run
 
-- Install PowerShell 7.2 or newer and make sure `pwsh.exe` is on PATH. Playing requires no Python, .NET SDK or build step.
-- Unlock Stage 1 Endless, Nudge and Prism. The strategy expects 550 Gold, 2 Essence, 7 base HP, 8 paid slots and two free core redraws.
-- Keep the checkout together. Start Steam and close Slotbound. AutoBound launches the game through Steam so Lovely can load at startup. The launcher leaves existing games and mod loaders alone.
+From the checkout root, run this command to start at W1.
 
-## Play
+```powershell
+.\AutoBound.cmd -Speed 100
+```
 
-1. Run **AutoBound.cmd** to start at W1. If a save exists, click **Yes** to replace it or **No** to cancel and take control. Use **AutoBound.cmd -Resume** to load a save. The first launch downloads and checks Lovely 0.10.0.
-2. Leave the terminal open. It shows wave, HP, purchases, lineup and elapsed time. At settlement, `prep` is real preparation time. A reading of `28s in 10s (2.8x)` means 28 battle seconds took 10 real seconds.
-3. Hover to inspect a character or item. The in-game 1×, 2× and 3× controls remain available.
+- If Slotbound asks to replace a save, AutoBound waits for your click. **Yes** starts over. **No** cancels and gives you manual control.
+- A new run can spend Originite on the opening Stone stand. Add `-SkipStand` to skip this purchase.
+- To load a save, add `-Resume`. AutoBound checks the Stage 1 Endless save, skips the opening purchases and stops if the save is missing or incompatible. It never falls back to a new run.
 
-Both launchers use the game clock. **Fast** (default) acts as soon as controls are ready and uses direct game actions where available. **Normal** shows the cursor moving between controls.
+## Choosing a pace
 
-For a leaderboard run, omit `-Speed` from the start. Both control modes have recorded a new public best on the original game clock. The experimental `-Speed 100` option accelerates the game clock. The [accelerated runs](Speed.md#leaderboard-results) ended **Not ranked**. Resuming at normal speed has not been shown to change that outcome.
+- `-Speed 100` targets 100× across preparation and combat. Crowded battles can run much slower. Accelerated runs can change the timing reported for a run. Ranking is not guaranteed.
+- `-Normal` shows the in-game cursor and uses the selected 1×, 2× or 3× battle speed. Moving your mouse temporarily restores the regular cursor. The Windows pointer stays under your control.
+- Omitting both options gives quick inputs on the game's clock. `-Speed 1` has the same effect.
 
-### Record the last few waves
-
-1. Run `.\AutoBound.cmd -Fast -Waves 1597` for a new run or `.\AutoBound.cmd -Resume -Waves 1597` for an existing save. Both return control after W1597.
-2. Return to the main menu without retiring. Check the saved wave and close Slotbound normally.
-3. Start recording and run `.\AutoBound.cmd -Normal -Resume` to continue at the selected in-game speed.
-
-In Normal mode, moving your mouse restores the regular cursor for two seconds. AutoBound never moves your Windows pointer.
+Use one pace option per launch. `-Speed` accepts integers from 1 to 1000. You can hover to inspect units and use the in-game speed controls. AutoBound filters other gameplay inputs while it has control.
 
 ## Stop and resume
 
-- **F8** suspends automation and acceleration. Slotbound keeps running and accepts manual input.
-- **F9** resumes AutoBound in the same game. Finish any drag or selection first. If the console asks you to wait, press F9 again when the field is ready.
-- **Ctrl+C** or **Q** in the terminal ends automation and leaves Slotbound open. Closing the terminal also ends automation. Use F8 if you want to resume with F9.
-- Defeat, reaching the wave limit or a failed action check ends automation. AutoBound never starts a second run.
+- Press **F8** in Slotbound to take control. Acceleration stops, the game keeps running, and Slotbound still decides when to save.
+- Press **F9** to resume automation in that session. Finish any drag or choice first. If the console asks you to wait, retry once the screen settles.
+- Press **Q** or **Ctrl+C** in the terminal to end automation and leave the game open. Closing the terminal also ends automation.
+- Defeat, the requested wave limit or a failed action check ends the session. AutoBound never starts another run automatically.
 
-Close Slotbound when ready. AutoBound removes its temporary loader after the game exits, even if the terminal has already closed. If cleanup was interrupted, the next launch checks and removes its own leftover file. Other loaders are left in place.
+### Record the last few waves
 
-Slotbound decides when to save. F8 does not force a save. **Resume.cmd** is shorthand for **AutoBound.cmd -Resume**. It requires a Stage 1 Endless save with Nudge. If the save is missing or incompatible, automation stops. The launcher leaves older AutoBound checkpoints in `runs/` untouched and cannot resume them.
+1. Run `.\AutoBound.cmd -Speed 100 -Waves 1597`. Add `-Resume` if you already have a save. The limit is the final wave number, so both commands stop after clearing W1597.
+2. Return to the main menu without retiring. Check the saved wave and close Slotbound.
+3. Start recording and run `.\AutoBound.cmd -Normal -Resume`.
 
-### If a battle stops progressing
+`-Waves` accepts 1 through 9999. Omit it or use `0` to play without a limit. A save already past the limit stops the launch.
 
-The terminal shows living followers, living enemies and their combined `enemy HP`. A kill or a new spawn can change that percentage. When one boss is alive, `boss HP` shows its own remaining health and the boss name. Both readings exclude detached souls.
+## If a battle stops progressing
 
-**Possible stall** appears after at least 300 battle seconds with no followers and less than 0.01 percentage points of HP change across samples. Monitoring starts at 420 battle seconds. With one boss, the warning tracks that boss even as summons arrive or die. Otherwise it tracks each living enemy. AutoBound keeps playing. To retry, press **F8**, return to the main menu without retiring, close Slotbound and run `.\Resume.cmd`. The latest game save determines where you resume. Enemy groups can change on reload.
+The terminal reports real preparation time, battle time and how long combat took on your clock. `enemy HP` combines the living enemies, so summons can raise it. When one boss remains, track `boss HP` for that target.
 
-## Absorption and shopping
+**Possible stall** is a warning. AutoBound keeps playing. After 420 battle seconds, it watches for 300 seconds without followers and less than 0.01 percentage points of HP change. It tracks the lone boss if present, otherwise each living enemy. To inspect the field, press **F8**.
 
-AutoBound selects one donor at a time. It keeps Phantom and the Seraph with the strongest Overlord imprint. Up to six additional Seraphs supply Blind and Earthquake. After W1000 two [Engineers](Menus.md#two-engineers-after-w1000) can take support slots to strengthen battle items. When several Prism warriors arrive together, it keeps the trained one first and uses combat value to break level ties.
+## Troubleshooting
 
-AutoBound skips locked donors and leaves every lock in place. If the roster is over capacity and no safe donor remains, it gives you control. Free enough slots or unlock a spare, then press **F9**.
-
-You can hover during a transfer. AutoBound checks both units and the imprint before confirming, then verifies the level, marks and removal. A mismatch stops play.
-
-Until all eight target cores are equipped, AutoBound keeps 12 Essence for cores and skips paid shop redraws. It buys and upgrades only the [eight selected items](Equipment.md). It checks stock, sold slots, the budget, discounts and redraws before opening the store. It stays on the field when a known current offer needs no action. It opens the store to check uncertain stock and for every purchase or redraw.
-
-If the game leaves a Nudge button enabled and unused after a click, AutoBound can skip that optional assist for the rest of the wave. It verifies the control, board, counters, team and balances first. It never tries a second click to force a shift.
-
-## Options
-
-Run these commands in PowerShell from the repository root.
-
-| Command | Result |
-|---|---|
-| `.\AutoBound.cmd -Fast -Resume` | Continue a save with quick inputs at the selected game speed. |
-| `.\AutoBound.cmd -Normal -Resume` | Continue with visible controls and the selected game speed. |
-| `.\Resume.cmd -Normal` | Same as `.\AutoBound.cmd -Normal -Resume`. |
-| `.\AutoBound.cmd -Speed 100` | Start an accelerated experiment. Targets range from 2 to 1000. |
-| `.\AutoBound.cmd -Waves 3` | Start at W1 and return control after W3. Confirm before replacing an existing save. |
-| `.\AutoBound.cmd -SkipStand` | Skip the Stone stand on a fresh start. Resuming always skips the stand. |
-| `.\Resume.cmd -Waves 10` | Continue through W10. The limit is the final wave number across all launches. |
+- **Already running** — Close Slotbound first. The launcher needs to load Lovely when the game starts. Only one session can use the installation.
+- **A different loader is already installed** — Check the existing `winmm.dll`. AutoBound removes its own temporary loader after the game closes and can recover an interrupted launch. It leaves an unrecognized loader in place.
+- **Not ready for** — A control never became available. **No receipt for** — AutoBound issued the action and could not confirm its result. Check the game before repeating a purchase or transfer. See [screen actions](Watch.md).
+- **No safe donor** — Inspect locks and paid slots. AutoBound preserves locks. If it hands you control, make room and press **F9**.
 
 ## Updates
 
-Close the game and run `git pull --ff-only` in your checkout.
-
-AutoBound checks the installed game against catalog build 27477013. It warns and continues on a newer Steam build when the executable and engine libraries match and the data file retains its header. This check cannot predict changes to rules or menus. A failed save, screen or action check stops play. Resume checks the field against the selected save before making any purchases or transfers.
-
-Changed executable files, an unfamiliar data format or modified files on the catalog build stop the launcher before it starts Slotbound. Check for a Steam update in progress, verify the game files and check for AutoBound updates. Developers can [refresh the catalog](Catalog.md).
+Close Slotbound and run `git pull --ff-only` in the checkout. A newer Steam build can proceed with a warning when the executable files and data format still match. Changed executables, an unfamiliar data format or modified files on the catalog build require a [compatibility review](Architecture.md#game-updates).

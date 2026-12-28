@@ -32,11 +32,11 @@ python -B -X utf8 -m autobound supply --replay .\output\stage1-27477013\supply-2
 python -B -X utf8 -m unittest -q tests.strategy.test_balance tests.strategy.test_materials tests.strategy.test_supply
 ```
 
-The [decision calculations](../output/stage1-27477013/priorities-dedef3c36b1c.json) link follower IDs to boss damage and estimate upgrade thresholds, host choices and conditional wait times. To refresh a single study, use `pwsh -NoProfile -File .\scripts\Capture.ps1 -Study tactics -OutDir .\output\new-set` with a fresh destination. The five names are `strategy`, `openings`, `tactics`, `gatekeeper` and `upgrades`. See [the update procedure](Strategy.md#reproduce-and-update) before collecting a new set.
+The [decision calculations](../output/stage1-27477013/priorities-dedef3c36b1c.json) link follower IDs to boss damage and estimate upgrade thresholds, host choices and conditional wait times. To refresh a single study, use `pwsh -NoProfile -File .\scripts\Capture.ps1 -Study tactics -OutDir .\output\new-set` with a fresh destination. The five names are `strategy`, `openings`, `tactics`, `gatekeeper` and `upgrades`. See [the update procedure](research/Strategy.md#reproduce-and-update) before collecting a new set.
 
-The optional [materials study](Materials.md#check-another-board-offline) uses a separate pair of payout panels. Pass `-Study materials` to collect these panels on a new build. Its archived reference came from an earlier two-panel wrapper. The current capture command has been checked for assembly and syntax offline. A live capture using this new switch remains unverified.
+The optional [materials study](research/Materials.md#check-another-board-offline) uses a separate pair of payout panels. Pass `-Study materials` to collect these panels on a new build. Its archived reference came from an earlier two-panel wrapper. The current capture command has been checked for assembly and syntax offline. A live capture using this new switch remains unverified.
 
-The [W1 receipt analysis](Opening.md#evidence-and-refresh) has its own earlier recording on the same build. It can also read a verified full mechanics snapshot when one is already present. The included W1 recording has two labels per policy. It cannot satisfy checks for all sixteen.
+The [W1 receipt analysis](research/Opening.md#evidence-and-refresh) has its own earlier recording on the same build. It can also read a verified full mechanics snapshot when one is already present. The included W1 recording has two labels per policy. It cannot satisfy checks for all sixteen.
 
 ## Working with a full mechanics capture
 
@@ -51,7 +51,7 @@ $env:AUTOBOUND_MECHANICS = (Resolve-Path '.\output\mechanics-<build>-<digest>').
 python -B -X utf8 -m autobound check-release --with-mechanics
 ```
 
-If the newest accepted local export in `output` matches this checkout, omit the environment variable. The older flag `--require-history` remains an alias.
+If the newest accepted local export in `output` matches this checkout, omit the environment variable.
 
 ### Explore the measurements
 
@@ -207,7 +207,7 @@ The output path contains the Steam build ID and the first twelve hex digits of t
 1. Inspect `manifest.json` for version, source hashes, changed counts, warnings and missing labels. Required categories and wave queries must parse before a snapshot is published. Unknown fields in the selected modules remain available in the raw graph.
 2. Inspect `changes.json`. A null previous snapshot means a baseline. `files` records additions, removals and changes with paths. `runtime_observations` records a changed awakening lookup when both values match different arrays from the same unchanged parameter group. Keep these cases under review.
 3. If the LÖVE boot anchor or module names change, inspect the temporary log and current module inventory. Update the small adapter in `Catalog/` first. Do not turn missing records into a new empty baseline.
-4. Recheck behavior at thresholds and combinations listed in [Mechanics.md](Mechanics.md). Changes to a function body can leave every exported table unchanged.
+4. Recheck behavior at thresholds and combinations listed in [the mechanics guide](mechanics/README.md). Changes to a function body can leave every exported table unchanged.
 5. For a full run, inspect `audit.json` and the mechanics `changes.json`. Review `review-*/review.json` if parsing or validation failed. A raw export that failed those checks stays unverified. When both input pairs used the same lab, the explicit comparison also reports changes in step proportions, sample sizes and adjusted intervals. Changes in a sampled row alone are expected across launches.
 
 **Scope.** The private driver plays detached Endless runs through the installed game handlers. Player progression, achievements and leaderboard submission stay outside those experiments. Steam's [Subscriber Agreement, section 4](https://store.steampowered.com/subscriber_agreement/?l=english#4) addresses automation. Keep leaderboard use separate from local analysis.

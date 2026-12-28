@@ -1,6 +1,6 @@
 # Stage 1 equipment
 
-[Shop policy](../lua/policy/Menus/11_shop.lua) · [IDs, priority and prices](../output/stage1-27477013/roster/menus.csv) · [Levels and effects](../output/stage1-27477013/roster/equipment_levels.csv) · [Full catalog](../output/build-27477013-a7026c71322c/items_stage1.json) · [Combat measurements](../output/stage1-27477013/expeditions/late_comparisons.csv)
+[Shop policy](../../lua/policy/Menus/11_shop.lua) · [IDs, priority and prices](../../output/stage1-27477013/roster/menus.csv) · [Levels and effects](../../output/stage1-27477013/roster/equipment_levels.csv) · [Full catalog](../../output/build-27477013-a7026c71322c/items_stage1.json) · [Combat measurements](../../output/stage1-27477013/expeditions/late_comparisons.csv)
 
 ## Buying rule
 
@@ -14,7 +14,7 @@
 
 Use the first affordable target on the displayed page. Reaching all eight purchase caps takes eight first purchases and nine upgrades for **80 Essence** before discounts or refreshes.
 
-The [per-level export](../output/stage1-27477013/roster/equipment_levels.csv) covers all 42 items. Its 91 shop rows describe the purchase action, unlock node, base cost and English effect. The 42 bonus rows have no price. They describe the extra effective level from two distinct Engineers for battle items or three for training items. The `scaled_fields` column includes numbers missing from the descriptions, such as the Dummy's 35%, 50% and 65% HP ratios. Regenerate with `python -B -m autobound menus --write` after reviewing the catalog.
+The [per-level export](../../output/stage1-27477013/roster/equipment_levels.csv) covers all 42 items. Its 91 shop rows describe the purchase action, unlock node, base cost and English effect. The 42 bonus rows have no price. They describe the extra effective level from two distinct Engineers for battle items or three for training items. The `scaled_fields` column includes numbers missing from the descriptions, such as the Dummy's 35%, 50% and 65% HP ratios. Regenerate with `python -B -m autobound menus --write` after reviewing the catalog.
 
 | Order | ID | Target | Prices | Reason at maximum level |
 |---:|---|---|---|---|
@@ -72,15 +72,15 @@ Skip all purchases and upgrades in this table. The effect describes the ordinary
 
 ## What the purchases cost
 
-In a fresh isolated W1–300 run, all eight core slots were occupied at W31. The final target arrived at W51. The [shop receipts](../output/stage1-27477013/expeditions/shop_purchases.csv) show ten purchases for 41 Essence before then. Each left at least 12 and there were no paid item redraws. The first paid redraw happened on W51. Seven more purchases cost 38, and 58 redraws cost 86. Seven items were maxed at W87. Buying the Heart at W127 completed the set. There were no more shop charges through W300.
+In a fresh isolated W1–300 run, all eight core slots were occupied at W31. The final target arrived at W51. The [shop receipts](../../output/stage1-27477013/expeditions/shop_purchases.csv) show ten purchases for 41 Essence before then. Each left at least 12 and there were no paid item redraws. The first paid redraw happened on W51. Seven more purchases cost 38, and 58 redraws cost 86. Seven items were maxed at W87. Buying the Heart at W127 completed the set. There were no more shop charges through W300.
 
-All 300 battles ended with 7 base HP. This run took 608.64 s at a 100× target. The game accepted 1,093 ordinary spins, 49 Stone spins and 6,049 individual intakes. The Phantom occupied two slots, leaving room for the recruiter and five other Seraphs. This is one acquisition path. The [policy tests](../tests/policy/test_menus.py) also cover all 91 purchasable levels, all 256 subsets of the target cores and a contract occupying the eighth slot.
+All 300 battles ended with 7 base HP. This run took 608.64 s at a 100× target. The game accepted 1,093 ordinary spins, 49 Stone spins and 6,049 individual intakes. The Phantom occupied two slots, leaving room for the recruiter and five other Seraphs. This is one acquisition path. The [policy tests](../../tests/policy/test_menus.py) also cover all 91 purchasable levels, all 256 subsets of the target cores and a contract occupying the eighth slot.
 
-In a [second fresh run](../output/stage1-27477013/expeditions/continuous_shop.csv), the slots filled on W39. Ban Stamp completed the set on W75. Before that, 13 purchases spent 49 Essence and kept at least 12. The first paid refresh was W76. The remaining four purchases cost 30, with 83 paid refreshes for 124. Seven items were maxed at W92. Burning Heart completed the set on W166, leaving 696 Essence.
+In a [second fresh run](../../output/stage1-27477013/expeditions/continuous_shop.csv), the slots filled on W39. Ban Stamp completed the set on W75. Before that, 13 purchases spent 49 Essence and kept at least 12. The first paid refresh was W76. The remaining four purchases cost 30, with 83 paid refreshes for 124. Seven items were maxed at W92. Burning Heart completed the set on W166, leaving 696 Essence.
 
 ## Which effects changed a fight?
 
-The [comparison table](../output/stage1-27477013/expeditions/late_comparisons.csv) contains supplied single battles. Compare rows within one study and draw label, with the same recruited allies and enemy group. These group IDs summarize the recorded recruits and enemy types, maximum HP, attack and elites. Positions and later random events can still differ. Blank measurements were unavailable. Times below are battle seconds.
+The [comparison table](../../output/stage1-27477013/expeditions/late_comparisons.csv) contains supplied single battles. Compare rows within one study and draw label, with the same recruited allies and enemy group. These group IDs summarize the recorded recruits and enemy types, maximum HP, attack and elites. Positions and later random events can still differ. Blank measurements were unavailable. Times below are battle seconds.
 
 * **W1400, gate_remove.** With Spring in slot eight, the gate took 1,216.54 s. Removing Heart raised it to 1,581.63 s (+30%). Removing Fist or Necklace gave 1,281.81 s, Archer Manual 1,274.20 s and Dummy 1,272.12 s. Removing Shield, Scope or Spring changed the time by less than 0.1 s each. The single target offers no switching bonus.
 * **Healing.** Spring found a follower in range four times in 421 ticks with four followers. It restored zero HP. Without Shield, all 1,670 samples of injured followers were outside. In a separate W1352 fight with Chalice, none of the 156 injured follower samples were in range either. These are observations at the tested positions.
@@ -89,7 +89,7 @@ The [comparison table](../output/stage1-27477013/expeditions/late_comparisons.cs
 
 ## Equipment and support classes
 
-Two distinct Engineers improve battle equipment beyond its purchase cap. Earlier [recruit contacts](Effects.md#which-bonuses-follow-a-recruit) measured Burning Heart changing from ×1.50 to ×1.60. With Engineer gear, Necklace can award up to 36% against an enemy attacked by four distinct classes. Winged Hussar can charge a team speed buff against a boss. The whole formation changes in these trials, so the timings cannot isolate the contribution of one effect.
+Two distinct Engineers improve battle equipment beyond its purchase cap. Earlier [recruit contacts](../research/Effects.md#which-bonuses-follow-a-recruit) measured Burning Heart changing from ×1.50 to ×1.60. With Engineer gear, Necklace can award up to 36% against an enemy attacked by four distinct classes. Winged Hussar can charge a team speed buff against a boss. The whole formation changes in these trials, so the timings cannot isolate the contribution of one effect.
 
 | Support changes | W1400 gate s | W1352 mean s | W1352 paid deaths / still dead at settlement |
 |---|---:|---:|---:|
@@ -97,13 +97,13 @@ Two distinct Engineers improve battle equipment beyond its purchase cap. Earlier
 | Eclipse and Frankenstein | 1,058.12 | 480.86 | 2 / 0 |
 | Both plus Winged Hussar | 959.97 | 479.04 | 2 / 0 |
 
-The gate comparison uses `engineer_pair`. The ordinary comparison averages the four `field_engineers` labels per lineup. Three substitutions saved 21.1% on the gate and cost 2.3% on average in those ordinary fights. A fourth substitution with a different Engineer pair reached 941.59 s on the gate but left only two supporting Seraphs. At W1390 the six-Seraph and three-substitution formations saw 69 and 45 enemies respectively, including summons. Their times cannot establish a matched speedup. None of these effects removes the [late growth gap](Speed.md#late-wave-timing).
+The gate comparison uses `engineer_pair`. The ordinary comparison averages the four `field_engineers` labels per lineup. Three substitutions saved 21.1% on the gate and cost 2.3% on average in those ordinary fights. A fourth substitution with a different Engineer pair reached 941.59 s on the gate but left only two supporting Seraphs. At W1390 the six-Seraph and three-substitution formations saw 69 and 45 enemies respectively, including summons. Their times cannot establish a matched speedup. None of these effects removes the [late growth gap](../research/Speed.md#late-wave-timing).
 
 ### Why stop at two replacements?
 
 In one supplied W1300 start, the first two Engineers arrived through regular transfers. At W1372 a Mastery Stone produced a rank-two Hussar. An earlier policy immediately treated him as a retained specialist. A maxed Seraph went into the lead instead. All four followers fell between 169.9 and 177.7 battle seconds and base HP went from 7 to 0. Replaying the intake with the corrected policy kept all five trained support archers and selected the unplanned Hussar as donor. This verifies the decision alone.
 
-The [W1372 comparison](../output/stage1-27477013/expeditions/engineer_crowd.csv) uses a supplied W1350 roster, the chosen equipment and the same seven enemy types as the failed wave, including two Warg Orcs. All four formations saw the same enemy and follower groups across three draw labels. Starting positions, traits and later rolls can affect the outcome. This study uses fully trained replacements.
+The [W1372 comparison](../../output/stage1-27477013/expeditions/engineer_crowd.csv) uses a supplied W1350 roster, the chosen equipment and the same seven enemy types as the failed wave, including two Warg Orcs. All four formations saw the same enemy and follower groups across three draw labels. Starting positions, traits and later rolls can affect the outcome. This study uses fully trained replacements.
 
 | Supports replacing Seraphs | Wins | Mean game s over all three wins | Followers lost |
 |---|---:|---:|---:|
@@ -112,22 +112,22 @@ The [W1372 comparison](../output/stage1-27477013/expeditions/engineer_crowd.csv)
 | Eclipse and Demolitionist | 3/3 | 514.69 | 0 |
 | Eclipse, Frankenstein and Winged Hussar | 2/3 | — | 4 |
 
-The third switch was the fastest of these on the gate, but even a trained Hussar line lost all four followers on label 9557. The [player](Menus.md#two-engineers-after-w1000) stops at two distinct Engineers and retains five support archers. Use Frankenstein with six support slots. Demolitionist keeps the fifth archer when only five slots are available. This table compares six-slot teams. It does not measure the five-slot case.
+The third switch was the fastest of these on the gate, but even a trained Hussar line lost all four followers on label 9557. The [player](Lineup.md#two-engineers-after-w1000) stops at two distinct Engineers and retains five support archers. Use Frankenstein with six support slots. Demolitionist keeps the fifth archer when only five slots are available. This table compares six-slot teams. It does not measure the five-slot case.
 
 ### Protecting followers
 
-The [W1372 comparison](../output/stage1-27477013/expeditions/follower_protection.csv) used a supplied W1350 roster, four Orc Veterans and seven opponents. Each test ran in a detached battle with the normal targeting and damage rules. The two studies had separate launches. Compare within a study and draw label. Even with the same label, the initial positions and later draws can vary.
+The [W1372 comparison](../../output/stage1-27477013/expeditions/follower_protection.csv) used a supplied W1350 roster, four Orc Veterans and seven opponents. Each test ran in a detached battle with the normal targeting and damage rules. The two studies had separate launches. Compare within a study and draw label. Even with the same label, the initial positions and later draws can vary.
 
 * **Equipment.** A stress test added Winged Hussar to Eclipse and Frankenstein, leaving four support archers. The fixed eight won with one follower left. Replacing Sturdy Fist with First Aid or Frontline Armor lost all four and the wave. Replacing either Sturdy Fist or Burning Heart with Escape Cloak also lost all four. Both Cloak trials reached the diagnostic cutoff without a result, so their final enemy groups could not be checked. Oath Helm triggered on the second paid fighter in all five trials.
 * **Timing.** The same stressed formation kept all four followers with the fixed eight when the input step fell from 3/60 s to 1/60 s during gaps in crowd control. The player keeps five support archers. With Eclipse and Frankenstein, three paired comparisons of the two clocks each ended with four followers and 7 base HP. Mean time with a living enemy neither stunned nor blinded fell from 3.37 to 2.66 battle seconds. Mean wall time was 4.90 and 4.88 seconds respectively. Only two pairs needed the smaller step. These samples do not establish a win rate or a speed gain.
 
-The player retains the existing items. It uses the smaller step in [late crowds](Speed.md#visible-player). Losing all followers can still stall a run. The [console warning](Player.md#if-a-battle-stops-progressing) leaves the player in control of whether to retry.
+The player retains the existing items. It uses the smaller step in [late crowds](../research/Speed.md#visible-player). Losing all followers can still stall a run. The [console warning](../Player.md#if-a-battle-stops-progressing) leaves the player in control of whether to retry.
 
 ### Earthquake on the lead
 
 One run lost base HP on W1326, W1329 and W1337. Each settlement recorded 16 allied deaths. The record lacks individual death order, follower positions and imprint levels. It cannot identify which unit fell first.
 
-The [battle samples](../output/stage1-27477013/expeditions/lead_earthquake.csv) compare Relentless 5 with [Earthquake on the recruiting Seraph](Menus.md#earthquake-on-the-recruiting-seraph). Both use a supplied two-Engineer team, Phantom with Chain 5, one Soul Split 5 and four Orc Veterans. Exposure counts battle seconds with at least one living enemy free of Blind, stun and time stop. Detached souls are excluded. Active followers are sampled just before settlement or cutoff. The roster can still list recruits who fell in combat.
+The [battle samples](../../output/stage1-27477013/expeditions/lead_earthquake.csv) compare Relentless 5 with [Earthquake on the recruiting Seraph](Lineup.md#earthquake-on-the-recruiting-seraph). Both use a supplied two-Engineer team, Phantom with Chain 5, one Soul Split 5 and four Orc Veterans. Exposure counts battle seconds with at least one living enemy free of Blind, stun and time stop. Detached souls are excluded. Active followers are sampled just before settlement or cutoff. The roster can still list recruits who fell in combat.
 
 | Test | Relentless 5 | Earthquake 5 |
 |---|---:|---:|
@@ -141,7 +141,7 @@ Each consecutive series starts with five Legendary W and two Normal D donors. Th
 
 The six paired stress tests remove Earthquake from Phantom and Frankenstein while retaining both bodies and the Engineer bonus. Two W1337 controls reached the observation limit with no active followers. Their outcomes are unknown. Three additional tests with Earthquake 1 on the lead kept four followers. These detached tests measure a risk under reduced control. They cannot establish the cause of the recorded defeat or a win rate from W1.
 
-Two [training runs](../output/stage1-27477013/expeditions/lead_training.csv) included ordinary spins, Hammer, Nudge and individual absorption. Each started from a separate supplied formation with the other roles trained. The harness used fixed draw labels and restored starting positions before each battle. It omitted Stones and shopping and favored gold at doors.
+Two [training runs](../../output/stage1-27477013/expeditions/lead_training.csv) included ordinary spins, Hammer, Nudge and individual absorption. Each started from a separate supplied formation with the other roles trained. The harness used fixed draw labels and restored starting positions before each battle. It omitted Stones and shopping and favored gold at doors.
 
 * W1251–1291 started with Relentless 5. Across 246 spins and 965 absorptions, the five Legendary W donors arrived on W1252, W1260, W1276, W1283 and W1291. The next objective returned to support.
 * W1326–1337 started with a single Legendary W supplied before combat. Another arrived on W1335 during 72 spins and 278 absorptions. The lead finished at Earthquake 2.

@@ -52,9 +52,9 @@ python -B -X utf8 -m autobound materials --replay $study --board WWWAMDHAS --sym
 python -B -X utf8 -m unittest -q tests.strategy.test_materials
 ```
 
-The earlier two-panel capture used the same game binaries as the five combat and funding studies and an earlier collector wrapper. Its catalog, stream and measurement source hashes are pinned separately. It supplied W41 boards, starting counters and marks. The [audit](../output/stage1-27477013/materials-27477013-435d2457afbb/audit.json) checks 424 payout fixtures with 3,484 recipient records plus 896 reel-stop controls. The probabilities above come from an offline calculation using the observed order of operations and exported weights. The W41 fixture counts do not directly estimate these probabilities.
+The earlier two-panel capture used the same game binaries as the five combat and funding studies and an earlier collector wrapper. Its catalog, stream and measurement source hashes are pinned separately. It supplied W41 boards, starting counters and marks. The [audit](../../output/stage1-27477013/materials-27477013-435d2457afbb/audit.json) checks 424 payout fixtures with 3,484 recipient records plus 896 reel-stop controls. The probabilities above come from an offline calculation using the observed order of operations and exported weights. The W41 fixture counts do not directly estimate these probabilities.
 
-[84 conditional examples](../output/stage1-27477013/materials-27477013-435d2457afbb/grades.csv) · [Thresholds and stone weights](../output/stage1-27477013/materials-27477013-435d2457afbb/materials.json) · [Measurement source](../lua/capture/Lab/98_settlement.lua) · [Calculation](../autobound/strategy/materials.py)
+[84 conditional examples](../../output/stage1-27477013/materials-27477013-435d2457afbb/grades.csv) · [Thresholds and stone weights](../../output/stage1-27477013/materials-27477013-435d2457afbb/materials.json) · [Measurement source](../../lua/capture/Lab/98_settlement.lua) · [Calculation](../../autobound/strategy/materials.py)
 
 For a new build, run this optional focused capture alongside the [five main studies](Strategy.md#reproduce-and-update). The current collector selects only the two payout panels and uses the same isolation as other current studies. The archived wrapper and this new path are recorded separately. Supply a fresh destination.
 

@@ -46,7 +46,7 @@ On 78 of those 100 boards, S was visible too. A and S each have base weight 20%.
 
 On the remaining 22 boards, H or M was visible. Both have base weight **15%**. Banning one instead of A reduces W to `16/55` of ordinary outcomes. Decide whether to accept that cost based on the need for A. H is easier to replace for the leveling step if M is still needed for Transfer.
 
-The [per-draw calculation](../output/stage1-27477013/supply-27477013-58d826179c22/bans.csv) uses the actual fixed positions and Joker rates. Over the 78 equivalent-weight substitutions, the independent model predicts **5.21 initial A lines** in total, about 10.4 base X2 bodies across both starts and all grades. For a line with no fixed W and k unfixed cells, its contribution is `(pA + j)^k − j^k`, where pA is the unconditional A probability on a free cell. The second term removes all-Joker lines. The estimate excludes pity edits, assists, extra grants and changes to later draws. A dedicated A phase still has a role.
+The [per-draw calculation](../../output/stage1-27477013/supply-27477013-58d826179c22/bans.csv) uses the actual fixed positions and Joker rates. Over the 78 equivalent-weight substitutions, the independent model predicts **5.21 initial A lines** in total, about 10.4 base X2 bodies across both starts and all grades. For a line with no fixed W and k unfixed cells, its contribution is `(pA + j)^k − j^k`, where pA is the unconditional A probability on a free cell. The second term removes all-Joker lines. The estimate excludes pity edits, assists, extra grants and changes to later draws. A dedicated A phase still has a role.
 
 ## Use surplus W to train six archers
 
@@ -59,7 +59,7 @@ The [per-draw calculation](../output/stage1-27477013/supply-27477013-58d826179c2
 
 After the first Prism W receipt, keep the first six eligible one-slot Advanced or Rare A bodies. Give each one Earthquake before upgrading any. Spread Bash upgrades. After reaching Bash 5, extra matching donors convert into more levels. Convert Normal W only on full imprint slots. Give a spare Advanced A to a Rare archer with room for Blind. In both paths just one Rare received Blind 1 by W90. The remaining Blind deficit is substantial.
 
-The [ordered ledger](../output/stage1-27477013/supply-27477013-58d826179c22/archers.csv) applies this rule to the observed receipt sequence. It excludes every ID reserved for the next wave in the original run. It never spends a donor twice or before the recipient appears. It reaches the rank-three level thresholds of 14 and 18. Actual promotion hands, training options, extra paid space from traits, temporary overflow between spins and later battles are outside the calculation. Saving these bodies reduces what the original carry can absorb. The six-unit allocation also leaves no space for **two** reserves. Stop at five if a second reserve takes priority.
+The [ordered ledger](../../output/stage1-27477013/supply-27477013-58d826179c22/archers.csv) applies this rule to the observed receipt sequence. It excludes every ID reserved for the next wave in the original run. It never spends a donor twice or before the recipient appears. It reaches the rank-three level thresholds of 14 and 18. Actual promotion hands, training options, extra paid space from traits, temporary overflow between spins and later battles are outside the calculation. Saving these bodies reduces what the original carry can absorb. The six-unit allocation also leaves no space for **two** reserves. Stop at five if a second reserve takes priority.
 
 ## When to try a different symbol
 
@@ -91,11 +91,11 @@ The D paths ended at W34 and W45. They differed in preparation and resources fro
 
 At W90 each focus path still had two level-one Prism W bodies beside its Phantom. Use one of those for Majesty before sacrificing the active carry. If the Phantom is eventually absorbed with a free imprint slot, the estimated level gains are `1 + 513 + 24 = 538` and `1 + 534 + 29 = 564`. Those terms are base gain, one third of donor level rounded down and the value of held imprints. The recipient gets one Majesty contribution. Other imprints contribute levels and do not transfer as five active effects.
 
-This is an extrapolation of the [absorption rule](Mechanics.md). The largest donor actually consumed across these 64 starts was LV56. Neither W90 Phantom was sacrificed. Losing the current main attacker for a projected benefit would need its own survival check.
+This is an extrapolation of the [absorption rule](../mechanics/README.md). The largest donor actually consumed across these 64 starts was LV56. Neither W90 Phantom was sacrificed. Losing the current main attacker for a projected benefit would need its own survival check.
 
 ## Evidence and refresh
 
-[All paths](../output/stage1-27477013/supply-27477013-58d826179c22/paths.csv) · [Per-wave states](../output/stage1-27477013/supply-27477013-58d826179c22/waves.csv) · [Individual receipts](../output/stage1-27477013/supply-27477013-58d826179c22/receipts.csv) · [Target opportunities](../output/stage1-27477013/supply-27477013-58d826179c22/options.csv) · [Summary and thresholds](../output/stage1-27477013/supply-27477013-58d826179c22/summary.json) · [Audit](../output/stage1-27477013/supply-27477013-58d826179c22/audit.json)
+[All paths](../../output/stage1-27477013/supply-27477013-58d826179c22/paths.csv) · [Per-wave states](../../output/stage1-27477013/supply-27477013-58d826179c22/waves.csv) · [Individual receipts](../../output/stage1-27477013/supply-27477013-58d826179c22/receipts.csv) · [Target opportunities](../../output/stage1-27477013/supply-27477013-58d826179c22/options.csv) · [Summary and thresholds](../../output/stage1-27477013/supply-27477013-58d826179c22/summary.json) · [Audit](../../output/stage1-27477013/supply-27477013-58d826179c22/audit.json)
 
 Replay the archived two-label panel from the project root. These commands stay offline.
 
@@ -104,7 +104,7 @@ python -B -X utf8 -m autobound supply --replay .\output\stage1-27477013\supply-2
 python -B -X utf8 -m unittest -q tests.strategy.test_supply
 ```
 
-The historical wrapper ran the [connected path logic](../lua/capture/Lab/98_series.lua) using labels 137 and 563 and the two controls. Its hashes and raw stream are distinct from the full 16-label mechanics suite. This analysis uses only the road records and validates those records against their original catalog. The audit covers the controls too. No historical player session is involved.
+The historical wrapper ran the [connected path logic](../../lua/capture/Lab/98_series.lua) using labels 137 and 563 and the two controls. Its hashes and raw stream are distinct from the full 16-label mechanics suite. This analysis uses only the road records and validates those records against their original catalog. The audit covers the controls too. No historical player session is involved.
 
 To re-evaluate a later accepted full mechanics capture that is already available, supply its folder to `--snapshot`. This uses the full label panel. Compare matching labels and assumptions before drawing conclusions about a version change. The full reference required for this optional import is absent here.
 

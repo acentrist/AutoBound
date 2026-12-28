@@ -1,10 +1,10 @@
 # Stage 1 Endless · How to turn enemy growth into damage
 
-The [current formation](Menus.md#after-recruitment) keeps Phantom, concentrates levels on a recruiting Seraph and protects four shared followers. After W1000, train [two Engineers](Menus.md#two-engineers-after-w1000) for the equipment bonus. One rear Seraph uses Soul Split to create a second target for Transfer. After Phantom learns Chain 5, train the lead in Earthquake and the other control Seraphs in [Bash to suppress summons](Scaling.md#stopping-grimwolf-summons). See the [W1620–1622 combat test](Scaling.md#beyond-w1600) and the [earlier continuous run](Speed.md#continuous-run).
+The [current formation](../policy/Lineup.md#after-recruitment) keeps Phantom, concentrates levels on a recruiting Seraph and protects four shared followers. After W1000, train [two Engineers](../policy/Lineup.md#two-engineers-after-w1000) for the equipment bonus. One rear Seraph uses Soul Split to create a second target for Transfer. After Phantom learns Chain 5, train the lead in Earthquake and the other control Seraphs in [Bash to suppress summons](Scaling.md#stopping-grimwolf-summons). See the [W1620–1622 combat test](Scaling.md#beyond-w1600) and the [earlier continuous run](Speed.md#continuous-run).
 
 **Slotbound 1.0.5 · Steam build 27477013 · LÖVE 11.5**
 
-**For the historical W1 route, see the [expedition guide](Expedition.md) and [measured results](../output/stage1-27477013/expeditions/Results.md).** This earlier combat study tested a supplied roster with one Seraph to recruit enemies and seven High Elves to disable them. A single Prism recipient can hold all five recruiting and finishing imprints. Four more Prisms become donors. The other seven fighters each use just two imprint slots.
+**For the historical W1 route, see the [expedition guide](../Expedition.md) and [measured results](../../output/stage1-27477013/expeditions/Results.md).** This earlier combat study tested a supplied roster with one Seraph to recruit enemies and seven High Elves to disable them. A single Prism recipient can hold all five recruiting and finishing imprints. Four more Prisms become donors. The other seven fighters each use just two imprint slots.
 
 The opening and the finish need different solutions. From W1, the best observed starting policy [concentrated levels on one fighter](Opening.md), eventually a Phantom. During the transition to the late team, protect the Seraph until it lands killing blows. Put the resulting followers in front on the next wave. They inherit enemy attack and use no paid slots. Keep replacing them as the waves rise. The most valuable scarce resource in this plan is a Prism **D**, which supplies Overlord.
 
@@ -21,7 +21,7 @@ The three winning tests held base HP at 7. These were separate, detached Stage 1
 
 These supplied tests establish feasible combat states. Acquisition from W1 is measured separately in the expedition. No claim is made about other maps, an optimal roster, a leaderboard result or indefinite survival. No player history was used.
 
-[W581 trial](../output/stage1-27477013/tactics-27477013-3ea3e38f26fa/waves.json) · [W1200 timeline](../output/stage1-27477013/gatekeeper-27477013-0551450716b7/timeline.csv) · [Pre-boss intervention](../output/stage1-27477013/gatekeeper-27477013-0551450716b7/setup.json) · [Consecutive waves](../output/stage1-27477013/strategy-27477013-0552ce0167e9/waves.csv) · [Comparison](../output/stage1-27477013/outlook-27477013-de8b9ce659d5/guide.md)
+[W581 trial](../../output/stage1-27477013/tactics-27477013-3ea3e38f26fa/waves.json) · [W1200 timeline](../../output/stage1-27477013/gatekeeper-27477013-0551450716b7/timeline.csv) · [Pre-boss intervention](../../output/stage1-27477013/gatekeeper-27477013-0551450716b7/setup.json) · [Consecutive waves](../../output/stage1-27477013/strategy-27477013-0552ce0167e9/waves.csv) · [Comparison](../../output/stage1-27477013/outlook-27477013-de8b9ce659d5/guide.md)
 
 ## From the opening to the late team
 
@@ -46,7 +46,7 @@ The test used eight paid slots at entry. It briefly held nine bodies during prep
 
 **Supplied equipment.** Dust Cloak 07 L3, Archer Manual 32 L3, Rapid Fire Manual 38 L2, Necklace of Unity 44 L1, Hunting Mask 53 L1, Sturdy Fist 01 L3, Burning Heart 48 L1 and Decoy Dummy 51 L2. Total list price was 77 Essence. No shop purchases were required in these combats. The decoy and protection against early ranged hits are plausible insurance before the first disabling effect. The tests did not isolate the value of each item.
 
-[Full recipe and prices](../output/stage1-27477013/tactics-27477013-3ea3e38f26fa/training.json) · [Training code](../lua/studies/Strategy/45_training.lua) · [Positions and recording](../lua/studies/Strategy/50_checkpoints.lua)
+[Full recipe and prices](../../output/stage1-27477013/tactics-27477013-3ea3e38f26fa/training.json) · [Training code](../../lua/studies/Strategy/45_training.lua) · [Positions and recording](../../lua/studies/Strategy/50_checkpoints.lua)
 
 ## Make every control slot count
 
@@ -72,7 +72,7 @@ An exposed update occurs after first control when an enemy has no Blind, stun or
 
 The 28-Prism reference used three LV28 Seraphs. One had Overlord, Majesty, Transfer, Execute and Timeless. Two had Blind, Bash, Timeless, Relentless and Earthquake. Five LV15 High Elves all had Blind, with two taking Earthquake and three taking Bash. Every imprint was L5. Its 146 supplied bodies included 138 donors, 18 Prism A, 5 Prism D, 5 Prism W and 20 Legendary W.
 
-[Matched openings](../output/stage1-27477013/openings-27477013-c4da1e4eb016/guide.md) · [Pulse timings](../output/stage1-27477013/tactics-27477013-3ea3e38f26fa/pulses.json) · [Boss and clock controls](../output/stage1-27477013/strategy-27477013-0552ce0167e9/control.json) · [Other rosters](../output/stage1-27477013/strategy-27477013-0552ce0167e9/teams.json)
+[Matched openings](../../output/stage1-27477013/openings-27477013-c4da1e4eb016/guide.md) · [Pulse timings](../../output/stage1-27477013/tactics-27477013-3ea3e38f26fa/pulses.json) · [Boss and clock controls](../../output/stage1-27477013/strategy-27477013-0552ce0167e9/control.json) · [Other rosters](../../output/stage1-27477013/strategy-27477013-0552ce0167e9/teams.json)
 
 ## Make enemy scaling work for the team
 
@@ -84,11 +84,11 @@ The 28-Prism reference used three LV28 Seraphs. One had Overlord, Majesty, Trans
 
 **Keep measuring paid fighters on ordinary waves.** In the verified Hammer 947 start, no imprint changed from W165 through W1000. The 16,156 subsequent transfers still added 47,489 levels to Seraph. On W901–1000 the median follower share of logged damage over 80 ordinary victories was 34.88%. The W1000 gatekeeper share was 99.9991%. The ordinary-wave hit log covered a median 92.78% of observed enemy maximum HP. These fractions use clipped damage after overtime. The individual fighters' damage meters have a different basis. Neither proves that eliminating training would preserve the ordinary kills and new followers needed to keep up.
 
-The [training analysis](../autobound/reports/late_training.py) keeps the two kinds of encounter separate. At each hundredth admission it records the current Seraph's level, attack period and HP. It also counts the transfers that actually changed imprints, total level gains and the number of new follower IDs still present at each settlement. Its final window ends at the last complete wave.
+The [training analysis](../../autobound/reports/late_training.py) keeps the two kinds of encounter separate. At each hundredth admission it records the current Seraph's level, attack period and HP. It also counts the transfers that actually changed imprints, total level gains and the number of new follower IDs still present at each settlement. Its final window ends at the last complete wave.
 
 **Upgrade before recruiting.** Overlord 4 and 5 add 25% and 50% to new ordinary recruits' attack and HP. In the controlled upgrade series, an older recruit retained 58,660,180,285 attack across both upgrades. Later recruits received the higher multipliers. Promotion traits and other bonuses can still change a particular recruit's stats.
 
-[Recruitment](../output/stage1-27477013/strategy-27477013-0552ce0167e9/recruitment.json) · [Damage traces](../output/stage1-27477013/strategy-27477013-0552ce0167e9/damage.json) · [Upgrade controls](../output/stage1-27477013/upgrades-27477013-85cee52869f1/guide.md)
+[Recruitment](../../output/stage1-27477013/strategy-27477013-0552ce0167e9/recruitment.json) · [Damage traces](../../output/stage1-27477013/strategy-27477013-0552ce0167e9/damage.json) · [Upgrade controls](../../output/stage1-27477013/upgrades-27477013-85cee52869f1/guide.md)
 
 ### When to take D or W
 
@@ -110,7 +110,7 @@ For existing followers, prefer lower enemy HP if all else is equal. Where fresh 
 
 For mixed teams, compare `HP / (1 + f × (ATK / minimum offered ATK − 1))` for each door. Here **f** is the fraction of total output that would come from future recruits under the lowest-attack offer. In the separate W990 menu probe, position 3 (Sand + Royal, Gold) minimizes this measure below **46.73%**. Position 1 (Venom + Deep, Core) wins above it. Rewards, enemy attack speed, resistances and survival can override that calculation. These menus were independent probes. The observed W1000 route chose a Gold door leading to Royal + Blood.
 
-[Timing, item and door calculations](../output/stage1-27477013/priorities-dedef3c36b1c.json) · [All host pairs and door inputs](../output/stage1-27477013/strategy-27477013-0552ce0167e9/scaling.json)
+[Timing, item and door calculations](../../output/stage1-27477013/priorities-dedef3c36b1c.json) · [All host pairs and door inputs](../../output/stage1-27477013/strategy-27477013-0552ce0167e9/scaling.json)
 
 ## How to acquire the rare pieces
 
@@ -150,7 +150,7 @@ The following calculation treats attempts as independent at the measured W41 rat
 
 These are conditional target attempts. An ordinary run has changing funds, cores, donors, rolls and enemies. The table cannot predict completion wave or survival. Aiming for the exact eight-core hand before building a viable defense also has an acquisition cost.
 
-[Funded attempts](../output/stage1-27477013/tactics-27477013-3ea3e38f26fa/funding.csv) · [Rates and intervals](../output/stage1-27477013/tactics-27477013-3ea3e38f26fa/funding.json) · [Upgrade transfers](../output/stage1-27477013/upgrades-27477013-85cee52869f1/transfers.json) · [Waiting-time calculation](../output/stage1-27477013/priorities-dedef3c36b1c.json)
+[Funded attempts](../../output/stage1-27477013/tactics-27477013-3ea3e38f26fa/funding.csv) · [Rates and intervals](../../output/stage1-27477013/tactics-27477013-3ea3e38f26fa/funding.json) · [Upgrade transfers](../../output/stage1-27477013/upgrades-27477013-85cee52869f1/transfers.json) · [Waiting-time calculation](../../output/stage1-27477013/priorities-dedef3c36b1c.json)
 
 ## Why the current plan eventually slows down
 
@@ -169,15 +169,15 @@ The projections integrate overtime through its ceiling. They assume stationary p
 
 ### Test the model on a team earned from W1
 
-The [registered inputs](../config/gate900.json) fix a timing forecast for W950 and W1000 from the first four-follower W900 path. They contain only gatekeepers at W750, 800, 850 and 900. Label 947, attempt 3, used Hammer and kept Phantom. For each input, integrate the damage multiplier through its observed duration. Multiply by `(1.036 / 1.018) ^ (target − observed wave)`. Take the median adjusted area, then invert the continuous curve. The [estimator](../autobound/reports/gate_forecast.py) gives 357.06 and 372.10 battle seconds respectively. Do not refit the W1000 forecast after seeing W950.
+The [registered inputs](../../config/gate900.json) fix a timing forecast for W950 and W1000 from the first four-follower W900 path. They contain only gatekeepers at W750, 800, 850 and 900. Label 947, attempt 3, used Hammer and kept Phantom. For each input, integrate the damage multiplier through its observed duration. Multiply by `(1.036 / 1.018) ^ (target − observed wave)`. Take the median adjusted area, then invert the continuous curve. The [estimator](../../autobound/reports/gate_forecast.py) gives 357.06 and 372.10 battle seconds respectively. Do not refit the W1000 forecast after seeing W950.
 
-On W700–900, a retrospective check using the previous four gates each time had a median absolute error of about 1.6 battle seconds. Reaching a gate, winning it, surviving its opening and timing the win are different questions. A failure to win remains a failure and has no observed winning duration. The [campaign report](../output/stage1-27477013/expeditions/Results.md) records the comparison once the panel has closed.
+On W700–900, a retrospective check using the previous four gates each time had a median absolute error of about 1.6 battle seconds. Reaching a gate, winning it, surviving its opening and timing the win are different questions. A failure to win remains a failure and has no observed winning duration. The [campaign report](../../output/stage1-27477013/expeditions/Results.md) records the comparison once the panel has closed.
 
-[Measured ceiling](../output/stage1-27477013/gatekeeper-27477013-0551450716b7/ceiling.json) · [Forecast and stronger upgrades](../output/stage1-27477013/outlook-27477013-de8b9ce659d5/forecast.csv)
+[Measured ceiling](../../output/stage1-27477013/gatekeeper-27477013-0551450716b7/ceiling.json) · [Forecast and stronger upgrades](../../output/stage1-27477013/outlook-27477013-de8b9ce659d5/forecast.csv)
 
 ## Questions from the supplied studies
 
-The initial proposal protected a Normal D during final trimming while retaining a W reserve. The Hammer policy instead uses one reserve for its current target to leave more room for Blind and Earthquake. Check the active [comparison schedule](Evaluation.md) before interpreting a transfer. Preserve incidental Prism drops separately.
+The initial proposal protected a Normal D during final trimming while retaining a W reserve. The Hammer policy instead uses one reserve for its current target to leave more room for Blind and Earthquake. Check the active [comparison schedule](../Evaluation.md) before interpreting a transfer. Preserve incidental Prism drops separately.
 
 For late bosses, retain per-follower entry stats and the time of the first unblocked attack. Check whether the decoy actually draws it and whether boss damage can scale with HP after the overtime ceiling. Character level by itself is a poor proxy for either outcome.
 
@@ -194,7 +194,7 @@ python -B -X utf8 -m unittest -q tests.strategy.test_balance
 
 The tests rebuild each study from its compressed stream and check the combined reports. To replay one study, pass its full directory to `autobound/strategy/stage_strategy.py --replay`. The combined report compares 376 reference values. Changed assumptions suspend projections. Inspect the audit and the raw measurements before changing expected results. An unchanged audit covers only the tested rules.
 
-For a new game build use a fresh output directory. Steam must be running and Slotbound closed. Each selected study uses a separate isolated launch. The loop below runs all five focused studies. To investigate one change, run just its capture with the matching previous folder. See [capture and cleanup notes](Catalog.md) first.
+For a new game build use a fresh output directory. Steam must be running and Slotbound closed. Each selected study uses a separate isolated launch. The loop below runs all five focused studies. To investigate one change, run just its capture with the matching previous folder. See [capture and cleanup notes](../Catalog.md) first.
 
 ```powershell
 $base = '.\output\stage1-27477013'
@@ -209,4 +209,4 @@ if ($LASTEXITCODE) { throw 'Review the five captures' }
 python -B -X utf8 -m autobound priorities $next
 ```
 
-Keep one study of each type in a set. Catalog, collector, game binary and analyzer fingerprints must match. Each new capture retains its own catalog. The [optional materials study](Materials.md#check-another-board-offline) has its own replay and update procedure. Older broad mechanics queries in [Mechanics.md](Mechanics.md) require their original full mechanics stream. The five focused studies are self-contained and cannot substitute for that stream.
+Keep one study of each type in a set. Catalog, collector, game binary and analyzer fingerprints must match. Each new capture retains its own catalog. The [optional materials study](Materials.md#check-another-board-offline) has its own replay and update procedure. Older broad mechanics queries in [Mechanics.md](../mechanics/README.md) require their original full mechanics stream. The five focused studies are self-contained and cannot substitute for that stream.

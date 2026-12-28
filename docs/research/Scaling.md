@@ -13,13 +13,13 @@ Slotbound 1.0.5 · build 27477013. This study uses detached battles. The [contin
 | Mechanism | Observation | Implication |
 |---|---|---|
 | Chain, Volley and Transfer | With 1,000 ATK at 416 seconds, a second enemy 24 units away allowed a return hit of 4.32 × 10¹⁹ on the first. In 560 updates it lost 2.592% of a supplied 10²² HP. At distance 96 or against the solo gate, the first target lost about 1.092 × 10¹³ HP, equal to Volley alone on the gate. | A large hit in a crowd. The percentage is specific to this HP input. The [unfinished W1271](Speed.md#continuous-run) pair stayed well apart. |
-| Soul Split | The [stationary test](../lua/studies/Scaling/70_souls.lua) held the boss at x = 455. The first detached soul appeared at x = 501. Recruits produced identical HP loss in four paired windows, including W1400 and W1600. | The horizontal gap of 46 already exceeded the measured Transfer radius of 36. This comparison cannot rule out closer encounters. |
+| Soul Split | The [stationary test](../../lua/studies/Scaling/70_souls.lua) held the boss at x = 455. The first detached soul appeared at x = 501. Recruits produced identical HP loss in four paired windows, including W1400 and W1600. | The horizontal gap of 46 already exceeded the measured Transfer radius of 36. This comparison cannot rule out closer encounters. |
 | J04 Support Card III | Next to a paid archer, six indirect shots at the cap used 60 billion per shot after a 600 billion hit. Each removed about 60 billion. No such requests appeared alongside the recruited unit. | No second application of overtime. |
 | W09 Counterblow and J06 Return to Sender III | At W1400 the supplied 10³⁰ HP actors returned up to 6.025 × 10²⁰ and 9.414 × 10²⁰. The same 100,000 HP actors produced zero indirect returns in all five late-wave cases for each effect. | The effects require qualifying hits and did not rescue a unit facing lethal damage. |
 | Counter Stance | With 100,000 HP, forced readiness and the clock at its cap, the W1000 target lost 6.483% during the window. W1400 lost 0.00648% and W1600 lost 0.000179%. | The returned attack falls behind HP. |
 | Execute 5 | The ordinary target died on a hit from 17% and survived from 19%. On W1000 the gatekeeper lost the same 2,400 HP with or without the mark at either starting fraction. | Useful for ordinary last hits. |
 | Self Destruct 5 | At W1 the explosion was 1,000 when the target had either 10⁸ or 10¹⁰ HP. Raising the **owner's** maximum HP tenfold also raised the blast tenfold. | The explosion tracks its owner. |
-| Majesty 5 | The [earlier paired tests](Mechanics.md#paired-imprints-and-revival-timing) show a strongest-only reduction to 55% HP. Changes to the strongest owner preserve the current fraction. | Keep the existing reduction. Additional holders cannot repeatedly remove 45%. |
+| Majesty 5 | The [earlier paired tests](../mechanics/Combat.md#paired-imprints-and-revival-timing) show a strongest-only reduction to 55% HP. Changes to the strongest owner preserve the current fraction. | Keep the existing reduction. Additional holders cannot repeatedly remove 45%. |
 
 The archer and warrior are the paid partners in the Support Card controls. The other partner was recruited on the previous wave. The cards and reflections are measured using indirect damage inputs and isolated HP deltas, since some of these bypass the ordinary hit callback. Tests that requested a different enemy ATK in the return fixture did not reliably change incoming damage. Use the recorded inputs and native wave comparisons instead.
 
@@ -27,7 +27,7 @@ The archer and warrior are the paid partners in the Support Card controls. The o
 
 The [W1503 Deep Cave post](https://www.reddit.com/r/slotbound/comments/1yoqi8b/not_1_but_ill_settle_for_3_using_tech_i/) suggested checking Shadow Clone, crowd control and Soul Split together. The [Endless guide](https://slotbound.net/endless) and [imprint guide](https://slotbound.net/imprints) supplied other leads. The comparisons below use the installed game. They do not recreate the poster's full roster or manual interventions.
 
-[26 detached battles](../output/stage1-27477013/expeditions/soul_split.csv) used map 1677408962, draw label 9551, eight paid fighters and the [eight items](Equipment.md#fixed-eight). The W1372 input came from W1350 and the later inputs from W1400. The main Seraph at W1400 was LV85,738. The setup supplied trained marks, Eclipse and Frankenstein. Combat used the game's movement, cooldowns and damage. Cutoffs record the last observation. Only a game result counts as a win or loss.
+[26 detached battles](../../output/stage1-27477013/expeditions/soul_split.csv) used map 1677408962, draw label 9551, eight paid fighters and the [eight items](../policy/Equipment.md#fixed-eight). The W1372 input came from W1350 and the later inputs from W1400. The main Seraph at W1400 was LV85,738. The setup supplied trained marks, Eclipse and Frankenstein. Combat used the game's movement, cooldowns and damage. Cutoffs record the last observation. Only a game result counts as a win or loss.
 
 | Wave | Followers at entry | Control | One split | Two splits |
 |---|---|---|---|---|
@@ -44,7 +44,7 @@ Times are battle seconds. Every win in this table preserved 7 base HP. The zero-
 
 ### Phantom against Grimwolf Orc at W1540
 
-In [two paired windows](../output/stage1-27477013/expeditions/phantom_chain.csv), replacing Phantom's spare Majesty 5 with Chain 5 roughly doubled its own recorded hit damage. The effect on boss HP and the number of summons varied. The lead Seraph kept Majesty 5, Execute and Overlord.
+In [two paired windows](../../output/stage1-27477013/expeditions/phantom_chain.csv), replacing Phantom's spare Majesty 5 with Chain 5 roughly doubled its own recorded hit damage. The effect on boss HP and the number of summons varied. The lead Seraph kept Majesty 5, Execute and Overlord.
 
 | Four followers from | Phantom mark | Phantom raw damage | Boss HP removed | Enemies left | Wall seconds |
 |---|---|---:|---:|---:|---:|
@@ -63,7 +63,7 @@ The W1570 defeat ended with 16 allied deaths. The last observation showed zero f
 
 In a 43.7-second close-contact check, Grimwolf summoned 16 wolves with no control and 16 with continuous Blind. Continuous stun and time stop each yielded zero wolves. The boss skill callback still ran under stun, so we counted the wolves that actually appeared. Bash 5 has an 18% chance on attack to stun for 1.3 seconds, with a two-second internal cooldown.
 
-The [detached battles](../output/stage1-27477013/expeditions/grimwolf_bash.csv) used a supplied two-Engineer roster with Chain, one Soul Split and Earthquake on the lead. [Bash replaces Volley](Menus.md#bash-on-the-control-seraphs) on the other three support Seraphs. These W1570 windows show wolf counts.
+The [detached battles](../../output/stage1-27477013/expeditions/grimwolf_bash.csv) used a supplied two-Engineer roster with Chain, one Soul Split and Earthquake on the lead. [Bash replaces Volley](../policy/Lineup.md#bash-on-the-control-seraphs) on the other three support Seraphs. These W1570 windows show wolf counts.
 
 | Draw label | Battle seconds | Volley | Three Bash |
 |---|---:|---:|---:|
@@ -94,7 +94,7 @@ Trial 99 counted souls in the clock's threat check. Later trials exclude them. T
 
 ### Poison and the HP display
 
-The [periodic measurements](../output/stage1-27477013/experiments/scaling-27477013-6f927b1e35ae/periodic_damage.csv) separate single-input updates from simultaneous attacks. Poison 5 produced the expected 2% at W1. After W150 its raw fraction is multiplied by `1.036^(150 − wave)`. Actual HP loss can round to zero.
+The [periodic measurements](../../output/stage1-27477013/experiments/scaling-27477013-6f927b1e35ae/periodic_damage.csv) separate single-input updates from simultaneous attacks. Poison 5 produced the expected 2% at W1. After W150 its raw fraction is multiplied by `1.036^(150 − wave)`. Actual HP loss can round to zero.
 
 | Gatekeeper at 416 s | Poison input | Spacing below starting HP | Median HP loss | Isolated pulses with zero loss |
 |---|---:|---:|---:|---:|
@@ -108,7 +108,7 @@ This describes the sampled health ranges. A different remaining HP, modifier or 
 
 ## Growth traits
 
-[Eight detached boss tests](../output/stage1-27477013/expeditions/growth_traits.csv) started with eight paid fighters, one Soul Split and zero followers. For Calculated Luck, the harness sent one new winning line per event to the native Nudge handler. For Combat Experience, it set the lead's kill count. The counters are favorable inputs. No run earned them during this test.
+[Eight detached boss tests](../../output/stage1-27477013/expeditions/growth_traits.csv) started with eight paid fighters, one Soul Split and zero followers. For Calculated Luck, the harness sent one new winning line per event to the native Nudge handler. For Combat Experience, it set the lead's kill count. The counters are favorable inputs. No run earned them during this test.
 
 | Lead or formation | W1400 outcome | W1600 boss HP removed by about 825 battle seconds |
 |---|---|---|
@@ -120,11 +120,11 @@ This describes the sampled health ranges. A different remaining HP, modifier or 
 
 All surviving W1600 cases ended at the observation limit. The equal-level test rebuilt promotions and used Range Pressure, Long Reach and Focus Fire on all six archers, changing awakening history as well. In an earlier trial the no-growth team survived the window and removed 0.01355%. Movement and early deaths can change the result. Four fresh followers removed 1.84–1.98% in the earlier windows.
 
-Both [traits](../output/build-27477013-a7026c71322c/traits.json) come from the single spawn roll. A separate 4,096-draw sample using the game's Prism A spawn context with all unlocks produced 127 Calculated Luck and 359 Combat Experience options. Calculated Luck requires its unlock. Combat Experience requires a basic attack. The [player](Menus.md#after-recruitment) uses these as tie-breakers. It keeps investing in a trained lead and preserves recruitment.
+Both [traits](../../output/build-27477013-a7026c71322c/traits.json) come from the single spawn roll. A separate 4,096-draw sample using the game's Prism A spawn context with all unlocks produced 127 Calculated Luck and 359 Combat Experience options. Calculated Luck requires its unlock. Combat Experience requires a basic attack. The [player](../policy/Lineup.md#after-recruitment) uses these as tie-breakers. It keeps investing in a trained lead and preserves recruitment.
 
 ## Beyond W1600
 
-The [W1620–1622 record](../output/stage1-27477013/expeditions/late_route_1620.csv) follows a single battlefield across three consecutive fights. Start with the W1400 formation above, including one Soul Split holder. Weaken the W1619 enemies and supply last hits to acquire four ordinary recruits, then use normal enemy HP, movement, damage, combat clocks and victory conditions from W1620 onward. Use label 217 for setup and 9551 at each measured admission. Restore the supplied paid positions on admission. The harness takes rewards and favors Gold at the door. It does no shopping, spinning or training between these fights. This fixture predates the final role priorities. Awakening rolls and Phantom’s unfinished imprints differ from the [target formation](Menus.md#after-recruitment). This tests late combat in isolation. It does not establish a W1 run or a leaderboard result.
+The [W1620–1622 record](../../output/stage1-27477013/expeditions/late_route_1620.csv) follows a single battlefield across three consecutive fights. Start with the W1400 formation above, including one Soul Split holder. Weaken the W1619 enemies and supply last hits to acquire four ordinary recruits, then use normal enemy HP, movement, damage, combat clocks and victory conditions from W1620 onward. Use label 217 for setup and 9551 at each measured admission. Restore the supplied paid positions on admission. The harness takes rewards and favors Gold at the door. It does no shopping, spinning or training between these fights. This fixture predates the final role priorities. Awakening rolls and Phantom’s unfinished imprints differ from the [target formation](../policy/Lineup.md#after-recruitment). This tests late combat in isolation. It does not establish a W1 run or a leaderboard result.
 
 | Wave | Hosts | Battle seconds | Wall seconds | Base HP | Roster followers at settlement |
 |---|---|---:|---:|---:|---:|
@@ -136,7 +136,7 @@ The boss at W1620 took 29,162 battle seconds. The clipped damage credited to fol
 
 W1621 took longer. The first nonempty sample showed three active followers. At update 60,060 of 60,065 a new Orc Berserker appeared on the roster. Four followers entered W1622. The recorded ratios use the sum of current HP over the sum of maximum HP for **living bodies**. Killing a low-health enemy can raise this ratio. A jump from 10.1% with two enemies to 37.8% with one does not establish healing. Sample counts are active followers in combat. Settlement counts are roster entries.
 
-A recruit of the same type from 40 waves earlier has about 49% of the fresh recruit's base attack under the measured growth rule. Preserve the real last-hit route through Overlord and Execute. More Overlord owners still [share the same four places](Strategy.md). The [older continuous run](../output/stage1-27477013/expeditions/continuous_run.csv) entered every fight from W1100 through W1270 with four followers, then lost them in W1271. The main uncertainty is how often the team can keep or replenish them.
+A recruit of the same type from 40 waves earlier has about 49% of the fresh recruit's base attack under the measured growth rule. Preserve the real last-hit route through Overlord and Execute. More Overlord owners still [share the same four places](Strategy.md). The [older continuous run](../../output/stage1-27477013/expeditions/continuous_run.csv) entered every fight from W1100 through W1270 with four followers, then lost them in W1271. The main uncertainty is how often the team can keep or replenish them.
 
 ## The late-wave constraint
 
@@ -146,14 +146,14 @@ A new route would need a repeatable source that tracks current or maximum enemy 
 
 ## Acquisition and coverage
 
-* The [source index](../output/stage1-27477013/research/damage_sources.csv) covers 125 skills, 33 imprint definitions, 177 awakenings, 32 traits and 10 factions. Its dependency labels are hypotheses derived from the rules. An ID is meaningful within its category. W09 is both the class Phantom and the awakening Counterblow.
-* The [Prism table](../output/stage1-27477013/research/prism_classes.csv) lists all 12 final classes, their primary skills, family signatures and legal choices. All 141 Prism owner and awakening pairs cover 91 different effects. The 62 final classes together have 699 eligible pairs.
-* The game offered and accepted a first pick for every pair. Two further legal choices advanced the first pick to II and III. The [stage table](../output/stage1-27477013/experiments/scaling-27477013-6f927b1e35ae/awakening_stages.csv) combines 2,097 observations into 531 effect-stage rows after comparing owners. Named parameters remain separate when a skill has multiple arrays. Admission checks cover 38 level and stage combinations. Rank three reaches awakenings at levels 30, 60 and 100. The two higher data entries require ranks four and five. Imprints can reach L5 independently.
-* Family signatures cover 31 direct donor paths. Fortify and Amplify have definitions but no direct donor in the measured roster. [Promotion and transfer](Mechanics.md#awakening) keep class skills distinct from imprints.
+* The [source index](../../output/stage1-27477013/research/damage_sources.csv) covers 125 skills, 33 imprint definitions, 177 awakenings, 32 traits and 10 factions. Its dependency labels are hypotheses derived from the rules. An ID is meaningful within its category. W09 is both the class Phantom and the awakening Counterblow.
+* The [Prism table](../../output/stage1-27477013/research/prism_classes.csv) lists all 12 final classes, their primary skills, family signatures and legal choices. All 141 Prism owner and awakening pairs cover 91 different effects. The 62 final classes together have 699 eligible pairs.
+* The game offered and accepted a first pick for every pair. Two further legal choices advanced the first pick to II and III. The [stage table](../../output/stage1-27477013/experiments/scaling-27477013-6f927b1e35ae/awakening_stages.csv) combines 2,097 observations into 531 effect-stage rows after comparing owners. Named parameters remain separate when a skill has multiple arrays. Admission checks cover 38 level and stage combinations. Rank three reaches awakenings at levels 30, 60 and 100. The two higher data entries require ranks four and five. Imprints can reach L5 independently.
+* Family signatures cover 31 direct donor paths. Fortify and Amplify have definitions but no direct donor in the measured roster. [Promotion and transfer](../mechanics/Training.md#awakening) keep class skills distinct from imprints.
 
 ## How the comparison works
 
-[Class contrasts](../output/stage1-27477013/experiments/scaling-27477013-6f927b1e35ae/contrasts.csv) · [Individual contacts](../output/stage1-27477013/experiments/scaling-27477013-6f927b1e35ae/contacts.csv) · [Study summary](../output/stage1-27477013/experiments/scaling-27477013-6f927b1e35ae/scaling.json)
+[Class contrasts](../../output/stage1-27477013/experiments/scaling-27477013-6f927b1e35ae/contrasts.csv) · [Individual contacts](../../output/stage1-27477013/experiments/scaling-27477013-6f927b1e35ae/contacts.csv) · [Study summary](../../output/stage1-27477013/experiments/scaling-27477013-6f927b1e35ae/scaling.json)
 
 The primary contrast multiplies both current and maximum target HP by 100 while keeping the target at 60% health. Both contacts start with the same public draw label. A separate arm doubles the owner's ATK. Prism hands also get two extra arms, one changing only maximum HP and the other changing only current HP. This distinguishes a percentage of the target's HP from a fixed bonus that turns on at low HP.
 
@@ -167,11 +167,11 @@ Of 1,708 recorded cases, 1,701 qualified. Six Heavy Cavalry contacts lacked Crus
 
 One class contact lasts 540 updates at 1/60 s each. The study places a partner nearby, readies skills, and holds the enemy stunned and blind to isolate outgoing damage. The attack comparison excludes the partner's direct attacks and retains other sources such as summons. It requires matching actor, tick and flags before interpreting an amount change. The HP delta includes all sources. Personal damage, damage after defense, damage callbacks and observable HP changes are separate columns.
 
-Equipping a hand establishes availability. Reading a parameter establishes a lookup. Neither confirms activation of every conditional effect. A single-target test may miss effects that require kills, incoming attacks, additional enemies, movement or revival. Combinations cover choices in a bounded number of hands. They do not exhaust every possible triple or update order. See the [earlier activation probes](Mechanics.md#from-setup-to-a-measured-response) for different trigger conditions.
+Equipping a hand establishes availability. Reading a parameter establishes a lookup. Neither confirms activation of every conditional effect. A single-target test may miss effects that require kills, incoming attacks, additional enemies, movement or revival. Combinations cover choices in a bounded number of hands. They do not exhaust every possible triple or update order. See the [earlier activation probes](../mechanics/Training.md#from-setup-to-a-measured-response) for different trigger conditions.
 
 ## Reproduce
 
-Close Slotbound before a fresh capture. The capture uses the game's ordinary combat callbacks on detached battlefields, with supplied positions, clocks, cooldowns and HP where indicated. These exercises have no campaign credit. Run the following from the repository root with the [development prerequisites](Architecture.md).
+Close Slotbound before a fresh capture. The capture uses the game's ordinary combat callbacks on detached battlefields, with supplied positions, clocks, cooldowns and HP where indicated. These exercises have no campaign credit. Run the following from the repository root with the [development prerequisites](../Architecture.md).
 
 ```powershell
 python -B -X utf8 -m autobound scaling-index
