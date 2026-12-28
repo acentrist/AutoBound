@@ -22,7 +22,7 @@ namespace AutoBound
             byte[] data = File.ReadAllBytes(path + ".json");
             Check(Hash(data) == File.ReadAllText(path + ".sha256").Trim(), "Player input digest mismatch");
             inputs = Parse(data);
-            Check(inputs.Int("schema") == 2 && inputs.Text("mod") == "AutoBound", "Unknown player inputs");
+            Check(inputs.Int("schema") == 3 && inputs.Text("mod") == "AutoBound", "Unknown player inputs");
             book = Parse(Asset(inputs.At("roster")));
             Check(book.Text("build") == Build, "Wrong roster build");
         }
@@ -55,7 +55,7 @@ namespace AutoBound
             var settings = new Dictionary<string, object>
             {
                 ["waves"] = waves, ["build"] = build, ["speed"] = speed, ["fast"] = fast, ["resume"] = resume,
-                ["skipStand"] = skipStand, ["controls"] = inputs.Int("controls"), ["absorption"] = "individual"
+                ["skipStand"] = skipStand
             };
             if (!string.IsNullOrEmpty(pipe))
             {

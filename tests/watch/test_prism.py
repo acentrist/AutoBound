@@ -3,7 +3,7 @@ import unittest
 
 from autobound.core.luajit import LuaState
 from autobound.watch.assemble import compose
-from tests.watch.test_scene import DLL
+from tests.watch.fixture import DLL
 
 
 @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")

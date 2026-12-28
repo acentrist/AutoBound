@@ -1,12 +1,9 @@
 """Check player input at the LÖVE event boundary, separately from the controller driver."""
-import os
 import unittest
-from pathlib import Path
 
-from autobound.core.luajit import LIBRARY, LuaState
+from autobound.core.luajit import LuaState
 from autobound.workspace import source_file
-
-DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
+from tests.watch.fixture import DLL
 
 
 @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")

@@ -1,15 +1,13 @@
 """Fixed opening policy, visible controls and the deferred Originite charge."""
 import itertools
-import os
 import unittest
-from pathlib import Path
 
-from autobound.core.luajit import LIBRARY, LuaState
-from autobound.watch.controls import Screens
-from autobound.watch.input_checks import confirm
+from autobound.core.luajit import LuaState
 from autobound.workspace import source_file
+from tests.watch.fixture import DLL
+from tests.watch.validation.input_checks import confirm
+from tests.watch.validation.screens import Screens
 
-DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
 PRIORITY = ("17", "15", "14", "08", "09", "02", "01")
 PRICE = {k: 225 if k in PRIORITY[:3] else 120 if k in PRIORITY[3:5] else 60 for k in PRIORITY}
 

@@ -6,7 +6,6 @@ love.timer.getTime=function()return seconds end
 local hovers=0
 love.handlers.mousemoved=function()hovers=hovers+1 end
 love.run() -- Install the same event filters as the player before driving individual frames.
-W.isolate()
 W.wave=1;W.hp=7;W.limit=8
 W.record("start",{wave=0,stage=1,empty=true,endless=true,hp=7,machine="nudge",slots=W.limit})
 W.started=true

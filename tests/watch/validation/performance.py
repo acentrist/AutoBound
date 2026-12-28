@@ -3,12 +3,12 @@ from collections import Counter, defaultdict
 from math import ceil
 from statistics import median
 
-from autobound.core.records import require, write
-from autobound.watch.input_checks import transaction_name
+from autobound.core.records import require
+from tests.watch.validation.input_checks import transaction_name
 
 
 class Performance:
-    """Collect timestamps during audit. Export only after the final receipt passes."""
+    """Measure request-to-receipt intervals independently of the wave counters."""
 
     def __init__(self):
         self.actions = defaultdict(Counter)
@@ -61,10 +61,6 @@ class Performance:
             self.singles[self.info["effect"]].append(elapsed)
             self.transfer_s += elapsed
             self.drag = None
-        elif name == "bulk_intake":
-            # Older journals may close a drag with a group. Never count
-            # that time as an individual conversion.
-            self.drag = None
 
     def report(self):
         def sample(values):
@@ -75,13 +71,13 @@ class Performance:
         return dict(shop=rounded(self.shop), actions={k: rounded(v) for k, v in self.actions.items()},
                     transfers={key: sample(values) for key, values in sorted(self.singles.items())})
 
-    def export(self, folder, result):
+    def verify(self, result):
         metrics = result.get("absorption")
         if metrics:
             require(sum(map(len, self.singles.values())) == metrics["individual"]
                     and round(self.transfer_s, 3) == metrics["individual_s"],
                     "Inconsistent individual transfer timings")
-        write(folder / "timing.json", self.report())
+        return self.report()
 
 
 def rounded(row):

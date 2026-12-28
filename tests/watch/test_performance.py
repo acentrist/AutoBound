@@ -1,10 +1,7 @@
 """Keep observed durations separate by action, imprint outcome and launch."""
-import tempfile
 import unittest
-from pathlib import Path
 
-from autobound.core.records import load
-from autobound.watch.performance import Performance
+from tests.watch.validation.performance import Performance
 
 
 class Timings(unittest.TestCase):
@@ -20,8 +17,6 @@ class Timings(unittest.TestCase):
         self.action += 1
         self.emit("request", info=info or {})
         self.emit("delivery")
-        for _ in range(receipt.get("taken", 0)):
-            self.emit("state", absorbed={})
         self.emit("accepted", action=self.action, name=name, receipt=receipt)
 
     def single(self, receiver=7, effect="convert", marks=5):
@@ -38,24 +33,16 @@ class Timings(unittest.TestCase):
         self.act("absorb_drag")
         self.emit("request", info={"effect": "insert"})
         self.emit("delivery")
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            summary = dict(individual=21, individual_s=108)
-            self.timeline.export(root, dict(absorption=summary))
-            report = load(root / "timing.json")
-            self.assertEqual(report["transfers"], {
-                "convert": dict(count=20, total_s=103, median_s=5, p95_s=5),
-                "upgrade": dict(count=1, total_s=5, median_s=5, p95_s=5),
-            })
-            self.assertEqual(report["actions"]["absorb_drag"]["count"], 22)
-            summary["individual"] += 1
-            with self.assertRaisesRegex(ValueError, "Inconsistent"):
-                self.timeline.export(root, dict(absorption=summary))
-
-    def test_older_bulk_actions_do_not_inflate_single_times(self):
-        self.act("absorb_drag")
-        self.act("bulk_intake", {"locked": [2, 3]}, id=7, taken=10)
-        self.assertEqual(self.timeline.report()["transfers"], {})
+        summary = dict(individual=21, individual_s=108)
+        report = self.timeline.verify(dict(absorption=summary))
+        self.assertEqual(report["transfers"], {
+            "convert": dict(count=20, total_s=103, median_s=5, p95_s=5),
+            "upgrade": dict(count=1, total_s=5, median_s=5, p95_s=5),
+        })
+        self.assertEqual(report["actions"]["absorb_drag"]["count"], 22)
+        summary["individual"] += 1
+        with self.assertRaisesRegex(ValueError, "Inconsistent"):
+            self.timeline.verify(dict(absorption=summary))
 
     def test_only_complete_empty_visits_count(self):
         self.emit("state", shopSkipped={})

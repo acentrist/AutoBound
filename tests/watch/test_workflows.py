@@ -1,45 +1,29 @@
 """Replay multi-step choices through the native controller, including deliberate mismatches."""
-import os
-import tempfile
 import unittest
 from copy import deepcopy
-from pathlib import Path
 
-from autobound.core.records import load, read_lines
-from autobound.core.luajit import LIBRARY, LuaState, lua_value
+from autobound.core.luajit import LuaState, lua_value
 from autobound.policy.menus import sources
-from autobound.watch import receipts
-from autobound.watch.performance import Performance
-from tests.watch import replay
-
-DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
+from tests.watch import fixture
+from tests.watch.validation import receipts
+from tests.watch.validation.performance import Performance
 
 
-@unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
+@unittest.skipUnless(fixture.DLL.is_file(), "Requires LuaJIT")
 class Workflows(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        program, cls.options, _ = replay.compose()
-        cls.chunk = program.removesuffix("return true\n") + "TestWatch=Watch;TestExpedition=Expedition"
-
     def play(self, name, variation=False, error=None):
-        folder = Path(__file__).parent
-        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        with LuaState(DLL) as vm:
-            vm.execute("package.loaded.lovely={mod_dir=" + lua_value(root.as_posix()) + "}")
-            vm.execute((folder / "scene.lua").read_text(encoding="utf8"))
-            chunk, options = self.chunk, self.options
-            vm.execute(chunk)
-            vm.execute((folder / "workflows.lua").read_text(encoding="utf8"))
+        with LuaState(fixture.DLL) as vm:
+            options = fixture.start(vm)
+            vm.execute(fixture.source("workflows.lua"))
             vm.execute(f"testInteraction({lua_value(name)},{lua_value(variation)})")
-        result = load(root / "result.json")
-        events = list(read_lines(root / "watch.jsonl"))
+            trace = vm.read_json("readTrace", None)
+        events, result = trace["events"], trace["result"]
         self.journal = events, result, options
-        self.progress = (root / "progress.txt").read_text(encoding="utf8")
+        self.progress = trace["progress"]
         if error:
             self.assertEqual(result["reason"], "blocked")
             self.assertIn(error, result["detail"])
-            self.diagnostic = load(root / "blocked.json")
+            self.diagnostic = trace["failure"]
         else:
             self.assertEqual(result["reason"], "operator", (result, events[-2:]))
         return receipts.verify(events, result, options)
@@ -99,10 +83,6 @@ class Workflows(unittest.TestCase):
                 c.update(via="action", command="nudge1")
         with self.assertRaisesRegex(ValueError, "controller method"):
             receipts.verify(events, result, options)
-        legacy = {k: v for k, v in options.items() if k not in ("controls", "absorption")}
-        legacy["bulk"] = True
-        events[0]["data"] = legacy
-        self.assertEqual(receipts.verify(events, result, legacy)["transactions"], {"nudge": 1})
 
     def test_nudge_waits_for_pre_spin_and_column_but_not_summon_messages(self):
         self.assertEqual(self.play("tryNudge", "banner")["transactions"], {"nudge": 1})
@@ -201,7 +181,6 @@ class Workflows(unittest.TestCase):
         self.assertEqual(result["actions"], 3)
         self.assertIn("Slayer #1 | Relentless Lv1 | insert", self.progress)
         self.assertEqual(result["absorption"]["individual"], 1)
-        self.assertEqual(result["absorption"]["mode"], "individual")
         self.assertEqual(self.play("mergeByDrag", True, "preview differs")["actions"], 1)
         self.assertEqual(self.play("mergeByDrag", "hidden", "Not ready for absorb_drag")["actions"], 1)
         self.assertEqual(self.play("mergeByDrag", "stop")["actions"], 1)

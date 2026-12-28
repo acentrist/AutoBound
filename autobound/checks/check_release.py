@@ -125,7 +125,7 @@ def main():
     parser.add_argument("--root", type=Path, default=campaign.ROOT)
     parser.add_argument("--library", type=Path, default=Path(os.getenv("AUTOBOUND_LUA",policy_replay.LIBRARY)))
     parser.add_argument("--require-lua", action="store_true")
-    parser.add_argument("--with-mechanics", "--require-history", action="store_true",
+    parser.add_argument("--with-mechanics", action="store_true",
                         help="Also verify a full capture specified by AUTOBOUND_MECHANICS or found in output")
     parser.add_argument("--require-perfect", action="store_true")
     parser.add_argument("--output", type=Path)

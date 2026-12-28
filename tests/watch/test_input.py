@@ -1,111 +1,38 @@
 """Drive the screen adapter in LuaJIT. Recheck context and delivery before validating any receipt."""
-import os
-import shutil
-import subprocess
-import tempfile
 import unittest
-from pathlib import Path
 
-from autobound.core.records import load, read_lines
-from autobound.core.luajit import LIBRARY, LuaState, lua_value
-from autobound.watch import assemble, receipts
-from autobound.watch.controls import ROUTES
-from tests.watch import replay
-
-DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
+from autobound.core.luajit import LuaState
+from tests.watch import fixture
+from tests.watch.validation import receipts
 
 
-@unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
+@unittest.skipUnless(fixture.DLL.is_file(), "Requires LuaJIT")
 class Input(unittest.TestCase):
     def setUp(self):
-        self.path = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        self.vm = self.enterContext(LuaState(DLL))
-        self.options = dict(waves=1, build=assemble.BUILD, inspect=False, trace=False)
-        pre = "Watch=" + lua_value(self.options) + "\n"
-        pre += "Watch.routes=" + lua_value(ROUTES) + "\n"
-        pre += "package.loaded.lovely={mod_dir=" + lua_value(self.path.as_posix()) + "}\n"
-        pre += """
+        self.vm = self.enterContext(LuaState(fixture.DLL))
+        self.options = fixture.start(self.vm, waves=1)
+        self.vm.execute("""
         clock=0;events={};phase="menu"
-        local identity="Slotbound"
-        local function forbidden()error("Game API use")end
-        package.loaded["src.save"]={save=forbidden}
-        package.loaded["src.game.endless"]={noteDefeat=forbidden}
-        package.loaded["src.game.achievements"]={unlock=forbidden,onWaveEnd=forbidden}
-        package.loaded["src.game.run_report"]={report=forbidden}
-        __slotTakeRunCheckpoint=forbidden
-        __slotRunCheckpointTick=forbidden
-        love={
-           timer={getTime=function()return clock end},graphics={getDimensions=function()return 1920,1200 end},
-           filesystem={write=forbidden,setIdentity=function(x)identity=x end,getIdentity=function()return identity end},
-           event={push=forbidden,quit=function()done=true end}}
+        love.timer.getTime=function()return clock end
+        W=TestWatch
+        W.start=0
+        love.run()
         ui={virtual={W=640,H=360}}
         context="game"
         icons={{id="section_shop",x=600,y=218,w=40,h=32},{id="fastforward",x=60,y=160,w=20,h=20}}
         Controller={bridge={detect=function()return context end,targets=function()return icons end},
            runAction=function(id)events[#events+1]=id end,clickAt=function(x,y)events[#events+1]={x,y}end}
-        """
-        files = [path.read_text(encoding="utf8") for _, path in replay.platform()]
-        self.vm.execute(pre + "\n".join(files))
-        self.vm.execute("""
-        W=Watch;W.isolate()
         W.wave=1;W.hp=7
         W.record("start",{wave=0,stage=1,empty=true,endless=true,hp=7,machine="nudge",slots=8})
-        assert(love.filesystem.write("save","forbidden"))
-        assert(package.loaded["src.save"].save())
-        package.loaded["src.game.achievements"].unlock()
-        package.loaded["src.game.run_report"].report()
-        assert(__slotTakeRunCheckpoint()==false and W.muted.checkpoint==1 and W.muted.report==1)
         function step()
            clock=clock+1/60;W.frame=W.frame+1;W.check();W.poll()
         end
         """)
 
     def journal(self):
-        return list(read_lines(self.path / "watch.jsonl")), load(self.path / "result.json"), self.options
-
-    def test_live_readers_do_not_require_reopening_streams(self):
-        self.vm.execute("""
-        W.status("live",true)
-        local open=io.open
-        io.open=function(path,...)
-           if path==W.root.."watch.jsonl"or path==W.root.."progress.txt"then
-              return nil,"reader denied a new writer"
-           end
-           return open(path,...)
-        end
-        W.record("state",{ready=true})
-        W.status("ready",true)
-        """)
-        events = list(read_lines(self.path / "watch.jsonl"))
-        self.assertEqual(events[-1]["data"], {"ready": True})
-        self.assertIn(" | ready | ", (self.path / "progress.txt").read_text().splitlines()[-1])
-        self.vm.execute('W.finish("operator");assert(done)')
-        self.assertEqual(receipts.verify(*self.journal())["reason"], "operator")
-
-    @unittest.skipUnless(os.name == "nt" and shutil.which("pwsh"), "Windows sharing semantics")
-    def test_windows_exclusive_reader_cannot_block_the_active_writer(self):
-        self.vm.execute('W.status("ready",true)')
-        script = """
-        $ErrorActionPreference = 'Stop'
-        foreach ($name in 'watch.jsonl', 'progress.txt') {
-            $path = Join-Path (Get-Location) $name
-            try {
-                [IO.File]::OpenText($path).Dispose()
-                throw 'The active writer was not held'
-            } catch [IO.IOException] {
-                if (($_.Exception.HResult -band 65535) -ne 32) { throw }
-            }
-            $reader = [IO.File]::Open($path, 'Open', 'Read', 'ReadWrite')
-            try { if ($reader.Length -le 0) { throw 'Empty live file' } }
-            finally { $reader.Dispose() }
-        }
-        """
-        subprocess.run(["pwsh", "-NoProfile", "-NonInteractive", "-Command", script], cwd=self.path,
-                       creationflags=subprocess.CREATE_NO_WINDOW, timeout=20, check=True)
-        self.vm.execute('W.record("state",{ready=true});W.status("live",true);W.finish("operator")')
-        self.assertEqual(receipts.verify(*self.journal())["reason"], "operator")
-        for name in ("watch.jsonl", "progress.txt"):
-            (self.path / name).rename(self.path / (name + ".closed"))
+        trace = self.vm.read_json("readTrace", None)
+        self.failure = trace["failure"]
+        return trace["events"], trace["result"], self.options
 
     def test_open_then_delayed_purchase(self):
         self.vm.execute("""
@@ -168,11 +95,11 @@ class Input(unittest.TestCase):
         self.vm.execute("""
         W.issue("shop_open","section_shop",{open=true},function()end,nil,.3)
         for i=1,30 do local ok,why=pcall(step);if not ok then W.failed(why);break end end
-        assert(done and #events==1)
+        assert(W.done and #events==1)
         """)
         result = receipts.verify(*self.journal())
         self.assertEqual((result["actions"], result["reason"]), (0, "blocked"))
-        state = load(self.path / "blocked.json")
+        state = self.failure
         self.assertEqual((state["screen"], state["pending"]["name"]), ("field", "shop_open"))
         self.assertIn("section_shop", state["controls"])
         self.assertGreater(state["pending"]["delivered"], state["pending"]["issued"])
@@ -212,11 +139,11 @@ class Input(unittest.TestCase):
         self.vm.execute("""
         W.issue("shop_open","section_shop",{open=true},function()end,nil,.3,function()return false end)
         for i=1,30 do local ok,why=pcall(step);if not ok then W.failed(why);break end end
-        assert(done and #events==0)
+        assert(W.done and #events==0)
         """)
         result = receipts.verify(*self.journal())
         self.assertIn("Not ready for shop_open", result["detail"])
-        self.assertNotIn("delivered", load(self.path / "blocked.json")["pending"])
+        self.assertNotIn("delivered", self.failure["pending"])
 
     def test_operator_stop_before_delivery(self):
         self.vm.execute("""
@@ -231,23 +158,24 @@ class Input(unittest.TestCase):
         self.vm.execute("""
         local function attempt()return W.issue("shop_open","section_shop",{open=true},function()end)end
         assert(not pcall(W.issue,"unrecognized","shop_sell1",{},function()end))
-        W.inspect=true
+        W.manual=true
         assert(not pcall(attempt))
-        W.inspect=false
+        W.manual=false
         W.issue("shop_buy","shop_sell1",{},function()end)
         assert(not W.pending)
         attempt()
         context="modal"
         for i=1,20 do local ok,why=pcall(step);if not ok then W.failed(why);break end end
-        assert(done and #events==0)
+        assert(W.done and #events==0)
         """)
         self.assertEqual(receipts.verify(*self.journal())["reason"], "blocked")
 
-    def test_guard_change(self):
+    def test_input_handler_change_blocks_delivery(self):
         self.vm.execute("""
-        assert(not love.filesystem.setIdentity("Slotbound"))
-        love.filesystem.write=function()return true end
+        W.issue("shop_open","section_shop",{open=true},function()end)
+        love.handlers.mousepressed=function()end
         assert(not pcall(W.check))
+        assert(#events==0)
         """)
 
     def test_breaks_on_different_delivery(self):

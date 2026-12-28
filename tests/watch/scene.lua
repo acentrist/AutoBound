@@ -7,20 +7,10 @@ local function rect(x,y)return {x=x-10,y=(y or 60)-10,w=20,h=20}end
 package.loaded["src.save"]={save=refuse}
 package.loaded["src.game.endless"]={noteDefeat=refuse}
 package.loaded["src.game.run_report"]={publish=refuse}
-package.loaded["src.game.achievements"]={unlock=refuse,onWaveEnd=refuse}
+package.loaded["src.game.achievements"]={unlock=refuse,onWaveEnd=function()end}
 __slotRunCheckpointTick=refuse
-function __slotTakeRunCheckpoint()
-   local b=battlefield
-   assert(identity=="AutoBoundWatch"and b.mode=="spin"and b.wave.id>0)
-   assert(__slotRunCheckpointTick()==false and package.loaded["src.save"].save())
-   __slotRunCheckpoint={version=1,stage=1,difficulty=3,wave=b.wave.id+1,state={
-      machine="nudge",endless=b.endless,slot={grid=slot.grid},cores={},
-      battlefield={baseHP=b.baseHP,rosterUnits=b.rosterUnits,rosterSymbols=b.rosterSymbols},
-      economy={coins=coins,jungsu=jungsu,freeSpinCredits=freeSpinCredits,spinsLeft=spinsLeft},
-      inventory={purchased=ui._itemPurchased}}}
-end
+__slotTakeRunCheckpoint=refuse
 love={
-   data={hash=function(k,v)assert(k=="sha256");return v end,encode=function()return string.rep("0",64)end},
    timer={getTime=function()return time end},keyboard={isDown=function()return false end},
    handlers={mousepressed=refuse,mousereleased=refuse,keypressed=refuse,keyreleased=refuse},
    graphics={getDimensions=function()return 1280,720 end},
@@ -199,7 +189,9 @@ function testFrames()
       end
       if battle and tick-battle==60 then
          assert(battlefield.battleFastForwardLevel==(changeManually and 2 or initialSpeed))
+         battlefield._waveResolvedVictory=nil
          if battlefield.wave.id==1 then
+            battlefield._waveResolvedVictory=true
             package.loaded["src.game.achievements"].onWaveEnd(battlefield,
                {waveId=1,victory=true,duration=3,allyDeaths=0})
          else

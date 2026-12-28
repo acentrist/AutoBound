@@ -1,11 +1,15 @@
 """Positive and negative transaction controls without a running game."""
-import tempfile
 import unittest
-from pathlib import Path
 
-from autobound.watch import lineup, receipts
-from autobound.watch.controls import ROUTES, Screens, controller_routes
-from autobound.watch.input_checks import ManualCores, Replacement, confirm, settlement
+from autobound.watch.controls import ROUTES, controller_routes
+from tests.watch.validation import lineup
+from tests.watch.validation.input_checks import (
+    ManualCores,
+    Replacement,
+    confirm,
+    settlement,
+)
+from tests.watch.validation.screens import Screens
 
 
 class Receipts(unittest.TestCase):
@@ -28,25 +32,10 @@ class Receipts(unittest.TestCase):
 
     def test_retired_and_unknown_controls_are_unavailable_to_new_sessions(self):
         hold = dict(name="bulk_intake", control=dict(id="imprint_absorbAll_1", screen="modal", via="hold"), info={})
-        for name in ("bulk_intake", "stone_close", "key", "imprint_select", "speed"):
+        for name in ("bulk_intake", "absorb_lock", "menu_confirm", "stone_close", "key", "imprint_select", "speed"):
             self.assertNotIn(name, ROUTES)
             with self.assertRaisesRegex(ValueError, "Wrong screen"):
                 Screens().request(dict(hold, name=name))
-        self.assertEqual(Screens(legacy=True).request(hold), ["activate"])
-        with self.assertRaisesRegex(ValueError, "hold control"):
-            Screens(legacy=True).request(dict(hold, control=dict(hold["control"], id="imprint_absorbAll_9")))
-
-    def test_display_ignores_partial_tail_and_missing_files(self):
-        path = Path(self.enterContext(tempfile.TemporaryDirectory())) / "progress.txt"
-        self.assertIsNone(receipts.display_status(path))
-        path.write_bytes(b"unfinished")
-        self.assertIsNone(receipts.display_status(path))
-        data = ("W1 | Loading\n"*1000 + "W22 | HP 7 | battle 2x\r\n").encode() + b"W23 | \xf0\x9f"
-        path.write_bytes(data)
-        display = receipts.display_status(path)
-        self.assertEqual(display["line"], "W22 | HP 7 | battle 2x")
-        self.assertGreaterEqual(display["updated_seconds_ago"], 0)
-        self.assertEqual(path.read_bytes(), data)
 
     def test_deployment_edges_and_recovery_inset(self):
         for x, y in ((234, 174), (394, 244)):

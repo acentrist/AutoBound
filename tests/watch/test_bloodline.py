@@ -1,12 +1,9 @@
 """Keep an available Bloodline donor without displacing required defenders."""
-import os
 import unittest
-from pathlib import Path
 
-from autobound.core.luajit import LIBRARY, LuaState
+from autobound.core.luajit import LuaState
 from autobound.watch.assemble import compose
-
-DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
+from tests.watch.fixture import DLL
 
 
 @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")

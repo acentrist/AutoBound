@@ -7,8 +7,8 @@ from functools import cache
 from autobound.core.records import require
 from autobound.policy import roster_index
 from autobound.policy.stage1 import FIELD
-from autobound.watch.input_checks import number
 from autobound.watch.profile import PAID_SLOTS
+from tests.watch.validation.input_checks import number
 
 
 @cache
@@ -110,15 +110,15 @@ def encounter(wave):
     return "judgement" if wave % 10 == 5 else "ordinary"
 
 
-def close(row, result, speeds, counts, interval, *, grouped=0):
+def close(row, result, speeds, counts, interval):
     """Only a sealed battle receives a row. Missing victory evidence stays unknown."""
-    notice = result.get("notice")
+    resolved = result.get("resolved")
     path = " > ".join("unknown" if value == "unknown" else f"{value}x" for value in speeds)
     return dict(**row, encounter=encounter(row["wave"]),
-                result="unknown" if not notice else "win" if notice["victory"] else "loss",
+                result="unknown" if resolved is None else "win" if resolved else "loss",
                 hp=result["hp"], hp_drop=result["hpDrop"], shield=result["shield"],
                 native_speeds=path or "unobserved", seconds=round(result["elapsed"], 3),
                 spins=counts["spin"], stone_spins=counts["stone_spin"], nudges=counts["nudge"],
-                intakes=counts["intake"]+grouped, purchases=counts["shop_buy"], actions=sum(counts.values()),
+                intakes=counts["intake"], purchases=counts["shop_buy"], actions=sum(counts.values()),
                 preparation_seconds=round(interval-result["elapsed"], 3), total_seconds=round(interval, 3),
-                lost_fighters=result["lost"], game_seconds=notice.get("duration", "") if notice else "")
+                lost_fighters=result["lost"])

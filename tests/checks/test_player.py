@@ -12,8 +12,7 @@ from autobound.core.luajit import LuaState, lua_value
 from autobound.core.records import load
 from autobound.watch import assemble, player_inputs
 from autobound.workspace import PROJECT
-from tests.watch import test_scene
-
+from tests.watch import fixture
 
 CONTROL_MODES = ({}, {"normal": True}, {"speed": 100})
 
@@ -24,7 +23,7 @@ class Inputs(unittest.TestCase):
             self.assertEqual(path.read_bytes(), expected, "Refresh with python -m autobound player-inputs --write")
 
 
-@unittest.skipUnless(test_scene.DLL.is_file(), "Needs LuaJIT")
+@unittest.skipUnless(fixture.DLL.is_file(), "Needs LuaJIT")
 class LiveControls(unittest.TestCase):
     def play(self, setup="", *, resume=False, waves=2, reason="horizon", detail=None, program=None):
         if program is None:
@@ -33,9 +32,9 @@ class LiveControls(unittest.TestCase):
                       "src.game.run_report", "love.filesystem", "love.event.quit", "os.rename", "W.file(",
                       "blocked.json", "result.json", "setSlot", "noteDefeat", "absorb_lock", "menu_confirm"):
             self.assertNotIn(value, program)
-        with LuaState(test_scene.DLL) as vm:
+        with LuaState(fixture.DLL) as vm:
             for name in ("scene.lua", "player.lua"):
-                vm.execute(Path(test_scene.__file__).with_name(name).read_text(encoding="utf8"))
+                vm.execute(fixture.source(name))
             vm.execute(setup)
             vm.execute(program)
             vm.execute("testFrames()")
@@ -296,8 +295,8 @@ class LiveControls(unittest.TestCase):
 
     def test_saved_final_forms_need_no_promotion_history(self):
         program, _, _ = assemble.compose(resume=True)
-        with LuaState(test_scene.DLL) as vm:
-            vm.execute(Path(test_scene.__file__).with_name("scene.lua").read_text(encoding="utf8"))
+        with LuaState(fixture.DLL) as vm:
+            vm.execute(fixture.source("scene.lua"))
             vm.execute(program.removesuffix("return true\n") + """
             local count=0
             local book=Expedition.book
@@ -492,7 +491,7 @@ class LiveControls(unittest.TestCase):
         """, waves=0, reason="defeat")
 
 
-@unittest.skipUnless(os.name == "nt" and shutil.which("pwsh") and test_scene.DLL.is_file(),
+@unittest.skipUnless(os.name == "nt" and shutil.which("pwsh") and fixture.DLL.is_file(),
                      "Needs Windows, pwsh and LuaJIT")
 class Player(unittest.TestCase):
     def setUp(self):

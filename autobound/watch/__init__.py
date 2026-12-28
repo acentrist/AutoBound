@@ -1,1 +1,1 @@
-"""Native-speed, event-driven Stage 1 sessions."""
+"""Offline player assembly and reviewed inputs for Stage 1 Endless."""

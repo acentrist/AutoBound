@@ -4,8 +4,19 @@ from __future__ import annotations
 from autobound.core.records import require
 from autobound.mechanics.rules import depth
 from autobound.policy.menus import MANUAL, STAND_ORDER, TARGETS, Core
-from autobound.policy.stage1 import CONTRACT_COST, CORE_SLOTS, FIELD, FIRST_STABLE_STOP, STRIP_LENGTH, X2_SURCHARGE
-from autobound.watch.profile import FAVORITES_PER_PAGE, NUDGE_MIN_FRAMES, NUDGE_MIN_SECONDS
+from autobound.policy.stage1 import (
+    CONTRACT_COST,
+    CORE_SLOTS,
+    FIELD,
+    FIRST_STABLE_STOP,
+    STRIP_LENGTH,
+    X2_SURCHARGE,
+)
+from autobound.watch.profile import (
+    FAVORITES_PER_PAGE,
+    NUDGE_MIN_FRAMES,
+    NUDGE_MIN_SECONDS,
+)
 
 
 def number(value):
@@ -285,22 +296,12 @@ def confirm(name, info, receipt):
                 "Wrong awakening")
     elif name == "absorb_mode":
         require(receipt["enabled"] is info["enabled"], "Wrong merge mode")
-    elif name == "absorb_lock":
-        skipped = receipt.get("skipped", False)
-        require(number(info["id"]) and number(receipt["id"]) and info["id"] == receipt["id"] > 0
-                and number(info["count"]) and number(receipt["count"]) and info["count"] == receipt["count"] >= 2
-                and type(info["enabled"]) is bool and info["before"] is (not info["enabled"])
-                and type(skipped) is bool and receipt["locked"] is info["before" if skipped else "enabled"],
-                "Wrong lock receipt")
     elif name == "absorb_drag":
         require(info["victim"] != info["receiver"]
                 and all(info[k] == receipt[k] for k in ("victim", "receiver", "signature")), "Wrong intake preview")
     elif name == "intake":
         require(receipt["id"] == info["receiver"] != info["victim"] and receipt["level"] == info["expected"]
                 and receipt["marks"] == info["marks"] and receipt["count"] == info["count"]-1, "Intake mismatch")
-    elif name == "bulk_intake":
-        require(receipt["id"] == info["preview"]["receiver"]
-                and receipt["count"] + receipt["taken"] == info["preview"]["count"], "Bulk intake mismatch")
     elif name == "place":
         placement(info, receipt)
     elif name in ("arm", "core_symbol"):

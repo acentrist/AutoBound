@@ -14,7 +14,7 @@ from autobound.policy.menus import MENU_FILES, check_menus
 from autobound.policy.program import BASE_POLICY, LONG_POLICY, PRIORITIES, VANGUARD
 from autobound.policy.stage1 import FIELD
 from autobound.watch.controls import ROUTES
-from autobound.watch.profile import BUILD, CONTROLS_VERSION, MOD, adapter_profile
+from autobound.watch.profile import BUILD, MOD, adapter_profile
 from autobound.workspace import source_file
 
 TOML = "Watch/lovely.toml"
@@ -23,7 +23,6 @@ PILOT = (*BASE_POLICY, "Pivot/10_route.lua", *VANGUARD, PRIORITIES, *LONG_POLICY
          "Intake/15_specialists.lua", "Intake/20_roles.lua")
 PLATFORM = ("Watch/00_context.lua", "Watch/01_session.lua", "Watch/02_events.lua", "Watch/04_input.lua",
             "Watch/05_pointer.lua", "Watch/07_resume.lua", "Watch/08_manual.lua")
-PLAYER_ROUTES = {name: route for name, route in ROUTES.items() if name not in ("absorb_lock", "menu_confirm")}
 CONTROLS = (
     "Watch/10_title.lua", "Watch/20_field.lua", "Watch/30_menus.lua",
     "Watch/35_preparation.lua", "Watch/40_spins.lua", "Watch/42_nudge.lua",
@@ -75,17 +74,13 @@ def compose(waves=0, *, speed=None, normal=False, resume=False, skip_stand=False
         speed = 1
     require(type(speed) is int and 1 <= speed <= 1000, "Invalid speed target")
     options = dict(waves=waves, build=BUILD, speed=speed, fast=not normal, resume=resume,
-                   skipStand=skip_stand, controls=CONTROLS_VERSION, absorption="individual")
+                   skipStand=skip_stand)
     sources = ((name, source_file(name)) for name in (*PILOT, *PLATFORM, *CONTROLS))
-    return program(options, sources, PLAYER_ROUTES)
-
-
-def program(options, sources, routes, setup=()):
     book, names, final_classes = reviewed_tables()
     text = ["local Expedition={}", "Expedition.deployment=" + lua_value(asdict(FIELD)),
             "local Watch=" + lua_value(options), "Watch.profile=" + lua_value(adapter_profile()),
-            "Watch.routes=" + lua_value(routes), "Watch.labels=" + lua_value(names),
-            "Watch.finalClasses=" + lua_value(final_classes), *setup]
+            "Watch.routes=" + lua_value(ROUTES), "Watch.labels=" + lua_value(names),
+            "Watch.finalClasses=" + lua_value(final_classes)]
     parts = {}
     for name, source in sources:
         if name == VANGUARD[0]:

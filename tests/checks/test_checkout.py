@@ -27,8 +27,10 @@ class Checkout(unittest.TestCase):
             self.assertIn(command, result.stdout)
         watch = self.cli("watch", "--help")
         self.assertEqual(watch.returncode, 0, watch.stderr)
-        for flag in ("--assemble", "--resume", "--progress", "--verify"):
+        for flag in ("--assemble", "--resume", "--normal", "--speed", "--skip-stand"):
             self.assertIn(flag, watch.stdout)
+        for flag in ("--progress", "--verify"):
+            self.assertNotIn(flag, watch.stdout)
         self.assertFalse(list(self.outside.iterdir()))
 
     def test_player_does_not_load_campaign_or_replay(self):

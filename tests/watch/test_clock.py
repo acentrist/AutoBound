@@ -4,7 +4,7 @@ from pathlib import Path
 
 from autobound.core.luajit import LuaState
 from autobound.watch import assemble
-from tests.watch.test_scene import DLL
+from tests.watch.fixture import DLL
 
 
 @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")

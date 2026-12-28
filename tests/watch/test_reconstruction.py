@@ -1,43 +1,31 @@
 """Compare reconstructed profile observations with the input driver's pure decisions."""
 import gzip
 import json
-import os
-import tempfile
 import unittest
 from collections import Counter
-from pathlib import Path
 
-from autobound.core.luajit import LIBRARY, LuaState, lua_value
-from autobound.watch import lineup
-from autobound.workspace import OUTPUT
-from tests.watch import replay
-
-DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
-SAMPLE = OUTPUT / "stage1-27477013/experiments/practice-27477013-abf136dc33c5/raw/mods/practice.jsonl.gz"
+from autobound.core.luajit import LuaState
+from tests.watch import fixture
+from tests.watch.validation import lineup
 
 
-@unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
+@unittest.skipUnless(fixture.DLL.is_file(), "Requires LuaJIT")
 class Reconstruction(unittest.TestCase):
     def test_actual_profile_inputs(self):
-        program, _, _ = replay.compose()
-        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        folder = Path(__file__).parent
-        self.assertTrue(program.endswith("return true\n"))
+        program = fixture.program()
         # Retain the historical roster function in this test VM only. The
         # Endurance policy intentionally changes Earthquake vs Overlord timing.
         hook = "-- Endurance/10_policy.lua\n"
         self.assertEqual(program.count(hook), 1)
         testable = program.replace(hook, "TestPivot=Expedition.vanguard.roster\n" + hook)
-        testable = testable.removesuffix("return true\n") + "TestWatch=Watch;TestExpedition=Expedition"
         counts = Counter()
         differences = Counter()
         swaps = []
         requests = {}
-        with LuaState(DLL) as v, gzip.open(SAMPLE, "rt", encoding="utf8") as stream:
-            v.execute("package.loaded.lovely={mod_dir=" + lua_value(root.as_posix()) + "}")
-            v.execute((folder / "scene.lua").read_text(encoding="utf8"))
+        with LuaState(fixture.DLL) as v, gzip.open(fixture.SAMPLE, "rt", encoding="utf8") as stream:
+            v.execute(fixture.source("scene.lua"))
             v.execute(testable)
-            v.execute((folder / "reconstruction.lua").read_text(encoding="utf8"))
+            v.execute(fixture.source("reconstruction.lua"))
             v.execute("verifyRetirement()")
             for line in stream:
                 event = json.loads(line)

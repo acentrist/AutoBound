@@ -8,6 +8,7 @@ from autobound.catalog.build import GAME_FILES, STEAM_ID, match_build
 from autobound.core.records import digest, load, require
 from autobound.policy import roster_index, stage1
 from autobound.watch import assemble, profile
+from autobound.watch.controls import ROUTES
 from autobound.workspace import PROJECT, source_file
 
 RUNTIME = PROJECT / "runtime"
@@ -25,12 +26,11 @@ def inputs():
     files = [dict(name=name, **asset(source_file(name)))
              for name in (*assemble.PILOT, *assemble.PLATFORM, *assemble.CONTROLS)]
     require(len(files) == len({part["name"] for part in files}), "Duplicate player source")
-    return dict(schema=2, app=STEAM_ID, build=profile.BUILD, game=game, dataHeader="SBDAT008",
-                controls=profile.CONTROLS_VERSION,
+    return dict(schema=3, app=STEAM_ID, build=profile.BUILD, game=game, dataHeader="SBDAT008",
                 mod=profile.MOD, patch=asset(source_file(assemble.TOML)), sources=files,
                 roster=asset(roster_index.DEFAULT / "roster.json"), attach=assemble.VANGUARD[0],
                 labels=labels, profile=profile.adapter_profile(), deployment=asdict(stage1.FIELD),
-                routes=assemble.PLAYER_ROUTES, finalClasses=final_classes)
+                routes=ROUTES, finalClasses=final_classes)
 
 
 def artifacts():

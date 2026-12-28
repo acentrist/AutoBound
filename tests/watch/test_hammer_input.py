@@ -1,21 +1,15 @@
 """Check one native request and receipt per Hammer stop on recorded strips."""
 import gzip
 import json
-import os
-import tempfile
 import unittest
-from pathlib import Path
 
-from autobound.core.luajit import LIBRARY, LuaState, lua_value
-from tests.watch import replay
-from tests.watch.test_reconstruction import SAMPLE
-
-DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
+from autobound.core.luajit import LuaState
+from tests.watch import fixture
 
 
 def observations():
     intents = {}
-    with gzip.open(SAMPLE, "rt", encoding="utf8") as stream:
+    with gzip.open(fixture.SAMPLE, "rt", encoding="utf8") as stream:
         for line in stream:
             event = json.loads(line)
             data = event["data"]
@@ -27,17 +21,13 @@ def observations():
                 yield dict(strips=data["receipt"]["hammer"]["strips"], target=intents[data["id"]])
 
 
-@unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
+@unittest.skipUnless(fixture.DLL.is_file(), "Requires LuaJIT")
 class Timing(unittest.TestCase):
     def setUp(self):
-        program = replay.compose()[0]
-        target = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        folder = Path(__file__).parent
-        self.vm = self.enterContext(LuaState(DLL))
-        self.vm.execute("package.loaded.lovely={mod_dir=" + lua_value(target.as_posix()) + "}")
-        self.vm.execute((folder / "scene.lua").read_text(encoding="utf8"))
-        self.vm.execute(program.removesuffix("return true\n") + "TestWatch=Watch")
-        self.vm.execute((folder / "hammer.lua").read_text(encoding="utf8"))
+        self.vm = self.enterContext(LuaState(fixture.DLL))
+        self.vm.execute(fixture.source("scene.lua"))
+        self.vm.execute(fixture.program())
+        self.vm.execute(fixture.source("hammer.lua"))
 
     def test_real_strips_at_different_rates(self):
         cases = list(observations())

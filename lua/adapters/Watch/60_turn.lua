@@ -70,32 +70,25 @@ local function settle()
    local shield=not W.shield and not not b._earlyBaseShieldUsed
    local lost=0
    for _,u in ipairs(W.paid or {})do if not u.alive then lost=lost+1 end end
-   local result=W.notice
    local resolved,breach
    if type(b._waveResolvedVictory)=="boolean"then resolved=b._waveResolvedVictory end
    if type(b._waveEnemyBreached)=="boolean"then breach=b._waveEnemyBreached end
-   if result then
-      assert(not W.repeated and result.wave==W.wave and not (terminal and result.victory),
-             "Wave result conflicts with observed battle")
-   end
-   local loss=result and not result.victory or not result and resolved==false
+   local loss=resolved==false
    W.pressure=W.dropped or shield or loss or #W.paid>0 and 2*lost>=#W.paid
    local outcome=terminal and "defeat"or (W.dropped or shield)and "damage"or "no base loss"
    W.record("closed",{wave=W.wave,hp=W.hp,outcome=outcome,shield=shield,
                       fighters=#W.paid,lost=lost,pressure=W.pressure,hpDrop=not not W.dropped,
-                      notice=result,resolved=resolved,breach=breach,
+                      resolved=resolved,breach=breach,
                       elapsed=W.time()-W.startedBattle,terminal=terminal})
-   W.notice=nil
    W.closed=W.wave;W.inBattle=nil;W.turn=nil;W.paid=nil;W.dropped=false
    local prep=W.timing and W.timing.prep
    local cost=prep and (" | prep %.2fs"):format(prep)or ""
-   W.status((result and (result.victory and "won"or "lost")or "finished").." - "..outcome..cost..speedReport(),true)
+   W.status("finished - "..outcome..cost..speedReport(),true)
    W.timing=nil
    W.preparingSince=W.time()
    W.line=nil
    W.observedSpeed=nil
    if terminal then W.finish("defeat");return end
-   if W.afterWave then W.afterWave()end
    if W.waves>0 and W.closed>=W.waves then W.finish("horizon");return end
    W.wave=W.closed+1
    W.waitSince=W.time()

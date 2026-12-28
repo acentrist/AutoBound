@@ -54,7 +54,6 @@ if ($digest -cne $manifest.program -or $patchDigest -cne $manifest.patch -or
     !$manifest.files.ContainsKey('Watch/48_separate.lua') -or
     !$manifest.files.ContainsKey('Watch/80_clock.lua') -or
     ($manifest.files.Keys -match '^Watch/\d+_(journal|guard|checkpoint|continuation|layout)\.lua$|^Replay/') -or
-    $manifest.options.absorption -cne 'individual' -or $manifest.options.ContainsKey('bulk') -or
     ($manifest.files.Keys -match 'hold\.lua$|hold_evidence\.lua$') -or
     ($manifest.files.Keys -match '^(Practice|Lab|Clock|Sprint)/|^Expedition/24_hammer\.lua$') -or
     (Get-ChildItem -LiteralPath $watch -Filter '*.dll' -Recurse -File)) {
@@ -65,7 +64,7 @@ if ($digest -cne $manifest.program -or $patchDigest -cne $manifest.patch -or
 $single = Join-Path $OutDir 'resume'
 & (Join-Path $PSScriptRoot 'Watch.ps1') -GameDir $GameDir -RunDir $single -Waves 3 -AssembleOnly -Resume -Normal
 $options = Get-Content -LiteralPath (Join-Path $single 'manifest.json') -Raw | ConvertFrom-Json -AsHashtable
-if (!$options.options.resume -or $options.options.fast -or $options.options.speed -ne 1 -or $options.options.absorption -ne 'individual' -or
+if (!$options.options.resume -or $options.options.fast -or $options.options.speed -ne 1 -or
     $options.program -eq $digest -or $options.options.waves -ne 3 -or
     $options.program -ne (Get-FileHash -LiteralPath (Join-Path $single 'mods/AutoBound/watch.lua')).Hash) {
     throw 'Unexpected resume setting.'

@@ -1,15 +1,12 @@
 """Keep input targets distinct even at a repeated front-line position."""
+import unittest
 from dataclasses import asdict
 from itertools import combinations, permutations
-import os
-from pathlib import Path
-import unittest
 
-from autobound.core.luajit import LIBRARY, LuaState, lua_value
+from autobound.core.luajit import LuaState, lua_value
 from autobound.policy.stage1 import FIELD
 from autobound.workspace import source_file
-
-DLL = Path(os.getenv("AUTOBOUND_LUA", LIBRARY))
+from tests.watch.fixture import DLL
 
 
 @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")

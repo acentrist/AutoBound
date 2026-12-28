@@ -1,8 +1,8 @@
 """Exercise delivery order independently of the game and the wave ledger."""
 import unittest
 
-from autobound.watch.controls import Screens
-from autobound.watch.dispatch import PendingAction
+from tests.watch.validation.dispatch import PendingAction
+from tests.watch.validation.screens import Screens
 
 
 def request(name, target, method):
@@ -10,9 +10,9 @@ def request(name, target, method):
     return PendingAction.from_request(data, Screens().request(data), frame=20, at=1)
 
 
-def deliver(pending, step, frame, *, single=True, **changes):
+def deliver(pending, step, frame, **changes):
     data = dict(action=pending.action, step=step, control=pending.control)
-    pending.deliver({**data, **changes}, frame, frame / 20, single=single)
+    pending.deliver({**data, **changes}, frame, frame / 20)
 
 
 class Dispatch(unittest.TestCase):
@@ -42,22 +42,8 @@ class Dispatch(unittest.TestCase):
             self.assertEqual(drag.next_step, "lift")
             self.assertFalse(drag.returned)
         deliver(drag, "lift", 21)
-        with self.assertRaisesRegex(ValueError, "Return requires"):
-            deliver(drag, "return", 22, single=False)
         deliver(drag, "return", 22)
         self.assertTrue(drag.returned)
         self.assertEqual(drag.next_step, "receipt")
         with self.assertRaisesRegex(ValueError, "Unexpected delivery"):
             deliver(drag, "drop", 23)
-
-    def test_lock_dismissal_requires_a_preview_and_replaces_activation(self):
-        lock = request("absorb_lock", "panel_lock", "lock")
-        with self.assertRaisesRegex(ValueError, "without preview"):
-            deliver(lock, "dismiss", 21)
-        deliver(lock, "preview", 21)
-        self.assertEqual(lock.next_step, "activate")
-        deliver(lock, "dismiss", 22)
-        self.assertTrue(lock.dismissed)
-        self.assertEqual(lock.next_step, "receipt")
-        with self.assertRaisesRegex(ValueError, "Unexpected delivery"):
-            deliver(lock, "activate", 23)

@@ -3,9 +3,7 @@ local W=TestWatch
 local elapsed=0
 love.timer.getTime=function()return elapsed end
 Controller.bridge.detect=function()return "game"end
-W.isolate()
--- Keep the bulk timing fixture in memory. Transport tests audit the on-disk queue.
-W.file=function()end
+W.output=function()end
 W.wave=1
 ui={virtual={W=640,H=360},_nudgeEnabled=true,_equippedCoreRects={},_hammerStopRects={}}
 for i=1,3 do ui._hammerStopRects[i]={x=50*i-5,y=200,w=10,h=10}end

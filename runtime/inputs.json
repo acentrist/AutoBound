@@ -2,7 +2,6 @@
   "app": 4459590,
   "attach": "Roster/10_transfer.lua",
   "build": "27477013",
-  "controls": 2,
   "dataHeader": "SBDAT008",
   "deployment": {
     "bottom": 244,
@@ -609,7 +608,7 @@
       "via": "action"
     }
   },
-  "schema": 2,
+  "schema": 3,
   "sources": [
     {
       "name": "Expedition/20_policy.lua",
@@ -749,7 +748,7 @@
     {
       "name": "Watch/02_events.lua",
       "path": "lua/adapters/Watch/02_events.lua",
-      "sha256": "d5685c0caae4c8d610274af4d33f0a4607ac5ac36e5f2de9dbcf5a443c0ac60b"
+      "sha256": "c54cdeb05a64074165c2b1224330b6266a2cce58e5023bb0f6b4851ad5230bc3"
     },
     {
       "name": "Watch/04_input.lua",
@@ -829,7 +828,7 @@
     {
       "name": "Watch/60_turn.lua",
       "path": "lua/adapters/Watch/60_turn.lua",
-      "sha256": "bf5f771c7611ec3c0fea1da948a559969d4d7146212d27c8a4e7154f6bc4a8db"
+      "sha256": "b07e2d4f5393fbf59d80c20003f54e4c6d828e3ce165c4f0a856d34458ea9fc8"
     },
     {
       "name": "Watch/80_clock.lua",
@@ -844,7 +843,7 @@
     {
       "name": "Watch/90_loop.lua",
       "path": "lua/adapters/Watch/90_loop.lua",
-      "sha256": "6b8901e2e94340a4eb65d432c118258f25c4fb00df2528094ff1396bdb1685e9"
+      "sha256": "1f8eee5836c0fbb72efd453f4ac6397cad0ff3001cbdaaa2dc6d4b51102cdf47"
     }
   ]
 }
