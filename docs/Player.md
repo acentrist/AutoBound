@@ -1,10 +1,10 @@
 # Player guide
 
-Use [Quick start](../README.md) for installation. AutoBound plays one Stage 1 Endless run with Nudge. It assumes all upgrades are unlocked and uses your Slotbound save and Steam profile.
+See [Quick start](../README.md#quick-start) for installation. AutoBound plays one Stage 1 Endless run with Nudge. It assumes all upgrades are unlocked and uses your Slotbound save and Steam profile.
 
 ## Starting a run
 
-From the checkout root, run this command to start at W1.
+Run the following commands from the `AutoBound` folder.
 
 ```powershell
 .\AutoBound.cmd -Speed
@@ -16,9 +16,8 @@ From the checkout root, run this command to start at W1.
 
 ## Choosing a pace
 
-- **Maximum** — Use `-Speed` alone to run as fast as possible between draws. Add `-Resume` to continue a saved run.
-- **Fixed target** — Use `-Speed 100` for 100× or supply another positive integer, such as `-Speed 10000`. A higher target only helps when the PC has time for more updates.
-- **Normal** — Omit `-Speed` or use `-Speed 1` to show the cursor and use the selected 1×, 2× or 3× battle speed. Moving your mouse temporarily restores the regular cursor. The Windows pointer stays under your control.
+- **Accelerated** — Use `-Speed` to run the game as fast as your PC allows.
+- **Normal** — Omit `-Speed` to show the cursor and use the selected 1×, 2× or 3× battle speed. Moving your mouse temporarily restores the regular cursor. The Windows pointer stays under your control.
 
 Accelerated play skips cursor animation. The terminal shows the actual battle speed, which can drop in crowded fights. Acceleration can change outcomes. Ranking is not guaranteed. You can hover to inspect units and use the in-game speed controls in all modes.
 
@@ -52,4 +51,4 @@ The terminal reports real preparation time, battle time and how long combat took
 
 ## Updates
 
-Close Slotbound and run `git pull --ff-only` in the checkout. A newer Steam build can proceed with a warning when the executable files and data format still match. Changed executables, an unfamiliar data format or modified files on the catalog build require a [compatibility review](Architecture.md#game-updates).
+Close Slotbound and run `git pull --ff-only` from the `AutoBound` folder. A newer Steam build can proceed with a warning when the executable files and data format still match. Changed executables, an unfamiliar data format or modified files on the catalog build require a [compatibility review](Architecture.md#game-updates).

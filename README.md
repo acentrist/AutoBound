@@ -1,44 +1,55 @@
 # AutoBound
 
-AutoBound automates **Stage 1 Endless** in Slotbound. It spins the reels, chooses cores, and buys items, then upgrades and deploys your team for each battle. It stops on defeat.
+AutoBound automates **Stage 1 Endless** in Slotbound. It spins the reels, selects cores, buys items, upgrades units, and sets your formation before each battle. It stops on defeat.
 
 ## Quick start
 
 - Windows with [PowerShell 7.2 or later](https://aka.ms/powershell)
-- Slotbound installed through Steam with everything unlocked
+- A Slotbound profile with everything unlocked
 
-Clone the repository once in PowerShell.
+AutoBound has been tested with **Slotbound 1.0.5** (build `27477013`). Compatibility with other versions is not guaranteed.
 
 ```powershell
 git clone https://github.com/acentrist/AutoBound.git
-Set-Location AutoBound
+cd AutoBound
 ```
 
-Keep Steam running. If Slotbound is open, exit it first. AutoBound launches the game through Steam and loads Lovely automatically.
+Keep Steam running and close Slotbound. Run one of the commands below from the `AutoBound` folder. AutoBound launches Slotbound and loads Lovely automatically. Keep the terminal open to monitor progress.
 
-Run these commands from the `AutoBound` folder. Keep the terminal open to monitor progress.
+- **New runs automatically replace your Stage 1 Endless save.** Add `-SkipStand` to skip the opening Stone purchase and keep your Originite.
+- `-Resume` loads your saved run. If the save is missing or incompatible, AutoBound stops.
 
-### Start at wave 1 (replaces your Stage 1 Endless save)
+### Accelerated mode
+
+`-Speed` runs the game as fast as your PC allows and skips cursor animation.
+
+**New run**
 
 ```powershell
 .\AutoBound.cmd -Speed
 ```
 
-Stone purchases spend Originite from your profile. Add `-SkipStand` to skip them.
-
-### Continue a saved run
+**Resume**
 
 ```powershell
 .\AutoBound.cmd -Speed -Resume
 ```
 
-If there’s no compatible save, AutoBound stops.
+### Normal mode
 
-### Speed
+AutoBound shows the cursor and uses your selected in-game battle speed (1×, 2× or 3×).
 
-- `-Speed` runs as fast as the PC allows while keeping the game visible.
-- `-Speed 100` targets 100×. Replace `100` with another positive integer to set a different target.
-- Omit `-Speed` to show the cursor and use the in-game 1×–3× speed.
+**New run**
+
+```powershell
+.\AutoBound.cmd
+```
+
+**Resume**
+
+```powershell
+.\AutoBound.cmd -Resume
+```
 
 ## Controls
 

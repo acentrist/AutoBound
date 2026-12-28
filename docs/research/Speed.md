@@ -53,7 +53,9 @@ Across 18 completed reports, 3,493 wave entries and 115,344 input events passed 
 
 ## Experimental acceleration
 
-The [update loop](../../lua/adapters/Watch/80_clock.lua) runs multiple game updates between draws. A numeric target above 1 accounts for the selected battle speed. Bare `-Speed` removes the numeric target and uses the time available until the next draw. Both paths yield after roughly 30 ms of update work or sooner at a screen transition or battle settlement. A single expensive update can exceed that budget. F8 stops acceleration. F9 resumes without catching up.
+For timing experiments, use `-Speed 100` to target 100× or supply another integer above 1. The target includes the selected battle speed. Actual throughput depends on the workload. Use `-Speed 1` for a normal-speed baseline.
+
+The [update loop](../../lua/adapters/Watch/80_clock.lua) runs multiple game updates between draws. Bare `-Speed` removes the numeric target and uses the time available until the next draw. Both paths yield after roughly 30 ms of update work or sooner at a screen transition or battle settlement. A single expensive update can exceed that budget. F8 stops acceleration. F9 resumes without catching up.
 
 The maximum setting uses the same combat step rules as a target of 100× or more. Larger steps can change random draws and combat outcomes. The measurements below used explicit clocks.
 

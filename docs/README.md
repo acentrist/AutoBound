@@ -2,7 +2,7 @@
 
 ## Playing
 
-- [Quick start](../README.md) covers installation and the two launch commands.
+- [Quick start](../README.md#quick-start) covers installation and how to start or resume a run in either mode.
 - [Player guide](Player.md) covers saves, recording, controls and troubleshooting.
 
 ## Decisions
