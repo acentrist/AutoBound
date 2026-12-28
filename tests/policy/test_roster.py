@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from autobound.core.luajit import lua_value
 from autobound.core.records import load
 from autobound.policy import roster_index as idx
 from autobound.policy import roster_replay as replay
@@ -48,11 +49,11 @@ class Catalog(unittest.TestCase):
             idx.compile_book(data)
 
     def test_lua_data_only(self):
-        self.assertNotIn("漢",idx.lua_value("漢字"))
+        self.assertNotIn("漢", lua_value("漢字"))
         with self.assertRaises(ValueError):
-            idx.lua_value(float("nan"))
+            lua_value(float("nan"))
         with self.assertRaises(ValueError):
-            idx.lua_value({1:0})
+            lua_value({1: 0})
 
     def test_outputs_are_reproducible(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -74,7 +75,7 @@ class Transfer(unittest.TestCase):
 
     def test_graph_and_literals(self):
         self.vm.call("checkGraph",sorted(self.book["forms"]))
-        self.vm.execute("function compareData(v) local t="+idx.lua_value(self.book)+"""
+        self.vm.execute("function compareData(v) local t=" + lua_value(self.book) + """
             for k,x in pairs(v.classes)do assert(t.classes[k]==x)end
             for k,x in pairs(v.forms)do assert(t.forms[k].name==x.name)end
         end""")
