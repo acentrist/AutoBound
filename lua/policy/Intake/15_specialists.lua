@@ -14,9 +14,48 @@ do
    local full = { eclipse, specialist("frankenstein") }
    local compact = { eclipse, specialist("demolitionist") }
 
-   local function equipped(c)
+   local function settled(t)
+      local c = t.context
+      if c.pressure or #t.followers ~= F.lineup.followers then return false end
+      for _, u in ipairs(t.followers) do
+         if u.leaves and u.leaves <= c.wave then return false end
+      end
       for _, id in ipairs(Expedition.menus.offers.items) do
          if c.gear[id] ~= Expedition.menus.items[id].max then return false end
+      end
+      return true
+   end
+   -- A support task can also mean the next exchange is temporarily unsafe.
+   -- Check the actual hands and the intended lineup again on each new field.
+   local phantomMarks = { "earthquake", "lifesteal", "transfer", "volley" }
+   function F.finishedTraining(t)
+      if not t.prism or t.task ~= "support" or t.free ~= 0 or not settled(t) then return false end
+      local lead, hero = t.seraph, t.hero
+      if
+         lead.owner ~= "A09"
+         or lead.level < F.lineup.stopLeveling
+         or not F.trained(lead, true)
+         or lead.awakened ~= 3
+         or hero.awakened ~= 3
+      then
+         return false
+      end
+      for _, key in ipairs(phantomMarks) do
+         if P.count(hero, key) ~= F.maxImprint then return false end
+      end
+      local late = t.context.wave >= F.lineup.specialistWave
+      if late then
+         if not t.complete or not F.quakeLead(lead) or P.count(hero, "chain") ~= F.maxImprint then
+            return false
+         end
+      elseif P.count(hero, "majesty") == 0 then
+         return false
+      end
+      local line = t.controllers or t.archers
+      if #line < F.lineup.minimumArchers + 1 or #t.paid ~= #line + 2 then return false end
+      for _, u in ipairs(line) do
+         if not F.trained(u) then return false end
+         if not late and (u.owner ~= "A09" or P.count(u, "volley") ~= F.maxImprint) then return false end
       end
       return true
    end
@@ -26,18 +65,13 @@ do
       -- Keep the veteran through the approach to a terminal wave.
       local upcoming = V.context(c.wave + 1)
       if
-         c.pressure
-         or c.boss
+         c.boss
          or c.judgement
          or upcoming.boss
          or upcoming.judgement
-         or #t.followers ~= F.lineup.followers
-         or not equipped(c)
+         or not settled(t)
       then
          return false
-      end
-      for _, u in ipairs(t.followers) do
-         if u.leaves and u.leaves <= t.context.wave then return false end
       end
       return true
    end

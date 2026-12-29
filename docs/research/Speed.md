@@ -6,6 +6,22 @@ The [current launcher](../Player.md#choosing-a-pace) uses quick controls only wh
 
 The console divides battle time by wall time in combat. Preparation includes shopping, spins, selection and absorption. Startup is separate.
 
+## Skipping optional training
+
+The [training rule](../policy/Lineup.md#when-training-pauses) first matched the archived [continuous run](../../output/stage1-27477013/expeditions/continuous_run.csv) at W501 admission. The lead was already LV27,755. A lower level threshold would have saved no additional turns on that route.
+
+W502–1000 contained 2,711 regular spins, 77 Stone spins and 11,512 absorptions. At estimated normal control costs of 3.518, 3.048 and 1.003 seconds respectively, those actions account for about 5 hours 55 minutes. This estimates preparation alone. Skipping rolls changes later draws, earnings and battle duration.
+
+### Consecutive battles at LV10,000
+
+The [wave records](../../output/stage1-27477013/expeditions/training_pause.csv) cover separate series on build 27477013. Each started with a supplied formation, four ordinary followers and the recruiting Seraph scaled to LV10,000 using the game's level multipliers. The pre-W1001 team came from W525. The final team came from a W1680 snapshot. The follower source column identifies the initial recruits. Each series kept its battlefield and random stream across waves, including any new recruits. It used no spins or absorptions.
+
+The detached game ran combat at native 3× with 60 Hz updates or the accelerated player's adaptive steps. It used the player's field decision and formation, with simulated UI state and direct placement. Series A–C supplied a settled grid and fresh turn counters. Series D–H read the grid, counters and start controls from the game. All battles required game admission and a victory result to advance. These trials omit rendering, cursor travel and shopping.
+
+Seven series completed 114 battles with 7 HP and four followers at every settlement. The longest streak was W950–1000. The 15 native and 99 accelerated victories include repeated waves. Both accelerated runs through W1000 selected Eclipse training at W1001. Testing stopped at that choice. The final-team series started separately.
+
+W1680 reached the 14,000-update observation limit with 7 HP and four followers. It remains unresolved. See the [earlier boss trial](../policy/Equipment.md#orc-arch-shaman-at-w1680) for a longer observation at a different lead level.
+
 ## Historical clock comparisons
 
 The following observations predate subsequent changes to run reporting. They describe these sessions only.

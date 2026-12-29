@@ -106,6 +106,19 @@ function W.observe()
    end
    if W.inBattle and (b.gameOver or b.mode=="spin")and not W.pending then settle()end
 end
+-- Only bypass shopping and rolls on a fresh field. A partial manual
+-- turn or a pending Stone must go through the usual preparation checks.
+local function canDeploy(t)
+   if W.hp~=W.profile.hp or W.dropped or W.pressure or W.pending
+      or t.stone or t.active or t.assist or t.promotion or t.intake or t.separate
+      or t.spins~=0 or spinsInWave~=0 or freeSpinCredits~=0 or next(t.stones)or next(t.armed)
+      or ui._shopMode or ui._stoneMode or ui._stoneActivated or ui._manualCoreTargetingKey
+      or W.b.absorbMode or not W.grid()or not __slotCanStartBattleNow()then return false end
+   local pilot=Expedition.pilot
+   if not pilot.coresReady(W.inventory())then return false end
+   local v,team=W.view()
+   return v.used==v.limit and pilot.finishedTraining(team)
+end
 function W.drive()
    local b=W.b
    if b.mode=="battle"then
@@ -146,6 +159,10 @@ function W.drive()
    end
    if #b.rosterSymbols~=#b.rosterUnits then return W.wait("unit arrival")end
    if W.classes()then return end
+   if t.phase=="stones"and canDeploy(t)then
+      W.status("Training complete | Deploying without spins",true)
+      t.phase="deploy"
+   end
    if t.phase=="stones"then
       if W.stone(t)then return end
       t.phase="hire"

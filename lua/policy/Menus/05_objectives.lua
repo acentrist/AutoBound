@@ -40,6 +40,7 @@ do
       firstCapacity = 3,
       phantomReady = 95,
       recruiterReady = 95,
+      stopLeveling = 10000,
       specialistWave = 1001,
       reserveBlind = 8,
    }

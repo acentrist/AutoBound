@@ -21,6 +21,8 @@ Run the following commands from the `AutoBound` folder.
 
 Accelerated play skips cursor animation. The terminal shows the actual battle speed, which can drop in crowded fights. Acceleration can change outcomes. Ranking is not guaranteed. You can hover to inspect units and use the in-game speed controls in all modes.
 
+In both modes, `Training complete | Deploying without spins` means the team is ready to fight. AutoBound skips optional spins and absorptions for that wave. It [checks the team](policy/Lineup.md#when-training-pauses) again every wave and resumes training for the W1001 lineup change.
+
 ## Stop and resume
 
 - Press **F8** in Slotbound to take control. Acceleration stops, the game keeps running, and Slotbound still decides when to save.

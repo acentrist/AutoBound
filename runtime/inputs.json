@@ -677,7 +677,7 @@
     {
       "name": "Menus/05_objectives.lua",
       "path": "lua/policy/Menus/05_objectives.lua",
-      "sha256": "c655ae893a5bbfea73597ffd0d4ab43ec905f4435ebe6ed2ff71ff3d6235600e"
+      "sha256": "0456de52bf575efdaebf2d30acaf4fac240846d071afb832a3c6ba82ee2779fa"
     },
     {
       "name": "Menus/10_offers.lua",
@@ -747,7 +747,7 @@
     {
       "name": "Intake/15_specialists.lua",
       "path": "lua/policy/Intake/15_specialists.lua",
-      "sha256": "a63a03dc6422308c0ea99edc6e748ef264e8d5d362ae9b672b2de4cd224e6c49"
+      "sha256": "b430d8564901be610db0ef9a1d1032be7fa239bdd627d61a8ef8a23651dc1f81"
     },
     {
       "name": "Intake/20_roles.lua",
@@ -847,7 +847,7 @@
     {
       "name": "Watch/60_turn.lua",
       "path": "lua/adapters/Watch/60_turn.lua",
-      "sha256": "79c9aad4574f5f87dd1f5abc62c36f09b8014004ff0b79ee4eb849c65d4ae122"
+      "sha256": "e06758913cf64d086623d5896411cb6871b37abcb01982c75fcb61074b331c24"
     },
     {
       "name": "Watch/80_clock.lua",

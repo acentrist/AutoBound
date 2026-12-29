@@ -3,7 +3,7 @@ import unittest
 
 from autobound.core.luajit import LuaState
 from autobound.watch.assemble import compose
-from tests.watch.fixture import DLL
+from tests.watch.fixture import DLL, source
 
 
 @unittest.skipUnless(DLL.is_file(), "Requires LuaJIT")
@@ -81,6 +81,133 @@ class Prism(unittest.TestCase):
         end
         field()
         """)
+
+    def test_leveling_pauses_only_for_a_complete_line_and_restarts_at_1001(self):
+        self.vm.execute("""
+        local function ready()return F.finishedTraining(F.roster(v))end
+        assert(not ready())
+        for _,heavy in ipairs({false,true})do
+           settled(heavy)
+           v.wave,v.context.wave=1000,1000
+           v.context.boss=true
+           phantom.imprints={mark("majesty",1),mark("earthquake"),mark("lifesteal"),mark("volley"),mark("transfer")}
+           lead.awakened,phantom.awakened=3,3
+           lead.level=9999
+           assert(not ready())
+           lead.level=10000
+           assert(ready() and v.units[3].awakened==1)
+           local function reject(obj,key,value)
+              local old=obj[key]
+              obj[key]=value
+              assert(not ready(),key)
+              obj[key]=old
+              assert(ready())
+           end
+           reject(lead,"awakened",2)
+           reject(phantom,"awakened",2)
+           reject(lead.imprints[4],"level",3)
+           reject(phantom.imprints[3],"level",4)
+           reject(v.units[3].imprints[2],"level",4)
+           reject(v.context,"pressure",true)
+           reject(v.context.gear,E.menus.offers.items[1],0)
+           reject(v.units[#v.units],"leaves",1000)
+           reject(v.units,#v.units,nil)
+           v.wave,v.context.wave,v.context.boss=1001,1001,false
+           assert(not ready())
+           v.wave,v.context.wave,v.context.boss=1010,1010,true
+           assert(not F.roster(v).search and not ready())
+        end
+        """)
+
+    def test_leveling_can_pause_again_only_after_the_final_hands(self):
+        self.vm.execute("""
+        for _,heavy in ipairs({false,true})do
+           local soul,eclipse,partner=specialists(heavy)
+           lead.level,lead.awakened,phantom.awakened=10000,3,3
+           lead.imprints[5]=mark("earthquake")
+           for i=4,heavy and 5 or 6 do v.units[i].imprints[4]=mark("bash")end
+           local function ready()return F.finishedTraining(F.roster(v))end
+           assert(ready())
+           for _,m in ipairs({soul.imprints[4],eclipse.imprints[4],partner.imprints[2],
+                             phantom.imprints[1],phantom.imprints[5],lead.imprints[5],v.units[4].imprints[4]})do
+              m.level=4
+              assert(not ready(),m.id)
+              m.level=5
+           end
+           assert(ready())
+           add("A","normal",nil,nil,nil,0)
+           assert(not ready())
+        end
+        """)
+
+    def test_fresh_turn_checks_before_stones_and_keeps_battle_admission(self):
+        for speed in (1, None):
+            with self.subTest(speed=speed):
+                self.vm.execute(source("scene.lua"))
+                self.vm.execute(compose(speed=speed)[0].removesuffix("return true\n") + """
+                settled()
+                phantom.imprints={mark("majesty",1),mark("earthquake"),mark("lifesteal"),mark("volley"),mark("transfer")}
+                lead.level,lead.awakened,phantom.awakened=10000,3,3
+                local b={mode="spin",stage=1,endless={seed=7},wave={id=999},baseHP=7,rosterUnits={},rosterSymbols={}}
+                for i,u in ipairs(v.units)do
+                   local picks={}
+                   for j=1,u.awakened or 0 do picks[j]=j end
+                   b.rosterUnits[i]={sym=u.symbol,grade=u.grade,rank=u.rank,absorbLV=u.level,
+                      awakening={unitId=u.owner,selected=picks},imprints=u.imprints,x=0,y=0,
+                      isShadowMinion=u.follower,kind="Guard"}
+                   b.rosterSymbols[i]=u.symbol or "ENEMY_Guard"
+                end
+                battlefield,phase,coins,spinsLeft,spinsInWave,freeSpinCredits=b,"spin",1000,6,0,0
+                slot={grid={{"W","W","W"},{"A","A","A"},{"D","D","D"}}}
+                ui={_spinPrice=100,_itemPurchased={},_equippedCoreRects={}}
+                for i,id in ipairs(E.menus.offers.items)do ui._itemPurchased[i]={id=id,level=v.context.gear[id]}end
+                for i,id in ipairs(E.menus.offers.targets)do ui._equippedCoreRects[i]={inst={id=id}}end
+                W.started,W.b,W.limit,W.hp,W.wave,W.closed=true,b,8,7,1000,999
+                local ready,action=true
+                function __slotCanStartBattleNow()return ready end
+                W.output=function()end
+                W.stone=function()action="train";return true end
+                W.issue=function(name,key,data)
+                   if name=="place"then
+                      W.turn.placed[data.id]=true
+                   else
+                      assert(name=="battle" and key=="ready" and data.paid==8,name)
+                      action=name
+                   end
+                end
+                local function step(expected)
+                   W.turn,action=nil,nil
+                   for i=1,15 do
+                      W.drive()
+                      if action then break end
+                   end
+                   assert(action==expected,tostring(action))
+                end
+                step("battle")
+                local core=table.remove(ui._equippedCoreRects)
+                step("train")
+                table.insert(ui._equippedCoreRects,core)
+                for _,key in ipairs({"spinsInWave","freeSpinCredits"})do
+                   _G[key]=1
+                   step("train")
+                   _G[key]=0
+                end
+                ready=false
+                step("train")
+                ready=true
+                W.hp=6
+                step("train")
+                W.hp=7
+                W.pressure=true
+                step("train")
+                W.pressure=false
+                step("battle")
+                W.inBattle,W.paid,W.startedBattle,b.wave.id=1000,{},0,1000
+                W.observe()
+                assert(W.wave==1001 and not W.turn)
+                W.drive()
+                assert(action=="train")
+                """)
 
     def test_spawn_growth_breaks_fresh_ties_only(self):
         self.vm.execute("""

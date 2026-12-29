@@ -24,9 +24,20 @@ All imprints below target level 5 unless marked **4**. For each awakening, take 
 
 **Recruitment.** Prefer Calculated Luck, then Combat Experience among otherwise equal Prism A offers. On the field, switch only among fresh, unmarked LV1 candidates of equal slot cost before training. Never wait for either [spawn trait](../research/Scaling.md#growth-traits). Use Overlord level, then level, slot cost and stable ID to identify the lead. This also lets the Seraph branch make its rank-three choice before the first Overlord. Favor Undying, Predatory Instinct, Opportunity Strikes, Battle Fervor and Combat Shift when offered. Leave Rapid Strikes low on the lead because its attack penalty can outlast the benefit of extra speed.
 
-**Training.** Reach Overlord 3 for four recruits, then Majesty 5. Spread Earthquake 1 across the line. Complete the lead and train Blind and Relentless before Volley and Transfer. Finish Earthquake 5 on a full line. Transfer 4 spreads 40% to two neighbors. Level 5 spreads 30% to three. Use surplus Normal M on Phantom. Complete its other marks from spare donors after the Engineers and Soul Split are ready. Keep feeding spare levels to the lead. See [the three late battles](../research/Scaling.md#beyond-w1600).
+**Training.** Reach Overlord 3 for four recruits, then Majesty 5. Spread Earthquake 1 across the line. Complete the lead and train Blind and Relentless before Volley and Transfer. Finish Earthquake 5 on a full line. Transfer 4 spreads 40% to two neighbors. Level 5 spreads 30% to three. Use surplus Normal M on Phantom. Complete its other marks from spare donors after the Engineers and Soul Split are ready. Feed spare levels to the lead while training. See [the three late battles](../research/Scaling.md#beyond-w1600).
 
 **Shared equipment.** Buy Burning Heart when safe, Decoy Dummy, Sturdy Shield, Scatter Scope, Archer Manual, Sturdy Fist, Necklace of Unity and Oath Helm in [shop priority order](Equipment.md#fixed-eight). Save 12 Essence and skip paid shop refreshes until the [eight cores](Menus.md#choice-rules) are equipped.
+
+## When training pauses
+
+On a fresh field, [the player](../../lua/adapters/Watch/60_turn.lua) can go straight to positioning and battle. It checks these conditions each wave, including after a resume.
+
+- The recruiting Seraph is at least LV10,000. Phantom and the lead each have three awakenings. Support awakenings can vary.
+- All eight paid slots are filled with the intended team, with no spare donor. Four followers can enter the next battle. All eight target cores and all eight fully upgraded items are equipped.
+- Through W1000, the lead has Relentless and the supporting Seraphs have Volley. Phantom has its four permanent marks at level 5 and at least one Majesty. At W1001 training resumes until the [final lineup](#after-recruitment) and its marks are complete.
+- Base HP is full. A hit, a shield activation, a lost battle or losing at least half the paid fighters calls for another training turn. Missing or expiring followers also prevent a skip.
+
+AutoBound resolves mandatory choices first. A spin already in progress, a free spin credit or an activated Stone keeps the usual preparation sequence.
 
 ## Two Engineers after W1000
 
