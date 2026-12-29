@@ -162,11 +162,13 @@ function W.admission(units)
 end
 function W.lineup(entered)
    local r=Expedition.pilot.line(entered)
+   local recruiterSlot
    local data={phantom=0,seraph=r.leader and r.leader.level or 0,overlord=r.overlord,followers=r.followers,dual=r.dual,paid=0}
-   for _,u in ipairs(entered)do
+   for i,u in ipairs(entered)do
+      if u==r.leader and r.overlord>0 then recruiterSlot=i end
       data.paid=data.paid+T.cost(u)
       if u.owner=="W09"then data.phantom=math.max(data.phantom,u.level)end
    end
-   return data
+   return data,recruiterSlot
 end
 end

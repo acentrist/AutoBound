@@ -757,7 +757,7 @@
     {
       "name": "Watch/00_context.lua",
       "path": "lua/adapters/Watch/00_context.lua",
-      "sha256": "eeed5e48284fa01d111b7434785e3983c957bcebc400c97e0c5b412bc9fb7969"
+      "sha256": "b390227f63122fd125a2db4f4bed0797e78bb239c8879f47a3281f35faac0819"
     },
     {
       "name": "Watch/01_session.lua",
@@ -787,7 +787,7 @@
     {
       "name": "Watch/08_manual.lua",
       "path": "lua/adapters/Watch/08_manual.lua",
-      "sha256": "c1d1c48b9516d4adf5f04eaa5d9f306c5c18f72250c97ead67416efbf797ba1f"
+      "sha256": "acbabf8e067f7234c787b27dc6011a86e3b74c74af6b0d4536e27949670afb76"
     },
     {
       "name": "Watch/10_title.lua",
@@ -797,7 +797,7 @@
     {
       "name": "Watch/20_field.lua",
       "path": "lua/adapters/Watch/20_field.lua",
-      "sha256": "5d2a2bb913a703aa0b0cfc6f2c5be96a56f7918f37f25f623dc7d114829b05be"
+      "sha256": "b5f2c6b8ee4a4c7222cfed8a7df39e1121e07202e4ede1bd23bc01d10b6358bf"
     },
     {
       "name": "Watch/30_menus.lua",
@@ -847,12 +847,12 @@
     {
       "name": "Watch/60_turn.lua",
       "path": "lua/adapters/Watch/60_turn.lua",
-      "sha256": "ac58696f9f8f29f8714daf3e24d1762f07ae2e559d52aff0975dd7be50d04c19"
+      "sha256": "79c9aad4574f5f87dd1f5abc62c36f09b8014004ff0b79ee4eb849c65d4ae122"
     },
     {
       "name": "Watch/80_clock.lua",
       "path": "lua/adapters/Watch/80_clock.lua",
-      "sha256": "3e8fb691200fe133cc34e9f192f99f726077b10f53af2584e0af1480d5c41b83"
+      "sha256": "953b199acebb4ad9af8b76e9c6aec020fcf5d7af4c2b288291201bf9390b0baf"
     },
     {
       "name": "Watch/85_ranking.lua",

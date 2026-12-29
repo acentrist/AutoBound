@@ -357,10 +357,59 @@ class BatchClock(unittest.TestCase):
             assert(not line:find("boss HP"))
         """)
 
+    def test_boss_status_tracks_the_overlord_holder_through_death_and_revival(self):
+        self.launch(1)
+        self.vm.execute("""
+            combat(1680,480)
+            local support={symbol="A",grade="prism",owner="A09",level=60,imprints={}}
+            local lead={symbol="A",grade="prism",owner="A09",level=55,imprints={{id="overlord",level=5}}}
+            local line
+            W.output=function(msg)line=msg end
+            local _,slot=W.lineup({support,{follower=true},lead})
+            assert(slot==3)
+            W.recruiterSlot=slot
+            local actor={rosterIndex=slot,hp=1,alive=true}
+            local boss={hp=10,maxhp=10,isBoss=true,stunT=90}
+            battlefield.allies={actor,{rosterIndex=1,hp=10,alive=true}}
+            battlefield.enemies={boss}
+            W.status("battle",true)
+            assert(line:find("boss Blind 0.00s | recruiter alive",1,true))
+            actor.hp=0
+            W.status("battle",true)
+            assert(line:find("recruiter down",1,true))
+            battlefield.allies[1]={rosterIndex=slot,hp=3,alive=true}
+            boss.blindT=2.5
+            W.status("battle",true)
+            assert(line:find("boss Blind 2.50s | recruiter alive",1,true))
+            _,W.recruiterSlot=W.lineup({support})
+            W.status("battle",true)
+            assert(not line:find("recruiter"))
+        """)
+
+    def test_manual_resume_keeps_the_recruiter_only_in_the_same_battle(self):
+        self.launch(None)
+        self.vm.execute("""
+            combat(1680,480)
+            battlefield.rosterUnits={}
+            W.closed=1679
+            W.recruiterSlot=2
+            for _,wave in ipairs({1680,1681})do
+               love.handlers.keypressed("f8","f8",false)
+               love.draw()
+               assert(W.manual)
+               battlefield.wave.id=wave
+               love.handlers.keypressed("f9","f9",false)
+               love.draw()
+               assert(not W.manual and W.inBattle==wave)
+               assert(W.recruiterSlot==(wave==1680 and 2 or nil))
+            end
+        """)
+
     def test_first_settlement_yields_to_render_and_never_restarts_on_defeat(self):
         self.launch()
         self.vm.execute("""
             combat(1300,82)
+            W.recruiterSlot=2
             function onUpdate()
                battlefield.gameOver=true
                battlefield.baseHP=0
@@ -371,6 +420,7 @@ class BatchClock(unittest.TestCase):
             assert(up.getBattleSpeedMultiplier==original)
             love.draw()
             assert(W.done and not W.inBattle and W.closed==1300 and W.hp==0)
+            assert(not W.recruiterSlot)
             assert(love.update==simulate and W.accepted==0)
         """)
 
@@ -396,6 +446,49 @@ class BatchClock(unittest.TestCase):
             local n=ticks
             love.update(.02)
             assert(ticks>n+10)
+        """)
+
+    def test_stunned_boss_needs_blind_even_outside_gatekeeper_waves(self):
+        self.launch(None)
+        self.vm.execute("""
+            combat(1680,480)
+            local boss={hp=1,isBoss=true,stunT=90,blindT=0}
+            local soul={hp=1,isBoss=true,isSoulSplit=true}
+            battlefield.enemies={boss,soul}
+            local blind={3,5,9,13,0}
+            cost=.0051
+            function onUpdate()boss.blindT=blind[ticks]end
+            love.update(.01)
+            assert(ticks==6)
+            assert(log[1].dt==1/60 and log[1].rate==1)
+            assert(log[2].dt==3/60 and log[2].rate==1)
+            assert(log[3].dt==.1 and log[3].rate==1)
+            assert(log[4].dt==.1 and log[4].rate==2)
+            assert(log[5].dt==.1 and log[5].rate==3)
+            assert(log[6].dt==1/60 and log[6].rate==1)
+        """)
+
+    def test_boss_and_summons_use_the_least_protected_target(self):
+        self.launch(100)
+        self.vm.execute("""
+            combat(1570,480)
+            local boss={hp=5,isBoss=true,stunT=90}
+            local add={hp=1,stunT=15}
+            battlefield.enemies={add,boss}
+            function onUpdate()
+               if ticks==1 then boss.blindT=15 end
+               if ticks==2 then add.stunT=0 end
+               if ticks==3 then add.stunT=15;W.wave=1600 end
+               if ticks==4 then add.hp=0 end
+               if ticks==5 then W.wave=1570;boss.hp=0;add.hp=1 end
+            end
+            love.update(.05)
+            assert(log[1].dt==1/60 and log[1].rate==1)
+            assert(log[2].dt==.1 and log[2].rate==3)
+            assert(log[3].dt==1/60 and log[3].rate==1)
+            assert(log[4].dt==1/60 and log[4].rate==1)
+            assert(log[5].dt==.1 and log[5].rate==3)
+            assert(log[6].dt==.1 and log[6].rate==3)
         """)
 
     def test_stun_accelerates_crowds_but_does_not_cover_gate_casts(self):

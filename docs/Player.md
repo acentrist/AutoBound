@@ -38,7 +38,12 @@ Accelerated play skips cursor animation. The terminal shows the actual battle sp
 
 ## If a battle stops progressing
 
-The terminal reports real preparation time, battle time and how long combat took on your clock. `enemy HP` combines the living enemies, so summons can raise it. When one boss remains, track `boss HP` for that target.
+The terminal reports preparation time, battle time and elapsed real time. Summons can raise the combined `enemy HP`. When one boss is alive, check these readings instead.
+
+- `boss HP` tracks that boss alone. `boss Blind` shows how many battle seconds of Blind remain.
+- `followers` counts living recruits. If AutoBound identified the Seraph with Overlord at battle entry, `recruiter alive` or `recruiter down` shows its current state. The Seraph level at the end of the line is its entry level.
+
+Each line is a snapshot. Brief gaps in Blind can occur between updates.
 
 **Possible stall** is a warning. AutoBound keeps playing. After 420 battle seconds, it watches for 300 seconds without followers and less than 0.01 percentage points of HP change. It tracks the lone boss if present, otherwise each living enemy. To inspect the field, press **F8**.
 

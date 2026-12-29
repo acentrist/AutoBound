@@ -121,7 +121,15 @@ The [W1372 comparison](../../output/stage1-27477013/expeditions/follower_protect
 * **Equipment.** A stress test added Winged Hussar to Eclipse and Frankenstein, leaving four support archers. The fixed eight won with one follower left. Replacing Sturdy Fist with First Aid or Frontline Armor lost all four and the wave. Replacing either Sturdy Fist or Burning Heart with Escape Cloak also lost all four. Both Cloak trials reached the diagnostic cutoff without a result, so their final enemy groups could not be checked. Oath Helm triggered on the second paid fighter in all five trials.
 * **Timing.** The same stressed formation kept all four followers with the fixed eight when the input step fell from 3/60 s to 1/60 s during gaps in crowd control. The player keeps five support archers. With Eclipse and Frankenstein, three paired comparisons of the two clocks each ended with four followers and 7 base HP. Mean time with a living enemy neither stunned nor blinded fell from 3.37 to 2.66 battle seconds. Mean wall time was 4.90 and 4.88 seconds respectively. Only two pairs needed the smaller step. These samples do not establish a win rate or a speed gain.
 
-The player retains the existing items. It uses the smaller step in [late crowds](../research/Speed.md#visible-player). Losing all followers can still stall a run. The [console warning](../Player.md#if-a-battle-stops-progressing) leaves the player in control of whether to retry.
+The player retains the existing items. Its [combat clock](../research/Speed.md#experimental-acceleration) checks crowd control and boss Blind separately. Losing all followers can still stall a run. The [console warning](../Player.md#if-a-battle-stops-progressing) leaves the player in control of whether to retry.
+
+### Orc Arch Shaman at W1680
+
+The [W1680 trials](../../output/stage1-27477013/expeditions/shaman_blind.csv) reused the saved formation, equipment and cores in isolated battles at native 3× with accelerated updates. The draw labels reproduce spawn positions. Later draws can differ between launches. The original run did not record individual hits.
+
+With label 9559, the previous clock lost all four Orc Veterans by 519 and 427 battle seconds in two launches. The recruiting Seraph survived both times. All eight lethal hits were area skills that landed without Blind despite at least 84 seconds of stun remaining. Both observations stopped when the last follower fell.
+
+With the boss Blind check, label 9559 won at 7 base HP with zero allied deaths in 78,129.5 battle seconds (687.8 real seconds without rendering). After the first 60 seconds, no sampled update began without Blind. Followers accounted for over 99.99% of recorded boss hit amounts. These amounts include overkill. The other three labels kept all four followers under both clocks through the 660-second observation limit. Only the long trial ran to settlement. Blank cells indicate unavailable or inapplicable measurements.
 
 ### Earthquake on the lead
 

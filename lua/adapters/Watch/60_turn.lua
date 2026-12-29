@@ -54,7 +54,8 @@ local function admit()
       W.shield=shield
       local ids,entered,atEntry
       ids,W.paid,entered,atEntry=W.admission(v.units)
-      local line=W.lineup(entered)
+      local line
+      line,W.recruiterSlot=W.lineup(entered)
       W.line=("slots %d/%d | Phantom %d | Seraph %d | Overlord %d | dual archers %d"):format(
          line.paid,W.limit,line.phantom,line.seraph,line.overlord,line.dual)
       return {wave=b.wave.id,hp=b.baseHP,ids=ids,fighters=#W.paid,lineup=line,atEntry=atEntry}
@@ -80,7 +81,7 @@ local function settle()
                       fighters=#W.paid,lost=lost,pressure=W.pressure,hpDrop=not not W.dropped,
                       resolved=resolved,breach=breach,
                       elapsed=W.time()-W.startedBattle,terminal=terminal})
-   W.closed=W.wave;W.inBattle=nil;W.turn=nil;W.paid=nil;W.dropped=false
+   W.closed=W.wave;W.inBattle=nil;W.turn=nil;W.paid=nil;W.recruiterSlot=nil;W.dropped=false
    local prep=W.timing and W.timing.prep
    local cost=prep and (" | prep %.2fs"):format(prep)or ""
    W.status("finished - "..outcome..cost..speedReport(),true)

@@ -40,6 +40,7 @@ local function resumeField()
    end
    local t=closed==W.closed and W.turn or {}
    local sameBattle=combat and W.inBattle==b.wave.id
+   if not sameBattle then W.recruiterSlot=nil end
    local damaged=b.baseHP<(W.hp or b.baseHP)
    if closed>W.closed then
       W.pressure=W.dropped or damaged or b._waveResolvedVictory==false

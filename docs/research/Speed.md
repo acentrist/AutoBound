@@ -59,7 +59,15 @@ The [update loop](../../lua/adapters/Watch/80_clock.lua) runs multiple game upda
 
 The maximum setting uses the same combat step rules as a target of 100× or more. Larger steps can change random draws and combat outcomes. The measurements below used explicit clocks.
 
-The [clock](../../lua/adapters/Watch/80_clock.lua) samples Hammer and Nudge at 60 Hz in game time. It lets the active core card use elapsed game time for its reveal. The renderer still finishes each card and the selection still needs a receipt. Combat begins with small steps. Later steps depend on the shortest remaining Blind or stun on living enemies, with stricter checks for Gatekeepers. From W1001, during a non-Gatekeeper fight with multiple enemies, the clock uses 1/60 s inputs whenever any living enemy has less than one second of both Blind and stun remaining. The previous input was 3/60 s during those gaps after the opening. The clock checks again on the next update. A detached soul can take damage but cannot attack. It does not count toward the control check, living enemy count or remaining enemy HP in the stall warning. This leaves the speed target unchanged. The game decides every hit, death and outcome. See the [follower protection comparison](../policy/Equipment.md#protecting-followers).
+The [clock](../../lua/adapters/Watch/80_clock.lua) samples Hammer and Nudge at 60 Hz in game time. It lets the active core card use elapsed game time for its reveal. The renderer still finishes each card and the selection still needs a receipt.
+
+Combat begins with small steps. After W150, the clock checks living enemies before every large update. It ignores detached souls because they cannot attack.
+
+- **Bosses** need Blind even while stunned. The shortest remaining Blind on any boss limits the next step. Ordinary summons can be covered by either Blind or stun. Gatekeeper waves require Blind on every enemy.
+- **Boss timing** uses a 1/60 s step below two seconds of coverage, 3/60 s below four, and 0.1 s thereafter. Extra 2× and 3× multipliers require at least eight and twelve seconds respectively.
+- **Ordinary groups** keep the crowd rule. From W1001 a single enemy with less than one second of both Blind and stun brings the step back to 1/60 s.
+
+The clock only changes the next update. Slotbound decides every hit and outcome. See the [follower protection comparison](../policy/Equipment.md#protecting-followers).
 
 ## Continuous run
 

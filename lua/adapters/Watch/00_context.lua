@@ -73,8 +73,12 @@ local function battleProgress()
       return ""
    end
    local followers,count,hp,capacity=0,0,0,0
+   local recruiterAlive=false
    for _,u in ipairs(b.allies or {})do
-      if u.isShadowMinion and u.alive and (u.hp or 0)>0 then followers=followers+1 end
+      if u.alive and (u.hp or 0)>0 then
+         if u.isShadowMinion then followers=followers+1
+         elseif W.recruiterSlot and u.rosterIndex==W.recruiterSlot then recruiterAlive=true end
+      end
    end
    local fractions,known={},true
    local bosses,boss=0,nil
@@ -98,6 +102,8 @@ local function battleProgress()
    if bosses==1 then
       line=line..(" | boss HP %.3f%%"):format(fractions[boss]*100)
       if boss.kind then line=line.." ("..tostring(boss.kind)..")"end
+      line=line..(" | boss Blind %.2fs"):format(math.max(0,boss.blindT or 0))
+      if W.recruiterSlot then line=line..(recruiterAlive and " | recruiter alive"or " | recruiter down")end
       -- Grimwolf's summons change the combined percentage even when
       -- the boss has stopped taking damage. Track that actor separately.
       count,fractions=1,{[boss]=fractions[boss]}

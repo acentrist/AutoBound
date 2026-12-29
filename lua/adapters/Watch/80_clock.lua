@@ -105,17 +105,19 @@ local function doubleSpeed()return 2 end
 local function tripleSpeed()return 3 end
 local function coverage(b)
    local least,stun,living=math.huge,math.huge,0
+   local bossBlind
    for _,enemy in ipairs(b.enemies or {})do
       -- A detached soul receives damage but cannot attack.
       if not enemy.isSoulSplit and (enemy.hp or 0)>0 then
          local blind=enemy.blindT or 0
+         if enemy.isBoss then bossBlind=math.min(bossBlind or blind,blind)end
          least=math.min(least,blind)
          stun=math.min(stun,math.max(blind,enemy.stunT or 0))
          living=living+1
       end
    end
    if living==0 then return 0,0,0 end
-   return least,stun,living
+   return least,stun,living,bossBlind
 end
 local function fieldStep()
    -- Hammer positions and the pre-Torch board need 60 Hz observations.
@@ -134,11 +136,14 @@ local function stepFor(combat)
    if W.wave<=lateWave then
       return (W.wave<formationEnd and 2 or 3)*tick,1
    end
-   local blind,stun,living=coverage(W.b)
+   local blind,stun,living,bossBlind=coverage(W.b)
    if living==0 then return battleStep,1 end
+   -- A stunned Arch Shaman can still land a lethal area spell. Require
+   -- Blind on the boss, while a stun still covers ordinary summons.
+   if bossBlind and W.wave%50~=0 then blind=math.min(bossBlind,stun)end
    -- On an ordinary field, Earthquake can stun a crowd even though
    -- only one target is blind. Give fresh threats time to enter range.
-   if W.wave%50~=0 and seconds>=3 and (living>1 or stun>=2)then
+   if not bossBlind and W.wave%50~=0 and seconds>=3 and (living>1 or stun>=2)then
       if allowBoost then
          if stun>=8 then return battleStep,3 end
          if stun>=2 then return battleStep,2 end
@@ -149,8 +154,7 @@ local function stepFor(combat)
       if W.wave>=specialistStart then return tick,1 end
       return 3*tick,1
    end
-   -- Spells can outlive a short stun. Keep the strict Blind thresholds
-   -- on the gate, even if the boss summons additional enemies.
+   -- Gatekeepers keep the stricter all-enemy Blind check.
    if blind<2 then return tick,1 end
    if blind<4 then return 3*tick,1 end
    if blind<8 or not allowBoost then return battleStep,1 end
