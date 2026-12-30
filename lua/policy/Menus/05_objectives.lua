@@ -44,13 +44,14 @@ do
       specialistWave = 1001,
       reserveBlind = 8,
    }
-   -- Transfer 4 spreads 40% to two neighbours. Level 5 spreads 30% to three.
-   -- The Phantom's reserve hand has its own higher Transfer target.
-   local cap, transfer = 5, 4
+   -- Keep the stronger two-target spread on the recruiter. Rear archers
+   -- use a third target for additional Blind and Bash opportunities.
+   local cap = 5
    F.maxImprint = cap
+   F.twoTargetTransfer = 4
    F.recruitLevels =
-      { overlord = cap, majesty = cap, execute = cap, relentless = cap, transfer = transfer }
-   F.controlLevels = { blind = cap, earthquake = cap, relentless = cap, transfer = transfer }
+      { overlord = cap, majesty = cap, execute = cap, relentless = cap, transfer = F.twoTargetTransfer }
+   F.controlLevels = { blind = cap, earthquake = cap, relentless = cap, transfer = cap }
 
    function F.quakeLead(u)
       local count = Expedition.policy.count

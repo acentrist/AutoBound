@@ -121,7 +121,7 @@ do
       local veterans = {}
       for _, u in ipairs(group) do
          if #veterans >= seats then break end
-         if u.owner == "A09" and T.cost(u) == 1 and F.trained(u) then veterans[#veterans + 1] = u end
+         if T.cost(u) == 1 and F.veteran(u) then veterans[#veterans + 1] = u end
       end
       local line, missing, archers = {}, nil, #veterans
       for _, s in ipairs(stages) do
@@ -140,7 +140,7 @@ do
       if acquired > 0 and #line < seats then
          for _, u in ipairs(group) do
             if #line >= seats then break end
-            if T.cost(u) == 1 and (u.rank == 1 or u.owner == "A09" and not F.trained(u)) then
+            if T.cost(u) == 1 and (u.rank == 1 or u.owner == "A09" and not F.veteran(u)) then
                line[#line + 1] = u
                archers = archers + 1
             end

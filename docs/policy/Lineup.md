@@ -16,15 +16,17 @@ All imprints below target level 5 unless marked **4**. For each awakening, take 
 |---|---:|---|---|
 | Phantom | 1 | Earthquake, Lifesteal, Transfer, Volley, Chain | Crowd Guard → Front Guard → Gathered Afterimages → Twin Flash |
 | Lead Seraph | 1 | Overlord, Majesty, Execute, Earthquake, Transfer **4** | Long Reach → Range Pressure → Focus Fire → Hymn of the Living → Return Ward |
-| Control Seraph | 3 or 2 | Blind, Earthquake, Relentless, Bash, Transfer **4** | Long Reach → Range Pressure → Return Ward → Hymn of the Living → Focus Fire |
-| Soul Split Seraph | 1 | Blind, Earthquake, Relentless, Soul Split, Transfer **4** | Same as control Seraph |
-| Eclipse | 1 | Blind, Earthquake, Relentless, Volley, Transfer **4** | Long Reach → Range Pressure → Focus Fire |
+| Control Seraph | 3 or 2 | Blind, Earthquake, Relentless, Bash, Transfer | Long Reach → Range Pressure → Return Ward → Hymn of the Living → Focus Fire |
+| Soul Split Seraph | 1 | Blind, Earthquake, Relentless, Soul Split, Transfer | Same as control Seraph |
+| Eclipse | 1 | Blind, Earthquake, Relentless, Volley, Transfer | Long Reach → Range Pressure → Focus Fire |
 | Frankenstein | 1 or 0 | Blind, Earthquake | Impact Guard → Ranged Guard → Back to Back |
 | Demolitionist | 0 or 1 | Blind, Earthquake, Relentless | Scatter Charge → Long Reach → Range Pressure. Delay Repelling Bomb to keep targets together. |
 
 **Recruitment.** Prefer Calculated Luck, then Combat Experience among otherwise equal Prism A offers. On the field, switch only among fresh, unmarked LV1 candidates of equal slot cost before training. Never wait for either [spawn trait](../research/Scaling.md#growth-traits). Use Overlord level, then level, slot cost and stable ID to identify the lead. This also lets the Seraph branch make its rank-three choice before the first Overlord. Favor Undying, Predatory Instinct, Opportunity Strikes, Battle Fervor and Combat Shift when offered. Leave Rapid Strikes low on the lead because its attack penalty can outlast the benefit of extra speed.
 
-**Training.** Reach Overlord 3 for four recruits, then Majesty 5. Spread Earthquake 1 across the line. Complete the lead and train Blind and Relentless before Volley and Transfer. Finish Earthquake 5 on a full line. Transfer 4 spreads 40% to two neighbors. Level 5 spreads 30% to three. Use surplus Normal M on Phantom. Complete its other marks from spare donors after the Engineers and Soul Split are ready. Feed spare levels to the lead while training. See [the three late battles](../research/Scaling.md#beyond-w1600).
+**Training.** Reach Overlord 3 for four recruits, then Majesty 5. Spread Earthquake 1 across the line. Complete the lead and train Blind and Relentless before Volley and Transfer. Finish Earthquake 5 on a full line. Feed spare levels to the lead while training. See [the three late battles](../research/Scaling.md#beyond-w1600).
+
+**Transfer.** Use Normal M to reach level 4 on the lead (40% damage to each of two neighbors), then level 5 on the rear Seraphs and Eclipse (30% each to three). The extra target gives [Blind and Bash more chances to land](../research/Scaling.md#transfer-on-rear-archers). On resume, keep Bash, Soul Split or Volley while upgrading Transfer. Give surplus Normal M to Phantom for level 5. Complete its other marks from spare donors after the Engineers and Soul Split are ready.
 
 **Shared equipment.** Buy Burning Heart when safe, Decoy Dummy, Sturdy Shield, Scatter Scope, Archer Manual, Sturdy Fist, Necklace of Unity and Oath Helm in [shop priority order](Equipment.md#fixed-eight). Save 12 Essence and skip paid shop refreshes until the [eight cores](Menus.md#choice-rules) are equipped.
 
@@ -53,7 +55,7 @@ A promotion request belongs to one recipient. The formation reserves every train
 
 ## One Soul Split after both Engineers
 
-Once the lead, controllers and both Engineers finish training and the field is full, seek Legendary S on spins and prefer it over a spare Prism in an Omen hand. Replace Volley on the support Seraph with the lowest stable ID. Keep Blind 5, Earthquake 5, Relentless 5 and Transfer 4. Continue on the same Seraph until Soul Split 5, including after a resume. The lead keeps Execute and Overlord. Eclipse keeps Volley. Return to support after the fifth copy.
+Once the lead, controllers and both Engineers finish training and the field is full, seek Legendary S on spins and prefer it over a spare Prism in an Omen hand. Replace Volley on the support Seraph with the lowest stable ID. Keep Blind 5, Earthquake 5, Relentless 5 and Transfer 5. Continue on the same Seraph until Soul Split 5, including after a resume. The lead keeps Execute and Overlord. Eclipse keeps Volley. Return to support after the fifth copy.
 
 The [moving-boss study](../research/Scaling.md#moving-targets-and-fresh-followers) compares one and two holders, with and without recruits. A soul can give Transfer a nearby target even when only one enemy remains.
 
@@ -73,7 +75,7 @@ The lead trades its stacking attack speed bonus for another chance to stun every
 
 ## Bash on the control Seraphs
 
-After both Engineers, Soul Split 5 and Phantom’s Chain 5, use Advanced W to replace Volley on each remaining control Seraph. Finish one at a time. Pick the highest unfinished Bash level first, then the lowest fighter ID. Read the marks again after each absorption and on resume. Preserve Blind 5, Earthquake 5, Relentless 5 and Transfer 4. Leave the Soul Split holder and both Engineers alone.
+After both Engineers, Soul Split 5 and Phantom’s Chain 5, use Advanced W to replace Volley on each remaining control Seraph. Finish one at a time. Pick the highest unfinished Bash level first, then the lowest fighter ID. Read the marks again after each absorption and on resume. Preserve Blind 5, Earthquake 5, Relentless 5 and Transfer 5. Leave the Soul Split holder and both Engineers alone.
 
 Once the lead has Earthquake 5, prefer Advanced W in Omen and favor Advanced draws until every control Seraph has Bash 5. Then return to A. The extra stuns can [prevent Grimwolf from summoning wolves](../research/Scaling.md#stopping-grimwolf-summons).
 
@@ -81,7 +83,7 @@ In a [detached training run](../../output/stage1-27477013/expeditions/bash_train
 
 ## Earlier lineups
 
-The [supply rule](../../lua/policy/Menus/16_supply.lua) checks each retained archer after the original planner reaches support. Seek W until every archer has Earthquake, then A until each has Blind 5. Finish Seraph in order with D for Execute 5, M for Transfer 4 and D for Relentless 5. Return to A for support. Recompute after every change. Bloodline can use a spare donor only. These are targets for legal spins within the current budget. The policy never waits indefinitely for a particular draw.
+The [supply rule](../../lua/policy/Menus/16_supply.lua) checks each retained archer after the original planner reaches support. Seek W until every archer has Earthquake, then A until each has Blind 5. Finish the lead Seraph in order with D for Execute 5, M for Transfer 4 and D for Relentless 5. Return to A for support. Recompute after every change. Bloodline can use a spare donor only. These are targets for legal spins within the current budget. The policy never waits indefinitely for a particular draw.
 
 On the W1000 reference formation, the [late intake test](../../tests/policy/late_supply.lua) covers 31 spare families with 32 single traits or none. Two zero-cost archers with Concentration stay as a seventh controller. In the other 1,021 cases, Lifesteal and Transfer materials go to Phantom and the rest go to Seraph. All 1,021 become levels and preserve every held mark. This result applies to the tested formation. Earlier promotions and incomplete loadouts still use the role and capacity rules.
 

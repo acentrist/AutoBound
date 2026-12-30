@@ -14,7 +14,7 @@ do
    local primary = F.recruitLevels
    function F.crowdReady(hero)
       return level(hero, "earthquake") == wanted.earthquake
-         and level(hero, "transfer") >= control.transfer
+         and level(hero, "transfer") >= F.twoTargetTransfer
          and level(hero, "volley") > 0
          and level(hero, "lifesteal") > 0
    end
@@ -24,19 +24,24 @@ do
       D04 = { blind = control.blind, earthquake = control.earthquake },
       A06 = { blind = control.blind, earthquake = control.earthquake, relentless = control.relentless },
    }
-   local function targets(u)
-      -- The first copy replaces Volley. Keep the veteran through upgrades
-      -- and on resume, even if the other supports have been reordered.
-      if
-         u.owner == "A09"
-         and level(u, "volley") == 0
-         and (level(u, "soul_split") > 0 or level(u, "bash") > 0)
-      then
-         for key, n in pairs(control) do
-            if level(u, key) < n then return wanted end
-         end
-         return control
+   local function meets(u, goals)
+      for key, n in pairs(goals) do
+         if level(u, key) < n then return false end
       end
+      return true
+   end
+   -- A resumed controller can still need the fifth Normal M. Reserve
+   -- its seat and preserve its fifth mark while finishing Transfer.
+   local retained = T.copy(control)
+   retained.transfer = F.twoTargetTransfer
+   function F.veteran(u)
+      return u.owner == "A09"
+         and u.rank == 3
+         and meets(u, retained)
+         and (level(u, "volley") == finalLevel or level(u, "soul_split") > 0 or level(u, "bash") > 0)
+   end
+   local function targets(u)
+      if level(u, "volley") == 0 and F.veteran(u) then return control end
       if u.grade == "prism" then return wanted end
       return short[u.owner] or archer
    end
@@ -48,10 +53,7 @@ do
    function F.trained(u, leader)
       if u.rank ~= 3 then return false end
       if leader and F.quakeLead(u) then return level(u, "earthquake") == wanted.earthquake end
-      for key, n in pairs(leader and primary or targets(u)) do
-         if level(u, key) < n then return false end
-      end
-      return true
+      return meets(u, leader and primary or targets(u))
    end
    -- A single rear Seraph supplies a secondary target for the recruiter's
    -- Transfer. Commit only after both Engineers and all controllers are ready.

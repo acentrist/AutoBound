@@ -83,6 +83,12 @@ At W1600, Volley and Bash removed 2.39% and 2.43% of Orc Arch Shaman's HP in 825
 
 The harness recruited four followers from a weakened preceding wave, kept the measured enemies at their native stats and ran the accelerated combat schedule without rendering. The sequence recruited before W1569 only. Equal draw labels can still produce different follower traits. Wall seconds exclude setup and rendering. The CSV marks unfinished observations as `window` or `wall`. Boss free time counts seconds after the first ten without stun or time stop, including time under Blind.
 
+### Transfer on rear archers
+
+In [paired W1001 tests](../../output/stage1-27477013/expeditions/transfer_control.csv), one Seraph attacked a fixed target with three ordinary enemies in Transfer range. With only Blind 5 and Bash 5 alongside Transfer, each level produced 1,328 direct hits across 18 trials. Raising Transfer from 4 to 5 increased Blind and stun applications on neighbors from 305 to 369. The primary target saw 210 and 196 respectively. Without Transfer or with all neighbors out of range, no neighboring enemy received either effect.
+
+With Earthquake 5, Relentless 5, Scatter Scope 2 and Archer Manual 3 added, the total time enemies spent blinded or stunned rose from 803.6 to 864.1 enemy-seconds across 12 pairs. Count overlapping effects once per enemy. Time on the primary target alone fell from 259.6 to 249.0 seconds. The [rear archers](../policy/Lineup.md#after-recruitment) favor wider coverage. These trials do not establish a higher boss win rate.
+
 ### Reading the trial labels
 
 Trial 99 counted souls in the clock's threat check. Later trials exclude them. The soul columns count updates, not seconds. The first test substituted an Eclipse with the visible LV12,345 hand of Shadow Clone 5, Execute 2, Transfer 5, Earthquake 5 and Relentless 5. Losing Majesty changed the initial HP. Compare that hand only within its own group.

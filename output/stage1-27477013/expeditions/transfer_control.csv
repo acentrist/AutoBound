@@ -1,0 +1,97 @@
+attacker,wave,seed,other_imprints_lv5,items,transfer_level,transfer_first,adjacent_enemies,enemy_count,battle_seconds,direct_hits,main_blind_applications,main_stun_applications,main_blind_enemy_seconds,main_stun_enemy_seconds,main_either_enemy_seconds,others_blind_applications,others_stun_applications,others_blind_enemy_seconds,others_stun_enemy_seconds,others_either_enemy_seconds
+Seraph,1001,122,blind bash,none,4,False,3,4,51.3,76,2,7,2.66,9.31,10.64,12,9,15.2,11.97,27.17
+Seraph,1001,122,blind bash,none,5,False,3,4,51.3,76,6,5,7.98,6.65,13.965,8,9,9.848333,11.97,21.818333
+Seraph,1001,361,blind bash,none,4,True,3,4,51.3,76,6,3,7.98,3.99,9.31,7,14,9.31,18.62,27.93
+Seraph,1001,361,blind bash,none,5,True,3,4,51.3,76,5,7,6.65,9.31,15.295,13,9,17.195,11.97,27.835
+Seraph,1001,557,blind bash,none,4,True,3,4,51.3,76,9,5,11.97,6.65,17.321667,7,9,9.31,11.97,19.95
+Seraph,1001,557,blind bash,none,5,True,3,4,51.3,76,8,8,10.64,10.64,19.95,9,9,11.97,11.843333,23.813333
+Seraph,1001,819,blind bash,none,4,True,3,4,51.3,76,6,9,7.98,11.21,19.19,8,6,10.64,7.98,17.321667
+Seraph,1001,819,blind bash,none,5,True,3,4,51.3,76,4,3,5.32,3.99,7.98,13,15,17.29,19.95,33.915
+Seraph,1001,995,blind bash,none,4,True,3,4,51.3,76,4,4,5.32,5.32,9.31,9,11,11.97,14.535,26.505
+Seraph,1001,995,blind bash,none,5,True,3,4,51.3,76,5,5,5.89,6.65,12.54,10,12,13.3,15.865,27.803333
+Seraph,1001,1510,blind bash,none,4,False,3,4,51.3,76,6,4,7.98,5.32,10.64,9,10,11.97,13.3,22.641667
+Seraph,1001,1510,blind bash,none,5,False,3,4,51.3,76,5,6,6.65,7.22,13.87,11,11,14.63,14.63,27.296667
+Seraph,1001,1912,blind bash,none,4,False,3,4,51.3,76,7,6,9.31,7.98,16.625,9,7,11.21,9.31,19.855
+Seraph,1001,1912,blind bash,none,5,False,3,4,51.3,76,5,7,6.65,9.31,15.295,11,8,14.535,10.64,25.175
+Seraph,1001,2110,blind bash,none,4,False,3,4,51.3,76,5,4,6.523333,5.32,10.513333,10,9,13.3,11.97,23.275
+Seraph,1001,2110,blind bash,none,5,False,3,4,51.3,76,8,8,10.64,10.64,18.62,8,8,10.64,10.64,19.95
+Seraph,1001,2187,blind bash,none,4,True,3,4,51.3,76,5,12,6.65,15.865,21.185,9,1,11.97,1.33,13.3
+Seraph,1001,2187,blind bash,none,5,True,3,4,51.3,76,4,11,5.256667,13.901667,18.525,11,7,14.63,9.31,23.243333
+Seraph,1001,2535,blind bash,none,4,True,3,4,51.3,76,7,6,9.31,7.98,15.96,7,9,9.31,11.178333,20.488333
+Seraph,1001,2535,blind bash,none,5,True,3,4,51.3,76,9,8,11.97,10.64,19.95,6,7,7.98,9.31,17.29
+Seraph,1001,3654,blind bash,none,4,False,3,4,51.3,76,5,6,6.65,7.98,13.3,11,6,14.535,7.98,20.52
+Seraph,1001,3654,blind bash,none,5,False,3,4,51.3,76,2,4,2.66,5.32,6.65,11,13,14.63,17.29,27.265
+Seraph,1001,6127,blind bash,none,4,True,3,4,51.3,76,9,5,11.875,6.65,18.525,7,8,9.31,10.64,19.95
+Seraph,1001,6127,blind bash,none,5,True,3,4,51.3,76,4,7,5.32,9.31,12.635,12,9,15.96,11.97,27.265
+Seraph,1001,7254,blind bash,none,4,False,3,4,51.3,76,7,7,9.183333,8.518333,17.163333,9,9,11.97,11.97,23.275
+Seraph,1001,7254,blind bash,none,5,False,3,4,51.3,76,3,5,3.99,5.89,9.215,11,13,14.63,17.29,30.59
+Seraph,1001,8810,blind bash,none,4,False,3,4,51.3,76,7,7,8.55,9.31,16.53,7,10,9.31,13.3,22.61
+Seraph,1001,8810,blind bash,none,5,False,3,4,51.3,76,7,4,9.31,5.32,13.3,10,15,13.3,19.95,33.25
+Seraph,1001,9010,blind bash,none,4,False,3,4,51.3,76,8,5,10.64,6.586667,15.896667,10,9,13.3,11.97,24.605
+Seraph,1001,9010,blind bash,none,5,False,3,4,51.3,76,4,3,5.32,3.99,9.31,12,12,15.96,15.96,29.925
+Seraph,1001,9079,blind bash,none,4,True,3,4,51.3,76,5,8,6.555,10.64,16.53,11,8,14.63,10.64,24.605
+Seraph,1001,9079,blind bash,none,5,True,3,4,51.3,76,4,4,5.32,5.32,10.006667,10,13,12.508333,17.29,29.766667
+Seraph,1001,128,blind bash,none,4,False,1,4,38.0,56,8,4,9.911667,5.32,11.906667,2,3,2.66,3.99,5.32
+Seraph,1001,128,blind bash,none,5,False,1,4,38.0,56,4,7,5.32,9.31,13.965,5,5,6.65,6.65,13.268333
+Seraph,1001,128,blind bash,none,4,False,2,4,38.0,56,5,4,5.921667,5.32,9.911667,7,6,9.31,7.98,15.96
+Seraph,1001,128,blind bash,none,5,False,2,4,38.0,56,7,4,9.31,5.32,13.3,3,8,3.99,10.64,13.3
+Seraph,1001,952,blind bash,none,4,False,1,4,38.0,56,6,7,7.98,9.246667,15.263333,3,5,3.261667,6.65,9.215
+Seraph,1001,952,blind bash,none,5,False,1,4,38.0,56,4,4,5.288333,5.32,10.576667,5,6,6.65,7.948333,13.268333
+Seraph,1001,952,blind bash,none,4,False,2,4,38.0,56,2,2,2.66,2.66,5.32,8,8,10.64,10.64,20.615
+Seraph,1001,952,blind bash,none,5,False,2,4,38.0,56,6,5,7.98,6.65,12.635,5,4,6.65,5.288333,11.938333
+Seraph,1001,2431,blind bash,none,4,True,1,4,38.0,56,5,4,6.65,5.32,10.64,4,6,5.32,7.98,11.305
+Seraph,1001,2431,blind bash,none,5,True,1,4,38.0,56,7,5,9.31,6.65,13.3,3,5,3.99,6.65,9.31
+Seraph,1001,2431,blind bash,none,4,True,2,4,38.0,56,4,5,5.32,6.65,11.97,6,6,7.98,7.98,15.295
+Seraph,1001,2431,blind bash,none,5,True,2,4,38.0,56,5,5,6.65,6.65,11.305,7,6,9.246667,7.98,17.226667
+Seraph,1001,5513,blind bash,none,4,True,1,4,38.0,56,4,2,5.32,2.66,7.948333,4,6,5.225,7.98,13.205
+Seraph,1001,5513,blind bash,none,5,True,1,4,38.0,56,6,2,7.98,2.66,10.64,2,5,2.66,6.65,9.31
+Seraph,1001,5513,blind bash,none,4,True,2,4,38.0,56,5,2,6.65,2.66,8.645,5,11,6.65,14.63,19.285
+Seraph,1001,5513,blind bash,none,5,True,2,4,38.0,56,3,6,3.99,7.98,11.305,6,5,7.98,6.65,13.3
+Seraph,1001,111,blind bash,none,0,False,3,4,38.0,56,7,8,9.31,10.64,16.625,0,0,0,0,0
+Seraph,1001,111,blind bash,none,0,False,0,4,38.0,56,4,6,5.32,7.98,11.97,0,0,0,0,0
+Seraph,1001,111,blind bash,none,4,False,3,4,38.0,56,4,3,4.591667,3.99,8.581667,8,8,10.64,10.64,19.95
+Seraph,1001,111,blind bash,none,4,False,0,4,38.0,56,4,6,5.32,7.98,11.305,0,0,0,0,0
+Seraph,1001,111,blind bash,none,5,False,3,4,38.0,56,3,6,3.99,7.98,9.31,10,7,13.3,9.31,19.95
+Seraph,1001,111,blind bash,none,5,False,0,4,38.0,56,6,7,7.98,9.31,15.96,0,0,0,0,0
+Seraph,1001,131,blind bash,none,0,False,3,4,38.0,56,6,6,7.98,7.98,13.3,0,0,0,0,0
+Seraph,1001,131,blind bash,none,0,False,0,4,38.0,56,4,8,5.32,10.64,15.295,0,0,0,0,0
+Seraph,1001,131,blind bash,none,4,False,3,4,38.0,56,2,5,2.66,6.65,9.31,7,5,9.31,6.65,15.96
+Seraph,1001,131,blind bash,none,4,False,0,4,38.0,56,6,5,7.98,6.65,14.63,0,0,0,0,0
+Seraph,1001,131,blind bash,none,5,False,3,4,38.0,56,3,6,3.99,7.98,11.97,9,7,11.97,9.31,21.28
+Seraph,1001,131,blind bash,none,5,False,0,4,38.0,56,5,10,5.921667,12.571667,16.561667,0,0,0,0,0
+Seraph,1001,557,blind,none,0,False,3,4,36.41667,54,6,0,7.98,0,7.98,0,0,0,0,0
+Seraph,1001,2424,blind,none,0,True,3,4,36.41667,54,5,0,6.65,0,6.65,0,0,0,0,0
+Seraph,1001,557,blind,none,4,False,3,4,36.41667,54,4,0,5.32,0,5.32,8,0,10.64,0,10.64
+Seraph,1001,2424,blind,none,4,True,3,4,36.41667,54,3,0,3.641667,0,3.641667,9,0,11.97,0,11.97
+Seraph,1001,557,blind,none,5,False,3,4,36.41667,54,5,0,6.65,0,6.65,5,0,6.65,0,6.65
+Seraph,1001,2424,blind,none,5,True,3,4,36.41667,54,5,0,5.636667,0,5.636667,5,0,6.65,0,6.65
+Seraph,1001,557,bash,none,0,False,3,4,36.41667,54,0,10,0,12.35,12.35,0,0,0,0,0
+Seraph,1001,2424,bash,none,0,True,3,4,36.41667,54,0,6,0,7.98,7.98,0,0,0,0,0
+Seraph,1001,557,bash,none,4,False,3,4,36.41667,54,0,8,0,10.64,10.64,0,3,0,3.99,3.99
+Seraph,1001,2424,bash,none,4,True,3,4,36.41667,54,0,2,0,2.66,2.66,0,10,0,12.286667,12.286667
+Seraph,1001,557,bash,none,5,False,3,4,36.41667,54,0,6,0,7.98,7.98,0,6,0,7.98,7.98
+Seraph,1001,2424,bash,none,5,True,3,4,36.41667,54,0,5,0,6.65,6.65,0,7,0,8.961667,8.961667
+Seraph,1001,241,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,4,False,3,4,43.06667,101,7,9,9.31,15.421667,22.325,9,28,11.875,46.993333,55.005
+Seraph,1001,241,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,5,False,3,4,43.06667,89,4,11,5.32,18.05,20.266667,10,22,13.3,42.275,51.426667
+Seraph,1001,486,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,4,True,3,4,43.06667,96,8,9,10.64,14.028333,20.013333,7,17,9.31,30.178333,37.303333
+Seraph,1001,486,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,5,True,3,4,43.06667,96,3,12,3.99,19.38,21.375,12,24,15.96,41.831667,53.548333
+Seraph,1001,520,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,4,True,3,4,43.06667,89,4,13,5.32,19.95,23.116667,12,17,15.96,32.268333,44.111667
+Seraph,1001,520,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,5,True,3,4,43.06667,89,4,12,5.32,16.973333,19.981667,10,23,13.3,37.525,44.713333
+Seraph,1001,543,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,4,False,3,4,43.06667,89,8,8,10.64,11.621667,19.918333,7,15,8.898333,24.066667,31.286667
+Seraph,1001,543,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,5,False,3,4,43.06667,101,4,11,5.32,17.1,21.755,13,28,17.29,47.563333,57.285
+Seraph,1001,947,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,4,False,3,4,43.06667,89,6,13,7.98,20.678333,26.03,9,22,11.97,39.171667,46.455
+Seraph,1001,947,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,5,False,3,4,43.06667,96,4,9,5.32,16.688333,18.651667,14,26,17.765,45.79,57.665
+Seraph,1001,1510,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,4,True,3,4,43.06667,96,9,11,10.671667,18.018333,22.23,6,26,7.98,44.903333,51.743333
+Seraph,1001,1510,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,5,True,3,4,43.06667,96,8,9,10.64,15.136667,22.673333,10,28,12.445,46.075,54.181667
+Seraph,1001,1921,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,4,False,3,4,43.06667,89,5,10,6.65,14.218333,20.488333,10,17,13.3,25.111667,37.081667
+Seraph,1001,1921,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,5,False,3,4,43.06667,96,7,9,9.31,15.39,20.298333,7,29,9.31,47.5,54.403333
+Seraph,1001,2205,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,4,False,3,4,43.06667,101,6,12,7.98,16.815,22.483333,11,25,14.63,41.325,49.336667
+Seraph,1001,2205,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,5,False,3,4,43.06667,89,3,9,3.99,13.965,16.625,13,18,17.29,29.26,42.085
+Seraph,1001,2519,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,4,False,3,4,43.06667,96,5,12,6.65,21.343333,23.908333,10,27,13.3,49.431667,57.411667
+Seraph,1001,2519,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,5,False,3,4,43.06667,89,4,10,5.32,15.485,19.475,13,21,17.29,37.588333,47.816667
+Seraph,1001,2602,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,4,True,3,4,43.06667,96,6,8,7.98,12.73,17.986667,9,20,11.97,31.476667,42.845
+Seraph,1001,2602,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,5,True,3,4,43.06667,96,4,10,4.876667,15.326667,19.063333,14,18,18.62,29.26,44.808333
+Seraph,1001,3119,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,4,False,3,4,43.06667,96,3,13,3.99,17.955,20.615,13,19,17.29,27.138333,41.483333
+Seraph,1001,3119,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,5,False,3,4,43.06667,101,6,13,7.98,20.235,25.903333,9,24,11.97,42.306667,49.621667
+Seraph,1001,4114,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,4,True,3,4,43.06667,89,5,10,6.65,16.688333,20.52,9,24,11.558333,42.306667,49.875
+Seraph,1001,4114,blind earthquake relentless bash,Scatter Scope 2 + Archer Manual 3,5,True,3,4,43.06667,96,4,11,5.32,19.348333,22.895,14,24,17.321667,44.301667,57.538333

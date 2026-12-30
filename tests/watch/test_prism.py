@@ -31,7 +31,7 @@ class Prism(unittest.TestCase):
         end
         function trained(lv,cost)
            return add("A","prism","A09",lv or 32,
-               {mark("earthquake"),mark("blind"),mark("relentless"),mark("volley"),mark("transfer",4)},cost)
+               {mark("earthquake"),mark("blind"),mark("relentless"),mark("volley"),mark("transfer")},cost)
         end
         function old()
            return add("A","advanced","A03",25,{mark("earthquake",1),mark("blind")})
@@ -108,6 +108,7 @@ class Prism(unittest.TestCase):
            reject(lead.imprints[4],"level",3)
            reject(phantom.imprints[3],"level",4)
            reject(v.units[3].imprints[2],"level",4)
+           reject(v.units[3].imprints[5],"level",4)
            reject(v.context,"pressure",true)
            reject(v.context.gear,E.menus.offers.items[1],0)
            reject(v.units[#v.units],"leaves",1000)
@@ -137,6 +138,50 @@ class Prism(unittest.TestCase):
            assert(ready())
            add("A","normal",nil,nil,nil,0)
            assert(not ready())
+        end
+        """)
+
+    def test_resume_transfer_four_upgrades_supports_without_replacing_their_marks(self):
+        self.vm.execute("""
+        for _,heavy in ipairs({false,true})do
+           local soul,eclipse,partner=specialists(heavy)
+           lead.level,lead.awakened,phantom.awakened=10000,3,3
+           lead.imprints[5]=mark("earthquake")
+           local line={soul,eclipse}
+           for i=4,heavy and 5 or 6 do
+              v.units[i].imprints[4]=mark("bash")
+              table.insert(line,v.units[i])
+           end
+           for _,u in ipairs(line)do u.imprints[5].level=4 end
+           local spare=add("A","prism")
+           local arrow=add("A","normal")
+           local team=F.roster(v)
+           assert(not team.keep[spare.id] and team.keep[partner.id] and not team.exchange)
+           assert(F.absorb(v,team,arrow.id,false).receiver==lead.id)
+           assert(table.remove(v.units)==arrow)
+           assert(table.remove(v.units)==spare)
+           v.used=v.used-T.cost(arrow)-T.cost(spare)
+           for i=1,#line do
+              local t=F.roster(v)
+              assert(t.task=="transfer" and t.target=="M" and not F.finishedTraining(t))
+              for _,u in ipairs(line)do assert(t.keep[u.id]=="support")end
+              local mage=add("M","normal")
+              t=F.roster(v)
+              local a=F.absorb(v,t,mage.id,false)
+              local host=v.units[a.receiver]
+              assert(host~=lead and host~=phantom and T.mark(host,"transfer")==4)
+              local op,slot=F.imprint(host,mage,a.imprints,v.context)
+              assert(not op and not slot)
+              local after=T.apply(host,mage,op,slot)
+              host.level,host.imprints=after.level,after.imprints
+              assert(T.mark(host,"transfer")==5 and F.trained(host))
+              assert(table.remove(v.units)==mage)
+              v.used=v.used-T.cost(mage)
+           end
+           assert(T.mark(soul,"soul_split")==5 and T.mark(eclipse,"volley")==5)
+           for i=3,#line do assert(T.mark(line[i],"bash")==5)end
+           assert(T.mark(lead,"transfer")==4 and T.mark(phantom,"transfer")==5)
+           assert(F.finishedTraining(F.roster(v)))
         end
         """)
 
@@ -584,7 +629,7 @@ class Prism(unittest.TestCase):
               t=F.roster(v)
               assert(t.keep[x.id]=="support"and not t.exchange and t.task=="earthquake")
               local goal={blind=5,earthquake=5}
-              if i==1 then goal.relentless,goal.volley,goal.transfer=5,5,4
+              if i==1 then goal.relentless,goal.volley,goal.transfer=5,5,5
               elseif heavy then goal.relentless=5 end
               for _,mat in ipairs({{"W","legendary"},{"A","advanced"},{"D","normal"},
                                     {"A","normal"},{"M","normal"}})do
@@ -652,7 +697,7 @@ class Prism(unittest.TestCase):
            local nextUnit=T.apply(first,d,op,i)
            first.level,first.imprints=nextUnit.level,nextUnit.imprints
            assert(T.mark(first,"soul_split")==n and T.mark(first,"volley")==0)
-           assert(F.trained(first)and T.mark(first,"transfer")==4)
+           assert(F.trained(first)and T.mark(first,"transfer")==5)
            if n==1 then
               first.id,v.units[4].id=v.units[4].id,first.id
               for j=12,9,-1 do table.remove(v.units,j)end
@@ -683,7 +728,7 @@ class Prism(unittest.TestCase):
            phantom.imprints=T.apply(phantom,extra,op,slot).imprints
         end
         assert(T.mark(phantom,"transfer")==5 and T.mark(phantom,"majesty")==2)
-        assert(T.mark(lead,"transfer")==4 and T.mark(first,"transfer")==4)
+        assert(T.mark(lead,"transfer")==4 and T.mark(first,"transfer")==5)
 
         """)
 
@@ -859,7 +904,7 @@ class Prism(unittest.TestCase):
                  local after=T.apply(host,d,op,slot)
                  host.level,host.imprints=after.level,after.imprints
                  assert(F.trained(host)and T.mark(host,"bash")==n and T.mark(host,"volley")==0)
-                 assert(T.mark(host,"transfer")==4 and T.mark(host,"blind")==5)
+                 assert(T.mark(host,"transfer")==5 and T.mark(host,"blind")==5)
                  assert(T.mark(host,"earthquake")==5 and T.mark(host,"relentless")==5)
                  assert(table.remove(v.units)==d)
                  v.used=v.used-T.cost(d)

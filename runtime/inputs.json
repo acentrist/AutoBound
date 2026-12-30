@@ -677,7 +677,7 @@
     {
       "name": "Menus/05_objectives.lua",
       "path": "lua/policy/Menus/05_objectives.lua",
-      "sha256": "0456de52bf575efdaebf2d30acaf4fac240846d071afb832a3c6ba82ee2779fa"
+      "sha256": "6bd933e45f515090094325d297ff4f8e3fd1ba884522cd839b08e1e3acd18d42"
     },
     {
       "name": "Menus/10_offers.lua",
@@ -732,7 +732,7 @@
     {
       "name": "Intake/08_training.lua",
       "path": "lua/policy/Intake/08_training.lua",
-      "sha256": "204f6a08c8be7a58d6138325f20776e3212c6193d4ea7cbea92328dea4cb49f7"
+      "sha256": "9488dee3070989d7d1a49d32db4f0976730c1f6a95d736bd7c9e4092c9a36edb"
     },
     {
       "name": "Intake/10_prism.lua",
@@ -747,7 +747,7 @@
     {
       "name": "Intake/15_specialists.lua",
       "path": "lua/policy/Intake/15_specialists.lua",
-      "sha256": "b430d8564901be610db0ef9a1d1032be7fa239bdd627d61a8ef8a23651dc1f81"
+      "sha256": "9b133a66a7c3641e0826a3d56439a2640334de1a17544c58305cc938a39023b8"
     },
     {
       "name": "Intake/20_roles.lua",
